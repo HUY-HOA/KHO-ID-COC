@@ -100,3 +100,18 @@ Không cộng hoặc so trực tiếp các số trên. Khi bắt đầu artwork 
 8. Chỉ sau đó tích hợp runtime vào COC-LIO theo lazy load/cache.
 
 Không BUILD APK, không merge PR, không deploy production nếu chưa có lệnh/cho phép rõ ràng.
+
+
+## 9. Bổ sung CLI tra cứu namespace ID — cập nhật 10/12/2026
+
+Đã thêm `scripts/query-ids.py` để khai thác trực tiếp index 365.422 identifier-like entries trong 144 bảng. Công cụ hỗ trợ:
+- exact `GlobalID`, `TID/TextID`, `InfoTID/InfoTextID`, `Name/InternalName/ExportName`;
+- `--field FIELD --value VALUE` cho bất kỳ field nào đang có trong id-index;
+- `--identifier VALUE` để tra cứu giá trị trên mọi field đã index;
+- `--list-fields` để xem tên field, số entry và bảng xuất hiện;
+- localization theo `vi`, `en` hoặc tất cả ngôn ngữ; tìm chuỗi con bằng `--text`;
+- trả source file, table, row index, field chính xác và raw source row.
+
+Không sửa hoặc thay thế `scripts/query-assets.py`; hai CLI phục vụ hai nhu cầu riêng. Đã bổ sung bộ kiểm thử fixture và workflow CI riêng `.github/workflows/test-query-tools.yml`, không kích hoạt quá trình tải APK/ghi lại catalog.
+
+**CI mới nhất:** xem workflow run tên “Test ID lookup tools”; chỉ ghi PASS sau khi GitHub Actions hoàn tất thành công. Catalog APK hiện tại không bị tái sinh bởi thay đổi CLI này; fingerprint và file dữ liệu hiện hành vẫn được giữ nguyên.
