@@ -217,7 +217,6 @@ def lookup_localizations(
     results: list[dict[str, Any]] = []
     for table_info in localization_tables(manifest, language, all_languages):
         table = str(table_info.get("table", ""))
-        rows = load_source_rows(root, table, set())
         # Load the language file once. Localization tables are small compared with the full catalog.
         relative = "tables/" + table + ".json"
         path = safe_catalog_path(root, relative)
