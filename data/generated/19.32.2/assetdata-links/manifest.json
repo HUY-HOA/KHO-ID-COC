@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "game_data_version": "19.32.2",
+  "source": {
+    "scindex_source_file": "data/assetdata.scindex",
+    "scindex_binary_source": "binary-indexes/data__assetdata.scindex.bin",
+    "scindex_binary_sha256": "bd5e29bd26e5d1d356f686c7aaf958012660f49f695e14abc8e214f1d280ff9d",
+    "assets_scdb_source_file": "assets.scdb",
+    "asset_map_index": "asset-map/asset-key-index.json"
+  },
+  "record_count": 31679,
+  "match_policy": "Exact source-key/path joins only. No fuzzy, substring, basename-only, or guessed UUID matching.",
+  "tables": [
+    {
+      "table_name": "swf",
+      "record_count": 803,
+      "counts": {
+        "matched_exact": 803,
+        "stored_in_repository": 341
+      },
+      "chunks": [
+        {
+          "path": "tables/swf/part-0001.json",
+          "record_count": 803
+        }
+      ]
+    },
+    {
+      "table_name": "movie-clip",
+      "record_count": 26675,
+      "counts": {
+        "matched_exact": 26675
+      },
+      "chunks": [
+        {
+          "path": "tables/movie-clip/part-0001.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0002.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0003.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0004.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0005.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0006.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0007.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0008.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0009.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0010.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0011.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0012.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0013.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0014.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0015.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0016.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0017.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0018.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0019.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0020.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0021.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0022.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0023.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0024.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0025.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0026.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0027.json",
+          "record_count": 675
+        }
+      ]
+    },
+    {
+      "table_name": "sound",
+      "record_count": 3420,
+      "counts": {
+        "matched_exact": 1681,
+        "stored_in_repository": 1681,
+        "not_in_asset_map": 1739
+      },
+      "chunks": [
+        {
+          "path": "tables/sound/part-0001.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/sound/part-0002.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/sound/part-0003.json",
+          "record_count": 1000
+        },
+        {
+          "path": "tables/sound/part-0004.json",
+          "record_count": 420
+        }
+      ]
+    },
+    {
+      "table_name": "swf-texture",
+      "record_count": 781,
+      "counts": {
+        "opaque_unmapped": 781
+      },
+      "chunks": [
+        {
+          "path": "tables/swf-texture/part-0001.json",
+          "record_count": 781
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "A matched movie-clip row identifies an ExportName inside an exact SWF bundle path; this is not yet a GlobalID-to-artwork mapping.",
+    "SCINDEX 128-bit keys remain opaque unless a declared source relation proves their namespace.",
+    "A missing sound key means the path has no current asset-map record in this APK snapshot; the source reference is retained.",
+    "swf-texture records remain queryable through their original binary payload references until an exact dependency relation is established."
+  ]
+}
