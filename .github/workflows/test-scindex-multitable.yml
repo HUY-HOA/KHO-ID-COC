@@ -85,7 +85,11 @@ jobs:
           manifest = json.loads(Path("data/generated/19.32.2/assetdata-links/manifest.json").read_text(encoding="utf-8"))
           tables = {item["table_name"]: item for item in manifest["tables"]}
           assert tables["swf"]["counts"]["matched_exact"] == 803, tables["swf"]
+          assert tables["swf"]["counts"]["stored_in_repository"] == 341, tables["swf"]
+          assert tables["swf"]["counts"]["not_present_in_apk"] == 462, tables["swf"]
           assert tables["movie-clip"]["counts"]["matched_exact"] == 26675, tables["movie-clip"]
+          assert tables["movie-clip"]["counts"]["stored_bundle_binary"] == 17872, tables["movie-clip"]
+          assert tables["movie-clip"]["counts"]["bundle_binary_not_stored"] == 8803, tables["movie-clip"]
           assert tables["sound"]["counts"]["matched_exact"] == 1681, tables["sound"]
           assert tables["sound"]["counts"]["not_in_asset_map"] == 1739, tables["sound"]
           assert tables["swf-texture"]["counts"]["opaque_unmapped"] == 781, tables["swf-texture"]
