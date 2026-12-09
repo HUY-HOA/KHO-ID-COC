@@ -1,6 +1,6 @@
 {
   "game_version": "19.32.2",
-  "status": "csv_and_scindex_decoded_with_unparsed_binary",
+  "status": "csv_scindex_and_scdb_decoded",
   "source_csv_file_count": 141,
   "decoded_csv_file_count": 141,
   "failed_csv_file_count": 0,
@@ -14,7 +14,7 @@
   "distinct_primary_id_values": 12087,
   "identifier_like_reference_count": 351941,
   "binary_index_count": 18,
-  "binary_index_unparsed_count": 1,
+  "binary_index_unparsed_count": 0,
   "excluded_3d_paths": [
     "csv/3d.csv",
     "csv/3d_environment.csv",
@@ -1578,6 +1578,16 @@
     }
   ],
   "errors": [],
+  "assets_scdb_status": "decoded",
+  "assets_scdb_table_count": 1,
+  "assets_scdb_decoded_table_count": 1,
+  "assets_scdb_failed_table_count": 0,
+  "assets_scdb_row_count": 6515,
+  "assets_scdb_global_id_entry_count": 0,
+  "assets_scdb_distinct_global_id_count": 0,
+  "assets_scdb_identifier_entry_count": 16495,
+  "assets_scdb_fields_stripped_3d_asset_refs": 9922,
+  "assets_scdb_errors": [],
   "scindex_source_file_count": 17,
   "scindex_prepared_count": 17,
   "scindex_decoded_count": 17,
@@ -1587,12 +1597,11 @@
   "scindex_distinct_global_id_count": 11749,
   "scindex_rows_without_global_id": 0,
   "csv_global_id_reference_count": 2049,
+  "assets_scdb_global_id_reference_count": 0,
   "global_id_unique_count": 12373,
   "global_id_reference_count": 13798,
-  "binary_index_decoded_count": 17,
+  "binary_index_decoded_count": 18,
   "binary_index_failed_count": 0,
-  "binary_index_unparsed_sources": [
-    "assets.scdb"
-  ],
+  "binary_index_unparsed_sources": [],
   "binary_index_failed_sources": []
 }

@@ -5,11 +5,12 @@
     {
       "source_file": "assets.scdb",
       "output_file": "binary-indexes/assets.scdb.bin",
-      "status": "preserved_unparsed",
+      "status": "decoded_sqlite",
       "source_bytes": 1466368,
       "decoded_bytes": 1466368,
       "sha256": "6315198e4b59571f59d3ed0611bae6e115fe92de9e89b85d045d5d9921d10c21",
-      "scope": "unclassified_may_include_mixed_assets"
+      "scope": "unclassified_may_include_mixed_assets",
+      "parsed_output": "assets-scdb/"
     },
     {
       "source_file": "csv/animation_expressions_logic.scindex",

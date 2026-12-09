@@ -1,0 +1,82 @@
+{
+  "game_version": "19.32.2",
+  "table_count": 1,
+  "decoded_table_count": 1,
+  "failed_table_count": 0,
+  "total_row_count": 6515,
+  "tables": [
+    {
+      "name": "meta",
+      "type": "table",
+      "status": "decoded",
+      "columns": [
+        "path",
+        "assetType",
+        "shortid",
+        "assetFilename",
+        "uuid",
+        "tags",
+        "data",
+        "format",
+        "isbundle",
+        "parent"
+      ],
+      "primary_key_columns": [
+        "path"
+      ],
+      "create_sql": "CREATE TABLE meta(\n                path TEXT PRIMARY KEY,\n                assetType TEXT,\n                shortid INTEGER,\n                assetFilename TEXT,\n                uuid TEXT,\n                tags TEXT,\n                data BLOB,\n                format INTEGER,\n                isbundle INTEGER,\n                parent TEXT\n            ) STRICT\n\t\t",
+      "row_count": 6515,
+      "global_id_entries": 0,
+      "identifier_entries": 16495,
+      "fields_stripped_3d_asset_refs": 9922,
+      "row_chunks": [
+        {
+          "path": "assets-scdb/tables/meta/part-0001.json",
+          "row_count": 1000
+        },
+        {
+          "path": "assets-scdb/tables/meta/part-0002.json",
+          "row_count": 1000
+        },
+        {
+          "path": "assets-scdb/tables/meta/part-0003.json",
+          "row_count": 1000
+        },
+        {
+          "path": "assets-scdb/tables/meta/part-0004.json",
+          "row_count": 1000
+        },
+        {
+          "path": "assets-scdb/tables/meta/part-0005.json",
+          "row_count": 1000
+        },
+        {
+          "path": "assets-scdb/tables/meta/part-0006.json",
+          "row_count": 1000
+        },
+        {
+          "path": "assets-scdb/tables/meta/part-0007.json",
+          "row_count": 515
+        }
+      ],
+      "id_index_chunks": [
+        {
+          "path": "assets-scdb/id-index/meta/part-0001.json",
+          "entry_count": 5000
+        },
+        {
+          "path": "assets-scdb/id-index/meta/part-0002.json",
+          "entry_count": 5000
+        },
+        {
+          "path": "assets-scdb/id-index/meta/part-0003.json",
+          "entry_count": 5000
+        },
+        {
+          "path": "assets-scdb/id-index/meta/part-0004.json",
+          "entry_count": 1495
+        }
+      ]
+    }
+  ]
+}

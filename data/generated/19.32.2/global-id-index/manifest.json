@@ -1,11 +1,15 @@
 {
   "game_version": "19.32.2",
-  "description": "Deduplicated GlobalID index. Each ID points to every matching source table/row from CSV and decoded SCINDEX. TID, internal names, file refs and other string keys remain in id-index/.",
+  "description": "Deduplicated GlobalID index. Each ID points to every matching source table/row from CSV, decoded SCINDEX, and assets.scdb. TID, internal names, file refs and other string keys remain in id-index/.",
   "unique_global_id_count": 12373,
   "reference_count": 13798,
   "csv_global_id_reference_count": 2049,
   "scindex_global_id_reference_count": 11749,
   "scindex_distinct_global_id_count": 11749,
+  "assets_scdb_global_id_reference_count": 0,
+  "assets_scdb_distinct_global_id_count": 0,
+  "assets_scdb_identifier_entry_count": 16495,
+  "assets_scdb_status": "decoded",
   "chunk_size": 5000,
   "chunks": [
     {
