@@ -16,7 +16,10 @@
       "record_count": 803,
       "counts": {
         "matched_exact": 803,
-        "stored_in_repository": 341
+        "stored_in_repository": 341,
+        "present_in_apk": 341,
+        "not_stored_in_repository": 462,
+        "not_present_in_apk": 462
       },
       "chunks": [
         {
@@ -29,7 +32,9 @@
       "table_name": "movie-clip",
       "record_count": 26675,
       "counts": {
-        "matched_exact": 26675
+        "matched_exact": 26675,
+        "stored_bundle_binary": 17872,
+        "bundle_binary_not_stored": 8803
       },
       "chunks": [
         {
