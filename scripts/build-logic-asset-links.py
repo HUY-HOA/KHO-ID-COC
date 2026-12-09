@@ -188,6 +188,56 @@ def load_movie_clip_index(root: Path) -> dict[tuple[str, str], list[dict[str, An
     return index
 
 
+def resolve_movie_exports(
+    path: str,
+    row: dict[str, Any],
+    swf_field: str,
+    headers: list[str],
+    movie_clip_index: dict[tuple[str, str], list[dict[str, Any]]],
+    aggregate: dict[str, int],
+) -> list[dict[str, Any]]:
+    refs: list[dict[str, Any]] = []
+    for export_field in export_fields_for_swf(swf_field, headers):
+        export_name = str(row.get(export_field) or "").strip()
+        if not export_name:
+            continue
+        candidates = movie_clip_index.get((path, export_name), [])
+        if len(candidates) == 1:
+            movie = candidates[0]
+            movie_asset = (movie.get("swf_asset") or {}).get("asset_map")
+            aggregate["swf_export_matched_exact"] += 1
+            if movie_asset and movie_asset.get("stored_in_repository"):
+                aggregate["swf_export_bundle_stored"] += 1
+            else:
+                aggregate["swf_export_bundle_not_stored"] += 1
+            linked = {
+                "mapping_status": "matched_exact",
+                "source_table": "assetdata.scindex/movie-clip",
+                "source_row_index": movie.get("source_row_index"),
+                "export_name": export_name,
+                "swf_path": path,
+                "assetdata_key_hex": movie.get("source_key_hex"),
+                "bundle_asset": movie_asset,
+            }
+        elif len(candidates) > 1:
+            aggregate["swf_export_ambiguous"] += 1
+            linked = {
+                "mapping_status": "ambiguous_movie_clip",
+                "candidate_count": len(candidates),
+                "export_name": export_name,
+                "swf_path": path,
+            }
+        else:
+            aggregate["swf_export_not_found"] += 1
+            linked = {
+                "mapping_status": "export_not_found_exact",
+                "export_name": export_name,
+                "swf_path": path,
+            }
+        refs.append({"export_field": export_field, **linked})
+    return refs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Create exact GlobalID/Name/TID → SWF ExportName or 2D/3D asset cross-references."
@@ -244,6 +294,7 @@ def main() -> int:
         rows = source_payload.get("rows", [])
         table_records = []
         current_anchor: dict[str, Any] | None = None
+        current_swf_paths: dict[str, str] = {}
 
         for row in rows:
             total_rows += 1
@@ -262,6 +313,11 @@ def main() -> int:
                     "info_tid": row.get("InfoTID") or None,
                     "source_row_index": row.get("_row_index"),
                 }
+                current_swf_paths = {
+                    field: str(row.get(field)).strip()
+                    for field in headers
+                    if field.casefold().endswith("swf") and is_asset_path(row.get(field))
+                }
                 identity = {"status": "direct_global_id", "anchor": current_anchor}
             elif current_anchor and not row_name and level_fields:
                 identity = {"status": "continuation_row_candidate", "anchor": current_anchor}
@@ -269,6 +325,7 @@ def main() -> int:
                 identity = {"status": "no_direct_global_id", "anchor": None}
                 if row_name:
                     current_anchor = None
+                    current_swf_paths = {}
 
             row_refs = []
             for field in headers:
@@ -279,51 +336,15 @@ def main() -> int:
                 direct = resolve_direct_path(
                     path, meta_by_filename, asset_map_root, asset_map_index, asset_cache
                 )
-                refs_for_path: list[dict[str, Any]] = []
-                export_fields = export_fields_for_swf(field, headers) if path.casefold().endswith(".sc") else []
-                for export_field in export_fields:
-                    export_name = str(row.get(export_field) or "").strip()
-                    if not export_name:
-                        continue
-                    candidates = movie_clip_index.get((path, export_name), [])
-                    if len(candidates) == 1:
-                        movie = candidates[0]
-                        movie_asset = (movie.get("swf_asset") or {}).get("asset_map")
-                        status = "matched_exact"
-                        aggregate["swf_export_matched_exact"] += 1
-                        if movie_asset and movie_asset.get("stored_in_repository"):
-                            aggregate["swf_export_bundle_stored"] += 1
-                        else:
-                            aggregate["swf_export_bundle_not_stored"] += 1
-                        linked = {
-                            "mapping_status": status,
-                            "source_table": "assetdata.scindex/movie-clip",
-                            "source_row_index": movie.get("source_row_index"),
-                            "export_name": export_name,
-                            "swf_path": path,
-                            "assetdata_key_hex": movie.get("source_key_hex"),
-                            "bundle_asset": movie_asset,
-                        }
-                    elif len(candidates) > 1:
-                        aggregate["swf_export_ambiguous"] += 1
-                        linked = {
-                            "mapping_status": "ambiguous_movie_clip",
-                            "candidate_count": len(candidates),
-                            "export_name": export_name,
-                            "swf_path": path,
-                        }
-                    else:
-                        aggregate["swf_export_not_found"] += 1
-                        linked = {
-                            "mapping_status": "export_not_found_exact",
-                            "export_name": export_name,
-                            "swf_path": path,
-                        }
-                    refs_for_path.append({"export_field": export_field, **linked})
+                refs_for_path = (
+                    resolve_movie_exports(path, row, field, headers, movie_clip_index, aggregate)
+                    if path.casefold().endswith(".sc") else []
+                )
 
                 ref = {
                     "source_field": field,
                     "source_value": path,
+                    "reference_origin": "direct_source_field",
                     "asset_path_resolution": direct,
                     "movie_clip_exports": refs_for_path,
                 }
@@ -339,10 +360,62 @@ def main() -> int:
                     "path": path,
                     "global_id": row_global_id or None,
                     "identity_context_status": identity.get("status"),
+                    "reference_origin": "direct_source_field",
                     "direct_path_status": status,
                     "export_count": len(refs_for_path),
                     "export_match_count": sum(1 for x in refs_for_path if x.get("mapping_status") == "matched_exact"),
                 })
+
+            # Some logic tables store the SWF path only on the base entity row and
+            # leave it blank on later level rows. Preserve this as a continuation
+            # candidate, and emit it only when an exact movie-clip export exists.
+            if identity.get("status") == "continuation_row_candidate":
+                for swf_field, inherited_path in current_swf_paths.items():
+                    if str(row.get(swf_field) or "").strip():
+                        continue
+                    inferred_exports = resolve_movie_exports(
+                        inherited_path, row, swf_field, headers, movie_clip_index, aggregate
+                    )
+                    confirmed = [
+                        item for item in inferred_exports
+                        if item.get("mapping_status") == "matched_exact"
+                    ]
+                    ambiguous = [
+                        item for item in inferred_exports
+                        if item.get("mapping_status") == "ambiguous_movie_clip"
+                    ]
+                    if not confirmed and not ambiguous:
+                        continue
+                    direct = resolve_direct_path(
+                        inherited_path, meta_by_filename, asset_map_root,
+                        asset_map_index, asset_cache
+                    )
+                    ref = {
+                        "source_field": swf_field,
+                        "source_value": inherited_path,
+                        "reference_origin": "continuation_row_path_candidate",
+                        "path_origin_source_row_index": current_anchor.get("source_row_index") if current_anchor else None,
+                        "asset_path_resolution": direct,
+                        "movie_clip_exports": inferred_exports,
+                        "path_evidence": "Path is blank on this row; taken from the immediately active GlobalID group anchor, then validated only when an exact assetdata movie-clip (SWF path, ExportName) tuple exists.",
+                    }
+                    row_refs.append(ref)
+                    total_refs += 1
+                    aggregate["continuation_context_path_references"] += 1
+                    aggregate["continuation_context_export_matched_exact"] += len(confirmed)
+                    inventory.append({
+                        "table": table,
+                        "source_row_index": row.get("_row_index"),
+                        "field": swf_field,
+                        "path": inherited_path,
+                        "global_id": None,
+                        "identity_context_status": identity.get("status"),
+                        "reference_origin": "continuation_row_path_candidate",
+                        "path_origin_source_row_index": ref["path_origin_source_row_index"],
+                        "direct_path_status": direct.get("mapping_status"),
+                        "export_count": len(inferred_exports),
+                        "export_match_count": len(confirmed),
+                    })
 
             if row_refs:
                 table_records.append({
