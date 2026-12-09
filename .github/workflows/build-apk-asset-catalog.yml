@@ -264,9 +264,10 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git checkout -B main origin/main
-            mkdir -p data/generated
-            rm -rf "data/generated/$version"
-            cp -a "$version_root" "data/generated/$version"
+            # Preserve every previously published file. Copy new/updated catalog
+            # files into the version directory without deleting older paths.
+            mkdir -p "data/generated/$version"
+            cp -a "$version_root/." "data/generated/$version/"
             python3 scripts/write-catalog-pointer.py "data/generated/$version" data/latest.json
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
