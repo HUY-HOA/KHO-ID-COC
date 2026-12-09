@@ -41,11 +41,14 @@ Kết quả đã kiểm tra từ manifest của APK nguồn:
 | Base-attachments tổng cộng | 2.803 |
 | Audio OGG trong base-attachments | 1.681 |
 | Video trực tiếp trong APK | 2 MP4 |
-| File đăng ký bổ sung ngoài bucket 2D/3D | 36 |
+| File đăng ký bổ sung từ assets.scdb | 36 |
+| Font và font atlas | 24 |
+| Shader | 92 |
+| Fingerprint gốc | 1 |
 
-Đây là số liệu kiểm kê nguồn APK. Tài nguyên được coi là **đã lưu trong kho** chỉ khi manifest có storage_path, file thực tồn tại và validator xác nhận kích thước/hash. Workflow cập nhật hiện đã bổ sung bước trích xuất 1.681 audio attachment và 2 video; chỉ số cuối sau lần chạy mới được ghi trong data/latest.json.
+Đây là số liệu kiểm kê nguồn APK. Tài nguyên được coi là **đã lưu trong kho** chỉ khi manifest có storage_path, file thực tồn tại và validator xác nhận kích thước/hash. Workflow đã trích xuất tệp thật cho cả 1.681 audio attachment, 2 video, 24 font, 92 shader và fingerprint.json. Tất cả được ghi trong manifest có SHA-256.
 
-Bản catalog đã xuất bản hiện ghi nhận **9.091 bản ghi asset**, trong đó 3.788 bản ghi có file được nối vào asset map; có 357 ShortID và 6.515 UUID. Bản đồ ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.036 khớp chính xác** và **134 unresolved**. Bộ kiểm tra đã xác minh **3.789/3.789 tệp nhị phân**, không có lỗi kích thước hoặc SHA-256. Các mục unresolved phải giữ để kiểm tra, không được tự đoán file. Một SCINDEX vẫn chưa giải mã được, vì vậy trạng thái coverage tổng thể còn là partial chứ không phải 100%.
+Bản catalog đã xuất bản hiện ghi nhận **9.208 bản ghi asset**, trong đó **3.905 bản ghi có file thực được nối vào asset map**; có 357 ShortID và 6.515 UUID. Bản đồ ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.036 khớp chính xác** và **134 unresolved**. Bộ kiểm tra đã xác minh **3.906/3.906 tệp nhị phân**, không có lỗi kích thước hoặc SHA-256. Các mục unresolved phải giữ để kiểm tra, không được tự đoán file. Một SCINDEX vẫn chưa giải mã được, vì vậy trạng thái coverage tổng thể còn là partial chứ không phải 100%.
 
 ## Cấu trúc dữ liệu
 
@@ -63,6 +66,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 | attachment-assets/files/ | Tệp SC/SCTX lấy từ base-attachments |
 | media-assets/files/ | Audio/video đã trích từ APK và attachment |
 | registry-assets/files/ | Tài nguyên bổ sung được đăng ký trong assets.scdb |
+| support-assets/files/ | Font, shader và fingerprint.json gốc để xác định phiên bản dữ liệu |
 | asset-map/ | Ánh xạ GlobalID, ShortID, UUID, path và asset thực |
 | apk-assets/ | Kiểm kê đường dẫn APK, bao gồm tệp chưa giải nén |
 
@@ -101,7 +105,7 @@ Workflow APK chính tự động chạy khi các script liên quan thay đổi h
 2. Lập inventory toàn bộ APK.
 3. Giải nén bảng CSV, SCINDEX và assets.scdb.
 4. Giữ dữ liệu 2D + 3D với COC_INCLUDE_3D=1.
-5. Trích xuất tệp 2D, 3D, SC/SCTX attachments, audio/video và tài nguyên đăng ký.
+5. Trích xuất tệp 2D, 3D, SC/SCTX attachments, audio/video, font, shader, fingerprint và tài nguyên đăng ký.
 6. Tạo asset map, kiểm tra đường dẫn, kích thước và SHA-256.
 7. Xuất bản phiên bản trong data/generated/ và cập nhật data/latest.json.
 
