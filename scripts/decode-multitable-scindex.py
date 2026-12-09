@@ -271,16 +271,34 @@ def parse_scindex(data: bytes, label: str) -> tuple[dict[str, Any], list[ValueEn
                 payload, payload_offset, f"{label}:{table_name}:{row_index}"
             )
             metadata: dict[str, Any] | None = None
-            if table_name == "movie-clip" and len(blocks) == 1:
-                block = blocks[0]
-                block_data = data[block.offset:block.offset + block.size]
-                view = FlatBufferView(block_data, f"{label}:movie-clip:{row_index}")
-                swf_index = view.uint32(0)
-                export_name = view.string(1)
-                metadata = {
-                    "swf_value_index": swf_index,
-                    "export_name": export_name,
-                }
+            if table_name == "movie-clip":
+                if len(blocks) != 1:
+                    metadata = {
+                        "decode_status": "preserved_unparsed",
+                        "decode_error": f"expected 1 data block, found {len(blocks)}",
+                    }
+                else:
+                    try:
+                        block = blocks[0]
+                        block_data = data[block.offset:block.offset + block.size]
+                        view = FlatBufferView(block_data, f"{label}:movie-clip:{row_index}")
+                        swf_index = view.uint32(0)
+                        export_name = view.string(1)
+                        metadata = {
+                            "decode_status": "decoded_fields",
+                            "swf_value_index": swf_index,
+                            "swf_path": (
+                                values[swf_index].path
+                                if swf_index != 0xFFFFFFFF and swf_index < len(values)
+                                else None
+                            ),
+                            "export_name": export_name,
+                        }
+                    except DecodeError as error:
+                        metadata = {
+                            "decode_status": "preserved_unparsed",
+                            "decode_error": str(error),
+                        }
             rows.append(
                 Row(
                     table_name=table_name,
@@ -567,6 +585,11 @@ def main() -> int:
         "value_chunk_size": chunk_info["value_chunk_size"],
         "value_chunks": chunk_info["value_chunks"],
         "movie_clip_metadata_records": chunk_info["movie_clip_metadata_records"],
+        "movie_clip_metadata_unparsed_count": sum(
+            1 for table in tables if table["table_name"] == "movie-clip"
+            for row in table["rows"]
+            if row.decoded_metadata and row.decoded_metadata.get("decode_status") == "preserved_unparsed"
+        ),
         "key_policy": "All 16-byte values remain opaque_128_bit_key. They are not relabeled as GlobalID or UUID without independent source evidence.",
         "payload_policy": "Raw payload bytes remain in the immutable binary_source; row and block offsets/sizes plus SHA-256 permit exact retrieval and verification.",
         "decoder": "scripts/decode-multitable-scindex.py",
