@@ -102,7 +102,9 @@ class MultiTableScindexTests(unittest.TestCase):
 
         header, parsed_values, tables = MODULE.parse_scindex(bytes(data), "movie-clip.scindex")
         metadata = tables[0]["rows"][0].decoded_metadata
+        self.assertEqual(metadata["decode_status"], "decoded_fields")
         self.assertEqual(metadata["swf_value_index"], 0)
+        self.assertEqual(metadata["swf_path"], "sc/buildings.sc")
         self.assertEqual(metadata["export_name"], "cannon_level_1")
         self.assertEqual(parsed_values[0].path, "sc/buildings.sc")
         self.assertEqual(header["parsed_row_count"], 1)
