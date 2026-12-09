@@ -167,3 +167,19 @@ Tại thời điểm cập nhật, link không truy cập được bằng công 
 - Không chạy BUILD APK ứng dụng trừ khi chủ dự án gửi đúng yêu cầu `BUILD APK`.
 - Không tự merge PR vào `main`, không deploy production và không thay đổi hạ tầng live nếu chưa được cho phép rõ ràng.
 - Có thể tiếp tục sửa scripts, tài liệu, dữ liệu kho và chạy test/workflow phù hợp; phải báo commit, log, kết quả kiểm tra và phần còn thiếu.
+
+
+## 13. Nguyên tắc bắt buộc: chỉ bổ sung, bảo toàn toàn bộ nội dung hiện có
+
+Chủ dự án xác nhận ngày 10/12/2026: **không có thành phần nào đang tồn tại trong kho được yêu cầu loại bỏ; những yêu cầu mới là phần cần bổ sung.**
+
+Do đó:
+1. Mặc định bảo toàn toàn bộ file, thư mục, dữ liệu, ID, asset 2D/3D, metadata, manifest, script, workflow, tài liệu, tính năng và hành vi hiện có.
+2. Không xóa, ghi đè, thay thế, đổi tên, di chuyển làm mất đường dẫn cũ hoặc thu hẹp phạm vi nếu chưa có chỉ thị cho phép rõ ràng từ chủ dự án.
+3. Dataset/APK fingerprint mới phải được bổ sung như phiên bản mới; không ghi đè lịch sử hoặc xóa catalog cũ.
+4. Khi bổ sung/chỉnh sửa code, giữ tương thích ngược. Nếu buộc phải thay đổi cấu trúc, cần giữ adapter/migration và đường truy cập cũ cho tới khi chủ dự án chấp thuận loại bỏ.
+5. Tài nguyên mới hoặc nguồn mới được thêm cùng provenance/checksum/trạng thái; không làm mất bản gốc hoặc mapping cũ. Mapping xung đột phải được lưu để review, không tự xóa.
+6. Trước commit, kiểm tra diff để phát hiện deletion ngoài ý muốn. Mọi đợt làm việc phải công bố rõ số file thêm/sửa/xóa; số xóa mặc định là **0**.
+7. Chỉ xóa/loại bỏ một thành phần khi có yêu cầu trực tiếp, cụ thể của chủ dự án về chính thành phần đó. Không suy ra quyền xóa từ yêu cầu tính năng mới, thay đổi kiến trúc hay từ tài liệu cũ.
+
+Quy tắc này có mức ưu tiên cao trong việc diễn giải mọi yêu cầu tiếp theo và áp dụng cho kho dữ liệu lẫn các ứng dụng liên quan. Ưu tiên mở rộng theo hướng additive, có versioning và có thể rollback.
