@@ -15,6 +15,7 @@ on:
       - "scripts/validate-catalog.py"
       - "scripts/extract-media-assets.py"
       - "scripts/extract-support-assets.py"
+      - "scripts/extract-apk-resource-assets.py"
       - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
 
@@ -240,6 +241,7 @@ jobs:
           python3 scripts/extract-base-attachments.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/extract-media-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/extract-support-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
+          python3 scripts/extract-apk-resource-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/build-asset-map.py "$version_root"
           python3 scripts/validate-catalog.py "$version_root" --hash
           # Rebase conflicts are common when a long APK extraction overlaps README/docs commits
