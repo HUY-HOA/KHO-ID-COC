@@ -115,3 +115,23 @@ Không BUILD APK, không merge PR, không deploy production nếu chưa có lệ
 Không sửa hoặc thay thế `scripts/query-assets.py`; hai CLI phục vụ hai nhu cầu riêng. Đã bổ sung bộ kiểm thử fixture và workflow CI riêng `.github/workflows/test-query-tools.yml`, không kích hoạt quá trình tải APK/ghi lại catalog.
 
 **CI mới nhất:** xem workflow run tên “Test ID lookup tools”; chỉ ghi PASS sau khi GitHub Actions hoàn tất thành công. Catalog APK hiện tại không bị tái sinh bởi thay đổi CLI này; fingerprint và file dữ liệu hiện hành vẫn được giữ nguyên.
+
+
+## 10. Cập nhật multi-table assetdata SCINDEX — 10/12/2026
+
+Đã giải mã thành công cấu trúc multi-table của `data/assetdata.scindex`. Parser SCINDEX đơn-bảng cũ vẫn lưu lịch sử lỗi ở field `legacy_parser_error`; decoder mới `scripts/decode-multitable-scindex.py` xử lý đầy đủ file và ghi output mới, không thay binary gốc.
+
+Kết quả catalog đã xuất bản:
+- 31.679 value entries (16-byte opaque keys).
+- 4.223 value entries có source path.
+- 31.679 rows trên 4 bảng:
+  - `swf-texture`: 781.
+  - `swf`: 803.
+  - `movie-clip`: 26.675.
+  - `sound`: 3.420.
+- 26.675 movie-clip rows có record metadata được xử lý; mỗi row giữ FlatBuffer block offsets, payload offset/size và SHA-256.
+- `scindex-catalog/manifest.json`: 21 decoded, 0 failed, 45.069 parsed rows tổng hợp từ SCINDEX đơn-bảng + multi-table.
+- `coverage.json`: SCINDEX 21/21 decoded; binary index failed count sau fallback là 0. Overall status vẫn `partial`.
+- Binary gốc còn tại `binary-indexes/data__assetdata.scindex.bin`, SHA-256 `bd5e29bd26e5d1d356f686c7aaf958012660f49f695e14abc8e214f1d280ff9d`.
+
+Đã thêm `scripts/query-scindex-assets.py` để tra table/key/path/ExportName. `scripts/query-ids.py` và `scripts/query-assets.py` vẫn giữ độc lập. Các bài CI parser đã đạt; workflow query smoke test đang được bổ sung.
