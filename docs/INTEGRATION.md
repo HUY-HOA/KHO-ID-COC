@@ -31,7 +31,7 @@ Resolution algorithm:
 3. Read entities[] for that ID.
 4. Read each entity's asset_references[]; keep only status == "matched".
 5. Collect exact asset_keys[].
-6. Load chunks under chunks.assets, find exact asset_key.
+6. Load asset-key-index.json and use its exact asset_key entry to locate chunk_path and record_index; fetch only those asset chunk(s) and verify the asset_key at that record offset.
 7. If stored_in_repository == true, use storage_path and verify the downloaded file against sha256.
 8. If the reference contains container_reference and export_name, keep both values for the SC container loader.
 
@@ -99,6 +99,8 @@ The application should:
 - store cache by game-data version and asset key;
 - use an explicit fallback when a resource is unresolved or not stored;
 - avoid downloading a large 3D model or container repeatedly.
+
+The current catalog publishes asset-key-index.json with one location entry per asset record, so mobile clients do not need to scan all 10 asset chunks to resolve a short list of references.
 
 The archive is currently a static JSON/file repository, not a deployed REST API. Do not assume that an API endpoint or Cloudflare R2 bucket already exists.
 
