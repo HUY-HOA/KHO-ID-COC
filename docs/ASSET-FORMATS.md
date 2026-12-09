@@ -14,6 +14,8 @@ This guide classifies the file formats found by the APK inventory. Extension alo
 | SCINDEX | Binary index | Structured references and index metadata | Pinned compatible SCINDEX decoder |
 | OGG / MP3 | Audio | Music, sound effects or voice | Android media playback |
 | MP4 / WEBM | Video | Video or in-game promotional/upgrade clip | Android video playback |
+| TTF / OTF / FNT | Font | Game UI fonts and bitmap font atlases | Font rendering/atlas parser; retain original metadata |
+| SHADER | Shader | GPU shader source used by the game renderer | Preserve as source; compile only in a compatible engine |
 | SPE / SPG / ZFLEX / BIN | Runtime/effect/data | Game runtime or effect payload | Keep as opaque data unless format is understood |
 | XML / SHADER / TTF / OTF | App support | UI, shader or font resources | Use only in the compatible runtime/context |
 
@@ -40,3 +42,10 @@ Files such as SPE, SPG, ZFLEX, SCINDEX and proprietary container payloads should
 ## Integrity
 
 For every stored payload, use the generated manifest's byte size and SHA-256. The catalog validator checks file presence and size, and can recompute SHA-256. Never edit or transcode source payloads in-place; store previews or converted runtime copies under separate generated paths with links back to the original source record.
+
+
+## Support resources and fingerprint
+
+The support-assets directory holds 24 font resources, 92 shader files and the exact fingerprint.json extracted from the APK. The fingerprint confirms the embedded game-data version and the game's file inventory; it is not itself an asset ID map. Its version and SHA-1 are summarized in fingerprint-summary.json and validated against the original extracted JSON.
+
+Fonts and shaders are supporting resources, not standalone images or 3D geometry. Do not map them to a building or troop artwork field merely because they are stored beside the visual catalog.
