@@ -6,7 +6,7 @@
   },
   "matching_policy": [
     "Exact normalized assetFilename/path matches.",
-    "Exact paired export references (for example IconExportName paired with IconSWF).",
+    "Exact paired export references (for example IconExportName paired with IconSWF). Container file references inherit across continuation level rows until the next named entity or GlobalID boundary in the same source table.",
     "Exact basename matches for export names and visual reference fields.",
     "No substring, fuzzy, community, or guessed ID matching is used."
   ],
