@@ -7,6 +7,8 @@
   "asset_records": 9091,
   "asset_records_present_in_apk": 3788,
   "asset_records_stored_in_repository": 3788,
+  "asset_key_index_path": "asset-key-index.json",
+  "asset_key_index_record_count": 9091,
   "apk_only_asset_records": 2576,
   "apk_only_visual_asset_records": 893,
   "apk_only_media_asset_records": 1683,
@@ -291,6 +293,8 @@
     "All relations retain source table and row provenance.",
     "Container exports are recorded separately from the container file path.",
     "All assets.scdb metadata entries whose exact assetFilename exists as a standalone file in the APK are extracted into 2D-assets, 3D-assets or registry-assets; availability is not fabricated.",
+    "Audio/video attachments and direct media are indexed separately from visual assets.",
+    "asset-key-index.json locates each exact asset_key in its chunk without downloading all asset chunks.",
     "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
     "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
     "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package."
