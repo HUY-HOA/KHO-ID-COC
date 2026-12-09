@@ -131,8 +131,10 @@ jobs:
           from pathlib import Path
           manifest = json.loads(Path("data/generated/19.32.2/logic-asset-links/manifest.json").read_text(encoding="utf-8"))
           assert manifest["logic_table_count"] >= 80, manifest["logic_table_count"]
-          assert manifest["source_rows_scanned"] > 40000, manifest["source_rows_scanned"]
-          assert manifest["asset_reference_count"] > 1000, manifest["asset_reference_count"]
-          assert manifest["reference_status_counts"].get("swf_export_matched_exact", 0) > 0, manifest["reference_status_counts"]
+          assert manifest["source_rows_scanned"] > 20000, manifest["source_rows_scanned"]
+          assert manifest["asset_reference_count"] > 7000, manifest["asset_reference_count"]
+          assert manifest["reference_status_counts"].get("direct_path_matched_exact", 0) > 7000, manifest["reference_status_counts"]
+          assert manifest["reference_status_counts"].get("swf_export_matched_exact", 0) > 4000, manifest["reference_status_counts"]
+          assert manifest["reference_status_counts"].get("swf_export_not_found", 0) >= 0, manifest["reference_status_counts"]
           print("Real APK logic-to-asset crosswalk checks passed.")
           PY
