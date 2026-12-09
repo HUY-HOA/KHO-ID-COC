@@ -44,6 +44,14 @@ Files such as SPE, SPG, ZFLEX, SCINDEX and proprietary container payloads should
 For every stored payload, use the generated manifest's byte size and SHA-256. The catalog validator checks file presence and size, and can recompute SHA-256. Never edit or transcode source payloads in-place; store previews or converted runtime copies under separate generated paths with links back to the original source record.
 
 
+## Structured and packaged resources
+
+The apk-resource-assets directory preserves 1,093 selected APK files: Flutter UI resources, Android res/ files, raw game logic and CSV sources, localization, asset dependency metadata, graphics-device configuration and selected support files. The manifest retains each original APK path, archive member, byte count, SHA-256 and category.
+
+The bundle includes JSON, XML, CSV, SCINDEX, Flutter AssetManifest files and other resource formats. The CSV/logic files are raw source copies; decoded tables and ID indexes remain in their dedicated catalog directories. Do not import Flutter login UI/configuration or generic Android resources as Clash game artwork.
+
+Authentication/service configuration, telemetry bridge scripts, platform binaries and unknown opaque files without a validated purpose are excluded from the public resource bundle.
+
 ## Support resources and fingerprint
 
 The support-assets directory holds 24 font resources, 92 shader files and the exact fingerprint.json extracted from the APK. The fingerprint confirms the embedded game-data version and the game's file inventory; it is not itself an asset ID map. Its version and SHA-1 are summarized in fingerprint-summary.json and validated against the original extracted JSON.
