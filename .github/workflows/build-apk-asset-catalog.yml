@@ -150,6 +150,13 @@ jobs:
               echo "SCINDEX independent decode summary: $decoded_count decoded, $failed_count failed."
               cat .work/scindex-input/inputs-manifest.json
               node scripts/merge-scindex.mjs .work/scindex-input .work/apk-generated .work/scindex-decode.log
+              # assetdata.scindex uses the multi-table layout; decode it with the
+              # dedicated parser while preserving the original binary and legacy error history.
+              version_root="$(find .work/apk-generated -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
+              if [ -f "$version_root/binary-indexes/data__assetdata.scindex.bin" ]; then
+                python3 scripts/decode-multitable-scindex.py \
+                  "$version_root/binary-indexes/data__assetdata.scindex.bin" "$version_root"
+              fi
             fi
           else
             echo "The APK has no directly extractable csv/ and logic/ folders; publishing its complete APK asset path index instead."
