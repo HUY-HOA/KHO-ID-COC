@@ -51,26 +51,33 @@ physical_by_path = {}
 for manifest_path, category in [
     (ROOT / "2d-assets" / "manifest.json", "2d"),
     (ROOT / "3d-assets" / "manifest.json", "3d"),
+    (ROOT / "registry-assets" / "manifest.json", "registry"),
 ]:
     if not manifest_path.is_file():
         continue
     manifest = read_json(manifest_path)
-    for item in manifest.get("assets", []):
-        source_path = norm_path(item.get("asset_path") or item.get("stored_path"))
+    items = manifest.get("assets", []) if category == "2d" else (
+        manifest.get("assets", []) if category == "3d" else manifest.get("files", [])
+    )
+    for item in items:
+        source_name = item.get("asset_filename") or item.get("asset_path") or item.get("stored_path")
+        source_path = norm_path(source_name)
         if not source_path:
             continue
         if category == "2d":
             storage_path = "2d-assets/files/" + item["stored_path"]
-        else:
+        elif category == "3d":
             storage_path = "3d-assets/" + item["stored_path"]
+        else:
+            storage_path = item["stored_path"]
         rec = {
-            "asset_path": item.get("asset_path"),
+            "asset_path": item.get("asset_path") or item.get("asset_filename"),
             "source_archive_path": item.get("archive_path"),
             "extension": item.get("extension"),
             "size_bytes": item.get("size_bytes"),
             "sha256": item.get("sha256"),
             "crc32": item.get("crc32"),
-            "category": category,
+            "category": item.get("category") or category,
             "stored_path": storage_path,
             "stored_in_repository": (ROOT / storage_path).is_file(),
         }
@@ -507,7 +514,8 @@ write_json(OUT / "manifest.json", {
     "notes": [
         "All relations retain source table and row provenance.",
         "Container exports are recorded separately from the container file path.",
-        "Asset metadata may describe content that is not embedded as a standalone file in this APK; availability is not fabricated.",
+        "All assets.scdb metadata entries whose exact assetFilename exists as a standalone file in the APK are extracted into 2D-assets, 3D-assets or registry-assets; availability is not fabricated.",
+        "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
         "The map indexes the decoded logic tables and assets.scdb metadata present in this APK-derived package."
     ],
 })
