@@ -15,7 +15,9 @@ Kho lưu trữ ID Clash of Clans theo phiên bản, lấy từ gói dữ liệu 
 - `data/generated/<game-version>/all-id-records/manifest.json`: danh mục bản ghi ID chia nhỏ theo bảng.
 - `data/generated/<game-version>/id-index/manifest.json`: chỉ mục GlobalID/TID/tên/tham chiếu chia nhỏ theo bảng.
 - `data/generated/<game-version>/binary-indexes/`: SCINDEX/SCDB đã giải nén nhưng chưa phân tích.
-- `data/generated/<game-version>/scindex-catalog/`: dữ liệu hàng và GlobalID trích từ SCINDEX khi parser đọc thành công.
+- `data/generated/<game-version>/scindex-catalog/`: dữ liệu hàng và GlobalID trích từ SCINDEX.
+- `data/generated/<game-version>/assets-scdb/`: các bảng SQLite lấy từ `assets.scdb` và chỉ mục tham chiếu.
+- `data/generated/<game-version>/global-id-index/`: GlobalID đã gộp trùng, liên kết tới mọi bảng/dòng CSV, SCINDEX và SQLite.
 - `coverage.json` và `source-manifest.json`: độ bao phủ, phiên bản game, dấu vân tay, hash đầu vào và phần còn thiếu.
 
 ## Nguồn đầu vào hiện tại

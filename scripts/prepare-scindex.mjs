@@ -1,4 +1,3 @@
-
 import { readFile, readdir, mkdir, writeFile, stat } from 'node:fs/promises';
 import { join, relative, dirname, basename, sep } from 'node:path';
 import process from 'node:process';
@@ -91,6 +90,31 @@ for (const file of scindexFiles) {
     });
   }
 }
+
+let assetsScdb = null;
+const dbFile = files.find(file => basename(file).toLowerCase() === 'assets.scdb');
+if (dbFile) {
+  const sourceFile = relative(dataRoot, dbFile).split(sep).join('/');
+  try {
+    const decodedDb = await decompress(await readFile(dbFile));
+    const target = join(outputRoot, 'assets.scdb');
+    await writeFile(target, decodedDb);
+    assetsScdb = {
+      source_file: sourceFile,
+      output_file: 'assets.scdb',
+      decoded_bytes: decodedDb.length,
+      signature: decodedDb.subarray(0, 16).toString('ascii'),
+      status: 'prepared'
+    };
+  } catch (error) {
+    assetsScdb = {
+      source_file: sourceFile,
+      status: 'failed',
+      error: String(error?.message || error)
+    };
+  }
+}
+
 await writeFile(
   join(outputRoot, 'inputs-manifest.json'),
   JSON.stringify({
@@ -99,6 +123,7 @@ await writeFile(
     scindex_file_count: scindexFiles.length,
     prepared_count: items.filter(x => x.status === 'prepared').length,
     failed_count: items.filter(x => x.status === 'failed').length,
+    assets_scdb: assetsScdb,
     items
   }, null, 2) + '\n'
 );
@@ -106,5 +131,6 @@ console.log(JSON.stringify({
   scindex_file_count: scindexFiles.length,
   prepared_count: items.filter(x => x.status === 'prepared').length,
   failed_count: items.filter(x => x.status === 'failed').length,
+  assets_scdb: assetsScdb,
   output: outputRoot
 }, null, 2));

@@ -38,7 +38,7 @@ let failedCount = 0;
 let parsedRows = 0;
 let scindexGlobalIdCount = 0;
 let rowsWithoutGlobalId = 0;
-let scindexGlobalIdDistinct = new Set();
+const scindexGlobalIdDistinct = new Set();
 
 function addGlobalId(value, reference) {
   const id = String(value ?? '').trim();
@@ -184,6 +184,38 @@ try {
   outcomes.push({ source_file: 'CSV GlobalID merge', status: 'failed', error: String(error?.message || error) });
 }
 
+let scdbGlobalIdReferences = 0;
+let scdbDistinctGlobalIds = 0;
+let scdbIdentifierEntries = 0;
+let scdbStatus = 'missing';
+try {
+  const scdbManifest = await readJson(join(versionRoot, 'assets-scdb', 'manifest.json'));
+  scdbStatus = scdbManifest.status;
+  scdbDistinctGlobalIds = scdbManifest.distinct_global_id_count ?? 0;
+  scdbIdentifierEntries = scdbManifest.identifier_entry_count ?? 0;
+  const scdbIndex = await readJson(join(versionRoot, 'assets-scdb', 'id-index', 'manifest.json'));
+  for (const table of scdbIndex.tables ?? []) {
+    for (const chunkInfo of table.chunks ?? []) {
+      const chunk = await readJson(join(versionRoot, chunkInfo.path));
+      for (const entry of chunk.entries ?? []) {
+        if (!Array.isArray(entry) || !['globalid','id','gid','assetid','objectid','resourceid','fileid'].includes(String(entry[1]).toLowerCase())) continue;
+        if (entry[0] === undefined || entry[0] === null || entry[0] === '') continue;
+        scdbGlobalIdReferences++;
+        addGlobalId(entry[0], {
+          source_type: 'assets.scdb',
+          source_file: 'assets.scdb',
+          table: table.table,
+          row_index: entry[2],
+          name: entry[3] ?? null,
+          text_id: entry[4] ?? null
+        });
+      }
+    }
+  }
+} catch (error) {
+  outcomes.push({ source_file: 'assets.scdb', status: 'not_decoded', error: String(error?.message || error) });
+}
+
 const unifiedIds = Array.from(globalIdMap.values())
   .map(record => ({ global_id: record.global_id, references: record.references }))
   .sort((a, b) => a.global_id.localeCompare(b.global_id, undefined, { numeric: true }));
@@ -199,12 +231,16 @@ for (let offset = 0; offset < unifiedIds.length; offset += ID_CHUNK_SIZE) {
 const unifiedReferenceCount = unifiedIds.reduce((sum, item) => sum + item.references.length, 0);
 await writeJson(join(versionRoot, 'global-id-index', 'manifest.json'), {
   game_version: version,
-  description: 'Deduplicated GlobalID index. Each ID points to every matching source table/row from CSV and decoded SCINDEX. TID, internal names, file refs and other string keys remain in id-index/.',
+  description: 'Deduplicated GlobalID index. Each ID points to every matching source table/row from CSV, decoded SCINDEX, and assets.scdb. TID, internal names, file refs and other string keys remain in id-index/.',
   unique_global_id_count: unifiedIds.length,
   reference_count: unifiedReferenceCount,
   csv_global_id_reference_count: csvGlobalIdReferences,
   scindex_global_id_reference_count: scindexGlobalIdCount,
   scindex_distinct_global_id_count: scindexGlobalIdDistinct.size,
+  assets_scdb_global_id_reference_count: scdbGlobalIdReferences,
+  assets_scdb_distinct_global_id_count: scdbDistinctGlobalIds,
+  assets_scdb_identifier_entry_count: scdbIdentifierEntries,
+  assets_scdb_status: scdbStatus,
   chunk_size: ID_CHUNK_SIZE,
   chunks: Array.from({ length: Math.ceil(unifiedIds.length / ID_CHUNK_SIZE) }, (_, i) => ({
     path: 'global-id-index/part-' + String(i + 1).padStart(4, '0') + '.json',
@@ -253,10 +289,18 @@ for (const binary of binaryManifest.indexes ?? []) {
     binary.status = 'failed';
     binary.error = outcome.error ?? outcome.parser_status;
   }
+  if (binary.source_file === 'assets.scdb' && scdbStatus === 'decoded') {
+    binary.status = 'decoded_sqlite';
+    binary.parsed_output = 'assets-scdb/';
+  } else if (binary.source_file === 'assets.scdb' && scdbStatus !== 'decoded') {
+    binary.status = 'preserved_unparsed';
+  }
 }
 await writeJson(binaryPath, binaryManifest);
+
 const unparsedBinaries = (binaryManifest.indexes ?? []).filter(x => x.status === 'preserved_unparsed');
 const failedBinaries = (binaryManifest.indexes ?? []).filter(x => x.status === 'failed');
+const decodedBinaries = (binaryManifest.indexes ?? []).filter(x => x.status === 'decoded' || x.status === 'decoded_sqlite');
 const coveragePath = join(versionRoot, 'coverage.json');
 const coverage = await readJson(coveragePath);
 coverage.scindex_source_file_count = inputManifest.scindex_file_count;
@@ -268,17 +312,20 @@ coverage.scindex_global_id_entry_count = scindexGlobalIdCount;
 coverage.scindex_distinct_global_id_count = scindexGlobalIdDistinct.size;
 coverage.scindex_rows_without_global_id = rowsWithoutGlobalId;
 coverage.csv_global_id_reference_count = csvGlobalIdReferences;
+coverage.assets_scdb_status = scdbStatus;
+coverage.assets_scdb_global_id_reference_count = scdbGlobalIdReferences;
+coverage.assets_scdb_identifier_entry_count = scdbIdentifierEntries;
 coverage.global_id_unique_count = unifiedIds.length;
 coverage.global_id_reference_count = unifiedReferenceCount;
-coverage.binary_index_decoded_count = decodedCount;
+coverage.binary_index_decoded_count = decodedBinaries.length;
 coverage.binary_index_failed_count = failedBinaries.length;
 coverage.binary_index_unparsed_count = unparsedBinaries.length;
 coverage.binary_index_unparsed_sources = unparsedBinaries.map(x => x.source_file);
 coverage.binary_index_failed_sources = failedBinaries.map(x => x.source_file);
-coverage.status = (coverage.failed_csv_file_count === 0 && failedCount === 0)
+coverage.status = (coverage.failed_csv_file_count === 0 && failedCount === 0 && scdbStatus === 'decoded')
   ? (unparsedBinaries.length === 0 && failedBinaries.length === 0
-      ? 'csv_and_scindex_decoded'
-      : 'csv_and_scindex_decoded_with_unparsed_binary')
+      ? 'csv_scindex_and_scdb_decoded'
+      : 'csv_scindex_and_scdb_decoded_with_unparsed_binary')
   : 'partial';
 await writeJson(coveragePath, coverage);
 
@@ -292,6 +339,8 @@ console.log(JSON.stringify({
   scindex_global_id_entries: scindexGlobalIdCount,
   scindex_distinct_global_ids: scindexGlobalIdDistinct.size,
   csv_global_id_references: csvGlobalIdReferences,
+  assets_scdb_global_id_references: scdbGlobalIdReferences,
+  assets_scdb_status: scdbStatus,
   unique_global_ids: unifiedIds.length,
   total_global_id_references: unifiedReferenceCount,
   binary_index_unparsed_count: unparsedBinaries.length,

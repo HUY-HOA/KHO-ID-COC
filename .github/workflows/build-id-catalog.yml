@@ -50,6 +50,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Extract APK assets.scdb SQLite database
+        run: python3 scripts/extract-assets-scdb.py .work/scindex-input/assets.scdb data/generated
+
       - name: Check out pinned SCINDEX decoder
         shell: bash
         run: |
