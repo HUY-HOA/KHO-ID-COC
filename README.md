@@ -182,3 +182,26 @@ python3 scripts/query-scindex-assets.py --search cannon --limit 100
 ```
 
 Khóa 16-byte vẫn được gọi là `opaque_128_bit_key`; không tự đổi tên thành GlobalID/UUID. `payload_offset`, block offsets và SHA-256 trỏ ngược về binary gốc để kiểm tra/tái trích xuất. Tổng SCINDEX hiện 21/21 decoded, nhưng coverage toàn catalog vẫn `partial` do asset references unresolved và các gap khác.
+
+
+## Exact assetdata → SWF → assets.scdb → stored binary crosswalk
+
+The published `data/generated/19.32.2/assetdata-links/` adds an exact-key crosswalk for all 31,679 records from the multi-table `assetdata.scindex`. It connects movie-clip ExportName → `swf_value_index` → SWF path → `assets.scdb` UUID → the existing asset-map storage record.
+
+Verified against APK build 19.32.4 / game-data fingerprint 19.32.2:
+- SWF bundles: 803/803 exact path-to-`assets.scdb` UUID joins; 341 source binaries stored in this repository, 462 referenced in metadata but not present in the supplied APK.
+- Movie clips: 26,675/26,675 exact export-to-SWF-bundle joins. 17,872 exports point to a stored SWF binary; 8,803 exports depend on a bundle binary absent from this APK snapshot.
+- Sound: 1,681/3,420 entries match exact `apk-path:<path>` asset-map keys and have stored files; 1,739 paths have no asset-map record in this APK snapshot.
+- SWF texture: 781 records remain opaque-key/payload references; no exact UUID/path join has been established yet.
+
+Lookup examples:
+```bash
+python3 scripts/query-assetdata-links.py --summary
+python3 scripts/query-assetdata-links.py --export-name april25_event_building
+python3 scripts/query-assetdata-links.py --swf-path sc/april25.sc
+python3 scripts/query-assetdata-links.py --uuid 4b18244b-d09a-61d0-30ce-2e6cf4f180b2
+python3 scripts/query-assetdata-links.py --storage-path attachment-assets/files/sc/april25.sc
+python3 scripts/query-assetdata-links.py --path sfx/10_anni_cake_01.ogg
+```
+
+This is a container/export/resource crosswalk, not yet a GlobalID-to-artwork or level/Base validation map. Missing bundle/audio binaries remain explicitly unavailable; no replacement file or fuzzy mapping is generated.
