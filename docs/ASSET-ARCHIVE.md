@@ -113,3 +113,21 @@ python3 scripts/query-ids.py --list-fields
 ```
 
 Kết quả giữ source table, field, row index, raw source row và localization rows nếu có. Dùng `--table logic/buildings` để giới hạn một bảng; `--no-rows` để chỉ lấy index metadata; `--limit 100` để giới hạn kết quả hiển thị. Exact match là mặc định; `--text` là tìm chuỗi con riêng cho localization. Lệnh này không thay đổi catalog và không dùng dữ liệu cộng đồng.
+
+
+## Multi-table assetdata và ánh xạ SC export
+
+`data/assetdata.scindex` đã được parse thành bốn bảng. Đây là nguồn quan trọng để nối resource UUID/key với SWF bundle, movie clip export và sound/texture metadata, nhưng 16-byte keys vẫn được giữ opaque cho tới khi đối chiếu được với nguồn khác bằng bằng chứng chính xác.
+
+Bản ghi hiện có: 781 `swf-texture`, 803 `swf`, 26.675 `movie-clip`, 3.420 `sound`; tổng 31.679. Path table chứa 4.223 giá trị đường dẫn. Movie-clip record lưu `swf_value_index`, `swf_path` và `export_name` nếu FlatBuffer fields đã được xác định. Payload gốc được giữ nguyên trong binary, từng row/block có offset/size/hash.
+
+Tra cứu bằng `scripts/query-scindex-assets.py`:
+```bash
+python3 scripts/query-scindex-assets.py --table-list
+python3 scripts/query-scindex-assets.py --table swf
+python3 scripts/query-scindex-assets.py --path sc/buildings.sc
+python3 scripts/query-scindex-assets.py --export-name cannon_level_1
+python3 scripts/query-scindex-assets.py --search cannon
+```
+
+Chỉ dùng kết quả này để xác định đúng asset path, bundle và ExportName. Việc có ExportName không đồng nghĩa asset đã được export/giải mã thành ảnh hoặc mô hình render-ready; vẫn cần kiểm tra file nguồn, dependency và mapping entity/level/Base.
