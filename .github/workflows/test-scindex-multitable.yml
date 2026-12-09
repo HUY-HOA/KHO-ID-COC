@@ -30,11 +30,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile decoder
-        run: python3 -m py_compile scripts/decode-multitable-scindex.py
+      - name: Compile decoder and query utility
+        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py
 
-      - name: Run synthetic parser tests
+      - name: Run parser tests
         run: python3 tests/test-decode-multitable-scindex.py -v
+
+      - name: Run query tests
+        run: python3 tests/test-query-scindex-assets.py -v
 
       - name: Decode the preserved APK assetdata binary
         run: |
