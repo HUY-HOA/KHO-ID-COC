@@ -1,0 +1,17 @@
+{
+	"root":{
+		"uuid":"19e187ec-020a-1320-664c-b24402a0145b",
+		"comps":[{"_t":"Canvas","_v":2,"resource_mc":" | 49e9c85e-4259-4536-85be-d90817c56e08","code_class":"CreatorCodeButtonSchema","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","properties":{"check_mark":"_clip/check_mark"}}],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"a86527b2-94d6-9e3e-302a-92db92204d4d",
+				"comps":[{"_t":"MovieClip","auto_play":true}],
+				"children":[
+					{"name":"check_mark","uuid":"7d5465be-017b-1b71-3012-fe40fa84b7b6","comps":[{"_t":"MovieClip","auto_play":true}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

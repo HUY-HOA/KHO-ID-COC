@@ -1,0 +1,62 @@
+{
+	"root":{
+		"uuid":"e9c1884d-4a52-8c77-88db-ddd0b3b4a780",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"HeroesJourneyBackgroundSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[800,600],"p":[0,0]},
+				"properties":{"background_scroll_area":"container/background_scroll_area","scroll_scale":0.33,"reference_width":1,"loop_width":2}
+			}
+		],
+		"children":[
+			{
+				"name":"container",
+				"uuid":"2e2b96a3-a4cf-d7d9-558b-08554fc18609",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_transform":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				],
+				"children":[
+					{
+						"name":"background_scroll_area",
+						"uuid":"5fa875ea-c8e0-5405-02d9-1bc44cf988ec",
+						"comps":[
+							{
+								"_t":"ScrollArea",
+								"_v":1,
+								"horizontal":true,
+								"pan":true,
+								"mask":true,
+								"use_cullable":true,
+								"alignment":12,
+								"pan_damp":0.5,
+								"pinch_damp":0.8,
+								"control_transform":true
+							},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+						],
+						"children":[
+							{
+								"name":"background_clip",
+								"uuid":"094e432b-e02a-9a27-cd5b-49161258a4f0",
+								"comps":[
+									{"_t":"MovieClip","resource_mc":" | 49e9c85e-7ce4-42be-ab95-0c6a23718bde","auto_play":true,"control_transform":true},
+									{"_t":"Alignment","x":{"mode":2,"offset_max":1650},"y":{"mode":3,"anchor_max":1,"pivot":1}},
+									{"_t":"AspectRatio"}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

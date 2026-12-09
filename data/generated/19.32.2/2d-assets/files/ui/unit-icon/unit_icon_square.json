@@ -1,0 +1,44 @@
+{
+	"root":{
+		"uuid":"880e5f3d-6f36-1d03-897b-b0413af2fb14",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":" | 49e9c85e-5633-4b0c-ba4f-7b4e5035f0b0",
+				"code_class":"UnitIconSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"transform":{"translate":{"x":48,"y":52},"scale":{"x":1,"y":1}},
+				"control_local_bounds":true,
+				"properties":{"unit_count":"_clip/count","unit_icon":"_clip/icon","unit_level":"_clip/level","unit_level_badge":"_clip/lvlbadge","bg_default":"_clip/bg","bg_super_troop":"_clip/bg3","bg_spell":"_clip/bg_spell","bg_temp_troop":"_clip/bg2"}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"1ee2c76b-47ee-5321-051f-30fd0cf1197a",
+				"comps":[
+					{"_t":"MovieClip"},
+					{"_t":"Constraint","rules":[{"_t":"EdgeAlignment","anchor":0.492},{"_t":"EdgeAlignment","edge":2,"anchor":0.498}]}
+				],
+				"children":[
+					{"name":"bg_opaque","uuid":"a0f2d450-477f-16dd-4ecb-06d722286363","comps":[{"_t":"MovieClip"}]},
+					{"name":"bg","uuid":"0d2ef454-4e74-1502-2589-c43bfaba3e9a","comps":[{"_t":"MovieClip"}]},
+					{"name":"bg2","uuid":"d194cfde-9636-1bc9-87bc-fd20bf16b935","comps":[{"_t":"MovieClip"}]},
+					{"name":"bg_spell","uuid":"50edb5fd-5738-4c10-0877-2ff720a83c0e","comps":[{"_t":"MovieClip"}]},
+					{"name":"bg3","uuid":"54e7d579-b71e-428d-7ca6-984695e51daa","comps":[{"_t":"MovieClip"}]},
+					{"name":"icon_super","uuid":"0b691d5e-0719-9c84-c391-bcf4d42c3d73","comps":[{"_t":"TextField","_v":1,"hidden":true}]},
+					{"name":"count","uuid":"508248c4-7ab9-cd07-f3ef-6c119609d7d0","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"info_button","uuid":"89ca69f7-41ba-4db2-cd52-2fbfd4d66964","comps":[{"_t":"MovieClip","hidden":true}]},
+					{"name":"level","uuid":"5af5416b-8c21-8293-0bc8-cf699a4988c0","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"lvlbadge","uuid":"c0389137-5184-5df9-b676-b567a90bad29","comps":[{"_t":"MovieClip"}]},
+					{"name":"icon","uuid":"d013b9ea-e166-cd1e-889b-8405a69a5aa0","comps":[{"_t":"MovieClip"}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

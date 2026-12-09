@@ -1,0 +1,35 @@
+{
+	"root":{
+		"uuid":"96a78782-c62b-9051-b41b-723221421384",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":"sc/ui/bm_item_divider_filter | 49e9c85e-ef9f-43b2-bac1-d23a498d99c7",
+				"code_class":"BuilderMenuSeparator",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"local_bounds":{"s":[449,80],"p":[0,0]},
+				"properties":{"text":"_clip/text"}
+			},
+			{"_t":"Alignment","x":{"mode":2,"offset_max":449},"y":{"mode":2,"offset_max":31}}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"46e47279-7272-1604-508e-1605763e2c19",
+				"comps":[
+					{"_t":"MovieClip","auto_play":true,"control_transform":true},
+					{"_t":"AspectRatio","match_mode":1},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1,"pivot":0.5},"y":{"mode":2,"offset_max":30.051182}}
+				],
+				"children":[
+					{"name":"text","uuid":"bc1f5f12-1ecd-40a7-a8a0-041d8ba048c6","comps":[{"_t":"TextField","_v":1,"text":"TID_BM2_FILTERED"}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

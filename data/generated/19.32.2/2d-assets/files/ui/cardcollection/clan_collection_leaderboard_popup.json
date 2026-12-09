@@ -1,0 +1,51 @@
+{
+	"root":{
+		"uuid":"b651bc2d-6056-4560-b3a0-0666b9546311",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":"sc/event_card_collection/clan_collection_leaderboard_popup | 49e9c85e-c7a8-4172-b8e0-bc63b15e72a5",
+				"code_class":"ClanCollectionLeaderboardPopupSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"properties":{"close_button":"_clip/close_button","title":"_clip/TID_CLAN_LEADERBOARD","collection_title":"_clip/collection_title","content_area":"_clip/content_area","empty_message":"empty_message","empty_message_padding":24,"row_spacing":0}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"454f033b-bc63-4b21-acb6-c96e2a52df37",
+				"comps":[{"_t":"MovieClip"}],
+				"children":[
+					{
+						"name":"close_button",
+						"uuid":"8b9e4567-5a38-4b00-9e7d-dcc3154385a8",
+						"comps":[{"_t":"Button","_v":1,"code_class":"MagicSchemaButton","resize_method":1,"aspect_ratio_limit":{},"on_click":{}}]
+					},
+					{"name":"TID_CLAN_LEADERBOARD","uuid":"648709bf-9af6-4d25-82d4-c620d59d9a6c","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"collection_title","uuid":"a461d585-c0dc-4ae8-88d8-1aa7ddcb3da3","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"content_area","uuid":"d511d7dd-0df2-4e8a-8e29-10121c0caf25","comps":[{"_t":"TextField","_v":1}]}
+				]
+			},
+			{
+				"name":"empty_message",
+				"uuid":"905d455a-eb08-40b1-b4ae-9fb404d7b1d6",
+				"comps":[
+					{
+						"_t":"TextField",
+						"_v":1,
+						"hidden":true,
+						"control_local_bounds":true,
+						"local_bounds":{"s":[600,200]},
+						"properties":{"font":"Supercell-Magic","font_size":22,"outline":false,"text_color":-12629414,"multi_line":true,"auto_adjust":true,"h_align":2,"v_align":1}
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

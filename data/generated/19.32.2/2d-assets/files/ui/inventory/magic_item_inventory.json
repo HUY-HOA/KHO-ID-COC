@@ -1,0 +1,49 @@
+{
+	"root":{
+		"uuid":"84fbc73e-1967-43b3-8971-a68b17acacb5",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":" | 49e9c85e-1aba-4e65-ac31-aba72d6441b1",
+				"code_class":"MagicItemInventorySchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"properties":{"content_area":"_clip/content_area","item_scroll":"item_scroll","last_row_bottom_padding":12}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"e90903e9-3801-472c-a2e3-a75b2968cf06",
+				"comps":[{"_t":"MovieClip"}],
+				"children":[
+					{"name":"content_area","uuid":"a4ef0188-140e-4102-8d90-a94093c7c27e","comps":[{"_t":"TextField","_v":1}]}
+				]
+			},
+			{
+				"name":"item_scroll",
+				"uuid":"b79c67c1-4912-4432-aaea-cf97f2048f0c",
+				"comps":[
+					{
+						"_t":"MagicScrollArea",
+						"code_class":"MagicSchemaScrollArea",
+						"size":{},
+						"vertical":true,
+						"pan":true,
+						"mask":true,
+						"update":true,
+						"pan_damp":0.5,
+						"pinch_damp":0.8,
+						"init_capacity":8,
+						"control_transform":true
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

@@ -1,0 +1,28 @@
+{
+	"root":{
+		"uuid":"a24c778f-5563-d2ba-eb0c-583e0bba08da",
+		"comps":[{"_t":"Canvas","_v":2,"resource_mc":" | 49e9c85e-97a1-4e23-bd41-33644dbfac92","resize_method":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000"}],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"d16e3004-04fb-9f35-bc1e-762723aef809",
+				"comps":[{"_t":"MovieClip"}],
+				"children":[
+					{
+						"name":"icon",
+						"uuid":"4e1c39cd-4663-847b-60be-65782cd27f42",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{"name":"troop_icon","uuid":"bda5fe9b-4e23-d387-6ad7-5bfebf0d967c","comps":[{"_t":"TextField","_v":1}]}
+						]
+					},
+					{"name":"amount","uuid":"77085752-c092-5542-f7c4-50d876a38f7a","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"lvlbadge","uuid":"5c31785e-dffc-17f5-9f4d-129d0279a308","comps":[{"_t":"MovieClip"}]},
+					{"name":"level","uuid":"2b3a712f-d13d-935f-1238-4552c21f94ff","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"button_info","uuid":"92b1c55d-fff5-010a-668f-028ea0860a7d","comps":[{"_t":"MovieClip"}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

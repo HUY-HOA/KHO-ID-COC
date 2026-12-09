@@ -1,0 +1,60 @@
+{
+	"root":{
+		"uuid":"3de81c8d-fa0b-4988-7ffe-809387d0e189",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[30,31],"p":[0,0]}
+			},
+			{"_t":"Alignment","x":{"mode":2,"offset_max":30},"y":{"mode":2,"offset_max":31}},
+			{"_t":"TimelineManager","timelines":[{"name":"bg_selector","asset":"ui/ui_component_library/ui_component_timelines/badge_bg_timelines/tl_badge_bg_rarity | ea16ff43-1d6c-7700-1dea-e2345869a306"}]}
+		],
+		"children":[
+			{
+				"name":"purple",
+				"uuid":"2ece4243-b777-c74c-9f8c-3d6299fc4b6d",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-5faa-43a3-a9cf-3e69b4c9c6ec","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			},
+			{
+				"name":"yellow",
+				"uuid":"4d30c671-30b5-9416-24d6-6a222ec6ef16",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-304d-474a-8533-ae6827aa4983","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			},
+			{
+				"name":"blue",
+				"uuid":"bbeecb74-c817-1e82-9df8-c2ff6226de7c",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-76f6-400c-8464-6af930f2c3c0","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			},
+			{
+				"name":"bg_decor",
+				"uuid":"f19496ea-c256-4456-9be9-861bc35b282f",
+				"comps":[
+					{
+						"_t":"MovieClip",
+						"resource_mc":" | 49e9c85e-00fa-4e64-b1c9-63ffb026f616",
+						"auto_play":true,
+						"control_color_transform":true,
+						"color_transform":{"multiply":{"r":255,"g":255,"b":255,"a":55}}
+					},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1,"pivot":0.5},"y":{"mode":3,"anchor_max":1,"pivot":0.5}}
+				]
+			}
+		]
+	},
+	"version":3
+}

@@ -1,0 +1,39 @@
+{
+	"root":{
+		"uuid":"b906f02c-5379-9223-0688-6a17cdeadd7c",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":" | 49e9c85e-69fe-4605-8e8b-66de6359b97a",
+				"code_class":"HeroesJourneyPointsWidgetSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"transform":{"translate":{"y":-4},"scale":{"x":0.8,"y":0.8}},
+				"properties":{"points_text":"_clip/amount","badge_clip":"_clip"}
+			},
+			{"_t":"Alignment","x":{"mode":2,"offset_max":50,"pivot":0.5},"y":{"mode":2,"offset_max":50}}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"85ba2daa-cebb-5827-b72d-2a35b2e2a7a0",
+				"comps":[
+					{"_t":"MovieClip","control_transform":true,"transform":{"translate":{"x":-64,"y":10},"scale":{"x":1,"y":1}}},
+					{
+						"_t":"Alignment",
+						"x":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_max":55,"pivot":0.5},
+						"y":{"mode":2,"offset_min":40,"offset_max":30.1}
+					},
+					{"_t":"AspectRatio"}
+				],
+				"children":[
+					{"name":"amount","uuid":"bafbb2ab-c045-87e9-231d-5b31ec0f34f6","comps":[{"_t":"TextField","_v":1,"text":"999"}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

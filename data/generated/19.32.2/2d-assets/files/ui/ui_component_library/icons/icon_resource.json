@@ -1,0 +1,121 @@
+{
+	"root":{
+		"uuid":"2dcc8d82-4a79-5b9e-0212-6a70986460b9",
+		"comps":[
+			{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_transform":true},
+			{"_t":"Alignment","x":{"mode":2,"offset_max":70},"y":{"mode":2,"offset_max":70}},
+			{"_t":"TimelineManager","timelines":[{"name":"icon_selector","asset":"ui/ui_component_library/ui_component_timelines/icon_timelines/tl_icon_resource | ea16ff43-c188-a2f1-e11b-b93e6707f16c"}]}
+		],
+		"children":[
+			{
+				"name":"gold",
+				"uuid":"e8d57c0b-7191-93bf-e191-670b97508b67",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-a7a5-4c6e-bebf-863fb5f019f8","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"gem",
+				"uuid":"c249fa6c-a490-d515-659f-05c2d25915c2",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-0555-46c4-a6d3-8fb4a7d61004","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"elixir",
+				"uuid":"35c8e184-7db7-83a6-0861-495635260040",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-ab8a-404e-a0d7-6a78834c4b2a","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"elixir_dark",
+				"uuid":"c051cbaf-6fb3-0281-3586-7cf40f7751b9",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-60ee-4b74-8d99-386c103554dc","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"elixir_green",
+				"uuid":"993a31e1-1855-5cf8-dd5d-774c0ef2927a",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-a4c3-4d37-9f38-46ec195d10e7","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"elixir_builder",
+				"uuid":"ea9b218d-41ae-c67e-9e35-a340c863481b",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-4413-4845-99df-ea1b4e1e0335","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"builder_gold",
+				"uuid":"34225b39-82cd-01eb-4b15-0c07c5a7bc35",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-ca38-4291-9f54-875ee0ce86cc","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"league_medal",
+				"uuid":"93c36179-6174-49fa-2178-fcde4542ff7b",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-31a5-4919-ada5-eee5385a642e","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"sparky_stone",
+				"uuid":"3f15e83b-2031-930b-3834-7416ed53c64b",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-8567-4307-93a4-a9b39b0bed77","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"ore_glowy",
+				"uuid":"0389cce9-7d0b-1dde-8499-b76c552c2303",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-6e81-4e30-ae68-ee2794b088c0","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"ore_shiny",
+				"uuid":"2659d4af-7f88-cb9e-6ea6-927223d9cf48",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-cff8-4ab7-aeeb-65775a9a981a","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"ore_starry",
+				"uuid":"eedddc41-bb3d-4c40-ff32-575054a265df",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-16fb-470a-ac22-97fb95206493","auto_play":true,"hidden":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			}
+		]
+	},
+	"version":3
+}

@@ -1,0 +1,46 @@
+{
+	"root":{
+		"uuid":"ca9b298b-d3c3-58f3-9089-43732e5b658b",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":" | 49e9c85e-43c3-4748-aa24-1eae19a8b24b",
+				"code_class":"SchemaProgressBar",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"control_local_bounds":true,
+				"local_bounds":{"s":[300,20],"p":[0,0]},
+				"properties":{"fill_direction":0,"bg":"bg","fill":"fg"}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"1960479d-fd24-1364-1502-163c9d08f4b6",
+				"comps":[{"_t":"MovieClip","control_transform":true}],
+				"children":[
+					{"name":"amount","uuid":"aa58859b-5d13-0fa4-02e8-6c12664a2173","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"limit_warning","uuid":"a85c79c1-7923-d097-b540-74c80d159573","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"currencies","uuid":"21f68934-163a-ce1c-4844-a1c04e913770","comps":[{"_t":"MovieClip"}]},
+					{
+						"name":"bar",
+						"uuid":"a838b4bd-30b0-1faa-fd6b-7adb3aa005c8",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{"name":"bar_empty","uuid":"209d64b6-0022-5df9-246b-96afd3f4d497","comps":[{"_t":"MovieClip"}]},
+							{"name":"bb_elixir","uuid":"1c7a5018-cfb1-db29-9d8c-999c6665121e","comps":[{"_t":"MovieClip"}]},
+							{"name":"dark_elixir","uuid":"31443229-17ae-c80b-3ef4-b347b98ed575","comps":[{"_t":"MovieClip"}]},
+							{"name":"gold","uuid":"e3a55adc-1ebc-8f64-ca25-fd3ba2c14bb4","comps":[{"_t":"MovieClip"}]},
+							{"name":"elixir","uuid":"f2b1d540-252f-8aa3-2165-e7262e5b27e7","comps":[{"_t":"MovieClip"}]}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

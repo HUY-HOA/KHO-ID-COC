@@ -1,0 +1,25 @@
+{
+	"root":{
+		"uuid":"c3274b8e-2f7e-1450-1fda-2e3c9b816b7d",
+		"comps":[{"_t":"Canvas","_v":2,"resource_mc":" | 49e9c85e-468c-4945-b52c-dcb4592055de","code_class":"SeasonPassPurchaseRewardPopUpSchema","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","properties":{"text":"_clip/points_info_component/text"}}],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"297b27aa-ca84-5b9f-c613-c69ca7efe9ca",
+				"comps":[{"_t":"MovieClip","auto_play":true}],
+				"children":[
+					{
+						"name":"points_info_component",
+						"uuid":"83c31c04-857f-4d53-bc48-e471ed35783c",
+						"comps":[{"_t":"MovieClip","auto_play":true}],
+						"children":[
+							{"name":"logo","uuid":"35d235fe-9867-4572-b996-b508c9fe7038","comps":[{"_t":"MovieClip","auto_play":true}]},
+							{"name":"text","uuid":"68a4e85e-3060-53b2-d086-9f62c8c0e165","comps":[{"_t":"TextField","_v":1}]}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

@@ -1,0 +1,17 @@
+{
+	"root":{
+		"uuid":"0f5d74ff-d214-16c7-fb5e-2e9143fa3d94",
+		"comps":[{"_t":"Canvas","_v":2,"resource_mc":" | 49e9c85e-d210-4b58-a8ac-0a97442bb090","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true}],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"9f2222be-7265-9691-70b4-8f44d15439fb",
+				"comps":[{"_t":"MovieClip"}],
+				"children":[
+					{"name":"amount","uuid":"bfa16299-67c9-5fb6-fe1f-c1ab384e76d9","comps":[{"_t":"TextField","_v":1}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

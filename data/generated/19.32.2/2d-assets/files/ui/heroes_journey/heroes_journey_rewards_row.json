@@ -1,0 +1,20 @@
+{
+	"root":{
+		"uuid":"6404ea27-35e7-5eec-2e45-63345a00ac91",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"HeroesJourneyRewardRowSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[100,200],"p":[0,0]}
+			},
+			{"_t":"StackPanel","child_spacing":110,"fill_type":1,"perpendicular_alignment":1,"wrap_direction":2}
+		]
+	},
+	"version":3
+}

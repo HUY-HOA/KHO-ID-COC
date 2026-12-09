@@ -1,0 +1,32 @@
+{
+	"root":{
+		"uuid":"a6f3f16a-8721-8a51-3cd0-6764b2a021ae",
+		"comps":[{"_t":"Canvas","_v":2,"code_class":"Canvas","resize_method":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000"}],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"69302021-1a16-df37-d959-1c9d14e5367f",
+				"comps":[{"_t":"MovieClip","resource_mc":" | 49e9c85e-e5f3-4e25-907f-3879ed42d43b"}],
+				"children":[
+					{
+						"name":"score",
+						"uuid":"2b171208-58cb-5dd8-e646-ed927938defe",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{"name":"score_amount","uuid":"58b30456-9038-d14d-6062-34be37049052","comps":[{"_t":"TextField","_v":1}]}
+						]
+					},
+					{
+						"name":"league_icon",
+						"uuid":"77b615ff-f64e-4135-0584-f90c32193119",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{"name":"alliance_icon","uuid":"41f203f4-00e1-8552-4ff9-a013c8f2a395","comps":[{"_t":"TextField","_v":1}]}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

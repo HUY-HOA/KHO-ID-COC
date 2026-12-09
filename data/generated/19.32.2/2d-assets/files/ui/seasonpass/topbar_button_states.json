@@ -1,0 +1,21 @@
+{
+	"anims":{
+		"nodes":["_clip/content/icon_container/lock"],
+		"data":[
+			{
+				"anims":[
+					{
+						"prop":"hidden",
+						"value":{
+							"_v":{
+								"timelineValue":{"keys":[{"t":1,"e":0.1,"lf":1},{"s":0.1,"e":0.1}]}
+							}
+						}
+					}
+				]
+			}
+		]
+	},
+	"labels":[[0.1,"locked"],[0,"unlocked"]],
+	"total_time":0.1
+}

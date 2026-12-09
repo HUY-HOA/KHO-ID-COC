@@ -1,0 +1,144 @@
+{
+	"root":{
+		"uuid":"a2f84bea-71ab-169f-8533-9a2e137cf61c",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"SeasonPassStampCardSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"control_local_bounds":true,
+				"local_bounds":{"s":[1061,270],"p":[0,0]},
+				"properties":{
+					"full_card_points":"_clip/bonus_area/gp_point_amount/amount",
+					"tasks_container":"task_container/stackpanel",
+					"bonus_check":"_clip/bonus_area/checkmark",
+					"all_done":"_clip/all_tasks_completed",
+					"card_timer":"_clip/all_tasks_completed/timer",
+					"info_button":"big_info_button",
+					"card_title":"_clip/TID_SEASON_PASS_TASK_CARD",
+					"bonus_area":"_clip/bonus_area",
+					"stacked_card_01":"_clip/card_stack_01",
+					"stacked_card_02":"_clip/card_stack_02"
+				}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"48d944e3-658a-450b-76d9-10a65f0b2df7",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-88b2-4105-8ec6-98685a861620"},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1,"pivot":0.5}},
+					{"_t":"AspectRatio","match_mode":1}
+				],
+				"children":[
+					{
+						"name":"bonus_area",
+						"uuid":"0dfc2940-247d-1b23-9da6-e08017ab78b9",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{
+								"name":"gp_point_amount",
+								"uuid":"d83ca04c-cb07-df5b-66b1-b7c5d3363d00",
+								"comps":[{"_t":"MovieClip"}],
+								"children":[
+									{"name":"amount","uuid":"8492f105-20e7-4b6a-ee7f-a09d57893d79","comps":[{"_t":"TextField","_v":1}]}
+								]
+							},
+							{"name":"checkmark","uuid":"8aa8c151-4433-d05c-fc76-6dd1ffc30bc2","comps":[{"_t":"MovieClip","auto_play":true}]},
+							{"name":"TID_BONUS","uuid":"6e4def98-3dc0-1b81-ff34-80c90da50207","comps":[{"_t":"TextField","_v":1,"text":"TID_SP_TASK_CARD_BONUS"}]}
+						]
+					},
+					{"name":"TID_SEASON_PASS_TASK_CARD","uuid":"77884417-0fe8-dea5-dd41-127ed61dbeb3","comps":[{"_t":"TextField","_v":1,"text":"TID_SP_TASK_CARD"}]},
+					{
+						"name":"all_tasks_completed",
+						"uuid":"98cc7c3c-6d2d-55f8-2429-a3f0877ffa9b",
+						"comps":[{"_t":"MovieClip","auto_play":true}],
+						"children":[
+							{"name":"title","uuid":"1006c019-f42f-d75c-35b0-b720f37f55ae","comps":[{"_t":"TextField","_v":1,"text":"TID_SP_ALL_TASKS_COMPLETED_TITLE"}]},
+							{"name":"text","uuid":"51aa0d7e-3c8b-8009-c129-a7078b25ed5a","comps":[{"_t":"TextField","_v":1,"text":"TID_SP_ALL_TASKS_COMPLETED_MORE"}]},
+							{"name":"timer","uuid":"c36724a1-d5f6-df30-1d7a-cbee4e6e78fb","comps":[{"_t":"TextField","_v":1}]}
+						]
+					},
+					{"name":"card_stack_01","uuid":"4635144b-6782-895a-42b6-730d506c3dec","comps":[{"_t":"MovieClip","auto_play":true}]},
+					{"name":"card_stack_02","uuid":"4e4628d6-6463-11a1-0f51-a718b1184433","comps":[{"_t":"MovieClip","auto_play":true}]}
+				]
+			},
+			{
+				"name":"task_container",
+				"uuid":"b6f975d2-e2cf-4f27-7436-c5ce6d75a1be",
+				"comps":[
+					{
+						"_t":"Canvas",
+						"_v":2,
+						"aspect_ratio_limit":{},
+						"padding_horizontal":{"y":1},
+						"padding_vertical":{},
+						"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+						"control_local_bounds":true,
+						"local_bounds":{"s":[955,243],"p":[0,0]}
+					},
+					{
+						"_t":"Alignment",
+						"x":{"mode":3,"anchor_min":0.02,"anchor_max":0.86,"pivot":0.5},
+						"y":{"mode":3,"anchor_max":1,"pivot":0.5}
+					}
+				],
+				"children":[
+					{
+						"name":"stackpanel",
+						"uuid":"22545ec3-1970-8b8b-01a7-396941d0618c",
+						"comps":[
+							{
+								"_t":"Canvas",
+								"_v":2,
+								"resize_method":2,
+								"aspect_ratio_limit":{},
+								"padding_horizontal":{},
+								"padding_vertical":{},
+								"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+								"control_local_bounds":true,
+								"local_bounds":{"s":[950,151],"p":[0,0]}
+							},
+							{"_t":"StackPanel","child_spacing":5,"children_alignment":3,"perpendicular_alignment":3,"wrap_direction":2},
+							{"_t":"AspectRatio","match_mode":1},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":2,"offset_max":141}}
+						],
+						"children":[
+							{"name":"stamp_1","uuid":"b850b11d-d081-5ae5-f93d-1a7bf52ea745","base":"ui/seasonpass/stamp_tasks/seasonpass_stamp_task | 1a94981f-c497-69e1-a48b-f4d4afff85ee"},
+							{"name":"stamp_2","uuid":"d9fdb7b3-2e85-c1e6-af62-e39c65753fb1","base":"ui/seasonpass/stamp_tasks/seasonpass_stamp_task | 1a94981f-c497-69e1-a48b-f4d4afff85ee"},
+							{"name":"stamp_3","uuid":"2824755d-d45d-0b08-c599-c0270cf6013d","base":"ui/seasonpass/stamp_tasks/seasonpass_stamp_task | 1a94981f-c497-69e1-a48b-f4d4afff85ee"},
+							{"name":"stamp_4","uuid":"5a11f4d7-cf42-8a6e-d82d-8f66159986ca","base":"ui/seasonpass/stamp_tasks/seasonpass_stamp_task | 1a94981f-c497-69e1-a48b-f4d4afff85ee"},
+							{"name":"stamp_5","uuid":"4e774ace-1184-42aa-6e50-ceb6204fedaf","base":"ui/seasonpass/stamp_tasks/seasonpass_stamp_task | 1a94981f-c497-69e1-a48b-f4d4afff85ee"},
+							{"name":"stamp_6","uuid":"2814d665-d5d0-54a1-1d8f-aefa01b1ecea","base":"ui/seasonpass/stamp_tasks/seasonpass_stamp_task | 1a94981f-c497-69e1-a48b-f4d4afff85ee"},
+							{"name":"stamp_7","uuid":"2d506adb-9343-127f-fc6b-c623d07ce675","base":"ui/seasonpass/stamp_tasks/seasonpass_stamp_task | 1a94981f-c497-69e1-a48b-f4d4afff85ee"}
+						]
+					}
+				]
+			},
+			{
+				"name":"big_info_button",
+				"uuid":"b76c7176-3109-13ab-9ec7-de3de9875a9b",
+				"comps":[
+					{
+						"_t":"Button",
+						"_v":1,
+						"resize_method":2,
+						"aspect_ratio_limit":{},
+						"on_click":{},
+						"control_transform":true,
+						"control_local_bounds":true,
+						"local_bounds":{"s":[1014,191],"p":[0,0]}
+					},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1,"pivot":0.5},"y":{"mode":3,"anchor_max":1,"pivot":0.5}}
+				]
+			}
+		]
+	},
+	"version":3
+}

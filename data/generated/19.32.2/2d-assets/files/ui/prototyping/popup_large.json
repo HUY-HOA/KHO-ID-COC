@@ -1,0 +1,33 @@
+{
+	"root":{
+		"uuid":"57e035a6-55b0-156b-fe30-3ed9f886e680",
+		"comps":[{"_t":"Canvas","_v":2,"resource_mc":" | 49e9c85e-74db-4a9a-b004-b0c2a32e1b01","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true}],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"244c6300-6ab0-dc92-747e-afabb3fbd8ab",
+				"comps":[{"_t":"MovieClip"}],
+				"children":[
+					{"name":"bg","uuid":"88163674-a598-5404-4633-4cd070b74923","comps":[{"_t":"MovieClip"}]},
+					{
+						"name":"scroll_area",
+						"uuid":"77e8f538-d463-ccaa-0b1d-262c5ebe139b",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{"name":"area","uuid":"5b96dab9-1b9b-15f8-0daf-fca6dcf739ef","comps":[{"_t":"TextField","_v":1}]}
+						]
+					},
+					{
+						"name":"title",
+						"uuid":"228e9c0f-385a-160a-0980-9403495b1090",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{"name":"title","uuid":"dc61fb94-321b-1c59-c134-1850e145f987","comps":[{"_t":"TextField","_v":1}]}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

@@ -1,0 +1,29 @@
+{
+	"root":{
+		"uuid":"42dd75e4-406b-dca5-256e-0bf16e998481",
+		"comps":[
+			{"_t":"Canvas","_v":2,"code_class":"HeroesJourneyTrackButtonSchema","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","properties":{"leftwards":false,"button":"button_base"}},
+			{"_t":"TimelineManager","timelines":[{"name":"states","asset":"ui/seasonpass/timeline_track_button_states | ea16ff43-75e9-7e5b-b594-7562b7d0fc4a"}]}
+		],
+		"children":[
+			{
+				"name":"button_base",
+				"uuid":"246300bb-014f-d3fc-7a60-0ea7958fb506",
+				"comps":[{"_t":"Button","_v":1,"resource_mc":" | 49e9c85e-a140-46a8-8686-39ef6e7dfb52","resize_method":1,"aspect_ratio_limit":{},"on_click":{},"control_local_bounds":true}],
+				"children":[
+					{
+						"name":"_clip",
+						"uuid":"bfd96b45-f9b0-0e2f-f00f-d67b5771220f",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{"name":"check","uuid":"4fd7128d-18f4-5846-039a-92ee1f02f7b1","comps":[{"_t":"MovieClip"}]},
+							{"name":"drop","uuid":"6af67edb-202c-9126-e6bf-84566926a971","comps":[{"_t":"MovieClip"}]},
+							{"name":"trophy","uuid":"8f5eb552-a245-406f-b881-4b4abe77f63f","comps":[{"_t":"MovieClip"}]}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

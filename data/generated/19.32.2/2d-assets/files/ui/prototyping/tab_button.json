@@ -1,0 +1,17 @@
+{
+	"root":{
+		"uuid":"817f5966-bae5-d48f-888f-649024d7373c",
+		"comps":[{"_t":"Button","_v":1,"resource_mc":" | 49e9c85e-adc2-46af-b992-2b93557f4a4d","resize_method":2,"aspect_ratio_limit":{},"on_click":{},"control_local_bounds":true}],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"9ddd699b-2b47-4a63-d686-dc7788371827",
+				"comps":[{"_t":"MovieClip"}],
+				"children":[
+					{"name":"Text","uuid":"6ec85e58-478b-179d-2f4a-04c3244fae4a","comps":[{"_t":"TextField","_v":1,"text":"Tab text"}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

@@ -1,0 +1,66 @@
+{
+	"root":{
+		"uuid":"11ab1cfb-5f99-4fb6-7159-5d11482c7919",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"HeroesJourneyHeroesPanelSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"local_bounds":{"s":[0,40],"p":[0,0]},
+				"properties":{"total_levels":"crown/_clip/level","tooltip_button":"crown/tooltip_button","crown_clip":"crown/_clip","crown_area":"crown"}
+			},
+			{"_t":"StackPanel","child_spacing":7,"fill_type":2,"wrap_direction":2}
+		],
+		"children":[
+			{
+				"name":"crown",
+				"uuid":"8e1318f5-b7d0-d95c-c9c3-11e428fdbfb9",
+				"comps":[
+					{
+						"_t":"Canvas",
+						"_v":2,
+						"resource_mc":" | 49e9c85e-e3e6-4f41-a7af-59fbb8e4b704",
+						"aspect_ratio_limit":{},
+						"padding_horizontal":{},
+						"padding_vertical":{},
+						"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+						"control_local_bounds":true,
+						"local_bounds":{"s":[68,60],"p":[0.5,0.5]}
+					}
+				],
+				"children":[
+					{
+						"name":"_clip",
+						"uuid":"fbe3ef0c-e809-4e3c-626a-9637c3a2974a",
+						"comps":[
+							{"_t":"MovieClip","auto_play":true},
+							{
+								"_t":"Alignment",
+								"x":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_min":-0.5,"offset_max":68,"pivot":0.5},
+								"y":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_max":60,"pivot":0.5}
+							},
+							{"_t":"AspectRatio","match_mode":1}
+						],
+						"children":[
+							{"name":"hero_area","uuid":"00575b5a-9aa7-13b7-5b40-48996bee7f1c","comps":[{"_t":"TextField","_v":1,"hidden":true}]},
+							{"name":"level","uuid":"16a6dbf0-980c-48ea-3f45-8d0631716285","comps":[{"_t":"TextField","_v":1}]}
+						]
+					},
+					{
+						"name":"tooltip_button",
+						"uuid":"e53c3ca9-dd9f-5d93-a4f9-76f3203d93ce",
+						"comps":[
+							{"_t":"Button","_v":1,"aspect_ratio_limit":{},"on_click":{}},
+							{"_t":"Alignment","x":{"mode":2,"offset_max":66},"y":{"mode":2,"offset_max":68}}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

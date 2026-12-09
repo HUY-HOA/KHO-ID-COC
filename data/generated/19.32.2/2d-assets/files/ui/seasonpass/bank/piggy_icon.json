@@ -1,0 +1,17 @@
+{
+	"root":{
+		"uuid":"8d348124-9779-cfa6-c572-e30d7fc87975",
+		"comps":[
+			{"_t":"Canvas","_v":2,"code_class":"SeasonPassPiggyLogo","resize_method":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","properties":{"anim_states":"icon"}},
+			{
+				"_t":"Alignment",
+				"x":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_max":133.35,"pivot":0.5},
+				"y":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_max":112.05,"pivot":0.5}
+			}
+		],
+		"children":[
+			{"name":"icon","uuid":"eed33ae4-291c-1978-bdaf-6bb59e9d3019","comps":[{"_t":"MovieClip","resource_mc":" | 49e9c85e-85e2-4fca-aa64-2255a3b96571","initial_frame":"silver"}]}
+		]
+	},
+	"version":3
+}

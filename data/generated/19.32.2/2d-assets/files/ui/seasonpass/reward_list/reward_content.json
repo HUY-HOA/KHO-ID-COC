@@ -1,0 +1,83 @@
+{
+	"root":{
+		"uuid":"e294d813-561e-5356-2ec5-0b05ecc9c898",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"RewardListItemContent",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[80,80],"p":[0,0]},
+				"properties":{"icon_container":"icon_container/placeholder","count_text":"count/text","icon_area":"icon_container/placeholder","loading_spinner":"icon_container/loading_spinner"}
+			},
+			{"_t":"Alignment","x":{},"y":{}},
+			{"_t":"TimelineManager","timelines":[{"name":"states","asset":"ui/seasonpass/reward_list/reward_list_item_states | ea16ff43-945a-b57f-d4aa-d17386d9dcb2"}]}
+		],
+		"children":[
+			{
+				"name":"icon_container",
+				"uuid":"58d7e6af-79aa-48a3-f40e-98da0ea68c7c",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_min":0.1,"anchor_max":0.9},"y":{"mode":3,"anchor_min":0.1,"anchor_max":0.9}}
+				],
+				"children":[
+					{
+						"name":"placeholder",
+						"uuid":"b0a96a8e-c36c-1cdf-c594-e450f910b5ac",
+						"comps":[
+							{"_t":"MovieClip","resource_mc":" | 49e9c85e-8e78-4efa-b1e4-b0b580fcb451","auto_play":true},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1,"pivot":0.5},"y":{"mode":3,"anchor_max":1,"pivot":0.5}},
+							{"_t":"AspectRatio","match_mode":1}
+						]
+					},
+					{
+						"name":"loading_spinner",
+						"uuid":"7440e706-a699-0d54-aa7d-743c5046086f",
+						"comps":[
+							{"_t":"MovieClip","resource_mc":" | 49e9c85e-8c82-4426-aeb0-3e89fc453ee1","auto_play":true},
+							{
+								"_t":"Alignment",
+								"x":{"mode":3,"anchor_max":1,"offset_min":5,"offset_max":-5,"pivot":0.5},
+								"y":{"mode":3,"anchor_max":1,"offset_min":5,"offset_max":-5,"pivot":0.5}
+							},
+							{"_t":"AspectRatio","match_mode":1}
+						]
+					}
+				]
+			},
+			{
+				"name":"count",
+				"uuid":"1f90edbb-e06d-8cdf-91a3-a1cf804b2b60",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true},
+					{
+						"_t":"Alignment",
+						"x":{"mode":3,"anchor_max":1},
+						"y":{"mode":2,"anchor_min":0.98,"anchor_max":0.98,"offset_max":20,"pivot":1}
+					}
+				],
+				"children":[
+					{
+						"name":"text",
+						"uuid":"d7be80a7-7996-9184-61db-b4f9bacc417c",
+						"comps":[
+							{
+								"_t":"TextField",
+								"_v":1,
+								"text":"1202301",
+								"properties":{"font":"Supercell-Magic","font_size":12,"outline":true,"text_color":-1,"outline_color":-16777216,"v_align":1,"h_align":2,"auto_adjust":true}
+							},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1,"pivot":1}}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

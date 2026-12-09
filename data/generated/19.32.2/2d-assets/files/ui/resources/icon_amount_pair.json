@@ -1,0 +1,69 @@
+{
+	"root":{
+		"uuid":"de08131f-773e-cdc7-01f9-9a916f7bc9fe",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"ResourceSchema",
+				"resize_method":2,
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"properties":{"resource":"content/Canvas/icon","resource_count":"content/count"}
+			}
+		],
+		"children":[
+			{
+				"name":"content",
+				"uuid":"789e315d-3b8e-cdef-d56d-753cdbecd65c",
+				"comps":[
+					{
+						"_t":"Canvas",
+						"_v":2,
+						"resize_method":2,
+						"aspect_ratio_limit":{},
+						"padding_horizontal":{},
+						"padding_vertical":{},
+						"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+						"control_transform":true,
+						"control_local_bounds":true,
+						"local_bounds":{"s":[280,0],"p":[0,0]}
+					},
+					{"_t":"StackPanel","child_spacing":29,"perpendicular_alignment":1,"wrap_direction":2},
+					{"_t":"LayoutSettings","ignore_padding_top":true,"ignore_padding_bottom":true,"ignore_padding_left":true,"ignore_padding_right":true,"fit_content_width":true,"fit_content_height":true}
+				],
+				"children":[
+					{
+						"name":"Canvas",
+						"uuid":"f1ac8fbd-a327-cadc-56f5-389e0c03c664",
+						"comps":[{"_t":"Canvas","_v":2,"resize_method":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_transform":true}],
+						"children":[
+							{
+								"name":"icon",
+								"uuid":"e50603f2-3992-1bf9-51b7-89b4993d91b3",
+								"comps":[{"_t":"MovieClip","resource_mc":" | 49e9c85e-afd0-4b2a-b2ec-84ff112cf34e"},{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}]
+							}
+						]
+					},
+					{
+						"name":"count",
+						"uuid":"1328cce3-f36d-da4a-a116-4588dad61686",
+						"comps":[
+							{
+								"_t":"TextField",
+								"_v":1,
+								"fit_text_size":true,
+								"text":"10 000 000",
+								"properties":{"font":"Supercell-Magic","font_size":25,"outline":true,"text_color":-1,"outline_color":-16777216}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

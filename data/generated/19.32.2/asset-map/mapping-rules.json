@@ -1,0 +1,15 @@
+{
+  "identifier_policy": {
+    "GlobalID": "Game entity identifier from logic tables; never substituted with ShortID or UUID.",
+    "ShortID": "Asset ID from assets.scdb meta.shortid; a separate identifier namespace.",
+    "UUID": "Asset metadata UUID from assets.scdb; a separate identifier namespace."
+  },
+  "matching_policy": [
+    "Exact normalized assetFilename/path matches.",
+    "Exact paired export references (for example IconExportName paired with IconSWF).",
+    "Exact basename matches for export names and visual reference fields.",
+    "No substring, fuzzy, community, or guessed ID matching is used."
+  ],
+  "availability_policy": "present_in_apk reports exact path membership in the APK inventory; stored_in_repository reports whether the extracted binary is committed in 2d-assets/files or 3d-assets.",
+  "unresolved_policy": "References that look visual but do not resolve are retained with status=unresolved for audit; no replacement target is invented."
+}

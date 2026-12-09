@@ -1,0 +1,50 @@
+{
+	"root":{
+		"uuid":"3042006f-ac1e-95f3-32e0-cbcdf897ccdc",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":" | 49e9c85e-4607-4692-9377-8e7241371c3c",
+				"code_class":"RankedLiveReplaySchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"properties":{"attacker_name":"_clip/player_name","watch_live_button":"_clip/button_watch_live"}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"68642ffb-4f6d-9218-3813-46b48481c600",
+				"comps":[
+					{"_t":"MovieClip"},
+					{"_t":"Constraint","rules":[{"_t":"EdgeAlignment"},{"_t":"EdgeAlignment","edge":2}]}
+				],
+				"children":[
+					{
+						"name":"button_watch_live",
+						"uuid":"c7413feb-7426-c18e-8be5-3c6cc488f88b",
+						"comps":[{"_t":"Button","_v":1,"code_class":"MagicSchemaButton","resize_method":1,"aspect_ratio_limit":{},"on_click":{}}],
+						"children":[
+							{
+								"name":"_clip",
+								"uuid":"10926f5e-1508-8401-b56e-915aa95c0a78",
+								"comps":[{"_t":"MovieClip"}],
+								"children":[
+									{"name":"TID_BUTTON_WATCH","uuid":"3e8dbad2-9ce2-d62d-6567-4ad48e2381d8","comps":[{"_t":"TextField","_v":1,"text":"TID_BUTTON_WATCH"}]}
+								]
+							}
+						]
+					},
+					{"name":"player_name","uuid":"a6f0036c-e0b7-58ed-c01b-7edfe437b2f7","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"text","uuid":"fe309cea-d5ca-111c-5aee-48c8afa4c3ab","comps":[{"_t":"TextField","_v":1,"text":"TID_POPUP_UNDER_ATTACK_LIVE_REPLAY"}]},
+					{"name":"icon_revenge","uuid":"f7125fea-f6f8-db3f-d000-cd5ad378d049","comps":[{"_t":"MovieClip","hidden":true}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

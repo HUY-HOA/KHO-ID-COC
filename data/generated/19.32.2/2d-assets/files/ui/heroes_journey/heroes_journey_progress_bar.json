@@ -1,0 +1,40 @@
+{
+	"root":{
+		"uuid":"01ff0cc2-0ac1-5c8c-0ef7-957d5782725b",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"HeroesJourneyProgressBarSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[1000,20],"p":[0,0]},
+				"properties":{"fill":"fill"}
+			},
+			{"_t":"Alignment","x":{"mode":2,"anchor_max":1,"offset_min":10,"offset_max":500},"y":{}}
+		],
+		"children":[
+			{
+				"name":"bg",
+				"uuid":"6b044b2f-3dd8-0107-6fac-d4f5b75b4a60",
+				"comps":[{"_t":"MovieClip","resource_mc":" | 49e9c85e-148f-4bd3-9b39-9a35a477d2ed"},{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}]
+			},
+			{
+				"name":"fill",
+				"uuid":"7b50a2ee-4a8e-cc91-dc67-1a01005ab0a1",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-14b1-433f-8afd-cda92ef1a0b5","transform":{"translate":{"x":1},"scale":{"y":1}}},
+					{
+						"_t":"Alignment",
+						"x":{"mode":3,"anchor_max":0.5,"offset_min":1,"offset_max":-1},
+						"y":{"mode":3,"anchor_max":1,"offset_min":1,"offset_max":-1}
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

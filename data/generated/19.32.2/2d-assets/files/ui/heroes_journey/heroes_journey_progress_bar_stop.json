@@ -1,0 +1,65 @@
+{
+	"root":{
+		"uuid":"75d672bd-1efb-46eb-7a64-36787ec8a52a",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"HeroesJourneyProgressBarStopSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"transform":{"translate":{},"scale":{"x":1.2,"y":1.2}},
+				"control_local_bounds":true,
+				"properties":{"checkpoint_empty":"checkpoint/checkpoint_empty","checkpoint_filled":"checkpoint/checkpoint_filled","points_container":"points","points_text":"points/amount"}
+			}
+		],
+		"children":[
+			{
+				"name":"checkpoint",
+				"uuid":"c1c7c003-ab7f-560f-38d8-839e5eb12d27",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-791b-40f5-b344-e46cdb3b5701","control_transform":true},
+					{
+						"_t":"Alignment",
+						"x":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_max":46.5,"pivot":0.5},
+						"y":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_max":38,"pivot":0.5}
+					}
+				],
+				"children":[
+					{"name":"checkpoint_empty","uuid":"6f8ebc5b-34e4-4489-7726-00c8c418c52f","comps":[{"_t":"MovieClip"}]},
+					{
+						"name":"checkpoint_filled",
+						"uuid":"0908c178-354d-cd09-7716-33b27c49929b",
+						"comps":[
+							{"_t":"MovieClip","control_transform":true},
+							{
+								"_t":"Alignment",
+								"x":{"mode":3,"anchor_max":1,"offset_min":4,"offset_max":-4},
+								"y":{"mode":3,"anchor_max":1,"offset_min":4,"offset_max":-4}
+							}
+						]
+					}
+				]
+			},
+			{
+				"name":"points",
+				"uuid":"20742014-1697-5b14-32e7-0fd8df44f755",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-492f-4875-8a5e-e0d1064d80d4","control_transform":true,"transform":{"translate":{},"scale":{"x":1.1,"y":1.1}}},
+					{
+						"_t":"Alignment",
+						"x":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_min":-1,"offset_max":40.7,"pivot":0.5},
+						"y":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_max":22,"pivot":0.5}
+					}
+				],
+				"children":[
+					{"name":"amount","uuid":"9b533377-a49a-5297-2ce6-69730bf11186","comps":[{"_t":"TextField","_v":1,"text":"999"}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

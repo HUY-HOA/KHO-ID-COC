@@ -1,0 +1,63 @@
+{
+	"root":{
+		"uuid":"0332b1dc-37ea-5f60-a77f-c43adbacc222",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"UnitIconSchema",
+				"resize_method":2,
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"properties":{"unit_count":"_clip/amount","unit_icon":"_clip/icon/_clip","unit_level":"_clip/level","info_button":"_clip/button_info","unit_level_badge":"_clip/lvlbadge"}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"f49bc00b-ae60-8ebc-7e7c-ff9f6fbf5a7b",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-bc50-437e-a84d-a94c0bc63e7d"},
+					{
+						"_t":"Constraint",
+						"rules":[
+							{"_t":"EdgeAlignment"},
+							{"_t":"EdgeAlignment","edge":1,"anchor":1,"pivot":1},
+							{"_t":"EdgeAlignment","edge":2},
+							{"_t":"EdgeAlignment","edge":3,"anchor":1,"pivot":1}
+						]
+					}
+				],
+				"children":[
+					{"name":"amount","uuid":"ada3616f-8163-d301-3546-bd2fe62b05f0","comps":[{"_t":"TextField","_v":1}]},
+					{"name":"lvlbadge","uuid":"7b018cc7-da12-4665-3ba5-33e196964506","comps":[{"_t":"MovieClip"}]},
+					{"name":"level","uuid":"9218f0c2-b783-8b7d-22f7-55388f7d2c88","comps":[{"_t":"TextField","_v":1}]},
+					{
+						"name":"button_info",
+						"uuid":"5087291e-3b51-457f-7a81-253c0add55db",
+						"comps":[{"_t":"Button","_v":1,"resize_method":1,"aspect_ratio_limit":{},"on_click":{},"control_local_bounds":true}]
+					},
+					{
+						"name":"icon",
+						"uuid":"3b8bf9f3-2120-d1b1-e792-07a034c66e32",
+						"comps":[{"_t":"Canvas","_v":2,"code_class":"Canvas","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true}],
+						"children":[
+							{
+								"name":"_clip",
+								"uuid":"8e681c76-5a68-c95d-6470-234f8f6ca956",
+								"comps":[{"_t":"MovieClip"}],
+								"children":[
+									{"name":"troop_icon","uuid":"571a8f02-c154-90fc-028f-7b8d409a55c3","comps":[{"_t":"TextField","_v":1}]}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

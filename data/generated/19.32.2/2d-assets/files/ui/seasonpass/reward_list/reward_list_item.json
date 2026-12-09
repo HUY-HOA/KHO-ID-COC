@@ -1,0 +1,67 @@
+{
+	"root":{
+		"uuid":"e294d813-561e-5356-2ec5-0b05ecc9c898",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"SeasonPassRewardListItem",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[80,80],"p":[0,0]},
+				"properties":{"item_content":"content"}
+			},
+			{"_t":"Alignment","x":{},"y":{}},
+			{"_t":"TimelineManager","timelines":[{"name":"states","asset":"ui/seasonpass/reward_list/reward_list_item_states | ea16ff43-945a-b57f-d4aa-d17386d9dcb2"}]}
+		],
+		"children":[
+			{
+				"name":"bg_gold",
+				"uuid":"65415609-d787-4136-f201-22498f5f35ae",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-42a6-4b4a-adb0-cff38d46e437","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			},
+			{
+				"name":"bg_silver",
+				"uuid":"508c51d1-0e4f-02d2-e36e-4aaf3e2a876b",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-4db8-4977-8dfa-3b004a289a36","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			},
+			{"name":"content","uuid":"9e0eec0e-37f0-1fe1-f97c-f4937b6f7dc1","base":"ui/seasonpass/reward_list/reward_content | 1a94981f-a9e9-ff1e-4973-18571b7bc1d0"},
+			{
+				"name":"lock",
+				"uuid":"41a7b867-b4bf-d0a8-0910-a1f8aeff0ff4",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-2c79-470d-9467-c33ad333fa3e","auto_play":true},
+					{"_t":"Alignment","x":{"mode":2,"offset_max":25},"y":{"mode":2,"offset_max":30}}
+				]
+			},
+			{
+				"name":"checkmark",
+				"uuid":"c9c2d4ef-c684-1ba5-475f-33cca28c3fb3",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-c567-4043-872b-b5748ca7e6c8","auto_play":true},
+					{"_t":"Alignment","x":{"mode":2,"offset_max":25},"y":{"mode":2,"offset_max":30}}
+				]
+			}
+		]
+	},
+	"diffrecords":[
+		{
+			"uuid":"9e0eec0e-37f0-1fe1-f97c-f4937b6f7dc1",
+			"node_path":"content",
+			"entries":[
+				{"op":1,"path":"comps/Canvas/local_bounds","value":[]},
+				{"path":"comps/Alignment","value":{"x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}}
+			]
+		}
+	],
+	"version":3
+}

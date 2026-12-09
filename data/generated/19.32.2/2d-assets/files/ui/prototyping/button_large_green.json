@@ -1,0 +1,17 @@
+{
+	"root":{
+		"uuid":"d450a6d9-c7e9-5307-401a-435d1e1edb41",
+		"comps":[{"_t":"Button","_v":1,"resource_mc":" | 49e9c85e-d93f-4cc9-9876-fa6ed6565b64","code_class":"MagicSchemaButton","resize_method":1,"aspect_ratio_limit":{},"on_click":{}}],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"b019eb12-b8ff-830e-db51-b8cf54f8dff5",
+				"comps":[{"_t":"MovieClip"}],
+				"children":[
+					{"name":"TID_CONTINUE","uuid":"e684c995-a605-d6d3-9c5d-5ea59f85f2ce","comps":[{"_t":"TextField","_v":1}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

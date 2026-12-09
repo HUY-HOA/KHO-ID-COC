@@ -1,0 +1,38 @@
+{
+	"root":{
+		"uuid":"092b2aca-a7cd-d569-2341-afcb8f8533fa",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"CharacterRendererSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[470,550],"p":[0,0]}
+			}
+		],
+		"children":[
+			{
+				"name":"placeholder",
+				"uuid":"67c2f72d-e277-4ae6-6dc2-7b4bd5c7a346",
+				"comps":[
+					{
+						"_t":"Image",
+						"_v":1,
+						"texture":"image/water | 7e654e71-3ef5-79b4-3ec5-61ff4d2af77d",
+						"9slice_grid":[0,0,0,0],
+						"control_color_transform":true,
+						"color_transform":{"multiply":{"a":50}},
+						"control_local_bounds":true,
+						"local_bounds":{"s":[256,256],"p":[0,0]}
+					},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			}
+		]
+	},
+	"version":3
+}

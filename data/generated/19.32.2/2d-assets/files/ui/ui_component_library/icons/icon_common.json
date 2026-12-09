@@ -1,0 +1,67 @@
+{
+	"root":{
+		"uuid":"6f560140-1ba3-08f1-6920-96e376586844",
+		"comps":[
+			{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true},
+			{"_t":"Alignment","x":{"mode":2,"offset_max":55},"y":{"mode":2,"offset_max":55}},
+			{"_t":"TimelineManager","timelines":[{"name":"icon_selector","asset":"ui/ui_component_library/ui_component_timelines/icon_timelines/tl_icon_common | ea16ff43-7180-6eb1-1114-96c8a1f95b2c"}]}
+		],
+		"children":[
+			{
+				"name":"research",
+				"uuid":"fdb4d33d-6a19-81ff-00ca-40d8d81524df",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-a9f5-4817-a072-1d9eceddb75c","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"cosmetics_hanger",
+				"uuid":"aa0ac2a0-f54c-c17a-dff9-c49980209198",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-f1a9-42af-8702-7fe9a9d263cc","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"clock",
+				"uuid":"c6bf01c6-175d-9007-7762-d6058d29b9ae",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-1165-4f7f-b58b-3b0eae612ba1","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"trophy",
+				"uuid":"44386091-4e25-cc2f-5e22-45e333bb0494",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-360e-4b47-bc0c-4a8fd805c5ef","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"bolt",
+				"uuid":"804a783b-2da2-8136-4255-ee11b3108e1e",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-3406-48aa-a193-ec7f4caa4d79","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"lock",
+				"uuid":"692aa763-858e-d559-b21f-ee1a3ad42747",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-1214-4305-87d9-bb52b4e09a1e","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			}
+		]
+	},
+	"version":3
+}

@@ -1,0 +1,66 @@
+{
+	"root":{
+		"uuid":"9244cabd-ab30-5886-959d-709fc6107ec4",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"HeroesJourneyOreItemSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"transform":{"translate":{},"scale":{"x":0.9,"y":0.9}},
+				"properties":{"text":"wallet/_clip/text","warning":"wallet/_clip/warning","root_clip":"wallet/_clip","tooltip_button":"wallet/tooltipbutton"}
+			}
+		],
+		"children":[
+			{
+				"name":"wallet",
+				"uuid":"ca10602f-dd2c-41d9-84aa-d3429344facb",
+				"comps":[
+					{
+						"_t":"Canvas",
+						"_v":2,
+						"resource_mc":" | 49e9c85e-0542-46e5-ab14-60c0c39412fc",
+						"aspect_ratio_limit":{},
+						"padding_horizontal":{},
+						"padding_vertical":{},
+						"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+						"control_transform":true,
+						"transform":{"translate":{},"scale":{"x":0.9,"y":0.9}}
+					}
+				],
+				"children":[
+					{
+						"name":"_clip",
+						"uuid":"10edf86c-ff13-cc97-7dc6-3f57e2af996c",
+						"comps":[{"_t":"MovieClip","auto_play":true}],
+						"children":[
+							{"name":"text","uuid":"7cdf734f-1aba-9b5f-71c5-b8acc3ecbc35","comps":[{"_t":"TextField","_v":1}]},
+							{"name":"warning","uuid":"be93276c-a926-14f7-c2ef-94048d63c0b8","comps":[{"_t":"MovieClip","auto_play":true}]},
+							{"name":"currencies","uuid":"9a116c0a-f79d-5cce-c912-957703c8a1c0","comps":[{"_t":"MovieClip","auto_play":true}]}
+						]
+					},
+					{
+						"name":"tooltipbutton",
+						"uuid":"3149ee89-adcc-97d1-28dd-85605854b74f",
+						"comps":[
+							{
+								"_t":"Button",
+								"_v":1,
+								"resize_method":1,
+								"aspect_ratio_limit":{},
+								"on_click":{},
+								"control_local_bounds":true,
+								"local_bounds":{"s":[10,10],"p":[0,0]}
+							},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

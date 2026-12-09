@@ -1,0 +1,112 @@
+{
+	"root":{
+		"uuid":"28838c25-ed4e-55cf-f74d-931b5908bb22",
+		"comps":[
+			{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true},
+			{"_t":"TimelineManager","timelines":[{"name":"icon_selector","asset":"ui/ui_component_library/ui_component_timelines/icon_timelines/tl_icon_simple | ea16ff43-7d7b-fbda-1d10-b120f9c7e4d4"}]},
+			{"_t":"Alignment","x":{"mode":2,"offset_max":20},"y":{"mode":2,"offset_max":20}}
+		],
+		"children":[
+			{
+				"name":"gear",
+				"uuid":"7cc20488-dba5-0553-1c32-652b9a05be36",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-d7d9-48cf-a3ea-9204b076c6e2","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"crown",
+				"uuid":"f5b69d68-ec53-17cf-6137-5da8da99ea94",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-c650-445c-99ab-55a657863723","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"shield",
+				"uuid":"8e9d9f67-1d89-02e5-48d4-6ea9a65585f6",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-b614-4723-b720-10fd8079fe28","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"sword",
+				"uuid":"6605a9a2-7458-8979-9499-7190ae17b7e5",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-d1dd-4a37-b50e-67af9aa7e808","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"swap",
+				"uuid":"d5194693-464b-c1d3-b336-e370f4c5a081",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-5a96-4a8f-affa-15fd059336b6","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"add",
+				"uuid":"c1821db9-1fb6-d737-2519-bd5b8a9c3e1e",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-f472-42b7-b9a9-62532563dca5","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"share_ios",
+				"uuid":"8d4675d5-7ea9-5e40-f33c-2b4f4cdb2844",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-30a7-4f82-a0da-a7e41040f04d","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"share_android",
+				"uuid":"51167782-da92-5714-0482-14cb744ca2e0",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-3c8f-4754-8970-73a54499a27d","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"x",
+				"uuid":"12bc36c2-56a3-1cb5-c365-9f055ef37a48",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-08d8-433b-a586-afd036cfc836","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"edit",
+				"uuid":"669ccd15-f83f-9a11-382c-b8b8e3bbcfbc",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-d8ee-4c0a-9745-873a3be703c6","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			},
+			{
+				"name":"eye",
+				"uuid":"4bec2478-116f-4f9d-0139-08ca569b6746",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-419b-4dc0-a0a0-dc0ef34fffa3","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio","match_mode":1}
+				]
+			}
+		]
+	},
+	"version":3
+}

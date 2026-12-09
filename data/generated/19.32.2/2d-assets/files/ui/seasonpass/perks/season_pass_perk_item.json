@@ -1,0 +1,285 @@
+{
+	"root":{
+		"uuid":"2592e421-66de-da33-5a0a-cc5aae820a68",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"SeasonPassPerkItemSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"control_local_bounds":true,
+				"local_bounds":{"s":[406,121],"p":[0,0]},
+				"properties":{"icon":"icon/placeholder","perk_name_text":"name_content/name_text","perk_description_text":"description_content/description_text","unlocks_at_points_text":"unlocks_at_content/amount_text/text 1"}
+			},
+			{"_t":"TimelineManager","timelines":[{"name":"states","asset":"ui/seasonpass/perks/perks_popup_timeline | ea16ff43-8e28-3965-0eec-686c381b13c4"}]},
+			{"_t":"AspectRatio"}
+		],
+		"children":[
+			{
+				"name":"bg",
+				"uuid":"86f94d29-e700-4c35-56b6-ea2e7b8ad963",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-d68c-47b6-a134-18a152303fa4","control_transform":true,"color_transform":{"multiply":{"a":103}}},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			},
+			{
+				"name":"icon 1",
+				"uuid":"c3afa196-1c39-5972-ea1f-5ed52afb7f98",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_transform":true,"control_local_bounds":true},
+					{"_t":"Alignment","x":{"mode":2,"offset_min":15,"offset_max":100},"y":{"mode":2,"offset_min":24,"offset_max":100}}
+				],
+				"children":[
+					{
+						"name":"placeholder 1",
+						"uuid":"9e5fd75c-bad4-1c3c-3307-8cc7f090ea7e",
+						"comps":[
+							{"_t":"MovieClip","resource_mc":" | 49e9c85e-c539-4349-afb7-1cb79dd4962e"},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+							{"_t":"AspectRatio","match_mode":1}
+						]
+					}
+				]
+			},
+			{
+				"name":"icon",
+				"uuid":"e2d17cc0-447d-4913-7f10-ebeb01043bb1",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_transform":true,"control_local_bounds":true},
+					{
+						"_t":"Alignment",
+						"x":{"mode":2,"anchor_min":0.01,"anchor_max":0.01,"offset_min":15,"offset_max":90},
+						"y":{"mode":2,"anchor_min":-0.02,"anchor_max":-0.02,"offset_min":5,"offset_max":90}
+					}
+				],
+				"children":[
+					{
+						"name":"placeholder",
+						"uuid":"49c985b6-b0b6-532f-37fd-52ed3e274047",
+						"comps":[
+							{"_t":"MovieClip","resource_mc":" | 49e9c85e-de0e-4a20-ae9c-9f2b4bd8c524"},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+							{"_t":"AspectRatio","match_mode":1}
+						]
+					}
+				]
+			},
+			{
+				"name":"bg 1",
+				"uuid":"8167bd61-73af-03a0-6372-f19a048af79c",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-d68c-47b6-a134-18a152303fa4","control_transform":true,"control_color_transform":true,"color_transform":{"multiply":{"a":103}}},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			},
+			{
+				"name":"state",
+				"uuid":"b9e5cde9-1b94-9360-8697-25e441f323d6",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true},
+					{
+						"_t":"Alignment",
+						"x":{"mode":2,"anchor_min":0.05,"anchor_max":0.05,"offset_max":87},
+						"y":{"mode":2,"anchor_min":0.92,"anchor_max":0.92,"offset_max":30,"pivot":1}
+					}
+				],
+				"children":[
+					{
+						"name":"lock",
+						"uuid":"20ad41d0-fa04-034f-abe7-6e651824b7e3",
+						"comps":[
+							{"_t":"MovieClip","resource_mc":" | 49e9c85e-2c79-470d-9467-c33ad333fa3e","control_transform":true,"transform":{"translate":{},"scale":{"x":0.7,"y":0.7}}},
+							{
+								"_t":"Alignment",
+								"x":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_min":-40,"offset_max":35.7,"pivot":0.5},
+								"y":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_min":-79,"offset_max":46.2,"pivot":0.5}
+							}
+						]
+					},
+					{
+						"name":"active_text",
+						"uuid":"c19940f5-9283-1b17-e852-69d1036aa2a4",
+						"comps":[
+							{
+								"_t":"TextField",
+								"_v":1,
+								"text":"TID_SEASON_PASS_PERK_ACTIVE",
+								"properties":{"font":"Supercell-Magic","font_size":18,"outline":false,"text_color":-16711936,"outline_color":-16751360,"auto_adjust":true,"h_align":2,"v_align":0}
+							},
+							{
+								"_t":"Alignment",
+								"x":{"mode":2,"anchor_min":0.5,"anchor_max":0.5,"offset_max":105,"pivot":0.5},
+								"y":{"mode":2,"anchor_min":1,"anchor_max":1,"offset_min":11,"offset_max":28,"pivot":1}
+							}
+						]
+					}
+				]
+			},
+			{
+				"name":"name_content",
+				"uuid":"1917b1a6-3061-5258-6180-b9687451d5f5",
+				"comps":[
+					{"_t":"Canvas","_v":2,"code_class":"Canvas","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true},
+					{
+						"_t":"Alignment",
+						"x":{"mode":2,"anchor_min":0.95,"anchor_max":0.95,"offset_max":255,"pivot":1},
+						"y":{"mode":2,"anchor_min":0.08,"anchor_max":0.08,"offset_min":10,"offset_max":28}
+					}
+				],
+				"children":[
+					{
+						"name":"name_text",
+						"uuid":"0936029e-eb11-9ed6-4346-37c6af00fb70",
+						"comps":[
+							{
+								"_t":"TextField",
+								"_v":1,
+								"text":"This is a perk title",
+								"properties":{"font":"Supercell-Magic","font_size":16,"outline":true,"text_color":-1,"outline_color":-16777216,"auto_adjust":true}
+							},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+						]
+					}
+				]
+			},
+			{
+				"name":"description_content",
+				"uuid":"57948cff-ce3b-915e-a5a3-f618c45a6b52",
+				"comps":[
+					{"_t":"Canvas","_v":2,"code_class":"Canvas","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_local_bounds":true},
+					{
+						"_t":"Alignment",
+						"x":{"mode":2,"anchor_min":0.95,"anchor_max":0.95,"offset_max":255,"pivot":1},
+						"y":{"mode":2,"anchor_min":0.29,"anchor_max":0.29,"offset_min":11,"offset_max":49}
+					}
+				],
+				"children":[
+					{
+						"name":"description_text",
+						"uuid":"65d7ce1b-9ba7-cf6f-8c19-1279f5551c5f",
+						"comps":[
+							{
+								"_t":"TextField",
+								"_v":1,
+								"text":"This is a perk description. It's very long, very long.",
+								"properties":{"font":"CCBackBeat Light","font_size":18,"outline":true,"text_color":-1,"outline_color":-16777216,"multi_line":true,"auto_adjust":true}
+							},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+						]
+					}
+				]
+			},
+			{
+				"name":"unlocks_at_content",
+				"uuid":"9db34bb5-398f-4e6e-e097-140a0f5f767f",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_transform":true,"control_local_bounds":true},
+					{
+						"_t":"Alignment",
+						"x":{"mode":2,"anchor_min":0.14,"anchor_max":0.14,"offset_min":107,"offset_max":1},
+						"y":{"mode":2,"anchor_min":0.23,"anchor_max":0.23,"offset_min":17,"offset_max":1}
+					},
+					{"_t":"LayoutSettings","fit_content_width":true,"fit_content_height":true}
+				],
+				"children":[
+					{
+						"name":"bg",
+						"uuid":"4f3e7acb-2f51-0b2e-eb4b-51085bc9ceea",
+						"comps":[
+							{
+								"_t":"MovieClip",
+								"resource_mc":" | 49e9c85e-8862-4388-b134-03fd0b1f7618",
+								"hidden":true,
+								"control_transform":true,
+								"color_transform":{"multiply":{"r":60,"g":60,"b":60,"a":255}}
+							},
+							{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+						]
+					},
+					{
+						"name":"unlocks_at_text",
+						"uuid":"7568729d-6c2b-1b16-deae-41995793322c",
+						"comps":[
+							{"_t":"Canvas","_v":2,"code_class":"Canvas","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000","control_transform":true,"control_local_bounds":true},
+							{"_t":"Alignment","x":{"mode":2,"offset_min":-160,"offset_max":128},"y":{"mode":2,"offset_min":25,"offset_max":23.489809}}
+						],
+						"children":[
+							{
+								"name":"text",
+								"uuid":"47c73bb7-c440-db0b-2f57-c5ed3ea80ff6",
+								"comps":[
+									{
+										"_t":"TextField",
+										"_v":1,
+										"text":"TID_SEASON_PASS_PERK_UNLOCKS_AT",
+										"control_transform":true,
+										"transform":{"translate":{"x":3.6689315,"y":6.4426394},"scale":{"x":1,"y":1}},
+										"properties":{"font":"CCBackBeat Light","font_size":20,"outline":true,"text_color":-1,"outline_color":-16777216,"h_align":2}
+									},
+									{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":0.57108444}}
+								]
+							}
+						]
+					},
+					{
+						"name":"amount_text",
+						"uuid":"49e99bbe-5ddd-8f9f-bfa2-92bf1b7a6677",
+						"comps":[
+							{
+								"_t":"Canvas",
+								"_v":2,
+								"code_class":"Canvas",
+								"aspect_ratio_limit":{},
+								"padding_horizontal":{},
+								"padding_vertical":{},
+								"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+								"transform":{"translate":{"x":29.977,"y":28.53447},"scale":{"x":1,"y":0.86444837}},
+								"control_local_bounds":true
+							},
+							{"_t":"Alignment","x":{"mode":2,"offset_min":-156,"offset_max":111},"y":{"mode":2,"offset_min":46,"offset_max":26}}
+						],
+						"children":[
+							{
+								"name":"text 1",
+								"uuid":"d38e3bf9-472f-9178-ddae-c51e90446cfe",
+								"comps":[
+									{
+										"_t":"TextField",
+										"_v":1,
+										"text":"1000",
+										"control_transform":true,
+										"transform":{"translate":{"y":-6.404578},"scale":{"x":1,"y":1}},
+										"properties":{"font":"CCBackBeat Light","font_size":20,"outline":true,"text_color":-1,"outline_color":-16777216,"h_align":0}
+									},
+									{
+										"_t":"Alignment",
+										"x":{"mode":2,"anchor_min":0.35,"anchor_max":0.35,"offset_min":27,"offset_max":84,"pivot":0.5},
+										"y":{"mode":2,"offset_max":21.300877}
+									}
+								]
+							},
+							{
+								"name":"MovieClip",
+								"uuid":"ac1f92cb-bb0e-4bfd-fb1c-114af52bde4f",
+								"comps":[
+									{"_t":"MovieClip","resource_mc":" | 49e9c85e-8ad2-429f-a9c8-114d25a71fd2","transform":{"translate":{"x":14.691185,"y":25.098522},"scale":{"x":0.6,"y":0.6}}},
+									{
+										"_t":"Alignment",
+										"x":{"mode":2,"anchor_min":0.9,"anchor_max":0.9,"offset_max":20.7,"pivot":1},
+										"y":{"mode":2,"offset_max":23.7}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

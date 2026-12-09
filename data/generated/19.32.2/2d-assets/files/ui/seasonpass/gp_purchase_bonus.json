@@ -1,0 +1,44 @@
+{
+	"root":{
+		"uuid":"d2e8e274-99f4-d432-7fb9-e3a4bf73f58e",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":" | 49e9c85e-e3e1-492a-9cc5-797ba490e1c5",
+				"code_class":"SeasonPassPurchaseBonusSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"properties":{"title":"_clip/title","bonus_points_text":"_clip/bonus_points/text","completed_text":"_clip/past_completed_text","info_button":"_clip/info"}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"c452228e-26e8-5abf-b807-4dcefdb0c4dc",
+				"comps":[{"_t":"MovieClip","auto_play":true}],
+				"children":[
+					{
+						"name":"bonus_points",
+						"uuid":"c7b3af8e-8fce-4855-cb8a-8d67728f3227",
+						"comps":[{"_t":"MovieClip","auto_play":true}],
+						"children":[
+							{"name":"icon","uuid":"8e765d61-5fb6-4b9a-d26a-3e82a39f0341","comps":[{"_t":"MovieClip","auto_play":true}]},
+							{"name":"text","uuid":"89c42dd9-be23-59f8-2c6d-10189402b6e3","comps":[{"_t":"TextField","_v":1}]}
+						]
+					},
+					{"name":"past_completed_text","uuid":"2d4cea77-8441-4af3-cb66-1f34c4f87c7d","comps":[{"_t":"TextField","_v":1}]},
+					{
+						"name":"info",
+						"uuid":"4d0b6d4c-4a53-072d-d7bd-df1d0404ab5a",
+						"comps":[{"_t":"Button","_v":1,"resize_method":1,"aspect_ratio_limit":{},"on_click":{}}]
+					},
+					{"name":"title","uuid":"f5b19fbc-74dc-50d3-4928-98232a4d87a8","comps":[{"_t":"TextField","_v":1}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

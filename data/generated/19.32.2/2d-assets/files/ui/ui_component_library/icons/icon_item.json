@@ -1,0 +1,301 @@
+{
+	"root":{
+		"uuid":"4315af4c-a36e-571f-c7fe-002b15f0284d",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[125,125],"p":[0,0]}
+			},
+			{"_t":"Alignment","x":{"mode":2,"offset_max":125},"y":{"mode":2,"offset_max":125}},
+			{"_t":"TimelineManager","timelines":[{"name":"icon_selector","asset":"ui/ui_component_library/ui_component_timelines/icon_timelines/tl_icon_item | ea16ff43-7e72-6b51-3eec-77b4dce5ca9d"}]}
+		],
+		"children":[
+			{
+				"name":"book_of_heroes",
+				"uuid":"afc76b74-dfbd-1626-52de-ae2afb84de2c",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-497f-4078-aea0-cf6994088725","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"book_of_spells",
+				"uuid":"2e58f8e6-513e-4c6d-cfe6-4fa06b476b70",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-0458-4936-9b83-073b6b343a19","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"book_of_building",
+				"uuid":"c5b0c829-c601-5137-d389-9a1297bd83a1",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-1f0d-409d-bf84-584e3b19d8ce","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"book_of_fighting",
+				"uuid":"05a033b8-dfc9-4433-14ad-2c3672f02124",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-7c38-44aa-8ee8-b6dfc3e89991","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"book_of_everything",
+				"uuid":"dd659a2e-8a50-171d-9c39-f553bc03323b",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-424b-41a6-b441-0b835fe2ee3e","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"potion_of_pet",
+				"uuid":"f96a6f8d-cdc8-1885-a391-c22f475244d7",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-9c86-4b62-a9a7-bbdcf4ac4204","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"potion_of_hero",
+				"uuid":"1b1b944c-7964-99a9-10c3-052cd6a1de49",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-9a38-40e9-8527-6662a1b9b5a3","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"potion_of_power",
+				"uuid":"3ee18124-1c04-c48a-e3c7-b118ca33cdea",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-4709-47d5-8776-34e47591d0b5","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"potion_of_super",
+				"uuid":"d2c32db7-b88c-c259-adeb-9498bf248da6",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-ce77-4552-b3d7-54aec2dc169f","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"potion_of_builder",
+				"uuid":"6ac1d8b2-b5ef-17e6-4bbe-972f0275f5dc",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-d6e4-4db5-8612-07ac79458657","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"potion_of_research",
+				"uuid":"d3a08249-0468-972f-3455-8d71ebee963f",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-06ad-45e8-99ea-94efc21e9016","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"potion_of_resource",
+				"uuid":"52b69b50-7277-1136-e230-c7f46ceb3af5",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-ae1e-4ac2-b455-78da7c5bb909","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"potion_of_clock_tower",
+				"uuid":"0efb7fcc-30c3-4cae-e122-bdd9bf865009",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-39cc-419f-816c-92fe92f474f2","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"jar_of_stars",
+				"uuid":"121f393d-1952-580e-3315-5ce44ba54291",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-fe4d-4eaf-940e-6e733f8cb44a","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"rune_of_gold",
+				"uuid":"818136fd-d463-4114-8b89-2f962739eb58",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-7211-4ccd-abe4-bdae5ee8eace","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"rune_of_elixir",
+				"uuid":"2c6ac92b-6270-0882-ac44-da0f9314ee97",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-3daa-4134-80a9-6657c9d8a48c","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"rune_of_builder_gold",
+				"uuid":"d879fc5a-cdf7-450f-f75c-cb0db2193ee2",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-57cd-4f2e-a3fd-1701463f93b2","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"rune_of_builder_elixir",
+				"uuid":"0d0d6905-4adb-4da1-1b1c-26632419754e",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-01a1-41ef-9480-afa6718a368a","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"rune_of_dark_elixir",
+				"uuid":"39c39374-0926-0b2b-3367-1bfd65451bd9",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-ec2a-47a8-998e-8354c17dc265","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"ring_of_wall",
+				"uuid":"3d0d9fda-a23c-df27-4a46-54eb7a89f876",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-bb9b-477b-97a3-8bd5c407647b","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"shovel_of_obstacles",
+				"uuid":"51802e0f-60d0-153e-723a-0f9e14a1bad8",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-9ae6-49d2-8178-8f06485d832d","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"hammer_of_heroes",
+				"uuid":"18b8b1f9-fc69-4f44-52a7-f4885a0502ef",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-545c-4200-af57-a80e3c1b0464","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"hammer_of_spells",
+				"uuid":"b34007e0-3c5e-c71a-29c5-1c31581dd00d",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-47d0-4122-b88c-af49a41bbbdd","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"hammer_of_building",
+				"uuid":"171a953a-c4d1-9543-1880-580feb2d4b94",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-2100-49e9-acb4-41f6aa2601e9","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"hammer_of_fighting",
+				"uuid":"df972997-ba0e-4e76-9f05-9222b92a86da",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-d2f0-40cd-a7ea-04f5a02e02c4","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"cc_cake",
+				"uuid":"27bfca68-c835-1b03-dafd-7dcded76fb20",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-0b03-4937-bc6e-2ba08e254d95","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"study_soup",
+				"uuid":"097d14ac-d4bb-015a-a945-8c7747c4da2c",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-335e-4781-b16d-b6d7eba12d41","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"builder_bite",
+				"uuid":"a5df30e2-ed33-8711-152f-a08b4de053ad",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-d2fd-483a-87da-6c700aa922b9","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"mighty_morsel",
+				"uuid":"2fa9cef0-969b-4988-1716-808bde274c21",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-56fd-4671-9f3a-397419898f67","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"power_pancake",
+				"uuid":"c8c5cf75-4ac8-0828-65e1-4ff180a9ead1",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-e9b6-4843-a060-4a7963ac65dd","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			},
+			{
+				"name":"training_treat",
+				"uuid":"554a0dc4-faac-05cf-8bb0-e36428c4a723",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-f33d-462b-bf7c-26e8fc026b30","auto_play":true},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}},
+					{"_t":"AspectRatio"}
+				]
+			}
+		]
+	},
+	"version":3
+}

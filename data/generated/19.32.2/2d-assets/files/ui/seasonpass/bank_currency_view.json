@@ -1,0 +1,56 @@
+{
+	"root":{
+		"uuid":"8ebd6fc2-7fd2-0f18-428b-c01f08a670bf",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"SeasonPassBankCurrency",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[200,30],"p":[0,0]},
+				"properties":{
+					"resource_count_text":"_clip/amount",
+					"gold_fill":"_clip/bar/gold",
+					"elixir_fill":"_clip/bar/elixir",
+					"dark_elixir_fill":"_clip/bar/dark_elixir",
+					"gold2_fill":"_clip/bar/gold",
+					"elixir2_fill":"_clip/bar/bb_elixir",
+					"currency_icon":"_clip/currencies",
+					"bar_bg":"_clip/bar/bar_empty",
+					"bar_animation":"_clip/bar"
+				}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"f9badc9d-3b81-d73c-9cab-79686c101fdb",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-43c3-4748-aa24-1eae19a8b24b","control_transform":true},
+					{"_t":"Constraint","rules":[{"_t":"EdgeAlignment"},{"_t":"EdgeAlignment","edge":2}]}
+				],
+				"children":[
+					{
+						"name":"bar",
+						"uuid":"9ff12fa5-df0a-d460-04e1-8ad880e371de",
+						"comps":[{"_t":"MovieClip","control_transform":true}],
+						"children":[
+							{"name":"bar_empty","uuid":"7cea4b6e-a6af-4f2d-0166-4f943f3746f0","comps":[{"_t":"MovieClip"}]},
+							{"name":"bb_elixir","uuid":"9a38e7cb-b583-ca41-ca71-23f30a124485","comps":[{"_t":"MovieClip"}]},
+							{"name":"dark_elixir","uuid":"70c7a3b4-1baa-44e8-1511-ac055df15c2b","comps":[{"_t":"MovieClip"}]},
+							{"name":"elixir","uuid":"fec29f4e-eab0-8003-31cf-2bef14187de1","comps":[{"_t":"MovieClip"}]},
+							{"name":"gold","uuid":"995b8e41-dd22-9ea6-d308-252ae736e4fa","comps":[{"_t":"MovieClip","control_transform":true}]}
+						]
+					},
+					{"name":"currencies","uuid":"0bb52482-b4fa-52e7-31f7-1da0437e59bf","comps":[{"_t":"MovieClip"}]},
+					{"name":"amount","uuid":"d2c90a69-6a12-d4db-958e-f434407bf4fc","comps":[{"_t":"TextField","_v":1}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

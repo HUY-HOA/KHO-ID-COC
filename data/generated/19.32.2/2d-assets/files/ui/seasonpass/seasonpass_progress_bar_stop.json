@@ -1,0 +1,67 @@
+{
+	"root":{
+		"uuid":"75d672bd-1efb-46eb-7a64-36787ec8a52a",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"SeasonPassProgressBarStopSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"transform":{"translate":{},"scale":{"x":1.2,"y":1.2}},
+				"control_local_bounds":true,
+				"properties":{"checkpoint_empty":"checkpoint/checkpoint_empty","checkpoint_filled":"checkpoint/checkpoint_filled","points_container":"points","points_text":"points/amount","gemming_price":"gemming_widget/button0/_clip/amount","gemming_widget":"gemming_widget","gemming_button":"gemming_widget/button0"}
+			}
+		],
+		"children":[
+			{
+				"name":"checkpoint",
+				"uuid":"c1c7c003-ab7f-560f-38d8-839e5eb12d27",
+				"comps":[{"_t":"MovieClip","resource_mc":" | 49e9c85e-4bf8-4d9e-9699-fa142ba380f4","control_transform":true}],
+				"children":[
+					{"name":"checkpoint_empty","uuid":"6f8ebc5b-34e4-4489-7726-00c8c418c52f","comps":[{"_t":"MovieClip"}]},
+					{"name":"checkpoint_filled","uuid":"0908c178-354d-cd09-7716-33b27c49929b","comps":[{"_t":"MovieClip","control_transform":true}]}
+				]
+			},
+			{
+				"name":"points",
+				"uuid":"20742014-1697-5b14-32e7-0fd8df44f755",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-371c-4ac4-97c6-4d3d43211cf6","control_transform":true,"transform":{"translate":{},"scale":{"x":1.1,"y":1.1}}}
+				],
+				"children":[
+					{"name":"icon","uuid":"3a5fa6bf-6721-05b9-3a71-3402b8266147","comps":[{"_t":"MovieClip"}]},
+					{"name":"amount","uuid":"9b533377-a49a-5297-2ce6-69730bf11186","comps":[{"_t":"TextField","_v":1,"text":"999"}]}
+				]
+			},
+			{
+				"name":"gemming_widget",
+				"uuid":"2b482740-526e-13c4-5f7a-f3881717a304",
+				"comps":[
+					{"_t":"MovieClip","resource_mc":" | 49e9c85e-9a7e-4b32-ab60-9f6543055d90","control_transform":true,"transform":{"translate":{"y":-2},"scale":{"x":0.8,"y":0.8}}}
+				],
+				"children":[
+					{
+						"name":"button0",
+						"uuid":"b831dd64-4f82-5636-b610-e4f621c4b40d",
+						"comps":[{"_t":"Button","_v":1,"resize_method":1,"aspect_ratio_limit":{},"on_click":{},"control_local_bounds":true}],
+						"children":[
+							{
+								"name":"_clip",
+								"uuid":"c9574cf3-7d9f-570f-b5e8-9ca27896529f",
+								"comps":[{"_t":"MovieClip"}],
+								"children":[
+									{"name":"amount","uuid":"023c2b82-3d7a-8681-dfa3-0f593196ad7e","comps":[{"_t":"TextField","_v":1}]}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

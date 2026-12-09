@@ -1,0 +1,51 @@
+{
+	"root":{
+		"uuid":"d6b9345e-1b5e-9b8e-0334-464454ae8f31",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"SeasonPassPremiumIndicatorSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"local_bounds":{"s":[312,81],"p":[0.49,0]},
+				"properties":{"season_name":"content/season_name","timer":"content/timer/time","badge":"content/gp_logos"}
+			}
+		],
+		"children":[
+			{"name":"bg","uuid":"5cc0c15a-1ccf-c6d3-647e-6917b090abc3","comps":[{"_t":"MovieClip","resource_mc":" | 49e9c85e-2658-4f88-b7bc-1b55a066a6e0","auto_play":true,"hidden":true}]},
+			{
+				"name":"content",
+				"uuid":"ddc1df7c-8dfe-c67e-6231-e09517793081",
+				"comps":[{"_t":"MovieClip","resource_mc":" | 49e9c85e-0614-40a2-8334-67a67638d573"},{"_t":"AspectRatio","match_mode":1}],
+				"children":[
+					{
+						"name":"background",
+						"uuid":"a8334ecc-c64d-57dc-db7e-7114d69a15af",
+						"comps":[
+							{"_t":"MovieClip","hidden":true},
+							{
+								"_t":"Alignment",
+								"x":{"mode":3,"anchor_max":1},
+								"y":{"mode":2,"anchor_min":1,"anchor_max":1,"offset_max":100,"pivot":1}
+							}
+						]
+					},
+					{"name":"gp_logos","uuid":"40c9c7bd-42bf-1f53-c840-ff9674de7e0c","comps":[{"_t":"MovieClip","initial_frame":"goldpass"}]},
+					{
+						"name":"timer",
+						"uuid":"4bc6e8fc-35e3-c661-d5df-163a61d17632",
+						"comps":[{"_t":"MovieClip"}],
+						"children":[
+							{"name":"time","uuid":"59254c02-8cab-061f-43d1-4936471416f3","comps":[{"_t":"TextField","_v":1,"text":"Ends in: 15d 23h"}]}
+						]
+					},
+					{"name":"season_name","uuid":"4196bc15-e4c4-8e84-fba2-d29e45d409af","comps":[{"_t":"TextField","_v":1,"text":"Season Name"}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

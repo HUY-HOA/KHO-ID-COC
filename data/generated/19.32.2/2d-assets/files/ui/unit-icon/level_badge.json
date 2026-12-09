@@ -1,0 +1,26 @@
+{
+	"root":{
+		"uuid":"6e23fc6c-ccc2-c583-e800-9948d55d1b9f",
+		"comps":[{"_t":"Canvas","_v":2,"resource_mc":" | 49e9c85e-b212-4793-92dd-45152bedf8c0","aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask_shape":" | 00000000-0000-0000-0000-000000000000"}],
+		"children":[
+			{"name":"_clip","uuid":"2b61b0b9-5fc8-c75f-439e-31e27123a103","comps":[{"_t":"MovieClip"}]},
+			{
+				"name":"amount",
+				"uuid":"7653bafd-398f-4687-d82e-4f2debbb9e5c",
+				"comps":[
+					{"_t":"TextField","_v":1,"fit_text_size":true,"text":"10","local_bounds":{"s":[20,0],"p":[0,0]}},
+					{
+						"_t":"Constraint",
+						"rules":[
+							{"_t":"EdgeAlignment","anchor":0.15},
+							{"_t":"EdgeAlignment","edge":1,"anchor":0.85,"pivot":1},
+							{"_t":"EdgeAlignment","edge":2,"anchor":0.15},
+							{"_t":"EdgeAlignment","edge":3,"anchor":0.85,"pivot":1}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

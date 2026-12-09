@@ -1,0 +1,53 @@
+{
+	"root":{
+		"uuid":"ddea824b-953c-d538-ef1f-273a8a2e9419",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"SeasonPassStampTaskSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[100,100],"p":[0,0]},
+				"properties":{"main_clip":"_clip","points_amount":"_clip/tasks/gp_point_amount/amount","tasks_clip":"_clip/tasks"}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"3041a384-2ab8-8b03-ee85-adcf429b04d9",
+				"comps":[
+					{
+						"_t":"MovieClip",
+						"resource_mc":" | 49e9c85e-0cd8-481f-a685-8b9bf706ef81",
+						"control_transform":true,
+						"transform":{"translate":{"x":50.024998,"y":49.999996},"scale":{"x":1,"y":1}}
+					},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1,"pivot":0.5},"y":{"mode":3,"anchor_max":1,"pivot":0.5}},
+					{"_t":"AspectRatio","match_mode":1}
+				],
+				"children":[
+					{
+						"name":"tasks",
+						"uuid":"beb59f6e-a37a-55d5-d64e-977fbd4022f9",
+						"comps":[{"_t":"MovieClip","auto_play":true}],
+						"children":[
+							{
+								"name":"gp_point_amount",
+								"uuid":"066b1ff0-232a-c1d9-c61b-ea9fdeeffa8f",
+								"comps":[{"_t":"MovieClip","auto_play":true}],
+								"children":[
+									{"name":"amount","uuid":"0e94313f-59f1-5509-c462-d58874e26fa3","comps":[{"_t":"TextField","_v":1}]}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"version":3
+}

@@ -1,0 +1,36 @@
+{
+	"root":{
+		"uuid":"b906f02c-5379-9223-0688-6a17cdeadd7c",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":" | 49e9c85e-2763-4782-90b8-bdd197f1349e",
+				"code_class":"SeasonPassPointsWidgetSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_transform":true,
+				"transform":{"translate":{"y":-4},"scale":{"x":0.8,"y":0.8}},
+				"control_local_bounds":true,
+				"properties":{"points_text":"_clip/amount","badge_clip":"_clip"}
+			},
+			{"_t":"Alignment","x":{"mode":2},"y":{"mode":2}}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"85ba2daa-cebb-5827-b72d-2a35b2e2a7a0",
+				"comps":[
+					{"_t":"MovieClip","control_transform":true,"transform":{"translate":{"x":-64,"y":10},"scale":{"x":1,"y":1}}}
+				],
+				"children":[
+					{"name":"icon","uuid":"88d7212d-0008-8230-c6db-8390e81736a7","comps":[{"_t":"MovieClip"}]},
+					{"name":"amount","uuid":"bafbb2ab-c045-87e9-231d-5b31ec0f34f6","comps":[{"_t":"TextField","_v":1,"text":"999"}]}
+				]
+			}
+		]
+	},
+	"version":3
+}

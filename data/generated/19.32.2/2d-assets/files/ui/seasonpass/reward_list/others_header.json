@@ -1,0 +1,50 @@
+{
+	"root":{
+		"uuid":"2aec6fd6-ee32-caa9-5fc4-5f557905f1d2",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"resource_mc":" | 49e9c85e-9db1-46f3-b367-fadbd81b732a",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[805,40],"p":[0,0]}
+			}
+		],
+		"children":[
+			{
+				"name":"_clip",
+				"uuid":"c1fd790e-645e-4366-1e32-1b4182b77d83",
+				"comps":[{"_t":"MovieClip","auto_play":true},{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}]
+			},
+			{
+				"name":"TextField",
+				"uuid":"baaad478-d76d-dea8-12cd-d4cbbfef6661",
+				"comps":[
+					{
+						"_t":"TextField",
+						"_v":1,
+						"fit_text_size":true,
+						"text":"TID_SEASON_PASS_REWARDS_RUNES",
+						"properties":{
+							"font":"Supercell-Magic",
+							"font_size":16,
+							"outline":true,
+							"text_color":-1,
+							"outline_color":-16777216,
+							"multi_line":false,
+							"auto_adjust":false,
+							"h_align":2,
+							"v_align":1
+						}
+					},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":3,"anchor_max":1}}
+				]
+			}
+		]
+	},
+	"version":3
+}

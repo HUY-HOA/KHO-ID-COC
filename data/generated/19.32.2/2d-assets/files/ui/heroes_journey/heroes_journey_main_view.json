@@ -1,0 +1,101 @@
+{
+	"root":{
+		"uuid":"b4bcc58d-8afc-dca7-4f73-b79bc6a8b94f",
+		"comps":[
+			{
+				"_t":"Canvas",
+				"_v":2,
+				"code_class":"HeroesJourneyMainSchema",
+				"aspect_ratio_limit":{},
+				"padding_horizontal":{},
+				"padding_vertical":{},
+				"mask_shape":" | 00000000-0000-0000-0000-000000000000",
+				"control_local_bounds":true,
+				"local_bounds":{"s":[1280,547],"p":[0,0]},
+				"properties":{"rewardsarea":"rewards","heroes_panel":"panel_area/heroes_panel","shiny_ore":"ores_panel/shiny","glowy_ore":"ores_panel/glowy","starry_ore":"ores_panel/starry","backgroundarea":"background"}
+			}
+		],
+		"children":[
+			{"name":"background","uuid":"aad2e14f-3256-140e-a359-131a278f168f","base":"ui/heroes_journey/heroes_journey_background_view | 1a94981f-6b0c-b406-ab39-b17e3bb5a81c"},
+			{"name":"rewards","uuid":"52568c2a-3597-5dc8-741f-a6b24ae1788e","base":"ui/heroes_journey/heroes_journey_rewards_view | 1a94981f-863b-b5dd-461d-7582ffaa3108"},
+			{
+				"name":"panel_area",
+				"uuid":"415ac3c6-46ad-400c-882a-3e9ea15dcb0b",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{},"mask":true,"mask_shape":" | 00000000-0000-0000-0000-000000000000","properties":{}},
+					{"_t":"Alignment","x":{"mode":3,"anchor_max":1},"y":{"mode":2,"offset_min":5,"offset_max":100}}
+				],
+				"children":[{"name":"heroes_panel","uuid":"3b56319a-a34f-c51e-432e-3607e4e89bff","base":"ui/heroes_journey/heroes_journey_heroes_panel | 1a94981f-fc38-fef2-5c3c-6808bb47de81"}]
+			},
+			{
+				"name":"ores_panel",
+				"uuid":"fb7934d6-24f3-4386-64c7-814b3af7f9e2",
+				"comps":[
+					{"_t":"Canvas","_v":2,"aspect_ratio_limit":{},"padding_horizontal":{},"padding_vertical":{"x":6},"mask_shape":" | 00000000-0000-0000-0000-000000000000"},
+					{
+						"_t":"Alignment",
+						"x":{"mode":3,"anchor_max":1,"offset_max":3},
+						"y":{"mode":2,"anchor_min":1,"anchor_max":1,"offset_max":50,"pivot":1}
+					},
+					{"_t":"StackPanel","child_spacing":30,"fill_type":2,"children_alignment":1,"wrap_direction":2}
+				],
+				"children":[
+					{"name":"shiny","uuid":"0683e075-c62d-4b43-a269-5005de721073","base":"ui/heroes_journey/heroes_journey_ore_item | 1a94981f-8b3d-7cad-0b5c-be145427316a"},
+					{"name":"glowy","uuid":"41b6e6ee-0a54-c1fa-bcda-ecd637ab7b82","base":"ui/heroes_journey/heroes_journey_ore_item | 1a94981f-8b3d-7cad-0b5c-be145427316a"},
+					{"name":"starry","uuid":"eef2e9ef-36ee-87f4-8c33-a1191b52c6ad","base":"ui/heroes_journey/heroes_journey_ore_item | 1a94981f-8b3d-7cad-0b5c-be145427316a"}
+				]
+			}
+		]
+	},
+	"diffrecords":[
+		{
+			"uuid":"aad2e14f-3256-140e-a359-131a278f168f",
+			"node_path":"background",
+			"entries":[
+				{
+					"op":2,
+					"path":"comps/Alignment",
+					"value":{"x":{"mode":3,"anchor_max":1,"offset_max":3},"y":{"mode":3,"anchor_max":1},"_t":"Alignment"}
+				},
+				{"op":1,"path":"comps/Canvas/control_local_bounds","value":[]},
+				{"op":1,"path":"comps/Canvas/local_bounds","value":[]}
+			]
+		},
+		{
+			"uuid":"52568c2a-3597-5dc8-741f-a6b24ae1788e",
+			"node_path":"rewards",
+			"entries":[
+				{
+					"op":2,
+					"path":"comps/Alignment",
+					"value":{"x":{"mode":3,"anchor_max":1,"offset_max":3},"y":{"mode":3,"anchor_max":1,"offset_max":-50},"_t":"Alignment"}
+				},
+				{"op":1,"path":"comps/Canvas/control_local_bounds","value":[]},
+				{"op":1,"path":"comps/Canvas/local_bounds","value":[]}
+			]
+		},
+		{
+			"uuid":"3b56319a-a34f-c51e-432e-3607e4e89bff",
+			"node_path":"panel_area/heroes_panel",
+			"entries":[
+				{
+					"op":2,
+					"path":"comps/Alignment",
+					"value":{"x":{"mode":2,"offset_min":5,"offset_max":46.5},"y":{"mode":2,"offset_min":5,"offset_max":38},"_t":"Alignment"}
+				},
+				{"op":1,"path":"comps/Canvas/local_bounds","value":[]}
+			]
+		},
+		{
+			"uuid":"41b6e6ee-0a54-c1fa-bcda-ecd637ab7b82",
+			"node_path":"ores_panel/glowy",
+			"entries":[{"op":1,"path":"comps/Canvas/transform","value":[]}]
+		},
+		{
+			"uuid":"eef2e9ef-36ee-87f4-8c33-a1191b52c6ad",
+			"node_path":"ores_panel/starry",
+			"entries":[{"op":1,"path":"comps/Canvas/transform","value":[]}]
+		}
+	],
+	"version":3
+}
