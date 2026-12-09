@@ -445,6 +445,20 @@ def write_chunk_dir(rel_dir, records, key):
 
 asset_chunks = write_chunk_dir("assets", assets, "assets")
 apk_only_chunks = write_chunk_dir("apk-only-assets", apk_only_assets, "assets")
+
+# A compact exact-key locator lets clients fetch only the asset chunk they need.
+asset_key_locations = {}
+for record_index, asset in enumerate(assets):
+    asset_key_locations[asset["asset_key"]] = {
+        "chunk_path": asset_chunks[record_index // CHUNK]["path"],
+        "record_index": record_index % CHUNK,
+    }
+write_json(OUT / "asset-key-index.json", {
+    "schema_version": 1,
+    "record_count": len(asset_key_locations),
+    "items": asset_key_locations,
+})
+
 short_ids = [
     {"short_id": sid, "asset_keys": [x["asset_key"] for x in vals],
      "asset_filenames": [x.get("asset_filename") for x in vals]}
@@ -510,6 +524,8 @@ write_json(OUT / "manifest.json", {
     "asset_records": len(assets),
     "asset_records_present_in_apk": present_meta,
     "asset_records_stored_in_repository": stored_meta,
+    "asset_key_index_path": "asset-key-index.json",
+    "asset_key_index_record_count": len(asset_key_locations),
     "apk_only_asset_records": len(apk_only_assets),
     "apk_only_visual_asset_records": apk_only_visual_count,
     "apk_only_media_asset_records": apk_only_media_count,
@@ -534,6 +550,8 @@ write_json(OUT / "manifest.json", {
         "All relations retain source table and row provenance.",
         "Container exports are recorded separately from the container file path.",
         "All assets.scdb metadata entries whose exact assetFilename exists as a standalone file in the APK are extracted into 2D-assets, 3D-assets or registry-assets; availability is not fabricated.",
+        "Audio/video attachments and direct media are indexed separately from visual assets.",
+        "asset-key-index.json locates each exact asset_key in its chunk without downloading all asset chunks.",
         "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
         "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
         "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package."
