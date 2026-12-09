@@ -4,10 +4,10 @@
   "source_apk_sha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
   "status": "generated_with_unresolved_references",
   "assets_scdb_meta_rows": 6515,
-  "asset_records": 6627,
-  "asset_records_present_in_apk": 984,
-  "asset_records_stored_in_repository": 984,
-  "apk_only_visual_asset_records": 112,
+  "asset_records": 7408,
+  "asset_records_present_in_apk": 2105,
+  "asset_records_stored_in_repository": 2105,
+  "apk_only_visual_asset_records": 893,
   "unique_short_ids": 357,
   "unique_asset_uuids": 6515,
   "game_entity_rows_indexed": 8889,
@@ -43,13 +43,17 @@
       },
       {
         "path": "assets/part-0007.json",
-        "record_count": 627
+        "record_count": 1000
+      },
+      {
+        "path": "assets/part-0008.json",
+        "record_count": 408
       }
     ],
     "apk_only_assets": [
       {
         "path": "apk-only-assets/part-0001.json",
-        "record_count": 112
+        "record_count": 893
       }
     ],
     "by_short_id": [
@@ -113,7 +117,7 @@
       },
       {
         "path": "by-path/part-0014.json",
-        "record_count": 142
+        "record_count": 923
       }
     ],
     "by_uuid": [
@@ -262,6 +266,7 @@
     "Container exports are recorded separately from the container file path.",
     "All assets.scdb metadata entries whose exact assetFilename exists as a standalone file in the APK are extracted into 2D-assets, 3D-assets or registry-assets; availability is not fabricated.",
     "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
+    "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
     "The map indexes the decoded logic tables and assets.scdb metadata present in this APK-derived package."
   ]
 }

@@ -10,6 +10,6 @@
     "Exact basename matches for export names and visual reference fields.",
     "No substring, fuzzy, community, or guessed ID matching is used."
   ],
-  "availability_policy": "present_in_apk reports exact path membership in the APK inventory; stored_in_repository reports whether the extracted binary is committed in 2d-assets/files or 3d-assets.",
+  "availability_policy": "present_in_apk is true for exact APK paths or a decoded base-attachment header path; stored_in_repository reports whether the extracted binary is committed in 2d-assets/files, 3d-assets, registry-assets, or attachment-assets.",
   "unresolved_policy": "References that look visual but do not resolve are retained with status=unresolved for audit; no replacement target is invented."
 }
