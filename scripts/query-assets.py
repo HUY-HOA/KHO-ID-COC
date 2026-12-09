@@ -110,11 +110,27 @@ else:
 
 assets = []
 if asset_keys:
-    for chunk_info in manifest.get("chunks", {}).get("assets", []):
-        payload = read_json(map_root / chunk_info["path"])
-        for asset in payload.get("assets", []):
-            if str(asset.get("asset_key")) in asset_keys:
-                assets.append(asset)
+    locator_path = manifest.get("asset_key_index_path")
+    if locator_path:
+        locator = read_json(map_root / locator_path).get("items", {})
+        by_chunk = {}
+        for key in asset_keys:
+            location = locator.get(key)
+            if location:
+                by_chunk.setdefault(location["chunk_path"], []).append((key, int(location["record_index"])))
+        for chunk_path, locations in by_chunk.items():
+            records = read_json(map_root / chunk_path).get("assets", [])
+            for key, record_index in locations:
+                if 0 <= record_index < len(records):
+                    asset = records[record_index]
+                    if str(asset.get("asset_key")) == key:
+                        assets.append(asset)
+    else:
+        for chunk_info in manifest.get("chunks", {}).get("assets", []):
+            payload = read_json(map_root / chunk_info["path"])
+            for asset in payload.get("assets", []):
+                if str(asset.get("asset_key")) in asset_keys:
+                    assets.append(asset)
 
 result = {
     "game_data_version": root.name,
