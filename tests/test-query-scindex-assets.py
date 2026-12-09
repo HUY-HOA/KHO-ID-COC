@@ -64,10 +64,10 @@ class QueryScindexAssetsTests(unittest.TestCase):
             "table_count": 2,
             "tables": [
                 {"table_name": "movie-clip", "row_count": 1, "chunks": [
-                    {"path": "scindex-catalog/data__assetdata.multitable/tables/movie-clip/part-0001.json", "row_count": 1}
+                    {"path": "tables/movie-clip/part-0001.json", "row_count": 1}
                 ]},
                 {"table_name": "swf", "row_count": 1, "chunks": [
-                    {"path": "scindex-catalog/data__assetdata.multitable/tables/swf/part-0001.json", "row_count": 1}
+                    {"path": "tables/swf/part-0001.json", "row_count": 1}
                 ]},
             ],
         }
