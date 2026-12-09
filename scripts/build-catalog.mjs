@@ -12,6 +12,7 @@ if (!inputRoot || !outputRoot) {
 }
 const EX3D = /(^|[\/_.-])3d([\/_.-]|$)|particle_effects_3d/i;
 const EX3D_VALUE = /(^|[^a-z0-9])3d([^a-z0-9]|$)|(?:^|[_-])3d(?:[_-]|$)/i;
+const EX3D_FIELD = /(?:^|[^a-z0-9])3d(?:$|[^a-z0-9])|geometry|normalmap|materialmap|emissionmap|particleeffect3d|abilityeffect3d/i;
 const IDENTIFIER_FIELD = /(^id$|id$|^tid$|^name$|asset|export|file|resource|icon|sprite|texture|effect|deco|skin|object|building|character|projectile|scenery|background|part|variant|layout|model|prefab|visual)/i;
 const PRIMARY_ID = new Set(['id','dataid','globalid','uniqueid','objectid','itemid','instanceid']);
 const NAME_KEYS = new Set(['name','internalname','exportname','filename','objectname']);
