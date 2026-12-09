@@ -1,20 +1,20 @@
 {
   "game_version": "19.32.2",
-  "status": "csv_tables_decoded_binary_indexes_unparsed",
+  "status": "csv_and_scindex_decoded_with_unparsed_binary",
   "source_csv_file_count": 141,
   "decoded_csv_file_count": 141,
   "failed_csv_file_count": 0,
   "source_data_row_count_before_3d_filter": 287404,
   "retained_row_count": 287404,
   "rows_excluded_by_3d_marker": 0,
-  "fields_stripped_3d_asset_refs": 4456,
+  "fields_stripped_3d_asset_refs": 8183,
   "all_id_record_count": 287404,
   "rows_with_primary_id_field": 13126,
   "rows_without_detected_primary_id_field": 274278,
   "distinct_primary_id_values": 12087,
-  "identifier_like_reference_count": 352262,
+  "identifier_like_reference_count": 351941,
   "binary_index_count": 18,
-  "binary_index_unparsed_count": 18,
+  "binary_index_unparsed_count": 1,
   "excluded_3d_paths": [
     "csv/3d.csv",
     "csv/3d_environment.csv",
@@ -53,7 +53,7 @@
       "status": "decoded",
       "row_count": 11425,
       "rows_excluded_3d": 0,
-      "fields_stripped_3d_asset_refs": 368,
+      "fields_stripped_3d_asset_refs": 3774,
       "rows_without_primary_id": 11425,
       "id_record_chunks": 3,
       "id_index_chunks": 0
@@ -141,7 +141,7 @@
       "status": "decoded",
       "row_count": 654,
       "rows_excluded_3d": 0,
-      "fields_stripped_3d_asset_refs": 14,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 654,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -548,7 +548,7 @@
       "status": "decoded",
       "row_count": 113,
       "rows_excluded_3d": 0,
-      "fields_stripped_3d_asset_refs": 1,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 113,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -1362,7 +1362,7 @@
       "status": "decoded",
       "row_count": 461,
       "rows_excluded_3d": 0,
-      "fields_stripped_3d_asset_refs": 3227,
+      "fields_stripped_3d_asset_refs": 3563,
       "rows_without_primary_id": 12,
       "id_record_chunks": 1,
       "id_index_chunks": 2
@@ -1577,5 +1577,22 @@
       "id_index_chunks": 1
     }
   ],
-  "errors": []
+  "errors": [],
+  "scindex_source_file_count": 17,
+  "scindex_prepared_count": 17,
+  "scindex_decoded_count": 17,
+  "scindex_failed_count": 0,
+  "scindex_parsed_row_count": 11749,
+  "scindex_global_id_entry_count": 11749,
+  "scindex_distinct_global_id_count": 11749,
+  "scindex_rows_without_global_id": 0,
+  "csv_global_id_reference_count": 2049,
+  "global_id_unique_count": 12373,
+  "global_id_reference_count": 13798,
+  "binary_index_decoded_count": 17,
+  "binary_index_failed_count": 0,
+  "binary_index_unparsed_sources": [
+    "assets.scdb"
+  ],
+  "binary_index_failed_sources": []
 }
