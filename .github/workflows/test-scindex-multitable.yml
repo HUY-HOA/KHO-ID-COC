@@ -8,7 +8,9 @@ on:
       - "scripts/query-scindex-assets.py"
       - "scripts/build-assetdata-link-map.py"
       - "scripts/query-assetdata-links.py"
+      - "scripts/build-logic-asset-links.py"
       - "tests/test-build-assetdata-link-map.py"
+      - "tests/test-build-logic-asset-links.py"
       - "tests/test-query-assetdata-links.py"
       - "tests/test-decode-multitable-scindex.py"
       - "tests/test-query-scindex-assets.py"
@@ -40,7 +42,7 @@ jobs:
           python-version: "3.12"
 
       - name: Compile decoder and query utilities
-        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py scripts/build-assetdata-link-map.py scripts/query-assetdata-links.py
+        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py scripts/build-assetdata-link-map.py scripts/query-assetdata-links.py scripts/build-logic-asset-links.py
 
       - name: Run parser tests
         run: python3 tests/test-decode-multitable-scindex.py -v
@@ -53,6 +55,9 @@ jobs:
 
       - name: Test assetdata crosswalk query CLI
         run: python3 tests/test-query-assetdata-links.py -v
+
+      - name: Test logic-table asset references
+        run: python3 tests/test-build-logic-asset-links.py -v
 
       - name: Decode the preserved APK assetdata binary
         run: |
@@ -110,4 +115,18 @@ jobs:
           assert row["swf_path"] == "sc/april25.sc", row
           assert row["swf_asset"]["asset_map"]["uuid"] == "4b18244b-d09a-61d0-30ce-2e6cf4f180b2", row
           print("Exact movie-clip export-to-SWF-to-UUID query passed.")
+          PY
+
+      - name: Build logic-to-asset crosswalk from APK logic tables
+        run: |
+          python3 scripts/build-logic-asset-links.py data/generated/19.32.2
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/generated/19.32.2/logic-asset-links/manifest.json").read_text(encoding="utf-8"))
+          assert manifest["logic_table_count"] >= 80, manifest["logic_table_count"]
+          assert manifest["source_rows_scanned"] > 40000, manifest["source_rows_scanned"]
+          assert manifest["asset_reference_count"] > 1000, manifest["asset_reference_count"]
+          assert manifest["reference_status_counts"].get("swf_export_matched_exact", 0) > 0, manifest["reference_status_counts"]
+          print("Real APK logic-to-asset crosswalk checks passed.")
           PY
