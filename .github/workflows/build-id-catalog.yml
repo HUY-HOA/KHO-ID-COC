@@ -42,6 +42,34 @@ jobs:
       - name: Decode and index source tables
         run: node scripts/build-catalog.mjs .work/source data/generated
 
+      - name: Prepare APK-derived SCINDEX inputs
+        run: node scripts/prepare-scindex.mjs .work/source .work/scindex-input
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check out pinned SCINDEX decoder
+        shell: bash
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Enjoyop2/SC_INDEX_TOOL.git .work/scindex-tool
+          git -C .work/scindex-tool checkout --detach 90718b8d8461d9617fc1e37dd0b6232bb9631f61
+
+      - name: Decode APK-derived SCINDEX tables
+        shell: bash
+        continue-on-error: true
+        run: |
+          python3 .work/scindex-tool/main.py decode .work/scindex-input --json --no-verify > .work/scindex-decode.log 2>&1
+          result=$?
+          cat .work/scindex-decode.log
+          echo "SCINDEX_DECODER_EXIT_CODE=$result" >> "$GITHUB_ENV"
+          exit "$result"
+
+      - name: Merge SCINDEX IDs into versioned catalog
+        if: always()
+        run: node scripts/merge-scindex.mjs .work/scindex-input data/generated .work/scindex-decode.log
+
       - name: Publish generated catalog
         shell: bash
         run: |
