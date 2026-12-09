@@ -36,3 +36,19 @@ jobs:
 
       - name: Run lookup tests
         run: python3 tests/test-query-ids.py -v
+
+      - name: Smoke-test against the committed APK catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/query-ids.py --global-id 1000001 --no-rows > /tmp/global-id.json
+          python3 scripts/query-ids.py --tid TID_BUILDING_CANNON --language vi --no-rows > /tmp/tid-vi.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          global_id = json.loads(Path("/tmp/global-id.json").read_text(encoding="utf-8"))
+          tid_vi = json.loads(Path("/tmp/tid-vi.json").read_text(encoding="utf-8"))
+          assert global_id["matched_index_records"] > 0, "GlobalID smoke lookup returned no match"
+          assert any(x.get("text") == "Đại bác" for x in tid_vi["localizations"]), "Vietnamese localization smoke lookup did not return Đại bác"
+          print("Real catalog smoke checks passed.")
+          PY
