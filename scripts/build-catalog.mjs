@@ -10,6 +10,7 @@ if (!inputRoot || !outputRoot) {
   console.error('Usage: node scripts/build-catalog.mjs <unzipped-source-root> <output-root>');
   process.exit(2);
 }
+const INCLUDE_3D = process.env.COC_INCLUDE_3D === '1';
 const EX3D = /(^|[\/_.-])3d([\/_.-]|$)|particle_effects_3d/i;
 const EX3D_VALUE = /(?:^|[\\/])sc3d(?:[\\/]|$)|(?:^|[\\/])3d(?:[\\/]|$)|(?:^|[_/.-])3d(?:$|[_/.-])|_3d(?:_|\.|$)|\.(?:glb|gltf|fbx|obj)(?:$|[?#])/i;
 const EX3D_FIELD = /(?:^|[^a-z0-9])3d(?:$|[^a-z0-9])|geometry|normalmap|materialmap|emissionmap|particleeffect3d|abilityeffect3d/i;
@@ -144,19 +145,19 @@ async function writeChunks(root,kind,table,source,cat,records,isIndex=false) {
 const dataRoot=await locateRoot(inputRoot);
 const files=await walk(dataRoot);
 const relFiles=files.map(f=>relative(dataRoot,f).replaceAll('\\\\','/'));
-const excluded3DPaths=relFiles.filter(p=>EX3D.test(p));
-const csvFiles=files.filter(f=>f.toLowerCase().endsWith('.csv') && !EX3D.test(relative(dataRoot,f).replaceAll('\\\\','/')));
+const excluded3DPaths=INCLUDE_3D?[]:relFiles.filter(p=>EX3D.test(p));
+const csvFiles=files.filter(f=>f.toLowerCase().endsWith('.csv') && (INCLUDE_3D || !EX3D.test(relative(dataRoot,f).replaceAll('\\\\','/'))));
 const binaryFiles=files.filter(f=>{
   const p=relative(dataRoot,f);
-  return (p.toLowerCase().endsWith('.scindex') || p.toLowerCase()==='assets.scdb') && !EX3D.test(p);
+  return (p.toLowerCase().endsWith('.scindex') || p.toLowerCase()==='assets.scdb') && (INCLUDE_3D || !EX3D.test(p));
 });
 const fingerprintFile=files.find(f=>basename(f).toLowerCase()==='fingerprint.json');
-let fingerprint=null, fingerprintError=null, gameVersion='unknown';
+let fingerprint=null, fingerprintError=null, gameVersion=process.env.GAME_VERSION||'unknown';
 if(fingerprintFile) {
   try {
     const b=await decode(await readFile(fingerprintFile));
     fingerprint=JSON.parse(b.toString('utf8').replace(/^\\uFEFF/,''));
-    gameVersion=findVersion(fingerprint)||'unknown';
+    gameVersion=findVersion(fingerprint)||process.env.GAME_VERSION||'unknown';
   } catch(e) { fingerprintError=String(e?.message||e); }
 }
 gameVersion=String(gameVersion).trim().replace(/[^A-Za-z0-9._-]+/g,'_')||'unknown';
@@ -191,7 +192,7 @@ for(const file of csvFiles) {
       headers.forEach((h,j)=>{row[h]=cells[j]??'';});
       if(cells.length>headers.length) row.__extra_columns=cells.slice(headers.length);
       const rowIndex=i+1; sourceRows++;
-      const stripped3DFields = strip3DAssetFields(row);
+      const stripped3DFields = INCLUDE_3D ? [] : strip3DAssetFields(row);
       tableFieldsStripped3D += stripped3DFields.length;
       fieldsStripped3DAssetRefs += stripped3DFields.length;
       retainedRows++;
@@ -264,7 +265,15 @@ await writeJson(join(versionRoot,'coverage.json'),{
 });
 await writeJson(join(versionRoot,'source-manifest.json'),{
   game_version:gameVersion,fingerprint,fingerprint_parse_error:fingerprintError,
-  source:{
+  source:process.env.SOURCE_TYPE==='apk'?{
+    repository:'https://github.com/HUY-HOA/COC-LIO',
+    path:process.env.SOURCE_APK_NAME||'com.supercell.clashofclans_19.32.4.apk',
+    release_url:process.env.SOURCE_RELEASE_URL||'https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets',
+    apk_sha256:process.env.SOURCE_APK_SHA256||null,
+    apk_bytes:Number(process.env.SOURCE_APK_BYTES||0)||null,
+    extracted_asset_file_count:files.length,
+    catalog_policy:'2D and 3D rows, fields, paths and SCINDEX references retained; raw model payloads remain in the source APK.'
+  }:{
     repository:'https://github.com/HUY-HOA/COC-LIO',path:'Dữ liệu game.zip',
     git_blob_sha:'7f863377ff910f70fc3f6bd9b56ceca992700662',
     zip_sha256:process.env.SOURCE_ZIP_SHA256||null,
@@ -272,7 +281,7 @@ await writeJson(join(versionRoot,'source-manifest.json'),{
     known_zip_entry_count:172,extracted_file_count:files.length
   },
   generated_at_utc:new Date().toISOString(),decoder:{package:'sc-compression',version:'2.1.0'},
-  filters:{excluded_3d_path_pattern:EX3D.source,stripped_3d_field_pattern:EX3D_FIELD.source,stripped_3d_asset_value_pattern:EX3D_VALUE.source,policy:'Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified.'}
+  filters:{excluded_3d_path_pattern:EX3D.source,stripped_3d_field_pattern:EX3D_FIELD.source,stripped_3d_asset_value_pattern:EX3D_VALUE.source,policy:INCLUDE_3D?'Full APK catalog: dedicated 3D tables, 3D-only fields, 3D paths and SCINDEX records are retained alongside 2D data. Raw model payloads remain in the source APK; this repository stores IDs, mappings and provenance.':'Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified.'}
 });
 console.log(JSON.stringify({
   game_version:gameVersion,csv_files:csvFiles.length,decoded_csv_files:decodedCsv,failed_csv_files:csvFiles.length-decodedCsv,

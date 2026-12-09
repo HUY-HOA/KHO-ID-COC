@@ -1,0 +1,128 @@
+name: Build APK-derived Clash of Clans ID catalog (2D + 3D)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build-catalog.mjs"
+      - "scripts/prepare-scindex.mjs"
+      - "scripts/extract-assets-scdb.py"
+      - "scripts/index-apk-assets.py"
+      - ".github/workflows/build-apk-asset-catalog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out ID archive
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install decoder
+        run: npm install --no-audit --no-fund
+
+      - name: Download the official game APK uploaded by the user
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .work/apk-source .work/apk-inventory
+          curl --fail --location --retry 5 --retry-delay 3 \
+            "https://github.com/HUY-HOA/COC-LIO/releases/download/coc-apk-assets/com.supercell.clashofclans_19.32.4.apk" \
+            --output .work/clash-of-clans-19.32.4.apk
+          echo "SOURCE_APK_SHA256=$(sha256sum .work/clash-of-clans-19.32.4.apk | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          echo "SOURCE_APK_BYTES=$(stat -c%s .work/clash-of-clans-19.32.4.apk)" >> "$GITHUB_ENV"
+          echo "SOURCE_APK_NAME=com.supercell.clashofclans_19.32.4.apk" >> "$GITHUB_ENV"
+          echo "SOURCE_RELEASE_URL=https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets" >> "$GITHUB_ENV"
+
+      - name: Index APK 2D and 3D asset paths and extract structured sources
+        env:
+          GAME_VERSION: "19.32.4"
+        run: |
+          python3 scripts/index-apk-assets.py \
+            .work/clash-of-clans-19.32.4.apk \
+            .work/apk-inventory \
+            .work/apk-source
+
+      - name: Decode the complete 2D + 3D data catalog
+        shell: bash
+        env:
+          COC_INCLUDE_3D: "1"
+          GAME_VERSION: "19.32.4"
+          SOURCE_TYPE: "apk"
+          SOURCE_APK_NAME: "com.supercell.clashofclans_19.32.4.apk"
+          SOURCE_RELEASE_URL: "https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets"
+        run: |
+          set -euo pipefail
+          mkdir -p .work/apk-generated
+          if [ -d .work/apk-source/csv ] && [ -d .work/apk-source/logic ]; then
+            node scripts/build-catalog.mjs .work/apk-source .work/apk-generated
+            node scripts/prepare-scindex.mjs .work/apk-source .work/scindex-input
+
+            if [ -f .work/scindex-input/assets.scdb ]; then
+              python3 scripts/extract-assets-scdb.py .work/scindex-input/assets.scdb .work/apk-generated
+            fi
+
+            if [ -d .work/scindex-input/scindex ] && find .work/scindex-input/scindex -type f -name '*.scindex' -print -quit | grep -q .; then
+              git clone --filter=blob:none --no-checkout https://github.com/Enjoyop2/SC_INDEX_TOOL.git .work/scindex-tool
+              git -C .work/scindex-tool checkout --detach 90718b8d8461d9617fc1e37dd0b6232bb9631f61
+              python3 .work/scindex-tool/main.py decode .work/scindex-input --json --no-verify > .work/scindex-decode.log 2>&1
+              cat .work/scindex-decode.log
+              node scripts/merge-scindex.mjs .work/scindex-input .work/apk-generated .work/scindex-decode.log
+            fi
+          else
+            echo "The APK has no directly extractable csv/ and logic/ folders; publishing its complete APK asset path index instead."
+            mkdir -p .work/apk-generated/19.32.4
+            python3 - <<'PY'
+          import json, pathlib, os
+          p=pathlib.Path('.work/apk-generated/19.32.4')
+          p.mkdir(parents=True,exist_ok=True)
+          (p/'coverage.json').write_text(json.dumps({
+            'game_version':'19.32.4',
+            'status':'apk_asset_paths_indexed_structured_tables_not_found_in_apk',
+            'note':'The APK asset inventory is complete for paths in the package. Structured CSV/SCINDEX/SCDB tables were not found directly under the APK assets tree and were not fabricated.'
+          },indent=2)+'\n')
+          (p/'source-manifest.json').write_text(json.dumps({
+            'game_version':'19.32.4',
+            'source':{
+              'repository':'https://github.com/HUY-HOA/COC-LIO',
+              'path':os.environ.get('SOURCE_APK_NAME'),
+              'release_url':os.environ.get('SOURCE_RELEASE_URL'),
+              'apk_sha256':os.environ.get('SOURCE_APK_SHA256'),
+              'apk_bytes':int(os.environ.get('SOURCE_APK_BYTES','0'))
+            }
+          },indent=2)+'\n')
+          PY
+          fi
+
+      - name: Attach APK path index and publish catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .work/apk-generated/19.32.4
+          cp -a .work/apk-inventory .work/apk-generated/19.32.4/apk-assets
+          mkdir -p data/generated
+          rm -rf data/generated/19.32.4
+          cp -a .work/apk-generated/19.32.4 data/generated/19.32.4
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated/19.32.4
+          if git diff --cached --quiet; then
+            echo "No APK catalog changes."
+          else
+            git commit -m "Add APK 19.32.4 2D and 3D asset ID catalog"
+            git push
+          fi

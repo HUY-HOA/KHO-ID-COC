@@ -36,6 +36,7 @@ IDENTIFIER_FIELD = re.compile(
 )
 GLOBAL_ID_FIELDS = {"globalid"}
 SHORT_ID_FIELDS = {"shortid"}
+INCLUDE_3D = os.environ.get("COC_INCLUDE_3D") == "1"
 NAME_FIELDS = {"name", "internalname", "exportname", "filename", "objectname", "assetname", "resourcename", "path", "key"}
 TID_FIELDS = {"tid", "textid", "nametid", "displaytid"}
 CHUNK_SIZE = 1000
@@ -136,7 +137,7 @@ for obj in objects:
                 norm = normal_key(key)
                 is_3d_field = bool(EX3D_FIELD.search(key))
                 is_3d_value = isinstance(value, str) and bool(EX3D_VALUE.search(value))
-                if is_3d_field or is_3d_value or (row_has_3d_asset and key.lower() == "data"):
+                if ((not INCLUDE_3D) and (is_3d_field or is_3d_value)) or (row_has_3d_asset and key.lower() == "data"):
                     record[key] = ""
                     table_stripped += 1
                     total_stripped_3d_fields += 1
@@ -146,7 +147,7 @@ for obj in objects:
                 table_global_ids += 1
                 total_global_id_entries += 1
                 unique_global_ids.add(str(global_id))
-            if shortid is not None and shortid != "" and not row_has_3d_asset:
+            if shortid is not None and shortid != "" and (INCLUDE_3D or not row_has_3d_asset):
                 total_shortid_entries += 1
                 unique_shortids.add(str(shortid))
                 shortid_rows.append([
@@ -266,7 +267,7 @@ write_json(output_root / "id-index" / "manifest.json", {
 })
 write_json(output_root / "shortid-index" / "manifest.json", {
     "game_version": version_root.name,
-    "description": "Asset short IDs are distinct from GlobalID and are joined to path, assetFilename, UUID, and assetType.",
+    "description": "Asset short IDs are distinct from GlobalID and are joined to path, assetFilename, UUID, and assetType. In the 3D-inclusive APK catalog, 3D asset rows are indexed too.",
     "entry_count": total_shortid_entries,
     "distinct_shortid_count": len(unique_shortids),
     "tables": [

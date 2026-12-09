@@ -4,6 +4,7 @@ import process from 'node:process';
 import { decompress } from 'sc-compression';
 
 const [inputRoot, outputRoot] = process.argv.slice(2);
+const INCLUDE_3D = process.env.COC_INCLUDE_3D === '1';
 if (!inputRoot || !outputRoot) {
   console.error('Usage: node scripts/prepare-scindex.mjs <unzipped-source-root> <scindex-work-root>');
   process.exit(2);
@@ -44,7 +45,7 @@ const scindexFiles = files.filter(file => {
     part === '3d' || part.startsWith('3d_') || part.startsWith('3d.') ||
     part.includes('particle_effects_3d')
   );
-  return lower.endsWith('.scindex') && !excluded;
+  return lower.endsWith('.scindex') && (INCLUDE_3D || !excluded);
 });
 const scindexDir = join(outputRoot, 'scindex');
 await mkdir(scindexDir, { recursive: true });
