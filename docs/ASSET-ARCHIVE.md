@@ -87,7 +87,7 @@ These states must not be collapsed into one “available” boolean. A game asse
 
 The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 4,999 physical payload files checked and hashed with zero errors. The current coverage still has one unresolved SCINDEX source, so the overall coverage status is partial. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
 
-The original APK currently has 144/144 CSV tables decoded, and 20/21 SCINDEX files decoded. data/assetdata.scindex remains unresolved because its header row count conflicts with the physical payload. It is preserved as a known gap rather than used to invent IDs.
+The original APK currently has 144/144 CSV tables decoded, and 20/21 SCINDEX files decoded. data/assetdata.scindex remains unresolved because the parser expects `csv/assetdata.json`, which is absent (ENOENT). It is preserved as a known gap rather than used to invent IDs. A separate SCINDEX warning about physical/header row counts and trailing bytes must also be audited; do not confuse that warning with the failed input.
 
 ## File sizes and delivery
 

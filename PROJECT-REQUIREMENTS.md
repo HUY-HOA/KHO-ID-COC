@@ -110,7 +110,7 @@ Snapshot sau đây là số liệu của catalog đang có trong repository khi 
 
 - APK nguồn: build **19.32.4**; embedded game-data fingerprint **19.32.2**.
 - CSV: **144/144** bảng đã decode.
-- SCINDEX: **20/21** index đã decode; `data/assetdata.scindex` còn lỗi, cần điều tra và xử lý, không được bỏ quên.
+- SCINDEX: **20/21** index đã decode; `data/assetdata.scindex` còn lỗi vì parser đang tìm `csv/assetdata.json` nhưng file đầu vào không có (ENOENT). Cần điều tra dependency/input và không được bỏ quên.
 - ID index hiện có **365.422** identifier-like entries; GlobalID index hợp nhất **14.014 GlobalID duy nhất** và **17.080 source references** từ CSV/SCINDEX.
 - assets.scdb: **6.515** metadata rows; **357 ShortID** duy nhất; **6.515 UUID**; manifest ghi nhận **4.962** rows có dấu hiệu asset 3D.
 - Asset map hiện có **10.295** asset records; **4.992** records được nối tới file lưu trong repository; **14.170** tham chiếu tài nguyên, **14.036 matched**, **134 unresolved**.
@@ -132,7 +132,7 @@ Snapshot sau đây là số liệu của catalog đang có trong repository khi 
 
 ## 10. Quy trình bắt buộc khi mở chat mới
 
-- Trước khi sửa: đọc `PROJECT-REQUIREMENTS.md`, README, `docs/SOURCE-POLICY.md`, `docs/ID-SCHEMA.md`, `docs/ASSET-ARCHIVE.md`, `docs/INTEGRATION.md` và các manifest hiện hành có liên quan.
+- Trước khi sửa: đọc `PROJECT-REQUIREMENTS.md`, `docs/CHAT-CONTINUITY.md`, `docs/CURRENT-STATUS.md`, `docs/ARTWORK-AND-3D-SPEC.md`, README, `docs/SOURCE-POLICY.md`, `docs/ID-SCHEMA.md`, `docs/ASSET-ARCHIVE.md`, `docs/INTEGRATION.md` và các manifest hiện hành có liên quan.
 - Dùng repository và lịch sử chat liên quan để tiếp tục từ trạng thái thật; không hỏi lại các quyết định đã được ghi ở đây.
 - Nêu chính xác việc đang làm, file đã sửa, kiểm tra đã chạy, commit/workflow status và phần còn thiếu.
 - Không nói đã ghi GitHub, đã build hoặc đã kiểm thử nếu thao tác tương ứng chưa thành công.
@@ -161,3 +161,9 @@ Chủ dự án đã gửi link:
 `https://chatgpt.com/share/6b19b00d-8e48-83ec-ae28-bd8f87a1a29c`
 
 Tại thời điểm cập nhật, link không truy cập được bằng công cụ web. Không được nói đã đọc nội dung đó. Khi có export/nội dung, bổ sung các quyết định còn thiếu ở đây và cập nhật tài liệu liên quan.
+
+### Quyền build/merge/deploy
+
+- Không chạy BUILD APK ứng dụng trừ khi chủ dự án gửi đúng yêu cầu `BUILD APK`.
+- Không tự merge PR vào `main`, không deploy production và không thay đổi hạ tầng live nếu chưa được cho phép rõ ràng.
+- Có thể tiếp tục sửa scripts, tài liệu, dữ liệu kho và chạy test/workflow phù hợp; phải báo commit, log, kết quả kiểm tra và phần còn thiếu.
