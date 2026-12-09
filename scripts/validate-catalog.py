@@ -99,6 +99,18 @@ results["registered_assets"] = verify_records(
     ROOT / "registry-assets" / "manifest.json", "files",
     lambda item, stored: safe_file(stored), "Registered asset"
 )
+support_manifest = ROOT / "support-assets" / "manifest.json"
+if support_manifest.is_file():
+    results["support_assets"] = verify_records(
+        support_manifest, "files", lambda item, stored: safe_file(stored), "Support asset"
+    )
+fingerprint_summary = load_json(ROOT / "support-assets" / "fingerprint-summary.json")
+if fingerprint_summary:
+    apk_fingerprint = load_json(ROOT / "support-assets" / "files" / "fingerprint.json", required=True)
+    if fingerprint_summary.get("version") != apk_fingerprint.get("version"):
+        errors.append("Extracted fingerprint summary version mismatch.")
+    if fingerprint_summary.get("sha1") != apk_fingerprint.get("sha"):
+        errors.append("Extracted fingerprint summary SHA-1 mismatch.")
 media_direct = ROOT / "media-assets" / "manifest.json"
 if media_direct.is_file():
     results["direct_media"] = verify_records(
