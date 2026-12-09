@@ -1,55 +1,117 @@
-# Clash of Clans — ID Archive
+# Clash of Clans — ID & Asset Archive
 
-Kho lưu trữ ID Clash of Clans theo phiên bản, lấy từ gói dữ liệu APK/asset package của game. Catalog chính không trộn ID từ Wiki, Fandom, kho cộng đồng hoặc private server.
+Kho dữ liệu độc lập dành cho việc tra cứu ID và tích hợp tài nguyên Clash of Clans vào COC-LIO hoặc ứng dụng khác. Kho được thiết kế theo kiểu thư viện cộng đồng: dữ liệu có phiên bản, tài nguyên được lưu thành tệp thật, có manifest, ánh xạ ID, công cụ kiểm tra và hướng dẫn sử dụng.
 
-## Phạm vi dữ liệu
+**Nguồn catalog chính:** APK Clash of Clans do chủ dự án cung cấp. Không trộn ID từ Wiki, Fandom, kho cộng đồng hoặc private server vào catalog APK chính.
 
-- ID công trình, quân, anh hùng, thú cưng, phép, bẫy, skin, trang bị, chướng ngại vật, vật trang trí, tài nguyên, hiệu ứng, projectile, Clan Capital và các bảng logic khác.
-- Bản dịch và TID đa ngôn ngữ.
-- GlobalID, TID, tên nội bộ, ExportName, đường dẫn tài nguyên, Icon, UUID, ShortID và các khóa tham chiếu. Mỗi giá trị giữ nguyên tên trường và bảng nguồn để không nhầm các loại ID.
-- Chỉ lập catalog 2D. Bảng/tệp 3D chuyên biệt bị loại; trong bảng hỗn hợp, trường mô hình/texture 3D và payload 3D bị loại khỏi chỉ mục 2D, nhưng hàng dữ liệu, GlobalID và biểu tượng 2D vẫn được giữ khi phù hợp.
+> Đây là dự án độc lập, không phải sản phẩm, dịch vụ hoặc kho lưu trữ được Supercell chứng thực. Ảnh, mô hình, âm thanh và dữ liệu game có thể thuộc quyền sở hữu trí tuệ của Supercell. Việc kho đang để công khai không tự cấp quyền phân phối hoặc tái sử dụng các tài nguyên đó; chỉ công khai các tệp mà chủ kho có quyền chia sẻ.
 
-## Cấu trúc
+## Phạm vi
 
-- `data/generated/<game-version>/tables/`: JSON đầy đủ theo từng bảng CSV.
-- `data/generated/<game-version>/all-id-records/`: danh mục bản ghi ID chia nhỏ theo bảng.
-- `data/generated/<game-version>/id-index/`: chỉ mục TID, tên, đường dẫn và các trường định danh, luôn kèm tên trường/bảng nguồn.
-- `data/generated/<game-version>/binary-indexes/`: bản giải nén của 17 SCINDEX và assets.scdb, kèm trạng thái xử lý.
-- `data/generated/<game-version>/scindex-catalog/`: dữ liệu hàng và GlobalID trích từ 17 SCINDEX.
-- `data/generated/<game-version>/assets-scdb/tables/`: dữ liệu SQLite từ assets.scdb, theo từng bảng và từng phần.
-- `data/generated/<game-version>/assets-scdb/shortid-index/`: ShortID của asset 2D, liên kết với path, tên tệp, UUID và assetType.
-- `data/generated/<game-version>/global-id-index/`: GlobalID duy nhất đã gộp trùng, liên kết về các hàng CSV/SCINDEX tương ứng.
-- `coverage.json` và `source-manifest.json`: độ bao phủ, phiên bản game, fingerprint, hash nguồn, lỗi và phần chưa phân loại.
+- **ID và dữ liệu logic:** GlobalID, TID, tên nội bộ, thuộc tính, bảng logic, tham chiếu hình ảnh, phép, quân, công trình, anh hùng, trang bị, skin, chướng ngại vật, vật trang trí, Clan Capital, projectile, effect và các bảng khác có trong APK.
+- **Tài nguyên 2D:** PNG, SCTX, SC, SI, JSON giao diện, ảnh và container/texture được đóng gói trong base-attachments.
+- **Tài nguyên 3D:** GLB, texture SCTX, PNG đồng hành, bảng 3D và các tham chiếu 3D.
+- **Âm thanh/video:** OGG, MP3 và các file video có trong APK hoặc base-attachments.
+- **Định danh asset:** ShortID, UUID, assetType, path, assetFilename, ExportName và các khóa tham chiếu. Những namespace này được lưu riêng, không đánh tráo với GlobalID.
+- **Ánh xạ:** liên kết entity GlobalID tới asset key, file thực, container và export name; giữ nguồn bảng/dòng để truy vết.
 
-## Nguồn đầu vào hiện tại
+## Nguồn và phiên bản đang xử lý
 
-- Repository nguồn: `HUY-HOA/COC-LIO`
-- File: `Dữ liệu game.zip`
-- Git blob SHA: `7f863377ff910f70fc3f6bd9b56ceca992700662`
-- SHA-256: `7831184799ad18cce01e35a20236695c068f43bdb008c7b6219ce7aad0b77e45`
-- Phiên bản fingerprint: `19.32.2`
+| Thuộc tính | Giá trị |
+|---|---|
+| APK | com.supercell.clashofclans_19.32.4.apk |
+| APK build | 19.32.4 |
+| Game-data fingerprint | 19.32.2 |
+| APK SHA-256 | 99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0 |
+| Nguồn APK | [COC-LIO release — coc-apk-assets](https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets) |
 
-## Quy tắc nguồn và độ tin cậy
+Hai số phiên bản trên không đồng nghĩa: 19.32.4 là build APK, còn 19.32.2 là fingerprint dữ liệu game nằm trong APK. Catalog được lưu theo fingerprint để có thể giữ nhiều phiên bản song song.
 
-1. Catalog chính chỉ lấy từ dữ liệu game/APK do người dùng cung cấp.
-2. Không nhập ID cộng đồng vào catalog chính.
-3. Bộ giải mã bên ngoài chỉ dùng để giải nén/diễn giải cấu trúc; mọi kết quả phải giữ nguồn gốc file, bảng và dòng.
-4. Không gộp các phiên bản game; mỗi phiên bản có fingerprint và thư mục riêng.
-5. Không gọi ShortID, UUID, TID hoặc tên nội bộ là GlobalID.
-6. Không tuyên bố 100% mọi ID tồn tại trong game, mọi phiên bản lịch sử hoặc dữ liệu máy chủ động. Phạm vi xác minh ở đây là các bảng và chỉ mục có trong gói APK/asset package phiên bản 19.32.2 đã cung cấp.
+## Số liệu kiểm kê APK
 
-## Cập nhật tự động
+Kết quả đã kiểm tra từ manifest của APK nguồn:
 
-GitHub Actions tải gói nguồn, giải mã bảng CSV, lọc trường 3D khỏi catalog 2D, phân tích SCINDEX và SQLite, chia tệp lớn thành các phần nhỏ, rồi cập nhật dữ liệu. Khi có APK/gói game phiên bản mới, thay gói nguồn trong COC-LIO; workflow sẽ tạo catalog theo fingerprint mới mà không ghi đè phiên bản cũ.
+| Nhóm | Số lượng đã kiểm kê |
+|---|---:|
+| File trực tiếp trong bucket 2D/UI | 317 |
+| File trực tiếp trong bucket 3D | 631 |
+| Payload SC/SCTX tách từ base-attachments | 1.122 |
+| File trực tiếp trong nhóm 3D | 422 GLB, 138 SCTX, 71 PNG |
+| Payload visual attachments | 341 SC, 781 SCTX |
+| Base-attachments tổng cộng | 2.803 |
+| Audio OGG trong base-attachments | 1.681 |
+| Video trực tiếp trong APK | 2 MP4 |
+| File đăng ký bổ sung ngoài bucket 2D/3D | 36 |
 
-## Trạng thái phiên bản 19.32.2
+Đây là số liệu kiểm kê nguồn APK. Tài nguyên được coi là **đã lưu trong kho** chỉ khi manifest có storage_path, file thực tồn tại và validator xác nhận kích thước/hash. Workflow cập nhật hiện đã bổ sung bước trích xuất 1.681 audio attachment và 2 video; chỉ số cuối sau lần chạy mới được ghi trong data/latest.json.
 
-- CSV: **141/141 bảng giải mã thành công**, 287.404 dòng được giữ lại; không có bảng CSV lỗi.
-- SCINDEX: **17/17 tệp giải mã thành công**, trích 11.749 tham chiếu GlobalID.
-- assets.scdb: SQLite **1 bảng, 6.515 hàng**; 16.493 trường định danh/tham chiếu được lập chỉ mục.
-- Asset ShortID 2D: **357 giá trị duy nhất**, lưu riêng và liên kết với asset path/filename/UUID/type.
-- GlobalID: **12.373 giá trị duy nhất**, 13.798 tham chiếu về nguồn CSV/SCINDEX.
-- Binary: **18/18 nguồn được giải mã**, 0 nguồn còn unparsed, 0 lỗi trong báo cáo coverage.
-- 3D: 6 bảng/tệp 3D chuyên biệt bị loại; trường/đường dẫn/payload 3D trong bảng hỗn hợp được lọc khỏi catalog 2D. Các hàng hỗn hợp vẫn được giữ để bảo toàn ID và metadata không phải 3D.
+Bản ánh xạ hiện có trước lần tái tạo mới ghi nhận 14.123 tham chiếu tài nguyên từ bảng game: 13.989 khớp chính xác và 134 chưa giải quyết. Các tham chiếu chưa khớp phải giữ trạng thái unresolved để kiểm tra, không được tự đoán file.
 
-Đây là catalog cấu trúc lớn nhất có thể xác minh từ gói 19.32.2 hiện có. Nó chưa chứng minh rằng mọi ID ẩn trong các blob nhị phân chưa diễn giải, ID động trên máy chủ hoặc ID của các phiên bản trước đều đã được trích xuất.
+## Cấu trúc dữ liệu
+
+Tất cả dữ liệu được phân vùng theo phiên bản trong data/generated/<game-data-version>/.
+
+| Thư mục | Mục đích |
+|---|---|
+| tables/ | Bảng CSV đã giải mã, giữ header và chỉ số dòng |
+| all-id-records/, id-index/ | Bản ghi ID và chỉ mục các trường định danh |
+| scindex-catalog/, binary-indexes/ | Dữ liệu SCINDEX và trạng thái giải mã |
+| assets-scdb/ | SQLite asset registry, ShortID, UUID và metadata |
+| global-id-index/ | GlobalID đã hợp nhất, có tham chiếu nguồn |
+| 2d-assets/files/ | Tệp 2D trực tiếp đã trích |
+| 3d-assets/sc3d/ | Mô hình GLB và tệp 3D trực tiếp |
+| attachment-assets/files/ | Tệp SC/SCTX lấy từ base-attachments |
+| media-assets/files/ | Audio/video đã trích từ APK và attachment |
+| registry-assets/files/ | Tài nguyên bổ sung được đăng ký trong assets.scdb |
+| asset-map/ | Ánh xạ GlobalID, ShortID, UUID, path và asset thực |
+| apk-assets/ | Kiểm kê đường dẫn APK, bao gồm tệp chưa giải nén |
+
+Ở cấp gốc repo:
+- data/latest.json: con trỏ tới catalog mới nhất sau khi workflow xuất bản thành công.
+- scripts/: công cụ giải nén, lập chỉ mục, xây asset map, kiểm tra catalog.
+- .github/workflows/build-apk-asset-catalog.yml: quy trình APK chính.
+- docs/: hướng dẫn cấu trúc, định dạng, tích hợp và quy tắc nguồn.
+
+## Bắt đầu tích hợp
+
+Đọc theo thứ tự:
+1. [Hướng dẫn lưu trữ và tra cứu asset](docs/ASSET-ARCHIVE.md)
+2. [Hướng dẫn tích hợp Android/COC-LIO](docs/INTEGRATION.md)
+3. [Giải thích định dạng tệp](docs/ASSET-FORMATS.md)
+4. [Schema ID và metadata](docs/ID-SCHEMA.md)
+5. [Chính sách nguồn và độ tin cậy](docs/SOURCE-POLICY.md)
+
+Ứng dụng nên đọc data/latest.json, sau đó đọc asset-map/manifest.json của phiên bản đang hoạt động. Đừng hard-code phiên bản hoặc giả định mọi metadata đều có file nhị phân.
+
+Hiện kho cung cấp **catalog JSON tĩnh và file thô qua GitHub**; chưa triển khai REST API hoặc Cloudflare R2 public delivery. Hướng tích hợp riêng tư và phương án mở rộng được ghi trong INTEGRATION.md.
+
+## Chạy quy trình và kiểm tra
+
+Workflow APK chính tự động chạy khi các script liên quan thay đổi hoặc khi được kích hoạt thủ công trong GitHub Actions. Quy trình gồm:
+1. Tải đúng APK theo release và xác minh SHA.
+2. Lập inventory toàn bộ APK.
+3. Giải nén bảng CSV, SCINDEX và assets.scdb.
+4. Giữ dữ liệu 2D + 3D với COC_INCLUDE_3D=1.
+5. Trích xuất tệp 2D, 3D, SC/SCTX attachments, audio/video và tài nguyên đăng ký.
+6. Tạo asset map, kiểm tra đường dẫn, kích thước và SHA-256.
+7. Xuất bản phiên bản trong data/generated/ và cập nhật data/latest.json.
+
+Không coi quy trình là thành công chỉ vì có commit script. Xem trạng thái [GitHub Actions](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions) và coverage.json, asset-map/manifest.json, data/latest.json của phiên bản mới.
+
+## Nguyên tắc dữ liệu
+
+- Không trộn dữ liệu cộng đồng vào catalog APK chính.
+- Không gọi ShortID, UUID hoặc TID là GlobalID.
+- Không gộp phiên bản game khác fingerprint.
+- Chỉ đánh dấu file đã lưu khi bytes thực được đưa vào repo và kiểm tra được.
+- Không suy luận asset map bằng fuzzy matching; giữ unresolved để xử lý.
+- Mọi bản ghi giữ nguồn, bảng, dòng hoặc đường dẫn APK khi có thể.
+- Không tuyên bố 100% dữ liệu game nếu APK không chứa tài nguyên server-delivered, có bảng chưa giải mã hoặc có tham chiếu unresolved.
+
+## Chế độ Public/Private
+
+Repo có thể để public để làm thư viện cộng đồng, hoặc đổi sang private trong GitHub Settings khi bạn chỉ muốn dùng cá nhân. Không cần thiết kế lại catalog khi đổi visibility. Khi repo private, không nhúng GitHub token vào APK; dùng backend có xác thực hoặc Cloudflare R2/Worker với quyền truy cập được kiểm soát.
+
+## Cập nhật phiên bản mới
+
+Đưa APK mới vào release nguồn COC-LIO theo quy ước hiện tại, cập nhật checksum/build trong workflow, chạy workflow và kiểm tra báo cáo coverage. Phiên bản cũ được giữ trong thư mục versioned; không ghi đè dữ liệu của bản game trước.
