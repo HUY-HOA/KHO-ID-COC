@@ -62,7 +62,8 @@ selected_bytes = 0
 model_bytes = 0
 two_d_bytes = 0
 with zipfile.ZipFile(apk_path, "r") as zf:
-    # Trust the ZIP central directory; avoid decompressing the entire 1 GB APK twice.\n    for info in zf.infolist():
+    # Trust the ZIP central directory; avoid decompressing the entire 1 GB APK twice.
+    for info in zf.infolist():
         if info.is_dir():
             continue
         apk_entries += 1
