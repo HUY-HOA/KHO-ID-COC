@@ -125,12 +125,18 @@
     {
       "source_file": "data/assetdata.scindex",
       "output_file": "binary-indexes/data__assetdata.scindex.bin",
-      "status": "failed",
+      "status": "decoded_multitable",
       "source_bytes": 3587272,
       "decoded_bytes": 3587272,
       "sha256": "bd5e29bd26e5d1d356f686c7aaf958012660f49f695e14abc8e214f1d280ff9d",
       "scope": "unclassified_may_include_mixed_assets",
-      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/assetdata.json'"
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/assetdata.json'",
+      "legacy_decoder_status": "failed",
+      "legacy_decoder_error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/assetdata.json'",
+      "parsed_output": "scindex-catalog/data__assetdata.multitable",
+      "table_count": 4,
+      "parsed_row_count": 31679,
+      "decoder": "scripts/decode-multitable-scindex.py"
     },
     {
       "source_file": "logic/capital_decos_logic.scindex",

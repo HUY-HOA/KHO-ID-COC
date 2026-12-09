@@ -1,0 +1,212 @@
+{
+  "source_file": "data/assetdata.scindex",
+  "binary_source": "binary-indexes/data__assetdata.scindex.bin",
+  "binary_bytes": 3587272,
+  "binary_sha256": "bd5e29bd26e5d1d356f686c7aaf958012660f49f695e14abc8e214f1d280ff9d",
+  "format": "SCINDEX-v1-multitable",
+  "version": 1,
+  "fingerprint_hex": "093416615167728b6aac194b8e52b183",
+  "declared_row_count": 31679,
+  "parsed_row_count": 31679,
+  "value_count": 31679,
+  "path_count": 4223,
+  "table_count": 4,
+  "tables": [
+    {
+      "table_name": "swf-texture",
+      "row_count": 781,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "tables/swf-texture/part-0001.json",
+          "row_count": 781
+        }
+      ]
+    },
+    {
+      "table_name": "swf",
+      "row_count": 803,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "tables/swf/part-0001.json",
+          "row_count": 803
+        }
+      ]
+    },
+    {
+      "table_name": "movie-clip",
+      "row_count": 26675,
+      "chunk_count": 27,
+      "chunks": [
+        {
+          "path": "tables/movie-clip/part-0001.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0002.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0003.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0004.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0005.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0006.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0007.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0008.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0009.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0010.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0011.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0012.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0013.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0014.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0015.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0016.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0017.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0018.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0019.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0020.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0021.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0022.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0023.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0024.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0025.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0026.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/movie-clip/part-0027.json",
+          "row_count": 675
+        }
+      ]
+    },
+    {
+      "table_name": "sound",
+      "row_count": 3420,
+      "chunk_count": 4,
+      "chunks": [
+        {
+          "path": "tables/sound/part-0001.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/sound/part-0002.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/sound/part-0003.json",
+          "row_count": 1000
+        },
+        {
+          "path": "tables/sound/part-0004.json",
+          "row_count": 420
+        }
+      ]
+    }
+  ],
+  "value_chunk_size": 5000,
+  "value_chunks": [
+    {
+      "path": "values/part-0001.json",
+      "value_count": 5000
+    },
+    {
+      "path": "values/part-0002.json",
+      "value_count": 5000
+    },
+    {
+      "path": "values/part-0003.json",
+      "value_count": 5000
+    },
+    {
+      "path": "values/part-0004.json",
+      "value_count": 5000
+    },
+    {
+      "path": "values/part-0005.json",
+      "value_count": 5000
+    },
+    {
+      "path": "values/part-0006.json",
+      "value_count": 5000
+    },
+    {
+      "path": "values/part-0007.json",
+      "value_count": 1679
+    }
+  ],
+  "movie_clip_metadata_records": 26675,
+  "key_policy": "All 16-byte values remain opaque_128_bit_key. They are not relabeled as GlobalID or UUID without independent source evidence.",
+  "payload_policy": "Raw payload bytes remain in the immutable binary_source; row and block offsets/sizes plus SHA-256 permit exact retrieval and verification.",
+  "decoder": "scripts/decode-multitable-scindex.py",
+  "decoder_role": "format parser only; no community ID or asset records are imported"
+}

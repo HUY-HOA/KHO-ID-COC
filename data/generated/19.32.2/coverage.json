@@ -1619,21 +1619,54 @@
   "assets_scdb_errors": [],
   "scindex_source_file_count": 21,
   "scindex_prepared_count": 21,
-  "scindex_decoded_count": 20,
-  "scindex_failed_count": 1,
-  "scindex_parsed_row_count": 13390,
+  "scindex_decoded_count": 21,
+  "scindex_failed_count": 0,
+  "scindex_parsed_row_count": 45069,
   "scindex_global_id_entry_count": 13390,
   "scindex_distinct_global_id_count": 13390,
-  "scindex_rows_without_global_id": 0,
+  "scindex_rows_without_global_id": 31679,
   "csv_global_id_reference_count": 3690,
   "assets_scdb_global_id_reference_count": 0,
   "assets_scdb_shortid_reference_count": 357,
   "global_id_unique_count": 14014,
   "global_id_reference_count": 17080,
-  "binary_index_decoded_count": 21,
-  "binary_index_failed_count": 1,
+  "binary_index_decoded_count": 22,
+  "binary_index_failed_count": 0,
   "binary_index_unparsed_sources": [],
-  "binary_index_failed_sources": [
+  "binary_index_failed_sources": [],
+  "scindex_multitable_decoded_count": 1,
+  "scindex_multitable_row_count": 31679,
+  "scindex_multitable_tables": [
+    {
+      "source_file": "data/assetdata.scindex",
+      "table_name": "swf-texture",
+      "row_count": 781
+    },
+    {
+      "source_file": "data/assetdata.scindex",
+      "table_name": "swf",
+      "row_count": 803
+    },
+    {
+      "source_file": "data/assetdata.scindex",
+      "table_name": "movie-clip",
+      "row_count": 26675
+    },
+    {
+      "source_file": "data/assetdata.scindex",
+      "table_name": "sound",
+      "row_count": 3420
+    }
+  ],
+  "binary_index_legacy_parser_failed_sources": [
+    "data/assetdata.scindex"
+  ],
+  "binary_index_current_failed_sources": [],
+  "binary_index_resolved_multitable_sources": [
+    "data/assetdata.scindex"
+  ],
+  "binary_index_legacy_failed_count": 1,
+  "binary_index_legacy_failed_sources": [
     "data/assetdata.scindex"
   ]
 }
