@@ -234,3 +234,15 @@ Quy tắc bảo toàn không làm mất hiệu lực yêu cầu phân biệt ngu
 Ngày 10/12/2026 đã thêm `scripts/query-ids.py` dựa trên cấu trúc `id-index/manifest.json` thật của catalog 19.32.2. CLI đọc từng entry theo dạng `[value, field, row_index, internal_name, text_id]`, sau đó có thể truy ngược dòng đầy đủ từ `tables/<table>.json`. Các selector riêng cho GlobalID, TID, InfoTID, Name, generic field và localization đã có trong script. `scripts/query-assets.py` giữ nguyên chức năng cũ.
 
 Test fixture và workflow CI riêng đã được thêm. Kiểm tra run trước khi báo tính năng này đã được xác minh. Những bước tiếp tục: kiểm tra CI; mở rộng chỉ mục field/lookup nếu thống kê chỉ ra field chưa được index; audit parser SCINDEX bị thiếu input; sau đó xử lý mapping asset unresolved và dependency 2D/3D. Không build APK, không merge PR, không xóa dữ liệu.
+
+
+## 14. Hoàn tất giải mã assetdata multi-table và tra cứu SC export
+
+Cập nhật ngày 10/12/2026:
+- Lỗi cũ không phải do thiếu một bảng CSV chuẩn đơn thuần. Binary `data/assetdata.scindex` dùng layout multi-table, trong đó sau path map là 4 bảng liên tiếp; parser đơn-bảng cũ đọc được bảng đầu rồi dừng và báo trailing bytes. Output ENOENT trong merge là hậu quả thiếu JSON do decoder cũ không tạo output.
+- Decoder mới `scripts/decode-multitable-scindex.py` parse toàn bộ bytes, kiểm tra EOF, row count và path flag; giữ binary gốc; phát manifest và chunk metadata. 31.679 keys/rows, 4.223 paths, 4 tables: swf-texture 781, swf 803, movie-clip 26.675, sound 3.420.
+- Các key 16-byte vẫn là `opaque_128_bit_key`, không tự gắn nhãn GlobalID/UUID. Movie-clip parse các trường được xác nhận: SWF value index, SWF path và ExportName; payload offsets/hashes luôn có để kiểm tra ngược.
+- `scripts/query-scindex-assets.py` tra table, opaque key hex, path, export name và substring.
+- Main catalog snapshot sau publish: SCINDEX 21/21 decoded, 0 failed; 45.069 rows tổng hợp trong SCINDEX manifests; binary index failures sau fallback 0. Tổng coverage vẫn partial do 134 asset refs unresolved và các gap khác.
+- CI parser đã chạy thành công ở workflow 48394532309; lần xuất bản catalog chứa multi-table output từ workflow build 48394498352. Workflow smoke test query mới đang được chạy sau thay đổi CLI.
+- Tất cả thay đổi chỉ thêm script, test, docs, workflow và dữ liệu dẫn xuất mới. Không xóa file. Không BUILD APK ứng dụng, không merge PR, không deploy production.
