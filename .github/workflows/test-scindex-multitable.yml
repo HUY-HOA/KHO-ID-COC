@@ -9,6 +9,7 @@ on:
       - "scripts/build-assetdata-link-map.py"
       - "scripts/query-assetdata-links.py"
       - "scripts/build-logic-asset-links.py"
+      - "scripts/query-logic-assets.py"
       - "tests/test-build-assetdata-link-map.py"
       - "tests/test-build-logic-asset-links.py"
       - "tests/test-query-assetdata-links.py"
@@ -24,11 +25,13 @@ on:
       - "scripts/build-assetdata-link-map.py"
       - "scripts/query-assetdata-links.py"
       - "scripts/build-logic-asset-links.py"
+      - "scripts/query-logic-assets.py"
       - "tests/test-decode-multitable-scindex.py"
       - "tests/test-query-scindex-assets.py"
       - "tests/test-build-assetdata-link-map.py"
       - "tests/test-query-assetdata-links.py"
       - "tests/test-build-logic-asset-links.py"
+      - "tests/test-query-logic-assets.py"
       - ".github/workflows/test-scindex-multitable.yml"
   workflow_dispatch:
 
@@ -48,7 +51,7 @@ jobs:
           python-version: "3.12"
 
       - name: Compile decoder and query utilities
-        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py scripts/build-assetdata-link-map.py scripts/query-assetdata-links.py scripts/build-logic-asset-links.py
+        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py scripts/build-assetdata-link-map.py scripts/query-assetdata-links.py scripts/build-logic-asset-links.py scripts/query-logic-assets.py
 
       - name: Run parser tests
         run: python3 tests/test-decode-multitable-scindex.py -v
@@ -64,6 +67,9 @@ jobs:
 
       - name: Test logic-table asset references
         run: python3 tests/test-build-logic-asset-links.py -v
+
+      - name: Test logic asset query CLI
+        run: python3 tests/test-query-logic-assets.py -v
 
       - name: Decode the preserved APK assetdata binary
         run: |
@@ -137,4 +143,24 @@ jobs:
           assert manifest["reference_status_counts"].get("swf_export_matched_exact", 0) > 4000, manifest["reference_status_counts"]
           assert manifest["reference_status_counts"].get("swf_export_not_found", 0) >= 0, manifest["reference_status_counts"]
           print("Real APK logic-to-asset crosswalk checks passed.")
+          PY
+
+      - name: Smoke-test a real GlobalID and level export
+        run: |
+          python3 scripts/query-logic-assets.py \
+            --version-root data/generated/19.32.2 \
+            --global-id 1000001 --include-continuation-candidates > /tmp/logic-global-id.json
+          python3 scripts/query-logic-assets.py \
+            --version-root data/generated/19.32.2 \
+            --export-name town_hall_lvl1 > /tmp/logic-export.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          by_id = json.loads(Path("/tmp/logic-global-id.json").read_text(encoding="utf-8"))
+          by_export = json.loads(Path("/tmp/logic-export.json").read_text(encoding="utf-8"))
+          assert by_id["matched_records"] > 0, by_id
+          assert by_export["matched_records"] == 1, by_export
+          row = by_export["returned_records"][0]
+          assert row["raw_entity_fields"]["GlobalID"] == "1000001", row
+          print("Real GlobalID-to-level-export query passed.")
           PY
