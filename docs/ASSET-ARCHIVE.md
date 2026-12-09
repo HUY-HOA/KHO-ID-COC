@@ -1,32 +1,53 @@
 # APK asset archive and lookup
 
-The authoritative generated catalog is under `data/generated/19.32.2/` for APK build `19.32.4`.
+The current catalog is under \`data/generated/19.32.2/\`, extracted from APK build \`19.32.4\`.
 
 ## Directories
 
-| Directory | Purpose |
+| Directory | Contents and use |
 |---|---|
-| `2d-assets/files/` | Raw 2D/UI assets extracted from the APK, with original relative paths. |
-| `3d-assets/sc3d/` | Raw 3D model and companion files extracted from the APK. |
-| `asset-map/` | Unified mapping between asset metadata, ShortID, UUID, game GlobalID and stored files. |
-| `assets-scdb/` | Decoded asset registry from the APK's assets.scdb. |
-| `tables/logic/` | Game entities and source references, including buildings, troops, heroes, pets, skins and scenery. |
-| `global-id-index/` | Deduplicated game GlobalID index. |
-| `apk-assets/` | Complete APK path inventory and extraction manifests. |
+| \`2d-assets/files/\` | Direct 2D/UI files from the APK: PNG, SCTX, SI, SC, and JSON. |
+| \`attachment-assets/files/\` | 1,122 extracted payloads from hash-named base attachments, stored under their original source paths: 781 SCTX and 341 SC. |
+| \`3d-assets/sc3d/\` | 631 direct 3D assets: 422 GLB models, 138 SCTX resources, and 71 PNG companions. |
+| \`registry-assets/files/\` | 36 additional standalone registry assets: audio and runtime/effect/data resources. |
+| \`asset-map/\` | Unified lookup across GlobalID, ShortID, UUID, source path, and stored files. |
+| \`assets-scdb/\` | Decoded asset registry from \`assets.scdb\`. |
+| \`tables/logic/\` | Source game entities and their visual/export references. |
+| \`global-id-index/\` | Deduplicated game GlobalID values. |
+| \`apk-assets/\` | APK inventory, including base-attachment hash names and their embedded source paths. |
 
 ## Lookup examples
 
-- By GlobalID: read `asset-map/by-global-id/manifest.json`, then its listed chunks.
-- By ShortID: read `asset-map/by-short-id/manifest.json`.
-- By UUID: read `asset-map/by-uuid/manifest.json`.
-- By filename/path: read `asset-map/by-path/manifest.json`.
-- To load an actual extracted 2D image or UI source, resolve `storage_path` from `asset-map/assets/` and open the file under the version root.
-- To load an actual GLB model, resolve `storage_path` under `3d-assets/sc3d/`.
+- By game entity: \`asset-map/by-global-id/\`.
+- By asset ShortID: \`asset-map/by-short-id/\`.
+- By asset UUID: \`asset-map/by-uuid/\`.
+- By original asset path or filename: \`asset-map/by-path/\`.
+- By row and reference audit: \`asset-map/references/\`.
 
-Every mapping record keeps the source table and row where applicable. Check `present_in_apk` and `stored_in_repository` before trying to load the binary. They are intentionally separate: a registry record can describe an on-demand resource that is not embedded in this APK.
+The relevant manifests list their chunk files. Each asset record retains source provenance, identifier type, path, file availability, and repository storage path.
+
+## How COC-LIO should load an asset
+
+1. Start with the building/troop/hero/etc. GlobalID.
+2. Resolve it in \`asset-map/by-global-id/\` and inspect the row's asset references.
+3. Resolve the returned asset key to the asset registry record. Do not use GlobalID as a ShortID.
+4. Check \`stored_in_repository\`. If true, open the corresponding \`storage_path\` under the version directory.
+5. For GLB, load the stored model file. For PNG, load as a raster image. SCTX and SI need their compatible resource decoder. For an SC reference, load the SC container and request the exact \`export_name\` recorded by the mapping; do not try to open the export symbol as a standalone image.
+
+The original source path is preserved for attachment payloads. The hashed \`.scattachment\` filename is retained in the manifest for provenance, but applications should normally use the extracted path such as \`sc/buildings_0.sctx\`.
+
+## Identifier and availability rules
+
+GlobalID = game entity. ShortID = asset-registry integer ID. UUID = asset-registry UUID. They are not interchangeable.
+
+\`present_in_apk\` means the file or attachment source path exists in the APK. \`stored_in_repository\` means its bytes have been extracted and committed. A metadata entry may exist without an embedded binary; those are not assigned a fake storage path.
+
+## Current mapping status
+
+The current map records 7,408 asset records, of which 2,105 have stored binaries. It contains 357 ShortIDs and 6,515 UUIDs. Across 14,123 source-game visual references, 13,989 are matched using exact file/container/export mappings (99.05%); 134 remain unresolved and are kept for audit rather than guessed.
+
+CSV coverage is 144/144. SCINDEX coverage is 20/21; \`data/assetdata.scindex\` remains unresolved because its header and physical row payload disagree. See \`coverage.json\` and \`scindex-catalog/manifest.json\`.
 
 ## Format distinctions
 
-The 2D/UI directory includes PNG and SCTX image/texture resources plus SI vector/icon sources, SC containers and JSON UI definitions. Only PNG is directly a conventional raster image format in that set; SCTX and SI require a compatible decoder/renderer.
-
-The 3D directory includes GLB model files and SCTX/PNG companion resources. The current APK does not embed every asset referenced by assets.scdb, so the metadata map can be larger than the stored binary collection.
+PNG is a conventional raster image. GLB is a 3D model format. SCTX is a Supercell texture resource. SI is an icon/vector-style source. SC is a container that can include many named exports. A mapping to an SC export identifies the correct container and export symbol; it does not make that export a separate PNG.
