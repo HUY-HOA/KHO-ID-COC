@@ -138,8 +138,8 @@ const relFiles=files.map(f=>relative(dataRoot,f).replaceAll('\\\\','/'));
 const excluded3DPaths=relFiles.filter(p=>EX3D.test(p));
 const csvFiles=files.filter(f=>f.toLowerCase().endsWith('.csv') && !EX3D.test(relative(dataRoot,f).replaceAll('\\\\','/')));
 const binaryFiles=files.filter(f=>{
-  const p=relative(dataRoot,f).replaceAll('\\\\','/');
-  return (/\\.scindex$/i.test(p)||/(^|\\/)assets\\.scdb$/i.test(p)) && !EX3D.test(p);
+  const p=relative(dataRoot,f);
+  return (p.toLowerCase().endsWith('.scindex') || p.toLowerCase()==='assets.scdb') && !EX3D.test(p);
 });
 const fingerprintFile=files.find(f=>basename(f).toLowerCase()==='fingerprint.json');
 let fingerprint=null, fingerprintError=null, gameVersion='unknown';
