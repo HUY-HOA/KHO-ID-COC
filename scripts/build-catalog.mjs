@@ -1,424 +1,272 @@
 #!/usr/bin/env node
-import { readFile, readdir, mkdir, writeFile, stat } from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile, stat, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, relative, dirname, extname, basename } from 'node:path';
 import process from 'node:process';
 import { decompress } from 'sc-compression';
 
-const [inputRootArg, outputRootArg] = process.argv.slice(2);
-if (!inputRootArg || !outputRootArg) {
+const [inputRoot, outputRoot] = process.argv.slice(2);
+if (!inputRoot || !outputRoot) {
   console.error('Usage: node scripts/build-catalog.mjs <unzipped-source-root> <output-root>');
   process.exit(2);
 }
-
-const inputRoot = inputRootArg;
-const outputRoot = outputRootArg;
-const EXCLUDED_3D_PATH = /(^|[\/_.-])3d([\/_.-]|$)|particle_effects_3d/i;
-const EXCLUDED_3D_VALUE = /(^|[^a-z0-9])3d([^a-z0-9]|$)|(?:^|[_-])3d(?:[_-]|$)/i;
+const EX3D = /(^|[\/_.-])3d([\/_.-]|$)|particle_effects_3d/i;
+const EX3D_VALUE = /(^|[^a-z0-9])3d([^a-z0-9]|$)|(?:^|[_-])3d(?:[_-]|$)/i;
 const IDENTIFIER_FIELD = /(^id$|id$|^tid$|^name$|asset|export|file|resource|icon|sprite|texture|effect|deco|skin|object|building|character|projectile|scenery|background|part|variant|layout|model|prefab|visual)/i;
-const PRIMARY_ID_FIELDS = new Set(['id', 'dataid', 'globalid', 'uniqueid', 'objectid', 'itemid', 'instanceid']);
-const NAME_FIELDS = new Set(['name', 'internalname', 'exportname', 'filename', 'objectname']);
-const TID_FIELDS = new Set(['tid', 'textid', 'nametid', 'displaytid']);
+const PRIMARY_ID = new Set(['id','dataid','globalid','uniqueid','objectid','itemid','instanceid']);
+const NAME_KEYS = new Set(['name','internalname','exportname','filename','objectname']);
+const TID_KEYS = new Set(['tid','textid','nametid','displaytid']);
+const CHUNK_SIZE = 5000;
+const TYPE_TOKENS = new Set(['','string','int','integer','bool','boolean','float','double','long','short','byte','char','text','file','exportname','resource','csv','json','array','vector','int8','int16','int32','int64','uint','uint8','uint16','uint32','uint64']);
 
-async function walkFiles(root) {
-  const result = [];
-  async function walk(dir) {
-    let items;
-    try { items = await readdir(dir, { withFileTypes: true }); }
-    catch { return; }
+async function walk(root) {
+  const files=[];
+  async function visit(dir) {
+    let items=[];
+    try { items=await readdir(dir,{withFileTypes:true}); } catch { return; }
     for (const item of items) {
-      const full = join(dir, item.name);
-      if (item.isDirectory()) await walk(full);
-      else if (item.isFile()) result.push(full);
+      const full=join(dir,item.name);
+      if (item.isDirectory()) await visit(full);
+      else if (item.isFile()) files.push(full);
     }
   }
-  await walk(root);
-  return result;
+  await visit(root);
+  return files;
 }
-
-async function findDataRoot(root) {
-  const candidates = [root, join(root, 'Dữ liệu game'), join(root, 'Dá»¯ liá»‡u game')];
-  for (const candidate of candidates) {
+async function locateRoot(root) {
+  const queue=[root];
+  while(queue.length) {
+    const dir=queue.shift();
     try {
-      const a = await stat(join(candidate, 'logic'));
-      const b = await stat(join(candidate, 'csv'));
-      if (a.isDirectory() && b.isDirectory()) return candidate;
+      const items=await readdir(dir,{withFileTypes:true});
+      const dirs=new Set(items.filter(x=>x.isDirectory()).map(x=>x.name));
+      if(dirs.has('logic') && dirs.has('csv')) return dir;
+      for(const x of items) if(x.isDirectory()) queue.push(join(dir,x.name));
     } catch {}
   }
-  const queue = [root];
-  while (queue.length) {
-    const current = queue.shift();
-    try {
-      const items = await readdir(current, { withFileTypes: true });
-      const names = new Set(items.filter(x => x.isDirectory()).map(x => x.name));
-      if (names.has('logic') && names.has('csv')) return current;
-      for (const item of items) if (item.isDirectory()) queue.push(join(current, item.name));
-    } catch {}
-  }
-  throw new Error('Could not locate extracted game root containing logic/ and csv/.');
+  throw new Error('Cannot find extracted game directory containing logic/ and csv/.');
 }
-
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let quoted = false;
-  const source = text.replace(/^\uFEFF/, '');
-  for (let i = 0; i < source.length; i++) {
-    const ch = source[i];
-    if (quoted) {
-      if (ch === '"') {
-        if (source[i + 1] === '"') { field += '"'; i++; }
-        else quoted = false;
-      } else field += ch;
-      continue;
-    }
-    if (ch === '"' && field.length === 0) { quoted = true; continue; }
-    if (ch === ',') { row.push(field); field = ''; continue; }
-    if (ch === '\n') {
-      row.push(field);
-      if (row.some(value => value.length > 0)) rows.push(row);
-      row = [];
-      field = '';
-      continue;
-    }
-    if (ch === '\r') continue;
-    field += ch;
+function parseCsv(source) {
+  const rows=[]; let row=[]; let cell=''; let quote=false;
+  const text=source.replace(/^\uFEFF/,'');
+  for(let i=0;i<text.length;i++) {
+    const c=text[i];
+    if(quote) {
+      if(c==='"' && text[i+1]==='"') { cell+='"'; i++; }
+      else if(c==='"') quote=false;
+      else cell+=c;
+    } else if(c==='"' && cell.length===0) quote=true;
+    else if(c===',') { row.push(cell); cell=''; }
+    else if(c==='\n') { row.push(cell); if(row.some(v=>v!=='')) rows.push(row); row=[]; cell=''; }
+    else if(c!=='\r') cell+=c;
   }
-  row.push(field);
-  if (row.some(value => value.length > 0)) rows.push(row);
+  row.push(cell); if(row.some(v=>v!=='')) rows.push(row);
   return rows;
 }
-
-const TYPE_TOKENS = new Set([
-  '', 'string', 'int', 'integer', 'bool', 'boolean', 'float', 'double',
-  'long', 'short', 'byte', 'char', 'text', 'file', 'exportname',
-  'resource', 'csv', 'json', 'array', 'vector', 'int8', 'int16',
-  'int32', 'int64', 'uint', 'uint8', 'uint16', 'uint32', 'uint64'
-]);
-
-function isTypeRow(row, headerCount) {
-  if (!row || row.length !== headerCount) return false;
-  return row.every(value => TYPE_TOKENS.has(String(value).trim().toLowerCase()));
+function typeRow(row,n) {
+  return !!row && row.length===n && row.every(v=>TYPE_TOKENS.has(String(v).trim().toLowerCase()));
 }
-
-function makeUniqueHeaders(headers) {
-  const counts = new Map();
-  return headers.map((raw, index) => {
-    const base = String(raw ?? '').trim() || ('column_' + (index + 1));
-    const count = (counts.get(base) || 0) + 1;
-    counts.set(base, count);
-    return count === 1 ? base : base + '__' + count;
+function uniqueHeaders(list) {
+  const used=new Map();
+  return list.map((v,i)=>{
+    const base=String(v??'').trim()||('column_'+(i+1));
+    const n=(used.get(base)||0)+1; used.set(base,n);
+    return n===1?base:base+'__'+n;
   });
 }
-
-function valueFor(row, headerNames, candidates) {
-  for (const header of headerNames) {
-    const key = header.toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (candidates.has(key)) {
-      const value = row[header];
-      if (value !== undefined && value !== '') return value;
-    }
+function findValue(row,headers,set) {
+  for(const h of headers) {
+    const k=h.toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(set.has(k) && row[h]!==undefined && row[h]!=='') return row[h];
   }
   return null;
 }
-
-function isExplicit3DRow(record) {
-  for (const [key, value] of Object.entries(record)) {
-    if (key.startsWith('_')) continue;
-    if (EXCLUDED_3D_VALUE.test(String(value ?? ''))) return true;
-  }
-  return false;
+function has3DValue(row) {
+  return Object.entries(row).some(([k,v])=>!k.startsWith('_') && EX3D_VALUE.test(String(v??'')));
 }
-
-function categoryFor(tableName) {
-  const n = tableName.toLowerCase();
-  if (/building|townhall|village_object|building_part|building_variant/.test(n)) return 'buildings';
-  if (/character|troop|squad|siege/.test(n)) return 'troops_and_units';
-  if (/hero/.test(n)) return 'heroes';
-  if (/spell/.test(n)) return 'spells';
-  if (/pet/.test(n)) return 'pets';
-  if (/trap/.test(n)) return 'traps';
-  if (/skin|equipment|character_item/.test(n)) return 'skins_and_equipment';
-  if (/obstacle/.test(n)) return 'obstacles';
-  if (/deco|decoration|collection_item/.test(n)) return 'decorations_and_collections';
-  if (/capital/.test(n)) return 'clan_capital';
-  if (/scenery|background/.test(n)) return 'scenery';
-  if (/resource|projectile|guardian|emote|achievement/.test(n)) return 'other_game_entities';
-  if (/localization/.test(n)) return 'localization';
+function category(table) {
+  const n=table.toLowerCase();
+  if(/building|townhall|village_object|building_part|building_variant/.test(n)) return 'buildings';
+  if(/character|troop|squad|siege/.test(n)) return 'troops_and_units';
+  if(/hero/.test(n)) return 'heroes';
+  if(/spell/.test(n)) return 'spells';
+  if(/pet/.test(n)) return 'pets';
+  if(/trap/.test(n)) return 'traps';
+  if(/skin|equipment|character_item/.test(n)) return 'skins_and_equipment';
+  if(/obstacle/.test(n)) return 'obstacles';
+  if(/deco|decoration|collection_item/.test(n)) return 'decorations_and_collections';
+  if(/capital/.test(n)) return 'clan_capital';
+  if(/scenery|background/.test(n)) return 'scenery';
+  if(/localization/.test(n)) return 'localization';
   return 'other_game_data';
 }
-
-function cleanVersion(value) {
-  return String(value || 'unknown').trim().replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '') || 'unknown';
-}
-
-function findVersionDeep(value, depth = 0) {
-  if (depth > 8 || value == null) return null;
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      const found = findVersionDeep(item, depth + 1);
-      if (found) return found;
-    }
-    return null;
-  }
-  if (typeof value !== 'object') return null;
-  for (const [key, item] of Object.entries(value)) {
-    if (/^(game)?version$|clientversion|buildversion/i.test(key) && (typeof item === 'string' || typeof item === 'number')) {
-      return String(item);
-    }
-  }
-  for (const item of Object.values(value)) {
-    const found = findVersionDeep(item, depth + 1);
-    if (found) return found;
-  }
+function findVersion(value,depth=0) {
+  if(depth>8 || value==null) return null;
+  if(Array.isArray(value)) { for(const v of value){const f=findVersion(v,depth+1);if(f)return f;} return null; }
+  if(typeof value!=='object') return null;
+  for(const [k,v] of Object.entries(value)) if(/^(game)?version$|clientversion|buildversion/i.test(k) && (typeof v==='string'||typeof v==='number')) return String(v);
+  for(const v of Object.values(value)){const f=findVersion(v,depth+1);if(f)return f;}
   return null;
 }
-
-async function decodeBuffer(buffer) {
-  return await decompress(buffer);
+async function decode(buf) { return await decompress(buf); }
+async function writeJson(path,data) {
+  await mkdir(dirname(path),{recursive:true});
+  await writeFile(path,JSON.stringify(data,null,2)+'\n','utf8');
 }
-
-async function writeJson(path, value) {
-  await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, JSON.stringify(value, null, 2) + '\n', 'utf8');
+function hash(buf){return createHash('sha256').update(buf).digest('hex');}
+function chunkName(kind,table,n) {
+  return join(kind,table,'part-'+String(n).padStart(4,'0')+'.json');
 }
-
-function sha256(buffer) {
-  return createHash('sha256').update(buffer).digest('hex');
-}
-
-const dataRoot = await findDataRoot(inputRoot);
-const allFiles = await walkFiles(dataRoot);
-const relativeFiles = allFiles.map(file => relative(dataRoot, file).replaceAll('\\', '/'));
-const excluded3DPaths = relativeFiles.filter(path => EXCLUDED_3D_PATH.test(path));
-const csvFiles = allFiles.filter(file => file.toLowerCase().endsWith('.csv') && !EXCLUDED_3D_PATH.test(relative(dataRoot, file).replaceAll('\\', '/')));
-const binaryCandidates = allFiles.filter(file => {
-  const rel = relative(dataRoot, file).replaceAll('\\', '/');
-  return (/\.scindex$/i.test(rel) || /(^|\/)assets\.scdb$/i.test(rel)) && !EXCLUDED_3D_PATH.test(rel);
-});
-
-const fingerprintPath = allFiles.find(file => basename(file).toLowerCase() === 'fingerprint.json');
-let fingerprint = null;
-let fingerprintError = null;
-let detectedVersion = 'unknown';
-if (fingerprintPath) {
-  try {
-    const raw = await decodeBuffer(await readFile(fingerprintPath));
-    fingerprint = JSON.parse(raw.toString('utf8').replace(/^\uFEFF/, ''));
-    detectedVersion = findVersionDeep(fingerprint) || 'unknown';
-  } catch (error) {
-    fingerprintError = String(error?.message || error);
+async function writeChunks(root,kind,table,source,cat,records,isIndex=false) {
+  const chunks=[];
+  for(let i=0;i<records.length;i+=CHUNK_SIZE) {
+    const n=Math.floor(i/CHUNK_SIZE)+1;
+    const rel=chunkName(kind,table,n);
+    const part=records.slice(i,i+CHUNK_SIZE);
+    const body=isIndex
+      ? {table,source_file:source,columns:['value','field','row_index','internal_name','text_id'],entry_count:part.length,entries:part}
+      : {category:cat,table,source_file:source,record_count:part.length,records:part};
+    await writeJson(join(root,rel),body);
+    chunks.push({path:rel.replaceAll('\\\\','/'),count:part.length});
   }
+  return {table,source_file:source,category:cat,record_count:records.length,chunk_count:chunks.length,chunks};
 }
-const version = cleanVersion(detectedVersion);
-const versionRoot = join(outputRoot, version);
-const tablesRoot = join(versionRoot, 'tables');
-const errors = [];
-const excluded3DRows = [];
-const tables = [];
-const allIdRecords = [];
-const idIndex = [];
-let totalRows = 0;
-let retainedRows = 0;
-let primaryIdRows = 0;
-let rowsWithoutPrimaryId = 0;
-let idLikeReferences = 0;
-let parsedCsvCount = 0;
 
-for (const file of csvFiles) {
-  const sourceFile = relative(dataRoot, file).replaceAll('\\', '/');
-  const folder = sourceFile.split('/')[0] || 'root';
-  const tableName = basename(file, extname(file));
+const dataRoot=await locateRoot(inputRoot);
+const files=await walk(dataRoot);
+const relFiles=files.map(f=>relative(dataRoot,f).replaceAll('\\\\','/'));
+const excluded3DPaths=relFiles.filter(p=>EX3D.test(p));
+const csvFiles=files.filter(f=>f.toLowerCase().endsWith('.csv') && !EX3D.test(relative(dataRoot,f).replaceAll('\\\\','/')));
+const binaryFiles=files.filter(f=>{
+  const p=relative(dataRoot,f).replaceAll('\\\\','/');
+  return (/\\.scindex$/i.test(p)||/(^|\\/)assets\\.scdb$/i.test(p)) && !EX3D.test(p);
+});
+const fingerprintFile=files.find(f=>basename(f).toLowerCase()==='fingerprint.json');
+let fingerprint=null, fingerprintError=null, gameVersion='unknown';
+if(fingerprintFile) {
   try {
-    const compressed = await readFile(file);
-    const decoded = await decodeBuffer(compressed);
-    const csvText = decoded.toString('utf8');
-    if (csvText.includes('\uFFFD')) throw new Error('Decoded CSV contains replacement characters; possible unsupported encoding.');
-    const parsed = parseCsv(csvText);
-    if (parsed.length === 0) throw new Error('CSV has no rows.');
-    const originalHeaders = parsed[0];
-    const headers = makeUniqueHeaders(originalHeaders);
-    const hasTypes = isTypeRow(parsed[1], headers.length);
-    const types = hasTypes ? parsed[1] : null;
-    const start = hasTypes ? 2 : 1;
-    const rows = [];
-    let excludedRowCount = 0;
-    let missingIdCount = 0;
-    for (let i = start; i < parsed.length; i++) {
-      const cells = parsed[i];
-      if (cells.every(value => value === '')) continue;
-      const record = {};
-      headers.forEach((header, index) => {
-        record[header] = cells[index] ?? '';
-      });
-      if (cells.length > headers.length) record.__extra_columns = cells.slice(headers.length);
-      const rowIndex = i + 1;
-      totalRows++;
-      if (isExplicit3DRow(record)) {
-        excludedRowCount++;
-        excluded3DRows.push({ source_file: sourceFile, row_index: rowIndex, reason: 'explicit_3d_marker' });
-        continue;
-      }
+    const b=await decode(await readFile(fingerprintFile));
+    fingerprint=JSON.parse(b.toString('utf8').replace(/^\\uFEFF/,''));
+    gameVersion=findVersion(fingerprint)||'unknown';
+  } catch(e) { fingerprintError=String(e?.message||e); }
+}
+gameVersion=String(gameVersion).trim().replace(/[^A-Za-z0-9._-]+/g,'_')||'unknown';
+const versionRoot=join(outputRoot,gameVersion);
+await rm(versionRoot,{recursive:true,force:true});
+
+const errors=[], excluded3DRows=[], tableResults=[], recordManifests=[], indexManifests=[];
+let sourceRows=0,retainedRows=0,primaryIdRows=0,rowsWithoutPrimaryId=0,idIndexCount=0,idRecordCount=0,decodedCsv=0;
+const uniquePrimary=new Set();
+
+for(const file of csvFiles) {
+  const source=relative(dataRoot,file).replaceAll('\\\\','/');
+  const folder=source.split('/')[0]||'root';
+  const tableName=basename(file,extname(file));
+  const table=folder+'/'+tableName;
+  const cat=category(table);
+  try {
+    const decoded=await decode(await readFile(file));
+    const csv=decoded.toString('utf8');
+    if(csv.includes('\\uFFFD')) throw new Error('Decoded CSV contains replacement characters.');
+    const parsed=parseCsv(csv);
+    if(!parsed.length) throw new Error('CSV is empty.');
+    const sourceHeaders=parsed[0],headers=uniqueHeaders(sourceHeaders);
+    const hasTypes=typeRow(parsed[1],headers.length);
+    const types=hasTypes?parsed[1]:null,start=hasTypes?2:1;
+    const rows=[],idRecords=[],indexEntries=[];
+    let excluded=0,missingKey=0;
+    for(let i=start;i<parsed.length;i++) {
+      const cells=parsed[i];
+      if(cells.every(v=>v==='')) continue;
+      const row={};
+      headers.forEach((h,j)=>{row[h]=cells[j]??'';});
+      if(cells.length>headers.length) row.__extra_columns=cells.slice(headers.length);
+      const rowIndex=i+1; sourceRows++;
+      if(has3DValue(row)) { excluded++; excluded3DRows.push({source_file:source,row_index:rowIndex,reason:'explicit_3d_marker'}); continue; }
       retainedRows++;
-      rows.push({ _row_index: rowIndex, ...record });
-      const primaryId = valueFor(record, headers, PRIMARY_ID_FIELDS);
-      const internalName = valueFor(record, headers, NAME_FIELDS);
-      const textId = valueFor(record, headers, TID_FIELDS);
-      const idFields = {};
-      for (const header of headers) {
-        if (IDENTIFIER_FIELD.test(header) && record[header] !== '') idFields[header] = record[header];
+      rows.push({_row_index:rowIndex,...row});
+      const primary=findValue(row,headers,PRIMARY_ID);
+      const internalName=findValue(row,headers,NAME_KEYS);
+      const textId=findValue(row,headers,TID_KEYS);
+      const idFields={};
+      for(const h of headers) if(IDENTIFIER_FIELD.test(h)&&row[h]!=='') idFields[h]=row[h];
+      if(primary!==null) { primaryIdRows++; uniquePrimary.add(table+'|'+String(primary)); }
+      else { rowsWithoutPrimaryId++; missingKey++; }
+      for(const [field,value] of Object.entries(idFields)) {
+        indexEntries.push([String(value),field,rowIndex,internalName,textId]);
+        idIndexCount++;
       }
-      if (primaryId !== null) primaryIdRows++; else { rowsWithoutPrimaryId++; missingIdCount++; }
-      for (const [field, value] of Object.entries(idFields)) {
-        idIndex.push({
-          value: String(value),
-          field,
-          table: folder + '/' + tableName,
-          source_file: sourceFile,
-          row_index: rowIndex,
-          internal_name: internalName,
-          text_id: textId
-        });
-        idLikeReferences++;
-      }
-      allIdRecords.push({
-        record_id: sourceFile + '#' + rowIndex,
-        category: categoryFor(folder + '/' + tableName),
-        table: folder + '/' + tableName,
-        source_file: sourceFile,
-        row_index: rowIndex,
-        primary_id: primaryId,
-        internal_name: internalName,
-        text_id: textId,
-        identifier_fields: idFields,
-        fields: record
-      });
+      idRecords.push({row_index:rowIndex,primary_id:primary,internal_name:internalName,text_id:textId,identifier_fields:idFields});
+      idRecordCount++;
     }
-    const tableDoc = {
-      source_file: sourceFile,
-      table: folder + '/' + tableName,
-      source_headers: originalHeaders,
-      headers,
-      source_types_row: types,
-      row_count: rows.length,
-      rows_excluded_3d: excludedRowCount,
-      rows
-    };
-    const target = join(tablesRoot, folder, tableName + '.json');
-    await writeJson(target, tableDoc);
-    parsedCsvCount++;
-    tables.push({
-      source_file: sourceFile,
-      table: folder + '/' + tableName,
-      status: 'decoded',
-      row_count: rows.length,
-      rows_excluded_3d: excludedRowCount,
-      rows_without_primary_id: missingIdCount
+    await writeJson(join(versionRoot,'tables',folder,tableName+'.json'),{
+      source_file:source,table,source_headers:sourceHeaders,headers,source_types_row:types,
+      row_count:rows.length,rows_excluded_3d:excluded,rows
     });
-  } catch (error) {
-    errors.push({ source_file: sourceFile, kind: 'csv_decode_or_parse', error: String(error?.message || error) });
-    tables.push({ source_file: sourceFile, table: folder + '/' + tableName, status: 'failed', error: String(error?.message || error) });
+    const recManifest=await writeChunks(versionRoot,'all-id-records',table,source,cat,idRecords,false);
+    const idxManifest=await writeChunks(versionRoot,'id-index',table,source,cat,indexEntries,true);
+    recordManifests.push(recManifest);indexManifests.push(idxManifest);
+    tableResults.push({source_file:source,table,status:'decoded',row_count:rows.length,rows_excluded_3d:excluded,rows_without_primary_id:missingKey,id_record_chunks:recManifest.chunk_count,id_index_chunks:idxManifest.chunk_count});
+    decodedCsv++;
+  } catch(e) {
+    errors.push({source_file:source,kind:'csv_decode_or_parse',error:String(e?.message||e)});
+    tableResults.push({source_file:source,table,status:'failed',error:String(e?.message||e)});
   }
 }
 
-const binaryIndexes = [];
-for (const file of binaryCandidates) {
-  const sourceFile = relative(dataRoot, file).replaceAll('\\', '/');
-  const ext = extname(file);
-  const targetName = sourceFile.replaceAll('/', '__') + '.bin';
+const binaryIndexes=[];
+for(const file of binaryFiles) {
+  const source=relative(dataRoot,file).replaceAll('\\\\','/');
   try {
-    const raw = await readFile(file);
-    const decoded = await decodeBuffer(raw);
-    const target = join(versionRoot, 'binary-indexes', targetName);
-    await mkdir(dirname(target), { recursive: true });
-    await writeFile(target, decoded);
-    binaryIndexes.push({
-      source_file: sourceFile,
-      output_file: relative(versionRoot, target).replaceAll('\\', '/'),
-      status: 'preserved_unparsed',
-      source_bytes: raw.length,
-      decoded_bytes: decoded.length,
-      sha256: sha256(decoded),
-      scope: 'unclassified_may_include_mixed_assets'
-    });
-  } catch (error) {
-    errors.push({ source_file: sourceFile, kind: 'binary_decode', error: String(error?.message || error) });
-    binaryIndexes.push({ source_file: sourceFile, status: 'failed', error: String(error?.message || error) });
+    const raw=await readFile(file),decoded=await decode(raw);
+    const output='binary-indexes/'+source.replaceAll('/','__')+'.bin';
+    const target=join(versionRoot,output);
+    await mkdir(dirname(target),{recursive:true}); await writeFile(target,decoded);
+    binaryIndexes.push({source_file:source,output_file:output,status:'preserved_unparsed',source_bytes:raw.length,decoded_bytes:decoded.length,sha256:hash(decoded),scope:'unclassified_may_include_mixed_assets'});
+  } catch(e) {
+    errors.push({source_file:source,kind:'binary_decode',error:String(e?.message||e)});
+    binaryIndexes.push({source_file:source,status:'failed',error:String(e?.message||e)});
   }
 }
 
-await writeJson(join(versionRoot, 'all-id-records.json'), {
-  game_version: version,
-  record_count: allIdRecords.length,
-  records: allIdRecords
+await writeJson(join(versionRoot,'all-id-records','manifest.json'),{
+  game_version:gameVersion,note:'Split by source table and chunk. Complete table rows are stored under tables/. ID records keep only key and identifier-like columns.',
+  record_count:idRecordCount,chunk_size:CHUNK_SIZE,tables:recordManifests
 });
-await writeJson(join(versionRoot, 'id-index.json'), {
-  game_version: version,
-  entry_count: idIndex.length,
-  entries: idIndex
+await writeJson(join(versionRoot,'id-index','manifest.json'),{
+  game_version:gameVersion,note:'Each entry is [value, field, row_index, internal_name, text_id]. Parent table and source path are in each chunk header.',
+  entry_count:idIndexCount,chunk_size:CHUNK_SIZE,tables:indexManifests
 });
-await writeJson(join(versionRoot, 'binary-indexes.json'), {
-  game_version: version,
-  note: 'Opaque decoded binary indexes are retained for future interpretation. They are not yet treated as verified 2D ID mappings.',
-  indexes: binaryIndexes
+await writeJson(join(versionRoot,'binary-indexes.json'),{
+  game_version:gameVersion,note:'Opaque decoded binary indexes are preserved but not interpreted as verified 2D ID mappings.',indexes:binaryIndexes
 });
-await writeJson(join(versionRoot, 'coverage.json'), {
-  game_version: version,
-  status: errors.length === 0 && parsedCsvCount === csvFiles.length ? 'decoded_all_supported_csv' : (parsedCsvCount > 0 ? 'partial' : 'failed'),
-  source_csv_file_count: csvFiles.length,
-  decoded_csv_file_count: parsedCsvCount,
-  failed_csv_file_count: csvFiles.length - parsedCsvCount,
-  source_data_row_count_before_3d_filter: totalRows,
-  retained_row_count: retainedRows,
-  rows_excluded_by_3d_marker: excluded3DRows.length,
-  all_id_record_count: allIdRecords.length,
-  rows_with_primary_id_field: primaryIdRows,
-  rows_without_detected_primary_id_field: rowsWithoutPrimaryId,
-  identifier_like_reference_count: idLikeReferences,
-  binary_index_count: binaryIndexes.length,
-  binary_index_unparsed_count: binaryIndexes.filter(x => x.status === 'preserved_unparsed').length,
-  excluded_3d_paths: excluded3DPaths,
-  excluded_3d_rows: excluded3DRows,
-  table_results: tables,
-  errors
+const csvComplete=decodedCsv===csvFiles.length && errors.every(e=>e.kind!=='csv_decode_or_parse');
+await writeJson(join(versionRoot,'coverage.json'),{
+  game_version:gameVersion,
+  status:csvComplete?'csv_tables_decoded_binary_indexes_unparsed':(decodedCsv>0?'partial':'failed'),
+  source_csv_file_count:csvFiles.length,decoded_csv_file_count:decodedCsv,failed_csv_file_count:csvFiles.length-decodedCsv,
+  source_data_row_count_before_3d_filter:sourceRows,retained_row_count:retainedRows,rows_excluded_by_3d_marker:excluded3DRows.length,
+  all_id_record_count:idRecordCount,rows_with_primary_id_field:primaryIdRows,rows_without_detected_primary_id_field:rowsWithoutPrimaryId,
+  distinct_primary_id_values:uniquePrimary.size,identifier_like_reference_count:idIndexCount,
+  binary_index_count:binaryIndexes.length,binary_index_unparsed_count:binaryIndexes.filter(x=>x.status==='preserved_unparsed').length,
+  excluded_3d_paths:excluded3DPaths,excluded_3d_rows:excluded3DRows,table_results:tableResults,errors
 });
-await writeJson(join(versionRoot, 'source-manifest.json'), {
-  game_version: version,
-  fingerprint: fingerprint,
-  fingerprint_parse_error: fingerprintError,
-  source: {
-    repository: 'https://github.com/HUY-HOA/COC-LIO',
-    path: 'Dữ liệu game.zip',
-    git_blob_sha: '7f863377ff910f70fc3f6bd9b56ceca992700662',
-    zip_sha256: process.env.SOURCE_ZIP_SHA256 || null,
-    zip_bytes: Number(process.env.SOURCE_ZIP_BYTES || 0) || null,
-    known_zip_entry_count: 172,
-    extracted_file_count: allFiles.length
+await writeJson(join(versionRoot,'source-manifest.json'),{
+  game_version:gameVersion,fingerprint,fingerprint_parse_error:fingerprintError,
+  source:{
+    repository:'https://github.com/HUY-HOA/COC-LIO',path:'Dữ liệu game.zip',
+    git_blob_sha:'7f863377ff910f70fc3f6bd9b56ceca992700662',
+    zip_sha256:process.env.SOURCE_ZIP_SHA256||null,
+    zip_bytes:Number(process.env.SOURCE_ZIP_BYTES||0)||null,
+    known_zip_entry_count:172,extracted_file_count:files.length
   },
-  generated_at_utc: new Date().toISOString(),
-  decoder: { package: 'sc-compression', version: '2.1.0' },
-  filters: {
-    excluded_3d_path_pattern: EXCLUDED_3D_PATH.source,
-    excluded_3d_value_pattern: EXCLUDED_3D_VALUE.source,
-    policy: 'Explicitly marked 3D files and rows are excluded. Opaque binary indexes are kept separate and labelled unclassified.'
-  }
+  generated_at_utc:new Date().toISOString(),decoder:{package:'sc-compression',version:'2.1.0'},
+  filters:{excluded_3d_path_pattern:EX3D.source,excluded_3d_value_pattern:EX3D_VALUE.source,policy:'Explicitly marked 3D files and rows are excluded. Opaque binary indexes are separate and unclassified.'}
 });
-
 console.log(JSON.stringify({
-  data_root: dataRoot,
-  game_version: version,
-  csv_files: csvFiles.length,
-  decoded_csv_files: parsedCsvCount,
-  failed_csv_files: csvFiles.length - parsedCsvCount,
-  total_source_rows: totalRows,
-  retained_rows: retainedRows,
-  excluded_3d_rows: excluded3DRows.length,
-  id_records: allIdRecords.length,
-  id_index_entries: idIndex.length,
-  binary_indexes_preserved: binaryIndexes.filter(x => x.status === 'preserved_unparsed').length,
-  errors: errors.length,
-  output: versionRoot
-}, null, 2));
-
-if (parsedCsvCount === 0) process.exit(1);
+  game_version:gameVersion,csv_files:csvFiles.length,decoded_csv_files:decodedCsv,failed_csv_files:csvFiles.length-decodedCsv,
+  total_source_rows:sourceRows,retained_rows:retainedRows,excluded_3d_rows:excluded3DRows.length,
+  id_records:idRecordCount,id_index_entries:idIndexCount,distinct_primary_id_values:uniquePrimary.size,
+  binary_indexes_preserved:binaryIndexes.filter(x=>x.status==='preserved_unparsed').length,errors:errors.length,output:versionRoot
+},null,2));
+if(decodedCsv===0) process.exit(1);
