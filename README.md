@@ -1,49 +1,43 @@
 # Clash of Clans — ID Archive
 
-Kho lưu trữ ID Clash of Clans lấy từ dữ liệu game do chủ kho cung cấp, không nhập danh mục ID cộng đồng làm nguồn dữ liệu chính.
+Kho lưu trữ ID Clash of Clans theo phiên bản, lấy từ gói dữ liệu APK/asset package của game. Catalog chính không trộn ID từ Wiki, Fandom, kho cộng đồng hoặc private server.
 
-## Mục tiêu
+## Phạm vi dữ liệu
 
-- Lưu ID nội bộ và khóa định danh của các bảng dữ liệu Clash of Clans.
-- Giữ quan hệ giữa ID, tên nội bộ, TID/tên hiển thị, loại đối tượng, bảng nguồn và các tham chiếu tài nguyên.
-- Tách dữ liệu theo fingerprint/phiên bản game; không ghi đè lịch sử.
-- Chỉ đưa tài nguyên 2D vào phạm vi ánh xạ artwork. Loại các bảng và tài nguyên 3D/SC3D khỏi catalog 2D.
-- Ghi rõ nguồn, phiên bản, fingerprint, SHA của gói đầu vào, bảng đã xử lý và bảng chưa xử lý.
+- ID công trình, quân, anh hùng, thú cưng, phép, bẫy, skin, trang bị, chướng ngại vật, vật trang trí, tài nguyên, hiệu ứng, projectile, Clan Capital và các bảng logic khác.
+- Bản dịch và TID đa ngôn ngữ.
+- GlobalID, TID, tên nội bộ, ExportName, đường dẫn tài nguyên, Icon và các trường tham chiếu; mỗi giá trị giữ nguyên tên trường/bảng nguồn để phân biệt loại ID.
+- Chỉ lập catalog artwork 2D. File 3D riêng bị loại; trong bảng hỗn hợp, chỉ trường 3D và đường dẫn `sc3d/`/mô hình 3D bị làm trống, còn bản ghi, GlobalID, TID và biểu tượng 2D được giữ.
+
+## Cấu trúc
+
+- `data/generated/<game-version>/tables/`: JSON đầy đủ theo từng bảng CSV.
+- `data/generated/<game-version>/all-id-records/manifest.json`: danh mục bản ghi ID chia nhỏ theo bảng.
+- `data/generated/<game-version>/id-index/manifest.json`: chỉ mục GlobalID/TID/tên/tham chiếu chia nhỏ theo bảng.
+- `data/generated/<game-version>/binary-indexes/`: SCINDEX/SCDB đã giải nén nhưng chưa phân tích.
+- `data/generated/<game-version>/scindex-catalog/`: dữ liệu hàng và GlobalID trích từ SCINDEX khi parser đọc thành công.
+- `coverage.json` và `source-manifest.json`: độ bao phủ, phiên bản game, dấu vân tay, hash đầu vào và phần còn thiếu.
 
 ## Nguồn đầu vào hiện tại
 
-Gói dữ liệu được lấy từ kho mã nguồn COC-LIO:
+- Repository nguồn: `HUY-HOA/COC-LIO`
+- File: `Dữ liệu game.zip`
+- Git blob SHA: `7f863377ff910f70fc3f6bd9b56ceca992700662`
+- SHA-256: `7831184799ad18cce01e35a20236695c068f43bdb008c7b6219ce7aad0b77e45`
+- Phiên bản fingerprint: `19.32.2`
 
-- Repository: `HUY-HOA/COC-LIO`
-- Path: `Dữ liệu game.zip`
-- Git blob SHA-1: `7f863377ff910f70fc3f6bd9b56ceca992700662`
-- Kích thước: 7,212,883 bytes
-- Số mục ZIP đã kiểm kê: 172
+## Quy tắc
 
-Gói có các nhóm `logic/`, `csv/`, `localization/`, `assets.scdb` và `fingerprint.json`. Nhiều bảng CSV dùng chữ ký Supercell `Sig:`, vì vậy phải giải nén lớp ZIP và giải mã định dạng Supercell trước khi đọc dữ liệu.
+1. Catalog chính chỉ lấy từ dữ liệu APK/asset package của Clash of Clans.
+2. Không nhập ID cộng đồng vào catalog chính.
+3. Tool bên ngoài chỉ được dùng như bộ giải mã; ID đầu ra phải có provenance trỏ về file/bảng/dòng nguồn trong gói APK.
+4. Không gộp các phiên bản game; mỗi phiên bản có fingerprint và thư mục riêng.
+5. Không tuyên bố 100% khi còn binary index chưa phân tích, bảng lỗi, hoặc asset mapping chưa được xác minh.
 
-## Quy tắc nguồn
+## Cập nhật
 
-1. Catalog chính chỉ được sinh từ gói game APK/asset package ở nguồn đầu vào nêu trên.
-2. Không chép ID từ Clash of Clans Wiki, Fandom, kho GitHub cộng đồng hoặc server riêng vào catalog chính.
-3. Công cụ giải mã bên ngoài chỉ được dùng để giải mã byte dữ liệu; chúng không được dùng làm nguồn ID.
-4. Mọi bản ghi phải giữ `source_file`, `table`, `row_index` và fingerprint phiên bản.
-5. ID chưa xác định hoặc quan hệ ảnh chưa rõ phải được đánh dấu là chưa ánh xạ; không tự đoán.
+GitHub Actions tự tải gói nguồn, giải mã bảng CSV, lọc trường 3D khỏi catalog 2D, phân tích SCINDEX, chia tệp lớn thành các phần nhỏ và cập nhật dữ liệu. Khi có APK/gói game phiên bản mới, thay gói nguồn trong COC-LIO; workflow sẽ tạo catalog theo fingerprint mới.
 
-## Cấu trúc dữ liệu
+## Trạng thái phiên bản đã nhập
 
-- `data/generated/<game-version>/tables/`: JSON đã giải mã từ từng bảng nguồn được chọn.
-- `data/generated/<game-version>/all-id-records.json`: bản ghi đầy đủ theo từng dòng bảng.
-- `data/generated/<game-version>/id-index.json`: chỉ mục các trường ID/key tham chiếu.
-- `data/generated/<game-version>/coverage.json`: số liệu kiểm kê, bảng xử lý, bảng loại trừ và lỗi.
-- `data/generated/<game-version>/source-manifest.json`: fingerprint và nguồn đầu vào.
-
-Các file sinh tự động sẽ chỉ được coi là hoàn tất sau khi workflow giải mã thành công và báo cáo coverage được kiểm tra.
-
-## Trạng thái ban đầu
-
-Kho mới được tạo và chưa có catalog ID đã giải mã. ZIP hiện có đủ nhiều bảng nguồn để bắt đầu, nhưng các file `Sig:` chưa thể đọc trực tiếp. Không tuyên bố đủ 100% trước khi pipeline giải mã, lập chỉ mục và kiểm tra coverage hoàn tất.
-
-## Giới hạn
-
-Đây là kho dữ liệu do cộng đồng/fan project quản lý, không phải kho do Supercell phát hành hoặc xác nhận. Dữ liệu game và nhãn hiệu thuộc quyền của chủ sở hữu tương ứng. Không lưu mô hình 3D hoặc file SC3D trong catalog 2D.
+Phiên bản `19.32.2`: 141/141 CSV đã giải mã thành công; 287.404 dòng dữ liệu nguồn được xử lý. 18 binary index đã được giải nén và đang được diễn giải/đối chiếu ở bước SCINDEX. Chưa xác nhận đủ 100% toàn bộ ID/asset mapping cho đến khi báo cáo coverage xác nhận tất cả index và quan hệ 2D.

@@ -81,8 +81,16 @@ function findValue(row,headers,set) {
   }
   return null;
 }
-function has3DValue(row) {
-  return Object.entries(row).some(([k,v])=>!k.startsWith('_') && EX3D_VALUE.test(String(v??'')));
+function strip3DAssetFields(row) {
+  const stripped = [];
+  for (const [key, value] of Object.entries(row)) {
+    if (key.startsWith('_')) continue;
+    if (EX3D_FIELD.test(key) || EX3D_VALUE.test(String(value ?? ''))) {
+      row[key] = '';
+      stripped.push(key);
+    }
+  }
+  return stripped;
 }
 function category(table) {
   const n=table.toLowerCase();
@@ -155,7 +163,7 @@ const versionRoot=join(outputRoot,gameVersion);
 await rm(versionRoot,{recursive:true,force:true});
 
 const errors=[], excluded3DRows=[], tableResults=[], recordManifests=[], indexManifests=[];
-let sourceRows=0,retainedRows=0,primaryIdRows=0,rowsWithoutPrimaryId=0,idIndexCount=0,idRecordCount=0,decodedCsv=0;
+let sourceRows=0,retainedRows=0,primaryIdRows=0,rowsWithoutPrimaryId=0,idIndexCount=0,idRecordCount=0,decodedCsv=0,fieldsStripped3DAssetRefs=0;
 const uniquePrimary=new Set();
 
 for(const file of csvFiles) {
@@ -174,7 +182,7 @@ for(const file of csvFiles) {
     const hasTypes=typeRow(parsed[1],headers.length);
     const types=hasTypes?parsed[1]:null,start=hasTypes?2:1;
     const rows=[],idRecords=[],indexEntries=[];
-    let excluded=0,missingKey=0;
+    let excluded=0,missingKey=0,tableFieldsStripped3D=0;
     for(let i=start;i<parsed.length;i++) {
       const cells=parsed[i];
       if(cells.every(v=>v==='')) continue;
@@ -182,7 +190,9 @@ for(const file of csvFiles) {
       headers.forEach((h,j)=>{row[h]=cells[j]??'';});
       if(cells.length>headers.length) row.__extra_columns=cells.slice(headers.length);
       const rowIndex=i+1; sourceRows++;
-      if(has3DValue(row)) { excluded++; excluded3DRows.push({source_file:source,row_index:rowIndex,reason:'explicit_3d_marker'}); continue; }
+      const stripped3DFields = strip3DAssetFields(row);
+      tableFieldsStripped3D += stripped3DFields.length;
+      fieldsStripped3DAssetRefs += stripped3DFields.length;
       retainedRows++;
       rows.push({_row_index:rowIndex,...row});
       const primary=findValue(row,headers,PRIMARY_ID);
@@ -201,12 +211,12 @@ for(const file of csvFiles) {
     }
     await writeJson(join(versionRoot,'tables',folder,tableName+'.json'),{
       source_file:source,table,source_headers:sourceHeaders,headers,source_types_row:types,
-      row_count:rows.length,rows_excluded_3d:excluded,rows
+      row_count:rows.length,rows_excluded_3d:excluded,fields_stripped_3d_asset_refs:tableFieldsStripped3D,rows
     });
     const recManifest=await writeChunks(versionRoot,'all-id-records',table,source,cat,idRecords,false);
     const idxManifest=await writeChunks(versionRoot,'id-index',table,source,cat,indexEntries,true);
     recordManifests.push(recManifest);indexManifests.push(idxManifest);
-    tableResults.push({source_file:source,table,status:'decoded',row_count:rows.length,rows_excluded_3d:excluded,rows_without_primary_id:missingKey,id_record_chunks:recManifest.chunk_count,id_index_chunks:idxManifest.chunk_count});
+    tableResults.push({source_file:source,table,status:'decoded',row_count:rows.length,rows_excluded_3d:excluded,fields_stripped_3d_asset_refs:tableFieldsStripped3D,rows_without_primary_id:missingKey,id_record_chunks:recManifest.chunk_count,id_index_chunks:idxManifest.chunk_count});
     decodedCsv++;
   } catch(e) {
     errors.push({source_file:source,kind:'csv_decode_or_parse',error:String(e?.message||e)});
@@ -245,7 +255,7 @@ await writeJson(join(versionRoot,'coverage.json'),{
   game_version:gameVersion,
   status:csvComplete?'csv_tables_decoded_binary_indexes_unparsed':(decodedCsv>0?'partial':'failed'),
   source_csv_file_count:csvFiles.length,decoded_csv_file_count:decodedCsv,failed_csv_file_count:csvFiles.length-decodedCsv,
-  source_data_row_count_before_3d_filter:sourceRows,retained_row_count:retainedRows,rows_excluded_by_3d_marker:excluded3DRows.length,
+  source_data_row_count_before_3d_filter:sourceRows,retained_row_count:retainedRows,rows_excluded_by_3d_marker:excluded3DRows.length,fields_stripped_3d_asset_refs:fieldsStripped3DAssetRefs,
   all_id_record_count:idRecordCount,rows_with_primary_id_field:primaryIdRows,rows_without_detected_primary_id_field:rowsWithoutPrimaryId,
   distinct_primary_id_values:uniquePrimary.size,identifier_like_reference_count:idIndexCount,
   binary_index_count:binaryIndexes.length,binary_index_unparsed_count:binaryIndexes.filter(x=>x.status==='preserved_unparsed').length,
@@ -261,12 +271,12 @@ await writeJson(join(versionRoot,'source-manifest.json'),{
     known_zip_entry_count:172,extracted_file_count:files.length
   },
   generated_at_utc:new Date().toISOString(),decoder:{package:'sc-compression',version:'2.1.0'},
-  filters:{excluded_3d_path_pattern:EX3D.source,excluded_3d_value_pattern:EX3D_VALUE.source,policy:'Explicitly marked 3D files and rows are excluded. Opaque binary indexes are separate and unclassified.'}
+  filters:{excluded_3d_path_pattern:EX3D.source,stripped_3d_field_pattern:EX3D_FIELD.source,stripped_3d_asset_value_pattern:EX3D_VALUE.source,policy:'Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified.'}
 });
 console.log(JSON.stringify({
   game_version:gameVersion,csv_files:csvFiles.length,decoded_csv_files:decodedCsv,failed_csv_files:csvFiles.length-decodedCsv,
   total_source_rows:sourceRows,retained_rows:retainedRows,excluded_3d_rows:excluded3DRows.length,
   id_records:idRecordCount,id_index_entries:idIndexCount,distinct_primary_id_values:uniquePrimary.size,
-  binary_indexes_preserved:binaryIndexes.filter(x=>x.status==='preserved_unparsed').length,errors:errors.length,output:versionRoot
+  binary_indexes_preserved:binaryIndexes.filter(x=>x.status==='preserved_unparsed').length,fields_stripped_3d_asset_refs:fieldsStripped3DAssetRefs,errors:errors.length,output:versionRoot
 },null,2));
 if(decodedCsv===0) process.exit(1);
