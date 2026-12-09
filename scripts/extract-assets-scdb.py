@@ -137,7 +137,7 @@ for obj in objects:
                 norm = normal_key(key)
                 is_3d_field = bool(EX3D_FIELD.search(key))
                 is_3d_value = isinstance(value, str) and bool(EX3D_VALUE.search(value))
-                if ((not INCLUDE_3D) and (is_3d_field or is_3d_value)) or (row_has_3d_asset and key.lower() == "data"):
+                if not INCLUDE_3D and (is_3d_field or is_3d_value or (row_has_3d_asset and key.lower() == "data")):
                     record[key] = ""
                     table_stripped += 1
                     total_stripped_3d_fields += 1
