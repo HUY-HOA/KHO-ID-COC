@@ -201,6 +201,9 @@ class AssetdataLinkMapTests(unittest.TestCase):
         self.assertEqual(manifest["record_count"], 5)
         stats = {table["table_name"]: table["counts"] for table in manifest["tables"]}
         self.assertEqual(stats["swf"]["matched_exact"], 1)
+        self.assertEqual(stats["swf"]["stored_in_repository"], 1)
+        self.assertEqual(stats["swf"]["present_in_apk"], 1)
+        self.assertEqual(stats["movie-clip"]["stored_bundle_binary"], 1)
         self.assertEqual(stats["sound"]["matched_exact"], 1)
         self.assertEqual(stats["sound"]["not_in_asset_map"], 1)
         self.assertEqual(stats["swf-texture"]["opaque_unmapped"], 1)
