@@ -166,3 +166,22 @@ Not yet deployed:
 - an Android renderer for proprietary SC/SCTX/SI formats.
 
 These are separate implementation tasks; the presence of a binary file does not mean Android can render it without the appropriate decoder.
+
+
+## 9. Querying logic entities to exact exports and 2D/3D asset files
+
+The active catalog may include `logic-asset-links/manifest.json`, an additional crosswalk generated from logic tables. It complements (does not replace) the GlobalID asset map and assetdata export crosswalk.
+
+Example commands:
+```bash
+python3 scripts/query-logic-assets.py --global-id 1000001
+python3 scripts/query-logic-assets.py --global-id 1000001 --include-continuation-candidates
+python3 scripts/query-logic-assets.py --export-name town_hall_lvl1
+python3 scripts/query-logic-assets.py --path sc/buildings.sc
+python3 scripts/query-logic-assets.py --uuid 4b18244b-4080-fcdd-00cb-8a4990dfdfd8
+python3 scripts/query-logic-assets.py --storage-path attachment-assets/files/sc/buildings.sc
+```
+
+The output contains the original logic table/source row, raw GlobalID/Name/TID/InfoTID fields, source field/path, exact asset-map record, movie-clip ExportName and bundle reference. A continuation row with no direct GlobalID can be included only via `--include-continuation-candidates`; it remains explicitly marked as a candidate derived from the contiguous table group, and must not be treated as a direct entity identifier.
+
+The link is a low-level resource resolution. The application must still apply independent artwork Base, role and level validation, confirm that the corresponding binary is stored, decode SC/SCTX where required, and show a placeholder rather than a wrong asset when any step is unresolved.
