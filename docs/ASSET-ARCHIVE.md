@@ -11,13 +11,14 @@ The current game-data catalog is versioned under data/generated/<game-data-versi
 | 3d-assets/sc3d/ | Direct 3D assets: GLB, SCTX and PNG companions | Models, animation clips/geometry and model textures |
 | registry-assets/files/ | Additional standalone assets registered in assets.scdb | Audio and runtime/effect/data resources |
 | media-assets/files/ | Extracted audio/video files | OGG/MP3 audio and MP4/video files |
+| support-assets/files/ | Fonts, font atlases, shaders and original fingerprint.json | UI/rendering support and exact game-data version verification |
 | asset-map/ | Unified ID and asset lookup | Resolve entity IDs to stored payloads |
 | assets-scdb/ | Decoded SQLite asset registry | ShortID, UUID, path and assetType metadata |
 | tables/logic/ | Source game logic tables | Entity IDs, names, stats and visual references |
 | global-id-index/ | Deduplicated GlobalID lookup | Resolve a game entity and its source rows |
 | apk-assets/ | APK path inventory and attachment headers | Audit all APK entries, including not-yet-extracted files |
 
-The published APK catalog contains 317 direct 2D/UI files, 631 direct 3D files (422 GLB, 138 SCTX, 71 PNG), 1,122 extracted visual SC/SCTX attachment payloads (341 SC, 781 SCTX), 1,681 extracted OGG attachment files and two extracted MP4 videos. The attachment and media manifests report zero extraction failures. The validator confirmed 3,789/3,789 stored payload files with matching sizes and SHA-256 values.
+The published APK catalog contains 317 direct 2D/UI files, 631 direct 3D files (422 GLB, 138 SCTX, 71 PNG), 1,122 extracted visual SC/SCTX attachment payloads (341 SC, 781 SCTX), 1,681 extracted OGG attachment files two extracted MP4 videos, 24 font files, 92 shader files and the original fingerprint.json. The attachment, media and support manifests report zero extraction failures. The validator confirmed 3,906/3,906 stored payload files with matching sizes and SHA-256 values. The fingerprint is game-data version 19.32.2, SHA-1 0f8af5ebc59dc7b88f884643c1fb8b57928113d6, with 10,899 fingerprint entries.
 
 ## Manifests
 
@@ -81,7 +82,7 @@ These states must not be collapsed into one “available” boolean. A game asse
 
 ## Current mapping baseline
 
-The published map contains 9,091 asset records, 3,788 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 3,789 physical payload files checked and hashed with zero errors. The current coverage still has one unresolved SCINDEX source, so the overall coverage status is partial. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
+The published map contains 9,208 asset records, 3,905 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 3,906 physical payload files checked and hashed with zero errors. The current coverage still has one unresolved SCINDEX source, so the overall coverage status is partial. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
 
 The original APK currently has 144/144 CSV tables decoded, and 20/21 SCINDEX files decoded. data/assetdata.scindex remains unresolved because its header row count conflicts with the physical payload. It is preserved as a known gap rather than used to invent IDs.
 
