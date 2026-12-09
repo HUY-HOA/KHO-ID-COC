@@ -166,6 +166,12 @@ def build_swf_links(
                     stats["matched_exact"] += 1
                     if map_record.get("stored_in_repository"):
                         stats["stored_in_repository"] += 1
+                    else:
+                        stats["not_stored_in_repository"] += 1
+                    if map_record.get("present_in_apk"):
+                        stats["present_in_apk"] += 1
+                    else:
+                        stats["not_present_in_apk"] += 1
                 else:
                     link["mapping_status"] = "metadata_only"
                     link["asset_map_validation"] = "asset-map record did not match SCDB uuid/file/row exactly"
@@ -225,6 +231,11 @@ def build_movie_clip_links(
         elif swf_link and swf_link.get("mapping_status") == "matched_exact":
             status = "matched_exact"
             stats["matched_exact"] += 1
+            swf_asset_map = swf_link.get("asset_map") or {}
+            if swf_asset_map.get("stored_in_repository"):
+                stats["stored_bundle_binary"] += 1
+            else:
+                stats["bundle_binary_not_stored"] += 1
         elif swf_link and swf_link.get("mapping_status") == "ambiguous":
             status = "ambiguous"
             stats["ambiguous"] += 1
