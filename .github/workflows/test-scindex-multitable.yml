@@ -13,7 +13,9 @@ on:
   pull_request:
     paths:
       - "scripts/decode-multitable-scindex.py"
+      - "scripts/query-scindex-assets.py"
       - "tests/test-decode-multitable-scindex.py"
+      - "tests/test-query-scindex-assets.py"
       - ".github/workflows/test-scindex-multitable.yml"
   workflow_dispatch:
 
