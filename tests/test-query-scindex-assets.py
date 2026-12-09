@@ -107,7 +107,7 @@ class QueryScindexAssetsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         payload = json.loads(result.stdout)
         self.assertEqual(payload["matched_records"], 1)
-        self.assertEqual(payload["returned_records"][0]["key_type"], None)
+        self.assertEqual(payload["returned_records"][0]["key_hex"], "0123456789abcdef0123456789abcdef")
 
     def test_unknown_table_is_rejected(self):
         result = self.run_query("--table", "not-a-table")
