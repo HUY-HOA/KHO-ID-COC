@@ -8,6 +8,7 @@ on:
       - "scripts/prepare-scindex.mjs"
       - "scripts/extract-assets-scdb.py"
       - "scripts/index-apk-assets.py"
+      - "scripts/build-asset-map.py"
       - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
 
@@ -48,7 +49,7 @@ jobs:
           echo "SOURCE_APK_NAME=com.supercell.clashofclans_19.32.4.apk" >> "$GITHUB_ENV"
           echo "SOURCE_RELEASE_URL=https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets" >> "$GITHUB_ENV"
 
-      - name: Index APK assets, extract structured sources and raw 3D files
+      - name: Index APK assets and extract 2D/3D files plus structured sources
         env:
           GAME_VERSION: "19.32.4"
         run: |
@@ -182,6 +183,26 @@ jobs:
               data["apk_build_version"]="19.32.4"
               p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
+          if [ -d .work/raw-2d ]; then
+            mkdir -p "$version_root/2d-assets/files"
+            cp -a .work/raw-2d/. "$version_root/2d-assets/files/"
+            python3 - "$version_root/apk-assets/manifest.json" "$version_root/2d-assets/manifest.json" "$version" <<'PY'
+          import json, pathlib, sys
+          inventory=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          payload=inventory.get("raw_2d_assets", {})
+          payload["game_version"]=sys.argv[3]
+          payload["source"]=inventory.get("source")
+          payload["storage_policy"]="All files in the APK 2D/UI asset bucket are copied with original relative paths and SHA-256 checksums. PNG/SCTX image and texture files remain distinct from .si vector/icon sources and .json UI layouts."
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"raw_2d_asset_count":payload.get("asset_count",0),"raw_2d_bytes":payload.get("total_bytes",0),"extensions":payload.get("extensions",{})},ensure_ascii=False))
+          PY
+            expected="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["raw_2d_assets"]["asset_count"])' "$version_root/apk-assets/manifest.json")"
+            actual="$(find "$version_root/2d-assets/files" -type f | wc -l)"
+            if [ "$actual" -ne "$expected" ]; then
+              echo "2D extraction mismatch: expected $expected files, found $actual."
+              exit 1
+            fi
+          fi
           if [ -d .work/raw-3d/sc3d ]; then
             mkdir -p "$version_root/3d-assets"
             cp -a .work/raw-3d/sc3d "$version_root/3d-assets/sc3d"
@@ -202,6 +223,7 @@ jobs:
               exit 1
             fi
           fi
+          python3 scripts/build-asset-map.py "$version_root"
           mkdir -p data/generated
           rm -rf "data/generated/$version"
           cp -a "$version_root" "data/generated/$version"
