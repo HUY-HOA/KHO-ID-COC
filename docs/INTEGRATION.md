@@ -76,6 +76,17 @@ An asset record retains fields such as:
 
 These are schema illustrations, not guaranteed values. Read the real manifests and records for the active game version.
 
+## 4. Local lookup command
+
+After cloning the repository and generating/downloaded catalog files, the included query tool can resolve IDs without writing a custom JSON reader:
+
+    python3 scripts/query-assets.py --global-id 123456
+    python3 scripts/query-assets.py --short-id 123
+    python3 scripts/query-assets.py --uuid <asset-uuid>
+    python3 scripts/query-assets.py --path sc/example.sctx
+
+By default it reads data/latest.json. To query an older catalog, pass --version-root data/generated/19.32.2. The command returns source references, match status, exact asset keys, storage paths and available metadata. It performs exact matching only.
+
 ## 4. Public GitHub delivery
 
 For the current public repository, raw file URLs follow this pattern:
