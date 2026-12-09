@@ -183,3 +183,8 @@ Do đó:
 7. Chỉ xóa/loại bỏ một thành phần khi có yêu cầu trực tiếp, cụ thể của chủ dự án về chính thành phần đó. Không suy ra quyền xóa từ yêu cầu tính năng mới, thay đổi kiến trúc hay từ tài liệu cũ.
 
 Quy tắc này có mức ưu tiên cao trong việc diễn giải mọi yêu cầu tiếp theo và áp dụng cho kho dữ liệu lẫn các ứng dụng liên quan. Ưu tiên mở rộng theo hướng additive, có versioning và có thể rollback.
+
+
+## 14. Bảo toàn dữ liệu cũ khi chuẩn hóa nguồn APK
+
+Yêu cầu catalog chuẩn chỉ dùng dữ liệu có provenance từ APK **không phải** chỉ thị xóa những record/file nguồn khác đã có sẵn trong repository. Giữ toàn bộ dữ liệu cũ; nếu là ID cộng đồng, dữ liệu bên thứ ba hoặc chưa xác minh, lưu trong namespace lịch sử/candidate riêng, gắn nguồn và trạng thái rõ ràng. Không đưa chúng vào canonical APK-derived catalog, verified mapping hoặc runtime lookup mặc định. Khi có dữ liệu APK mới, thêm catalog/version APK riêng và cung cấp công cụ đối chiếu; không xóa record cũ để làm sạch catalog. Chỉ xóa khi chủ dự án yêu cầu cụ thể.
