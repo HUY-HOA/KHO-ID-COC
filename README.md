@@ -45,10 +45,11 @@ Kết quả đã kiểm tra từ manifest của APK nguồn:
 | Font và font atlas | 24 |
 | Shader | 92 |
 | Fingerprint gốc | 1 |
+| JSON/XML/CSV, Flutter, Android resources, logic và localization | 1.093 |
 
-Đây là số liệu kiểm kê nguồn APK. Tài nguyên được coi là **đã lưu trong kho** chỉ khi manifest có storage_path, file thực tồn tại và validator xác nhận kích thước/hash. Workflow đã trích xuất tệp thật cho cả 1.681 audio attachment, 2 video, 24 font, 92 shader và fingerprint.json. Tất cả được ghi trong manifest có SHA-256.
+Đây là số liệu kiểm kê nguồn APK. Tài nguyên được coi là **đã lưu trong kho** chỉ khi manifest có storage_path, file thực tồn tại và validator xác nhận kích thước/hash. Workflow đã trích xuất tệp thật cho cả 1.681 audio attachment, 2 video, 24 font, 92 shader, fingerprint.json và 1.093 resource bổ sung (645 Flutter, 283 Android, 104 logic, 32 CSV, 23 localization và 6 metadata/runtime/support khác). Nhóm này gồm 635 JSON, 278 XML, 142 CSV và 17 SCINDEX cùng các định dạng hỗ trợ khác. Tất cả được ghi trong manifest có SHA-256.
 
-Bản catalog đã xuất bản hiện ghi nhận **9.208 bản ghi asset**, trong đó **3.905 bản ghi có file thực được nối vào asset map**; có 357 ShortID và 6.515 UUID. Bản đồ ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.036 khớp chính xác** và **134 unresolved**. Bộ kiểm tra đã xác minh **3.906/3.906 tệp nhị phân**, không có lỗi kích thước hoặc SHA-256. Các mục unresolved phải giữ để kiểm tra, không được tự đoán file. Một SCINDEX vẫn chưa giải mã được, vì vậy trạng thái coverage tổng thể còn là partial chứ không phải 100%.
+Bản catalog đã xuất bản hiện ghi nhận **10.295 bản ghi asset**, trong đó **4.992 bản ghi có file thực được nối vào asset map**; có 357 ShortID và 6.515 UUID. Bản đồ ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.036 khớp chính xác** và **134 unresolved**. Bộ kiểm tra đã xác minh **4.999/4.999 tệp nhị phân**, không có lỗi kích thước hoặc SHA-256. Các mục unresolved phải giữ để kiểm tra, không được tự đoán file. Một SCINDEX vẫn chưa giải mã được và 134 tham chiếu asset còn unresolved, vì vậy trạng thái coverage tổng thể còn là partial chứ không phải 100%. Các tệp cấu hình dịch vụ/đăng nhập và telemetry không cần thiết, thư viện nền tảng và dữ liệu opaque chưa xác định không được đưa vào nhóm public resource.
 
 ## Cấu trúc dữ liệu
 
@@ -67,6 +68,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 | media-assets/files/ | Audio/video đã trích từ APK và attachment |
 | registry-assets/files/ | Tài nguyên bổ sung được đăng ký trong assets.scdb |
 | support-assets/files/ | Font, shader và fingerprint.json gốc để xác định phiên bản dữ liệu |
+| apk-resource-assets/files/ | JSON/XML/CSV, Flutter/Android resources, logic, localization và cấu hình hỗ trợ |
 | asset-map/ | Ánh xạ GlobalID, ShortID, UUID, path và asset thực |
 | apk-assets/ | Kiểm kê đường dẫn APK, bao gồm tệp chưa giải nén |
 
@@ -105,7 +107,7 @@ Workflow APK chính tự động chạy khi các script liên quan thay đổi h
 2. Lập inventory toàn bộ APK.
 3. Giải nén bảng CSV, SCINDEX và assets.scdb.
 4. Giữ dữ liệu 2D + 3D với COC_INCLUDE_3D=1.
-5. Trích xuất tệp 2D, 3D, SC/SCTX attachments, audio/video, font, shader, fingerprint và tài nguyên đăng ký.
+5. Trích xuất tệp 2D, 3D, SC/SCTX attachments, audio/video, font, shader, fingerprint, resource Flutter/Android, logic, CSV, localization và tài nguyên đăng ký.
 6. Tạo asset map, kiểm tra đường dẫn, kích thước và SHA-256.
 7. Xuất bản phiên bản trong data/generated/ và cập nhật data/latest.json.
 
