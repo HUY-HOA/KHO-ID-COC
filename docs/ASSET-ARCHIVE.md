@@ -131,3 +131,19 @@ python3 scripts/query-scindex-assets.py --search cannon
 ```
 
 Chỉ dùng kết quả này để xác định đúng asset path, bundle và ExportName. Việc có ExportName không đồng nghĩa asset đã được export/giải mã thành ảnh hoặc mô hình render-ready; vẫn cần kiểm tra file nguồn, dependency và mapping entity/level/Base.
+
+
+## Published assetdata crosswalk and binary availability
+
+The exact crosswalk is built by `scripts/build-assetdata-link-map.py` and published under `data/generated/<fingerprint>/assetdata-links/`. Query it with `scripts/query-assetdata-links.py`. It never uses fuzzy/substring joins:
+- SWF path must equal `assets.scdb.meta.assetFilename`; the resulting UUID must point to an asset-map row with the same UUID, file name and source row.
+- Movie-clip export uses the exact SWF path resolved from its FlatBuffer `swf_value_index`.
+- Sound uses the exact asset-map key `apk-path:<source path>`.
+
+For fingerprint 19.32.2:
+- 803 SWF bundles match exactly; 341 have binary files stored; 462 are only referenced by metadata and `present_in_apk=false`.
+- 26,675 movie-clip exports match to SWF bundle paths; 17,872 reference stored bundle files and 8,803 depend on missing bundle binaries.
+- 1,681 of 3,420 sound paths match stored APK asset-map files; 1,739 are not in this APK's asset map.
+- 781 SWF-texture records remain opaque payload references with no exact asset UUID/path mapping.
+
+A successful container/export link does not by itself mean a rendered image/model is available, nor does it prove an entity GlobalID, Base, role or level. The artwork resolver must continue to enforce its independent verification rules.
