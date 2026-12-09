@@ -507,7 +507,9 @@ def update_parent_manifests(version_root: Path, output_key: str, header: dict[st
             coverage["binary_index_legacy_parser_failed_sources"].append(source)
     current_failed = [item for item in legacy_failed_sources if item != source]
     coverage["binary_index_current_failed_sources"] = current_failed
+    coverage["binary_index_failed_sources"] = current_failed
     coverage["binary_index_failed_count"] = len(current_failed)
+    coverage["binary_index_decoded_count"] = int(coverage.get("binary_index_decoded_count", 0)) + 1
     coverage["binary_index_resolved_multitable_sources"] = [source]
     coverage["binary_index_legacy_failed_count"] = len(legacy_failed_sources)
     coverage["binary_index_legacy_failed_sources"] = legacy_failed_sources
