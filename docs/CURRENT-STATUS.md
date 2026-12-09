@@ -152,3 +152,29 @@ All SWF path matches use exact `assetdata path == assets.scdb.assetFilename`, an
 Example verified join: `april25_event_building` → `sc/april25.sc` → UUID `4b18244b-d09a-61d0-30ce-2e6cf4f180b2` → `attachment-assets/files/sc/april25.sc`. This is a low-level container/export link, not yet entity GlobalID or artwork level/Base verification.
 
 Follow-up gaps: inspect the 462 SWF bundles absent from APK via allowed official sources; investigate the 781 SWF-texture opaque keys and their payload structure; inspect the 1,739 sound paths absent from asset-map. Keep them referenced and unresolved until exact source/binary evidence is found. Overall coverage remains `partial`.
+
+
+## 12. Logic-table asset crosswalk — latest verified publication
+
+The successful catalog build `48398997163` published logic crosswalk output for fingerprint 19.32.2. The later test workflow `48399239151` passed all tests and real-catalog smoke checks.
+
+`logic-asset-links/manifest.json`:
+| Metric | Count |
+|---|---:|
+| Populated logic tables | 93 |
+| Tables with source-row files | 93 |
+| Source rows scanned | 22,068 |
+| Rows with one or more asset references | 5,284 |
+| Total explicit + continuation-candidate path refs | 8,456 |
+| Direct path refs from explicit source fields | 7,668 |
+| Direct exact path → SCDB/asset-map matches | 7,469 |
+| Direct paths unresolved | 199 |
+| Exact SWF path + ExportName → movie-clip matches | 4,903 |
+| Matched exports with stored SWF bundle binary | 4,872 |
+| Matched exports whose bundle is metadata-only | 31 |
+| ExportName refs not found as exact movie-clip tuple | 143 |
+| Continuation-row candidate paths confirmed by exact movie-clip tuple | 788 |
+
+The 788 continuation records cover logic rows where GlobalID/Name/SWF are blank but level fields and ExportName exist. Their SWF path is carried from the contiguous group anchor and checked against the movie-clip index. They remain labelled `continuation_row_path_candidate`; no anchor GlobalID is copied into the continuation row's source data. Default GlobalID query excludes these rows; the caller must explicitly request `--include-continuation-candidates`.
+
+Added `scripts/query-logic-assets.py` and `tests/test-query-logic-assets.py`. CI passed on run `48399239151`, including real catalog lookups for GlobalID `1000001` and ExportName `town_hall_lvl1`. The catalog build run `48398997163` succeeded and published the new output. Existing ID, asset-map, assetdata crosswalk and binary source files remain in place.
