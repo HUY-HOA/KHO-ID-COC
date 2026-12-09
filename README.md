@@ -81,7 +81,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 4. [Schema ID và metadata](docs/ID-SCHEMA.md)
 5. [Chính sách nguồn và độ tin cậy](docs/SOURCE-POLICY.md)
 
-Ứng dụng nên đọc data/latest.json, sau đó đọc asset-map/manifest.json của phiên bản đang hoạt động. Đừng hard-code phiên bản hoặc giả định mọi metadata đều có file nhị phân.
+Ứng dụng nên đọc data/latest.json, sau đó đọc asset-map/manifest.json của phiên bản đang hoạt động. Đừng hard-code phiên bản hoặc giả định mọi metadata đều có file nhị phân. Tệp asset-key-index.json trong asset-map cho phép tải chính xác các chunk chứa asset được truy vấn, không cần tải toàn bộ catalog.
 
 Hiện kho cung cấp **catalog JSON tĩnh và file thô qua GitHub**; chưa triển khai REST API hoặc Cloudflare R2 public delivery. Hướng tích hợp riêng tư và phương án mở rộng được ghi trong INTEGRATION.md.
 
