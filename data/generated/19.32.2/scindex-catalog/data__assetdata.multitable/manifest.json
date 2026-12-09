@@ -205,6 +205,7 @@
     }
   ],
   "movie_clip_metadata_records": 26675,
+  "movie_clip_metadata_unparsed_count": 0,
   "key_policy": "All 16-byte values remain opaque_128_bit_key. They are not relabeled as GlobalID or UUID without independent source evidence.",
   "payload_policy": "Raw payload bytes remain in the immutable binary_source; row and block offsets/sizes plus SHA-256 permit exact retrieval and verification.",
   "decoder": "scripts/decode-multitable-scindex.py",
