@@ -52,13 +52,12 @@ for manifest_path, category in [
     (ROOT / "2d-assets" / "manifest.json", "2d"),
     (ROOT / "3d-assets" / "manifest.json", "3d"),
     (ROOT / "registry-assets" / "manifest.json", "registry"),
+    (ROOT / "attachment-assets" / "manifest.json", "attachment"),
 ]:
     if not manifest_path.is_file():
         continue
     manifest = read_json(manifest_path)
-    items = manifest.get("assets", []) if category == "2d" else (
-        manifest.get("assets", []) if category == "3d" else manifest.get("files", [])
-    )
+    items = manifest.get("assets", []) if category in {"2d", "3d", "attachment"} else manifest.get("files", [])
     for item in items:
         source_name = item.get("asset_filename") or item.get("asset_path") or item.get("stored_path")
         source_path = norm_path(source_name)
@@ -139,8 +138,8 @@ for row in meta_rows:
         "parent": row.get("parent"),
         "format": row.get("format"),
         "is_bundle": bool(row.get("isbundle")) if row.get("isbundle") is not None else None,
-        "present_in_apk": bool(in_apk),
-        "apk_inventory_category": in_apk[0]["category"] if in_apk else None,
+        "present_in_apk": bool(in_apk or actual),
+        "apk_inventory_category": in_apk[0]["category"] if in_apk else (actual.get("category") if actual else None),
         "stored_in_repository": bool(actual and actual.get("stored_in_repository")),
         "storage_path": actual.get("stored_path") if actual else None,
         "sha256": actual.get("sha256") if actual else None,
@@ -481,7 +480,7 @@ write_json(OUT / "mapping-rules.json", {
         "Exact basename matches for export names and visual reference fields.",
         "No substring, fuzzy, community, or guessed ID matching is used.",
     ],
-    "availability_policy": "present_in_apk reports exact path membership in the APK inventory; stored_in_repository reports whether the extracted binary is committed in 2d-assets/files or 3d-assets.",
+    "availability_policy": "present_in_apk is true for exact APK paths or a decoded base-attachment header path; stored_in_repository reports whether the extracted binary is committed in 2d-assets/files, 3d-assets, registry-assets, or attachment-assets.",
     "unresolved_policy": "References that look visual but do not resolve are retained with status=unresolved for audit; no replacement target is invented."
 })
 write_json(OUT / "manifest.json", {
@@ -516,6 +515,7 @@ write_json(OUT / "manifest.json", {
         "Container exports are recorded separately from the container file path.",
         "All assets.scdb metadata entries whose exact assetFilename exists as a standalone file in the APK are extracted into 2D-assets, 3D-assets or registry-assets; availability is not fabricated.",
         "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
+        "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
         "The map indexes the decoded logic tables and assets.scdb metadata present in this APK-derived package."
     ],
 })
