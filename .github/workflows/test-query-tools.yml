@@ -35,4 +35,4 @@ jobs:
         run: python3 -m py_compile scripts/query-ids.py scripts/query-assets.py
 
       - name: Run lookup tests
-        run: python3 -m unittest discover -s tests -v
+        run: python3 tests/test-query-ids.py -v
