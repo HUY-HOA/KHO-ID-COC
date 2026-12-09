@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import struct
 import sys
 import zipfile
 from pathlib import Path
@@ -63,6 +64,11 @@ raw_2d_extension_counts = collections.Counter()
 raw_3d_assets = []
 raw_3d_bytes = 0
 raw_3d_extension_counts = collections.Counter()
+base_attachments = []
+base_attachment_bytes = 0
+base_attachment_extensions = collections.Counter()
+base_attachment_categories = collections.Counter()
+base_attachment_header_failures = []
 apk_entries = 0
 asset_entries = 0
 selected_bytes = 0
@@ -75,6 +81,53 @@ with zipfile.ZipFile(apk_path, "r") as zf:
             continue
         apk_entries += 1
         archive_path = norm(info.filename)
+
+        # Base attachments are hash-named containers. Their little-endian
+        # header stores version, header byte length, and UTF-8 source path length.
+        if archive_path.startswith("assets/base-attachments/") and archive_path.endswith(".scattachment"):
+            try:
+                with zf.open(info, "r") as src:
+                    header = src.read(96)
+                if len(header) < 12:
+                    raise ValueError("short attachment header")
+                version, header_bytes, path_bytes = struct.unpack_from("<III", header, 0)
+                if path_bytes <= 0 or 12 + path_bytes > len(header) or header_bytes < 12 + path_bytes or header_bytes > info.file_size:
+                    raise ValueError("invalid attachment header bounds")
+                source_path = header[12:12 + path_bytes].decode("utf-8").removeprefix("source_assets:/")
+                source_path = norm(source_path)
+                ext = Path(source_path.lower()).suffix or "[no extension]"
+                lower = source_path.lower()
+                if lower.startswith("sc3d/") or ext in {".glb", ".gltf", ".fbx", ".obj", ".mesh", ".smesh"}:
+                    category = "3d"
+                elif ext in {".png", ".jpg", ".jpeg", ".webp", ".sctx", ".si", ".sc", ".atlas", ".plist"} or lower.startswith(("sc/", "image/", "ui/")):
+                    category = "2d-or-container"
+                elif lower.startswith("music/") or ext in {".ogg", ".mp3", ".wav", ".m4a"}:
+                    category = "audio"
+                else:
+                    category = "runtime-or-other"
+                base_attachments.append({
+                    "archive_path": archive_path,
+                    "attachment_id": Path(archive_path).stem,
+                    "source_asset_path": source_path,
+                    "extension": ext,
+                    "category": category,
+                    "attachment_version": version,
+                    "header_bytes": header_bytes,
+                    "payload_bytes": info.file_size - header_bytes,
+                    "file_size_bytes": info.file_size,
+                    "compressed_bytes": info.compress_size,
+                    "crc32": format(info.CRC, "08x"),
+                })
+                base_attachment_bytes += info.file_size
+                base_attachment_extensions[ext] += 1
+                base_attachment_categories[category] += 1
+            except Exception as error:
+                base_attachment_header_failures.append({
+                    "archive_path": archive_path,
+                    "file_size_bytes": info.file_size,
+                    "error": str(error),
+                })
+
         # APK payload is normally under assets/. Keep other game-specific asset roots too,
         # but do not index Android dex/native libraries as visual assets.
         if archive_path.startswith("assets/"):
@@ -236,9 +289,18 @@ manifest = {
         "extensions": dict(sorted(raw_3d_extension_counts.items())),
         "assets": raw_3d_assets
     },
+    "base_attachments": {
+        "attachment_count": len(base_attachments),
+        "total_bytes": base_attachment_bytes,
+        "extensions": dict(sorted(base_attachment_extensions.items())),
+        "categories": dict(sorted(base_attachment_categories.items())),
+        "header_failure_count": len(base_attachment_header_failures),
+        "header_failures": base_attachment_header_failures,
+        "attachments": base_attachments
+    },
     "extension_counts": dict(sorted(extension_counts.items())),
     "top_level_directory_counts": dict(sorted(top_level_counts.items())),
-    "classification_note": "All 2D/UI bucket files and all files under assets/sc3d/ are extracted with SHA-256 checksums. The 2D bucket includes rendered images/textures plus UI source/layout files (.si/.json); extensions are kept distinct in the manifest.",
+    "classification_note": "All 2D/UI bucket files and all files under assets/sc3d/ are extracted with SHA-256 checksums. The APK base-attachments directory is independently indexed by its embedded source_asset_path; those attachment payloads are not yet extracted by this scanner.",
     "index_layout": {
         "2d": "2D/UI image and texture paths",
         "3d": "3D model, mesh, material/texture, and other files under 3D asset paths",
@@ -261,6 +323,10 @@ summary = {
     "raw_3d_asset_count": len(raw_3d_assets),
     "raw_3d_asset_bytes": raw_3d_bytes,
     "raw_3d_extensions": dict(sorted(raw_3d_extension_counts.items())),
+    "base_attachment_count": len(base_attachments),
+    "base_attachment_total_bytes": base_attachment_bytes,
+    "base_attachment_header_failure_count": len(base_attachment_header_failures),
+    "base_attachment_categories": dict(sorted(base_attachment_categories.items())),
     "has_csv_dir": (extract_root / "csv").is_dir(),
     "has_logic_dir": (extract_root / "logic").is_dir(),
     "has_assets_scdb": any(Path(x["archive_path"]).name.lower() == "assets.scdb" for x in selected),
