@@ -27,7 +27,7 @@ EX3D_FIELD = re.compile(
     re.I,
 )
 EX3D_VALUE = re.compile(
-    r"(?:^|[\\/])sc3d(?:[\\/]|$)|(?:^|[\\/])3d(?:[\\/]|$)|(?:^|[_/.-])3d(?:$|[_/.-])|_3d(?:_|\\.|$)|\.(?:glb|gltf|fbx|obj)(?:$|[?#])",
+    r"(?:^|[\\/])sc3d(?:[\\/]|$)|(?:^|[\\/])3d(?:[\\/]|$)|(?:^|[_/.-])3d(?:$|[_/.-])|_3d(?:_|\.|$)|\.(?:glb|gltf|fbx|obj)(?:$|[?#])",
     re.I,
 )
 IDENTIFIER_FIELD = re.compile(
@@ -81,6 +81,7 @@ total_global_id_entries = 0
 total_shortid_entries = 0
 total_identifier_entries = 0
 total_stripped_3d_fields = 0
+total_3d_asset_rows = 0
 unique_global_ids = set()
 unique_shortids = set()
 errors = []
@@ -106,6 +107,7 @@ for obj in objects:
         chunks = []
         id_chunks = []
         table_stripped = 0
+        table_3d_asset_rows = 0
         table_global_ids = 0
         table_identifier_entries = 0
         id_rows = []
@@ -125,6 +127,10 @@ for obj in objects:
                 for key in record
             )
 
+            if row_has_3d_asset:
+                table_3d_asset_rows += 1
+                total_3d_asset_rows += 1
+
             for key in list(record.keys()):
                 value = record[key]
                 norm = normal_key(key)
@@ -140,7 +146,7 @@ for obj in objects:
                 table_global_ids += 1
                 total_global_id_entries += 1
                 unique_global_ids.add(str(global_id))
-            if shortid is not None and shortid != "":
+            if shortid is not None and shortid != "" and not row_has_3d_asset:
                 total_shortid_entries += 1
                 unique_shortids.add(str(shortid))
                 shortid_rows.append([
@@ -220,6 +226,7 @@ for obj in objects:
             "global_id_entries": table_global_ids,
             "shortid_entries": len(shortid_rows),
             "distinct_shortids": len(set(item[0] for item in shortid_rows)),
+            "three_d_asset_rows": table_3d_asset_rows,
             "identifier_entries": table_identifier_entries,
             "fields_stripped_3d_asset_refs": table_stripped,
             "row_chunks": chunks,
@@ -290,6 +297,7 @@ manifest = {
     "distinct_global_id_count": len(unique_global_ids),
     "shortid_entry_count": total_shortid_entries,
     "distinct_shortid_count": len(unique_shortids),
+    "three_d_asset_row_count": total_3d_asset_rows,
     "identifier_entry_count": total_identifier_entries,
     "fields_stripped_3d_asset_refs": total_stripped_3d_fields,
     "errors": errors,
@@ -308,6 +316,7 @@ if coverage_path.is_file():
     coverage["assets_scdb_distinct_global_id_count"] = len(unique_global_ids)
     coverage["assets_scdb_shortid_entry_count"] = total_shortid_entries
     coverage["assets_scdb_distinct_shortid_count"] = len(unique_shortids)
+    coverage["assets_scdb_3d_asset_row_count"] = total_3d_asset_rows
     coverage["assets_scdb_identifier_entry_count"] = total_identifier_entries
     coverage["assets_scdb_fields_stripped_3d_asset_refs"] = total_stripped_3d_fields
     coverage["assets_scdb_errors"] = errors
@@ -324,6 +333,7 @@ print(json.dumps({
     "distinct_global_ids": len(unique_global_ids),
     "shortid_entries": total_shortid_entries,
     "distinct_shortids": len(unique_shortids),
+    "three_d_asset_rows": total_3d_asset_rows,
     "identifier_entries": total_identifier_entries,
     "fields_stripped_3d_asset_refs": total_stripped_3d_fields,
     "errors": errors,

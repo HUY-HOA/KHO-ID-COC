@@ -14,7 +14,7 @@ const EX3D = /(^|[\/_.-])3d([\/_.-]|$)|particle_effects_3d/i;
 const EX3D_VALUE = /(?:^|[\\/])sc3d(?:[\\/]|$)|(?:^|[\\/])3d(?:[\\/]|$)|(?:^|[_/.-])3d(?:$|[_/.-])|_3d(?:_|\.|$)|\.(?:glb|gltf|fbx|obj)(?:$|[?#])/i;
 const EX3D_FIELD = /(?:^|[^a-z0-9])3d(?:$|[^a-z0-9])|geometry|normalmap|materialmap|emissionmap|particleeffect3d|abilityeffect3d/i;
 const IDENTIFIER_FIELD = /(^id$|id$|^tid$|^name$|asset|export|file|resource|icon|sprite|texture|effect|deco|skin|object|building|character|projectile|scenery|background|part|variant|layout|model|prefab|visual)/i;
-const PRIMARY_ID = new Set(['id','dataid','globalid','uniqueid','objectid','itemid','instanceid']);
+const PRIMARY_ID = new Set(['globalid']);
 const NAME_KEYS = new Set(['name','internalname','exportname','filename','objectname']);
 const TID_KEYS = new Set(['tid','textid','nametid','displaytid']);
 const CHUNK_SIZE = 5000;
@@ -217,7 +217,7 @@ for(const file of csvFiles) {
     const recManifest=await writeChunks(versionRoot,'all-id-records',table,source,cat,idRecords,false);
     const idxManifest=await writeChunks(versionRoot,'id-index',table,source,cat,indexEntries,true);
     recordManifests.push(recManifest);indexManifests.push(idxManifest);
-    tableResults.push({source_file:source,table,status:'decoded',row_count:rows.length,rows_excluded_3d:excluded,fields_stripped_3d_asset_refs:tableFieldsStripped3D,rows_without_primary_id:missingKey,id_record_chunks:recManifest.chunk_count,id_index_chunks:idxManifest.chunk_count});
+    tableResults.push({source_file:source,table,status:'decoded',row_count:rows.length,rows_excluded_3d:excluded,fields_stripped_3d_asset_refs:tableFieldsStripped3D,rows_without_global_id:missingKey,id_record_chunks:recManifest.chunk_count,id_index_chunks:idxManifest.chunk_count});
     decodedCsv++;
   } catch(e) {
     errors.push({source_file:source,kind:'csv_decode_or_parse',error:String(e?.message||e)});
@@ -257,8 +257,8 @@ await writeJson(join(versionRoot,'coverage.json'),{
   status:csvComplete?'csv_tables_decoded_binary_indexes_unparsed':(decodedCsv>0?'partial':'failed'),
   source_csv_file_count:csvFiles.length,decoded_csv_file_count:decodedCsv,failed_csv_file_count:csvFiles.length-decodedCsv,
   source_data_row_count_before_3d_filter:sourceRows,retained_row_count:retainedRows,rows_excluded_by_3d_marker:excluded3DRows.length,fields_stripped_3d_asset_refs:fieldsStripped3DAssetRefs,
-  all_id_record_count:idRecordCount,rows_with_primary_id_field:primaryIdRows,rows_without_detected_primary_id_field:rowsWithoutPrimaryId,
-  distinct_primary_id_values:uniquePrimary.size,identifier_like_reference_count:idIndexCount,
+  all_id_record_count:idRecordCount,rows_with_global_id_field:primaryIdRows,rows_without_global_id_field:rowsWithoutPrimaryId,
+  distinct_global_id_values:uniquePrimary.size,identifier_like_reference_count:idIndexCount,
   binary_index_count:binaryIndexes.length,binary_index_unparsed_count:binaryIndexes.filter(x=>x.status==='preserved_unparsed').length,
   excluded_3d_paths:excluded3DPaths,excluded_3d_rows:excluded3DRows,table_results:tableResults,errors
 });
@@ -277,7 +277,7 @@ await writeJson(join(versionRoot,'source-manifest.json'),{
 console.log(JSON.stringify({
   game_version:gameVersion,csv_files:csvFiles.length,decoded_csv_files:decodedCsv,failed_csv_files:csvFiles.length-decodedCsv,
   total_source_rows:sourceRows,retained_rows:retainedRows,excluded_3d_rows:excluded3DRows.length,
-  id_records:idRecordCount,id_index_entries:idIndexCount,distinct_primary_id_values:uniquePrimary.size,
+  id_records:idRecordCount,id_index_entries:idIndexCount,distinct_global_id_values:uniquePrimary.size,
   binary_indexes_preserved:binaryIndexes.filter(x=>x.status==='preserved_unparsed').length,fields_stripped_3d_asset_refs:fieldsStripped3DAssetRefs,errors:errors.length,output:versionRoot
 },null,2));
 if(decodedCsv===0) process.exit(1);
