@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-09T19:08:04.383947+00:00",
+  "updated_at_utc": "2026-12-09T19:19:04.213507+00:00",
   "active_catalog": {
     "game_data_version": "19.32.2",
     "source_apk_build_version": "19.32.4",
@@ -18,20 +18,26 @@
       "visual_attachments_manifest": "attachment-assets/manifest.json",
       "audio_attachments_manifest": "media-assets/attachments-manifest.json",
       "direct_media_manifest": "media-assets/manifest.json",
-      "registered_assets_manifest": "registry-assets/manifest.json"
+      "registered_assets_manifest": "registry-assets/manifest.json",
+      "support_assets_manifest": "support-assets/manifest.json",
+      "game_fingerprint": "support-assets/files/fingerprint.json",
+      "game_fingerprint_summary": "support-assets/fingerprint-summary.json"
     },
     "counts": {
       "game_asset_references": 14170,
       "matched_asset_references": 14036,
       "unresolved_asset_references": 134,
-      "asset_records": 9091,
-      "stored_asset_records": 3788,
+      "asset_records": 9208,
+      "stored_asset_records": 3905,
       "2d_direct_files": 317,
       "3d_direct_files": 631,
       "visual_attachment_files": 1122,
       "audio_attachment_files": 1681,
       "direct_media_files": 2,
       "registered_extra_files": 36,
+      "support_asset_files": 117,
+      "support_asset_bytes": 34642279,
+      "game_fingerprint_file_count": 10899,
       "apk_file_entries": 6136
     }
   }

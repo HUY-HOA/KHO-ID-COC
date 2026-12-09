@@ -15,6 +15,18 @@
       ]
     },
     {
+      "path": "fingerprint.json",
+      "asset_keys": [
+        "apk-path:fingerprint.json"
+      ]
+    },
+    {
+      "path": "flutter_assets/fonts/materialicons-regular.otf",
+      "asset_keys": [
+        "apk-path:flutter_assets/fonts/materialicons-regular.otf"
+      ]
+    },
+    {
       "path": "flutter_assets/packages/scid_flutter/assets/icons/account_protection_active.si",
       "asset_keys": [
         "apk-path:flutter_assets/packages/scid_flutter/assets/icons/account_protection_active.si"
@@ -687,9 +699,51 @@
       ]
     },
     {
+      "path": "flutter_assets/packages/scid_flutter/fonts/supercellheadline-bold.ttf",
+      "asset_keys": [
+        "apk-path:flutter_assets/packages/scid_flutter/fonts/supercellheadline-bold.ttf"
+      ]
+    },
+    {
+      "path": "flutter_assets/packages/scid_flutter/fonts/supercellheadline-heavy.ttf",
+      "asset_keys": [
+        "apk-path:flutter_assets/packages/scid_flutter/fonts/supercellheadline-heavy.ttf"
+      ]
+    },
+    {
+      "path": "flutter_assets/packages/scid_flutter/fonts/supercelltext_bd.ttf",
+      "asset_keys": [
+        "apk-path:flutter_assets/packages/scid_flutter/fonts/supercelltext_bd.ttf"
+      ]
+    },
+    {
+      "path": "flutter_assets/packages/scid_flutter/fonts/supercelltext_md.ttf",
+      "asset_keys": [
+        "apk-path:flutter_assets/packages/scid_flutter/fonts/supercelltext_md.ttf"
+      ]
+    },
+    {
+      "path": "flutter_assets/packages/scid_flutter/fonts/supercelltext_rg.ttf",
+      "asset_keys": [
+        "apk-path:flutter_assets/packages/scid_flutter/fonts/supercelltext_rg.ttf"
+      ]
+    },
+    {
+      "path": "font/ccbackbeat-light_5.ttf",
+      "asset_keys": [
+        "apk-path:font/ccbackbeat-light_5.ttf"
+      ]
+    },
+    {
       "path": "font/debug",
       "asset_keys": [
         "uuid:d4e8ed75-b502-dd38-7576-c856e9207ade"
+      ]
+    },
+    {
+      "path": "font/debug.fnt",
+      "asset_keys": [
+        "apk-path:font/debug.fnt"
       ]
     },
     {
@@ -705,9 +759,57 @@
       ]
     },
     {
+      "path": "font/debugbig.fnt",
+      "asset_keys": [
+        "apk-path:font/debugbig.fnt"
+      ]
+    },
+    {
       "path": "font/debugbig.png",
       "asset_keys": [
         "uuid:d4e8ed75-17bd-4be7-f7f5-8f954d0c7e0a"
+      ]
+    },
+    {
+      "path": "font/droid_sans_fallback2.ttf",
+      "asset_keys": [
+        "apk-path:font/droid_sans_fallback2.ttf"
+      ]
+    },
+    {
+      "path": "font/notonaskharabic-bold.ttf",
+      "asset_keys": [
+        "apk-path:font/notonaskharabic-bold.ttf"
+      ]
+    },
+    {
+      "path": "font/sc_coc_text_applight.ttf",
+      "asset_keys": [
+        "apk-path:font/sc_coc_text_applight.ttf"
+      ]
+    },
+    {
+      "path": "font/sgb_20170216.ttf",
+      "asset_keys": [
+        "apk-path:font/sgb_20170216.ttf"
+      ]
+    },
+    {
+      "path": "font/supercell-magic_0.ttf",
+      "asset_keys": [
+        "apk-path:font/supercell-magic_0.ttf"
+      ]
+    },
+    {
+      "path": "font/supercell-magic_5.ttf",
+      "asset_keys": [
+        "apk-path:font/supercell-magic_5.ttf"
+      ]
+    },
+    {
+      "path": "fontawesome-webfont.ttf",
+      "asset_keys": [
+        "apk-path:fontawesome-webfont.ttf"
       ]
     },
     {
@@ -5898,108 +6000,6 @@
       "path": "image/skin_icons/rc_frostage_dl_opt",
       "asset_keys": [
         "uuid:7e654e71-4e90-f470-ae2d-ac1753434956"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_frostage_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-4e90-f470-ae2d-ac1753434956"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_ghost_dl_opt",
-      "asset_keys": [
-        "uuid:7e654e71-66b7-268e-a6a6-167ebcb8bfa7"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_ghost_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-66b7-268e-a6a6-167ebcb8bfa7"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_goblin_dl_opt",
-      "asset_keys": [
-        "uuid:7e654e71-0ee7-f77a-ae63-ead7ec8dfdde"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_goblin_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-0ee7-f77a-ae63-ead7ec8dfdde"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_hj_dl_opt",
-      "asset_keys": [
-        "uuid:7e654e71-dc4c-fbf1-1c06-5f8873642ccf"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_hj_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-dc4c-fbf1-1c06-5f8873642ccf"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_ice_dl_opt",
-      "asset_keys": [
-        "uuid:7e654e71-ae14-e8ec-ae1b-d295ce1272b0"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_ice_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-ae14-e8ec-ae1b-d295ce1272b0"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_japan25_dl_opt",
-      "asset_keys": [
-        "uuid:7e654e71-9c00-72be-3cc0-4bf2f3ecf785"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_japan25_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-9c00-72be-3cc0-4bf2f3ecf785"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_jolly_dl_opt",
-      "asset_keys": [
-        "uuid:7e654e71-c1b5-a719-4145-0e52ea90316e"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_jolly_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-c1b5-a719-4145-0e52ea90316e"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_jungle_dl_opt",
-      "asset_keys": [
-        "uuid:7e654e71-58a3-f065-b801-f5bfb74c4183"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_jungle_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-58a3-f065-b801-f5bfb74c4183"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_league_dl_opt",
-      "asset_keys": [
-        "uuid:7e654e71-4c01-e21b-ecb8-7beea43aba26"
-      ]
-    },
-    {
-      "path": "image/skin_icons/rc_league_dl_opt.sctx",
-      "asset_keys": [
-        "uuid:7e654e71-4c01-e21b-ecb8-7beea43aba26"
       ]
     }
   ]

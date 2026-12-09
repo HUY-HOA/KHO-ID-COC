@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "record_count": 9091,
+  "record_count": 9208,
   "items": {
     "uuid:c40d74b0-7126-a5c9-b10f-c537898fd612": {
       "chunk_path": "assets/part-0001.json",
@@ -36365,6 +36365,474 @@
     "apk-path:sfx/deploy_pekka_05.ogg": {
       "chunk_path": "assets/part-0010.json",
       "record_index": 90
+    },
+    "apk-path:fingerprint.json": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 91
+    },
+    "apk-path:flutter_assets/fonts/materialicons-regular.otf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 92
+    },
+    "apk-path:flutter_assets/packages/scid_flutter/fonts/supercellheadline-bold.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 93
+    },
+    "apk-path:flutter_assets/packages/scid_flutter/fonts/supercellheadline-heavy.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 94
+    },
+    "apk-path:flutter_assets/packages/scid_flutter/fonts/supercelltext_bd.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 95
+    },
+    "apk-path:flutter_assets/packages/scid_flutter/fonts/supercelltext_md.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 96
+    },
+    "apk-path:flutter_assets/packages/scid_flutter/fonts/supercelltext_rg.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 97
+    },
+    "apk-path:font/ccbackbeat-light_5.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 98
+    },
+    "apk-path:font/notonaskharabic-bold.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 99
+    },
+    "apk-path:font/sc_coc_text_applight.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 100
+    },
+    "apk-path:font/supercell-magic_0.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 101
+    },
+    "apk-path:font/supercell-magic_5.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 102
+    },
+    "apk-path:font/debug.fnt": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 103
+    },
+    "apk-path:font/debugbig.fnt": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 104
+    },
+    "apk-path:font/droid_sans_fallback2.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 105
+    },
+    "apk-path:font/sgb_20170216.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 106
+    },
+    "apk-path:fontawesome-webfont.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 107
+    },
+    "apk-path:shaders/background.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 108
+    },
+    "apk-path:shaders/background.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 109
+    },
+    "apk-path:shaders/background_sharper.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 110
+    },
+    "apk-path:shaders/background_sharper.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 111
+    },
+    "apk-path:shaders/bloom_downsample.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 112
+    },
+    "apk-path:shaders/bloom_downsample.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 113
+    },
+    "apk-path:shaders/bloom_upsample.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 114
+    },
+    "apk-path:shaders/bloom_upsample.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 115
+    },
+    "apk-path:shaders/builtin_clear.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 116
+    },
+    "apk-path:shaders/builtin_clear.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 117
+    },
+    "apk-path:shaders/builtin_debug.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 118
+    },
+    "apk-path:shaders/builtin_debug.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 119
+    },
+    "apk-path:shaders/builtin_debug_font.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 120
+    },
+    "apk-path:shaders/builtin_debug_font.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 121
+    },
+    "apk-path:shaders/builtin_debug_hud.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 122
+    },
+    "apk-path:shaders/builtin_debug_hud.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 123
+    },
+    "apk-path:shaders/builtin_debug_hud_flat.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 124
+    },
+    "apk-path:shaders/builtin_debug_hud_flat.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 125
+    },
+    "apk-path:shaders/builtin_debug_texquad.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 126
+    },
+    "apk-path:shaders/builtin_debug_texquad.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 127
+    },
+    "apk-path:shaders/builtin_editor_grid.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 128
+    },
+    "apk-path:shaders/builtin_editor_grid.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 129
+    },
+    "apk-path:shaders/builtin_editor_primitive.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 130
+    },
+    "apk-path:shaders/builtin_editor_primitive.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 131
+    },
+    "apk-path:shaders/builtin_editor_primitive_renderer.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 132
+    },
+    "apk-path:shaders/builtin_editor_primitive_renderer_flat.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 133
+    },
+    "apk-path:shaders/builtin_editor_primitive_renderer_line.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 134
+    },
+    "apk-path:shaders/builtin_editor_primitive_renderer_point.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 135
+    },
+    "apk-path:shaders/builtin_editor_primitive_renderer_textured.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 136
+    },
+    "apk-path:shaders/builtin_editor_primitive_renderer_textured.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 137
+    },
+    "apk-path:shaders/builtin_framebuffer_blit.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 138
+    },
+    "apk-path:shaders/builtin_framebuffer_blit.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 139
+    },
+    "apk-path:shaders/builtin_imgui.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 140
+    },
+    "apk-path:shaders/builtin_imgui.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 141
+    },
+    "apk-path:shaders/builtin_imgui_font.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 142
+    },
+    "apk-path:shaders/builtin_imgui_noalpha.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 143
+    },
+    "apk-path:shaders/builtin_perf_warning.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 144
+    },
+    "apk-path:shaders/builtin_performance_hud.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 145
+    },
+    "apk-path:shaders/builtin_performance_hud.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 146
+    },
+    "apk-path:shaders/builtin_stage.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 147
+    },
+    "apk-path:shaders/builtin_stage.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 148
+    },
+    "apk-path:shaders/builtin_stage_clipping_mask.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 149
+    },
+    "apk-path:shaders/builtin_stage_color_mul.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 150
+    },
+    "apk-path:shaders/builtin_stage_color_mul.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 151
+    },
+    "apk-path:shaders/builtin_stage_color_mul_only_alpha.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 152
+    },
+    "apk-path:shaders/builtin_stage_grayscale.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 153
+    },
+    "apk-path:shaders/builtin_stage_grayscale2.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 154
+    },
+    "apk-path:shaders/builtin_stage_simple.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 155
+    },
+    "apk-path:shaders/builtin_stage_simple.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 156
+    },
+    "apk-path:shaders/builtin_stage_text.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 157
+    },
+    "apk-path:shaders/builtin_stage_text_sdf.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 158
+    },
+    "apk-path:shaders/builtin_stage_text_with_outline.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 159
+    },
+    "apk-path:shaders/builtin_stage_text_with_outline.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 160
+    },
+    "apk-path:shaders/builtin_texture_streaming_residency_primitive.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 161
+    },
+    "apk-path:shaders/builtin_texture_streaming_residency_primitive.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 162
+    },
+    "apk-path:shaders/builtin_texture_streaming_residency_texture.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 163
+    },
+    "apk-path:shaders/builtin_texture_streaming_residency_texture.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 164
+    },
+    "apk-path:shaders/custom_downscale.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 165
+    },
+    "apk-path:shaders/custom_downscale.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 166
+    },
+    "apk-path:shaders/custom_downscale_blur.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 167
+    },
+    "apk-path:shaders/custom_downscale_blur.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 168
+    },
+    "apk-path:shaders/custom_postprocess.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 169
+    },
+    "apk-path:shaders/custom_postprocess.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 170
+    },
+    "apk-path:shaders/custom_shockwave_sprite.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 171
+    },
+    "apk-path:shaders/custom_shockwave_sprite.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 172
+    },
+    "apk-path:shaders/custom_water.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 173
+    },
+    "apk-path:shaders/custom_water.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 174
+    },
+    "apk-path:shaders/debug_overdraw.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 175
+    },
+    "apk-path:shaders/debug_overdraw.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 176
+    },
+    "apk-path:shaders/foreground.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 177
+    },
+    "apk-path:shaders/foreground.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 178
+    },
+    "apk-path:shaders/impostor_outline.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 179
+    },
+    "apk-path:shaders/impostor_outline.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 180
+    },
+    "apk-path:shaders/inverse_tonemap.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 181
+    },
+    "apk-path:shaders/inverse_tonemap.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 182
+    },
+    "apk-path:shaders/missing_material_shader.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 183
+    },
+    "apk-path:shaders/missing_material_shader.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 184
+    },
+    "apk-path:shaders/object3d_default.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 185
+    },
+    "apk-path:shaders/object3d_default.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 186
+    },
+    "apk-path:shaders/object3d_default_simple.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 187
+    },
+    "apk-path:shaders/object3d_default_simple.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 188
+    },
+    "apk-path:shaders/object3d_wind.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 189
+    },
+    "apk-path:shaders/object3d_wind.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 190
+    },
+    "apk-path:shaders/particle_simple.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 191
+    },
+    "apk-path:shaders/particle_simple.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 192
+    },
+    "apk-path:shaders/squad_contour.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 193
+    },
+    "apk-path:shaders/stage_default.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 194
+    },
+    "apk-path:shaders/stage_indicator.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 195
+    },
+    "apk-path:shaders/stage_indicator.vert.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 196
+    },
+    "apk-path:shaders/stage_inverse_tonemap.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 197
+    },
+    "apk-path:shaders/stage_no_alpha.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 198
+    },
+    "apk-path:shaders/stage_outline.frag.shader": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 199
+    },
+    "apk-path:titan/fonts/notocoloremoji.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 200
+    },
+    "apk-path:titan/fonts/droid_naskh_ui_regular.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 201
+    },
+    "apk-path:titan/fonts/droid_sans_armenian.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 202
+    },
+    "apk-path:titan/fonts/droid_sans_devanagari_regular.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 203
+    },
+    "apk-path:titan/fonts/droid_sans_fallback.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 204
+    },
+    "apk-path:titan/fonts/droid_sans_hebrew_regular.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 205
+    },
+    "apk-path:titan/fonts/droid_sans_thai.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 206
+    },
+    "apk-path:titan/fonts/won_type.ttf": {
+      "chunk_path": "assets/part-0010.json",
+      "record_index": 207
     }
   }
 }
