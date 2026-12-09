@@ -27,17 +27,15 @@ EX3D_FIELD = re.compile(
     re.I,
 )
 EX3D_VALUE = re.compile(
-    r"(?:^|[\\/])sc3d(?:[\\/]|$)|(?:^|[\\/])3d(?:[\\/]|$)|\.(?:glb|gltf|fbx|obj)(?:$|[?#])",
+    r"(?:^|[\\/])sc3d(?:[\\/]|$)|(?:^|[\\/])3d(?:[\\/]|$)|(?:^|[_/.-])3d(?:$|[_/.-])|_3d(?:_|\\.|$)|\.(?:glb|gltf|fbx|obj)(?:$|[?#])",
     re.I,
 )
 IDENTIFIER_FIELD = re.compile(
     r"(^id$|id$|^tid$|^name$|asset|export|file|resource|path|icon|sprite|texture|image|effect|deco|skin|object|building|character|projectile|scenery|background|part|variant|layout|model|prefab|visual)",
     re.I,
 )
-PRIMARY_ID_FIELDS = {
-    "id", "gid", "globalid", "uniqueid", "assetid", "objectid", "itemid",
-    "resourceid", "fileid", "textureid", "decoid", "skinid",
-}
+GLOBAL_ID_FIELDS = {"globalid"}
+SHORT_ID_FIELDS = {"shortid"}
 NAME_FIELDS = {"name", "internalname", "exportname", "filename", "objectname", "assetname", "resourcename", "path", "key"}
 TID_FIELDS = {"tid", "textid", "nametid", "displaytid"}
 CHUNK_SIZE = 1000
@@ -80,9 +78,11 @@ table_results = []
 id_index_tables = []
 total_rows = 0
 total_global_id_entries = 0
+total_shortid_entries = 0
 total_identifier_entries = 0
 total_stripped_3d_fields = 0
 unique_global_ids = set()
+unique_shortids = set()
 errors = []
 
 for obj in objects:
@@ -109,6 +109,7 @@ for obj in objects:
         table_global_ids = 0
         table_identifier_entries = 0
         id_rows = []
+        shortid_rows = []
         row_buffer = []
         first_row = 0
 
@@ -117,14 +118,19 @@ for obj in objects:
             normalized = {normal_key(key): key for key in columns}
             name_value = next((record[normalized[k]] for k in NAME_FIELDS if k in normalized and record[normalized[k]] not in (None, "")), None)
             text_id = next((record[normalized[k]] for k in TID_FIELDS if k in normalized and record[normalized[k]] not in (None, "")), None)
-            global_id = next((record[normalized[k]] for k in PRIMARY_ID_FIELDS if k in normalized and record[normalized[k]] not in (None, "")), None)
+            global_id = next((record[normalized[k]] for k in GLOBAL_ID_FIELDS if k in normalized and record[normalized[k]] not in (None, "")), None)
+            shortid = next((record[normalized[k]] for k in SHORT_ID_FIELDS if k in normalized and record[normalized[k]] not in (None, "")), None)
+            row_has_3d_asset = any(
+                isinstance(record[key], str) and bool(EX3D_VALUE.search(record[key]))
+                for key in record
+            )
 
             for key in list(record.keys()):
                 value = record[key]
                 norm = normal_key(key)
                 is_3d_field = bool(EX3D_FIELD.search(key))
                 is_3d_value = isinstance(value, str) and bool(EX3D_VALUE.search(value))
-                if is_3d_field or is_3d_value:
+                if is_3d_field or is_3d_value or (row_has_3d_asset and key.lower() == "data"):
                     record[key] = ""
                     table_stripped += 1
                     total_stripped_3d_fields += 1
@@ -134,6 +140,15 @@ for obj in objects:
                 table_global_ids += 1
                 total_global_id_entries += 1
                 unique_global_ids.add(str(global_id))
+            if shortid is not None and shortid != "":
+                total_shortid_entries += 1
+                unique_shortids.add(str(shortid))
+                shortid_rows.append([
+                    str(shortid), "shortid", row_index, name_value, text_id,
+                    record.get("path"), record.get("assetFilename"),
+                    record.get("uuid"), record.get("assetType")
+                ])
+
             for key, value in record.items():
                 if value in (None, "") or not IDENTIFIER_FIELD.search(key):
                     continue
@@ -179,6 +194,20 @@ for obj in objects:
             })
             id_chunks.append({"path": str(path.relative_to(version_root)).replace(os.sep, "/"), "entry_count": len(part)})
 
+        shortid_root = output_root / "shortid-index" / safe
+        shortid_chunks = []
+        for offset in range(0, len(shortid_rows), ID_CHUNK_SIZE):
+            chunk_no = offset // ID_CHUNK_SIZE + 1
+            part = shortid_rows[offset:offset + ID_CHUNK_SIZE]
+            path = shortid_root / ("part-" + str(chunk_no).zfill(4) + ".json")
+            write_json(path, {
+                "source_table": table_name,
+                "columns": ["shortid", "field", "row_index", "name", "text_id", "path", "assetFilename", "uuid", "assetType"],
+                "entry_count": len(part),
+                "entries": part,
+            })
+            shortid_chunks.append({"path": str(path.relative_to(version_root)).replace(os.sep, "/"), "entry_count": len(part)})
+
         total_rows += len(data_rows)
         table_results.append({
             "name": table_name,
@@ -189,6 +218,8 @@ for obj in objects:
             "create_sql": obj["sql"],
             "row_count": len(data_rows),
             "global_id_entries": table_global_ids,
+            "shortid_entries": len(shortid_rows),
+            "distinct_shortids": len(set(item[0] for item in shortid_rows)),
             "identifier_entries": table_identifier_entries,
             "fields_stripped_3d_asset_refs": table_stripped,
             "row_chunks": chunks,
@@ -201,6 +232,9 @@ for obj in objects:
             "global_id_entry_count": table_global_ids,
             "chunks": id_chunks,
         })
+        if shortid_rows:
+            id_index_tables[-1]["shortid_entry_count"] = len(shortid_rows)
+            id_index_tables[-1]["shortid_chunks"] = shortid_chunks
     except Exception as error:
         errors.append({"table": table_name, "error": str(error)})
         table_results.append({"name": table_name, "type": obj_type, "status": "failed", "error": str(error)})
@@ -223,6 +257,21 @@ write_json(output_root / "id-index" / "manifest.json", {
     "chunk_size": ID_CHUNK_SIZE,
     "tables": id_index_tables,
 })
+write_json(output_root / "shortid-index" / "manifest.json", {
+    "game_version": version_root.name,
+    "description": "Asset short IDs are distinct from GlobalID and are joined to path, assetFilename, UUID, and assetType.",
+    "entry_count": total_shortid_entries,
+    "distinct_shortid_count": len(unique_shortids),
+    "tables": [
+        {
+            "table": item["name"],
+            "source_file": "assets.scdb",
+            "entry_count": item.get("shortid_entries", 0),
+            "chunks": item.get("shortid_chunks", []),
+        }
+        for item in table_results if item["status"] == "decoded" and item.get("shortid_entries", 0) > 0
+    ],
+})
 manifest = {
     "game_version": version_root.name,
     "status": "decoded" if not errors else "partial",
@@ -239,6 +288,8 @@ manifest = {
     "row_count": total_rows,
     "global_id_entry_count": total_global_id_entries,
     "distinct_global_id_count": len(unique_global_ids),
+    "shortid_entry_count": total_shortid_entries,
+    "distinct_shortid_count": len(unique_shortids),
     "identifier_entry_count": total_identifier_entries,
     "fields_stripped_3d_asset_refs": total_stripped_3d_fields,
     "errors": errors,
@@ -255,6 +306,8 @@ if coverage_path.is_file():
     coverage["assets_scdb_row_count"] = total_rows
     coverage["assets_scdb_global_id_entry_count"] = total_global_id_entries
     coverage["assets_scdb_distinct_global_id_count"] = len(unique_global_ids)
+    coverage["assets_scdb_shortid_entry_count"] = total_shortid_entries
+    coverage["assets_scdb_distinct_shortid_count"] = len(unique_shortids)
     coverage["assets_scdb_identifier_entry_count"] = total_identifier_entries
     coverage["assets_scdb_fields_stripped_3d_asset_refs"] = total_stripped_3d_fields
     coverage["assets_scdb_errors"] = errors
@@ -269,6 +322,8 @@ print(json.dumps({
     "rows": total_rows,
     "global_id_entries": total_global_id_entries,
     "distinct_global_ids": len(unique_global_ids),
+    "shortid_entries": total_shortid_entries,
+    "distinct_shortids": len(unique_shortids),
     "identifier_entries": total_identifier_entries,
     "fields_stripped_3d_asset_refs": total_stripped_3d_fields,
     "errors": errors,

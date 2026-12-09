@@ -187,18 +187,23 @@ try {
 let scdbGlobalIdReferences = 0;
 let scdbDistinctGlobalIds = 0;
 let scdbIdentifierEntries = 0;
+let scdbShortidReferences = 0;
+let scdbDistinctShortids = 0;
 let scdbStatus = 'missing';
 try {
   const scdbManifest = await readJson(join(versionRoot, 'assets-scdb', 'manifest.json'));
   scdbStatus = scdbManifest.status;
   scdbDistinctGlobalIds = scdbManifest.distinct_global_id_count ?? 0;
   scdbIdentifierEntries = scdbManifest.identifier_entry_count ?? 0;
+  const shortidManifest = await readJson(join(versionRoot, 'assets-scdb', 'shortid-index', 'manifest.json'));
+  scdbShortidReferences = shortidManifest.entry_count ?? 0;
+  scdbDistinctShortids = shortidManifest.distinct_shortid_count ?? 0;
   const scdbIndex = await readJson(join(versionRoot, 'assets-scdb', 'id-index', 'manifest.json'));
   for (const table of scdbIndex.tables ?? []) {
     for (const chunkInfo of table.chunks ?? []) {
       const chunk = await readJson(join(versionRoot, chunkInfo.path));
       for (const entry of chunk.entries ?? []) {
-        if (!Array.isArray(entry) || !['globalid','id','gid','assetid','objectid','resourceid','fileid'].includes(String(entry[1]).toLowerCase())) continue;
+        if (!Array.isArray(entry) || String(entry[1]).toLowerCase() !== 'globalid') continue;
         if (entry[0] === undefined || entry[0] === null || entry[0] === '') continue;
         scdbGlobalIdReferences++;
         addGlobalId(entry[0], {
@@ -240,6 +245,8 @@ await writeJson(join(versionRoot, 'global-id-index', 'manifest.json'), {
   assets_scdb_global_id_reference_count: scdbGlobalIdReferences,
   assets_scdb_distinct_global_id_count: scdbDistinctGlobalIds,
   assets_scdb_identifier_entry_count: scdbIdentifierEntries,
+  assets_scdb_shortid_reference_count: scdbShortidReferences,
+  assets_scdb_distinct_shortid_count: scdbDistinctShortids,
   assets_scdb_status: scdbStatus,
   chunk_size: ID_CHUNK_SIZE,
   chunks: Array.from({ length: Math.ceil(unifiedIds.length / ID_CHUNK_SIZE) }, (_, i) => ({
@@ -315,6 +322,8 @@ coverage.csv_global_id_reference_count = csvGlobalIdReferences;
 coverage.assets_scdb_status = scdbStatus;
 coverage.assets_scdb_global_id_reference_count = scdbGlobalIdReferences;
 coverage.assets_scdb_identifier_entry_count = scdbIdentifierEntries;
+coverage.assets_scdb_shortid_reference_count = scdbShortidReferences;
+coverage.assets_scdb_distinct_shortid_count = scdbDistinctShortids;
 coverage.global_id_unique_count = unifiedIds.length;
 coverage.global_id_reference_count = unifiedReferenceCount;
 coverage.binary_index_decoded_count = decodedBinaries.length;
@@ -340,6 +349,8 @@ console.log(JSON.stringify({
   scindex_distinct_global_ids: scindexGlobalIdDistinct.size,
   csv_global_id_references: csvGlobalIdReferences,
   assets_scdb_global_id_references: scdbGlobalIdReferences,
+  assets_scdb_shortid_references: scdbShortidReferences,
+  assets_scdb_distinct_shortids: scdbDistinctShortids,
   assets_scdb_status: scdbStatus,
   unique_global_ids: unifiedIds.length,
   total_global_id_references: unifiedReferenceCount,
