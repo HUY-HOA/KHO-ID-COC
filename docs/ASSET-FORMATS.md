@@ -1,0 +1,42 @@
+# Asset format reference
+
+This guide classifies the file formats found by the APK inventory. Extension alone does not prove that a file is a standalone image or model; always check its source path and manifest metadata.
+
+| Format | Type | Meaning | Application handling |
+|---|---|---|---|
+| PNG | 2D raster | Standard image or texture companion | Native Android image decoder |
+| GLB | 3D | glTF binary scene/model, often geometry and animation data | glTF renderer such as Filament |
+| SCTX | Texture/resource | Supercell texture payload | Compatible Supercell decoder/runtime |
+| SC | Container | May contain many named graphics exports | SC-aware parser; resolve exact export name |
+| SI | Icon/vector-style source | Compact icon/vector asset source | Compatible SI renderer/parser |
+| JSON | Structured data | UI layout, metadata, manifests, timelines or schema | JSON parser; not inherently an image |
+| CSV | Structured table | Logic or data table | CSV decoder with the table's source header |
+| SCINDEX | Binary index | Structured references and index metadata | Pinned compatible SCINDEX decoder |
+| OGG / MP3 | Audio | Music, sound effects or voice | Android media playback |
+| MP4 / WEBM | Video | Video or in-game promotional/upgrade clip | Android video playback |
+| SPE / SPG / ZFLEX / BIN | Runtime/effect/data | Game runtime or effect payload | Keep as opaque data unless format is understood |
+| XML / SHADER / TTF / OTF | App support | UI, shader or font resources | Use only in the compatible runtime/context |
+
+## 2D files
+
+2d-assets/files/ contains the direct 2D/UI APK bucket. Some game visuals are packaged under base attachments rather than direct APK paths. The archive extracts SC and SCTX attachment payloads to attachment-assets/files/ while retaining the original embedded source path and archive member for provenance.
+
+SCTX should not be renamed to PNG solely to make an image viewer accept it. SC is a container and may need an export name from the game logic table before the correct graphic can be selected.
+
+## 3D files
+
+3d-assets/sc3d/ includes GLB model/animation payloads and companion textures. A model's base geometry, lower-detail variants, animation clips and material/texture files may be separate files. Preserve original filenames and path relationships.
+
+An Android app can render GLB with a glTF-compatible engine, but it may still need an additional SCTX decoder or material mapping. A file's existence is not proof that all dependencies for a complete preview are present.
+
+## Audio and video
+
+Audio base attachments are stored separately from images/models under media-assets/files/. The direct APK media extractor stores MP4/video files in the same media tree. Media should be indexed by original asset path and never mapped as an image.
+
+## Opaque or partially understood formats
+
+Files such as SPE, SPG, ZFLEX, SCINDEX and proprietary container payloads should be preserved with hashes and source metadata even when they are not yet decoded. Their presence can support future analysis, but do not report them as parsed asset records until the internal structure is understood and tested.
+
+## Integrity
+
+For every stored payload, use the generated manifest's byte size and SHA-256. The catalog validator checks file presence and size, and can recompute SHA-256. Never edit or transcode source payloads in-place; store previews or converted runtime copies under separate generated paths with links back to the original source record.
