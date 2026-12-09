@@ -6,8 +6,10 @@ on:
     paths:
       - "scripts/decode-multitable-scindex.py"
       - "scripts/query-scindex-assets.py"
+      - "scripts/build-assetdata-link-map.py"
       - "tests/test-decode-multitable-scindex.py"
       - "tests/test-query-scindex-assets.py"
+      - "tests/test-build-assetdata-link-map.py"
       - ".github/workflows/test-scindex-multitable.yml"
       - "data/generated/19.32.2/binary-indexes/data__assetdata.scindex.bin"
   pull_request:
@@ -34,14 +36,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile decoder and query utility
-        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py
+      - name: Compile decoder and query utilities
+        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py scripts/build-assetdata-link-map.py
 
       - name: Run parser tests
         run: python3 tests/test-decode-multitable-scindex.py -v
 
       - name: Run query tests
         run: python3 tests/test-query-scindex-assets.py -v
+
+      - name: Test exact cross-source asset links
+        run: python3 tests/test-build-assetdata-link-map.py -v
 
       - name: Decode the preserved APK assetdata binary
         run: |
@@ -63,4 +68,20 @@ jobs:
           assert row["table_name"] == "sound", row
           assert row["path"] == "sfx/10_anni_cake_01.ogg", row
           print("Real assetdata path lookup passed.")
+          PY
+
+      - name: Build cross-source assetdata link map from the real APK catalog
+        run: |
+          python3 scripts/build-assetdata-link-map.py data/generated/19.32.2
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/generated/19.32.2/assetdata-links/manifest.json").read_text(encoding="utf-8"))
+          tables = {item["table_name"]: item for item in manifest["tables"]}
+          assert tables["swf"]["counts"]["matched_exact"] == 803, tables["swf"]
+          assert tables["movie-clip"]["counts"]["matched_exact"] == 26675, tables["movie-clip"]
+          assert tables["sound"]["counts"]["matched_exact"] == 1681, tables["sound"]
+          assert tables["sound"]["counts"]["not_in_asset_map"] == 1739, tables["sound"]
+          assert tables["swf-texture"]["counts"]["opaque_unmapped"] == 781, tables["swf-texture"]
+          print("Real APK assetdata cross-source join checks passed.")
           PY
