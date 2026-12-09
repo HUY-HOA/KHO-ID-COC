@@ -3,6 +3,723 @@
   "record_count": 1000,
   "references": [
     {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 138,
+      "global_id": null,
+      "entity_name": "GetHomeStarsUnderTimeLimitRegular",
+      "text_id": "TID_CLANGAMES_TASK_SPEEDY_STARS_MV"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Home_Time_Stars_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Home_Time_Stars_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 138,
+      "global_id": null,
+      "entity_name": "GetHomeStarsUnderTimeLimitRegular",
+      "text_id": "TID_CLANGAMES_TASK_SPEEDY_STARS_MV"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 139,
+      "global_id": null,
+      "entity_name": "GetBuilderStarsUnderTimeLimitRegularLowBH",
+      "text_id": "TID_CLANGAMES_TASK_SPEEDY_STARS_BB"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Builder_Time_Stars_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Builder_Time_Stars_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 139,
+      "global_id": null,
+      "entity_name": "GetBuilderStarsUnderTimeLimitRegularLowBH",
+      "text_id": "TID_CLANGAMES_TASK_SPEEDY_STARS_BB"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 140,
+      "global_id": null,
+      "entity_name": "DeployTroopsRegular",
+      "text_id": "TID_BATTLEPASS_TASK_DEPLOY_TROOPS"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Deploy_Troops_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Deploy_Troops_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 140,
+      "global_id": null,
+      "entity_name": "DeployTroopsRegular",
+      "text_id": "TID_BATTLEPASS_TASK_DEPLOY_TROOPS"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 141,
+      "global_id": null,
+      "entity_name": "DeploySpellsRegular",
+      "text_id": "TID_BATTLEPASS_TASK_DEPLOY_SPELLS"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Deploy_Spells_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Deploy_Spells_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 141,
+      "global_id": null,
+      "entity_name": "DeploySpellsRegular",
+      "text_id": "TID_BATTLEPASS_TASK_DEPLOY_SPELLS"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 142,
+      "global_id": null,
+      "entity_name": "DeploySiegesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_DEPLOY_SIEGE_MACHINES"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Deploy_Sieges_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Deploy_Sieges_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 142,
+      "global_id": null,
+      "entity_name": "DeploySiegesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_DEPLOY_SIEGE_MACHINES"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 143,
+      "global_id": null,
+      "entity_name": "DonateSiegesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_DONATE_SIEGE_MACHINES"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Donate_Sieges_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Donate_Sieges_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 143,
+      "global_id": null,
+      "entity_name": "DonateSiegesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_DONATE_SIEGE_MACHINES"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 144,
+      "global_id": null,
+      "entity_name": "CollectGold",
+      "text_id": "TID_BATTLEPASS_TASK_COLLECT_GOLD"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Collect_Gold_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Collect_Gold_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 144,
+      "global_id": null,
+      "entity_name": "CollectGold",
+      "text_id": "TID_BATTLEPASS_TASK_COLLECT_GOLD"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 145,
+      "global_id": null,
+      "entity_name": "CollectElixir",
+      "text_id": "TID_BATTLEPASS_TASK_COLLECT_ELIXIR"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Collect_Elixir_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Collect_Elixir_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 145,
+      "global_id": null,
+      "entity_name": "CollectElixir",
+      "text_id": "TID_BATTLEPASS_TASK_COLLECT_ELIXIR"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 146,
+      "global_id": null,
+      "entity_name": "CollectDarkElixir",
+      "text_id": "TID_BATTLEPASS_TASK_COLLECT_DARKELIXIR"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Collect_DarkElixir_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Collect_DarkElixir_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 146,
+      "global_id": null,
+      "entity_name": "CollectDarkElixir",
+      "text_id": "TID_BATTLEPASS_TASK_COLLECT_DARKELIXIR"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 147,
+      "global_id": null,
+      "entity_name": "StartHomeUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_START_HOME_UPGRADE"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Start_Upgrades_Home_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Start_Upgrades_Home_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 147,
+      "global_id": null,
+      "entity_name": "StartHomeUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_START_HOME_UPGRADE"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 148,
+      "global_id": null,
+      "entity_name": "StartBuilderUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_START_BB_UPGRADE"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Start_Upgrades_BB_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Start_Upgrades_BB_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 148,
+      "global_id": null,
+      "entity_name": "StartBuilderUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_START_BB_UPGRADE"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 149,
+      "global_id": null,
+      "entity_name": "StartAnyUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_START_ANY_UPGRADE"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Start_Upgrades_Any_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Start_Upgrades_Any_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 149,
+      "global_id": null,
+      "entity_name": "StartAnyUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_START_ANY_UPGRADE"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 150,
+      "global_id": null,
+      "entity_name": "WallHomeUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_UPGRADE_HOME_WALL"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Upgrade_Walls_Home_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Upgrade_Walls_Home_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 150,
+      "global_id": null,
+      "entity_name": "WallHomeUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_UPGRADE_HOME_WALL"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 151,
+      "global_id": null,
+      "entity_name": "WallBuilderUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_UPGRADE_BB_WALL"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Upgrade_Walls_BB_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Upgrade_Walls_BB_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 151,
+      "global_id": null,
+      "entity_name": "WallBuilderUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_UPGRADE_BB_WALL"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 152,
+      "global_id": null,
+      "entity_name": "WallAnyUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_UPGRADE_ANY_WALL"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Upgrade_Walls_Any_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Upgrade_Walls_Any_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 152,
+      "global_id": null,
+      "entity_name": "WallAnyUpgradesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_UPGRADE_ANY_WALL"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 153,
+      "global_id": null,
+      "entity_name": "CompleteEventsRegular",
+      "text_id": "TID_BATTLEPASS_TASK_COMPLETE_EVENT"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Complete_Events_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Complete_Events_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 153,
+      "global_id": null,
+      "entity_name": "CompleteEventsRegular",
+      "text_id": "TID_BATTLEPASS_TASK_COMPLETE_EVENT"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 154,
+      "global_id": null,
+      "entity_name": "GetClanGamesPointsRegular",
+      "text_id": "TID_BATTLEPASS_TASK_GET_CLANGAMES_POINTS"
+    },
+    {
+      "field": "IconExportName",
+      "value": "Get_ClanGames_Points_Icon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "Get_ClanGames_Points_Icon",
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 154,
+      "global_id": null,
+      "entity_name": "GetClanGamesPointsRegular",
+      "text_id": "TID_BATTLEPASS_TASK_GET_CLANGAMES_POINTS"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "source_row_index": 155,
+      "global_id": null,
+      "entity_name": "GetStarBonusesRegular",
+      "text_id": "TID_BATTLEPASS_TASK_GET_STAR_BONUSES"
+    },
+    {
       "field": "IconExportName",
       "value": "Get_Star_Bonus_Icon",
       "relation": "export_inside_asset_container",
@@ -13513,6 +14230,66 @@
       "text_id": "TID_PET_SNEEZY"
     },
     {
+      "field": "DeployEffect",
+      "value": "Pet_Sneezy_Deploy",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/pet_sneezy_deploy.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Pet_Sneezy_Deploy.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 158,
+      "global_id": null,
+      "entity_name": "Sneezy",
+      "text_id": "TID_PET_SNEEZY"
+    },
+    {
+      "field": "HitEffect",
+      "value": "Pet_Sneezy_Attack_Hit",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/pet_sneezy_attack_hit.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Pet_Sneezy_Attack_Hit.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 158,
+      "global_id": null,
+      "entity_name": "Sneezy",
+      "text_id": "TID_PET_SNEEZY"
+    },
+    {
+      "field": "DieEffect",
+      "value": "Pet_Sneezy_Die",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/pet_sneezy_die.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Pet_Sneezy_Die.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 158,
+      "global_id": null,
+      "entity_name": "Sneezy",
+      "text_id": "TID_PET_SNEEZY"
+    },
+    {
       "field": "IconSWF",
       "value": "sc/ui.sc",
       "relation": "asset_file_or_container",
@@ -19718,785 +20495,6 @@
       "source_row_index": 95,
       "global_id": null,
       "entity_name": "babydragon_projectile",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 96,
-      "global_id": null,
-      "entity_name": "babydragon_projectile_lvl2",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "baby_dragon_projectile_lvl2",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "baby_dragon_projectile_lvl2",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 96,
-      "global_id": null,
-      "entity_name": "babydragon_projectile_lvl2",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 97,
-      "global_id": null,
-      "entity_name": "babydragon_projectile_lvl3",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "baby_dragon_projectile_lvl3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "baby_dragon_projectile_lvl3",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 97,
-      "global_id": null,
-      "entity_name": "babydragon_projectile_lvl3",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 98,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo1",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "bomb_projectile_lvl1",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "bomb_projectile_lvl1",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 98,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo1",
-      "text_id": null
-    },
-    {
-      "field": "ShadowSWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 98,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo1",
-      "text_id": null
-    },
-    {
-      "field": "ShadowExportName",
-      "value": "simple_shadow_small",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "simple_shadow_small",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 98,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo1",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 99,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo2",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "bomb_projectile_lvl2",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "bomb_projectile_lvl2",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 99,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo2",
-      "text_id": null
-    },
-    {
-      "field": "ShadowSWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 99,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo2",
-      "text_id": null
-    },
-    {
-      "field": "ShadowExportName",
-      "value": "simple_shadow_small",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "simple_shadow_small",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 99,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo2",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 100,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo3",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "bomb_projectile_lvl3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "bomb_projectile_lvl3",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 100,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo3",
-      "text_id": null
-    },
-    {
-      "field": "ShadowSWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 100,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo3",
-      "text_id": null
-    },
-    {
-      "field": "ShadowExportName",
-      "value": "simple_shadow_small",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "simple_shadow_small",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 100,
-      "global_id": null,
-      "entity_name": "Bomb Tower Ammo3",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 101,
-      "global_id": null,
-      "entity_name": "wizardTower2_projectile",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "wizard_blast_lvl1",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "wizard_blast_lvl1",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 101,
-      "global_id": null,
-      "entity_name": "wizardTower2_projectile",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 102,
-      "global_id": null,
-      "entity_name": "wizardTower2_projectile2",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "wizard_blast_lvl2",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "wizard_blast_lvl2",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 102,
-      "global_id": null,
-      "entity_name": "wizardTower2_projectile2",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 103,
-      "global_id": null,
-      "entity_name": "wizardTower2_projectile3",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "wizard_blast_lvl3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "wizard_blast_lvl3",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 103,
-      "global_id": null,
-      "entity_name": "wizardTower2_projectile3",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 104,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo1",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "mortar_ammo1",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "mortar_ammo1",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 104,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo1",
-      "text_id": null
-    },
-    {
-      "field": "ShadowSWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 104,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo1",
-      "text_id": null
-    },
-    {
-      "field": "ShadowExportName",
-      "value": "bolt_projectile_shadow",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "bolt_projectile_shadow",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 104,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo1",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 105,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo2",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "mortar_ammo2",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "mortar_ammo2",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 105,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo2",
-      "text_id": null
-    },
-    {
-      "field": "ShadowSWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 105,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo2",
-      "text_id": null
-    },
-    {
-      "field": "ShadowExportName",
-      "value": "bolt_projectile_shadow",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "bolt_projectile_shadow",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 105,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo2",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 106,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo3",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "mortar_ammo3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "mortar_ammo3",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 106,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo3",
-      "text_id": null
-    },
-    {
-      "field": "ShadowSWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 106,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo3",
-      "text_id": null
-    },
-    {
-      "field": "ShadowExportName",
-      "value": "bolt_projectile_shadow",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "bolt_projectile_shadow",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 106,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo3",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 107,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo4",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "mortar_ammo4",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "mortar_ammo4",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 107,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo4",
-      "text_id": null
-    },
-    {
-      "field": "ShadowSWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 107,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo4",
-      "text_id": null
-    },
-    {
-      "field": "ShadowExportName",
-      "value": "bolt_projectile_shadow",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "bolt_projectile_shadow",
-      "status": "matched",
-      "table": "logic/projectiles",
-      "source_file": "logic/projectiles.csv",
-      "source_row_index": 107,
-      "global_id": null,
-      "entity_name": "Mortar2 Ammo4",
       "text_id": null
     }
   ]

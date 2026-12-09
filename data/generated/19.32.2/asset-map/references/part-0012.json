@@ -3,6 +3,788 @@
   "record_count": 1000,
   "references": [
     {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t1",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t1",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1413,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier1",
+      "text_id": "TID_REVENGE_TOWER_ABILITY"
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl1_t2",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl1_t2",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1414,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier2",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t2",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t2",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1415,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier2",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t2",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t2",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1416,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier2",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl1_t3",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl1_t3",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1417,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier3",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t3",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t3",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1418,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier3",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t3",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t3",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1419,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier3",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl1_t4",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl1_t4",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1420,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier4",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t4",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t4",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1421,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier4",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t4",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t4",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1422,
+      "global_id": null,
+      "entity_name": "DebrisTowerTier4",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t1",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t1",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1423,
+      "global_id": null,
+      "entity_name": "UnusedAbility2",
+      "text_id": "TID_REVENGE_TOWER_ABILITY"
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t2",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t2",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1425,
+      "global_id": null,
+      "entity_name": "UnusedAbility3",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t3",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t3",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1427,
+      "global_id": null,
+      "entity_name": "UnusedAbility4",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "revenge_tower_lvl2_t4",
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
+      "export_name": "revenge_tower_lvl2_t4",
+      "status": "unresolved",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1429,
+      "global_id": null,
+      "entity_name": "UnusedAbility5",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1514,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl1",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl1",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1514,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1514,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1515,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl2",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl2",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1515,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1515,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1516,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1516,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1516,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1517,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl4",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl4",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1517,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1517,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1518,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl5",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl5",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1518,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1518,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1519,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl6",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl6",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1519,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1519,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1520,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl7",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl7",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1520,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1520,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1521,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl8",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl8",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1521,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1521,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideSWF",
+      "value": "sc/buildings.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1522,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportName",
+      "value": "Flamer_lvl9",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "Flamer_lvl9",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1522,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
+      "field": "OverrideExportNameBase",
+      "value": "season_def_base_3x3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
+      "export_name": "season_def_base_3x3",
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1522,
+      "global_id": null,
+      "entity_name": "SeasonalDefenseRoaster",
+      "text_id": null
+    },
+    {
       "field": "OverrideSWF",
       "value": "sc/buildings.sc",
       "relation": "asset_file_or_container",
@@ -1303,6 +2085,26 @@
       "global_id": null,
       "entity_name": "SeasonalDefenseLavaLauncher",
       "text_id": null
+    },
+    {
+      "field": "AttackEffect",
+      "value": "sfx_ability_dd_electrofangs_bite",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ability_dd_electrofangs_bite.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ability_dd_electrofangs_bite.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1684,
+      "global_id": null,
+      "entity_name": "DD Electro Attack",
+      "text_id": "TID_GEAR_TITLE_ELECTRO_ATTACK"
     },
     {
       "field": "IconExportName",
@@ -2665,6 +3467,26 @@
       "text_id": null
     },
     {
+      "field": "CombatActiveLoopEffect",
+      "value": "sfx_ability_rc_ramshield_active_lp",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ability_rc_ramshield_active_lp.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ability_rc_ramshield_active_lp.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1937,
+      "global_id": null,
+      "entity_name": "ShieldBroochShield",
+      "text_id": "TID_GEAR_TITLE_SHIELD_BROOCH"
+    },
+    {
       "field": "OverrideExportName",
       "value": "town_hall_lvl19_archer",
       "relation": "asset_export_or_file_stem",
@@ -2726,6 +3548,26 @@
       "source_row_index": 1964,
       "global_id": null,
       "entity_name": "ArcherTownHallVariantAbility",
+      "text_id": null
+    },
+    {
+      "field": "ActivationEffect",
+      "value": "sfx_tro_squads_hornblow",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_tro_squads_hornblow.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_tro_squads_hornblow.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1965,
+      "global_id": null,
+      "entity_name": "ArcherTownHallSpawnAbility",
       "text_id": null
     },
     {
@@ -2793,6 +3635,26 @@
       "text_id": null
     },
     {
+      "field": "ActivationEffect",
+      "value": "sfx_tro_squads_hornblow",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_tro_squads_hornblow.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_tro_squads_hornblow.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1967,
+      "global_id": null,
+      "entity_name": "BarbarianTownHallSpawnAbility",
+      "text_id": null
+    },
+    {
       "field": "OverrideExportName",
       "value": "town_hall_lvl19_wizard",
       "relation": "asset_export_or_file_stem",
@@ -2854,6 +3716,26 @@
       "source_row_index": 1968,
       "global_id": null,
       "entity_name": "WizardTownHallVariantAbility",
+      "text_id": null
+    },
+    {
+      "field": "ActivationEffect",
+      "value": "sfx_tro_squads_hornblow",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_tro_squads_hornblow.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_tro_squads_hornblow.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1969,
+      "global_id": null,
+      "entity_name": "WizardTownHallSpawnAbility",
       "text_id": null
     },
     {
@@ -5987,6 +6869,26 @@
       "global_id": "26000130",
       "entity_name": "Spell Tower Earthquake",
       "text_id": "TID_EARTHQUAKE"
+    },
+    {
+      "field": "DeployEffect",
+      "value": "sfx_equ_bk_blizzardaxe_lp",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_equ_bk_blizzardaxe_lp.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_equ_bk_blizzardaxe_lp.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "source_row_index": 821,
+      "global_id": "26000148",
+      "entity_name": "Blizzard Axe Aura",
+      "text_id": null
     },
     {
       "field": "IconSWF",
@@ -19497,969 +20399,6 @@
       "global_id": null,
       "entity_name": "DestroyMegaTesla",
       "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_MEGATESLA"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/buildings.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 268,
-      "global_id": null,
-      "entity_name": "WinHomeBattle3StarsVersusTownHall12Regular",
-      "text_id": "TID_CLANGAMES_TASK_WIN_STARS_VS_TOWNHALL_12"
-    },
-    {
-      "field": "IconExportName",
-      "value": "town_hall_lvl12_t5",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "town_hall_lvl12_t5",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 268,
-      "global_id": null,
-      "entity_name": "WinHomeBattle3StarsVersusTownHall12Regular",
-      "text_id": "TID_CLANGAMES_TASK_WIN_STARS_VS_TOWNHALL_12"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 269,
-      "global_id": null,
-      "entity_name": "UseSiegeRams",
-      "text_id": "TID_CLANGAMES_TASK_USE_SIEGERAMS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_siege_machine_ram",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_siege_machine_ram",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 269,
-      "global_id": null,
-      "entity_name": "UseSiegeRams",
-      "text_id": "TID_CLANGAMES_TASK_USE_SIEGERAMS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 270,
-      "global_id": null,
-      "entity_name": "UseSiegeZeppelins",
-      "text_id": "TID_CLANGAMES_TASK_USE_SIEGEZEPPELINS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_siege_machine_flyer",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_siege_machine_flyer",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 270,
-      "global_id": null,
-      "entity_name": "UseSiegeZeppelins",
-      "text_id": "TID_CLANGAMES_TASK_USE_SIEGEZEPPELINS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 271,
-      "global_id": null,
-      "entity_name": "UseElectroDragon",
-      "text_id": "TID_CLANGAMES_TASK_USE_ELECTRODRAGON"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_lightningDragon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_lightningDragon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 271,
-      "global_id": null,
-      "entity_name": "UseElectroDragon",
-      "text_id": "TID_CLANGAMES_TASK_USE_ELECTRODRAGON"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 272,
-      "global_id": null,
-      "entity_name": "DestroyHomeBuildingsRegular",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_BUILDINGS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Buidings_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Buidings_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 272,
-      "global_id": null,
-      "entity_name": "DestroyHomeBuildingsRegular",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_BUILDINGS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 273,
-      "global_id": null,
-      "entity_name": "DestroyHomeBuildingsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_BUILDINGS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Buidings_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Buidings_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 273,
-      "global_id": null,
-      "entity_name": "DestroyHomeBuildingsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_BUILDINGS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 274,
-      "global_id": null,
-      "entity_name": "DestroyHomeBuildingsEpic",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_BUILDINGS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Buidings_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Buidings_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 274,
-      "global_id": null,
-      "entity_name": "DestroyHomeBuildingsEpic",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_BUILDINGS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 275,
-      "global_id": null,
-      "entity_name": "DestroyHomeWallsRegular",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_WALLS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Walls_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Walls_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 275,
-      "global_id": null,
-      "entity_name": "DestroyHomeWallsRegular",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_WALLS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 276,
-      "global_id": null,
-      "entity_name": "DestroyHomeWallsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_WALLS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Walls_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Walls_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 276,
-      "global_id": null,
-      "entity_name": "DestroyHomeWallsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_WALLS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 277,
-      "global_id": null,
-      "entity_name": "DestroyHomeWallsEpic",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_WALLS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Walls_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Walls_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 277,
-      "global_id": null,
-      "entity_name": "DestroyHomeWallsEpic",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MV_WALLS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 278,
-      "global_id": null,
-      "entity_name": "DestroyBuilderBuildingsRegular",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_BUILDINGS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Buidings_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Buidings_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 278,
-      "global_id": null,
-      "entity_name": "DestroyBuilderBuildingsRegular",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_BUILDINGS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 279,
-      "global_id": null,
-      "entity_name": "DestroyBuilderBuildingsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_BUILDINGS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Buidings_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Buidings_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 279,
-      "global_id": null,
-      "entity_name": "DestroyBuilderBuildingsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_BUILDINGS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 280,
-      "global_id": null,
-      "entity_name": "DestroyBuilderBuildingsEpic",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_BUILDINGS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Buidings_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Buidings_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 280,
-      "global_id": null,
-      "entity_name": "DestroyBuilderBuildingsEpic",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_BUILDINGS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 281,
-      "global_id": null,
-      "entity_name": "DestroyBuilderWallsRegular",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_WALLS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Walls_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Walls_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 281,
-      "global_id": null,
-      "entity_name": "DestroyBuilderWallsRegular",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_WALLS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 282,
-      "global_id": null,
-      "entity_name": "DestroyBuilderWallsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_WALLS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Walls_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Walls_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 282,
-      "global_id": null,
-      "entity_name": "DestroyBuilderWallsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_WALLS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 283,
-      "global_id": null,
-      "entity_name": "DestroyBuilderWallsEpic",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_WALLS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Destroy_Walls_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Destroy_Walls_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 283,
-      "global_id": null,
-      "entity_name": "DestroyBuilderWallsEpic",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_BB_WALLS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 284,
-      "global_id": null,
-      "entity_name": "GetHomeStarsUnderTimeLimitRegular",
-      "text_id": "TID_CLANGAMES_TASK_SPEEDY_STARS_MV"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Home_Time_Stars_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Home_Time_Stars_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 284,
-      "global_id": null,
-      "entity_name": "GetHomeStarsUnderTimeLimitRegular",
-      "text_id": "TID_CLANGAMES_TASK_SPEEDY_STARS_MV"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 285,
-      "global_id": null,
-      "entity_name": "GetBuilderStarsUnderTimeLimitRegular",
-      "text_id": "TID_CLANGAMES_TASK_SPEEDY_STARS_BB"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Builder_Time_Stars_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Builder_Time_Stars_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 285,
-      "global_id": null,
-      "entity_name": "GetBuilderStarsUnderTimeLimitRegular",
-      "text_id": "TID_CLANGAMES_TASK_SPEEDY_STARS_BB"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 286,
-      "global_id": null,
-      "entity_name": "WinHomeBattleVersusLeagueLegendRegular",
-      "text_id": "TID_CLANGAMES_TASK_WIN_STARS_VS_LEGENDLEAGUE"
-    },
-    {
-      "field": "IconExportName",
-      "value": "Legend_League_Wins_Icon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "Legend_League_Wins_Icon",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 286,
-      "global_id": null,
-      "entity_name": "WinHomeBattleVersusLeagueLegendRegular",
-      "text_id": "TID_CLANGAMES_TASK_WIN_STARS_VS_LEGENDLEAGUE"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 287,
-      "global_id": null,
-      "entity_name": "UseSuperBarbarians",
-      "text_id": "TID_CLANGAMES_TASK_USE_SUPER_BARBARIANS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_elite_barbarian",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_elite_barbarian",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 287,
-      "global_id": null,
-      "entity_name": "UseSuperBarbarians",
-      "text_id": "TID_CLANGAMES_TASK_USE_SUPER_BARBARIANS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 288,
-      "global_id": null,
-      "entity_name": "UseSuperBarbariansSmall",
-      "text_id": "TID_CLANGAMES_TASK_USE_SUPER_BARBARIANS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_elite_barbarian",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_elite_barbarian",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 288,
-      "global_id": null,
-      "entity_name": "UseSuperBarbariansSmall",
-      "text_id": "TID_CLANGAMES_TASK_USE_SUPER_BARBARIANS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 289,
-      "global_id": null,
-      "entity_name": "UseSneakyGoblins",
-      "text_id": "TID_CLANGAMES_TASK_USE_SNEAKY_GOBLINS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_elite_goblin",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_elite_goblin",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 289,
-      "global_id": null,
-      "entity_name": "UseSneakyGoblins",
-      "text_id": "TID_CLANGAMES_TASK_USE_SNEAKY_GOBLINS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 290,
-      "global_id": null,
-      "entity_name": "UseSneakyGoblinsSmall",
-      "text_id": "TID_CLANGAMES_TASK_USE_SNEAKY_GOBLINS"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_elite_goblin",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_elite_goblin",
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 290,
-      "global_id": null,
-      "entity_name": "UseSneakyGoblinsSmall",
-      "text_id": "TID_CLANGAMES_TASK_USE_SNEAKY_GOBLINS"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 291,
-      "global_id": null,
-      "entity_name": "UseSuperWallBreakers",
-      "text_id": "TID_CLANGAMES_TASK_USE_SUPER_WALL_BREAKERS"
     }
   ]
 }

@@ -4,6 +4,47 @@
   "references": [
     {
       "field": "SWF",
+      "value": "sc/buildings_cc.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-663a-f989-86e0-ba4ad719ffa1"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings_cc.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/capital_projectiles",
+      "source_file": "logic/capital_projectiles.csv",
+      "source_row_index": 32,
+      "global_id": null,
+      "entity_name": "RapidRocketProjectile",
+      "text_id": null
+    },
+    {
+      "field": "ExportName",
+      "value": "rapid_rocket_projectile_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings_cc.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-663a-f989-86e0-ba4ad719ffa1"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings_cc.sc"
+      ],
+      "export_name": "rapid_rocket_projectile_01",
+      "status": "matched",
+      "table": "logic/capital_projectiles",
+      "source_file": "logic/capital_projectiles.csv",
+      "source_row_index": 32,
+      "global_id": null,
+      "entity_name": "RapidRocketProjectile",
+      "text_id": null
+    },
+    {
+      "field": "SWF",
       "value": "sc/buildings.sc",
       "relation": "asset_file_or_container",
       "match_method": "exact_asset_filename_or_path",
@@ -9361,6 +9402,46 @@
       "text_id": "TID_CHARACTER_THROWER"
     },
     {
+      "field": "DeployEffect",
+      "value": "Troop_Thrower_Deploy",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_thrower_deploy.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_Thrower_Deploy.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 214,
+      "global_id": "4000132",
+      "entity_name": "Thrower",
+      "text_id": "TID_CHARACTER_THROWER"
+    },
+    {
+      "field": "DieEffect",
+      "value": "Troop_Thrower_Die",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_thrower_die.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_Thrower_Die.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 214,
+      "global_id": "4000132",
+      "entity_name": "Thrower",
+      "text_id": "TID_CHARACTER_THROWER"
+    },
+    {
       "field": "IconSWF",
       "value": "sc/ui.sc",
       "relation": "asset_file_or_container",
@@ -15265,6 +15346,26 @@
       "text_id": "TID_CHARACTER_FREE_KICKER"
     },
     {
+      "field": "DeployEffect",
+      "value": "Barbarian_Football_Deploy",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/barbarian_football_deploy.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Barbarian_Football_Deploy.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 974,
+      "global_id": "4000121",
+      "entity_name": "Barbarian Kicker",
+      "text_id": "TID_CHARACTER_FREE_KICKER"
+    },
+    {
       "field": "IconSWF",
       "value": "sc/ui.sc",
       "relation": "asset_file_or_container",
@@ -15336,6 +15437,26 @@
       ],
       "matched_asset_filenames": [
         "sc/info_football_giant.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 987,
+      "global_id": "4000122",
+      "entity_name": "Giant Thrower",
+      "text_id": "TID_CHARACTER_SIDE_THROWER"
+    },
+    {
+      "field": "DeployEffect",
+      "value": "Giant_Football_Deploy",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/giant_football_deploy.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Giant_Football_Deploy.ogg"
       ],
       "export_name": null,
       "status": "matched",
@@ -15716,6 +15837,46 @@
       "text_id": "TID_CHARACTER_SNAKE_BARREL"
     },
     {
+      "field": "DeployEffect",
+      "value": "Troop_SnakeBarrel_Deploy",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_snakebarrel_deploy.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_SnakeBarrel_Deploy.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1052,
+      "global_id": "4000142",
+      "entity_name": "Snake Barrel",
+      "text_id": "TID_CHARACTER_SNAKE_BARREL"
+    },
+    {
+      "field": "DieEffect",
+      "value": "Troop_SnakeBarrel_Destroy",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_snakebarrel_destroy.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_SnakeBarrel_Destroy.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1052,
+      "global_id": "4000142",
+      "entity_name": "Snake Barrel",
+      "text_id": "TID_CHARACTER_SNAKE_BARREL"
+    },
+    {
       "field": "BigPicture",
       "value": "unit_lny_snakes_big",
       "relation": "export_inside_asset_container",
@@ -15746,6 +15907,46 @@
       ],
       "matched_asset_filenames": [
         "sc/info_snake_barrel.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1065,
+      "global_id": "4000143",
+      "entity_name": "Snake",
+      "text_id": "TID_SNAKE"
+    },
+    {
+      "field": "AttackEffect",
+      "value": "Troop_BarrelSnake_Attack",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_barrelsnake_attack.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_BarrelSnake_Attack.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1065,
+      "global_id": "4000143",
+      "entity_name": "Snake",
+      "text_id": "TID_SNAKE"
+    },
+    {
+      "field": "DieEffect",
+      "value": "Troop_BarrelSnake_Die",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_barrelsnake_die.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_BarrelSnake_Die.ogg"
       ],
       "export_name": null,
       "status": "matched",
@@ -17520,6 +17721,46 @@
       "text_id": "TID_BARBKINGEQUIPSNAKE"
     },
     {
+      "field": "AttackEffect",
+      "value": "Troop_BarrelSnake_Attack",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_barrelsnake_attack.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_BarrelSnake_Attack.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1269,
+      "global_id": "4000144",
+      "entity_name": "BK Equipment Snake",
+      "text_id": "TID_BARBKINGEQUIPSNAKE"
+    },
+    {
+      "field": "DieEffect",
+      "value": "Troop_BarrelSnake_Die",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_barrelsnake_die.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_BarrelSnake_Die.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1269,
+      "global_id": "4000144",
+      "entity_name": "BK Equipment Snake",
+      "text_id": "TID_BARBKINGEQUIPSNAKE"
+    },
+    {
       "field": "IconSWF",
       "value": "sc/ui.sc",
       "relation": "asset_file_or_container",
@@ -17591,6 +17832,26 @@
       ],
       "matched_asset_filenames": [
         "sc/info_minion_bouncers.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1279,
+      "global_id": "4000146",
+      "entity_name": "MP Equipment Henchman",
+      "text_id": "TID_MINION_BODYGUARD"
+    },
+    {
+      "field": "DeployEffect2",
+      "value": "Troop_MinionBodyguard_Deploy",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/troop_minionbodyguard_deploy.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/Troop_MinionBodyguard_Deploy.ogg"
       ],
       "export_name": null,
       "status": "matched",
@@ -20306,273 +20567,6 @@
       "global_id": "4000105",
       "entity_name": "BB Enraged Bat",
       "text_id": "TID_BAT"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1487,
-      "global_id": "4000038",
-      "entity_name": "BB Drop Ship",
-      "text_id": "TID_BALLOON_CARRIER"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_skeletonBalloon",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_skeletonBalloon",
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1487,
-      "global_id": "4000038",
-      "entity_name": "BB Drop Ship",
-      "text_id": "TID_BALLOON_CARRIER"
-    },
-    {
-      "field": "BigPicture",
-      "value": "unit_skeletonCarrier_big",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/info_witch.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-fd46-7f65-7d3b-db0a208ba457"
-      ],
-      "matched_asset_filenames": [
-        "sc/info_witch.sc"
-      ],
-      "export_name": "unit_skeletonCarrier_big",
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1487,
-      "global_id": "4000038",
-      "entity_name": "BB Drop Ship",
-      "text_id": "TID_BALLOON_CARRIER"
-    },
-    {
-      "field": "BigPictureSWF",
-      "value": "sc/info_witch.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-fd46-7f65-7d3b-db0a208ba457"
-      ],
-      "matched_asset_filenames": [
-        "sc/info_witch.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1487,
-      "global_id": "4000038",
-      "entity_name": "BB Drop Ship",
-      "text_id": "TID_BALLOON_CARRIER"
-    },
-    {
-      "field": "BigPicture",
-      "value": "unit_skeletonwarrior_withCarrier_big",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/info_witch.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-fd46-7f65-7d3b-db0a208ba457"
-      ],
-      "matched_asset_filenames": [
-        "sc/info_witch.sc"
-      ],
-      "export_name": "unit_skeletonwarrior_withCarrier_big",
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1497,
-      "global_id": "4000040",
-      "entity_name": "BB Drop Ship Skeleton",
-      "text_id": "TID_SKELETON"
-    },
-    {
-      "field": "BigPictureSWF",
-      "value": "sc/info_witch.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-fd46-7f65-7d3b-db0a208ba457"
-      ],
-      "matched_asset_filenames": [
-        "sc/info_witch.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1497,
-      "global_id": "4000040",
-      "entity_name": "BB Drop Ship Skeleton",
-      "text_id": "TID_SKELETON"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1498,
-      "global_id": "4000036",
-      "entity_name": "BB Power PEKKA",
-      "text_id": "TID_SUPER_CHARGED_PEKKA"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_electric_pekka",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_electric_pekka",
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1498,
-      "global_id": "4000036",
-      "entity_name": "BB Power PEKKA",
-      "text_id": "TID_SUPER_CHARGED_PEKKA"
-    },
-    {
-      "field": "BigPicture",
-      "value": "unit_charged_pekka_big",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/info_super_charged_pekka.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-8605-e837-06f6-65c534f381d5"
-      ],
-      "matched_asset_filenames": [
-        "sc/info_super_charged_pekka.sc"
-      ],
-      "export_name": "unit_charged_pekka_big",
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1498,
-      "global_id": "4000036",
-      "entity_name": "BB Power PEKKA",
-      "text_id": "TID_SUPER_CHARGED_PEKKA"
-    },
-    {
-      "field": "BigPictureSWF",
-      "value": "sc/info_super_charged_pekka.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-8605-e837-06f6-65c534f381d5"
-      ],
-      "matched_asset_filenames": [
-        "sc/info_super_charged_pekka.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1498,
-      "global_id": "4000036",
-      "entity_name": "BB Power PEKKA",
-      "text_id": "TID_SUPER_CHARGED_PEKKA"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1506,
-      "global_id": "4000070",
-      "entity_name": "BB Hog Glider",
-      "text_id": "TID_HOG_GLIDER"
-    },
-    {
-      "field": "IconExportName",
-      "value": "icon_unit_hog_glider",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "icon_unit_hog_glider",
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1506,
-      "global_id": "4000070",
-      "entity_name": "BB Hog Glider",
-      "text_id": "TID_HOG_GLIDER"
-    },
-    {
-      "field": "BigPicture",
-      "value": "unit_hog_glider_big",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/info_hog_glider.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-48c6-769c-28f3-dec382857fa6"
-      ],
-      "matched_asset_filenames": [
-        "sc/info_hog_glider.sc"
-      ],
-      "export_name": "unit_hog_glider_big",
-      "status": "matched",
-      "table": "logic/characters",
-      "source_file": "logic/characters.csv",
-      "source_row_index": 1506,
-      "global_id": "4000070",
-      "entity_name": "BB Hog Glider",
-      "text_id": "TID_HOG_GLIDER"
     }
   ]
 }

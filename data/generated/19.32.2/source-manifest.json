@@ -50651,9 +50651,9 @@
     "apk_sha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
     "apk_bytes": 1077437731,
     "extracted_asset_file_count": 167,
-    "catalog_policy": "2D and 3D rows, fields, paths and SCINDEX references retained; raw model payloads remain in the source APK."
+    "catalog_policy": "2D and 3D rows, fields, paths and SCINDEX references retained; extracted 2D/3D binaries are stored in their versioned asset directories."
   },
-  "generated_at_utc": "2026-12-09T18:35:06.949Z",
+  "generated_at_utc": "2026-12-09T18:58:19.576Z",
   "decoder": {
     "package": "sc-compression",
     "version": "2.1.0"
@@ -50662,6 +50662,6 @@
     "excluded_3d_path_pattern": "(^|[\\/_.-])3d([\\/_.-]|$)|particle_effects_3d",
     "stripped_3d_field_pattern": "(?:^|[^a-z0-9])3d(?:$|[^a-z0-9])|geometry|normalmap|materialmap|emissionmap|particleeffect3d|abilityeffect3d",
     "stripped_3d_asset_value_pattern": "(?:^|[\\\\/])sc3d(?:[\\\\/]|$)|(?:^|[\\\\/])3d(?:[\\\\/]|$)|(?:^|[_/.-])3d(?:$|[_/.-])|_3d(?:_|\\.|$)|\\.(?:glb|gltf|fbx|obj)(?:$|[?#])",
-    "policy": "Full APK catalog: dedicated 3D tables, 3D-only fields, 3D paths and SCINDEX records are retained alongside 2D data. Raw model payloads remain in the source APK; this repository stores IDs, mappings and provenance."
+    "policy": "Full APK catalog: dedicated 3D tables, 3D-only fields, 3D paths and SCINDEX records are retained alongside 2D data. Extracted 2D/3D binaries are stored in their versioned asset directories; other APK entries remain available in the path inventory."
   }
 }

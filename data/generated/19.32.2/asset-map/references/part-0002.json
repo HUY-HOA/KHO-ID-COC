@@ -15203,6 +15203,26 @@
       "text_id": "TID_BUILDING_DEBRIS_TOWER"
     },
     {
+      "field": "AttackEffect",
+      "value": "Defence_RevengeTower_Attack",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/defence_revengetower_attack.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/defence_revengetower_attack.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/buildings",
+      "source_file": "logic/buildings.csv",
+      "source_row_index": 493,
+      "global_id": "1000086",
+      "entity_name": "Revenge Tower",
+      "text_id": "TID_BUILDING_DEBRIS_TOWER"
+    },
+    {
       "field": "ExportNameDamaged",
       "value": "destroyedBuilding_3s_base_rock",
       "relation": "export_inside_asset_container",
@@ -20912,27 +20932,6 @@
         "sc/buildings.sc"
       ],
       "export_name": "goldmine_lvl1",
-      "status": "matched",
-      "table": "logic/buildings",
-      "source_file": "logic/buildings.csv",
-      "source_row_index": 559,
-      "global_id": "1000037",
-      "entity_name": "BB Gold Mine",
-      "text_id": "TID_BUILDING_GOLD_MINE"
-    },
-    {
-      "field": "ExportNameConstruction",
-      "value": "goldmine_const",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
-      "export_name": "goldmine_const",
       "status": "matched",
       "table": "logic/buildings",
       "source_file": "logic/buildings.csv",

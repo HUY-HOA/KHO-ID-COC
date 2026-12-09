@@ -21699,6 +21699,66 @@
           "global_id": null,
           "entity_name": "Sneezy",
           "text_id": "TID_PET_SNEEZY"
+        },
+        {
+          "field": "DeployEffect",
+          "value": "Pet_Sneezy_Deploy",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/pet_sneezy_deploy.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Pet_Sneezy_Deploy.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/pets",
+          "source_file": "logic/pets.csv",
+          "source_row_index": 158,
+          "global_id": null,
+          "entity_name": "Sneezy",
+          "text_id": "TID_PET_SNEEZY"
+        },
+        {
+          "field": "HitEffect",
+          "value": "Pet_Sneezy_Attack_Hit",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/pet_sneezy_attack_hit.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Pet_Sneezy_Attack_Hit.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/pets",
+          "source_file": "logic/pets.csv",
+          "source_row_index": 158,
+          "global_id": null,
+          "entity_name": "Sneezy",
+          "text_id": "TID_PET_SNEEZY"
+        },
+        {
+          "field": "DieEffect",
+          "value": "Pet_Sneezy_Die",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/pet_sneezy_die.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Pet_Sneezy_Die.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/pets",
+          "source_file": "logic/pets.csv",
+          "source_row_index": 158,
+          "global_id": null,
+          "entity_name": "Sneezy",
+          "text_id": "TID_PET_SNEEZY"
         }
       ]
     },

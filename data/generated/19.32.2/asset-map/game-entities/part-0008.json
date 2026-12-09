@@ -3,6 +3,146 @@
   "record_count": 1000,
   "entities": [
     {
+      "entity_key": "logic/spells:26000070",
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "source_row_index": 130,
+      "global_id": "26000070",
+      "name": "Overgrowth",
+      "text_id": "TID_SPELL_OVERGROWTH",
+      "info_text_id": "TID_SPELL_OVERGROWTH_INFO",
+      "asset_references": []
+    },
+    {
+      "entity_key": "logic/spells:26000109",
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "source_row_index": 131,
+      "global_id": "26000109",
+      "name": "Ice Block",
+      "text_id": "TID_ICE_BLOCK_SPELL",
+      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
+      "asset_references": [
+        {
+          "field": "IconSWF",
+          "value": "sc/ui.sc",
+          "relation": "asset_file_or_container",
+          "match_method": "exact_asset_filename_or_path",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/spells",
+          "source_file": "logic/spells.csv",
+          "source_row_index": 131,
+          "global_id": "26000109",
+          "entity_name": "Ice Block",
+          "text_id": "TID_ICE_BLOCK_SPELL"
+        },
+        {
+          "field": "IconExportName",
+          "value": "icon_spell_ice_block",
+          "relation": "export_inside_asset_container",
+          "container_reference": "sc/ui.sc",
+          "match_method": "paired_container_path",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "icon_spell_ice_block",
+          "status": "matched",
+          "table": "logic/spells",
+          "source_file": "logic/spells.csv",
+          "source_row_index": 131,
+          "global_id": "26000109",
+          "entity_name": "Ice Block",
+          "text_id": "TID_ICE_BLOCK_SPELL"
+        },
+        {
+          "field": "BigPicture",
+          "value": "icon_spell_ice_block",
+          "relation": "export_inside_asset_container",
+          "container_reference": "sc/ui.sc",
+          "match_method": "paired_container_path",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "icon_spell_ice_block",
+          "status": "matched",
+          "table": "logic/spells",
+          "source_file": "logic/spells.csv",
+          "source_row_index": 131,
+          "global_id": "26000109",
+          "entity_name": "Ice Block",
+          "text_id": "TID_ICE_BLOCK_SPELL"
+        }
+      ]
+    },
+    {
+      "entity_key": "logic/spells:26000109",
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "source_row_index": 132,
+      "global_id": "26000109",
+      "name": "Ice Block",
+      "text_id": "TID_ICE_BLOCK_SPELL",
+      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
+      "asset_references": []
+    },
+    {
+      "entity_key": "logic/spells:26000109",
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "source_row_index": 133,
+      "global_id": "26000109",
+      "name": "Ice Block",
+      "text_id": "TID_ICE_BLOCK_SPELL",
+      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
+      "asset_references": []
+    },
+    {
+      "entity_key": "logic/spells:26000109",
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "source_row_index": 134,
+      "global_id": "26000109",
+      "name": "Ice Block",
+      "text_id": "TID_ICE_BLOCK_SPELL",
+      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
+      "asset_references": []
+    },
+    {
+      "entity_key": "logic/spells:26000109",
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "source_row_index": 135,
+      "global_id": "26000109",
+      "name": "Ice Block",
+      "text_id": "TID_ICE_BLOCK_SPELL",
+      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
+      "asset_references": []
+    },
+    {
+      "entity_key": "logic/spells:26000109",
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "source_row_index": 136,
+      "global_id": "26000109",
+      "name": "Ice Block",
+      "text_id": "TID_ICE_BLOCK_SPELL",
+      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
+      "asset_references": []
+    },
+    {
       "entity_key": "logic/spells:26000004",
       "table": "logic/spells",
       "source_file": "logic/spells.csv",
@@ -8858,7 +8998,28 @@
       "name": "Blizzard Axe Aura",
       "text_id": null,
       "info_text_id": null,
-      "asset_references": []
+      "asset_references": [
+        {
+          "field": "DeployEffect",
+          "value": "sfx_equ_bk_blizzardaxe_lp",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/sfx_equ_bk_blizzardaxe_lp.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/sfx_equ_bk_blizzardaxe_lp.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/spells",
+          "source_file": "logic/spells.csv",
+          "source_row_index": 821,
+          "global_id": "26000148",
+          "entity_name": "Blizzard Axe Aura",
+          "text_id": null
+        }
+      ]
     },
     {
       "entity_key": "logic/spells:26000148",
@@ -19784,377 +19945,6 @@
           "global_id": null,
           "entity_name": "GetBuilderBattleDestructionIntense",
           "text_id": "TID_CLANGAMES_TASK_GET_BUILDERBATTLEDESTRUCTION"
-        }
-      ]
-    },
-    {
-      "entity_key": "logic/tasks:118",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 118,
-      "global_id": null,
-      "name": "WinHomeBattlesIntense",
-      "text_id": "TID_CLANGAMES_TASK_WIN_HOMEBATTLES",
-      "info_text_id": "TID_CLANGAMES_TASK_INFO_WIN_HOMEBATTLES",
-      "asset_references": [
-        {
-          "field": "IconSWF",
-          "value": "sc/ui.sc",
-          "relation": "asset_file_or_container",
-          "match_method": "exact_asset_filename_or_path",
-          "asset_keys": [
-            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-          ],
-          "matched_asset_filenames": [
-            "sc/ui.sc"
-          ],
-          "export_name": null,
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 118,
-          "global_id": null,
-          "entity_name": "WinHomeBattlesIntense",
-          "text_id": "TID_CLANGAMES_TASK_WIN_HOMEBATTLES"
-        },
-        {
-          "field": "IconExportName",
-          "value": "Home_Win_Battles_Icon",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/ui.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-          ],
-          "matched_asset_filenames": [
-            "sc/ui.sc"
-          ],
-          "export_name": "Home_Win_Battles_Icon",
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 118,
-          "global_id": null,
-          "entity_name": "WinHomeBattlesIntense",
-          "text_id": "TID_CLANGAMES_TASK_WIN_HOMEBATTLES"
-        }
-      ]
-    },
-    {
-      "entity_key": "logic/tasks:119",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 119,
-      "global_id": null,
-      "name": "DestroyEagleArtilleryIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_EAGLEARTILLERY",
-      "info_text_id": "TID_CLANGAMES_TASK_INFO_DESTROY_EAGLEARTILLERY",
-      "asset_references": [
-        {
-          "field": "IconSWF",
-          "value": "sc/buildings.sc",
-          "relation": "asset_file_or_container",
-          "match_method": "exact_asset_filename_or_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": null,
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 119,
-          "global_id": null,
-          "entity_name": "DestroyEagleArtilleryIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_EAGLEARTILLERY"
-        },
-        {
-          "field": "IconExportName",
-          "value": "doom_cannon_lvl2",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/buildings.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": "doom_cannon_lvl2",
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 119,
-          "global_id": null,
-          "entity_name": "DestroyEagleArtilleryIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_EAGLEARTILLERY"
-        }
-      ]
-    },
-    {
-      "entity_key": "logic/tasks:120",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 120,
-      "global_id": null,
-      "name": "DestroyElixirPumpsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_ELIXIRPUMPS",
-      "info_text_id": "TID_CLANGAMES_TASK_INFO_DESTROY_ELIXIRPUMPS",
-      "asset_references": [
-        {
-          "field": "IconSWF",
-          "value": "sc/buildings.sc",
-          "relation": "asset_file_or_container",
-          "match_method": "exact_asset_filename_or_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": null,
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 120,
-          "global_id": null,
-          "entity_name": "DestroyElixirPumpsIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_ELIXIRPUMPS"
-        },
-        {
-          "field": "IconExportName",
-          "value": "elixir_pump_lvl6",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/buildings.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": "elixir_pump_lvl6",
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 120,
-          "global_id": null,
-          "entity_name": "DestroyElixirPumpsIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_ELIXIRPUMPS"
-        }
-      ]
-    },
-    {
-      "entity_key": "logic/tasks:121",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 121,
-      "global_id": null,
-      "name": "DestroyGoldMinesIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_GOLDMINES",
-      "info_text_id": "TID_CLANGAMES_TASK_INFO_DESTROY_GOLDMINES",
-      "asset_references": [
-        {
-          "field": "IconSWF",
-          "value": "sc/buildings.sc",
-          "relation": "asset_file_or_container",
-          "match_method": "exact_asset_filename_or_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": null,
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 121,
-          "global_id": null,
-          "entity_name": "DestroyGoldMinesIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_GOLDMINES"
-        },
-        {
-          "field": "IconExportName",
-          "value": "goldmine_lvl6",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/buildings.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": "goldmine_lvl6",
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 121,
-          "global_id": null,
-          "entity_name": "DestroyGoldMinesIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_GOLDMINES"
-        }
-      ]
-    },
-    {
-      "entity_key": "logic/tasks:122",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 122,
-      "global_id": null,
-      "name": "DestroyElixirStoragesIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_ELIXIRSTORAGES",
-      "info_text_id": "TID_CLANGAMES_TASK_INFO_DESTROY_ELIXIRSTORAGES",
-      "asset_references": [
-        {
-          "field": "IconSWF",
-          "value": "sc/buildings.sc",
-          "relation": "asset_file_or_container",
-          "match_method": "exact_asset_filename_or_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": null,
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 122,
-          "global_id": null,
-          "entity_name": "DestroyElixirStoragesIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_ELIXIRSTORAGES"
-        },
-        {
-          "field": "IconExportName",
-          "value": "elixir_storage_level6",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/buildings.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": "elixir_storage_level6",
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 122,
-          "global_id": null,
-          "entity_name": "DestroyElixirStoragesIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_ELIXIRSTORAGES"
-        }
-      ]
-    },
-    {
-      "entity_key": "logic/tasks:123",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 123,
-      "global_id": null,
-      "name": "DestroyGoldStoragesIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_GOLDSTORAGES",
-      "info_text_id": "TID_CLANGAMES_TASK_INFO_DESTROY_GOLDSTORAGES",
-      "asset_references": [
-        {
-          "field": "IconSWF",
-          "value": "sc/buildings.sc",
-          "relation": "asset_file_or_container",
-          "match_method": "exact_asset_filename_or_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": null,
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 123,
-          "global_id": null,
-          "entity_name": "DestroyGoldStoragesIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_GOLDSTORAGES"
-        },
-        {
-          "field": "IconExportName",
-          "value": "gold_storage_lvl6",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/buildings.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": "gold_storage_lvl6",
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 123,
-          "global_id": null,
-          "entity_name": "DestroyGoldStoragesIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_GOLDSTORAGES"
-        }
-      ]
-    },
-    {
-      "entity_key": "logic/tasks:124",
-      "table": "logic/tasks",
-      "source_file": "logic/tasks.csv",
-      "source_row_index": 124,
-      "global_id": null,
-      "name": "DestroyMortarsIntense",
-      "text_id": "TID_CLANGAMES_TASK_DESTROY_MORTARS",
-      "info_text_id": "TID_CLANGAMES_TASK_INFO_DESTROY_MORTARS",
-      "asset_references": [
-        {
-          "field": "IconSWF",
-          "value": "sc/buildings.sc",
-          "relation": "asset_file_or_container",
-          "match_method": "exact_asset_filename_or_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": null,
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 124,
-          "global_id": null,
-          "entity_name": "DestroyMortarsIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_MORTARS"
-        },
-        {
-          "field": "IconExportName",
-          "value": "mortar_lvl4",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/buildings.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-          ],
-          "matched_asset_filenames": [
-            "sc/buildings.sc"
-          ],
-          "export_name": "mortar_lvl4",
-          "status": "matched",
-          "table": "logic/tasks",
-          "source_file": "logic/tasks.csv",
-          "source_row_index": 124,
-          "global_id": null,
-          "entity_name": "DestroyMortarsIntense",
-          "text_id": "TID_CLANGAMES_TASK_DESTROY_MORTARS"
         }
       ]
     }

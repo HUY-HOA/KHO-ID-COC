@@ -4,16 +4,18 @@
   "source_apk_sha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
   "status": "generated_with_unresolved_references",
   "assets_scdb_meta_rows": 6515,
-  "asset_records": 7408,
-  "asset_records_present_in_apk": 2105,
-  "asset_records_stored_in_repository": 2105,
+  "asset_records": 9089,
+  "asset_records_present_in_apk": 3786,
+  "asset_records_stored_in_repository": 3786,
+  "apk_only_asset_records": 2574,
   "apk_only_visual_asset_records": 893,
+  "apk_only_media_asset_records": 1681,
   "unique_short_ids": 357,
   "unique_asset_uuids": 6515,
-  "game_entity_rows_indexed": 8889,
+  "game_entity_rows_indexed": 8896,
   "distinct_global_ids_with_entity_rows": 1826,
-  "game_asset_reference_count": 14123,
-  "game_asset_reference_matched_count": 13989,
+  "game_asset_reference_count": 14170,
+  "game_asset_reference_matched_count": 14036,
   "game_asset_reference_unresolved_count": 134,
   "chunks": {
     "assets": [
@@ -47,13 +49,29 @@
       },
       {
         "path": "assets/part-0008.json",
-        "record_count": 408
+        "record_count": 1000
+      },
+      {
+        "path": "assets/part-0009.json",
+        "record_count": 1000
+      },
+      {
+        "path": "assets/part-0010.json",
+        "record_count": 89
       }
     ],
     "apk_only_assets": [
       {
         "path": "apk-only-assets/part-0001.json",
-        "record_count": 893
+        "record_count": 1000
+      },
+      {
+        "path": "apk-only-assets/part-0002.json",
+        "record_count": 1000
+      },
+      {
+        "path": "apk-only-assets/part-0003.json",
+        "record_count": 574
       }
     ],
     "by_short_id": [
@@ -117,7 +135,15 @@
       },
       {
         "path": "by-path/part-0014.json",
-        "record_count": 923
+        "record_count": 1000
+      },
+      {
+        "path": "by-path/part-0015.json",
+        "record_count": 1000
+      },
+      {
+        "path": "by-path/part-0016.json",
+        "record_count": 604
       }
     ],
     "by_uuid": [
@@ -185,7 +211,7 @@
       },
       {
         "path": "game-entities/part-0009.json",
-        "record_count": 889
+        "record_count": 896
       }
     ],
     "by_global_id": [
@@ -257,7 +283,7 @@
       },
       {
         "path": "references/part-0015.json",
-        "record_count": 123
+        "record_count": 170
       }
     ]
   },
@@ -267,6 +293,6 @@
     "All assets.scdb metadata entries whose exact assetFilename exists as a standalone file in the APK are extracted into 2D-assets, 3D-assets or registry-assets; availability is not fabricated.",
     "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
     "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
-    "The map indexes the decoded logic tables and assets.scdb metadata present in this APK-derived package."
+    "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package."
   ]
 }

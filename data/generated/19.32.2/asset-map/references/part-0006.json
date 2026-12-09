@@ -3,6 +3,273 @@
   "record_count": 1000,
   "references": [
     {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1487,
+      "global_id": "4000038",
+      "entity_name": "BB Drop Ship",
+      "text_id": "TID_BALLOON_CARRIER"
+    },
+    {
+      "field": "IconExportName",
+      "value": "icon_unit_skeletonBalloon",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "icon_unit_skeletonBalloon",
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1487,
+      "global_id": "4000038",
+      "entity_name": "BB Drop Ship",
+      "text_id": "TID_BALLOON_CARRIER"
+    },
+    {
+      "field": "BigPicture",
+      "value": "unit_skeletonCarrier_big",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/info_witch.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-fd46-7f65-7d3b-db0a208ba457"
+      ],
+      "matched_asset_filenames": [
+        "sc/info_witch.sc"
+      ],
+      "export_name": "unit_skeletonCarrier_big",
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1487,
+      "global_id": "4000038",
+      "entity_name": "BB Drop Ship",
+      "text_id": "TID_BALLOON_CARRIER"
+    },
+    {
+      "field": "BigPictureSWF",
+      "value": "sc/info_witch.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-fd46-7f65-7d3b-db0a208ba457"
+      ],
+      "matched_asset_filenames": [
+        "sc/info_witch.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1487,
+      "global_id": "4000038",
+      "entity_name": "BB Drop Ship",
+      "text_id": "TID_BALLOON_CARRIER"
+    },
+    {
+      "field": "BigPicture",
+      "value": "unit_skeletonwarrior_withCarrier_big",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/info_witch.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-fd46-7f65-7d3b-db0a208ba457"
+      ],
+      "matched_asset_filenames": [
+        "sc/info_witch.sc"
+      ],
+      "export_name": "unit_skeletonwarrior_withCarrier_big",
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1497,
+      "global_id": "4000040",
+      "entity_name": "BB Drop Ship Skeleton",
+      "text_id": "TID_SKELETON"
+    },
+    {
+      "field": "BigPictureSWF",
+      "value": "sc/info_witch.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-fd46-7f65-7d3b-db0a208ba457"
+      ],
+      "matched_asset_filenames": [
+        "sc/info_witch.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1497,
+      "global_id": "4000040",
+      "entity_name": "BB Drop Ship Skeleton",
+      "text_id": "TID_SKELETON"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1498,
+      "global_id": "4000036",
+      "entity_name": "BB Power PEKKA",
+      "text_id": "TID_SUPER_CHARGED_PEKKA"
+    },
+    {
+      "field": "IconExportName",
+      "value": "icon_unit_electric_pekka",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "icon_unit_electric_pekka",
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1498,
+      "global_id": "4000036",
+      "entity_name": "BB Power PEKKA",
+      "text_id": "TID_SUPER_CHARGED_PEKKA"
+    },
+    {
+      "field": "BigPicture",
+      "value": "unit_charged_pekka_big",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/info_super_charged_pekka.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-8605-e837-06f6-65c534f381d5"
+      ],
+      "matched_asset_filenames": [
+        "sc/info_super_charged_pekka.sc"
+      ],
+      "export_name": "unit_charged_pekka_big",
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1498,
+      "global_id": "4000036",
+      "entity_name": "BB Power PEKKA",
+      "text_id": "TID_SUPER_CHARGED_PEKKA"
+    },
+    {
+      "field": "BigPictureSWF",
+      "value": "sc/info_super_charged_pekka.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-8605-e837-06f6-65c534f381d5"
+      ],
+      "matched_asset_filenames": [
+        "sc/info_super_charged_pekka.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1498,
+      "global_id": "4000036",
+      "entity_name": "BB Power PEKKA",
+      "text_id": "TID_SUPER_CHARGED_PEKKA"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1506,
+      "global_id": "4000070",
+      "entity_name": "BB Hog Glider",
+      "text_id": "TID_HOG_GLIDER"
+    },
+    {
+      "field": "IconExportName",
+      "value": "icon_unit_hog_glider",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "icon_unit_hog_glider",
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1506,
+      "global_id": "4000070",
+      "entity_name": "BB Hog Glider",
+      "text_id": "TID_HOG_GLIDER"
+    },
+    {
+      "field": "BigPicture",
+      "value": "unit_hog_glider_big",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/info_hog_glider.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-48c6-769c-28f3-dec382857fa6"
+      ],
+      "matched_asset_filenames": [
+        "sc/info_hog_glider.sc"
+      ],
+      "export_name": "unit_hog_glider_big",
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1506,
+      "global_id": "4000070",
+      "entity_name": "BB Hog Glider",
+      "text_id": "TID_HOG_GLIDER"
+    },
+    {
       "field": "BigPictureSWF",
       "value": "sc/info_hog_glider.sc",
       "relation": "asset_file_or_container",
@@ -2196,6 +2463,26 @@
       "text_id": "TID_CHARACTER_CHRISTMAS_YETI"
     },
     {
+      "field": "DeployEffect",
+      "value": "sfx_tro_yetisnow_deploy",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_tro_yetisnow_deploy.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_tro_yetisnow_deploy.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1726,
+      "global_id": "4000208",
+      "entity_name": "Christmas Yeti",
+      "text_id": "TID_CHARACTER_CHRISTMAS_YETI"
+    },
+    {
       "field": "BigPicture",
       "value": "unit_christmas_yetimite_big",
       "relation": "export_inside_asset_container",
@@ -2226,6 +2513,26 @@
       ],
       "matched_asset_filenames": [
         "sc/info_christmas_yeti.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "source_row_index": 1745,
+      "global_id": "4000209",
+      "entity_name": "ChristmasYetiMite",
+      "text_id": "TID_CHARACTER_CHRISTMAS_YETI_MITE"
+    },
+    {
+      "field": "HitEffect",
+      "value": "sfx_tro_yetimitesnow_hit",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_tro_yetimitesnow_hit.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_tro_yetimitesnow_hit.ogg"
       ],
       "export_name": null,
       "status": "matched",
@@ -12264,6 +12571,26 @@
       "text_id": "TID_EMOTE_BARBARIAN_THUMBSUP"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_barbarian_cheer",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_barbarian_cheer.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_barbarian_cheer.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 3,
+      "global_id": "126000000",
+      "entity_name": "BarbarianThumbsUp",
+      "text_id": "TID_EMOTE_BARBARIAN_THUMBSUP"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -12337,6 +12664,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "barbarian_angry_icon",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 4,
+      "global_id": "126000001",
+      "entity_name": "BarbarianAngry",
+      "text_id": "TID_EMOTE_BARBARIAN_ANGRY"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_barbarian_angry",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_barbarian_angry.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_barbarian_angry.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -12428,6 +12775,26 @@
       "text_id": "TID_EMOTE_BARBARIAN_SAD"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_barbarian_cry",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_barbarian_cry.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_barbarian_cry.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 5,
+      "global_id": "126000002",
+      "entity_name": "BarbarianSad",
+      "text_id": "TID_EMOTE_BARBARIAN_SAD"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -12501,6 +12868,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "barbarian_laugh_icon",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 6,
+      "global_id": "126000003",
+      "entity_name": "BarbarianLaugh",
+      "text_id": "TID_EMOTE_BARBARIAN_LAUGH"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_barbarian_laugh",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_barbarian_laugh.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_barbarian_laugh.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -12592,6 +12979,26 @@
       "text_id": "TID_EMOTE_BARBARIAN_CONFUSED"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_barbarian_shrug",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_barbarian_shrug.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_barbarian_shrug.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 7,
+      "global_id": "126000004",
+      "entity_name": "BarbarianConfused",
+      "text_id": "TID_EMOTE_BARBARIAN_CONFUSED"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -12665,6 +13072,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "witch_emoji_01",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 8,
+      "global_id": "126000020",
+      "entity_name": "SkeletonLeague",
+      "text_id": "TID_EMOTE_SKELETON_LEAGUE"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_skeleton_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_skeleton_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_skeleton_default.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -12756,6 +13183,26 @@
       "text_id": "TID_EMOTE_BARBARIAN_LEAGUE"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_barbarian_yes",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_barbarian_yes.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_barbarian_yes.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 9,
+      "global_id": "126000021",
+      "entity_name": "BarbarianLeague",
+      "text_id": "TID_EMOTE_BARBARIAN_LEAGUE"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -12829,6 +13276,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "witch_emoji_03",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 10,
+      "global_id": "126000022",
+      "entity_name": "ArcherLeague",
+      "text_id": "TID_EMOTE_ARCHER_LEAGUE"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_archer_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_archer_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_archer_default.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -12920,6 +13387,26 @@
       "text_id": "TID_EMOTE_WIZARD_LEAGUE"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_wizard_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_wizard_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_wizard_default.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 11,
+      "global_id": "126000023",
+      "entity_name": "WizardLeague",
+      "text_id": "TID_EMOTE_WIZARD_LEAGUE"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -12993,6 +13480,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "witch_emoji_05",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 12,
+      "global_id": "126000024",
+      "entity_name": "BKRankedBonus",
+      "text_id": "TID_EMOTE_RANKED1_BONUS"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_barbarianking_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_barbarianking_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_barbarianking_default.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -13084,6 +13591,26 @@
       "text_id": "TID_EMOTE_VALKYRIE_LEAGUE"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_valkerie_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_valkerie_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_valkerie_default.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 13,
+      "global_id": "126000025",
+      "entity_name": "ValkyrieLeague",
+      "text_id": "TID_EMOTE_VALKYRIE_LEAGUE"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -13157,6 +13684,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "archer_emoji_02",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 14,
+      "global_id": "126000026",
+      "entity_name": "WitchLeague",
+      "text_id": "TID_EMOTE_WITCH_LEAGUE"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_witch_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_witch_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_witch_default.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -13248,6 +13795,26 @@
       "text_id": "TID_EMOTE_GOLEM_LEAGUE"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_golem_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_golem_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_golem_default.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 15,
+      "global_id": "126000027",
+      "entity_name": "GolemLeague",
+      "text_id": "TID_EMOTE_GOLEM_LEAGUE"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -13321,6 +13888,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "archer_emoji_04",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 16,
+      "global_id": "126000028",
+      "entity_name": "P.E.K.K.ALeague",
+      "text_id": "TID_EMOTE_PEKKA_LEAGUE"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_pekka_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_pekka_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_pekka_default.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -13412,6 +13999,26 @@
       "text_id": "TID_EMOTE_RANKED2_BONUS"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_archerqueen_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_archerqueen_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_archerqueen_default.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 17,
+      "global_id": "126000029",
+      "entity_name": "AQRankedBonus",
+      "text_id": "TID_EMOTE_RANKED2_BONUS"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -13485,6 +14092,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "archer_emoji_01",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 18,
+      "global_id": "126000005",
+      "entity_name": "TitanLeague",
+      "text_id": "TID_EMOTE_TITAN_LEAGUE"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_titan_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_titan_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_titan_default.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -13576,6 +14203,26 @@
       "text_id": "TID_EMOTE_DRAGON_LEAGUE"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_dragon_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_dragon_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_dragon_default.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 19,
+      "global_id": "126000006",
+      "entity_name": "DragonLeague",
+      "text_id": "TID_EMOTE_DRAGON_LEAGUE"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -13649,6 +14296,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "archer_emoji_03",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 20,
+      "global_id": "126000007",
+      "entity_name": "ElectroDragonLeague",
+      "text_id": "TID_EMOTE_ELECTRODRAGON_LEAGUE"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_electrodragon_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_electrodragon_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_electrodragon_default.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -13740,6 +14407,26 @@
       "text_id": "TID_EMOTE_SUPERDRAGON_LEAGUE"
     },
     {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_legenddragon_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_legenddragon_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_legenddragon_default.ogg"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 21,
+      "global_id": "126000008",
+      "entity_name": "SuperDragonLeague",
+      "text_id": "TID_EMOTE_SUPERDRAGON_LEAGUE"
+    },
+    {
       "field": "SWF",
       "value": "sc/emotes.sc",
       "relation": "asset_file_or_container",
@@ -13813,6 +14500,26 @@
         "sc/emotes.sc"
       ],
       "export_name": "archer_emoji_05",
+      "status": "matched",
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 22,
+      "global_id": "126000009",
+      "entity_name": "DDRankedBonus",
+      "text_id": "TID_EMOTE_RANKED3_BONUS"
+    },
+    {
+      "field": "SoundEffect",
+      "value": "sfx_ui_emote_dragonduke_default",
+      "relation": "asset_reference",
+      "match_method": "exact_basename",
+      "asset_keys": [
+        "apk-path:sfx/sfx_ui_emote_dragonduke_default.ogg"
+      ],
+      "matched_asset_filenames": [
+        "sfx/sfx_ui_emote_dragonduke_default.ogg"
+      ],
+      "export_name": null,
       "status": "matched",
       "table": "logic/emotes",
       "source_file": "logic/emotes.csv",
@@ -19723,723 +20430,6 @@
       "global_id": null,
       "entity_name": "Clay1",
       "text_id": "TID_LEAGUE_CLAY1"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 13,
-      "global_id": null,
-      "entity_name": "Stone5",
-      "text_id": "TID_LEAGUE_STONE5"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_stone5",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_stone5",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 13,
-      "global_id": null,
-      "entity_name": "Stone5",
-      "text_id": "TID_LEAGUE_STONE5"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 14,
-      "global_id": null,
-      "entity_name": "Stone4",
-      "text_id": "TID_LEAGUE_STONE4"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_stone4",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_stone4",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 14,
-      "global_id": null,
-      "entity_name": "Stone4",
-      "text_id": "TID_LEAGUE_STONE4"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 15,
-      "global_id": null,
-      "entity_name": "Stone3",
-      "text_id": "TID_LEAGUE_STONE3"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_stone3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_stone3",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 15,
-      "global_id": null,
-      "entity_name": "Stone3",
-      "text_id": "TID_LEAGUE_STONE3"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 16,
-      "global_id": null,
-      "entity_name": "Stone2",
-      "text_id": "TID_LEAGUE_STONE2"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_stone2",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_stone2",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 16,
-      "global_id": null,
-      "entity_name": "Stone2",
-      "text_id": "TID_LEAGUE_STONE2"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 17,
-      "global_id": null,
-      "entity_name": "Stone1",
-      "text_id": "TID_LEAGUE_STONE1"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_stone1",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_stone1",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 17,
-      "global_id": null,
-      "entity_name": "Stone1",
-      "text_id": "TID_LEAGUE_STONE1"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 18,
-      "global_id": null,
-      "entity_name": "Copper5",
-      "text_id": "TID_LEAGUE_COPPER5"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_copper5",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_copper5",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 18,
-      "global_id": null,
-      "entity_name": "Copper5",
-      "text_id": "TID_LEAGUE_COPPER5"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 19,
-      "global_id": null,
-      "entity_name": "Copper4",
-      "text_id": "TID_LEAGUE_COPPER4"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_copper4",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_copper4",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 19,
-      "global_id": null,
-      "entity_name": "Copper4",
-      "text_id": "TID_LEAGUE_COPPER4"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 20,
-      "global_id": null,
-      "entity_name": "Copper3",
-      "text_id": "TID_LEAGUE_COPPER3"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_copper3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_copper3",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 20,
-      "global_id": null,
-      "entity_name": "Copper3",
-      "text_id": "TID_LEAGUE_COPPER3"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 21,
-      "global_id": null,
-      "entity_name": "Copper2",
-      "text_id": "TID_LEAGUE_COPPER2"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_copper2",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_copper2",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 21,
-      "global_id": null,
-      "entity_name": "Copper2",
-      "text_id": "TID_LEAGUE_COPPER2"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 22,
-      "global_id": null,
-      "entity_name": "Copper1",
-      "text_id": "TID_LEAGUE_COPPER1"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_copper1",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_copper1",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 22,
-      "global_id": null,
-      "entity_name": "Copper1",
-      "text_id": "TID_LEAGUE_COPPER1"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 23,
-      "global_id": null,
-      "entity_name": "Brass3",
-      "text_id": "TID_LEAGUE_BRASS3"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_brass3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_brass3",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 23,
-      "global_id": null,
-      "entity_name": "Brass3",
-      "text_id": "TID_LEAGUE_BRASS3"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 24,
-      "global_id": null,
-      "entity_name": "Brass2",
-      "text_id": "TID_LEAGUE_BRASS2"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_brass2",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_brass2",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 24,
-      "global_id": null,
-      "entity_name": "Brass2",
-      "text_id": "TID_LEAGUE_BRASS2"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 25,
-      "global_id": null,
-      "entity_name": "Brass1",
-      "text_id": "TID_LEAGUE_BRASS1"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_brass1",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_brass1",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 25,
-      "global_id": null,
-      "entity_name": "Brass1",
-      "text_id": "TID_LEAGUE_BRASS1"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 26,
-      "global_id": null,
-      "entity_name": "Iron3",
-      "text_id": "TID_LEAGUE_IRON3"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_iron3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_iron3",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 26,
-      "global_id": null,
-      "entity_name": "Iron3",
-      "text_id": "TID_LEAGUE_IRON3"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 27,
-      "global_id": null,
-      "entity_name": "Iron2",
-      "text_id": "TID_LEAGUE_IRON2"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_iron2",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_iron2",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 27,
-      "global_id": null,
-      "entity_name": "Iron2",
-      "text_id": "TID_LEAGUE_IRON2"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 28,
-      "global_id": null,
-      "entity_name": "Iron1",
-      "text_id": "TID_LEAGUE_IRON1"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_iron1",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_iron1",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 28,
-      "global_id": null,
-      "entity_name": "Iron1",
-      "text_id": "TID_LEAGUE_IRON1"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 29,
-      "global_id": null,
-      "entity_name": "Steel3",
-      "text_id": "TID_LEAGUE_STEEL3"
-    },
-    {
-      "field": "IconExportName",
-      "value": "bb2_icon_league_steel3",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/ui.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": "bb2_icon_league_steel3",
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 29,
-      "global_id": null,
-      "entity_name": "Steel3",
-      "text_id": "TID_LEAGUE_STEEL3"
-    },
-    {
-      "field": "IconSWF",
-      "value": "sc/ui.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/leagues2",
-      "source_file": "logic/leagues2.csv",
-      "source_row_index": 30,
-      "global_id": null,
-      "entity_name": "Steel2",
-      "text_id": "TID_LEAGUE_STEEL2"
     }
   ]
 }

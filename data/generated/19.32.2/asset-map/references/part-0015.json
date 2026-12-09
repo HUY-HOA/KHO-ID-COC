@@ -1,7 +1,989 @@
 {
   "first_record_index": 14000,
-  "record_count": 123,
+  "record_count": 170,
   "references": [
+    {
+      "field": "MapBottomExportName",
+      "value": "map_wl_bottom_t3_nt",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_bottom_t3_nt",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 11,
+      "global_id": null,
+      "entity_name": "Gold2",
+      "text_id": "TID_LEAGUE_GOLD2"
+    },
+    {
+      "field": "MapEnvDecoLayerExportName",
+      "value": "map_wl_env_t3_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_env_t3_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 11,
+      "global_id": null,
+      "entity_name": "Gold2",
+      "text_id": "TID_LEAGUE_GOLD2"
+    },
+    {
+      "field": "MapDecoLayerExportName",
+      "value": "map_wl_deco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_deco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 11,
+      "global_id": null,
+      "entity_name": "Gold2",
+      "text_id": "TID_LEAGUE_GOLD2"
+    },
+    {
+      "field": "MapWarDecoLayerExportName",
+      "value": "map_wl_wardeco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_wardeco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 11,
+      "global_id": null,
+      "entity_name": "Gold2",
+      "text_id": "TID_LEAGUE_GOLD2"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "IconExportName",
+      "value": "WL_Gold_Badge",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Gold_Badge",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "SmallIconExportName",
+      "value": "WL_Gold_Badge_small",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Gold_Badge_small",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "MapTopExportName",
+      "value": "map_wl_top_t3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_top_t3",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "MapMidExportName",
+      "value": "map_wl_mid_t3",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_mid_t3",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "MapBottomExportName",
+      "value": "map_wl_bottom_t3_nt",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_bottom_t3_nt",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "MapEnvDecoLayerExportName",
+      "value": "map_wl_env_t3_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_env_t3_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "MapDecoLayerExportName",
+      "value": "map_wl_deco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_deco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "MapWarDecoLayerExportName",
+      "value": "map_wl_wardeco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_wardeco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 12,
+      "global_id": null,
+      "entity_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "IconExportName",
+      "value": "WL_Crystal_Badge",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Crystal_Badge",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "SmallIconExportName",
+      "value": "WL_Crystal_Badge_small",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Crystal_Badge_small",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "MapTopExportName",
+      "value": "map_wl_top_t3_nt",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_top_t3_nt",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "MapMidExportName",
+      "value": "map_wl_mid_t4",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_mid_t4",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "MapBottomExportName",
+      "value": "map_wl_bottom_t4",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_bottom_t4",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "MapEnvDecoLayerExportName",
+      "value": "map_wl_env_t4_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_env_t4_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "MapDecoLayerExportName",
+      "value": "map_wl_deco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_deco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "MapWarDecoLayerExportName",
+      "value": "map_wl_wardeco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_wardeco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 13,
+      "global_id": null,
+      "entity_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "IconExportName",
+      "value": "WL_Crystal_Badge",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Crystal_Badge",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "SmallIconExportName",
+      "value": "WL_Crystal_Badge_small",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Crystal_Badge_small",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "MapTopExportName",
+      "value": "map_wl_top_t3_nt",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_top_t3_nt",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "MapMidExportName",
+      "value": "map_wl_mid_t4",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_mid_t4",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "MapBottomExportName",
+      "value": "map_wl_bottom_t4_nt",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_bottom_t4_nt",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "MapEnvDecoLayerExportName",
+      "value": "map_wl_env_t4_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_env_t4_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "MapDecoLayerExportName",
+      "value": "map_wl_deco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_deco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "MapWarDecoLayerExportName",
+      "value": "map_wl_wardeco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_wardeco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 14,
+      "global_id": null,
+      "entity_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "IconExportName",
+      "value": "WL_Crystal_Badge",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Crystal_Badge",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "SmallIconExportName",
+      "value": "WL_Crystal_Badge_small",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Crystal_Badge_small",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "MapTopExportName",
+      "value": "map_wl_top_t4",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_top_t4",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "MapMidExportName",
+      "value": "map_wl_mid_t4",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_mid_t4",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "MapBottomExportName",
+      "value": "map_wl_bottom_t4_nt",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_bottom_t4_nt",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "MapEnvDecoLayerExportName",
+      "value": "map_wl_env_t4_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_env_t4_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "MapDecoLayerExportName",
+      "value": "map_wl_deco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_deco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "MapWarDecoLayerExportName",
+      "value": "map_wl_wardeco_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_wardeco_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 15,
+      "global_id": null,
+      "entity_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1"
+    },
+    {
+      "field": "IconSWF",
+      "value": "sc/ui.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 16,
+      "global_id": null,
+      "entity_name": "Master3",
+      "text_id": "TID_LEAGUE_MASTER3"
+    },
+    {
+      "field": "IconExportName",
+      "value": "WL_Master_Badge",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Master_Badge",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 16,
+      "global_id": null,
+      "entity_name": "Master3",
+      "text_id": "TID_LEAGUE_MASTER3"
+    },
+    {
+      "field": "SmallIconExportName",
+      "value": "WL_Master_Badge_small",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "WL_Master_Badge_small",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 16,
+      "global_id": null,
+      "entity_name": "Master3",
+      "text_id": "TID_LEAGUE_MASTER3"
+    },
+    {
+      "field": "MapTopExportName",
+      "value": "map_wl_top_t4_nt",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_top_t4_nt",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 16,
+      "global_id": null,
+      "entity_name": "Master3",
+      "text_id": "TID_LEAGUE_MASTER3"
+    },
+    {
+      "field": "MapMidExportName",
+      "value": "map_wl_mid_t5",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_mid_t5",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 16,
+      "global_id": null,
+      "entity_name": "Master3",
+      "text_id": "TID_LEAGUE_MASTER3"
+    },
+    {
+      "field": "MapBottomExportName",
+      "value": "map_wl_bottom_t5",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_bottom_t5",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 16,
+      "global_id": null,
+      "entity_name": "Master3",
+      "text_id": "TID_LEAGUE_MASTER3"
+    },
+    {
+      "field": "MapEnvDecoLayerExportName",
+      "value": "map_wl_env_t5_01",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/ui.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      ],
+      "matched_asset_filenames": [
+        "sc/ui.sc"
+      ],
+      "export_name": "map_wl_env_t5_01",
+      "status": "matched",
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "source_row_index": 16,
+      "global_id": null,
+      "entity_name": "Master3",
+      "text_id": "TID_LEAGUE_MASTER3"
+    },
     {
       "field": "MapDecoLayerExportName",
       "value": "map_wl_deco_01",

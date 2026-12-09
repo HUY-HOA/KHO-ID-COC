@@ -10473,7 +10473,28 @@
           "name": "Blizzard Axe Aura",
           "text_id": null,
           "info_text_id": null,
-          "asset_references": []
+          "asset_references": [
+            {
+              "field": "DeployEffect",
+              "value": "sfx_equ_bk_blizzardaxe_lp",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_equ_bk_blizzardaxe_lp.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_equ_bk_blizzardaxe_lp.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/spells",
+              "source_file": "logic/spells.csv",
+              "source_row_index": 821,
+              "global_id": "26000148",
+              "entity_name": "Blizzard Axe Aura",
+              "text_id": null
+            }
+          ]
         },
         {
           "entity_key": "logic/spells:26000148",
@@ -31319,6 +31340,26 @@
               "global_id": "52000342",
               "entity_name": "DragonDukeDefault",
               "text_id": "TID_DRAGON_DUKE"
+            },
+            {
+              "field": "DeployEffect",
+              "value": "DragonDuke_Default_Deploy",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/dragonduke_default_deploy.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/dragonduke_default_deploy.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/skins",
+              "source_file": "logic/skins.csv",
+              "source_row_index": 357,
+              "global_id": "52000342",
+              "entity_name": "DragonDukeDefault",
+              "text_id": "TID_DRAGON_DUKE"
             }
           ]
         }
@@ -41981,6 +42022,26 @@
               "global_id": "126000000",
               "entity_name": "BarbarianThumbsUp",
               "text_id": "TID_EMOTE_BARBARIAN_THUMBSUP"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_barbarian_cheer",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_barbarian_cheer.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_barbarian_cheer.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 3,
+              "global_id": "126000000",
+              "entity_name": "BarbarianThumbsUp",
+              "text_id": "TID_EMOTE_BARBARIAN_THUMBSUP"
             }
           ]
         }
@@ -42073,6 +42134,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "barbarian_angry_icon",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 4,
+              "global_id": "126000001",
+              "entity_name": "BarbarianAngry",
+              "text_id": "TID_EMOTE_BARBARIAN_ANGRY"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_barbarian_angry",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_barbarian_angry.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_barbarian_angry.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -42179,6 +42260,26 @@
               "global_id": "126000002",
               "entity_name": "BarbarianSad",
               "text_id": "TID_EMOTE_BARBARIAN_SAD"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_barbarian_cry",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_barbarian_cry.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_barbarian_cry.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 5,
+              "global_id": "126000002",
+              "entity_name": "BarbarianSad",
+              "text_id": "TID_EMOTE_BARBARIAN_SAD"
             }
           ]
         }
@@ -42271,6 +42372,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "barbarian_laugh_icon",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 6,
+              "global_id": "126000003",
+              "entity_name": "BarbarianLaugh",
+              "text_id": "TID_EMOTE_BARBARIAN_LAUGH"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_barbarian_laugh",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_barbarian_laugh.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_barbarian_laugh.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -42377,6 +42498,26 @@
               "global_id": "126000004",
               "entity_name": "BarbarianConfused",
               "text_id": "TID_EMOTE_BARBARIAN_CONFUSED"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_barbarian_shrug",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_barbarian_shrug.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_barbarian_shrug.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 7,
+              "global_id": "126000004",
+              "entity_name": "BarbarianConfused",
+              "text_id": "TID_EMOTE_BARBARIAN_CONFUSED"
             }
           ]
         }
@@ -42469,6 +42610,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "archer_emoji_01",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 18,
+              "global_id": "126000005",
+              "entity_name": "TitanLeague",
+              "text_id": "TID_EMOTE_TITAN_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_titan_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_titan_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_titan_default.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -42575,6 +42736,26 @@
               "global_id": "126000006",
               "entity_name": "DragonLeague",
               "text_id": "TID_EMOTE_DRAGON_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_dragon_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_dragon_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_dragon_default.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 19,
+              "global_id": "126000006",
+              "entity_name": "DragonLeague",
+              "text_id": "TID_EMOTE_DRAGON_LEAGUE"
             }
           ]
         }
@@ -42667,6 +42848,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "archer_emoji_03",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 20,
+              "global_id": "126000007",
+              "entity_name": "ElectroDragonLeague",
+              "text_id": "TID_EMOTE_ELECTRODRAGON_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_electrodragon_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_electrodragon_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_electrodragon_default.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -42773,6 +42974,26 @@
               "global_id": "126000008",
               "entity_name": "SuperDragonLeague",
               "text_id": "TID_EMOTE_SUPERDRAGON_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_legenddragon_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_legenddragon_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_legenddragon_default.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 21,
+              "global_id": "126000008",
+              "entity_name": "SuperDragonLeague",
+              "text_id": "TID_EMOTE_SUPERDRAGON_LEAGUE"
             }
           ]
         }
@@ -42865,6 +43086,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "archer_emoji_05",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 22,
+              "global_id": "126000009",
+              "entity_name": "DDRankedBonus",
+              "text_id": "TID_EMOTE_RANKED3_BONUS"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_dragonduke_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_dragonduke_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_dragonduke_default.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -42971,6 +43212,26 @@
               "global_id": "126000020",
               "entity_name": "SkeletonLeague",
               "text_id": "TID_EMOTE_SKELETON_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_skeleton_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_skeleton_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_skeleton_default.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 8,
+              "global_id": "126000020",
+              "entity_name": "SkeletonLeague",
+              "text_id": "TID_EMOTE_SKELETON_LEAGUE"
             }
           ]
         }
@@ -43063,6 +43324,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "witch_emoji_02",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 9,
+              "global_id": "126000021",
+              "entity_name": "BarbarianLeague",
+              "text_id": "TID_EMOTE_BARBARIAN_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_barbarian_yes",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_barbarian_yes.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_barbarian_yes.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -43169,6 +43450,26 @@
               "global_id": "126000022",
               "entity_name": "ArcherLeague",
               "text_id": "TID_EMOTE_ARCHER_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_archer_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_archer_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_archer_default.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 10,
+              "global_id": "126000022",
+              "entity_name": "ArcherLeague",
+              "text_id": "TID_EMOTE_ARCHER_LEAGUE"
             }
           ]
         }
@@ -43261,6 +43562,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "witch_emoji_04",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 11,
+              "global_id": "126000023",
+              "entity_name": "WizardLeague",
+              "text_id": "TID_EMOTE_WIZARD_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_wizard_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_wizard_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_wizard_default.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -43367,6 +43688,26 @@
               "global_id": "126000024",
               "entity_name": "BKRankedBonus",
               "text_id": "TID_EMOTE_RANKED1_BONUS"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_barbarianking_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_barbarianking_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_barbarianking_default.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 12,
+              "global_id": "126000024",
+              "entity_name": "BKRankedBonus",
+              "text_id": "TID_EMOTE_RANKED1_BONUS"
             }
           ]
         }
@@ -43459,6 +43800,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "archer_emoji_01",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 13,
+              "global_id": "126000025",
+              "entity_name": "ValkyrieLeague",
+              "text_id": "TID_EMOTE_VALKYRIE_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_valkerie_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_valkerie_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_valkerie_default.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -43565,6 +43926,26 @@
               "global_id": "126000026",
               "entity_name": "WitchLeague",
               "text_id": "TID_EMOTE_WITCH_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_witch_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_witch_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_witch_default.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 14,
+              "global_id": "126000026",
+              "entity_name": "WitchLeague",
+              "text_id": "TID_EMOTE_WITCH_LEAGUE"
             }
           ]
         }
@@ -43657,6 +44038,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "archer_emoji_03",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 15,
+              "global_id": "126000027",
+              "entity_name": "GolemLeague",
+              "text_id": "TID_EMOTE_GOLEM_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_golem_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_golem_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_golem_default.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",
@@ -43763,6 +44164,26 @@
               "global_id": "126000028",
               "entity_name": "P.E.K.K.ALeague",
               "text_id": "TID_EMOTE_PEKKA_LEAGUE"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_pekka_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_pekka_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_pekka_default.ogg"
+              ],
+              "export_name": null,
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 16,
+              "global_id": "126000028",
+              "entity_name": "P.E.K.K.ALeague",
+              "text_id": "TID_EMOTE_PEKKA_LEAGUE"
             }
           ]
         }
@@ -43855,6 +44276,26 @@
                 "sc/emotes.sc"
               ],
               "export_name": "archer_emoji_05",
+              "status": "matched",
+              "table": "logic/emotes",
+              "source_file": "logic/emotes.csv",
+              "source_row_index": 17,
+              "global_id": "126000029",
+              "entity_name": "AQRankedBonus",
+              "text_id": "TID_EMOTE_RANKED2_BONUS"
+            },
+            {
+              "field": "SoundEffect",
+              "value": "sfx_ui_emote_archerqueen_default",
+              "relation": "asset_reference",
+              "match_method": "exact_basename",
+              "asset_keys": [
+                "apk-path:sfx/sfx_ui_emote_archerqueen_default.ogg"
+              ],
+              "matched_asset_filenames": [
+                "sfx/sfx_ui_emote_archerqueen_default.ogg"
+              ],
+              "export_name": null,
               "status": "matched",
               "table": "logic/emotes",
               "source_file": "logic/emotes.csv",

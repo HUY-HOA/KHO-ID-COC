@@ -3,6 +3,47 @@
   "record_count": 1000,
   "references": [
     {
+      "field": "ExportName",
+      "value": "ballista_tower_lvl5",
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings_cc.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-663a-f989-86e0-ba4ad719ffa1"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings_cc.sc"
+      ],
+      "export_name": "ballista_tower_lvl5",
+      "status": "matched",
+      "table": "logic/capital_buildings",
+      "source_file": "logic/capital_buildings.csv",
+      "source_row_index": 138,
+      "global_id": null,
+      "entity_name": "Spear Thrower",
+      "text_id": "TID_CAPBUILD_SPEAR_THROWER"
+    },
+    {
+      "field": "ExportNameDamagedSWF",
+      "value": "sc/buildings_cc.sc",
+      "relation": "asset_file_or_container",
+      "match_method": "exact_asset_filename_or_path",
+      "asset_keys": [
+        "uuid:4b18244b-663a-f989-86e0-ba4ad719ffa1"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings_cc.sc"
+      ],
+      "export_name": null,
+      "status": "matched",
+      "table": "logic/capital_buildings",
+      "source_file": "logic/capital_buildings.csv",
+      "source_row_index": 138,
+      "global_id": null,
+      "entity_name": "Spear Thrower",
+      "text_id": "TID_CAPBUILD_SPEAR_THROWER"
+    },
+    {
       "field": "ExportNameDamaged",
       "value": "rockWood_destructed_tiles2",
       "relation": "export_inside_asset_container",
@@ -20574,47 +20615,6 @@
       "source_row_index": 31,
       "global_id": null,
       "entity_name": "GolemExplosion",
-      "text_id": null
-    },
-    {
-      "field": "SWF",
-      "value": "sc/buildings_cc.sc",
-      "relation": "asset_file_or_container",
-      "match_method": "exact_asset_filename_or_path",
-      "asset_keys": [
-        "uuid:4b18244b-663a-f989-86e0-ba4ad719ffa1"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings_cc.sc"
-      ],
-      "export_name": null,
-      "status": "matched",
-      "table": "logic/capital_projectiles",
-      "source_file": "logic/capital_projectiles.csv",
-      "source_row_index": 32,
-      "global_id": null,
-      "entity_name": "RapidRocketProjectile",
-      "text_id": null
-    },
-    {
-      "field": "ExportName",
-      "value": "rapid_rocket_projectile_01",
-      "relation": "export_inside_asset_container",
-      "container_reference": "sc/buildings_cc.sc",
-      "match_method": "paired_container_path",
-      "asset_keys": [
-        "uuid:4b18244b-663a-f989-86e0-ba4ad719ffa1"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings_cc.sc"
-      ],
-      "export_name": "rapid_rocket_projectile_01",
-      "status": "matched",
-      "table": "logic/capital_projectiles",
-      "source_file": "logic/capital_projectiles.csv",
-      "source_row_index": 32,
-      "global_id": null,
-      "entity_name": "RapidRocketProjectile",
       "text_id": null
     }
   ]

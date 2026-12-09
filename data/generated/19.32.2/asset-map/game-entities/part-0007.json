@@ -32521,6 +32521,26 @@
           "global_id": "52000342",
           "entity_name": "DragonDukeDefault",
           "text_id": "TID_DRAGON_DUKE"
+        },
+        {
+          "field": "DeployEffect",
+          "value": "DragonDuke_Default_Deploy",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/dragonduke_default_deploy.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/dragonduke_default_deploy.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/skins",
+          "source_file": "logic/skins.csv",
+          "source_row_index": 357,
+          "global_id": "52000342",
+          "entity_name": "DragonDukeDefault",
+          "text_id": "TID_DRAGON_DUKE"
         }
       ]
     },
@@ -35221,6 +35241,70 @@
           "global_id": null,
           "entity_name": "SiegeMachineTroopCatapultSelfDestruct",
           "text_id": null
+        }
+      ]
+    },
+    {
+      "entity_key": "logic/special_abilities:551",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 551,
+      "global_id": null,
+      "name": "FreeKick",
+      "text_id": "TID_ABILITY_FREE_KICK",
+      "info_text_id": "TID_ABILITY_FREE_KICK_INFO",
+      "asset_references": [
+        {
+          "field": "PreAttackEffect",
+          "value": "Barbarian_Football_AtkRanged",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/barbarian_football_atkranged.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Barbarian_Football_AtkRanged.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/special_abilities",
+          "source_file": "logic/special_abilities.csv",
+          "source_row_index": 551,
+          "global_id": null,
+          "entity_name": "FreeKick",
+          "text_id": "TID_ABILITY_FREE_KICK"
+        }
+      ]
+    },
+    {
+      "entity_key": "logic/special_abilities:713",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 713,
+      "global_id": null,
+      "name": "Electro Boots Aura",
+      "text_id": "TID_GEAR_ELECTRO_SHIELD",
+      "info_text_id": "TID_GEAR_INFO_ELECTRO_SHIELD",
+      "asset_references": [
+        {
+          "field": "ActivationEffect",
+          "value": "Ability_Electro_Boots",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/ability_electro_boots.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/ability_electro_boots.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/special_abilities",
+          "source_file": "logic/special_abilities.csv",
+          "source_row_index": 713,
+          "global_id": null,
+          "entity_name": "Electro Boots Aura",
+          "text_id": "TID_GEAR_ELECTRO_SHIELD"
         }
       ]
     },
@@ -39405,6 +39489,38 @@
       ]
     },
     {
+      "entity_key": "logic/special_abilities:1684",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1684,
+      "global_id": null,
+      "name": "DD Electro Attack",
+      "text_id": "TID_GEAR_TITLE_ELECTRO_ATTACK",
+      "info_text_id": "TID_GEAR_INFO_ELECTRO_ATTACK",
+      "asset_references": [
+        {
+          "field": "AttackEffect",
+          "value": "sfx_ability_dd_electrofangs_bite",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/sfx_ability_dd_electrofangs_bite.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/sfx_ability_dd_electrofangs_bite.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/special_abilities",
+          "source_file": "logic/special_abilities.csv",
+          "source_row_index": 1684,
+          "global_id": null,
+          "entity_name": "DD Electro Attack",
+          "text_id": "TID_GEAR_TITLE_ELECTRO_ATTACK"
+        }
+      ]
+    },
+    {
       "entity_key": "logic/special_abilities:1784",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
@@ -41281,6 +41397,38 @@
       ]
     },
     {
+      "entity_key": "logic/special_abilities:1937",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1937,
+      "global_id": null,
+      "name": "ShieldBroochShield",
+      "text_id": "TID_GEAR_TITLE_SHIELD_BROOCH",
+      "info_text_id": "TID_GEAR_INFO_SHIELD_BROOCH",
+      "asset_references": [
+        {
+          "field": "CombatActiveLoopEffect",
+          "value": "sfx_ability_rc_ramshield_active_lp",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/sfx_ability_rc_ramshield_active_lp.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/sfx_ability_rc_ramshield_active_lp.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/special_abilities",
+          "source_file": "logic/special_abilities.csv",
+          "source_row_index": 1937,
+          "global_id": null,
+          "entity_name": "ShieldBroochShield",
+          "text_id": "TID_GEAR_TITLE_SHIELD_BROOCH"
+        }
+      ]
+    },
+    {
       "entity_key": "logic/special_abilities:1964",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
@@ -41352,6 +41500,38 @@
           "source_row_index": 1964,
           "global_id": null,
           "entity_name": "ArcherTownHallVariantAbility",
+          "text_id": null
+        }
+      ]
+    },
+    {
+      "entity_key": "logic/special_abilities:1965",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1965,
+      "global_id": null,
+      "name": "ArcherTownHallSpawnAbility",
+      "text_id": null,
+      "info_text_id": null,
+      "asset_references": [
+        {
+          "field": "ActivationEffect",
+          "value": "sfx_tro_squads_hornblow",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/sfx_tro_squads_hornblow.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/sfx_tro_squads_hornblow.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/special_abilities",
+          "source_file": "logic/special_abilities.csv",
+          "source_row_index": 1965,
+          "global_id": null,
+          "entity_name": "ArcherTownHallSpawnAbility",
           "text_id": null
         }
       ]
@@ -41433,6 +41613,38 @@
       ]
     },
     {
+      "entity_key": "logic/special_abilities:1967",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1967,
+      "global_id": null,
+      "name": "BarbarianTownHallSpawnAbility",
+      "text_id": null,
+      "info_text_id": null,
+      "asset_references": [
+        {
+          "field": "ActivationEffect",
+          "value": "sfx_tro_squads_hornblow",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/sfx_tro_squads_hornblow.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/sfx_tro_squads_hornblow.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/special_abilities",
+          "source_file": "logic/special_abilities.csv",
+          "source_row_index": 1967,
+          "global_id": null,
+          "entity_name": "BarbarianTownHallSpawnAbility",
+          "text_id": null
+        }
+      ]
+    },
+    {
       "entity_key": "logic/special_abilities:1968",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
@@ -41504,6 +41716,38 @@
           "source_row_index": 1968,
           "global_id": null,
           "entity_name": "WizardTownHallVariantAbility",
+          "text_id": null
+        }
+      ]
+    },
+    {
+      "entity_key": "logic/special_abilities:1969",
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "source_row_index": 1969,
+      "global_id": null,
+      "name": "WizardTownHallSpawnAbility",
+      "text_id": null,
+      "info_text_id": null,
+      "asset_references": [
+        {
+          "field": "ActivationEffect",
+          "value": "sfx_tro_squads_hornblow",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/sfx_tro_squads_hornblow.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/sfx_tro_squads_hornblow.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/special_abilities",
+          "source_file": "logic/special_abilities.csv",
+          "source_row_index": 1969,
+          "global_id": null,
+          "entity_name": "WizardTownHallSpawnAbility",
           "text_id": null
         }
       ]
@@ -44855,146 +45099,6 @@
       "name": "Overgrowth",
       "text_id": "TID_SPELL_OVERGROWTH",
       "info_text_id": "TID_SPELL_OVERGROWTH_INFO",
-      "asset_references": []
-    },
-    {
-      "entity_key": "logic/spells:26000070",
-      "table": "logic/spells",
-      "source_file": "logic/spells.csv",
-      "source_row_index": 130,
-      "global_id": "26000070",
-      "name": "Overgrowth",
-      "text_id": "TID_SPELL_OVERGROWTH",
-      "info_text_id": "TID_SPELL_OVERGROWTH_INFO",
-      "asset_references": []
-    },
-    {
-      "entity_key": "logic/spells:26000109",
-      "table": "logic/spells",
-      "source_file": "logic/spells.csv",
-      "source_row_index": 131,
-      "global_id": "26000109",
-      "name": "Ice Block",
-      "text_id": "TID_ICE_BLOCK_SPELL",
-      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
-      "asset_references": [
-        {
-          "field": "IconSWF",
-          "value": "sc/ui.sc",
-          "relation": "asset_file_or_container",
-          "match_method": "exact_asset_filename_or_path",
-          "asset_keys": [
-            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-          ],
-          "matched_asset_filenames": [
-            "sc/ui.sc"
-          ],
-          "export_name": null,
-          "status": "matched",
-          "table": "logic/spells",
-          "source_file": "logic/spells.csv",
-          "source_row_index": 131,
-          "global_id": "26000109",
-          "entity_name": "Ice Block",
-          "text_id": "TID_ICE_BLOCK_SPELL"
-        },
-        {
-          "field": "IconExportName",
-          "value": "icon_spell_ice_block",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/ui.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-          ],
-          "matched_asset_filenames": [
-            "sc/ui.sc"
-          ],
-          "export_name": "icon_spell_ice_block",
-          "status": "matched",
-          "table": "logic/spells",
-          "source_file": "logic/spells.csv",
-          "source_row_index": 131,
-          "global_id": "26000109",
-          "entity_name": "Ice Block",
-          "text_id": "TID_ICE_BLOCK_SPELL"
-        },
-        {
-          "field": "BigPicture",
-          "value": "icon_spell_ice_block",
-          "relation": "export_inside_asset_container",
-          "container_reference": "sc/ui.sc",
-          "match_method": "paired_container_path",
-          "asset_keys": [
-            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-          ],
-          "matched_asset_filenames": [
-            "sc/ui.sc"
-          ],
-          "export_name": "icon_spell_ice_block",
-          "status": "matched",
-          "table": "logic/spells",
-          "source_file": "logic/spells.csv",
-          "source_row_index": 131,
-          "global_id": "26000109",
-          "entity_name": "Ice Block",
-          "text_id": "TID_ICE_BLOCK_SPELL"
-        }
-      ]
-    },
-    {
-      "entity_key": "logic/spells:26000109",
-      "table": "logic/spells",
-      "source_file": "logic/spells.csv",
-      "source_row_index": 132,
-      "global_id": "26000109",
-      "name": "Ice Block",
-      "text_id": "TID_ICE_BLOCK_SPELL",
-      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
-      "asset_references": []
-    },
-    {
-      "entity_key": "logic/spells:26000109",
-      "table": "logic/spells",
-      "source_file": "logic/spells.csv",
-      "source_row_index": 133,
-      "global_id": "26000109",
-      "name": "Ice Block",
-      "text_id": "TID_ICE_BLOCK_SPELL",
-      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
-      "asset_references": []
-    },
-    {
-      "entity_key": "logic/spells:26000109",
-      "table": "logic/spells",
-      "source_file": "logic/spells.csv",
-      "source_row_index": 134,
-      "global_id": "26000109",
-      "name": "Ice Block",
-      "text_id": "TID_ICE_BLOCK_SPELL",
-      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
-      "asset_references": []
-    },
-    {
-      "entity_key": "logic/spells:26000109",
-      "table": "logic/spells",
-      "source_file": "logic/spells.csv",
-      "source_row_index": 135,
-      "global_id": "26000109",
-      "name": "Ice Block",
-      "text_id": "TID_ICE_BLOCK_SPELL",
-      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
-      "asset_references": []
-    },
-    {
-      "entity_key": "logic/spells:26000109",
-      "table": "logic/spells",
-      "source_file": "logic/spells.csv",
-      "source_row_index": 136,
-      "global_id": "26000109",
-      "name": "Ice Block",
-      "text_id": "TID_ICE_BLOCK_SPELL",
-      "info_text_id": "TID_ICE_BLOCK_SPELL_INFO",
       "asset_references": []
     }
   ]

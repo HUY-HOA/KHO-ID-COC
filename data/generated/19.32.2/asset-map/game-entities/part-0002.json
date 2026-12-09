@@ -8422,6 +8422,26 @@
           "global_id": "1000107",
           "entity_name": "Spiky Tower",
           "text_id": "TID_BUILDING_SPIKY_TOWER"
+        },
+        {
+          "field": "CombatActiveLoopEffect",
+          "value": "sfx_def_spikytower_lp",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/sfx_def_spikytower_lp.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/sfx_def_spikytower_lp.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/buildings",
+          "source_file": "logic/buildings.csv",
+          "source_row_index": 805,
+          "global_id": "1000107",
+          "entity_name": "Spiky Tower",
+          "text_id": "TID_BUILDING_SPIKY_TOWER"
         }
       ]
     },
@@ -56253,6 +56273,46 @@
           ],
           "matched_asset_filenames": [
             "sc/info_thrower.sc"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/characters",
+          "source_file": "logic/characters.csv",
+          "source_row_index": 214,
+          "global_id": "4000132",
+          "entity_name": "Thrower",
+          "text_id": "TID_CHARACTER_THROWER"
+        },
+        {
+          "field": "DeployEffect",
+          "value": "Troop_Thrower_Deploy",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/troop_thrower_deploy.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Troop_Thrower_Deploy.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/characters",
+          "source_file": "logic/characters.csv",
+          "source_row_index": 214,
+          "global_id": "4000132",
+          "entity_name": "Thrower",
+          "text_id": "TID_CHARACTER_THROWER"
+        },
+        {
+          "field": "DieEffect",
+          "value": "Troop_Thrower_Die",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/troop_thrower_die.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Troop_Thrower_Die.ogg"
           ],
           "export_name": null,
           "status": "matched",

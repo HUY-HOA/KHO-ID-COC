@@ -13663,6 +13663,26 @@
           "global_id": "4000121",
           "entity_name": "Barbarian Kicker",
           "text_id": "TID_CHARACTER_FREE_KICKER"
+        },
+        {
+          "field": "DeployEffect",
+          "value": "Barbarian_Football_Deploy",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/barbarian_football_deploy.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Barbarian_Football_Deploy.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/characters",
+          "source_file": "logic/characters.csv",
+          "source_row_index": 974,
+          "global_id": "4000121",
+          "entity_name": "Barbarian Kicker",
+          "text_id": "TID_CHARACTER_FREE_KICKER"
         }
       ]
     },
@@ -13880,6 +13900,26 @@
           ],
           "matched_asset_filenames": [
             "sc/info_football_giant.sc"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/characters",
+          "source_file": "logic/characters.csv",
+          "source_row_index": 987,
+          "global_id": "4000122",
+          "entity_name": "Giant Thrower",
+          "text_id": "TID_CHARACTER_SIDE_THROWER"
+        },
+        {
+          "field": "DeployEffect",
+          "value": "Giant_Football_Deploy",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/giant_football_deploy.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Giant_Football_Deploy.ogg"
           ],
           "export_name": null,
           "status": "matched",
@@ -14978,6 +15018,46 @@
           "global_id": "4000142",
           "entity_name": "Snake Barrel",
           "text_id": "TID_CHARACTER_SNAKE_BARREL"
+        },
+        {
+          "field": "DeployEffect",
+          "value": "Troop_SnakeBarrel_Deploy",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/troop_snakebarrel_deploy.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Troop_SnakeBarrel_Deploy.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/characters",
+          "source_file": "logic/characters.csv",
+          "source_row_index": 1052,
+          "global_id": "4000142",
+          "entity_name": "Snake Barrel",
+          "text_id": "TID_CHARACTER_SNAKE_BARREL"
+        },
+        {
+          "field": "DieEffect",
+          "value": "Troop_SnakeBarrel_Destroy",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/troop_snakebarrel_destroy.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Troop_SnakeBarrel_Destroy.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/characters",
+          "source_file": "logic/characters.csv",
+          "source_row_index": 1052,
+          "global_id": "4000142",
+          "entity_name": "Snake Barrel",
+          "text_id": "TID_CHARACTER_SNAKE_BARREL"
         }
       ]
     },
@@ -15154,6 +15234,46 @@
           ],
           "matched_asset_filenames": [
             "sc/info_snake_barrel.sc"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/characters",
+          "source_file": "logic/characters.csv",
+          "source_row_index": 1065,
+          "global_id": "4000143",
+          "entity_name": "Snake",
+          "text_id": "TID_SNAKE"
+        },
+        {
+          "field": "AttackEffect",
+          "value": "Troop_BarrelSnake_Attack",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/troop_barrelsnake_attack.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Troop_BarrelSnake_Attack.ogg"
+          ],
+          "export_name": null,
+          "status": "matched",
+          "table": "logic/characters",
+          "source_file": "logic/characters.csv",
+          "source_row_index": 1065,
+          "global_id": "4000143",
+          "entity_name": "Snake",
+          "text_id": "TID_SNAKE"
+        },
+        {
+          "field": "DieEffect",
+          "value": "Troop_BarrelSnake_Die",
+          "relation": "asset_reference",
+          "match_method": "exact_basename",
+          "asset_keys": [
+            "apk-path:sfx/troop_barrelsnake_die.ogg"
+          ],
+          "matched_asset_filenames": [
+            "sfx/Troop_BarrelSnake_Die.ogg"
           ],
           "export_name": null,
           "status": "matched",
