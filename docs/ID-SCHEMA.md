@@ -103,3 +103,19 @@ Không được suy ra namespace chỉ từ giá trị; luôn giữ `field` và 
 Lệnh tra cứu mới `scripts/query-ids.py` đọc toàn bộ `id-index` và có thể trả lại source row từ `tables/`. Các selector chuyên biệt gồm `--global-id`, `--tid`, `--info-tid`, `--name`; `--field FIELD --value VALUE` cho tra cứu exact theo field bất kỳ; `--identifier VALUE` tìm mọi field đã lập chỉ mục; `--list-fields` thống kê các trường đang index. Dùng `--language vi`, `--language en` hoặc `--all-languages` để lấy bản dịch. `--text` tìm chuỗi trong nội dung localization.
 
 Localization được đọc từ bảng `tables/localization/<language>.json`; bảng `localization/texts` được ánh xạ là English (`en`). Nội dung bản dịch không được nhầm với giá trị ID TID. Tìm tên tiếng Việt trong localization trả về TID và source row, nhưng không tự biến nội dung tiếng Việt thành GlobalID.
+
+
+## Assetdata SCINDEX — multi-table keys và resource references
+
+`data/assetdata.scindex` dùng layout nhiều bảng: header chứa value array, optional path map, table count, rồi từng table có danh sách row. Nó khác layout đơn bảng mà parser SCINDEX cũ giả định. Decoder riêng `scripts/decode-multitable-scindex.py` giữ nguyên 16-byte value ở namespace `opaque_128_bit_key`, không tự gán thành GlobalID hay UUID.
+
+Bản giải mã hiện có:
+- 31.679 opaque key entries, 4.223 path values.
+- `swf-texture`: 781 rows.
+- `swf`: 803 rows.
+- `movie-clip`: 26.675 rows.
+- `sound`: 3.420 rows.
+
+Mỗi row giữ table name, row index, key index/key hex, path nếu source map có khai báo, uint64 checksum (dạng chuỗi), payload offset/size/SHA-256 và block offsets. `movie-clip` còn giải trường FlatBuffer đã xác định: source SWF value index, source SWF path khi tra được và ExportName. Không tự suy luận field khác khi chưa có schema.
+
+Dùng `scripts/query-scindex-assets.py` để tra exact key, source path, ExportName hoặc tìm chuỗi trong tên bảng/path/export. Đây là lớp asset registry riêng; không gộp 128-bit key với GlobalID/TID/ShortID/UUID. Binary gốc nằm dưới `binary-indexes/data__assetdata.scindex.bin`; các payload offset tham chiếu đến file này.
