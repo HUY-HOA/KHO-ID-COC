@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-12-09T19:03:36.055784+00:00",
+  "active_catalog": {
+    "game_data_version": "19.32.2",
+    "source_apk_build_version": "19.32.4",
+    "source_apk_name": "clash-of-clans-19.32.4.apk",
+    "source_apk_sha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+    "source_apk_bytes": 1077437731,
+    "coverage_status": "partial",
+    "paths": {
+      "coverage": "coverage.json",
+      "source_manifest": "source-manifest.json",
+      "asset_map_manifest": "asset-map/manifest.json",
+      "asset_map_rules": "asset-map/mapping-rules.json",
+      "2d_manifest": "2d-assets/manifest.json",
+      "3d_manifest": "3d-assets/manifest.json",
+      "visual_attachments_manifest": "attachment-assets/manifest.json",
+      "audio_attachments_manifest": "media-assets/attachments-manifest.json",
+      "direct_media_manifest": "media-assets/manifest.json",
+      "registered_assets_manifest": "registry-assets/manifest.json"
+    },
+    "counts": {
+      "game_asset_references": 14170,
+      "matched_asset_references": 14036,
+      "unresolved_asset_references": 134,
+      "asset_records": 9091,
+      "stored_asset_records": 3788,
+      "2d_direct_files": 317,
+      "3d_direct_files": 631,
+      "visual_attachment_files": 1122,
+      "audio_attachment_files": 1681,
+      "direct_media_files": 2,
+      "registered_extra_files": 36,
+      "apk_file_entries": 6136
+    }
+  }
+}
