@@ -1,0 +1,2257 @@
+{
+  "source_table": "logic/capital_missions",
+  "first_record_index": 0,
+  "record_count": 30,
+  "records": [
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Capital Peak Intro"
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_04.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_04.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_04.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_04.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_04.ogg",
+              "sha256": "29209a9de73cdb6716b6b7fb8a690ecff4f53aca1573acb990cc92788f396219"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 4,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 5,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 6,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 7,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 9,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "sha256": "27596257c71bfd5d8a4ea5e1d47a0dbdaf59422e1a1c81f8fc7e79915efe66b5"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 10,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_04.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_04.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_04.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_04.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_04.ogg",
+              "sha256": "29209a9de73cdb6716b6b7fb8a690ecff4f53aca1573acb990cc92788f396219"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 11,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 12,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 14,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "sha256": "27596257c71bfd5d8a4ea5e1d47a0dbdaf59422e1a1c81f8fc7e79915efe66b5"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 15,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 16,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 17,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_vo_10.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_vo_10.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_vo_10.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_vo_10.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_vo_10.ogg",
+              "sha256": "df76d711fa2b86c2602959c019d41a3be939d5d1ba0fd9455dbfcd2ba2806c27"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 19,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_04.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_04.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_04.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_04.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_04.ogg",
+              "sha256": "29209a9de73cdb6716b6b7fb8a690ecff4f53aca1573acb990cc92788f396219"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 20,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_vo_10.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_vo_10.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_vo_10.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_vo_10.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_vo_10.ogg",
+              "sha256": "df76d711fa2b86c2602959c019d41a3be939d5d1ba0fd9455dbfcd2ba2806c27"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 21,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 22,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 23,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Capital Raid Info CC"
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_vo_10.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_vo_10.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_vo_10.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_vo_10.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_vo_10.ogg",
+              "sha256": "df76d711fa2b86c2602959c019d41a3be939d5d1ba0fd9455dbfcd2ba2806c27"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 24,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 25,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 27,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_04.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_04.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_04.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_04.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_04.ogg",
+              "sha256": "29209a9de73cdb6716b6b7fb8a690ecff4f53aca1573acb990cc92788f396219"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 28,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 29,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 30,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 31,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 32,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 34,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_vo_hmm_01.ogg",
+              "sha256": "27596257c71bfd5d8a4ea5e1d47a0dbdaf59422e1a1c81f8fc7e79915efe66b5"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 35,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/grandvillager_murmur_04.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/grandvillager_murmur_04.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/grandvillager_murmur_04.ogg",
+              "asset_filename": "sfx/grandvillager_murmur_04.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/grandvillager_murmur_04.ogg",
+              "sha256": "29209a9de73cdb6716b6b7fb8a690ecff4f53aca1573acb990cc92788f396219"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 36,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "source_row_index": 37,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "CharacterSWF",
+          "source_value": "sc/tutorial_character_grand_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1358,
+              "path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1358,
+              "asset_path": "sc/tutorial_character_grand_builder",
+              "asset_filename": "sc/tutorial_character_grand_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f2e5-a7da-b282-2e0af488bbbe",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/tutorial_character_grand_builder.sc",
+              "sha256": "3ef4948f75daa796c33af7d88cbb83f8666a6671c3e4bb66b3aafbc0b16e2b90"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "TutorialSound",
+          "source_value": "sfx/tutor_no_talk_woop_01.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/tutor_no_talk_woop_01.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_filename": "sfx/tutor_no_talk_woop_01.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/tutor_no_talk_woop_01.ogg",
+              "sha256": "a6dd942d41314af9b07b7d4191bbb01da2a137eed60da6f0a87ec919b68bffd2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1799 @@
+{
+  "source_table": "logic/scenery_clickables",
+  "first_record_index": 0,
+  "record_count": 22,
+  "records": [
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TTRPG_Cine_ArcherQueen"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1223,
+              "path": "sc/scenery_clickable_ttrpg_dl_opt",
+              "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1223,
+              "asset_path": "sc/scenery_clickable_ttrpg_dl_opt",
+              "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20913,
+              "export_name": "ttrpg_clickable_a",
+              "swf_path": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "assetdata_key_hex": "133c7f4a22ea4c0abd52b8a4e2c52b3b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1223,
+                "asset_path": "sc/scenery_clickable_ttrpg_dl_opt",
+                "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_ttrpg_archerqueen_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 4,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TTRPG_Cine_BarbKing"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1223,
+              "path": "sc/scenery_clickable_ttrpg_dl_opt",
+              "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1223,
+              "asset_path": "sc/scenery_clickable_ttrpg_dl_opt",
+              "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20914,
+              "export_name": "ttrpg_clickable_b",
+              "swf_path": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "assetdata_key_hex": "8e05459f4ca84fc6a344955f7c39c908",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1223,
+                "asset_path": "sc/scenery_clickable_ttrpg_dl_opt",
+                "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_ttrpg_barbking_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 5,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TTRPG_Cine_RoyalChamp"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1223,
+              "path": "sc/scenery_clickable_ttrpg_dl_opt",
+              "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1223,
+              "asset_path": "sc/scenery_clickable_ttrpg_dl_opt",
+              "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20915,
+              "export_name": "ttrpg_clickable_c",
+              "swf_path": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "assetdata_key_hex": "67d04696d62e44979a5416d2668d2347",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1223,
+                "asset_path": "sc/scenery_clickable_ttrpg_dl_opt",
+                "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_ttrpg_royalchamp_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 6,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TTRPG_Cine_GrandWarden"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1223,
+              "path": "sc/scenery_clickable_ttrpg_dl_opt",
+              "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1223,
+              "asset_path": "sc/scenery_clickable_ttrpg_dl_opt",
+              "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20916,
+              "export_name": "ttrpg_clickable_d",
+              "swf_path": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+              "assetdata_key_hex": "1cf79d3a268d462280d7840fa0a742d3",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1223,
+                "asset_path": "sc/scenery_clickable_ttrpg_dl_opt",
+                "asset_filename": "sc/scenery_clickable_ttrpg_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2c2a-736e-cca4-1cf825f6cab8",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_ttrpg_grandwarden_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 7,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LNY25_Scroll_A"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_lny2025_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1222,
+              "path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1222,
+              "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20907,
+              "export_name": "lny2025_clickable_a",
+              "swf_path": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "assetdata_key_hex": "04cc5b4fa9a144ffb80c388403006560",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1222,
+                "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+                "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_lny25_scrollopen.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 8,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LNY25_Scroll_B"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_lny2025_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1222,
+              "path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1222,
+              "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20908,
+              "export_name": "lny2025_clickable_b",
+              "swf_path": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "assetdata_key_hex": "a1763a51cc314528b5bf25b0f663569d",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1222,
+                "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+                "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_lny25_scrollopen.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 9,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LNY25_Scroll_C"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_lny2025_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1222,
+              "path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1222,
+              "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20909,
+              "export_name": "lny2025_clickable_c",
+              "swf_path": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "assetdata_key_hex": "e342d8f401eb4a5d9930045e688a0a39",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1222,
+                "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+                "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_lny25_scrollopen.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 10,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LNY25_Scroll_D"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_lny2025_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1222,
+              "path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1222,
+              "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20910,
+              "export_name": "lny2025_clickable_d",
+              "swf_path": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "assetdata_key_hex": "e4d6b62ece5743f48f2fbfb9625e2a0a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1222,
+                "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+                "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_lny25_scrollopen.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 11,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LNY25_Scroll_E"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_clickable_lny2025_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1222,
+              "path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1222,
+              "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+              "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20911,
+              "export_name": "lny2025_clickable_e",
+              "swf_path": "sc/scenery_clickable_lny2025_dl_opt.sc",
+              "assetdata_key_hex": "8906c78f40d74ca59c40c248b0224090",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1222,
+                "asset_path": "sc/scenery_clickable_lny2025_dl_opt",
+                "asset_filename": "sc/scenery_clickable_lny2025_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2890-6a6c-88b4-d6d413e3b01a",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/cine_lny25_scrollopen.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 12,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "FrostageClickableB"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_frostage_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1249,
+              "path": "sc/scenery_frostage_dl_opt",
+              "asset_filename": "sc/scenery_frostage_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-af82-acbc-8f34-b36b58ded9a1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-af82-acbc-8f34-b36b58ded9a1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1249,
+              "asset_path": "sc/scenery_frostage_dl_opt",
+              "asset_filename": "sc/scenery_frostage_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-af82-acbc-8f34-b36b58ded9a1",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 21301,
+              "export_name": "frostage_clickable_b",
+              "swf_path": "sc/scenery_frostage_dl_opt.sc",
+              "assetdata_key_hex": "986872bff6884a938d465e6c4463b4fa",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-af82-acbc-8f34-b36b58ded9a1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1249,
+                "asset_path": "sc/scenery_frostage_dl_opt",
+                "asset_filename": "sc/scenery_frostage_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-af82-acbc-8f34-b36b58ded9a1",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 13,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "EscapeClickableA"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_dragon_escape_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1240,
+              "path": "sc/scenery_dragon_escape_dl_opt",
+              "asset_filename": "sc/scenery_dragon_escape_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f10e-7dc4-b1f7-ef731efa1d0b"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f10e-7dc4-b1f7-ef731efa1d0b",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1240,
+              "asset_path": "sc/scenery_dragon_escape_dl_opt",
+              "asset_filename": "sc/scenery_dragon_escape_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f10e-7dc4-b1f7-ef731efa1d0b",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 21206,
+              "export_name": "escape_clickable_a",
+              "swf_path": "sc/scenery_dragon_escape_dl_opt.sc",
+              "assetdata_key_hex": "9bb356e1fa764495a47804d25f925f16",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f10e-7dc4-b1f7-ef731efa1d0b",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1240,
+                "asset_path": "sc/scenery_dragon_escape_dl_opt",
+                "asset_filename": "sc/scenery_dragon_escape_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f10e-7dc4-b1f7-ef731efa1d0b",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/escape_scenery_clickable_a_audio.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/escape_scenery_clickable_a_audio.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/escape_scenery_clickable_a_audio.ogg",
+              "asset_filename": "sfx/escape_scenery_clickable_a_audio.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/escape_scenery_clickable_a_audio.ogg",
+              "sha256": "fafa298e12bd8cb698e44f76f72dda9b064b66a5547605825982da5c8f68d923"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 15,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "EscapeClickableB"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_dragon_escape_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1240,
+              "path": "sc/scenery_dragon_escape_dl_opt",
+              "asset_filename": "sc/scenery_dragon_escape_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f10e-7dc4-b1f7-ef731efa1d0b"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f10e-7dc4-b1f7-ef731efa1d0b",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1240,
+              "asset_path": "sc/scenery_dragon_escape_dl_opt",
+              "asset_filename": "sc/scenery_dragon_escape_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f10e-7dc4-b1f7-ef731efa1d0b",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 21208,
+              "export_name": "log_clicked",
+              "swf_path": "sc/scenery_dragon_escape_dl_opt.sc",
+              "assetdata_key_hex": "0c15f5f8d3d94f73b9d5f77cd14e47d8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f10e-7dc4-b1f7-ef731efa1d0b",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1240,
+                "asset_path": "sc/scenery_dragon_escape_dl_opt",
+                "asset_filename": "sc/scenery_dragon_escape_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f10e-7dc4-b1f7-ef731efa1d0b",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/escape_scenery_fall_audio.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "matched_exact",
+            "assets_scdb": null,
+            "asset_map": {
+              "asset_key": "apk-path:sfx/escape_scenery_fall_audio.ogg",
+              "source": "apk_inventory",
+              "source_table": null,
+              "source_row_index": null,
+              "asset_path": "sfx/escape_scenery_fall_audio.ogg",
+              "asset_filename": "sfx/escape_scenery_fall_audio.ogg",
+              "asset_type": null,
+              "short_id": null,
+              "uuid": null,
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "audio",
+              "asset_dimension": null,
+              "stored_in_repository": true,
+              "storage_path": "media-assets/files/sfx/escape_scenery_fall_audio.ogg",
+              "sha256": "87084bf6d5b5d160bfe376952b28486cccfdd25a25b133d65667915c00eb32e2"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 16,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BarbOdysseyClickableA"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1156,
+              "path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1156,
+              "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20140,
+              "export_name": "bo_clickable_a",
+              "swf_path": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "assetdata_key_hex": "08394400fa4a406c8d7cc3f30e972b8a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1156,
+                "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+                "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_odyssey_25_tap_statue_01_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 17,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BarbOdysseyClickableB"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1156,
+              "path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1156,
+              "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20141,
+              "export_name": "bo_clickable_b",
+              "swf_path": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "assetdata_key_hex": "3920d856d2ed4ccca8490583200c0231",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1156,
+                "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+                "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_odyssey_25_tap_statue_02_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 18,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BarbOdysseyClickableC"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1156,
+              "path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1156,
+              "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20142,
+              "export_name": "bo_clickable_c",
+              "swf_path": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "assetdata_key_hex": "e2d75a0ed099498296815e26189b2afd",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1156,
+                "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+                "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_odyssey_25_tap_statue_03_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 19,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BarbOdysseyClickableD"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1156,
+              "path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1156,
+              "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20143,
+              "export_name": "bo_clickable_d",
+              "swf_path": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "assetdata_key_hex": "81ebb8cd2fb24d24836bc947ee268fd1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1156,
+                "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+                "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_odyssey_25_tap_statue_01_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 20,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BarbOdysseyClickableE"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1156,
+              "path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1156,
+              "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20144,
+              "export_name": "bo_clickable_e",
+              "swf_path": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "assetdata_key_hex": "a11595b9062d4579a9d166f7bacdb1be",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1156,
+                "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+                "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_odyssey_25_tap_statue_02_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 21,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BarbOdysseyClickableF"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1156,
+              "path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1156,
+              "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20145,
+              "export_name": "bo_clickable_f",
+              "swf_path": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "assetdata_key_hex": "1e7eeefaa10c476b9ff326a9545a2b84",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1156,
+                "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+                "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_odyssey_25_tap_statue_03_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 22,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BarbOdysseyClickableG"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1156,
+              "path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1156,
+              "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+              "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20146,
+              "export_name": "bo_clickable_g",
+              "swf_path": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+              "assetdata_key_hex": "9f4d8a62684a463cb84d7afc75cdea22",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1156,
+                "asset_path": "sc/scenery_barbarian_odyssey_dl_opt",
+                "asset_filename": "sc/scenery_barbarian_odyssey_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8dd-e6a2-f80e-7d5cf78f4262",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_odyssey_25_tap_statue_02_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 23,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "WWE26ClickableA"
+      },
+      "asset_references": [
+        {
+          "source_field": "Swf",
+          "source_value": "sc/scenery_wwe26_dl_opt.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1350,
+              "path": "sc/scenery_wwe26_dl_opt",
+              "asset_filename": "sc/scenery_wwe26_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4cf0-6865-0cbf-5d467eb39346"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4cf0-6865-0cbf-5d467eb39346",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1350,
+              "asset_path": "sc/scenery_wwe26_dl_opt",
+              "asset_filename": "sc/scenery_wwe26_dl_opt.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4cf0-6865-0cbf-5d467eb39346",
+              "parent": null,
+              "present_in_apk": false,
+              "apk_inventory_category": null,
+              "asset_dimension": null,
+              "stored_in_repository": false,
+              "storage_path": null,
+              "sha256": null
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 21895,
+              "export_name": "wwe26_clickable_a",
+              "swf_path": "sc/scenery_wwe26_dl_opt.sc",
+              "assetdata_key_hex": "74f0f506550e4d7d959ea98c2f0bc717",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4cf0-6865-0cbf-5d467eb39346",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1350,
+                "asset_path": "sc/scenery_wwe26_dl_opt",
+                "asset_filename": "sc/scenery_wwe26_dl_opt.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4cf0-6865-0cbf-5d467eb39346",
+                "parent": null,
+                "present_in_apk": false,
+                "apk_inventory_category": null,
+                "asset_dimension": null,
+                "stored_in_repository": false,
+                "storage_path": null,
+                "sha256": null
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_sep_26_tap_giant_01_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 24,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_sep_26_tap_giant_02_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "source_row_index": 25,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "Sfx",
+          "source_value": "sfx/sfx_sce_sep_26_tap_giant_03_dl_opt.ogg",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1021 @@
+{
+  "source_table": "logic/consumables",
+  "first_record_index": 0,
+  "record_count": 13,
+  "records": [
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Builder Bite",
+        "TID": "TID_CONSUMABLE_BOOST_BUILDER",
+        "InfoTID": "TID_CONSUMABLE_BOOST_BUILDER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23136,
+              "export_name": "consumable_builder_boost",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "a861829b47514b0d92886329bc28da5f",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 4,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Lab Licorice",
+        "TID": "TID_CONSUMABLE_BOOST_LAB",
+        "InfoTID": "TID_CONSUMABLE_BOOST_LAB_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23145,
+              "export_name": "consumable_lab_boost",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "3105e8242fe946259e2b5c75bac0b3af",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 5,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Hero Honey",
+        "TID": "TID_CONSUMABLE_BOOST_HERO",
+        "InfoTID": "TID_CONSUMABLE_BOOST_HERO_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23139,
+              "export_name": "consumable_hero_boost",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "6cb357ed8e074ab6a2e1a978343c4b1b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 6,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Power Pancakes",
+        "TID": "TID_CONSUMABLE_BOOST_ARMY",
+        "InfoTID": "TID_CONSUMABLE_BOOST_ARMY_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23133,
+              "export_name": "consumable_army_boost",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "daafd3bccd0044669964632c67f52e4e",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 7,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Training Treat",
+        "TID": "TID_CONSUMABLE_INSTANT_TRAINING",
+        "InfoTID": "TID_CONSUMABLE_INSTANT_TRAINING_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23147,
+              "export_name": "consumable_training_boost",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "b307bb8544aa4281902e38636de552a0",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 8,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Clan Castle Cake",
+        "TID": "TID_CONSUMABLE_CC_REFILL",
+        "InfoTID": "TID_CONSUMABLE_CC_REFILL_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23137,
+              "export_name": "consumable_free_cc_refill",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "9597bc8757af4fb3bdc8db7cab6fc64e",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 9,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Challenge Ticket",
+        "TID": "TID_CONSUMABLE_CHALLENGE_TICKET",
+        "InfoTID": "TID_CONSUMABLE_CHALLENGE_TICKET_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23876,
+              "export_name": "icon_ticket_wwe",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "6cd9081908e442a18390215e0dad4bc7",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 10,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Multiplayer Elite Muffins",
+        "TID": "TID_CONSUMABLE_BOOST_LOOT_ELITE",
+        "InfoTID": "TID_CONSUMABLE_BOOST_LOOT_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23141,
+              "export_name": "consumable_hv_loot_bonus_large",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "52b80a010e204f41991c4ff82c4d66b4",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 11,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Loot Lollipop",
+        "TID": "TID_CONSUMABLE_BOOST_DEFENSE_LOOT",
+        "InfoTID": "TID_CONSUMABLE_BOOST_DEFENSE_LOOT_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23146,
+              "export_name": "consumable_loot_cart_bonus",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "fce02f3768144b3cbf91e0acac209cf4",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 12,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Clan Castle Crumbs",
+        "TID": "TID_CONSUMABLE_CC_CRUMBS",
+        "InfoTID": "TID_CONSUMABLE_CC_CRUMBS_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23138,
+              "export_name": "consumable_free_cc_refill_small",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "f1e1fc995b74417189b34ff4153d5648",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 13,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Multiplayer Pro Muffins",
+        "TID": "TID_CONSUMABLE_BOOST_LOOT_PRO",
+        "InfoTID": "TID_CONSUMABLE_BOOST_LOOT_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23142,
+              "export_name": "consumable_hv_loot_bonus_medium",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "48f395428d384769b0544853feea26f7",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 14,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Multiplayer Signature Muffins",
+        "TID": "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE",
+        "InfoTID": "TID_CONSUMABLE_BOOST_LOOT_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23143,
+              "export_name": "consumable_hv_loot_bonus_small",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "224240d5bfc64d07b39b124e50f86a9b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "source_row_index": 15,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Star Snicker",
+        "TID": "TID_CONSUMABLE_HV_STAR_BONUS",
+        "InfoTID": "TID_CONSUMABLE_HV_STAR_BONUS_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23144,
+              "export_name": "consumable_hv_star_bonus",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "68095100a21444f096f99871220009a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

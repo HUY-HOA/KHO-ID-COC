@@ -1,0 +1,163 @@
+{
+  "source_table": "logic/capital_village_objects",
+  "first_record_index": 0,
+  "record_count": 2,
+  "records": [
+    {
+      "source_table": "logic/capital_village_objects",
+      "source_file": "logic/capital_village_objects.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BalloonBus",
+        "TID": "TID_BALLOON_BUS",
+        "InfoTID": "TID_BALLOON_BUS"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11451,
+              "export_name": "balloon_bus1_broken",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "801761d96387457aa7bf3c3512c45f7c",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/capital_village_objects",
+      "source_file": "logic/capital_village_objects.csv",
+      "source_row_index": 4,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11450,
+              "export_name": "balloon_bus1",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "a24691689c8d4f59bdcecfec79c818b5",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

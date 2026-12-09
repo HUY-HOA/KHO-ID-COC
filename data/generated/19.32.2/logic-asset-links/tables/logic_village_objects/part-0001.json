@@ -1,0 +1,3829 @@
+{
+  "source_table": "logic/village_objects",
+  "first_record_index": 0,
+  "record_count": 49,
+  "records": [
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Shipyard",
+        "TID": "TID_VILLAGE_OBJECT_SHIP",
+        "InfoTID": "TID_VILLAGE_OBJECT_SHIP_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11456,
+              "export_name": "northwestern_wreck",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "795f4fcabe9341a494693943b2fb2b23",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 4,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11455,
+              "export_name": "northwestern",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "86a6d3910c38454685f970428c555c84",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 5,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Shipyard2",
+        "TID": "TID_VILLAGE_OBJECT_SHIP",
+        "InfoTID": "TID_VILLAGE_OBJECT_SHIP_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11455,
+              "export_name": "northwestern",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "86a6d3910c38454685f970428c555c84",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 6,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Rowboat",
+        "TID": "TID_VILLAGE_ROWBOAT",
+        "InfoTID": "TID_VILLAGE_OBJECT_ROWBOAT_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11458,
+              "export_name": "rowboat_idle_nowheel",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "1c7e0833dae64494ae310b41480270c2",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 7,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Rowboat2",
+        "TID": "TID_VILLAGE_ROWBOAT",
+        "InfoTID": "TID_VILLAGE_OBJECT_ROWBOAT_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11457,
+              "export_name": "rowboat_idle",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "a8bb5fe99dcc4033826f01bc6953644e",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 8,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "ClanGate",
+        "TID": "TID_CLAN_GATE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1101,
+              "export_name": "clan_gate_0",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "46174e28425946db9f164432cabcd025",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 16,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Reserved1",
+        "TID": "TID_CLAN_GATE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1102,
+              "export_name": "clan_gate_1",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "35cdcc2b0e6a4f65b226ba5464f65df3",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 17,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Reserved2",
+        "TID": "TID_CLAN_GATE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1103,
+              "export_name": "clan_gate_2",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "eca33c92843443caa4245dd9f82b4b8e",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 18,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Reserved3",
+        "TID": "TID_CLAN_GATE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1104,
+              "export_name": "clan_gate_3",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "4df0b1fa56014ac79f8b859d0c4332b0",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 19,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Reserved4",
+        "TID": "TID_CLAN_GATE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1105,
+              "export_name": "clan_gate_4",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "ebb1bdabf4d84091bf1c3ec533691218",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 20,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Reserved5",
+        "TID": "TID_CLAN_GATE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1106,
+              "export_name": "clan_gate_5",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "b9376171f9df418da7051ffe29b2b215",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 21,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Reserved6",
+        "TID": "TID_CLAN_GATE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1107,
+              "export_name": "clan_gate_6",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "c9f38aa08c2f4a4499e98052552598e4",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 22,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Reserved7",
+        "TID": "TID_CLAN_GATE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1108,
+              "export_name": "clan_gate_7",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "efcb92e341f14341bdcd13755b074503",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 23,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "ClanGamesCentre",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": "TID_CLAN_GAMES_CENTRE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1494,
+              "export_name": "derby_01_active",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "2bf6cb69a0834168bda1fd501695d77d",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 26,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "ClanGamesDeco1",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1498,
+              "export_name": "derby_fireworks_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "70e267b448b14a3dad8d815af21d7078",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 27,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "ClanGamesDeco2",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1499,
+              "export_name": "derby_pony_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "9ea2bce464a3448ba3e8c18cc245a392",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 28,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TraderBuilding",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3302,
+              "export_name": "trader_tent_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "e04a74fdf7734c3c8214cea17ad4d466",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 29,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TraderDeco1",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3290,
+              "export_name": "trader_pot_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "7a2d9d398a714b5da253abf1cb9f3cb0",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 30,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TraderDeco2",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3292,
+              "export_name": "trader_rug_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "2f0dfbe24b1e4808a13c6f4782fa3316",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 31,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TraderCharacter",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/characters.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 602,
+              "path": "sc/characters",
+              "asset_filename": "sc/characters.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4458-68b4-a479-01bc006f0f08"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4458-68b4-a479-01bc006f0f08",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 602,
+              "asset_path": "sc/characters",
+              "asset_filename": "sc/characters.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4458-68b4-a479-01bc006f0f08",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/characters.sc",
+              "sha256": "609d4b692b7d3c2023530b1fe7e498dce3990d020a2517e79ec105f80c4213ec"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 4866,
+              "export_name": "trader_idle1_2",
+              "swf_path": "sc/characters.sc",
+              "assetdata_key_hex": "dc333e228a544f0e8eb08f8fe056e178",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4458-68b4-a479-01bc006f0f08",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 602,
+                "asset_path": "sc/characters",
+                "asset_filename": "sc/characters.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4458-68b4-a479-01bc006f0f08",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/characters.sc",
+                "sha256": "609d4b692b7d3c2023530b1fe7e498dce3990d020a2517e79ec105f80c4213ec"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 32,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "ClanGamesHiddenDeco",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1497,
+              "export_name": "derby_butterfly_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "6a4e1ce29cad4f33bd28c453e58da74d",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 33,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TraderHiddenDeco",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3301,
+              "export_name": "trader_sign_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "7fdcdf7eb7e14d2f83385ea3cf5a064c",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 34,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "ClanGamesCharacter",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/characters.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 602,
+              "path": "sc/characters",
+              "asset_filename": "sc/characters.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4458-68b4-a479-01bc006f0f08"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4458-68b4-a479-01bc006f0f08",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 602,
+              "asset_path": "sc/characters",
+              "asset_filename": "sc/characters.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4458-68b4-a479-01bc006f0f08",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/characters.sc",
+              "sha256": "609d4b692b7d3c2023530b1fe7e498dce3990d020a2517e79ec105f80c4213ec"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 4860,
+              "export_name": "strongman_idle1_2",
+              "swf_path": "sc/characters.sc",
+              "assetdata_key_hex": "5d0b34e8f2eb4645b0dd68b80f672249",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4458-68b4-a479-01bc006f0f08",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 602,
+                "asset_path": "sc/characters",
+                "asset_filename": "sc/characters.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4458-68b4-a479-01bc006f0f08",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/characters.sc",
+                "sha256": "609d4b692b7d3c2023530b1fe7e498dce3990d020a2517e79ec105f80c4213ec"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 35,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LootCart",
+        "TID": "TID_LOOT_CART",
+        "InfoTID": "TID_LOOT_CART_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 2469,
+              "export_name": "mega_tombstone",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "e2080d5d67014c3aa7803741816e2b68",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 36,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SuperTroopsBuilding",
+        "TID": "TID_LOOT_CART",
+        "InfoTID": "TID_LOOT_CART_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 2908,
+              "export_name": "sauna_anticipation",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "9f3ac8510d3645939d889a5d80c9b350",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 40,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Forge",
+        "TID": "TID_FORGE",
+        "InfoTID": "TID_FORGE"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1085,
+              "export_name": "cc_forge_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "4b547272ecc04ff99ef7e1ed70441843",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 41,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BalloonBus",
+        "TID": "TID_BALLOON_BUS",
+        "InfoTID": "TID_BALLOON_BUS"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11451,
+              "export_name": "balloon_bus1_broken",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "801761d96387457aa7bf3c3512c45f7c",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 42,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11450,
+              "export_name": "balloon_bus1",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "a24691689c8d4f59bdcecfec79c818b5",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 43,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Arcade",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 745,
+              "export_name": "arcade_machine_off",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "f23334288dde4def9e113c29b39a4183",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 45,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TraderNewSign",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3289,
+              "export_name": "trader_new_sign_01",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "392ee4b281ad4f34af21c8c279e7ef73",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 46,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LootCartBB",
+        "TID": "TID_LOOT_CART",
+        "InfoTID": "TID_LOOT_CART_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings2.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 600,
+              "path": "sc/buildings2",
+              "asset_filename": "sc/buildings2.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-43b7-38f5-0316-595037545d00"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-43b7-38f5-0316-595037545d00",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 600,
+              "asset_path": "sc/buildings2",
+              "asset_filename": "sc/buildings2.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-43b7-38f5-0316-595037545d00",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings2.sc",
+              "sha256": "0420cc3fe04f99a0fcafcdf68b5fc730bfaf4b81344c0e5bcb5866bdf0d72ef6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3892,
+              "export_name": "elixir_cart",
+              "swf_path": "sc/buildings2.sc",
+              "assetdata_key_hex": "ddd7f00573584f968272b6d84c01b549",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-43b7-38f5-0316-595037545d00",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 600,
+                "asset_path": "sc/buildings2",
+                "asset_filename": "sc/buildings2.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-43b7-38f5-0316-595037545d00",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings2.sc",
+                "sha256": "0420cc3fe04f99a0fcafcdf68b5fc730bfaf4b81344c0e5bcb5866bdf0d72ef6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 47,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "StageGateNext",
+        "TID": "TID_VILLAGE_OBJECT_SHIP",
+        "InfoTID": "TID_VILLAGE_OBJECT_SHIP_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11463,
+              "export_name": "stage_gate_next_open",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "a6b66105053d48e1b24baa47839e76fa",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 48,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11461,
+              "export_name": "stage_gate_next_broken",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "c40740f4bf8a48b7a4af674c853a38e3",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 49,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11462,
+              "export_name": "stage_gate_next_closed",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "b1afe21fc53a42288d5f0277510772d2",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 50,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11464,
+              "export_name": "stage_gate_next_open_anim",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "e6fda72af6714283869aa925cfdbc1d0",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 51,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "StageGatePrev",
+        "TID": "TID_VILLAGE_OBJECT_SHIP",
+        "InfoTID": "TID_VILLAGE_OBJECT_SHIP_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11465,
+              "export_name": "stage_gate_prev",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "dca94eb082664b71a65f98e60dc743a5",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 52,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BB_harbor",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/content.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 719,
+              "path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 719,
+              "asset_path": "sc/content",
+              "asset_filename": "sc/content.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/content.sc",
+              "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11452,
+              "export_name": "bb_harbor",
+              "swf_path": "sc/content.sc",
+              "assetdata_key_hex": "53d259f28f5d498b8fdea7b460472dc8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 719,
+                "asset_path": "sc/content",
+                "asset_filename": "sc/content.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f8ce-e61d-f8a3-498ff3c484b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/content.sc",
+                "sha256": "5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 53,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "EventHubAccess",
+        "TID": "TID_EVENT_HUB_ACCESS",
+        "InfoTID": "TID_EVENT_HUB_ACCESS_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3098,
+              "export_name": "super_troop_ice_bath_building",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "b8dcaa87f6a34bd09ef1cafd9f7b4c38",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 54,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TemporaryWorkerHome",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3602,
+              "export_name": "worker_building",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "98de5318f3594db290054ca8c303427e",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 55,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "GoblinHastlerCharacter",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/chr_goblin_builder.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 646,
+              "path": "sc/chr_goblin_builder",
+              "asset_filename": "sc/chr_goblin_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c5a-7a34-2c46-3975a9560289"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-2c5a-7a34-2c46-3975a9560289",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 646,
+              "asset_path": "sc/chr_goblin_builder",
+              "asset_filename": "sc/chr_goblin_builder.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-2c5a-7a34-2c46-3975a9560289",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/chr_goblin_builder.sc",
+              "sha256": "91bce4a8f185764ba4765dd6357ccce7be6e2cec572a907902ac4fadacd4211e"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 7958,
+              "export_name": "goblin_hustler_idle",
+              "swf_path": "sc/chr_goblin_builder.sc",
+              "assetdata_key_hex": "52d22d2427044ce5b3e7da791cf29ffb",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-2c5a-7a34-2c46-3975a9560289",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 646,
+                "asset_path": "sc/chr_goblin_builder",
+                "asset_filename": "sc/chr_goblin_builder.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-2c5a-7a34-2c46-3975a9560289",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/chr_goblin_builder.sc",
+                "sha256": "91bce4a8f185764ba4765dd6357ccce7be6e2cec572a907902ac4fadacd4211e"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 56,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "HeroTavernUpgradeObject",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 746,
+              "export_name": "arcade_machine_on",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "62a1968a743643f085b1e431bcb84929",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 57,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "ClanProgressEventAccess",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 746,
+              "export_name": "arcade_machine_on",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "62a1968a743643f085b1e431bcb84929",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 58,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SeaonalDefenseUpgradeObject",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 746,
+              "export_name": "arcade_machine_on",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "62a1968a743643f085b1e431bcb84929",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 59,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "DynamicVillageObject1",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 746,
+              "export_name": "arcade_machine_on",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "62a1968a743643f085b1e431bcb84929",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 60,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "DynamicVillageObject2",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 746,
+              "export_name": "arcade_machine_on",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "62a1968a743643f085b1e431bcb84929",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 61,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "DynamicVillageObjectBB1",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings2.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 600,
+              "path": "sc/buildings2",
+              "asset_filename": "sc/buildings2.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-43b7-38f5-0316-595037545d00"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-43b7-38f5-0316-595037545d00",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 600,
+              "asset_path": "sc/buildings2",
+              "asset_filename": "sc/buildings2.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-43b7-38f5-0316-595037545d00",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings2.sc",
+              "sha256": "0420cc3fe04f99a0fcafcdf68b5fc730bfaf4b81344c0e5bcb5866bdf0d72ef6"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 3892,
+              "export_name": "elixir_cart",
+              "swf_path": "sc/buildings2.sc",
+              "assetdata_key_hex": "ddd7f00573584f968272b6d84c01b549",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-43b7-38f5-0316-595037545d00",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 600,
+                "asset_path": "sc/buildings2",
+                "asset_filename": "sc/buildings2.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-43b7-38f5-0316-595037545d00",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings2.sc",
+                "sha256": "0420cc3fe04f99a0fcafcdf68b5fc730bfaf4b81344c0e5bcb5866bdf0d72ef6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 62,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "GuardianUpgradeObject",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 746,
+              "export_name": "arcade_machine_on",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "62a1968a743643f085b1e431bcb84929",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 63,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BehindTempWorker",
+        "TID": "",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 746,
+              "export_name": "arcade_machine_on",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "62a1968a743643f085b1e431bcb84929",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "source_row_index": 64,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CraftingEventAccess",
+        "TID": "TID_EVENT_TITLE_CRAFTING",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/buildings.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 599,
+              "path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 599,
+              "asset_path": "sc/buildings",
+              "asset_filename": "sc/buildings.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/buildings.sc",
+              "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 1494,
+              "export_name": "derby_01_active",
+              "swf_path": "sc/buildings.sc",
+              "assetdata_key_hex": "2bf6cb69a0834168bda1fd501695d77d",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 599,
+                "asset_path": "sc/buildings",
+                "asset_filename": "sc/buildings.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/buildings.sc",
+                "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

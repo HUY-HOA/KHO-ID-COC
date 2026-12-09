@@ -1,0 +1,2969 @@
+{
+  "source_table": "logic/pets",
+  "first_record_index": 0,
+  "record_count": 18,
+  "records": [
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LASSI",
+        "TID": "TID_PET_MELEEJUMPER",
+        "InfoTID": "TID_PET_MELEEJUMPER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23979,
+              "export_name": "icon_unit_pet_barksy",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "e2ca5ea0381f4aa592df9215e07bad09",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_lassi.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1081,
+              "path": "sc/info_pet_lassi",
+              "asset_filename": "sc/info_pet_lassi.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1081,
+              "asset_path": "sc/info_pet_lassi",
+              "asset_filename": "sc/info_pet_lassi.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_lassi.sc",
+              "sha256": "88da759b375c96f1a9a22611d40fc5e493111c69b2c376866056b18ec47cfa3f"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19352,
+              "export_name": "unit_pet_lassi_big",
+              "swf_path": "sc/info_pet_lassi.sc",
+              "assetdata_key_hex": "2236b2b5db114f368943c66f94dcda64",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1081,
+                "asset_path": "sc/info_pet_lassi",
+                "asset_filename": "sc/info_pet_lassi.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_lassi.sc",
+                "sha256": "88da759b375c96f1a9a22611d40fc5e493111c69b2c376866056b18ec47cfa3f"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 18,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Mighty Yak",
+        "TID": "TID_PET_WALLBUSTER",
+        "InfoTID": "TID_PET_WALLBUSTER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23980,
+              "export_name": "icon_unit_pet_bulldozer",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "8d0643da881947b680b3c42e0ce784b7",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_mightyyak.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1082,
+              "path": "sc/info_pet_mightyyak",
+              "asset_filename": "sc/info_pet_mightyyak.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-c7da-35ea-a7a5-73327f09b5b9"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-c7da-35ea-a7a5-73327f09b5b9",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1082,
+              "asset_path": "sc/info_pet_mightyyak",
+              "asset_filename": "sc/info_pet_mightyyak.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-c7da-35ea-a7a5-73327f09b5b9",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_mightyyak.sc",
+              "sha256": "1bf7628347a0638c043ee85b81c7a2697fbc3a48c7e3d0bdc9b6e6982b738347"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19354,
+              "export_name": "unit_pet_mightyyak_big",
+              "swf_path": "sc/info_pet_mightyyak.sc",
+              "assetdata_key_hex": "5e7a52ac817f4c7aa7c69570269ff0a5",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-c7da-35ea-a7a5-73327f09b5b9",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1082,
+                "asset_path": "sc/info_pet_mightyyak",
+                "asset_filename": "sc/info_pet_mightyyak.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-c7da-35ea-a7a5-73327f09b5b9",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_mightyyak.sc",
+                "sha256": "1bf7628347a0638c043ee85b81c7a2697fbc3a48c7e3d0bdc9b6e6982b738347"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 33,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Electro Owl",
+        "TID": "TID_PET_RANGEDATTACKER",
+        "InfoTID": "TID_PET_RANGEDATTACKER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23982,
+              "export_name": "icon_unit_pet_electrowl",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "5fe4d11a8267488bbd5d0928c0f9f7e8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_electro_owl.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1079,
+              "path": "sc/info_pet_electro_owl",
+              "asset_filename": "sc/info_pet_electro_owl.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-d25d-ff60-32dc-b3dde41abb85",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1079,
+              "asset_path": "sc/info_pet_electro_owl",
+              "asset_filename": "sc/info_pet_electro_owl.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_electro_owl.sc",
+              "sha256": "9d2393c9c588a4b4bf4537b54448351bb718c2b49e66a111b07da2d3535f53bc"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19347,
+              "export_name": "unit_pet_electro_owl_big",
+              "swf_path": "sc/info_pet_electro_owl.sc",
+              "assetdata_key_hex": "f08b6235752247d68f584365efaa8051",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-d25d-ff60-32dc-b3dde41abb85",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1079,
+                "asset_path": "sc/info_pet_electro_owl",
+                "asset_filename": "sc/info_pet_electro_owl.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_electro_owl.sc",
+                "sha256": "9d2393c9c588a4b4bf4537b54448351bb718c2b49e66a111b07da2d3535f53bc"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 48,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Unicorn",
+        "TID": "TID_PET_HEALER",
+        "InfoTID": "TID_PET_HEALER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23993,
+              "export_name": "icon_unit_pet_unipony",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "ea5c412beb9b4feabb43f1c23a053c4d",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_unicorn.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1089,
+              "path": "sc/info_pet_unicorn",
+              "asset_filename": "sc/info_pet_unicorn.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-9e2a-e8fd-1ebc-83a65e528ad0"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-9e2a-e8fd-1ebc-83a65e528ad0",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1089,
+              "asset_path": "sc/info_pet_unicorn",
+              "asset_filename": "sc/info_pet_unicorn.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-9e2a-e8fd-1ebc-83a65e528ad0",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_unicorn.sc",
+              "sha256": "1955a47def5b05849f229099c74cb6857d6bc1c2cab5808829e49ab8834112b3"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19371,
+              "export_name": "unit_pet_unicorn_big",
+              "swf_path": "sc/info_pet_unicorn.sc",
+              "assetdata_key_hex": "2ccf4ecc7d91452aad7bf6b32a954073",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-9e2a-e8fd-1ebc-83a65e528ad0",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1089,
+                "asset_path": "sc/info_pet_unicorn",
+                "asset_filename": "sc/info_pet_unicorn.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-9e2a-e8fd-1ebc-83a65e528ad0",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_unicorn.sc",
+                "sha256": "1955a47def5b05849f229099c74cb6857d6bc1c2cab5808829e49ab8834112b3"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 63,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Phoenix",
+        "TID": "TID_PET_PHOENIX",
+        "InfoTID": "TID_PET_PHOENIX_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23986,
+              "export_name": "icon_unit_pet_phoenix",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "6dbc1b41840845d49c5a8144f1988534",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_phoenix.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1084,
+              "path": "sc/info_pet_phoenix",
+              "asset_filename": "sc/info_pet_phoenix.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-303d-792e-7095-2c2fb9443ebb"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-303d-792e-7095-2c2fb9443ebb",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1084,
+              "asset_path": "sc/info_pet_phoenix",
+              "asset_filename": "sc/info_pet_phoenix.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-303d-792e-7095-2c2fb9443ebb",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_phoenix.sc",
+              "sha256": "afe6c623736d06907d555263e5879bcd314070da19848c47f70df6bac8ac9ef7"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19358,
+              "export_name": "unit_pet_phoenix_big",
+              "swf_path": "sc/info_pet_phoenix.sc",
+              "assetdata_key_hex": "b45ee000a2db4f06a5adc1d8c831c62a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-303d-792e-7095-2c2fb9443ebb",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1084,
+                "asset_path": "sc/info_pet_phoenix",
+                "asset_filename": "sc/info_pet_phoenix.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-303d-792e-7095-2c2fb9443ebb",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_phoenix.sc",
+                "sha256": "afe6c623736d06907d555263e5879bcd314070da19848c47f70df6bac8ac9ef7"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 73,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Phoenix Egg",
+        "TID": "TID_PET_PHOENIX",
+        "InfoTID": "TID_PET_PHOENIX_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23986,
+              "export_name": "icon_unit_pet_phoenix",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "6dbc1b41840845d49c5a8144f1988534",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_phoenix.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1084,
+              "path": "sc/info_pet_phoenix",
+              "asset_filename": "sc/info_pet_phoenix.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-303d-792e-7095-2c2fb9443ebb"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-303d-792e-7095-2c2fb9443ebb",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1084,
+              "asset_path": "sc/info_pet_phoenix",
+              "asset_filename": "sc/info_pet_phoenix.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-303d-792e-7095-2c2fb9443ebb",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_phoenix.sc",
+              "sha256": "afe6c623736d06907d555263e5879bcd314070da19848c47f70df6bac8ac9ef7"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19358,
+              "export_name": "unit_pet_phoenix_big",
+              "swf_path": "sc/info_pet_phoenix.sc",
+              "assetdata_key_hex": "b45ee000a2db4f06a5adc1d8c831c62a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-303d-792e-7095-2c2fb9443ebb",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1084,
+                "asset_path": "sc/info_pet_phoenix",
+                "asset_filename": "sc/info_pet_phoenix.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-303d-792e-7095-2c2fb9443ebb",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_phoenix.sc",
+                "sha256": "afe6c623736d06907d555263e5879bcd314070da19848c47f70df6bac8ac9ef7"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 83,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Stork",
+        "TID": "TID_PET_HEALER",
+        "InfoTID": "TID_PET_RANGEDATTACKER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 24049,
+              "export_name": "icon_unit_tiny",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "43c729abe10647308d8617d2dfd06aac",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_tiny.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1127,
+              "path": "sc/info_tiny",
+              "asset_filename": "sc/info_tiny.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-fc86-7f11-3c43-683fb2709d83"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-fc86-7f11-3c43-683fb2709d83",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1127,
+              "asset_path": "sc/info_tiny",
+              "asset_filename": "sc/info_tiny.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-fc86-7f11-3c43-683fb2709d83",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_tiny.sc",
+              "sha256": "90ea3c3ef1f6ba1076b99c6d510b736c395f2144039df3aa2326187e6d86b951"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19427,
+              "export_name": "unit_tiny_big",
+              "swf_path": "sc/info_tiny.sc",
+              "assetdata_key_hex": "fb077684e59f4524b10d7703401c7201",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-fc86-7f11-3c43-683fb2709d83",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1127,
+                "asset_path": "sc/info_tiny",
+                "asset_filename": "sc/info_tiny.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-fc86-7f11-3c43-683fb2709d83",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_tiny.sc",
+                "sha256": "90ea3c3ef1f6ba1076b99c6d510b736c395f2144039df3aa2326187e6d86b951"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 84,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Poison Lizard",
+        "TID": "TID_PET_POISON_LIZARD",
+        "InfoTID": "TID_PET_POISON_LIZARD_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23987,
+              "export_name": "icon_unit_pet_poison_lizard",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "e98b2e5dab574907a3aab170c4cc6b83",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_poison_lizard.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1085,
+              "path": "sc/info_pet_poison_lizard",
+              "asset_filename": "sc/info_pet_poison_lizard.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-27c0-208e-c7da-bf385300a7e6"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-27c0-208e-c7da-bf385300a7e6",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1085,
+              "asset_path": "sc/info_pet_poison_lizard",
+              "asset_filename": "sc/info_pet_poison_lizard.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-27c0-208e-c7da-bf385300a7e6",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_poison_lizard.sc",
+              "sha256": "33b63ae2af3f980f01b6e8ac04ffc327528777c863a38fb701b9b251c4d4607e"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19360,
+              "export_name": "unit_pet_poison_lizard_big",
+              "swf_path": "sc/info_pet_poison_lizard.sc",
+              "assetdata_key_hex": "094e1c79646a4a6493e385f5047c8155",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-27c0-208e-c7da-bf385300a7e6",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1085,
+                "asset_path": "sc/info_pet_poison_lizard",
+                "asset_filename": "sc/info_pet_poison_lizard.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-27c0-208e-c7da-bf385300a7e6",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_poison_lizard.sc",
+                "sha256": "33b63ae2af3f980f01b6e8ac04ffc327528777c863a38fb701b9b251c4d4607e"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 99,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Diggy",
+        "TID": "TID_PET_DIGGY",
+        "InfoTID": "TID_PET_DIGGY_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23981,
+              "export_name": "icon_unit_pet_diggy",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "afec609ea8fc4c609b5fc7c554fd2774",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_diggy.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1078,
+              "path": "sc/info_pet_diggy",
+              "asset_filename": "sc/info_pet_diggy.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-5396-b2e7-73a1-23a6bcf4279d"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-5396-b2e7-73a1-23a6bcf4279d",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1078,
+              "asset_path": "sc/info_pet_diggy",
+              "asset_filename": "sc/info_pet_diggy.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-5396-b2e7-73a1-23a6bcf4279d",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_diggy.sc",
+              "sha256": "8efb7db1bf15b7172d036c07a85dd494ecc26db6bd925fc1dd0e5561a0858d21"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19345,
+              "export_name": "unit_pet_diggy_big",
+              "swf_path": "sc/info_pet_diggy.sc",
+              "assetdata_key_hex": "8eb2a0bba39547cc8bdc8af34f294e5f",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-5396-b2e7-73a1-23a6bcf4279d",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1078,
+                "asset_path": "sc/info_pet_diggy",
+                "asset_filename": "sc/info_pet_diggy.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-5396-b2e7-73a1-23a6bcf4279d",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_diggy.sc",
+                "sha256": "8efb7db1bf15b7172d036c07a85dd494ecc26db6bd925fc1dd0e5561a0858d21"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 114,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Frosty",
+        "TID": "TID_PET_FROSTY",
+        "InfoTID": "TID_PET_FROSTY_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23983,
+              "export_name": "icon_unit_pet_frosty",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "a1e95e5cb66740d684e78dbd3f8e2caf",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_frosty.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1080,
+              "path": "sc/info_pet_frosty",
+              "asset_filename": "sc/info_pet_frosty.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-b195-f827-51c3-b07cc37e368a"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-b195-f827-51c3-b07cc37e368a",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1080,
+              "asset_path": "sc/info_pet_frosty",
+              "asset_filename": "sc/info_pet_frosty.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-b195-f827-51c3-b07cc37e368a",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_frosty.sc",
+              "sha256": "4f977daceb89a4c84d6bf1a99a9a4160b08ecf4de8e4840da2e952fed590f04a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19349,
+              "export_name": "unit_pet_frosty_big",
+              "swf_path": "sc/info_pet_frosty.sc",
+              "assetdata_key_hex": "3dcdac37a0754b72a97829dba74573b1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-b195-f827-51c3-b07cc37e368a",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1080,
+                "asset_path": "sc/info_pet_frosty",
+                "asset_filename": "sc/info_pet_frosty.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-b195-f827-51c3-b07cc37e368a",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_frosty.sc",
+                "sha256": "4f977daceb89a4c84d6bf1a99a9a4160b08ecf4de8e4840da2e952fed590f04a"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 129,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Spirit Fox",
+        "TID": "TID_PET_SPIRIT_FOX",
+        "InfoTID": "TID_PET_SPIRIT_FOX_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23985,
+              "export_name": "icon_unit_pet_phasefennec",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "57db5a1a487948108cc3231f4047dffe",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_phasefennec.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1083,
+              "path": "sc/info_pet_phasefennec",
+              "asset_filename": "sc/info_pet_phasefennec.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-8a22-70ba-ca20-f4133ef2ee1b"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-8a22-70ba-ca20-f4133ef2ee1b",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1083,
+              "asset_path": "sc/info_pet_phasefennec",
+              "asset_filename": "sc/info_pet_phasefennec.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-8a22-70ba-ca20-f4133ef2ee1b",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_phasefennec.sc",
+              "sha256": "dc6c09ea10981efa86f761bdf471caffb2edef30d3a4eb2b74521da79e532914"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19356,
+              "export_name": "unit_pet_phasefennec_big",
+              "swf_path": "sc/info_pet_phasefennec.sc",
+              "assetdata_key_hex": "a0390081ea074add862198ed83dc3fc8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-8a22-70ba-ca20-f4133ef2ee1b",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1083,
+                "asset_path": "sc/info_pet_phasefennec",
+                "asset_filename": "sc/info_pet_phasefennec.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-8a22-70ba-ca20-f4133ef2ee1b",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_phasefennec.sc",
+                "sha256": "dc6c09ea10981efa86f761bdf471caffb2edef30d3a4eb2b74521da79e532914"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 139,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Angry Jelly",
+        "TID": "TID_PET_ANGRY_JELLY",
+        "InfoTID": "TID_PET_ANGRY_JELLY_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23988,
+              "export_name": "icon_unit_pet_rage_jelly",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "38e45aedcff84ca292b40223a63ff522",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_rage_jelly.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1086,
+              "path": "sc/info_pet_rage_jelly",
+              "asset_filename": "sc/info_pet_rage_jelly.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f89a-3a2c-188c-763240874ee2"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f89a-3a2c-188c-763240874ee2",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1086,
+              "asset_path": "sc/info_pet_rage_jelly",
+              "asset_filename": "sc/info_pet_rage_jelly.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f89a-3a2c-188c-763240874ee2",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_rage_jelly.sc",
+              "sha256": "894d1d5e81daeb87b1c66156687970f9f32ef24900dca00e5230a51c9b3af222"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19362,
+              "export_name": "unit_pet_rage_jelly_big",
+              "swf_path": "sc/info_pet_rage_jelly.sc",
+              "assetdata_key_hex": "f20b9072849d4ff7a061878cf5bc9be8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f89a-3a2c-188c-763240874ee2",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1086,
+                "asset_path": "sc/info_pet_rage_jelly",
+                "asset_filename": "sc/info_pet_rage_jelly.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f89a-3a2c-188c-763240874ee2",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_rage_jelly.sc",
+                "sha256": "894d1d5e81daeb87b1c66156687970f9f32ef24900dca00e5230a51c9b3af222"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 154,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "JumpAuraPet",
+        "TID": "TID_PET_MELEEJUMPER",
+        "InfoTID": "TID_PET_MELEEJUMPER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23990,
+              "export_name": "icon_unit_pet_slimesnail",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "86540922b6124e7482c6f62a2afc82a8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_lassi.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1081,
+              "path": "sc/info_pet_lassi",
+              "asset_filename": "sc/info_pet_lassi.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1081,
+              "asset_path": "sc/info_pet_lassi",
+              "asset_filename": "sc/info_pet_lassi.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_lassi.sc",
+              "sha256": "88da759b375c96f1a9a22611d40fc5e493111c69b2c376866056b18ec47cfa3f"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19352,
+              "export_name": "unit_pet_lassi_big",
+              "swf_path": "sc/info_pet_lassi.sc",
+              "assetdata_key_hex": "2236b2b5db114f368943c66f94dcda64",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1081,
+                "asset_path": "sc/info_pet_lassi",
+                "asset_filename": "sc/info_pet_lassi.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_lassi.sc",
+                "sha256": "88da759b375c96f1a9a22611d40fc5e493111c69b2c376866056b18ec47cfa3f"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 155,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SpeedupPet",
+        "TID": "TID_PET_RANGEDATTACKER",
+        "InfoTID": "TID_PET_RANGEDATTACKER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23984,
+              "export_name": "icon_unit_pet_hastespirit",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "0757b985ee4c42e2a856bd42c08a9e2b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_electro_owl.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1079,
+              "path": "sc/info_pet_electro_owl",
+              "asset_filename": "sc/info_pet_electro_owl.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-d25d-ff60-32dc-b3dde41abb85",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1079,
+              "asset_path": "sc/info_pet_electro_owl",
+              "asset_filename": "sc/info_pet_electro_owl.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_electro_owl.sc",
+              "sha256": "9d2393c9c588a4b4bf4537b54448351bb718c2b49e66a111b07da2d3535f53bc"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19347,
+              "export_name": "unit_pet_electro_owl_big",
+              "swf_path": "sc/info_pet_electro_owl.sc",
+              "assetdata_key_hex": "f08b6235752247d68f584365efaa8051",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-d25d-ff60-32dc-b3dde41abb85",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1079,
+                "asset_path": "sc/info_pet_electro_owl",
+                "asset_filename": "sc/info_pet_electro_owl.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_electro_owl.sc",
+                "sha256": "9d2393c9c588a4b4bf4537b54448351bb718c2b49e66a111b07da2d3535f53bc"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 156,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Turtle",
+        "TID": "TID_PET_MELEEJUMPER",
+        "InfoTID": "TID_PET_MELEEJUMPER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23992,
+              "export_name": "icon_unit_pet_spiritjellyfish",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "8b07b363a00f43779da33617946551de",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_lassi.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1081,
+              "path": "sc/info_pet_lassi",
+              "asset_filename": "sc/info_pet_lassi.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1081,
+              "asset_path": "sc/info_pet_lassi",
+              "asset_filename": "sc/info_pet_lassi.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_lassi.sc",
+              "sha256": "88da759b375c96f1a9a22611d40fc5e493111c69b2c376866056b18ec47cfa3f"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19352,
+              "export_name": "unit_pet_lassi_big",
+              "swf_path": "sc/info_pet_lassi.sc",
+              "assetdata_key_hex": "2236b2b5db114f368943c66f94dcda64",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1081,
+                "asset_path": "sc/info_pet_lassi",
+                "asset_filename": "sc/info_pet_lassi.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-f3a1-358a-93e1-86f4be53f8b1",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_lassi.sc",
+                "sha256": "88da759b375c96f1a9a22611d40fc5e493111c69b2c376866056b18ec47cfa3f"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 157,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "AirSplitPetSpawnRemoved",
+        "TID": "TID_PET_RANGEDATTACKER",
+        "InfoTID": "TID_PET_RANGEDATTACKER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23992,
+              "export_name": "icon_unit_pet_spiritjellyfish",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "8b07b363a00f43779da33617946551de",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_electro_owl.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1079,
+              "path": "sc/info_pet_electro_owl",
+              "asset_filename": "sc/info_pet_electro_owl.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-d25d-ff60-32dc-b3dde41abb85",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1079,
+              "asset_path": "sc/info_pet_electro_owl",
+              "asset_filename": "sc/info_pet_electro_owl.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_electro_owl.sc",
+              "sha256": "9d2393c9c588a4b4bf4537b54448351bb718c2b49e66a111b07da2d3535f53bc"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19347,
+              "export_name": "unit_pet_electro_owl_big",
+              "swf_path": "sc/info_pet_electro_owl.sc",
+              "assetdata_key_hex": "f08b6235752247d68f584365efaa8051",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-d25d-ff60-32dc-b3dde41abb85",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1079,
+                "asset_path": "sc/info_pet_electro_owl",
+                "asset_filename": "sc/info_pet_electro_owl.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-d25d-ff60-32dc-b3dde41abb85",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_electro_owl.sc",
+                "sha256": "9d2393c9c588a4b4bf4537b54448351bb718c2b49e66a111b07da2d3535f53bc"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 158,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Sneezy",
+        "TID": "TID_PET_SNEEZY",
+        "InfoTID": "TID_PET_SNEEZY_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23991,
+              "export_name": "icon_unit_pet_sneezy",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "5c56f0c446d249279af6ef742689b3f2",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_sneezy.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1088,
+              "path": "sc/info_pet_sneezy",
+              "asset_filename": "sc/info_pet_sneezy.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-74ba-b2cf-14ac-d5388ae36987"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-74ba-b2cf-14ac-d5388ae36987",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1088,
+              "asset_path": "sc/info_pet_sneezy",
+              "asset_filename": "sc/info_pet_sneezy.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-74ba-b2cf-14ac-d5388ae36987",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_sneezy.sc",
+              "sha256": "7e7bd92e8d47b75aebb6d0513616e04e543584be1ebcdae5efdfc35ee0d7d8ed"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19369,
+              "export_name": "unit_pet_sneezy_big",
+              "swf_path": "sc/info_pet_sneezy.sc",
+              "assetdata_key_hex": "d654bed1c09c46c191188f54ea3fac2a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-74ba-b2cf-14ac-d5388ae36987",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1088,
+                "asset_path": "sc/info_pet_sneezy",
+                "asset_filename": "sc/info_pet_sneezy.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-74ba-b2cf-14ac-d5388ae36987",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_sneezy.sc",
+                "sha256": "7e7bd92e8d47b75aebb6d0513616e04e543584be1ebcdae5efdfc35ee0d7d8ed"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "source_row_index": 168,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Crow",
+        "TID": "TID_PET_RAVEN",
+        "InfoTID": "TID_PET_RAVEN_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23989,
+              "export_name": "icon_unit_pet_raven",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "c8bf55f3a5f34cfa97b97e285aa9fc22",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "BigPictureSWF",
+          "source_value": "sc/info_pet_raven.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1087,
+              "path": "sc/info_pet_raven",
+              "asset_filename": "sc/info_pet_raven.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-b586-b53b-1554-cdc18a98c7a0"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-b586-b53b-1554-cdc18a98c7a0",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1087,
+              "asset_path": "sc/info_pet_raven",
+              "asset_filename": "sc/info_pet_raven.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-b586-b53b-1554-cdc18a98c7a0",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/info_pet_raven.sc",
+              "sha256": "3bc14a295fe0f0630b8851836ed5674bab8659f24c2e3c31e8f4d93e44cb0682"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "BigPicture",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 19365,
+              "export_name": "unit_pet_raven_big",
+              "swf_path": "sc/info_pet_raven.sc",
+              "assetdata_key_hex": "7326950a30c747c2bf232249f2974dc8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-b586-b53b-1554-cdc18a98c7a0",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1087,
+                "asset_path": "sc/info_pet_raven",
+                "asset_filename": "sc/info_pet_raven.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-b586-b53b-1554-cdc18a98c7a0",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/info_pet_raven.sc",
+                "sha256": "3bc14a295fe0f0630b8851836ed5674bab8659f24c2e3c31e8f4d93e44cb0682"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ArmyTrainingPictureSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2947 @@
+{
+  "source_table": "logic/emotes",
+  "first_record_index": 0,
+  "record_count": 20,
+  "records": [
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000000",
+          "name": "BarbarianThumbsUp",
+          "tid": "TID_EMOTE_BARBARIAN_THUMBSUP",
+          "info_tid": "TID_EMOTE_BARBARIAN_THUMBSUP_INFO",
+          "source_row_index": 3
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "BarbarianThumbsUp",
+        "GlobalID": "126000000",
+        "TID": "TID_EMOTE_BARBARIAN_THUMBSUP",
+        "InfoTID": "TID_EMOTE_BARBARIAN_THUMBSUP_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11921,
+              "export_name": "barbarian_thumbsup_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "3e07cbd762f94d469b9a711ba531639f",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11922,
+              "export_name": "barbarian_thumbsup_icon",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "5205620a74e74c0c9cbfa3395ecc84ab",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 4,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000001",
+          "name": "BarbarianAngry",
+          "tid": "TID_EMOTE_BARBARIAN_ANGRY",
+          "info_tid": "TID_EMOTE_BARBARIAN_ANGRY_INFO",
+          "source_row_index": 4
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "BarbarianAngry",
+        "GlobalID": "126000001",
+        "TID": "TID_EMOTE_BARBARIAN_ANGRY",
+        "InfoTID": "TID_EMOTE_BARBARIAN_ANGRY_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11905,
+              "export_name": "barbarian_angry_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "352dda9b44ce47d083c5c055b5f694b2",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11906,
+              "export_name": "barbarian_angry_icon",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "aa246bf2be714c24805cd915ad6c91ff",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 5,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000002",
+          "name": "BarbarianSad",
+          "tid": "TID_EMOTE_BARBARIAN_SAD",
+          "info_tid": "TID_EMOTE_BARBARIAN_SAD_INFO",
+          "source_row_index": 5
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "BarbarianSad",
+        "GlobalID": "126000002",
+        "TID": "TID_EMOTE_BARBARIAN_SAD",
+        "InfoTID": "TID_EMOTE_BARBARIAN_SAD_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11919,
+              "export_name": "barbarian_sad_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "ef1411ac802f4bda8c575ab938c80bcd",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11920,
+              "export_name": "barbarian_sad_icon",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "b9fb9b52dfee43a6915905d8c7bd9f1a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 6,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000003",
+          "name": "BarbarianLaugh",
+          "tid": "TID_EMOTE_BARBARIAN_LAUGH",
+          "info_tid": "TID_EMOTE_BARBARIAN_LAUGH_INFO",
+          "source_row_index": 6
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "BarbarianLaugh",
+        "GlobalID": "126000003",
+        "TID": "TID_EMOTE_BARBARIAN_LAUGH",
+        "InfoTID": "TID_EMOTE_BARBARIAN_LAUGH_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11917,
+              "export_name": "barbarian_laugh_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "274067a5a59c4345b3a61c0791859b6a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11918,
+              "export_name": "barbarian_laugh_icon",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "922e0042bca94db197752c8d65e4e13f",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 7,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000004",
+          "name": "BarbarianConfused",
+          "tid": "TID_EMOTE_BARBARIAN_CONFUSED",
+          "info_tid": "TID_EMOTE_BARBARIAN_CONFUSED_INFO",
+          "source_row_index": 7
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "BarbarianConfused",
+        "GlobalID": "126000004",
+        "TID": "TID_EMOTE_BARBARIAN_CONFUSED",
+        "InfoTID": "TID_EMOTE_BARBARIAN_CONFUSED_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11910,
+              "export_name": "barbarian_confused_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "c0eff4ef01fd45809abf6c852f06b6fb",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11911,
+              "export_name": "barbarian_confused_icon",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "5f8a9be6ebfb41aca56f049bdbd0ca99",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 8,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000020",
+          "name": "SkeletonLeague",
+          "tid": "TID_EMOTE_SKELETON_LEAGUE",
+          "info_tid": "TID_EMOTE_SKELETON_LEAGUE_INFO",
+          "source_row_index": 8
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "SkeletonLeague",
+        "GlobalID": "126000020",
+        "TID": "TID_EMOTE_SKELETON_LEAGUE",
+        "InfoTID": "TID_EMOTE_SKELETON_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11959,
+              "export_name": "skeleton_yes_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "d62b7688e86a4204a67b12d2ad6ebc38",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11966,
+              "export_name": "witch_emoji_01",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "dc0b739d6bb84a789a8f61bde1fc3608",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 9,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000021",
+          "name": "BarbarianLeague",
+          "tid": "TID_EMOTE_BARBARIAN_LEAGUE",
+          "info_tid": "TID_EMOTE_BARBARIAN_LEAGUE_INFO",
+          "source_row_index": 9
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "BarbarianLeague",
+        "GlobalID": "126000021",
+        "TID": "TID_EMOTE_BARBARIAN_LEAGUE",
+        "InfoTID": "TID_EMOTE_BARBARIAN_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11923,
+              "export_name": "barbarian_yes_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "a9f5a1c314fb40d88123e7b14295a178",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11967,
+              "export_name": "witch_emoji_02",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "9d3589769a134b8d9994a331726e963b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 10,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000022",
+          "name": "ArcherLeague",
+          "tid": "TID_EMOTE_ARCHER_LEAGUE",
+          "info_tid": "TID_EMOTE_ARCHER_LEAGUE_INFO",
+          "source_row_index": 10
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "ArcherLeague",
+        "GlobalID": "126000022",
+        "TID": "TID_EMOTE_ARCHER_LEAGUE",
+        "InfoTID": "TID_EMOTE_ARCHER_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11903,
+              "export_name": "archer_yes_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "d16fcf09eab447cfa2be5803d0496ba6",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11968,
+              "export_name": "witch_emoji_03",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "32e5c3b7374f41e9b13ea29c60df6758",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 11,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000023",
+          "name": "WizardLeague",
+          "tid": "TID_EMOTE_WIZARD_LEAGUE",
+          "info_tid": "TID_EMOTE_WIZARD_LEAGUE_INFO",
+          "source_row_index": 11
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "WizardLeague",
+        "GlobalID": "126000023",
+        "TID": "TID_EMOTE_WIZARD_LEAGUE",
+        "InfoTID": "TID_EMOTE_WIZARD_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11972,
+              "export_name": "wizard_yes_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "18dc8b2e26384df38239b4939f2d3af4",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11969,
+              "export_name": "witch_emoji_04",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "75b0d1148e52446a85edf04b167589ad",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 12,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000024",
+          "name": "BKRankedBonus",
+          "tid": "TID_EMOTE_RANKED1_BONUS",
+          "info_tid": "TID_EMOTE_RANKED1_BONUS_INFO",
+          "source_row_index": 12
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "BKRankedBonus",
+        "GlobalID": "126000024",
+        "TID": "TID_EMOTE_RANKED1_BONUS",
+        "InfoTID": "TID_EMOTE_RANKED1_BONUS_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11924,
+              "export_name": "barbarianking_yes_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "20a0867ffffd4dd9903070ea0e4d46df",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11970,
+              "export_name": "witch_emoji_05",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "bfa9eb6190054acb8ad8a75c0381a0cc",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 13,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000025",
+          "name": "ValkyrieLeague",
+          "tid": "TID_EMOTE_VALKYRIE_LEAGUE",
+          "info_tid": "TID_EMOTE_VALKYRIE_LEAGUE_INFO",
+          "source_row_index": 13
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "ValkyrieLeague",
+        "GlobalID": "126000025",
+        "TID": "TID_EMOTE_VALKYRIE_LEAGUE",
+        "InfoTID": "TID_EMOTE_VALKYRIE_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11962,
+              "export_name": "valkyrie_thatsright_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "e2b18c291e6b4b6ea9b6b3ddb763a4eb",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11897,
+              "export_name": "archer_emoji_01",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "ab3157a96231447bb72b8eb6f265f5b2",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 14,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000026",
+          "name": "WitchLeague",
+          "tid": "TID_EMOTE_WITCH_LEAGUE",
+          "info_tid": "TID_EMOTE_WITCH_LEAGUE_INFO",
+          "source_row_index": 14
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "WitchLeague",
+        "GlobalID": "126000026",
+        "TID": "TID_EMOTE_WITCH_LEAGUE",
+        "InfoTID": "TID_EMOTE_WITCH_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11971,
+              "export_name": "witch_thatsright_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "48ebf85ead7b451db4cc8678d6e6db7a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11898,
+              "export_name": "archer_emoji_02",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "cfdbd820ffd44d6a935ad151e00af6a9",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 15,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000027",
+          "name": "GolemLeague",
+          "tid": "TID_EMOTE_GOLEM_LEAGUE",
+          "info_tid": "TID_EMOTE_GOLEM_LEAGUE_INFO",
+          "source_row_index": 15
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "GolemLeague",
+        "GlobalID": "126000027",
+        "TID": "TID_EMOTE_GOLEM_LEAGUE",
+        "InfoTID": "TID_EMOTE_GOLEM_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11955,
+              "export_name": "golem_thatsright_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "06f4a1b54f154d828bdbd682d2781338",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11899,
+              "export_name": "archer_emoji_03",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "fed2b2e9b66f46bf8fc17499b39de509",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 16,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000028",
+          "name": "P.E.K.K.ALeague",
+          "tid": "TID_EMOTE_PEKKA_LEAGUE",
+          "info_tid": "TID_EMOTE_PEKKA_LEAGUE_INFO",
+          "source_row_index": 16
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "P.E.K.K.ALeague",
+        "GlobalID": "126000028",
+        "TID": "TID_EMOTE_PEKKA_LEAGUE",
+        "InfoTID": "TID_EMOTE_PEKKA_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11958,
+              "export_name": "pekka_thatsright_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "efa74f98f96146c08c6d97a4927643b9",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11900,
+              "export_name": "archer_emoji_04",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "50c70f88ca654f7bbd0e60b0fea99a8d",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 17,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000029",
+          "name": "AQRankedBonus",
+          "tid": "TID_EMOTE_RANKED2_BONUS",
+          "info_tid": "TID_EMOTE_RANKED2_BONUS_INFO",
+          "source_row_index": 17
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "AQRankedBonus",
+        "GlobalID": "126000029",
+        "TID": "TID_EMOTE_RANKED2_BONUS",
+        "InfoTID": "TID_EMOTE_RANKED2_BONUS_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11904,
+              "export_name": "archerqueen_thatsright_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "9ea71268d05b4d19bad482420d50bea0",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11901,
+              "export_name": "archer_emoji_05",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "d1f9265a5d6549859b243b6045aa7337",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 18,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000005",
+          "name": "TitanLeague",
+          "tid": "TID_EMOTE_TITAN_LEAGUE",
+          "info_tid": "TID_EMOTE_TITAN_LEAGUE_INFO",
+          "source_row_index": 18
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "TitanLeague",
+        "GlobalID": "126000005",
+        "TID": "TID_EMOTE_TITAN_LEAGUE",
+        "InfoTID": "TID_EMOTE_TITAN_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11961,
+              "export_name": "titan_goat_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "8b17c7bbf7744d09b4fe8361d4fa75e9",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11897,
+              "export_name": "archer_emoji_01",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "ab3157a96231447bb72b8eb6f265f5b2",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 19,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000006",
+          "name": "DragonLeague",
+          "tid": "TID_EMOTE_DRAGON_LEAGUE",
+          "info_tid": "TID_EMOTE_DRAGON_LEAGUE_INFO",
+          "source_row_index": 19
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "DragonLeague",
+        "GlobalID": "126000006",
+        "TID": "TID_EMOTE_DRAGON_LEAGUE",
+        "InfoTID": "TID_EMOTE_DRAGON_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11927,
+              "export_name": "dragon_goat_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "83a2f5ba07ca4946b9b56dfb58f20043",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11898,
+              "export_name": "archer_emoji_02",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "cfdbd820ffd44d6a935ad151e00af6a9",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 20,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000007",
+          "name": "ElectroDragonLeague",
+          "tid": "TID_EMOTE_ELECTRODRAGON_LEAGUE",
+          "info_tid": "TID_EMOTE_ELECTRODRAGON_LEAGUE_INFO",
+          "source_row_index": 20
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "ElectroDragonLeague",
+        "GlobalID": "126000007",
+        "TID": "TID_EMOTE_ELECTRODRAGON_LEAGUE",
+        "InfoTID": "TID_EMOTE_ELECTRODRAGON_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11929,
+              "export_name": "electrodragon_goat_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "7f7ecf43f0f840e081d275666522e4a9",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11899,
+              "export_name": "archer_emoji_03",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "fed2b2e9b66f46bf8fc17499b39de509",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 21,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000008",
+          "name": "SuperDragonLeague",
+          "tid": "TID_EMOTE_SUPERDRAGON_LEAGUE",
+          "info_tid": "TID_EMOTE_SUPERDRAGON_LEAGUE_INFO",
+          "source_row_index": 21
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "SuperDragonLeague",
+        "GlobalID": "126000008",
+        "TID": "TID_EMOTE_SUPERDRAGON_LEAGUE",
+        "InfoTID": "TID_EMOTE_SUPERDRAGON_LEAGUE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11960,
+              "export_name": "superdragon_goat_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "9f737b1f01da4408b696437da6e6ceb1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11900,
+              "export_name": "archer_emoji_04",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "50c70f88ca654f7bbd0e60b0fea99a8d",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "source_row_index": 22,
+      "identity_context": {
+        "status": "direct_global_id",
+        "anchor": {
+          "global_id": "126000009",
+          "name": "DDRankedBonus",
+          "tid": "TID_EMOTE_RANKED3_BONUS",
+          "info_tid": "TID_EMOTE_RANKED3_BONUS_INFO",
+          "source_row_index": 22
+        }
+      },
+      "raw_entity_fields": {
+        "Name": "DDRankedBonus",
+        "GlobalID": "126000009",
+        "TID": "TID_EMOTE_RANKED3_BONUS",
+        "InfoTID": "TID_EMOTE_RANKED3_BONUS_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "SWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11928,
+              "export_name": "dukedragon_goat_emote",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "0429921d5bb64039b7a2dcb6f50880f0",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/emotes.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 726,
+              "path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 726,
+              "asset_path": "sc/emotes",
+              "asset_filename": "sc/emotes.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/emotes.sc",
+              "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11901,
+              "export_name": "archer_emoji_05",
+              "swf_path": "sc/emotes.sc",
+              "assetdata_key_hex": "d1f9265a5d6549859b243b6045aa7337",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 726,
+                "asset_path": "sc/emotes",
+                "asset_filename": "sc/emotes.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-ded4-bc8e-7e11-1f20e786e417",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/emotes.sc",
+                "sha256": "4e16adf4ae4686782db00f395249de89a8eb2d86830c98581b54c811a2791c06"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

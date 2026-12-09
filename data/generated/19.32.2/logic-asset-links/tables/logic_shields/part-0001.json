@@ -1,0 +1,709 @@
+{
+  "source_table": "logic/shields",
+  "first_record_index": 0,
+  "record_count": 9,
+  "records": [
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Guard 2H",
+        "TID": "TID_SHOP_GUARD_2H",
+        "InfoTID": "TID_GUARD_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 21964,
+              "export_name": "icon_shield_4",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "8e598daaac4e4b8ca3a50c1e775d30f8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 4,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Shield 1D",
+        "TID": "TID_SHOP_SHIELD_1D",
+        "InfoTID": "TID_SHIELD_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 21961,
+              "export_name": "icon_shield_1",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "b75cdc389fcf4af9aebdf55060d5be09",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 5,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Shield 2D",
+        "TID": "TID_SHOP_SHIELD_2D",
+        "InfoTID": "TID_SHIELD_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 21962,
+              "export_name": "icon_shield_2",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "ac836d3d64e94b64b4173d7fce4a19cc",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 6,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Shield 7D",
+        "TID": "TID_SHOP_SHIELD_7D",
+        "InfoTID": "TID_SHIELD_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 21963,
+              "export_name": "icon_shield_3",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "7c9714c17fce4cc2ac85393e47399d1f",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 7,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Magic Shield 1D",
+        "TID": "TID_SHOP_MAGIC_SHIELD_1D",
+        "InfoTID": "TID_SHOP_MAGIC_SHIELD_1D_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 22112,
+              "export_name": "shield_standard_angle",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "dc56e2a45fad45bf8fe8501ec12f357b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 8,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Magic Shield 2D",
+        "TID": "TID_SHOP_MAGIC_SHIELD_2D",
+        "InfoTID": "TID_SHOP_MAGIC_SHIELD_2D_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 22112,
+              "export_name": "shield_standard_angle",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "dc56e2a45fad45bf8fe8501ec12f357b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 9,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Magic Shield 7D",
+        "TID": "TID_SHOP_MAGIC_SHIELD_7D",
+        "InfoTID": "TID_SHOP_MAGIC_SHIELD_7D_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 22112,
+              "export_name": "shield_standard_angle",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "dc56e2a45fad45bf8fe8501ec12f357b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 10,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Legend Shield 1D",
+        "TID": "TID_SHOP_LEGENDS_SHIELD_1D",
+        "InfoTID": "TID_LEGENDS_SHIELD_1D_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 22111,
+              "export_name": "shield_legend_angle",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "9502c84dcfdc4a04b3c36bfc95adc85b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "source_row_index": 11,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "Legend Shield 2D",
+        "TID": "TID_SHOP_LEGENDS_SHIELD_2D",
+        "InfoTID": "TID_LEGENDS_SHIELD_2D_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/shop.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1351,
+              "path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1351,
+              "asset_path": "sc/shop",
+              "asset_filename": "sc/shop.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/shop.sc",
+              "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 22111,
+              "export_name": "shield_legend_angle",
+              "swf_path": "sc/shop.sc",
+              "assetdata_key_hex": "9502c84dcfdc4a04b3c36bfc95adc85b",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1351,
+                "asset_path": "sc/shop",
+                "asset_filename": "sc/shop.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/shop.sc",
+                "sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

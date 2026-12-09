@@ -1,0 +1,4082 @@
+{
+  "source_table": "logic/npcs",
+  "first_record_index": 0,
+  "record_count": 163,
+  "records": [
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TutorialNPC",
+        "TID": "TID_NPC_NAME_TUTORIAL"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/tutorial_npc.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 4,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "TutorialNPC2",
+        "TID": "TID_NPC_NAME_TUTORIAL2"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/tutorial_npc2.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 5,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC1",
+        "TID": "TID_NPC1"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc1.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 6,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC2",
+        "TID": "TID_NPC2"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc2.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 7,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC3",
+        "TID": "TID_NPC3"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc3.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 8,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC4",
+        "TID": "TID_NPC4"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc4.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 9,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC5",
+        "TID": "TID_NPC5"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc5.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 10,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC6",
+        "TID": "TID_NPC6"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc6.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 11,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC7",
+        "TID": "TID_NPC7"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc7.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 12,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC8",
+        "TID": "TID_NPC8"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc8.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 13,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC9",
+        "TID": "TID_NPC9"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc9.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 14,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC10",
+        "TID": "TID_NPC10"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc10.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 15,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC11",
+        "TID": "TID_NPC11"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc11.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 16,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC12",
+        "TID": "TID_NPC12"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc12.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 17,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC13",
+        "TID": "TID_NPC13"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc13.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 18,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC14",
+        "TID": "TID_NPC14"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc14.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 19,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC15",
+        "TID": "TID_NPC15"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc15.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 21,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC16",
+        "TID": "TID_NPC16"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc16.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 22,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC17",
+        "TID": "TID_NPC17"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc17.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 23,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC18",
+        "TID": "TID_NPC18"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc18.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 24,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC19",
+        "TID": "TID_NPC19"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc19.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 25,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC20",
+        "TID": "TID_NPC20"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc20.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 26,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC21",
+        "TID": "TID_NPC21"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc21.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 27,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC22",
+        "TID": "TID_NPC22"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc22.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 28,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC23",
+        "TID": "TID_NPC23"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc23.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 29,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC24",
+        "TID": "TID_NPC24"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc24.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 30,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC25",
+        "TID": "TID_NPC25"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc25.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 31,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC26",
+        "TID": "TID_NPC26"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc26.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 32,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC27",
+        "TID": "TID_NPC27"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc27.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 33,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC28",
+        "TID": "TID_NPC28"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc28.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 34,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC29",
+        "TID": "TID_NPC29"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc29.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 35,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC30",
+        "TID": "TID_NPC30"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc30.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 36,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC31",
+        "TID": "TID_NPC31"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc31.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 37,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC32",
+        "TID": "TID_NPC32"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc32.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 38,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC33",
+        "TID": "TID_NPC33"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc33.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 39,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC34",
+        "TID": "TID_NPC34"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc34.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 40,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC35",
+        "TID": "TID_NPC35"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc35.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 41,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC36",
+        "TID": "TID_NPC36"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc36.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 42,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC37",
+        "TID": "TID_NPC37"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc37.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 43,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC38",
+        "TID": "TID_NPC38"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc38.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 44,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC39",
+        "TID": "TID_NPC39"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc39.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 45,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC40",
+        "TID": "TID_NPC40"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc40.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 46,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC41",
+        "TID": "TID_NPC41"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc41.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 47,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC42",
+        "TID": "TID_NPC42"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc42.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 48,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC43",
+        "TID": "TID_NPC43"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc43.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 49,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC44",
+        "TID": "TID_NPC44"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc44.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 51,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC45",
+        "TID": "TID_NPC45"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc45.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 52,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC46",
+        "TID": "TID_NPC46"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc46.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 53,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC47",
+        "TID": "TID_NPC47"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc47.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 54,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC48",
+        "TID": "TID_NPC48"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc48.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 55,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "DuelNPC",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/v2_tutorial.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 56,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC51",
+        "TID": "TID_NPC51"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc49.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 57,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC52",
+        "TID": "TID_NPC52"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc50.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 58,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC53",
+        "TID": "TID_NPC53"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc51.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 59,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC54",
+        "TID": "TID_NPC54"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc52.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 60,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC55",
+        "TID": "TID_NPC55"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc53.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 61,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC56",
+        "TID": "TID_NPC56"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc54.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 62,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC57",
+        "TID": "TID_NPC57"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc55.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 64,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC58",
+        "TID": "TID_NPC58"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc56.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 65,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC59",
+        "TID": "TID_NPC59"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc57.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 66,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC60",
+        "TID": "TID_NPC60"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc58.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 67,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC61",
+        "TID": "TID_NPC61"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc59.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 68,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC62",
+        "TID": "TID_NPC62"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc60.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 69,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC63",
+        "TID": "TID_NPC63"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc61.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 70,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC64",
+        "TID": "TID_NPC64"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc62.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 71,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC65",
+        "TID": "TID_NPC65"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc63.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 72,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC66",
+        "TID": "TID_NPC66"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc64.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 73,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC67",
+        "TID": "TID_NPC67"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc65.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 74,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC68",
+        "TID": "TID_NPC68"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc66.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 75,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC69",
+        "TID": "TID_NPC69"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc67.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 76,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC70",
+        "TID": "TID_NPC70"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc68.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 84,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC71",
+        "TID": "TID_NPC71"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc69.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 85,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC72",
+        "TID": "TID_NPC72"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc70.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 86,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC73",
+        "TID": "TID_NPC73"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc71.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 87,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC74",
+        "TID": "TID_NPC74"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc72.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 88,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC75",
+        "TID": "TID_NPC75"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc73.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 89,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "BB_MULTI_STAGE_TEST",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bb_multi_stage_test.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 98,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH6_GIWIWA",
+        "TID": "TID_CHALLENGE_TH6_GIWIWA"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th6_giwiwa.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 113,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH11_LAVALOON",
+        "TID": "TID_CHALLENGE_TH11_LAVALOON"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th11_lavaloon.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 153,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH5_LOON",
+        "TID": "TID_CHALLENGE_TH5_LOON"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th5_loon.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 160,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH7_DRAGON",
+        "TID": "TID_CHALLENGE_TH7_DRAGON"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th7_dragon.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 170,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH12_BOWIGI",
+        "TID": "TID_CHALLENGE_TH12_BOWIGI"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th12_bowigi.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 206,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH4_GIANT",
+        "TID": "TID_CHALLENGE_TH4_GIANT"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th4_giant.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 213,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH7_HOG",
+        "TID": "TID_CHALLENGE_TH7_HOG"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th7_hog.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 223,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH7_MINION",
+        "TID": "TID_CHALLENGE_TH7_MINION"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th7_minion.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 233,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH8_GOWIPE",
+        "TID": "TID_CHALLENGE_TH8_GOWIPE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th8_gowipe.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 256,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH8_GOWIVA",
+        "TID": "TID_CHALLENGE_TH8_GOWIVA"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th8_gowiva.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 274,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH9_LAVALOON",
+        "TID": "TID_CHALLENGE_TH9_LAVALOON"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th9_lavaloon.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 298,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH9_BABYDQW",
+        "TID": "TID_CHALLENGE_TH9_BABYDQW"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th9_babydqw.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 314,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH10_MINER",
+        "TID": "TID_CHALLENGE_TH10_MINER"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th10_miner.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 338,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH9_WITCH",
+        "TID": "TID_CHALLENGE_TH9_WITCH"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th9_witch.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 361,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH11_EDRAG",
+        "TID": "TID_CHALLENGE_TH11_EDRAG"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th11_edrag.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 388,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH10_BOBAT",
+        "TID": "TID_CHALLENGE_TH10_BOBAT"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th10_bobat.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 409,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH12_DRAGBAT",
+        "TID": "TID_CHALLENGE_TH12_DRAGBAT"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th12_dragbat.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 440,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH12_YETI",
+        "TID": "TID_CHALLENGE_TH12_YETI"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th12_yeti.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 476,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_TH13_HYBRID",
+        "TID": "TID_CHALLENGE_TH13_HYBRID"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_th13_hybrid.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 515,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_BARB_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 519,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_GOBLIN_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 523,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_GIANT_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 527,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_WALLBREAKER_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 530,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_ARCHER_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 533,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "INFERNO_DRAGON_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 536,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_VALKYRIE_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 539,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_WITCH_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 543,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_MINION_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 547,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_WIZARD_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 551,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_LAVAHOUND_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 556,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_HEROIC_DUELS",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_heroic_duels.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 568,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_EPIC_WINTER",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_epic_winter.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 577,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_LNY_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_lny_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 588,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_EPIC_JUNGLE",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_epic_jungle.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 602,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_MASTER_BUILDER",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_master_builder.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 616,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_EPIC_WAR",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_epic_war.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 628,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_BALLOON_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 631,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_ANNIVERSARY_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_anniversary_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 642,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_JUNE_QUALIFIER_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_june_qualifier_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 663,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_JULY_QUALIFIER_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_july_qualifier_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 686,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_AUGUST_QUALIFIER_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_august_qualifier_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 709,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_BOWLER_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 713,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_HALLOWEEN_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_halloween_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 722,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_OCTOBER_QUALIFIER_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_october_qualifier_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 741,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_LCQ_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_lcq_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 763,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_DRAGON_INTRO_TH13",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 767,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_WC_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_wc_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 790,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_CLASHMAS_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_clashmas_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 800,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_WINTER_2021",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_winter_2021.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 814,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_JUDO",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_judo.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 832,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_LNY_2022",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_lny_2022.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 843,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_VALENTINE_2022",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_valentine_2022.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 858,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_GALADON_2022",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_galadon_2022.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 874,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_WC_2022_WARMUP",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_wc_2022_warmup.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 896,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CAPITAL_TUTORIAL",
+        "TID": "TID_CAPITAL_PLAYGROUND"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/capital_practice.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 925,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_ROYALE_2022",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_royale_2022.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 933,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_ITZU_2022",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_itzu_2022.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 972,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH2",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh2.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 974,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH3",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh3.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 977,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH4",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh4.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 981,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH5",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh5.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 986,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH6",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh6.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 993,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH7",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh7.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1001,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH8",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh8.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1010,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH9",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh9.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1020,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_BH10",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_bh10.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1029,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CAPITAL_GOBLIN_MAZE",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/capital_goblin_maze.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1039,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CHALLENGE_DOOMED_CASTLE",
+        "TID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_doomed_castle.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1047,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_MINER_INTRO",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1051,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC76",
+        "TID": "TID_NPC76"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc74.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1052,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC77",
+        "TID": "TID_NPC77"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc75.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1055,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC78",
+        "TID": "TID_NPC78"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc76.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1057,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC79",
+        "TID": "TID_NPC79"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc77.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1058,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC80",
+        "TID": "TID_NPC80"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc78.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1059,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC81",
+        "TID": "TID_NPC81"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc79.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1060,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC82",
+        "TID": "TID_NPC82"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc80.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1061,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC83",
+        "TID": "TID_NPC83"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc81.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1062,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC84",
+        "TID": "TID_NPC84"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc82.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1063,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC85",
+        "TID": "TID_NPC85"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc83.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1064,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC86",
+        "TID": "TID_NPC86"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc84.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1065,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC87",
+        "TID": "TID_NPC87"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc85.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1066,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC88",
+        "TID": "TID_NPC88"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc86.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1067,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC89",
+        "TID": "TID_NPC89"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc87.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1068,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "NPC90",
+        "TID": "TID_NPC90"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/npc88.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1069,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_HOG_INTRO",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    },
+    {
+      "source_table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "source_row_index": 1113,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "SUPER_YETI_INTRO",
+        "TID": "TID_SUPER_TROOPS_INTRO_LEVEL_TITLE"
+      },
+      "asset_references": [
+        {
+          "source_field": "LevelFile",
+          "source_value": "level/challenge_super_troop_tryout.json",
+          "asset_path_resolution": {
+            "mapping_status": "not_found_exact",
+            "assets_scdb": null,
+            "asset_map": null
+          },
+          "movie_clip_exports": []
+        }
+      ]
+    }
+  ]
+}

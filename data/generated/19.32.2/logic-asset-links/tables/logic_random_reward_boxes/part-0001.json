@@ -1,0 +1,2942 @@
+{
+  "source_table": "logic/random_reward_boxes",
+  "first_record_index": 0,
+  "record_count": 21,
+  "records": [
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 3,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CommonChest",
+        "TID": "TID_CHEST_COMMON_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23766,
+              "export_name": "icon_reward_chest_tier1",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "9222c686189642d0bd357f2700d73e9a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 10,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "RareChest",
+        "TID": "TID_CHEST_RARE_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23767,
+              "export_name": "icon_reward_chest_tier2",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "1a27c5c51c874b7580cbc304ecd6e72d",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 30,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "EpicChest",
+        "TID": "TID_CHEST_EPIC_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23768,
+              "export_name": "icon_reward_chest_tier3",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "baa18e50344b4f678d0c16d3807596a8",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 43,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "LegendaryChest",
+        "TID": "TID_CHEST_LEGENDARY_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23769,
+              "export_name": "icon_reward_chest_tier4",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "e979cc100a1d465d971edbb58119e21c",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 253,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "HeroOreChestCommon",
+        "TID": "TID_HERO_ORE_CHEST_COMMON",
+        "InfoTID": "TID_HERO_ORE_CHEST_COMMON_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "export_not_found_exact",
+              "export_name": "icon_ore_chest_common",
+              "swf_path": "sc/ui.sc"
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/random_reward.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1148,
+              "path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1148,
+              "asset_path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/random_reward.sc",
+              "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20013,
+              "export_name": "ore_chest_main",
+              "swf_path": "sc/random_reward.sc",
+              "assetdata_key_hex": "49de890a2df04cf09d7c1b4f2445bf1a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1148,
+                "asset_path": "sc/random_reward",
+                "asset_filename": "sc/random_reward.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/random_reward.sc",
+                "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 254,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "HeroOreChestRare",
+        "TID": "TID_HERO_ORE_CHEST_RARE",
+        "InfoTID": "TID_HERO_ORE_CHEST_RARE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "export_not_found_exact",
+              "export_name": "icon_ore_chest_rare",
+              "swf_path": "sc/ui.sc"
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/random_reward.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1148,
+              "path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1148,
+              "asset_path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/random_reward.sc",
+              "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20013,
+              "export_name": "ore_chest_main",
+              "swf_path": "sc/random_reward.sc",
+              "assetdata_key_hex": "49de890a2df04cf09d7c1b4f2445bf1a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1148,
+                "asset_path": "sc/random_reward",
+                "asset_filename": "sc/random_reward.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/random_reward.sc",
+                "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 255,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "HeroOreChestEpic",
+        "TID": "TID_HERO_ORE_CHEST_EPIC",
+        "InfoTID": "TID_HERO_ORE_CHEST_EPIC_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "export_not_found_exact",
+              "export_name": "icon_ore_chest_epic",
+              "swf_path": "sc/ui.sc"
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/random_reward.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1148,
+              "path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1148,
+              "asset_path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/random_reward.sc",
+              "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20013,
+              "export_name": "ore_chest_main",
+              "swf_path": "sc/random_reward.sc",
+              "assetdata_key_hex": "49de890a2df04cf09d7c1b4f2445bf1a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1148,
+                "asset_path": "sc/random_reward",
+                "asset_filename": "sc/random_reward.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/random_reward.sc",
+                "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 256,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CollectionChest",
+        "TID": "TID_CHEST_COLLECTION_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23766,
+              "export_name": "icon_reward_chest_tier1",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "9222c686189642d0bd357f2700d73e9a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 260,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CollectionChestElixir",
+        "TID": "TID_CHEST_COLLEECTION_ELIXIR_NAME",
+        "InfoTID": "TID_CHEST_COLLEECTION_ELIXIR_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23772,
+              "export_name": "icon_reward_elixir_card",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "11fdada6a8114a59b8a04bf4f75670ce",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 279,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CollectionChestDarkElixir",
+        "TID": "TID_CHEST_COLLEECTION_DE_NAME",
+        "InfoTID": "TID_CHEST_COLLEECTION_DE_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23770,
+              "export_name": "icon_reward_darkelixir_card",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "27b6f7e7f1454b7b9d871622dac8d747",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 292,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CollectionChestSuper",
+        "TID": "TID_CHEST_COLLEECTION_SUPER_NAME",
+        "InfoTID": "TID_CHEST_COLLEECTION_SUPER_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23771,
+              "export_name": "icon_reward_elite_card",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "491416c0f0a64cb7bb0c362b6908e732",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 309,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "CollectionChestBB",
+        "TID": "TID_CHEST_COLLEECTION_BB_NAME",
+        "InfoTID": "TID_CHEST_COLLEECTION_BB_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23764,
+              "export_name": "icon_reward_builderbase_card",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "a9da722892ff4cc19664a5da6c50ceb5",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 320,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "EventChestRandom",
+        "TID": "TID_CHEST_EVENT_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 24063,
+              "export_name": "icon_wwe_chest",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "19da267f0e794563a427fe940f2d2934",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestMainSWF",
+          "source_value": "sc/event_wwe_chest.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 730,
+              "path": "sc/event_wwe_chest",
+              "asset_filename": "sc/event_wwe_chest.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-5c2d-b427-5c51-40c2c861bb31",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 730,
+              "asset_path": "sc/event_wwe_chest",
+              "asset_filename": "sc/event_wwe_chest.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_wwe_chest.sc",
+              "sha256": "0491eaeeca4573268d4b500e98ec1aa0ae909b2a8dd5df80e9f17a7ca6ed0504"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestMainExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 12016,
+              "export_name": "event_wwe_chest_main",
+              "swf_path": "sc/event_wwe_chest.sc",
+              "assetdata_key_hex": "074a1ed3ab5e44d18d11a7e010949cb9",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-5c2d-b427-5c51-40c2c861bb31",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 730,
+                "asset_path": "sc/event_wwe_chest",
+                "asset_filename": "sc/event_wwe_chest.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_wwe_chest.sc",
+                "sha256": "0491eaeeca4573268d4b500e98ec1aa0ae909b2a8dd5df80e9f17a7ca6ed0504"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 329,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "EventChestTicket",
+        "TID": "TID_CHEST_EVENT_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 24063,
+              "export_name": "icon_wwe_chest",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "19da267f0e794563a427fe940f2d2934",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestMainSWF",
+          "source_value": "sc/event_wwe_chest.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 730,
+              "path": "sc/event_wwe_chest",
+              "asset_filename": "sc/event_wwe_chest.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-5c2d-b427-5c51-40c2c861bb31",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 730,
+              "asset_path": "sc/event_wwe_chest",
+              "asset_filename": "sc/event_wwe_chest.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_wwe_chest.sc",
+              "sha256": "0491eaeeca4573268d4b500e98ec1aa0ae909b2a8dd5df80e9f17a7ca6ed0504"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestMainExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 12016,
+              "export_name": "event_wwe_chest_main",
+              "swf_path": "sc/event_wwe_chest.sc",
+              "assetdata_key_hex": "074a1ed3ab5e44d18d11a7e010949cb9",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-5c2d-b427-5c51-40c2c861bb31",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 730,
+                "asset_path": "sc/event_wwe_chest",
+                "asset_filename": "sc/event_wwe_chest.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_wwe_chest.sc",
+                "sha256": "0491eaeeca4573268d4b500e98ec1aa0ae909b2a8dd5df80e9f17a7ca6ed0504"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 330,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "EventChestConsumable",
+        "TID": "TID_CHEST_EVENT_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 24063,
+              "export_name": "icon_wwe_chest",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "19da267f0e794563a427fe940f2d2934",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestMainSWF",
+          "source_value": "sc/event_wwe_chest.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 730,
+              "path": "sc/event_wwe_chest",
+              "asset_filename": "sc/event_wwe_chest.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-5c2d-b427-5c51-40c2c861bb31",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 730,
+              "asset_path": "sc/event_wwe_chest",
+              "asset_filename": "sc/event_wwe_chest.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_wwe_chest.sc",
+              "sha256": "0491eaeeca4573268d4b500e98ec1aa0ae909b2a8dd5df80e9f17a7ca6ed0504"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestMainExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 12016,
+              "export_name": "event_wwe_chest_main",
+              "swf_path": "sc/event_wwe_chest.sc",
+              "assetdata_key_hex": "074a1ed3ab5e44d18d11a7e010949cb9",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-5c2d-b427-5c51-40c2c861bb31",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 730,
+                "asset_path": "sc/event_wwe_chest",
+                "asset_filename": "sc/event_wwe_chest.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-5c2d-b427-5c51-40c2c861bb31",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_wwe_chest.sc",
+                "sha256": "0491eaeeca4573268d4b500e98ec1aa0ae909b2a8dd5df80e9f17a7ca6ed0504"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 334,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "StarBonusChestSmall",
+        "TID": "TID_CHEST_COMMON_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23783,
+              "export_name": "icon_snackbox_2star",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "5ce26b24af6c4e20bb85b2eebeafe40c",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestMainSWF",
+          "source_value": "sc/random_reward.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1148,
+              "path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1148,
+              "asset_path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/random_reward.sc",
+              "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestMainExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20033,
+              "export_name": "starbonus_reward_main",
+              "swf_path": "sc/random_reward.sc",
+              "assetdata_key_hex": "2e08cf83df6d4310865d63cd1369345a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1148,
+                "asset_path": "sc/random_reward",
+                "asset_filename": "sc/random_reward.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/random_reward.sc",
+                "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 337,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "StarBonusChestLarge",
+        "TID": "TID_CHEST_COMMON_NAME",
+        "InfoTID": ""
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23784,
+              "export_name": "icon_snackbox_5star",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "374853d525904350823de3b82792ae52",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestMainSWF",
+          "source_value": "sc/random_reward.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1148,
+              "path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1148,
+              "asset_path": "sc/random_reward",
+              "asset_filename": "sc/random_reward.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/random_reward.sc",
+              "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestMainExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 20033,
+              "export_name": "starbonus_reward_main",
+              "swf_path": "sc/random_reward.sc",
+              "assetdata_key_hex": "2e08cf83df6d4310865d63cd1369345a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1148,
+                "asset_path": "sc/random_reward",
+                "asset_filename": "sc/random_reward.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-3780-68e5-b7e1-12ea7e2aef4c",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/random_reward.sc",
+                "sha256": "8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 347,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "HeroCollectionChestCommon",
+        "TID": "TID_CHEST_COLLECTION_S2_COMMON_NAME",
+        "InfoTID": "TID_CHEST_COLLECTION_S2_COMMON_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23764,
+              "export_name": "icon_reward_builderbase_card",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "a9da722892ff4cc19664a5da6c50ceb5",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 371,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "HeroCollectionChestEpic",
+        "TID": "TID_CHEST_COLLECTION_S2_EPIC_NAME",
+        "InfoTID": "TID_CHEST_COLLECTION_S2_EPIC_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23772,
+              "export_name": "icon_reward_elixir_card",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "11fdada6a8114a59b8a04bf4f75670ce",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 390,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "HeroCollectionChestPet",
+        "TID": "TID_CHEST_COLLECTION_S2_PETS_NAME",
+        "InfoTID": "TID_CHEST_COLLECTION_S2_PETS_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23774,
+              "export_name": "icon_reward_pets_card",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "61cedbeb6f26449996f9f04c4765026c",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "source_row_index": 402,
+      "identity_context": {
+        "status": "no_direct_global_id",
+        "anchor": null
+      },
+      "raw_entity_fields": {
+        "Name": "HeroCollectionChestHero",
+        "TID": "TID_CHEST_COLLECTION_S2_HEROES_NAME",
+        "InfoTID": "TID_CHEST_COLLECTION_S2_HEROES_INFO"
+      },
+      "asset_references": [
+        {
+          "source_field": "IconSWF",
+          "source_value": "sc/ui.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 1362,
+              "path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 1362,
+              "asset_path": "sc/ui",
+              "asset_filename": "sc/ui.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/ui.sc",
+              "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "IconExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 23773,
+              "export_name": "icon_reward_hero_card",
+              "swf_path": "sc/ui.sc",
+              "assetdata_key_hex": "b73f6659358e4c0e8f328932051c740a",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 1362,
+                "asset_path": "sc/ui",
+                "asset_filename": "sc/ui.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/ui.sc",
+                "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+              }
+            }
+          ]
+        },
+        {
+          "source_field": "ChestSwf",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": []
+        },
+        {
+          "source_field": "ChestSceneSWF",
+          "source_value": "sc/event_card_collection.sc",
+          "asset_path_resolution": {
+            "assets_scdb": {
+              "source_row_index": 727,
+              "path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf"
+            },
+            "mapping_status": "matched_exact",
+            "asset_map": {
+              "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "source": "assets.scdb",
+              "source_table": "meta",
+              "source_row_index": 727,
+              "asset_path": "sc/event_card_collection",
+              "asset_filename": "sc/event_card_collection.sc",
+              "asset_type": "SWF",
+              "short_id": null,
+              "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+              "parent": null,
+              "present_in_apk": true,
+              "apk_inventory_category": "2d-container-or-texture",
+              "asset_dimension": "2d",
+              "stored_in_repository": true,
+              "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+              "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+            }
+          },
+          "movie_clip_exports": [
+            {
+              "export_field": "ChestSceneExportName",
+              "mapping_status": "matched_exact",
+              "source_table": "assetdata.scindex/movie-clip",
+              "source_row_index": 11976,
+              "export_name": "card_chest_main",
+              "swf_path": "sc/event_card_collection.sc",
+              "assetdata_key_hex": "be63ecb2b1ec4de8ab85a5161694a7a1",
+              "bundle_asset": {
+                "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "source": "assets.scdb",
+                "source_table": "meta",
+                "source_row_index": 727,
+                "asset_path": "sc/event_card_collection",
+                "asset_filename": "sc/event_card_collection.sc",
+                "asset_type": "SWF",
+                "short_id": null,
+                "uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
+                "parent": null,
+                "present_in_apk": true,
+                "apk_inventory_category": "2d-container-or-texture",
+                "asset_dimension": "2d",
+                "stored_in_repository": true,
+                "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
+                "sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
