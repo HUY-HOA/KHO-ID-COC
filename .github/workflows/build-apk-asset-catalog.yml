@@ -16,6 +16,11 @@ on:
 permissions:
   contents: write
 
+# Only one APK extraction may publish this versioned directory at a time.
+concurrency:
+  group: clash-of-clans-apk-asset-catalog
+  cancel-in-progress: true
+
 jobs:
   build-apk-catalog:
     runs-on: ubuntu-latest
