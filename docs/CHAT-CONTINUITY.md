@@ -206,3 +206,19 @@ Trước khi sửa:
 3. Không hỏi lại các quyết định đã ghi. Nếu link hội thoại chưa truy cập được hoặc yêu cầu mới chưa có trong tài liệu, nói rõ giới hạn.
 4. Trước và sau mỗi đợt thay đổi phải cập nhật CURRENT-STATUS, test/log và commit.
 5. Không BUILD APK, không merge PR và không deploy production nếu người dùng chưa yêu cầu/cho phép.
+
+
+## 12. Nguyên tắc bảo toàn kho — thay đổi mới là bổ sung
+
+**Chỉ thị hiện hành của chủ dự án (10/12/2026): toàn bộ nội dung đang có trong kho được giữ lại; các yêu cầu mới là phần bổ sung, không phải yêu cầu loại bỏ những gì đã tồn tại.**
+
+Áp dụng cho toàn bộ repository và các thành phần liên quan:
+- Không xóa file, thư mục, bảng dữ liệu, ID, asset, metadata, manifest, script, workflow, tài liệu hoặc chức năng hiện có chỉ vì một yêu cầu mới được thêm vào.
+- Không thay thế catalog/dataset hiện tại bằng một bộ dữ liệu mới; phiên bản mới phải được thêm theo fingerprint/version và giữ lịch sử cũ.
+- Không thu hẹp phạm vi hoặc diễn giải yêu cầu mới thành việc bỏ các tính năng/tài nguyên hiện tại. Mặc định là mở rộng tương thích ngược.
+- Khi cần chỉnh sửa hoặc tá cấu trúc để bổ sung chức năng, phải bảo toàn dữ liệu, API/CLI contract và hành vi đang có; thêm migration/compatibility layer nếu cần.
+- Không xóa hoặc ghi đè asset/ID hiện có chỉ vì có nguồn mới, bản mới, mapping mới hoặc phương pháp lưu trữ mới. Giữ bản gốc, provenance, checksum và lịch sử; bổ sung phiên bản/quan hệ thay thế một cách truy vết được.
+- Chỉ được xóa, thay thế không tương thích, đổi tên hoặc loại bỏ một thành phần khi chủ dự án chỉ định rõ chính xác thành phần đó và cho phép hành động đó. Nếu không có chỉ thị rõ, phải chọn phương án bổ sung song song.
+- Trước khi thay đổi, kiểm tra diff để bảo đảm không có thao tác xóa ngoài ý muốn; sau thay đổi phải báo rõ số lượng file/thành phần thêm, sửa, xóa. Mặc định số lượng xóa phải là **0**.
+
+Nguyên tắc này áp dụng xuyên suốt cho kho ID, COC-LIO, BOT-COC-LIO, AUTU-LIO và các tài liệu tiếp nối chat. Các quyết định cũ chỉ được xem là bổ sung/bối cảnh; không suy diễn rằng một yêu cầu mới tự động hủy bỏ nội dung hiện tại.
