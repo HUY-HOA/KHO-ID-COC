@@ -1,0 +1,38 @@
+name: Test ID lookup tools
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/query-ids.py"
+      - "scripts/query-assets.py"
+      - "tests/**"
+      - ".github/workflows/test-query-tools.yml"
+  pull_request:
+    paths:
+      - "scripts/query-ids.py"
+      - "scripts/query-assets.py"
+      - "tests/**"
+      - ".github/workflows/test-query-tools.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-query-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile lookup scripts
+        run: python3 -m py_compile scripts/query-ids.py scripts/query-assets.py
+
+      - name: Run lookup tests
+        run: python3 -m unittest discover -s tests -v
