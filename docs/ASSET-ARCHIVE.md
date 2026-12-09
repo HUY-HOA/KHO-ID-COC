@@ -44,6 +44,7 @@ The app-facing lookup layer is asset-map/:
 - references/: one row per visual reference with source table, field, row, export name, match method and status.
 - mapping-rules.json: the matching and identifier rules.
 - manifest.json: chunk paths and record counts.
+- asset-key-index.json: exact asset_key → asset chunk path + record offset, so an app can load one required asset chunk instead of scanning the entire asset catalog.
 
 ### Lookup by GlobalID
 
@@ -52,7 +53,7 @@ The app-facing lookup layer is asset-map/:
 3. Find the exact string value in items[].global_id.
 4. Walk the matching entity rows and their asset_references[].
 5. Collect the exact asset_keys[] only from references marked matched.
-6. Load the chunks.assets records and find those exact asset_key values.
+6. Read asset-key-index.json, group the exact asset_key values by chunk_path, and fetch only the required assets chunk(s). Use record_index to confirm each exact key before returning metadata.
 7. Use storage_path only for records with stored_in_repository=true. Keep container_reference and export_name together for SC container exports.
 
 A GlobalID is not a ShortID. A ShortID is not a UUID. Do not cast them into the same identifier field.
