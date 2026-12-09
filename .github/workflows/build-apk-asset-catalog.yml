@@ -11,6 +11,9 @@ on:
       - "scripts/build-asset-map.py"
       - "scripts/extract-registered-assets.py"
       - "scripts/extract-base-attachments.py"
+      - "scripts/write-catalog-pointer.py"
+      - "scripts/validate-catalog.py"
+      - "scripts/extract-media-assets.py"
       - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
 
@@ -234,13 +237,16 @@ jobs:
           fi
           python3 scripts/extract-registered-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/extract-base-attachments.py .work/clash-of-clans-19.32.4.apk "$version_root"
+          python3 scripts/extract-media-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/build-asset-map.py "$version_root"
+          python3 scripts/validate-catalog.py "$version_root" --hash
           mkdir -p data/generated
           rm -rf "data/generated/$version"
           cp -a "$version_root" "data/generated/$version"
+          python3 scripts/write-catalog-pointer.py "data/generated/$version" data/latest.json
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "data/generated/$version"
+          git config user.email "41898282+users.noreply.github.com"
+          git add "data/generated/$version" data/latest.json
           if git diff --cached --quiet; then
             echo "No APK catalog changes."
           else
