@@ -164,3 +164,21 @@ Ngoài asset lookup, kho có CLI riêng đọc trực tiếp `id-index/` và tr�
 Mặc định tool dùng catalog trong `data/latest.json`, ngôn ngữ bản dịch mặc định là `vi`; `--version-root` cho phép chọn fingerprint cũ. Kết quả có source table, source file, row index, field chính xác, raw source row và bản dịch tương ứng khi tìm được. Với giá trị trùng nhau ở nhiều bảng, xem table/field/row để phân biệt; không coi mọi kết quả cùng chuỗi là một ID duy nhất.
 
 `scripts/query-assets.py` vẫn giữ nguyên cho truy vấn asset-map theo GlobalID/ShortID/UUID/path; CLI mới bổ sung tra cứu bảng ID và localization, không thay thế công cụ cũ.
+
+
+## Multi-table SCINDEX assetdata và truy vấn resource/export
+
+Kho hiện hỗ trợ riêng cấu trúc nhiều bảng của `data/assetdata.scindex` (file này không phải định dạng đơn-bảng mà decoder SCINDEX cũ xử lý). Quy trình đã giải mã 31.679 giá trị khóa 128-bit, 4.223 đường dẫn và 31.679 bản ghi thuộc bốn bảng: `swf-texture` (781), `swf` (803), `movie-clip` (26.675), `sound` (3.420). Binary gốc vẫn được giữ tại `binary-indexes/data__assetdata.scindex.bin`; JSON chia chunk lưu dưới `scindex-catalog/data__assetdata.multitable/`.
+
+Tra cứu:
+```bash
+python3 scripts/query-scindex-assets.py --table-list
+python3 scripts/query-scindex-assets.py --table movie-clip --limit 20
+python3 scripts/query-scindex-assets.py --path sc/buildings.sc --limit 100
+python3 scripts/query-scindex-assets.py --path sfx/10_anni_cake_01.ogg
+python3 scripts/query-scindex-assets.py --export-name cannon_level_1
+python3 scripts/query-scindex-assets.py --key-hex 0123456789abcdef0123456789abcdef
+python3 scripts/query-scindex-assets.py --search cannon --limit 100
+```
+
+Khóa 16-byte vẫn được gọi là `opaque_128_bit_key`; không tự đổi tên thành GlobalID/UUID. `payload_offset`, block offsets và SHA-256 trỏ ngược về binary gốc để kiểm tra/tái trích xuất. Tổng SCINDEX hiện 21/21 decoded, nhưng coverage toàn catalog vẫn `partial` do asset references unresolved và các gap khác.
