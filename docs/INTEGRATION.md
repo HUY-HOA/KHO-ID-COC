@@ -1,0 +1,148 @@
+# Android and COC-LIO integration guide
+
+This document describes the static JSON and file contract for consuming the archive from COC-LIO or another Android application.
+
+## 1. Resolve the active version
+
+Read data/latest.json.
+
+The file points to:
+- active_catalog.game_data_version
+- active_catalog.paths.asset_map_manifest
+- active_catalog.paths.2d_manifest
+- active_catalog.paths.3d_manifest
+- attachment, media and registry manifests
+- summary counts and coverage status
+
+Build the version root as:
+
+    data/generated/<game_data_version>/
+
+Do not hard-code 19.32.2 in the app. When a new APK is processed, the workflow publishes a new version and updates data/latest.json.
+
+## 2. Resolve GlobalID to a physical file
+
+Use asset-map/manifest.json as the chunk index. It lists chunk paths relative to the asset-map/ directory.
+
+Resolution algorithm:
+
+1. Load chunks under chunks.by_global_id.
+2. Find the exact items[].global_id string.
+3. Read entities[] for that ID.
+4. Read each entity's asset_references[]; keep only status == "matched".
+5. Collect exact asset_keys[].
+6. Load chunks under chunks.assets, find exact asset_key.
+7. If stored_in_repository == true, use storage_path and verify the downloaded file against sha256.
+8. If the reference contains container_reference and export_name, keep both values for the SC container loader.
+
+Never use a GlobalID as a ShortID. Never substitute a UUID for either one.
+
+## 3. Data contract example
+
+A GlobalID index item has this conceptual shape:
+
+    {
+      "global_id": "123456",
+      "entities": [
+        {
+          "table": "logic/buildings",
+          "source_row_index": 42,
+          "asset_references": [
+            {
+              "field": "Icon",
+              "status": "matched",
+              "asset_keys": ["uuid:..."]
+            }
+          ]
+        }
+      ]
+    }
+
+An asset record retains fields such as:
+
+    {
+      "asset_key": "uuid:...",
+      "source": "assets.scdb",
+      "asset_path": "sc/example",
+      "asset_filename": "sc/example.sctx",
+      "asset_type": 0,
+      "short_id": "123",
+      "uuid": "...",
+      "present_in_apk": true,
+      "stored_in_repository": true,
+      "storage_path": "3d-assets/sc3d/example.glb",
+      "sha256": "..."
+    }
+
+These are schema illustrations, not guaranteed values. Read the real manifests and records for the active game version.
+
+## 4. Public GitHub delivery
+
+For the current public repository, raw file URLs follow this pattern:
+
+    https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main/data/generated/<version>/<storage_path>
+
+The application should:
+- cache manifests and index chunks locally;
+- use SHA-256 to validate cached/downloaded payloads;
+- store cache by game-data version and asset key;
+- use an explicit fallback when a resource is unresolved or not stored;
+- avoid downloading a large 3D model or container repeatedly.
+
+The archive is currently a static JSON/file repository, not a deployed REST API. Do not assume that an API endpoint or Cloudflare R2 bucket already exists.
+
+## 5. Private repository delivery
+
+If the repository is changed to private, anonymous raw URLs stop being a suitable app delivery mechanism. Never place a personal GitHub PAT or other long-lived secret inside an APK; an APK can be inspected and its embedded secret extracted.
+
+For private use, choose one of:
+- an authenticated backend that verifies the user and retrieves the files on the server side;
+- Cloudflare R2 with a Worker that issues short-lived, access-controlled downloads;
+- a manual import/sync path that copies the archive to the user's device.
+
+The current repository has not deployed the R2 bucket or Worker. Those require account-side configuration and secrets; the app should not be wired to fictitious endpoints.
+
+## 6. Android format handlers
+
+| Extension | Handling |
+|---|---|
+| PNG | Android Bitmap/ImageDecoder or image library |
+| GLB | glTF renderer; Filament is one option |
+| SCTX | Supercell texture decoder/runtime; do not treat as PNG |
+| SC | SC container parser and exact named export |
+| SI | Compatible icon/vector parser |
+| JSON/CSV | Metadata/data parser |
+| OGG/MP3 | Android media playback |
+| MP4 | Media3/ExoPlayer or platform video player |
+
+A GLB file may not be useful by itself if required textures, material data, rig or animation references are in companion resources. The app should follow the model's exact dependency records where present, rather than guessing from similar filenames.
+
+## 7. Recommended cache model
+
+Use a cache key based on:
+
+    <game_data_version>/<asset_key>/<sha256>
+
+This prevents a model or icon from one game version overwriting another. Keep metadata and binary cache separate:
+- metadata cache: latest pointer, asset map, entity index, manifests;
+- binary cache: downloaded payloads verified by SHA-256;
+- render cache: decoded textures, thumbnails and parsed GLB scenes.
+
+When the active version changes, refresh metadata first. Do not delete older binary caches until no open screen or saved village view depends on them.
+
+## 8. Integration status
+
+Currently available in the repository:
+- versioned source data and indexes;
+- direct 2D and 3D file directories;
+- attachment and media extraction scripts;
+- a GlobalID/ShortID/UUID mapping generator;
+- validation and latest-pointer generators.
+
+Not yet deployed:
+- REST API;
+- Cloudflare R2 bucket/public or private delivery;
+- thumbnails/preview web app;
+- an Android renderer for proprietary SC/SCTX/SI formats.
+
+These are separate implementation tasks; the presence of a binary file does not mean Android can render it without the appropriate decoder.
