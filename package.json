@@ -1,0 +1,12 @@
+{
+  "name": "clash-of-clans-id-archive",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs .work/source data/generated"
+  },
+  "dependencies": {
+    "sc-compression": "2.1.0"
+  }
+}
