@@ -7,6 +7,9 @@ on:
       - "scripts/decode-multitable-scindex.py"
       - "scripts/query-scindex-assets.py"
       - "scripts/build-assetdata-link-map.py"
+      - "scripts/query-assetdata-links.py"
+      - "tests/test-build-assetdata-link-map.py"
+      - "tests/test-query-assetdata-links.py"
       - "tests/test-decode-multitable-scindex.py"
       - "tests/test-query-scindex-assets.py"
       - "tests/test-build-assetdata-link-map.py"
@@ -37,7 +40,7 @@ jobs:
           python-version: "3.12"
 
       - name: Compile decoder and query utilities
-        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py scripts/build-assetdata-link-map.py
+        run: python3 -m py_compile scripts/decode-multitable-scindex.py scripts/query-scindex-assets.py scripts/build-assetdata-link-map.py scripts/query-assetdata-links.py
 
       - name: Run parser tests
         run: python3 tests/test-decode-multitable-scindex.py -v
@@ -47,6 +50,9 @@ jobs:
 
       - name: Test exact cross-source asset links
         run: python3 tests/test-build-assetdata-link-map.py -v
+
+      - name: Test assetdata crosswalk query CLI
+        run: python3 tests/test-query-assetdata-links.py -v
 
       - name: Decode the preserved APK assetdata binary
         run: |
@@ -84,4 +90,20 @@ jobs:
           assert tables["sound"]["counts"]["not_in_asset_map"] == 1739, tables["sound"]
           assert tables["swf-texture"]["counts"]["opaque_unmapped"] == 781, tables["swf-texture"]
           print("Real APK assetdata cross-source join checks passed.")
+          PY
+
+      - name: Smoke-test an exact movie-clip export lookup
+        run: |
+          python3 scripts/query-assetdata-links.py \
+            --version-root data/generated/19.32.2 \
+            --export-name april25_event_building > /tmp/export-query.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path("/tmp/export-query.json").read_text(encoding="utf-8"))
+          assert result["matched_records"] == 1, result
+          row = result["returned_records"][0]
+          assert row["swf_path"] == "sc/april25.sc", row
+          assert row["swf_asset"]["asset_map"]["uuid"] == "4b18244b-d09a-61d0-30ce-2e6cf4f180b2", row
+          print("Exact movie-clip export-to-SWF-to-UUID query passed.")
           PY
