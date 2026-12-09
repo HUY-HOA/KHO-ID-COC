@@ -79,12 +79,47 @@ jobs:
             if [ -d .work/scindex-input/scindex ] && find .work/scindex-input/scindex -type f -name '*.scindex' -print -quit | grep -q .; then
               git clone --filter=blob:none --no-checkout https://github.com/Enjoyop2/SC_INDEX_TOOL.git .work/scindex-tool
               git -C .work/scindex-tool checkout --detach 90718b8d8461d9617fc1e37dd0b6232bb9631f61
-              set +e
-              python3 .work/scindex-tool/main.py decode .work/scindex-input --json --no-verify > .work/scindex-decode.log 2>&1
-              decode_status=$?
-              set -e
-              echo "SCINDEX decoder exit code: $decode_status"
-              cat .work/scindex-decode.log
+              mkdir -p .work/scindex-input/csv .work/scindex-each
+              decoded_count=0
+              failed_count=0
+              for index_file in .work/scindex-input/scindex/*.scindex; do
+                [ -f "$index_file" ] || continue
+                file_name="$(basename "$index_file")"
+                stem="$file_name"
+                stem="${stem%_logic.scindex}"
+                if [ "$stem" = "$file_name" ]; then
+                  stem="${file_name%.scindex}"
+                fi
+                one=".work/scindex-each/$stem"
+                rm -rf "$one"
+                mkdir -p "$one/scindex"
+                cp "$index_file" "$one/scindex/$file_name"
+                if [ -f ".work/scindex-input/scindex/$stem.csv" ]; then
+                  cp ".work/scindex-input/scindex/$stem.csv" "$one/scindex/$stem.csv"
+                fi
+                set +e
+                python3 .work/scindex-tool/main.py decode "$one" --json --no-verify > "$one/decode.log" 2>&1
+                decode_status=$?
+                set -e
+                output_count=0
+                if [ -d "$one/csv" ]; then
+                  for decoded_file in "$one"/csv/*.json; do
+                    [ -f "$decoded_file" ] || continue
+                    cp "$decoded_file" .work/scindex-input/csv/
+                    output_count=$((output_count + 1))
+                  done
+                fi
+                if [ "$output_count" -gt 0 ]; then
+                  decoded_count=$((decoded_count + 1))
+                  echo "SCINDEX decoded: $file_name"
+                else
+                  failed_count=$((failed_count + 1))
+                  echo "SCINDEX failed (exit=$decode_status): $file_name"
+                  cat "$one/decode.log"
+                fi
+              done
+              echo "SCINDEX independent decode summary: $decoded_count decoded, $failed_count failed."
+              cat .work/scindex-input/inputs-manifest.json
               node scripts/merge-scindex.mjs .work/scindex-input .work/apk-generated .work/scindex-decode.log
             fi
           else
