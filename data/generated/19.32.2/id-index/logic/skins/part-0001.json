@@ -571,13 +571,6 @@
       "TID_BARBARIAN_KING_PEKKA"
     ],
     [
-      "pekka_sword",
-      "ParticleEffect3D",
-      8,
-      "PekkaKing",
-      "TID_BARBARIAN_KING_PEKKA"
-    ],
-    [
       "TRUE",
       "FeatureCustomModel",
       8,
@@ -704,13 +697,6 @@
       "TID_SKELETON_KING"
     ],
     [
-      "skeleton_Glow",
-      "ParticleEffect3D",
-      9,
-      "SkeletonKing",
-      "TID_SKELETON_KING"
-    ],
-    [
       "TRUE",
       "FeatureCustomModel",
       9,
@@ -825,13 +811,6 @@
     [
       "King Ability Effect",
       "AbilityTriggerEffect",
-      10,
-      "JollyKing",
-      "TID_JOLLY_KING"
-    ],
-    [
-      "jolly_sword",
-      "ParticleEffect3D",
       10,
       "JollyKing",
       "TID_JOLLY_KING"
@@ -2841,13 +2820,6 @@
     [
       "Wood Warden Die",
       "DieEffect",
-      30,
-      "ClockworkWarden",
-      "TID_CLOCKWORK_WARDEN"
-    ],
-    [
-      "clockwork_glow",
-      "ParticleEffect3D",
       30,
       "ClockworkWarden",
       "TID_CLOCKWORK_WARDEN"
@@ -6264,13 +6236,6 @@
     [
       "Party King 2 Ability Effect",
       "AbilityTriggerEffect",
-      60,
-      "AnniversaryKing",
-      "TID_ANNIVERSARY_KING"
-    ],
-    [
-      "party_bk_purple",
-      "ParticleEffect3D",
       60,
       "AnniversaryKing",
       "TID_ANNIVERSARY_KING"
@@ -10364,13 +10329,6 @@
       "TID_LEAGUE_WARDEN"
     ],
     [
-      "grandwarden_league_staff_glow",
-      "ParticleEffect3D",
-      91,
-      "LeagueWarden",
-      "TID_LEAGUE_WARDEN"
-    ],
-    [
       "TRUE",
       "FeatureCustomModel",
       91,
@@ -10786,13 +10744,6 @@
     [
       "sc3d/flyingfortress_default_01_a.sctx",
       "Texture",
-      96,
-      "CapitalFlyingFortressDefault",
-      null
-    ],
-    [
-      "flying_fortress_smoke",
-      "ParticleEffect3D",
       96,
       "CapitalFlyingFortressDefault",
       null
@@ -19184,13 +19135,6 @@
       "TID_WARMACHINE"
     ],
     [
-      "warmachine_weapon_glow",
-      "AbilityEffect3D",
-      165,
-      "WarmachineDefault",
-      "TID_WARMACHINE"
-    ],
-    [
       "TRUE",
       "FeatureCustomModel",
       165,
@@ -19317,13 +19261,6 @@
       "TID_ARMOREDMACHINE"
     ],
     [
-      "warmachine_weapon_glow",
-      "AbilityEffect3D",
-      166,
-      "ArmoredMachine",
-      "TID_ARMOREDMACHINE"
-    ],
-    [
       "TRUE",
       "FeatureCustomModel",
       166,
@@ -19445,13 +19382,6 @@
     [
       "Warmachine Power Hit",
       "AbilityHitEffect",
-      167,
-      "Warmachine002",
-      "TID_GOBLINMACHINE"
-    ],
-    [
-      "warmachine_weapon_glow",
-      "AbilityEffect3D",
       167,
       "Warmachine002",
       "TID_GOBLINMACHINE"
@@ -19590,13 +19520,6 @@
       "TID_STEAMPUNK_BATTLE_MACHINE"
     ],
     [
-      "skin_bm_steampunk_weapon_glow",
-      "AbilityEffect3D",
-      168,
-      "Warmachine003",
-      "TID_STEAMPUNK_BATTLE_MACHINE"
-    ],
-    [
       "TRUE",
       "FeatureCustomModel",
       168,
@@ -19718,13 +19641,6 @@
     [
       "Warmachine Winter Power Hit",
       "AbilityHitEffect",
-      169,
-      "OfTheNorthMachine",
-      "TID_OFTHENORTH_BATTLE_MACHINE"
-    ],
-    [
-      "warmachine_winter_ability",
-      "AbilityEffect3D",
       169,
       "OfTheNorthMachine",
       "TID_OFTHENORTH_BATTLE_MACHINE"
@@ -34164,13 +34080,6 @@
       "TID_CHARACTER_APRIL25TBRM"
     ],
     [
-      "ps_pekka_April25skin_Upgrade",
-      "AbilityEffect3D",
-      292,
-      "KANE",
-      "TID_CHARACTER_APRIL25TBRM"
-    ],
-    [
       "TRUE",
       "FeatureCustomModel",
       292,
@@ -35006,6 +34915,97 @@
     [
       "TID_SOUNDOFCLASH_KING",
       "TID",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "image/skin_icons/bk_soc_dl_opt.sctx",
+      "Icon",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "sc3d/barbking_soundofclash_a_dl_opt.sctx",
+      "Texture",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "ps_bk_soundofclashskin_deploy",
+      "DeployEffect",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "Barbarian King Attack Silent",
+      "AttackEffect",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "ps_bk_soundofclashskin_hit",
+      "HitEffect",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "BarbKing_SoundOfClash_Die",
+      "DieEffect",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "King Ability Effect",
+      "AbilityTriggerEffect",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "TRUE",
+      "FeatureCustomModel",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "TRUE",
+      "FeatureCustomTextures",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "TRUE",
+      "FeatureCustomEffects",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "FALSE",
+      "FeatureExtraEffects",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "50",
+      "PortraitCameraDefaultModelRotation",
+      301,
+      "SoundofClashKing",
+      "TID_SOUNDOFCLASH_KING"
+    ],
+    [
+      "45",
+      "RewardTrackCameraDefaultModelRotation",
       301,
       "SoundofClashKing",
       "TID_SOUNDOFCLASH_KING"

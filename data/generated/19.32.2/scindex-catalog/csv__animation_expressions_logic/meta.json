@@ -1,0 +1,39 @@
+{
+  "source_file": "csv/animation_expressions_logic.scindex",
+  "reference_csv": "csv/animation_expressions.csv",
+  "game_version": "19.32.2",
+  "parser_table": "logic-animation-expression-data",
+  "parser_version": 1,
+  "columns": [
+    "Name",
+    "Str1",
+    "Str2",
+    "GlobalID",
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "schema": {
+    "R": {
+      "0": "i4",
+      "1": "vs",
+      "2": "vs",
+      "3": "vs",
+      "4": "vs"
+    }
+  },
+  "entries": [
+    [
+      118000000,
+      0,
+      0,
+      2147483648
+    ]
+  ],
+  "flags": "00",
+  "flagnames": {},
+  "format": "scindex-meta/1",
+  "file": "animation_expressions_logic.scindex"
+}

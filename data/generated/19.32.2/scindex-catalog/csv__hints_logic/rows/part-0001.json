@@ -1,0 +1,2207 @@
+{
+  "source_file": "csv/hints_logic.scindex",
+  "first_row_index": 0,
+  "row_count": 155,
+  "rows": [
+    {
+      "Name": "welcome message",
+      "Str1": "TID_HINT_WELCOME",
+      "GlobalID": 27000000,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000000",
+        "idx": 0,
+        "hash8": "523b24743a27a298"
+      }
+    },
+    {
+      "Name": "Account security",
+      "GlobalID": 27000001,
+      "f0": 1,
+      "f1": 998,
+      "f2": -1,
+      "f3": "TID_HINT_ACCOUNT_SECURITY_1",
+      "f4": "",
+      "f5": true,
+      "_x": {
+        "key": "27000001",
+        "idx": 1,
+        "hash8": "81feede6068c3e31"
+      }
+    },
+    {
+      "Name": "Account security2",
+      "GlobalID": 27000002,
+      "f0": 1,
+      "f1": 998,
+      "f2": -1,
+      "f3": "TID_HINT_ACCOUNT_SECURITY_2",
+      "f4": "",
+      "f5": true,
+      "_x": {
+        "key": "27000002",
+        "idx": 2,
+        "hash8": "07305fb0ff6c29f4"
+      }
+    },
+    {
+      "Name": "upgrade cannons",
+      "Str1": "TID_HINT_UPGRADE_CANNONS",
+      "GlobalID": 27000003,
+      "f0": 1,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000003",
+        "idx": 3,
+        "hash8": "3ca2fc68fc162fd0"
+      }
+    },
+    {
+      "Name": "shield",
+      "Str1": "TID_HINT_SHIELD",
+      "GlobalID": 27000004,
+      "f0": 6,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000004",
+        "idx": 4,
+        "hash8": "d4962ca70b559fe5"
+      }
+    },
+    {
+      "Name": "upgrade troops",
+      "Str1": "TID_HINT_UPGRADE_TROOPS",
+      "GlobalID": 27000005,
+      "f0": 4,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000005",
+        "idx": 5,
+        "hash8": "fe2cb63614163b35"
+      }
+    },
+    {
+      "Name": "upgrade mines",
+      "Str1": "TID_HINT_UPGRADE_MINES",
+      "GlobalID": 27000006,
+      "f0": 1,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000006",
+        "idx": 6,
+        "hash8": "2fa268ee20b14288"
+      }
+    },
+    {
+      "Name": "buy housing",
+      "Str1": "TID_HINT_BUY_TROOP_HOUSING",
+      "GlobalID": 27000007,
+      "f0": 2,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000007",
+        "idx": 7,
+        "hash8": "8730300b886898fd"
+      }
+    },
+    {
+      "Name": "upgrade walls",
+      "Str1": "TID_HINT_UPGRADE_WALLS",
+      "GlobalID": 27000008,
+      "f0": 4,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000008",
+        "idx": 8,
+        "hash8": "a96b543afee95235"
+      }
+    },
+    {
+      "Name": "cannons do not work while upgrading",
+      "Str1": "TID_HINT_CANNON_UPGRADE_NOT_FUNCTIONING",
+      "GlobalID": 27000009,
+      "f0": 1,
+      "f1": 5,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000009",
+        "idx": 9,
+        "hash8": "5c7b6fb99f3a7d10"
+      }
+    },
+    {
+      "Name": "Resource buildings do not work while upgrading",
+      "Str1": "TID_HINT_RESOURCE_UPGRADE_NOT_FUNCTIONING",
+      "GlobalID": 27000010,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000010",
+        "idx": 10,
+        "hash8": "cd29071e63961ef7"
+      }
+    },
+    {
+      "Name": "Resource losses",
+      "Str1": "TID_HINT_RESOURCE_LOSSES",
+      "GlobalID": 27000011,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000011",
+        "idx": 11,
+        "hash8": "61050bf6a0436164"
+      }
+    },
+    {
+      "Name": "Defense and offence",
+      "Str1": "TID_HINT_DEFENSE",
+      "GlobalID": 27000012,
+      "f0": 1,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000012",
+        "idx": 12,
+        "hash8": "4d265f2e8badefa7"
+      }
+    },
+    {
+      "Name": "Barbarian",
+      "Str1": "TID_HINT_BARBARIAN_TARGET",
+      "GlobalID": 27000013,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000013",
+        "idx": 13,
+        "hash8": "a0caefb501ae13bb"
+      }
+    },
+    {
+      "Name": "Archer",
+      "Str1": "TID_HINT_ARCHER_TARGET",
+      "GlobalID": 27000014,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000014",
+        "idx": 14,
+        "hash8": "b5738aca912eb29d"
+      }
+    },
+    {
+      "Name": "Goblin",
+      "Str1": "TID_HINT_GOBLIN_TARGET",
+      "GlobalID": 27000015,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000015",
+        "idx": 15,
+        "hash8": "69798c7b0c2810f3"
+      }
+    },
+    {
+      "Name": "Goblin dmg",
+      "Str1": "TID_HINT_GOBLIN_DAMAGE",
+      "GlobalID": 27000016,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000016",
+        "idx": 16,
+        "hash8": "c2c7da471e010acc"
+      }
+    },
+    {
+      "Name": "Giant",
+      "Str1": "TID_HINT_GIANT_TARGET",
+      "GlobalID": 27000017,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000017",
+        "idx": 17,
+        "hash8": "24d2a567c7d1bd3c"
+      }
+    },
+    {
+      "Name": "Giant Deploy",
+      "Str1": "TID_HINT_GIANT_DEPLOY",
+      "GlobalID": 27000018,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000018",
+        "idx": 18,
+        "hash8": "a218f7baf3ca84f2"
+      }
+    },
+    {
+      "Name": "Wall breaker",
+      "Str1": "TID_HINT_WALLBREAKER_TARGET",
+      "GlobalID": 27000019,
+      "f0": 2,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000019",
+        "idx": 19,
+        "hash8": "1cfa24d79ec23a88"
+      }
+    },
+    {
+      "Name": "Wall breaker dmg",
+      "Str1": "TID_HINT_WALLBREAKER_DAMAGE",
+      "GlobalID": 27000020,
+      "f0": 2,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000020",
+        "idx": 20,
+        "hash8": "1bde4d9ed62d2d1b"
+      }
+    },
+    {
+      "Name": "Balloon",
+      "Str1": "TID_HINT_BALLOON_TARGET",
+      "GlobalID": 27000021,
+      "f0": 3,
+      "f1": 5,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000021",
+        "idx": 21,
+        "hash8": "ec318af454a2c49f"
+      }
+    },
+    {
+      "Name": "Balloon air",
+      "Str1": "TID_HINT_BALLOON_AIR",
+      "GlobalID": 27000022,
+      "f0": 3,
+      "f1": 5,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000022",
+        "idx": 22,
+        "hash8": "089ae402dbf42a42"
+      }
+    },
+    {
+      "Name": "Wizard",
+      "Str1": "TID_HINT_WIZARD_INFO",
+      "GlobalID": 27000023,
+      "f0": 3,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000023",
+        "idx": 23,
+        "hash8": "a735a790b5d021e1"
+      }
+    },
+    {
+      "Name": "Healer",
+      "Str1": "TID_HINT_HEALER_INFO",
+      "GlobalID": 27000024,
+      "f0": 3,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000024",
+        "idx": 24,
+        "hash8": "8c6fd1dfadeb1d04"
+      }
+    },
+    {
+      "Name": "Healer air",
+      "Str1": "TID_HINT_HEALER_AIR",
+      "GlobalID": 27000025,
+      "f0": 3,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000025",
+        "idx": 25,
+        "hash8": "2d66a8896cc03020"
+      }
+    },
+    {
+      "Name": "Dragon",
+      "Str1": "TID_HINT_DRAGON_AIR",
+      "GlobalID": 27000026,
+      "f0": 3,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000026",
+        "idx": 26,
+        "hash8": "b68d5c9882f024f8"
+      }
+    },
+    {
+      "Name": "Pekka",
+      "Str1": "TID_HINT_PEKKA_INFO",
+      "GlobalID": 27000027,
+      "f0": 3,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000027",
+        "idx": 27,
+        "hash8": "97834ceee13442fe"
+      }
+    },
+    {
+      "Name": "Pekka Trap",
+      "Str1": "TID_HINT_PEKKA_TRAP",
+      "GlobalID": 27000028,
+      "f0": 998,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000028",
+        "idx": 28,
+        "hash8": "8564adae9071ef9d"
+      }
+    },
+    {
+      "Name": "Witch info 1",
+      "Str1": "TID_HINT_WARLOCK_INFO_1",
+      "GlobalID": 27000029,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000029",
+        "idx": 29,
+        "hash8": "70202bd3fe78b6de"
+      }
+    },
+    {
+      "Name": "Witch info 2",
+      "Str1": "TID_HINT_WARLOCK_INFO_2",
+      "GlobalID": 27000030,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000030",
+        "idx": 30,
+        "hash8": "6818e6a20d89697e"
+      }
+    },
+    {
+      "Name": "Cannon",
+      "Str1": "TID_HINT_CANNON_TARGET",
+      "GlobalID": 27000031,
+      "f0": 1,
+      "f1": 2,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000031",
+        "idx": 31,
+        "hash8": "f375144ff737e153"
+      }
+    },
+    {
+      "Name": "Mortar",
+      "Str1": "TID_HINT_MORTAR_TARGET",
+      "GlobalID": 27000032,
+      "f0": 2,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000032",
+        "idx": 32,
+        "hash8": "779ece7197dc195e"
+      }
+    },
+    {
+      "Name": "Mortar Damage",
+      "Str1": "TID_HINT_MORTAR_DAMAGE",
+      "GlobalID": 27000033,
+      "f0": 2,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000033",
+        "idx": 33,
+        "hash8": "688fee1dde564bbc"
+      }
+    },
+    {
+      "Name": "Archer Tower",
+      "Str1": "TID_HINT_ARCHER_TOWER_TARGET",
+      "GlobalID": 27000034,
+      "f0": 1,
+      "f1": 2,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000034",
+        "idx": 34,
+        "hash8": "b1aad98a0e7385f1"
+      }
+    },
+    {
+      "Name": "Air Defense",
+      "Str1": "TID_HINT_AIR_DEFENSE_TARGET",
+      "GlobalID": 27000035,
+      "f0": 2,
+      "f1": 5,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000035",
+        "idx": 35,
+        "hash8": "a0df28b1cb88339f"
+      }
+    },
+    {
+      "Name": "Wizard Tower Dmg",
+      "Str1": "TID_HINT_WIZARD_TOWER_DAMAGE",
+      "GlobalID": 27000036,
+      "f0": 3,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000036",
+        "idx": 36,
+        "hash8": "f3b8c3d5eb25c1af"
+      }
+    },
+    {
+      "Name": "Wizard Tower",
+      "Str1": "TID_HINT_WIZARD_TOWER_TARGET",
+      "GlobalID": 27000037,
+      "f0": 3,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000037",
+        "idx": 37,
+        "hash8": "6153cb94542ef76f"
+      }
+    },
+    {
+      "Name": "Tesla hidden",
+      "Str1": "TID_HINT_TESLA_HIDDEN",
+      "GlobalID": 27000038,
+      "f0": 4,
+      "f1": 7,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000038",
+        "idx": 38,
+        "hash8": "80c5281c261150d4"
+      }
+    },
+    {
+      "Name": "Tesla Target",
+      "Str1": "TID_HINT_TESLA_TARGET",
+      "GlobalID": 27000039,
+      "f0": 4,
+      "f1": 7,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000039",
+        "idx": 39,
+        "hash8": "980f68c16ca5b6d7"
+      }
+    },
+    {
+      "Name": "Traps info",
+      "Str1": "TID_HINT_TRAPS_TARGET",
+      "GlobalID": 27000040,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000040",
+        "idx": 40,
+        "hash8": "3345f036095a35a5"
+      }
+    },
+    {
+      "Name": "Obstacles",
+      "Str1": "TID_HINT_OBSTACLES",
+      "GlobalID": 27000041,
+      "f0": 1,
+      "f1": 4,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000041",
+        "idx": 41,
+        "hash8": "b518a4e74565b69a"
+      }
+    },
+    {
+      "Name": "Battle Log",
+      "Str1": "TID_HINT_BATTLE_LOG",
+      "GlobalID": 27000042,
+      "f0": 2,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000042",
+        "idx": 42,
+        "hash8": "7a81a6fceeb4cc94"
+      }
+    },
+    {
+      "Name": "Replay",
+      "Str1": "TID_HINT_REPLAY",
+      "GlobalID": 27000043,
+      "f0": 2,
+      "f1": 5,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000043",
+        "idx": 43,
+        "hash8": "3df3b32129fc5025"
+      }
+    },
+    {
+      "Name": "Enemy Town Hall",
+      "Str1": "TID_HINT_ENEMY_TOWN_HALL",
+      "GlobalID": 27000044,
+      "f0": 2,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000044",
+        "idx": 44,
+        "hash8": "66f97a7bf1b1a544"
+      }
+    },
+    {
+      "Name": "Clan Castle",
+      "Str1": "TID_HINT_CLAN_CASTLE",
+      "GlobalID": 27000045,
+      "f0": 1,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000045",
+        "idx": 45,
+        "hash8": "cc9cd56e97db8fb3"
+      }
+    },
+    {
+      "Name": "Camp",
+      "Str1": "TID_HINT_CAMP",
+      "GlobalID": 27000046,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000046",
+        "idx": 46,
+        "hash8": "99d9a042689946c9"
+      }
+    },
+    {
+      "Name": "shield2",
+      "Str1": "TID_HINT_SHIELD2",
+      "GlobalID": 27000047,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000047",
+        "idx": 47,
+        "hash8": "226fc97d475810d2"
+      }
+    },
+    {
+      "Name": "Shield Gain",
+      "Str1": "TID_HINT_SHIELD_GAIN",
+      "GlobalID": 27000048,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000048",
+        "idx": 48,
+        "hash8": "6cd5d841563cf022"
+      }
+    },
+    {
+      "Name": "Shield Gain Time",
+      "Str1": "TID_HINT_SHIELD_GAIN_TIME",
+      "GlobalID": 27000049,
+      "f0": 2,
+      "f1": 4,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000049",
+        "idx": 49,
+        "hash8": "2912c1cf75aed96a"
+      }
+    },
+    {
+      "Name": "Shield Lose",
+      "Str1": "TID_HINT_SHIELD_LOSE",
+      "GlobalID": 27000050,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000050",
+        "idx": 50,
+        "hash8": "bebb4e4333d56041"
+      }
+    },
+    {
+      "Name": "Shield Single Player",
+      "Str1": "TID_HINT_SHIELD_SINGLE_PLAYER",
+      "GlobalID": 27000051,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000051",
+        "idx": 51,
+        "hash8": "b4988defb3b72325"
+      }
+    },
+    {
+      "Name": "Guard",
+      "Str1": "TID_HINT_GUARD",
+      "GlobalID": 27000052,
+      "f0": 2,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000052",
+        "idx": 52,
+        "hash8": "8201683fff2709fc"
+      }
+    },
+    {
+      "Name": "Guard Gain",
+      "Str1": "TID_HINT_GUARD_GAIN",
+      "GlobalID": 27000053,
+      "f0": 2,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000053",
+        "idx": 53,
+        "hash8": "75d1cfe85df00e9e"
+      }
+    },
+    {
+      "Name": "Guard Gain Time",
+      "Str1": "TID_HINT_GUARD_GAIN_TIME",
+      "GlobalID": 27000054,
+      "f0": 3,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000054",
+        "idx": 54,
+        "hash8": "1351367e202c9273"
+      }
+    },
+    {
+      "Name": "Guard Lose",
+      "Str1": "TID_HINT_GUARD_LOSE",
+      "GlobalID": 27000055,
+      "f0": 2,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000055",
+        "idx": 55,
+        "hash8": "ef4f9bb8f8f1e4dd"
+      }
+    },
+    {
+      "Name": "Single Player",
+      "Str1": "TID_HINT_SINGLE_PLAYER_REWARDS",
+      "GlobalID": 27000056,
+      "f0": 2,
+      "f1": 7,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000056",
+        "idx": 56,
+        "hash8": "bc26bc8849163538"
+      }
+    },
+    {
+      "Name": "Trophy Count",
+      "Str1": "TID_HINT_TROPHY_COUNT",
+      "GlobalID": 27000057,
+      "f0": 5,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000057",
+        "idx": 57,
+        "hash8": "2a0eaa6fbc463de3"
+      }
+    },
+    {
+      "Name": "Achievements",
+      "Str1": "TID_HINT_ACHIEVEMENT_GEMS",
+      "GlobalID": 27000058,
+      "f0": 2,
+      "f1": 4,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000058",
+        "idx": 58,
+        "hash8": "8e0e2ecc4322de20"
+      }
+    },
+    {
+      "Name": "Town Hall Unlocks",
+      "Str1": "TID_HINT_UNLOCKS",
+      "GlobalID": 27000059,
+      "f0": 1,
+      "f1": 3,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000059",
+        "idx": 59,
+        "hash8": "2f408267824b110a"
+      }
+    },
+    {
+      "Name": "Rebuild clan castle",
+      "Str1": "TID_HINT_REBUILD_CLANCASTLE",
+      "GlobalID": 27000060,
+      "f0": 3,
+      "f1": 5,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000060",
+        "idx": 60,
+        "hash8": "b9c3a6efa22b184b"
+      }
+    },
+    {
+      "Name": "Clan Requests",
+      "Str1": "TID_HINT_CLAN_REINFORCEMENTS",
+      "GlobalID": 27000061,
+      "f0": 3,
+      "f1": 5,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000061",
+        "idx": 61,
+        "hash8": "e19d8c0e473b382e"
+      }
+    },
+    {
+      "Name": "Clan Defend",
+      "Str1": "TID_HINT_CLAN_TROOP_DEPLOY",
+      "GlobalID": 27000062,
+      "f0": 4,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000062",
+        "idx": 62,
+        "hash8": "8a144d1e6ac6f8aa"
+      }
+    },
+    {
+      "Name": "Lightning Spell",
+      "Str1": "TID_HINT_SPELL_LIGTHNING",
+      "GlobalID": 27000063,
+      "f0": 4,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000063",
+        "idx": 63,
+        "hash8": "e93ab019dd390287"
+      }
+    },
+    {
+      "Name": "Healing Spell",
+      "Str1": "TID_HINT_SPELL_HEALING",
+      "GlobalID": 27000064,
+      "f0": 4,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000064",
+        "idx": 64,
+        "hash8": "9bfa75e250114b8e"
+      }
+    },
+    {
+      "Name": "Rage Spell",
+      "Str1": "TID_HINT_SPELL_RAGE",
+      "GlobalID": 27000065,
+      "f0": 4,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000065",
+        "idx": 65,
+        "hash8": "a40f39b0ce43b7cd"
+      }
+    },
+    {
+      "Name": "Jump spell",
+      "Str1": "TID_HINT_SPELL_JUMP",
+      "GlobalID": 27000066,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000066",
+        "idx": 66,
+        "hash8": "4131a1df8a9712fb"
+      }
+    },
+    {
+      "Name": "Jump spell2",
+      "Str1": "TID_HINT_SPELL_JUMP_2",
+      "GlobalID": 27000067,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000067",
+        "idx": 67,
+        "hash8": "8e366ff18d99c2c7"
+      }
+    },
+    {
+      "Name": "Jump spell Upgrade",
+      "Str1": "TID_HINT_SPELL_JUMP_DURATION",
+      "GlobalID": 27000068,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000068",
+        "idx": 68,
+        "hash8": "b9f62ffd20ef22f5"
+      }
+    },
+    {
+      "Name": "Freeze spell",
+      "Str1": "TID_HINT_SPELL_FREEZE",
+      "GlobalID": 27000069,
+      "f0": 8,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000069",
+        "idx": 69,
+        "hash8": "6651ef1d49f9a96f"
+      }
+    },
+    {
+      "Name": "Freeze spell Upgrade",
+      "Str1": "TID_HINT_SPELL_FREEZE_DURATION",
+      "GlobalID": 27000070,
+      "f0": 8,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000070",
+        "idx": 70,
+        "hash8": "d0761b1f40606546"
+      }
+    },
+    {
+      "Name": "Forums",
+      "Str1": "TID_HINT_FORUMS",
+      "GlobalID": 27000071,
+      "f0": 998,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000071",
+        "idx": 71,
+        "hash8": "f7fe799c212269cd"
+      }
+    },
+    {
+      "Name": "Laboratory",
+      "Str1": "TID_HINT_LABORATORY",
+      "GlobalID": 27000072,
+      "f0": 2,
+      "f1": 3,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000072",
+        "idx": 72,
+        "hash8": "49e85b65223476d7"
+      }
+    },
+    {
+      "Name": "DPS",
+      "Str1": "TID_HINT_DPS",
+      "GlobalID": 27000073,
+      "f0": 5,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000073",
+        "idx": 73,
+        "hash8": "083339dc738b1396"
+      }
+    },
+    {
+      "Name": "Cancel upgrades",
+      "Str1": "TID_HINT_LABORATORY_UPGRADES",
+      "GlobalID": 27000074,
+      "f0": 3,
+      "f1": 6,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000074",
+        "idx": 74,
+        "hash8": "8683487587925f86"
+      }
+    },
+    {
+      "Name": "Usable While upgrading",
+      "Str1": "TID_HINT_USABLE_WHILE_UPGRADING",
+      "GlobalID": 27000075,
+      "f0": 3,
+      "f1": 5,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000075",
+        "idx": 75,
+        "hash8": "64472980706706d6"
+      }
+    },
+    {
+      "Name": "End Battle",
+      "Str1": "TID_HINT_END_BATTLE",
+      "GlobalID": 27000076,
+      "f0": 5,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000076",
+        "idx": 76,
+        "hash8": "c0004f66dcdce5e0"
+      }
+    },
+    {
+      "Name": "Report",
+      "Str1": "TID_HINT_CHAT_REPORT",
+      "GlobalID": 27000077,
+      "f0": 1,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000077",
+        "idx": 77,
+        "hash8": "3ac74c2d799ff0cf"
+      }
+    },
+    {
+      "Name": "Report limit",
+      "Str1": "TID_HINT_CHAT_REPORT_LIMIT",
+      "GlobalID": 27000078,
+      "f0": 1,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000078",
+        "idx": 78,
+        "hash8": "9714ab2b9741cca8"
+      }
+    },
+    {
+      "Name": "Revenge of revenge",
+      "Str1": "TID_HINT_REVENGE_OF_REVENGE",
+      "GlobalID": 27000079,
+      "f0": 5,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000079",
+        "idx": 79,
+        "hash8": "b85a73f2297d89d2"
+      }
+    },
+    {
+      "Name": "Battle end",
+      "Str1": "TID_HINT_BATTLE_ENDS",
+      "GlobalID": 27000080,
+      "f0": 5,
+      "f1": 7,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000080",
+        "idx": 80,
+        "hash8": "b5e4dcd963d1676d"
+      }
+    },
+    {
+      "Name": "Ad for X-Bow",
+      "Str1": "TID_HINT_XBOW_LVL_8",
+      "GlobalID": 27000081,
+      "f0": 7,
+      "f1": 7,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000081",
+        "idx": 81,
+        "hash8": "7e1f7011a414bc78"
+      }
+    },
+    {
+      "Name": "X-Bow target",
+      "Str1": "TID_HINT_XBOW_TARGETS_1",
+      "GlobalID": 27000082,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000082",
+        "idx": 82,
+        "hash8": "8b9257c8fd9c366b"
+      }
+    },
+    {
+      "Name": "X-Bow target2",
+      "Str1": "TID_HINT_XBOW_TARGETS_2",
+      "GlobalID": 27000083,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000083",
+        "idx": 83,
+        "hash8": "78b63243765f3fda"
+      }
+    },
+    {
+      "Name": "Inferno target",
+      "Str1": "TID_HINT_INFERNO_TOWER_TARGETS_1",
+      "GlobalID": 27000084,
+      "f0": 8,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000084",
+        "idx": 84,
+        "hash8": "c24f12f6350fa3a3"
+      }
+    },
+    {
+      "Name": "Inferno target2",
+      "Str1": "TID_HINT_INFERNO_TOWER_TARGETS_2",
+      "GlobalID": 27000085,
+      "f0": 8,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000085",
+        "idx": 85,
+        "hash8": "ca0cb1e7f6fbd3f0"
+      }
+    },
+    {
+      "Name": "Resource boost",
+      "Str1": "TID_HINT_BOOST_RESOURCES",
+      "GlobalID": 27000086,
+      "f0": 3,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000086",
+        "idx": 86,
+        "hash8": "189644c1ff175c3e"
+      }
+    },
+    {
+      "Name": "Spell boost",
+      "Str1": "TID_HINT_BOOST_SPELLS",
+      "GlobalID": 27000087,
+      "f0": 4,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000087",
+        "idx": 87,
+        "hash8": "b628f46934afce33"
+      }
+    },
+    {
+      "Name": "Training boost",
+      "Str1": "TID_HINT_BOOST_TRAINING",
+      "GlobalID": 27000088,
+      "f0": 2,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000088",
+        "idx": 88,
+        "hash8": "aaf2dd7a4925f7e0"
+      }
+    },
+    {
+      "Name": "Use spells",
+      "Str1": "TID_HINT_USE_SPELLS",
+      "GlobalID": 27000089,
+      "f0": 5,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000089",
+        "idx": 89,
+        "hash8": "beb7167b0fa19752"
+      }
+    },
+    {
+      "Name": "Dark Elixir Usage",
+      "Str1": "TID_HINT_DARK_ELIXIR_USAGE",
+      "GlobalID": 27000090,
+      "f0": 5,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000090",
+        "idx": 90,
+        "hash8": "089ca6443b0dfed3"
+      }
+    },
+    {
+      "Name": "Dark Elixir Buildings",
+      "Str1": "TID_HINT_DARK_ELIXIR_BUILDINGS",
+      "GlobalID": 27000091,
+      "f0": 5,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000091",
+        "idx": 91,
+        "hash8": "2ea84d4096c70c3b"
+      }
+    },
+    {
+      "Name": "Dark Elixir Loot",
+      "Str1": "TID_HINT_DARK_ELIXIR_LOOT",
+      "GlobalID": 27000092,
+      "f0": 6,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000092",
+        "idx": 92,
+        "hash8": "4a46b6037c9d7b63"
+      }
+    },
+    {
+      "Name": "Use of heroes",
+      "Str1": "TID_HINT HEROES_USE",
+      "GlobalID": 27000093,
+      "f0": 6,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000093",
+        "idx": 93,
+        "hash8": "84ee08a846763f44"
+      }
+    },
+    {
+      "Name": "Heroes dont die",
+      "Str1": "TID_HINT HEROES_DIE",
+      "GlobalID": 27000094,
+      "f0": 6,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000094",
+        "idx": 94,
+        "hash8": "e220f819b6cd487b"
+      }
+    },
+    {
+      "Name": "Heroes regenerate",
+      "Str1": "TID_HINT HEROES_REGENERATE",
+      "GlobalID": 27000095,
+      "f0": 6,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000095",
+        "idx": 95,
+        "hash8": "c43b7dcb0114affd"
+      }
+    },
+    {
+      "Name": "Barbarian king hint",
+      "Str1": "TID_HINT HERO_BARBARIAN_KING",
+      "GlobalID": 27000096,
+      "f0": 6,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000096",
+        "idx": 96,
+        "hash8": "9911f93c5bf60d45"
+      }
+    },
+    {
+      "Name": "Archer Queen hint",
+      "Str1": "TID_HINT HERO_ARCHER_QUEEN",
+      "GlobalID": 27000097,
+      "f0": 6,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000097",
+        "idx": 97,
+        "hash8": "72c3357543bbcb88"
+      }
+    },
+    {
+      "Name": "Loot bonus",
+      "Str1": "TID_HINT LOOT_BONUS",
+      "GlobalID": 27000098,
+      "f0": 3,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000098",
+        "idx": 98,
+        "hash8": "cd67db1ace9a243a"
+      }
+    },
+    {
+      "Name": "League placement",
+      "Str1": "TID_HINT LEAGUE_PLACEMENT",
+      "GlobalID": 27000099,
+      "f0": 4,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000099",
+        "idx": 99,
+        "hash8": "3ffa04bd6558fc19"
+      }
+    },
+    {
+      "Name": "League promotion",
+      "Str1": "TID_HINT LEAGUE_PROMOTION",
+      "GlobalID": 27000100,
+      "f0": 5,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000100",
+        "idx": 100,
+        "hash8": "0b204b83f9a8942d"
+      }
+    },
+    {
+      "Name": "League demotion",
+      "Str1": "TID_HINT LEAGUE_DEMOTION",
+      "GlobalID": 27000101,
+      "f0": 5,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000101",
+        "idx": 101,
+        "hash8": "d20ed392beb8782c"
+      }
+    },
+    {
+      "Name": "League shuffling",
+      "Str1": "TID_HINT LEAGUE_SHUFFLING",
+      "GlobalID": 27000102,
+      "f0": 6,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000102",
+        "idx": 102,
+        "hash8": "9289827e22e830d0"
+      }
+    },
+    {
+      "Name": "Tournament",
+      "Str1": "TID_HINT TOURNAMENT",
+      "GlobalID": 27000103,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000103",
+        "idx": 103,
+        "hash8": "28b21cf088846a66"
+      }
+    },
+    {
+      "Name": "Air Mine Minion",
+      "Str1": "TID_HINT_AIR_MINE_MINION",
+      "GlobalID": 27000104,
+      "f0": 6,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000104",
+        "idx": 104,
+        "hash8": "108693c9ef65b583"
+      }
+    },
+    {
+      "Name": "Village Edit Mode",
+      "Str1": "TID_HINT_VILLAGE_EDIT_MODE",
+      "GlobalID": 27000105,
+      "f0": 3,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000105",
+        "idx": 105,
+        "hash8": "3b6b6df55567d279"
+      }
+    },
+    {
+      "Name": "Trap upgrading",
+      "Str1": "TID_HINT_TRAP_UPGRADING",
+      "GlobalID": 27000106,
+      "f0": 2,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000106",
+        "idx": 106,
+        "hash8": "c4d7f5d360164be9"
+      }
+    },
+    {
+      "Name": "Safeguard progress",
+      "Str1": "TID_HINT_SAFEGUARD_PROGRESS",
+      "GlobalID": 27000107,
+      "f0": 2,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "f5": true,
+      "_x": {
+        "key": "27000107",
+        "idx": 107,
+        "hash8": "4640de552e4b9ebf"
+      }
+    },
+    {
+      "Name": "Clan War",
+      "Str1": "TID_HINT_CLAN_WAR",
+      "GlobalID": 27000108,
+      "f0": 2,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000108",
+        "idx": 108,
+        "hash8": "0115667fb6297bba"
+      }
+    },
+    {
+      "Name": "Name change",
+      "Str1": "TID_HINT_NAMECHANGE",
+      "GlobalID": 27000109,
+      "f0": 998,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000109",
+        "idx": 109,
+        "hash8": "ce26ae4b48a22abc"
+      }
+    },
+    {
+      "Name": "Storages are immune to damaging spells",
+      "Str1": "TID_HINT_STORAGES_SPELL_IMMUNITY",
+      "GlobalID": 27000110,
+      "f0": 4,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000110",
+        "idx": 110,
+        "hash8": "2b00fe61fa4846dd"
+      }
+    },
+    {
+      "Name": "Clan chat profanity filter",
+      "Str1": "TID_HINT_CLAN_CHAT_PROFANITY_FILTER",
+      "GlobalID": 27000111,
+      "f0": 2,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "f5": true,
+      "_x": {
+        "key": "27000111",
+        "idx": 111,
+        "hash8": "c733642612a1d380"
+      }
+    },
+    {
+      "Name": "Haste Spell",
+      "Str1": "TID_HINT_SPELL_SPEEDUP",
+      "GlobalID": 27000112,
+      "f0": 8,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000112",
+        "idx": 112,
+        "hash8": "cb82f2fa400f2a3d"
+      }
+    },
+    {
+      "Name": "Earthquake Spell 1",
+      "Str1": "TID_HINT_SPELL_EARTHQUAKE1",
+      "GlobalID": 27000113,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000113",
+        "idx": 113,
+        "hash8": "b226c581d4ea5192"
+      }
+    },
+    {
+      "Name": "Earthquake Spell 2",
+      "Str1": "TID_HINT_SPELL_EARTHQUAKE2",
+      "GlobalID": 27000114,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000114",
+        "idx": 114,
+        "hash8": "4ca702f4fbfb0c39"
+      }
+    },
+    {
+      "Name": "Toxic Spell 1",
+      "Str1": "TID_HINT_SPELL_POISON_CLOUD1",
+      "GlobalID": 27000115,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000115",
+        "idx": 115,
+        "hash8": "09850cc2a599ee01"
+      }
+    },
+    {
+      "Name": "Toxic Spell 2",
+      "Str1": "TID_HINT_SPELL_POISON_CLOUD2",
+      "GlobalID": 27000116,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000116",
+        "idx": 116,
+        "hash8": "46f9f9cf3824a52e"
+      }
+    },
+    {
+      "Name": "Dark Spells",
+      "Str1": "TID_HINT_DARK_SPELLS",
+      "GlobalID": 27000117,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000117",
+        "idx": 117,
+        "hash8": "b3185625ad770127"
+      }
+    },
+    {
+      "Name": "Artillery",
+      "Str1": "TID_HINT_ARTILLERY",
+      "GlobalID": 27000118,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000118",
+        "idx": 118,
+        "hash8": "a03dc8692631fcbf"
+      }
+    },
+    {
+      "Name": "Artillery2",
+      "Str1": "TID_HINT_ARTILLERY2",
+      "GlobalID": 27000119,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000119",
+        "idx": 119,
+        "hash8": "efa7701c9c33c324"
+      }
+    },
+    {
+      "Name": "Artillery3",
+      "Str1": "TID_HINT_ARTILLERY3",
+      "GlobalID": 27000120,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000120",
+        "idx": 120,
+        "hash8": "eaecd36b1072f9c3"
+      }
+    },
+    {
+      "Name": "Grand Warden Hint",
+      "Str1": "TID_HINT_HERO_GRAND_WARDEN",
+      "GlobalID": 27000121,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000121",
+        "idx": 121,
+        "hash8": "fa4f490e51952b95"
+      }
+    },
+    {
+      "Name": "Grand Warden Mode",
+      "Str1": "TID_HINT_HERO_GRAND_WARDEN",
+      "GlobalID": 27000122,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000122",
+        "idx": 122,
+        "hash8": "dcce941610bbc6fc"
+      }
+    },
+    {
+      "Name": "Artillery Target",
+      "Str1": "TID_HINT_ARTILLERY_TARGET",
+      "GlobalID": 27000123,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000123",
+        "idx": 123,
+        "hash8": "7086be17507a4fb7"
+      }
+    },
+    {
+      "Name": "Artillery Target2",
+      "Str1": "TID_HINT_ARTILLERY_TARGET2",
+      "GlobalID": 27000124,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000124",
+        "idx": 124,
+        "hash8": "f6f7b7c6a5462429"
+      }
+    },
+    {
+      "Name": "Artillery Target3",
+      "Str1": "TID_HINT_ARTILLERY_TARGET3",
+      "GlobalID": 27000125,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000125",
+        "idx": 125,
+        "hash8": "e42f0cf71be70861"
+      }
+    },
+    {
+      "Name": "Treasury",
+      "Str1": "TID_HINT_TREASURY",
+      "GlobalID": 27000126,
+      "f0": 3,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000126",
+        "idx": 126,
+        "hash8": "66709494393741f7"
+      }
+    },
+    {
+      "Name": "Loot Cart",
+      "Str1": "TID_HINT_LOOT_CART",
+      "GlobalID": 27000127,
+      "f0": 1,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000127",
+        "idx": 127,
+        "hash8": "8e3eeaa6c1d9937d"
+      }
+    },
+    {
+      "Name": "Star Bonus",
+      "Str1": "TID_HINT_STAR_BONUS",
+      "GlobalID": 27000128,
+      "f0": 2,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000128",
+        "idx": 128,
+        "hash8": "eb2e46275c849218"
+      }
+    },
+    {
+      "Name": "Star Bonus League",
+      "Str1": "TID_HINT_STAR_BONUS_LEAGUE",
+      "GlobalID": 27000129,
+      "f0": 998,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000129",
+        "idx": 129,
+        "hash8": "e1404ee9118475dd"
+      }
+    },
+    {
+      "Name": "Rebuild boat",
+      "Str1": "TID_HINT_REBUILD_BOAT",
+      "GlobalID": 27000130,
+      "f0": 3,
+      "f1": 998,
+      "f2": -1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000130",
+        "idx": 130,
+        "hash8": "940473ae9c9cf2ab"
+      }
+    },
+    {
+      "Name": "Troop abilities",
+      "Str1": "TID_HINT_TROOP_ABILITIES",
+      "GlobalID": 27000131,
+      "f0": 1,
+      "f1": 3,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000131",
+        "idx": 131,
+        "hash8": "7a72a3f07d0ca00f"
+      }
+    },
+    {
+      "Name": "Resources are safe",
+      "Str1": "TID_HINT_RESOURCES_ARE_SAFE",
+      "GlobalID": 27000132,
+      "f0": 1,
+      "f1": 998,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000132",
+        "idx": 132,
+        "hash8": "30e86efe267d9ad3"
+      }
+    },
+    {
+      "Name": "Archer Tower2",
+      "Str1": "TID_HINT_ARCHER_TOWER2",
+      "GlobalID": 27000133,
+      "f0": 1,
+      "f1": 3,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000133",
+        "idx": 133,
+        "hash8": "4b86b2c62922157f"
+      }
+    },
+    {
+      "Name": "Swap Troops",
+      "Str1": "TID_HINT_SWAP_TROOPS",
+      "GlobalID": 27000134,
+      "f0": 1,
+      "f1": 998,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000134",
+        "idx": 134,
+        "hash8": "dc85b8262575ffab"
+      }
+    },
+    {
+      "Name": "Gem Mine",
+      "Str1": "TID_HINT_GEM_MINE",
+      "GlobalID": 27000135,
+      "f0": 1,
+      "f1": 2,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000135",
+        "idx": 135,
+        "hash8": "24e2c307cd01dfc1"
+      }
+    },
+    {
+      "Name": "Airground Mines",
+      "Str1": "TID_HINT_AIRGROUND_MINES",
+      "GlobalID": 27000136,
+      "f0": 1,
+      "f1": 3,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000136",
+        "idx": 136,
+        "hash8": "f1aac4ac8787e55a"
+      }
+    },
+    {
+      "Name": "Push Trap",
+      "Str1": "TID_HINT_PUSH_TRAP",
+      "GlobalID": 27000137,
+      "f0": 1,
+      "f1": 3,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000137",
+        "idx": 137,
+        "hash8": "adb54a4a536e5131"
+      }
+    },
+    {
+      "Name": "Crusher",
+      "Str1": "TID_HINT_CRUSHER",
+      "GlobalID": 27000138,
+      "f0": 2,
+      "f1": 4,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000138",
+        "idx": 138,
+        "hash8": "598a70a2dbccd3a5"
+      }
+    },
+    {
+      "Name": "Clock Tower",
+      "Str1": "TID_HINT_CLOCK_TOWER",
+      "GlobalID": 27000139,
+      "f0": 2,
+      "f1": 4,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000139",
+        "idx": 139,
+        "hash8": "a9e807a2926f0eb6"
+      }
+    },
+    {
+      "Name": "Toxic Minion",
+      "Str1": "TID_HINT_TOXIC_MINION",
+      "GlobalID": 27000140,
+      "f0": 2,
+      "f1": 4,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000140",
+        "idx": 140,
+        "hash8": "c5e93a92231442ab"
+      }
+    },
+    {
+      "Name": "Warmachine1",
+      "Str1": "TID_HINT_WARMACHINE1",
+      "GlobalID": 27000141,
+      "f0": 3,
+      "f1": 4,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000141",
+        "idx": 141,
+        "hash8": "5ffd25e22b3e7e4d"
+      }
+    },
+    {
+      "Name": "Warmachine2",
+      "Str1": "TID_HINT_WARMACHINE2",
+      "GlobalID": 27000142,
+      "f0": 4,
+      "f1": 998,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000142",
+        "idx": 142,
+        "hash8": "c370b718e916a2de"
+      }
+    },
+    {
+      "Name": "Gear Up",
+      "Str1": "TID_HINT_GEAR_UP",
+      "GlobalID": 27000143,
+      "f0": 3,
+      "f1": 998,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000143",
+        "idx": 143,
+        "hash8": "cd9d0b2a065bf388"
+      }
+    },
+    {
+      "Name": "VS Battle2",
+      "Str1": "TID_HINT_VERSUS_BATTLE2",
+      "GlobalID": 27000144,
+      "f0": 1,
+      "f1": 998,
+      "f2": 1,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000144",
+        "idx": 144,
+        "hash8": "a67ff9e54254913c"
+      }
+    },
+    {
+      "Name": "Clan Games",
+      "Str1": "TID_HINT_CLAN_GAMES",
+      "GlobalID": 27000145,
+      "f0": 5,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000145",
+        "idx": 145,
+        "hash8": "2cc1404bc020f3a6"
+      }
+    },
+    {
+      "Name": "Trader",
+      "Str1": "TID_HINT_TRADER",
+      "GlobalID": 27000146,
+      "f0": 7,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000146",
+        "idx": 146,
+        "hash8": "099c9a11954e7cd6"
+      }
+    },
+    {
+      "Name": "TH12 Weapon",
+      "Str1": "TID_HINT_TH12_WEAPON",
+      "GlobalID": 27000147,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000147",
+        "idx": 147,
+        "hash8": "1013e2d0088c08da"
+      }
+    },
+    {
+      "Name": "TH12 Max Weapon",
+      "Str1": "TID_HINT_TH12_MAX_LEVEL_WEAPON",
+      "GlobalID": 27000148,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000148",
+        "idx": 148,
+        "hash8": "6f582a6d95d07b0e"
+      }
+    },
+    {
+      "Name": "Clan War Leagues",
+      "Str1": "TID_HINT_CLAN_WAR_LEAGUES_1",
+      "GlobalID": 27000149,
+      "f0": 3,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000149",
+        "idx": 149,
+        "hash8": "b1423a9b2c1dafef"
+      }
+    },
+    {
+      "Name": "League Shop",
+      "Str1": "TID_HINT_LEAGUE_SHOP",
+      "GlobalID": 27000150,
+      "f0": 3,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000150",
+        "idx": 150,
+        "hash8": "ca11bef64418bc17"
+      }
+    },
+    {
+      "Name": "Scattershot",
+      "Str1": "TID_HINT_SCATTERSHOT",
+      "GlobalID": 27000151,
+      "f0": 10,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000151",
+        "idx": 151,
+        "hash8": "66d6d6e933acc164"
+      }
+    },
+    {
+      "Name": "Royal Champion Hint",
+      "Str1": "TID_HINT_ROYAL_CHAMPION",
+      "GlobalID": 27000152,
+      "f0": 12,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000152",
+        "idx": 152,
+        "hash8": "0d569537e8747e5a"
+      }
+    },
+    {
+      "Name": "Yeti",
+      "Str1": "TID_HINT_YETI",
+      "GlobalID": 27000153,
+      "f0": 11,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000153",
+        "idx": 153,
+        "hash8": "f387ed7814310bbd"
+      }
+    },
+    {
+      "Name": "Siege Barracks",
+      "Str1": "TID_HINT_SIEGE BARRACKS",
+      "GlobalID": 27000154,
+      "f0": 9,
+      "f1": 998,
+      "f3": "",
+      "f4": "",
+      "_x": {
+        "key": "27000154",
+        "idx": 154,
+        "hash8": "a23946597f2a25d5"
+      }
+    }
+  ]
+}

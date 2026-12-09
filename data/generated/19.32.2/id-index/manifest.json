@@ -1,7 +1,7 @@
 {
   "game_version": "19.32.2",
   "note": "Each entry is [value, field, row_index, internal_name, text_id]. Parent table and source path are in each chunk header.",
-  "entry_count": 352275,
+  "entry_count": 352262,
   "chunk_size": 5000,
   "tables": [
     {
@@ -813,12 +813,12 @@
       "table": "logic/alliance_badge_layers",
       "source_file": "logic/alliance_badge_layers.csv",
       "category": "other_game_data",
-      "record_count": 222,
+      "record_count": 223,
       "chunk_count": 1,
       "chunks": [
         {
           "path": "id-index/logic/alliance_badge_layers/part-0001.json",
-          "count": 222
+          "count": 223
         }
       ]
     },
@@ -1791,7 +1791,7 @@
       "table": "logic/skins",
       "source_file": "logic/skins.csv",
       "category": "skins_and_equipment",
-      "record_count": 6954,
+      "record_count": 6940,
       "chunk_count": 2,
       "chunks": [
         {
@@ -1800,7 +1800,7 @@
         },
         {
           "path": "id-index/logic/skins/part-0002.json",
-          "count": 1954
+          "count": 1940
         }
       ]
     },

@@ -5,13 +5,14 @@
   "decoded_csv_file_count": 141,
   "failed_csv_file_count": 0,
   "source_data_row_count_before_3d_filter": 287404,
-  "retained_row_count": 287021,
-  "rows_excluded_by_3d_marker": 383,
-  "all_id_record_count": 287021,
+  "retained_row_count": 287404,
+  "rows_excluded_by_3d_marker": 0,
+  "fields_stripped_3d_asset_refs": 4456,
+  "all_id_record_count": 287404,
   "rows_with_primary_id_field": 13126,
-  "rows_without_detected_primary_id_field": 273895,
+  "rows_without_detected_primary_id_field": 274278,
   "distinct_primary_id_values": 12087,
-  "identifier_like_reference_count": 352275,
+  "identifier_like_reference_count": 352262,
   "binary_index_count": 18,
   "binary_index_unparsed_count": 18,
   "excluded_3d_paths": [
@@ -22,1923 +23,7 @@
     "csv/particle_effects_3d.csv",
     "csv/particle_effects_3d_logic.scindex"
   ],
-  "excluded_3d_rows": [
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3143,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3156,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3168,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3180,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3256,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3268,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3280,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3292,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3305,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3317,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3539,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3562,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3574,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3614,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3626,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3639,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3663,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3729,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3741,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3790,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3832,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3844,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3856,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3869,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3881,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3894,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3906,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3918,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 3944,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4046,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4060,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4072,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4084,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4097,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4119,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4140,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4163,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4177,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4190,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4202,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4215,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4227,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4247,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4259,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4271,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4323,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4353,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4365,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4378,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4403,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4426,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4438,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4463,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4485,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4552,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4564,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4577,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4589,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4616,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4629,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4666,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4678,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4690,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4702,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4715,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4914,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4928,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4948,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4960,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4974,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4986,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 4999,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5012,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5058,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5110,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5125,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5138,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5161,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5173,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5185,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5197,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5294,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5318,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5330,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5342,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5354,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5366,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5378,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5390,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5403,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5415,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5451,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5465,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5479,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5509,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5547,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5559,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5571,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5583,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5597,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5610,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5622,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5692,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5706,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5718,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5752,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5765,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5785,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5799,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5811,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5832,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5877,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5915,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5922,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5928,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5942,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5954,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5968,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5983,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 5995,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6007,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6019,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6031,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6043,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6077,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6089,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6208,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6220,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6232,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6245,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6266,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6341,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6353,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6365,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6378,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6390,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6404,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6426,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6466,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6479,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6530,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6568,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6581,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6594,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6607,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6631,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6654,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6741,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6754,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6767,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6798,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6820,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6832,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6846,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6858,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6923,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6935,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6947,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6961,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6973,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6986,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 6998,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7010,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7024,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7036,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7048,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7118,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7131,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7143,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7155,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7167,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7179,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7193,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7206,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7218,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7230,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7242,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7257,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7269,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7281,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7309,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7369,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7384,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7396,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7408,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7420,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7432,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7445,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7457,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7469,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7481,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7524,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7555,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7575,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7587,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7599,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7612,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7624,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7636,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7656,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7669,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7682,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7703,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7831,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7845,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7858,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7870,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7882,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7929,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 7941,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8017,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8029,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8041,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8053,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8092,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8104,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8119,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8131,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8143,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8155,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8319,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8334,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8346,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8358,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8370,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8383,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8405,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8420,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8432,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8444,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8456,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8469,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8505,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8518,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8530,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8542,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8554,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8569,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8582,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8594,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8614,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8635,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8647,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8661,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8707,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8720,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8732,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8746,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8758,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8770,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8782,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8805,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8827,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8841,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8853,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8865,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8877,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8890,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8902,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8916,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8928,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8940,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8952,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8965,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8977,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 8991,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9003,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9015,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9149,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9162,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9174,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9188,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9200,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9212,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9321,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9334,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9346,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9360,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9372,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9384,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9428,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9441,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9453,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9469,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9481,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9495,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9507,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9519,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9581,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9594,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9606,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9620,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9632,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9644,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9656,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9671,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9684,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9696,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9710,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9722,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9734,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9746,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9761,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9774,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9786,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9800,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9812,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9824,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 9836,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10065,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10078,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10090,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10104,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10116,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10128,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10140,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10156,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10168,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10182,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10195,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10207,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10221,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10233,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10247,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10259,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10272,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10284,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10296,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10311,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10324,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10336,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10350,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10362,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10374,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10386,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10398,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10413,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10440,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10493,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10523,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10543,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10555,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10568,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10580,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10594,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10609,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10621,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10641,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10655,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10671,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10683,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10695,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10707,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10719,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10731,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10754,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10771,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10786,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10798,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10810,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10852,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10865,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10877,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10892,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10904,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10916,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10928,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/animations.csv",
-      "row_index": 10942,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 391,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 394,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 397,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 398,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 399,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 400,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 401,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 402,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 403,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 404,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 405,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 406,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 407,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "csv/client_globals.csv",
-      "row_index": 522,
-      "reason": "explicit_3d_marker"
-    },
-    {
-      "source_file": "logic/alliance_badge_layers.csv",
-      "row_index": 104,
-      "reason": "explicit_3d_marker"
-    }
-  ],
+  "excluded_3d_rows": [],
   "table_results": [
     {
       "source_file": "csv/animation_expressions.csv",
@@ -1946,6 +31,7 @@
       "status": "decoded",
       "row_count": 1,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -1956,6 +42,7 @@
       "status": "decoded",
       "row_count": 21,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 12,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -1964,9 +51,10 @@
       "source_file": "csv/animations.csv",
       "table": "csv/animations",
       "status": "decoded",
-      "row_count": 11057,
-      "rows_excluded_3d": 368,
-      "rows_without_primary_id": 11057,
+      "row_count": 11425,
+      "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 368,
+      "rows_without_primary_id": 11425,
       "id_record_chunks": 3,
       "id_index_chunks": 0
     },
@@ -1976,6 +64,7 @@
       "status": "decoded",
       "row_count": 57,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -1986,6 +75,7 @@
       "status": "decoded",
       "row_count": 427,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 427,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -1996,6 +86,7 @@
       "status": "decoded",
       "row_count": 18,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 17,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2006,6 +97,7 @@
       "status": "decoded",
       "row_count": 1,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 1,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2016,6 +108,7 @@
       "status": "decoded",
       "row_count": 10,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 10,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2026,6 +119,7 @@
       "status": "decoded",
       "row_count": 7,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 7,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2036,6 +130,7 @@
       "status": "decoded",
       "row_count": 32,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 32,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2044,9 +139,10 @@
       "source_file": "csv/client_globals.csv",
       "table": "csv/client_globals",
       "status": "decoded",
-      "row_count": 640,
-      "rows_excluded_3d": 14,
-      "rows_without_primary_id": 640,
+      "row_count": 654,
+      "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 14,
+      "rows_without_primary_id": 654,
       "id_record_chunks": 1,
       "id_index_chunks": 1
     },
@@ -2056,6 +152,7 @@
       "status": "decoded",
       "row_count": 212,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 212,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2066,6 +163,7 @@
       "status": "decoded",
       "row_count": 80,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 80,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2076,6 +174,7 @@
       "status": "decoded",
       "row_count": 333,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 333,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2086,6 +185,7 @@
       "status": "decoded",
       "row_count": 46,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 46,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2096,6 +196,7 @@
       "status": "decoded",
       "row_count": 3,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 3,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2106,6 +207,7 @@
       "status": "decoded",
       "row_count": 5,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 5,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2116,6 +218,7 @@
       "status": "decoded",
       "row_count": 155,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2126,6 +229,7 @@
       "status": "decoded",
       "row_count": 6,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 6,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2136,6 +240,7 @@
       "status": "decoded",
       "row_count": 6778,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 6778,
       "id_record_chunks": 2,
       "id_index_chunks": 6
@@ -2146,6 +251,7 @@
       "status": "decoded",
       "row_count": 15,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 15,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2156,6 +262,7 @@
       "status": "decoded",
       "row_count": 118,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 118,
       "id_record_chunks": 1,
       "id_index_chunks": 0
@@ -2166,6 +273,7 @@
       "status": "decoded",
       "row_count": 237,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 237,
       "rows_without_primary_id": 237,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2176,6 +284,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2186,6 +295,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2196,6 +306,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2206,6 +317,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2216,6 +328,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2226,6 +339,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2236,6 +350,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2246,6 +361,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2256,6 +372,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 62,
       "id_record_chunks": 3,
       "id_index_chunks": 5
@@ -2266,6 +383,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2276,6 +394,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2286,6 +405,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2296,6 +416,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2306,6 +427,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2316,6 +438,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2326,6 +449,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2336,6 +460,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2346,6 +471,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2356,6 +482,7 @@
       "status": "decoded",
       "row_count": 11150,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11150,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2366,6 +493,7 @@
       "status": "decoded",
       "row_count": 19,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2376,6 +504,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2386,6 +515,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2396,6 +526,7 @@
       "status": "decoded",
       "row_count": 11120,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 11120,
       "id_record_chunks": 3,
       "id_index_chunks": 3
@@ -2406,6 +537,7 @@
       "status": "decoded",
       "row_count": 172,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 172,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2414,9 +546,10 @@
       "source_file": "logic/alliance_badge_layers.csv",
       "table": "logic/alliance_badge_layers",
       "status": "decoded",
-      "row_count": 112,
-      "rows_excluded_3d": 1,
-      "rows_without_primary_id": 112,
+      "row_count": 113,
+      "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 1,
+      "rows_without_primary_id": 113,
       "id_record_chunks": 1,
       "id_index_chunks": 1
     },
@@ -2426,6 +559,7 @@
       "status": "decoded",
       "row_count": 50,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 50,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2436,6 +570,7 @@
       "status": "decoded",
       "row_count": 50,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 50,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2446,6 +581,7 @@
       "status": "decoded",
       "row_count": 8,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 8,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2456,6 +592,7 @@
       "status": "decoded",
       "row_count": 16,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 16,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2466,6 +603,7 @@
       "status": "decoded",
       "row_count": 10,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 10,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2476,6 +614,7 @@
       "status": "decoded",
       "row_count": 10,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 10,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2486,6 +625,7 @@
       "status": "decoded",
       "row_count": 13,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 13,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2496,6 +636,7 @@
       "status": "decoded",
       "row_count": 26,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 26,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2506,6 +647,7 @@
       "status": "decoded",
       "row_count": 15,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 15,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2516,6 +658,7 @@
       "status": "decoded",
       "row_count": 170,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 170,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2526,6 +669,7 @@
       "status": "decoded",
       "row_count": 7,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 7,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2536,6 +680,7 @@
       "status": "decoded",
       "row_count": 6,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 6,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2546,6 +691,7 @@
       "status": "decoded",
       "row_count": 806,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 697,
       "id_record_chunks": 1,
       "id_index_chunks": 2
@@ -2556,6 +702,7 @@
       "status": "decoded",
       "row_count": 97,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 97,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2566,6 +713,7 @@
       "status": "decoded",
       "row_count": 259,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 259,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2576,6 +724,7 @@
       "status": "decoded",
       "row_count": 165,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 165,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2586,6 +735,7 @@
       "status": "decoded",
       "row_count": 44,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 35,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2596,6 +746,7 @@
       "status": "decoded",
       "row_count": 23,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 23,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2606,6 +757,7 @@
       "status": "decoded",
       "row_count": 35,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 35,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2616,6 +768,7 @@
       "status": "decoded",
       "row_count": 82,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2626,6 +779,7 @@
       "status": "decoded",
       "row_count": 54,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 54,
       "rows_without_primary_id": 54,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2636,6 +790,7 @@
       "status": "decoded",
       "row_count": 300,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 300,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2646,6 +801,7 @@
       "status": "decoded",
       "row_count": 1431,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 1431,
       "id_record_chunks": 1,
       "id_index_chunks": 2
@@ -2656,6 +812,7 @@
       "status": "decoded",
       "row_count": 50,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 50,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2666,6 +823,7 @@
       "status": "decoded",
       "row_count": 9,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 9,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2676,6 +834,7 @@
       "status": "decoded",
       "row_count": 24,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 24,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2686,6 +845,7 @@
       "status": "decoded",
       "row_count": 2,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 2,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2696,6 +856,7 @@
       "status": "decoded",
       "row_count": 1119,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 1119,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2706,6 +867,7 @@
       "status": "decoded",
       "row_count": 1818,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 1605,
       "id_record_chunks": 1,
       "id_index_chunks": 2
@@ -2716,6 +878,7 @@
       "status": "decoded",
       "row_count": 22,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 22,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2726,6 +889,7 @@
       "status": "decoded",
       "row_count": 17,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 17,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2736,6 +900,7 @@
       "status": "decoded",
       "row_count": 121,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 121,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2746,6 +911,7 @@
       "status": "decoded",
       "row_count": 121,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 121,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2756,6 +922,7 @@
       "status": "decoded",
       "row_count": 8,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2766,6 +933,7 @@
       "status": "decoded",
       "row_count": 13,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 13,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2776,6 +944,7 @@
       "status": "decoded",
       "row_count": 37,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 37,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2786,6 +955,7 @@
       "status": "decoded",
       "row_count": 20,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2796,6 +966,7 @@
       "status": "decoded",
       "row_count": 118,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2806,6 +977,7 @@
       "status": "decoded",
       "row_count": 500,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2816,6 +988,7 @@
       "status": "decoded",
       "row_count": 36,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 36,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2826,6 +999,7 @@
       "status": "decoded",
       "row_count": 507,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 507,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2836,6 +1010,7 @@
       "status": "decoded",
       "row_count": 703,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 703,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2846,6 +1021,7 @@
       "status": "decoded",
       "row_count": 27,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 27,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2856,6 +1032,7 @@
       "status": "decoded",
       "row_count": 1,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 1,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2866,6 +1043,7 @@
       "status": "decoded",
       "row_count": 566,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 566,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2876,6 +1054,7 @@
       "status": "decoded",
       "row_count": 30,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 30,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2886,6 +1065,7 @@
       "status": "decoded",
       "row_count": 523,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 523,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2896,6 +1076,7 @@
       "status": "decoded",
       "row_count": 74,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 74,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2906,6 +1087,7 @@
       "status": "decoded",
       "row_count": 42,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 42,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2916,6 +1098,7 @@
       "status": "decoded",
       "row_count": 5,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 5,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2926,6 +1109,7 @@
       "status": "decoded",
       "row_count": 34,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 34,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2936,6 +1120,7 @@
       "status": "decoded",
       "row_count": 41,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 41,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2946,6 +1131,7 @@
       "status": "decoded",
       "row_count": 380,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 380,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2956,6 +1142,7 @@
       "status": "decoded",
       "row_count": 1113,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 1113,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2966,6 +1153,7 @@
       "status": "decoded",
       "row_count": 142,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2976,6 +1164,7 @@
       "status": "decoded",
       "row_count": 50,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 50,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2986,6 +1175,7 @@
       "status": "decoded",
       "row_count": 436,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 436,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -2996,6 +1186,7 @@
       "status": "decoded",
       "row_count": 175,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 175,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3006,6 +1197,7 @@
       "status": "decoded",
       "row_count": 19,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 19,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3016,6 +1208,7 @@
       "status": "decoded",
       "row_count": 1340,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 1340,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3026,6 +1219,7 @@
       "status": "decoded",
       "row_count": 555,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 555,
       "rows_without_primary_id": 555,
       "id_record_chunks": 1,
       "id_index_chunks": 2
@@ -3036,6 +1230,7 @@
       "status": "decoded",
       "row_count": 405,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 405,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3046,6 +1241,7 @@
       "status": "decoded",
       "row_count": 21,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 21,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3056,6 +1252,7 @@
       "status": "decoded",
       "row_count": 538,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 538,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3066,6 +1263,7 @@
       "status": "decoded",
       "row_count": 43,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 43,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3076,6 +1274,7 @@
       "status": "decoded",
       "row_count": 268,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 268,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3086,6 +1285,7 @@
       "status": "decoded",
       "row_count": 31,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 31,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3096,6 +1296,7 @@
       "status": "decoded",
       "row_count": 20,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 20,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3106,6 +1307,7 @@
       "status": "decoded",
       "row_count": 34,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 34,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3116,6 +1318,7 @@
       "status": "decoded",
       "row_count": 15,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 15,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3126,6 +1329,7 @@
       "status": "decoded",
       "row_count": 17,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 17,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3136,6 +1340,7 @@
       "status": "decoded",
       "row_count": 510,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 510,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3146,6 +1351,7 @@
       "status": "decoded",
       "row_count": 9,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 9,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3156,6 +1362,7 @@
       "status": "decoded",
       "row_count": 461,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 3227,
       "rows_without_primary_id": 12,
       "id_record_chunks": 1,
       "id_index_chunks": 2
@@ -3166,6 +1373,7 @@
       "status": "decoded",
       "row_count": 2223,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 2223,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3176,6 +1384,7 @@
       "status": "decoded",
       "row_count": 949,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 794,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3186,6 +1395,7 @@
       "status": "decoded",
       "row_count": 36,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 36,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3196,6 +1406,7 @@
       "status": "decoded",
       "row_count": 38,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 38,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3206,6 +1417,7 @@
       "status": "decoded",
       "row_count": 0,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 0,
       "id_record_chunks": 0,
       "id_index_chunks": 0
@@ -3216,6 +1428,7 @@
       "status": "decoded",
       "row_count": 63,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 63,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3226,6 +1439,7 @@
       "status": "decoded",
       "row_count": 17,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 17,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3236,6 +1450,7 @@
       "status": "decoded",
       "row_count": 668,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 668,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3246,6 +1461,7 @@
       "status": "decoded",
       "row_count": 19,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 19,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3256,6 +1472,7 @@
       "status": "decoded",
       "row_count": 119,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 98,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3266,6 +1483,7 @@
       "status": "decoded",
       "row_count": 15,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 15,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3276,6 +1494,7 @@
       "status": "decoded",
       "row_count": 6,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 6,
       "id_record_chunks": 1,
       "id_index_chunks": 0
@@ -3286,6 +1505,7 @@
       "status": "decoded",
       "row_count": 210,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 210,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3296,6 +1516,7 @@
       "status": "decoded",
       "row_count": 421,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 421,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3306,6 +1527,7 @@
       "status": "decoded",
       "row_count": 62,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 62,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3316,6 +1538,7 @@
       "status": "decoded",
       "row_count": 34,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 34,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3326,6 +1549,7 @@
       "status": "decoded",
       "row_count": 13,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 13,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3336,6 +1560,7 @@
       "status": "decoded",
       "row_count": 23,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 23,
       "id_record_chunks": 1,
       "id_index_chunks": 1
@@ -3346,6 +1571,7 @@
       "status": "decoded",
       "row_count": 26,
       "rows_excluded_3d": 0,
+      "fields_stripped_3d_asset_refs": 0,
       "rows_without_primary_id": 26,
       "id_record_chunks": 1,
       "id_index_chunks": 1

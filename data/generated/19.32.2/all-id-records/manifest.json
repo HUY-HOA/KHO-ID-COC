@@ -1,7 +1,7 @@
 {
   "game_version": "19.32.2",
   "note": "Split by source table and chunk. Complete table rows are stored under tables/. ID records keep only key and identifier-like columns.",
-  "record_count": 287021,
+  "record_count": 287404,
   "chunk_size": 5000,
   "tables": [
     {
@@ -34,7 +34,7 @@
       "table": "csv/animations",
       "source_file": "csv/animations.csv",
       "category": "other_game_data",
-      "record_count": 11057,
+      "record_count": 11425,
       "chunk_count": 3,
       "chunks": [
         {
@@ -47,7 +47,7 @@
         },
         {
           "path": "all-id-records/csv/animations/part-0003.json",
-          "count": 1057
+          "count": 1425
         }
       ]
     },
@@ -146,12 +146,12 @@
       "table": "csv/client_globals",
       "source_file": "csv/client_globals.csv",
       "category": "other_game_data",
-      "record_count": 640,
+      "record_count": 654,
       "chunk_count": 1,
       "chunks": [
         {
           "path": "all-id-records/csv/client_globals/part-0001.json",
-          "count": 640
+          "count": 654
         }
       ]
     },
@@ -807,12 +807,12 @@
       "table": "logic/alliance_badge_layers",
       "source_file": "logic/alliance_badge_layers.csv",
       "category": "other_game_data",
-      "record_count": 112,
+      "record_count": 113,
       "chunk_count": 1,
       "chunks": [
         {
           "path": "all-id-records/logic/alliance_badge_layers/part-0001.json",
-          "count": 112
+          "count": 113
         }
       ]
     },

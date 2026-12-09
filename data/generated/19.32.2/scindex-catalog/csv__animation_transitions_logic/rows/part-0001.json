@@ -1,0 +1,205 @@
+{
+  "source_file": "csv/animation_transitions_logic.scindex",
+  "first_row_index": 0,
+  "row_count": 9,
+  "rows": [
+    {
+      "Name": "DebrisTowerAnimTransitions",
+      "GlobalID": 110000000,
+      "f0": [
+        "activate",
+        "activate"
+      ],
+      "f1": [
+        "attack",
+        "upgrade"
+      ],
+      "f2": [
+        "isAnimationOver()&&!isConstructing()",
+        "isConstructing()"
+      ],
+      "_x": {
+        "key": "110000000",
+        "idx": 0,
+        "hash8": "97b325459211ad18"
+      }
+    },
+    {
+      "Name": "TownHall17Transitions",
+      "GlobalID": 110000001,
+      "f0": [
+        "cutscene2"
+      ],
+      "f1": [
+        "upgrade"
+      ],
+      "f2": [
+        "isAnimationOver()"
+      ],
+      "_x": {
+        "key": "110000001",
+        "idx": 1,
+        "hash8": "84904d5401477728"
+      }
+    },
+    {
+      "Name": "TownHall18Transitions",
+      "GlobalID": 110000002,
+      "f0": [
+        "appear",
+        "cutscene2"
+      ],
+      "f1": [
+        "idle",
+        "upgradeready"
+      ],
+      "f2": [
+        "isAnimationOver()",
+        "isAnimationOver()"
+      ],
+      "_x": {
+        "key": "110000002",
+        "idx": 2,
+        "hash8": "a735faa87809fdae"
+      }
+    },
+    {
+      "Name": "HeroBoosterTransitions",
+      "GlobalID": 110000003,
+      "f0": [
+        "selected"
+      ],
+      "f1": [
+        "idle"
+      ],
+      "f2": [
+        "isAnimationOver()"
+      ],
+      "_x": {
+        "key": "110000003",
+        "idx": 3,
+        "hash8": "5713d28648080b2e"
+      }
+    },
+    {
+      "Name": "AirBombsDefenseTransitions",
+      "GlobalID": 110000004,
+      "f0": [
+        "idle"
+      ],
+      "f1": [
+        "attack"
+      ],
+      "f2": [
+        "isFiring()&&isAnimationOver()"
+      ],
+      "_x": {
+        "key": "110000004",
+        "idx": 4,
+        "hash8": "d8305c89c3f3bd09"
+      }
+    },
+    {
+      "Name": "CrowDefaultTransitions",
+      "GlobalID": 110000005,
+      "f0": [
+        "attack",
+        "attack2"
+      ],
+      "f1": [
+        "attack2",
+        "attack"
+      ],
+      "f2": [
+        "isAnimationOver()",
+        "isAnimationOver()"
+      ],
+      "_x": {
+        "key": "110000005",
+        "idx": 5,
+        "hash8": "3a5faac5411fb03b"
+      }
+    },
+    {
+      "Name": "DragonDukeDefaultSkinTransitions",
+      "GlobalID": 110000006,
+      "f0": [
+        "idle",
+        "idle2",
+        "attack",
+        "attack2",
+        "walk",
+        "walk2"
+      ],
+      "f1": [
+        "idle2",
+        "idle",
+        "attack2",
+        "attack",
+        "walk2",
+        "walk"
+      ],
+      "f2": [
+        "hasSpecialAbilityActive(DragonDukeRageWhenAlone, -1)",
+        "!hasSpecialAbilityActive(DragonDukeRageWhenAlone, -1)",
+        "hasSpecialAbilityActive(DragonDukeRageWhenAlone, -1)",
+        "!hasSpecialAbilityActive(DragonDukeRageWhenAlone, -1)",
+        "hasSpecialAbilityActive(DragonDukeRageWhenAlone, -1)",
+        "!hasSpecialAbilityActive(DragonDukeRageWhenAlone, -1)"
+      ],
+      "_x": {
+        "key": "110000006",
+        "idx": 6,
+        "hash8": "c2367d237f3532e6"
+      }
+    },
+    {
+      "Name": "SeasonaDefenseInfernoCandleTransitions",
+      "GlobalID": 110000007,
+      "f0": [
+        "idle",
+        "idle",
+        "activate",
+        "activate",
+        "attack"
+      ],
+      "f1": [
+        "attack",
+        "attack2",
+        "attack",
+        "attack2",
+        "attack2"
+      ],
+      "f2": [
+        "hasSpecialAbilityActive(InfernoCandleEffectAbility2, -1) && !hasSpecialAbilityActive(InfernoCandleEffectAbility3, -1)",
+        "hasSpecialAbilityActive(InfernoCandleEffectAbility3, -1)",
+        "hasSpecialAbilityActive(InfernoCandleEffectAbility2, -1) && !hasSpecialAbilityActive(InfernoCandleEffectAbility3, -1)",
+        "hasSpecialAbilityActive(InfernoCandleEffectAbility3, -1)",
+        "hasSpecialAbilityActive(InfernoCandleEffectAbility3, -1)"
+      ],
+      "_x": {
+        "key": "110000007",
+        "idx": 7,
+        "hash8": "0ff2f4aa62b78a31"
+      }
+    },
+    {
+      "Name": "TownHallVariantTransitions",
+      "GlobalID": 110000008,
+      "f0": [
+        "battleidle"
+      ],
+      "f1": [
+        "appear"
+      ],
+      "f2": [
+        "hasReleasedTroops()"
+      ],
+      "_x": {
+        "key": "110000008",
+        "idx": 8,
+        "hash8": "7583add6ee56988a"
+      }
+    }
+  ]
+}

@@ -50653,14 +50653,15 @@
     "known_zip_entry_count": 172,
     "extracted_file_count": 167
   },
-  "generated_at_utc": "2026-12-09T16:52:00.538Z",
+  "generated_at_utc": "2026-12-09T17:00:43.788Z",
   "decoder": {
     "package": "sc-compression",
     "version": "2.1.0"
   },
   "filters": {
     "excluded_3d_path_pattern": "(^|[\\/_.-])3d([\\/_.-]|$)|particle_effects_3d",
-    "excluded_3d_value_pattern": "(^|[^a-z0-9])3d([^a-z0-9]|$)|(?:^|[_-])3d(?:[_-]|$)",
-    "policy": "Explicitly marked 3D files and rows are excluded. Opaque binary indexes are separate and unclassified."
+    "stripped_3d_field_pattern": "(?:^|[^a-z0-9])3d(?:$|[^a-z0-9])|geometry|normalmap|materialmap|emissionmap|particleeffect3d|abilityeffect3d",
+    "stripped_3d_asset_value_pattern": "(^|[^a-z0-9])3d([^a-z0-9]|$)|(?:^|[_-])3d(?:[_-]|$)",
+    "policy": "Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified."
   }
 }
