@@ -95,3 +95,21 @@ GitHub is suitable for source metadata, manifests, scripts and moderately sized 
 
 
 For the up-to-date coverage snapshot and lookup limitations, see [CURRENT-STATUS.md](CURRENT-STATUS.md) and [CHAT-CONTINUITY.md](CHAT-CONTINUITY.md).
+
+
+## CLI tra cứu ID bổ sung
+
+Asset-map lookup và logic-ID lookup là hai lớp khác nhau. Giữ `scripts/query-assets.py` cho GlobalID → asset references và reverse lookup ShortID/UUID/path. Dùng `scripts/query-ids.py` cho mọi identifier-like fields trong các bảng logic/CSV và localization:
+
+```bash
+python3 scripts/query-ids.py --global-id 1000001
+python3 scripts/query-ids.py --tid TID_BUILDING_CANNON --language vi
+python3 scripts/query-ids.py --info-tid TID_TOWN_HALL_INFO --all-languages
+python3 scripts/query-ids.py --name "Town Hall"
+python3 scripts/query-ids.py --field ExportName --value town_hall_lvl1
+python3 scripts/query-ids.py --identifier icon_unit_barbarian
+python3 scripts/query-ids.py --text "Đại bác" --language vi
+python3 scripts/query-ids.py --list-fields
+```
+
+Kết quả giữ source table, field, row index, raw source row và localization rows nếu có. Dùng `--table logic/buildings` để giới hạn một bảng; `--no-rows` để chỉ lấy index metadata; `--limit 100` để giới hạn kết quả hiển thị. Exact match là mặc định; `--text` là tìm chuỗi con riêng cho localization. Lệnh này không thay đổi catalog và không dùng dữ liệu cộng đồng.
