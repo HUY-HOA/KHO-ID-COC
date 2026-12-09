@@ -10,6 +10,7 @@ on:
       - "scripts/index-apk-assets.py"
       - "scripts/build-asset-map.py"
       - "scripts/extract-registered-assets.py"
+      - "scripts/extract-base-attachments.py"
       - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
 
@@ -232,6 +233,7 @@ jobs:
             fi
           fi
           python3 scripts/extract-registered-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
+          python3 scripts/extract-base-attachments.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/build-asset-map.py "$version_root"
           mkdir -p data/generated
           rm -rf "data/generated/$version"
