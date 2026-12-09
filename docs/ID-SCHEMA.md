@@ -1,46 +1,66 @@
 # ID catalog schema
 
-Generated data is versioned under `data/generated/<game-version>/`.
+Generated data is versioned under `data/generated/<game-data-version>/`. The current APK file is build 19.32.4; its embedded game-data fingerprint resolves to 19.32.2. Both values are recorded so the APK build and data version are not confused.
 
-## tables/
+## `tables/`
 
-Each decoded CSV becomes a JSON file preserving its source table, original headers, type row, and retained source rows. In mixed tables, explicit 3D-only fields, 3D asset paths and model payloads are blanked while non-3D IDs, TIDs, metadata, and 2D icon/art references remain.
+Decoded CSV tables are preserved with original headers, source types, row values, and row indexes. These are the source records for game entities such as buildings, characters, heroes, pets, skins, obstacles, scenery, and UI/game definitions.
 
-## all-id-records/
+## `all-id-records/`, `id-index/`, and `global-id-index/`
 
-`manifest.json` lists chunks grouped by source table. Each record preserves its source row, exact GlobalID field when present, internal-name candidate, text-ID candidate, identifier-like fields, and provenance. Complete source rows remain in `tables/`.
+- `all-id-records/` preserves compact records grouped by original table and row.
+- `id-index/` indexes identifier-like fields without conflating their meanings.
+- `global-id-index/` stores deduplicated GlobalID values and links back to source table/row references.
 
-## id-index/
+GlobalID is a game-entity identifier. It is not an asset ShortID or an asset UUID.
 
-`manifest.json` lists compact index chunks grouped by source table. Each entry is `[value, field, row_index, internal_name, text_id]`. The original field name is retained, so a GlobalID, TID, file reference, internal name, and asset ShortID are not conflated.
+## `assets-scdb/`
 
-## scindex-catalog/
+The decoded SQLite `meta` table contains the APK's asset registry. It includes fields such as `path`, `assetFilename`, `assetType`, `shortid`, and `uuid`.
 
-Contains parsed row data, metadata, and exact GlobalID references from the 17 source SCINDEX files. The source file name and row index are retained. Parser metadata/raw row data remain available where the upstream format does not expose all fields as ordinary text.
+- `tables/meta/` preserves every source metadata row.
+- `shortid-index/` indexes populated ShortID values.
+- `id-index/` indexes other identifier-like values.
 
-## assets-scdb/
+ShortID and UUID are separate asset identifier namespaces. A missing ShortID is retained as null; it is not fabricated from GlobalID or UUID.
 
-The decoded SQLite database is exported by table. It contains 6,515 rows in the `meta` table for this source version. All source columns and values are preserved with row provenance, except explicit 3D-only paths/fields/payloads blanked for the 2D catalog.
+## `2d-assets/`
 
-- `id-index/`: all identifier-like fields by table/row.
-- `shortid-index/`: 2D asset ShortIDs with path, asset filename, UUID and asset type. ShortID is not a GlobalID.
+`files/` stores the raw files classified by the APK inventory as 2D/UI assets, preserving original relative paths. The manifest stores file size, extension, SHA-256, and source APK path.
 
-## global-id-index/
+This bucket contains more than raster images. PNG and SCTX files are image/texture resources; SI files are icon/vector-style sources; JSON files are UI layout/schema/timeline sources; SC files are container resources. The manifest keeps these formats separate so consumers do not mistake a UI description for a rendered picture.
 
-Deduplicated exact GlobalID values. Each record links back to its CSV and SCINDEX source table/row. Asset ShortIDs, UUIDs, TIDs and internal names are kept in their own indexes.
+## `3d-assets/`
 
-## binary-indexes/
+`sc3d/` stores every raw file found under the APK's `assets/sc3d/` directory, including GLB models, SCTX textures/material resources, and PNG companions. The manifest includes original archive path, size, extension, SHA-256, and stored path.
 
-Decompressed SCINDEX/SCDB inputs are preserved with status and provenance. Their interpreted outputs are in `scindex-catalog/` and `assets-scdb/`. A decoded file is not automatically proof that every opaque subfield in every payload has been semantically classified.
+The APK also contains asset-registry metadata for 3D resources that are not bundled as standalone files in this APK. Those records remain in `asset-map/` with availability marked accurately; they are not represented as extracted binaries.
 
-## coverage.json
+## `apk-assets/`
 
-Reports CSV table count, row counts, 3D filters, SCINDEX decode coverage, SQLite table coverage, GlobalID counts, asset ShortID counts, and errors/unparsed sources.
+This is the full APK path inventory, not just the visual files. It records the path, size, extension, CRC32, and classification of every inventoried APK asset. It is used to distinguish a file that is present in the APK from a remote/on-demand registry entry.
 
-## Provenance and limits
+## `asset-map/`
 
-Every generated record originates in the APK-derived package identified by `source-manifest.json`. The current catalog covers the structured tables/indexes in the supplied 19.32.2 package. It does not assert coverage of dynamic/server-generated IDs, every previous game version, or every still-opaque binary payload.
+This is the unified lookup layer used by applications:
 
-## 2D-only policy
+- `assets/`: all asset-registry rows from `assets.scdb`, including ShortID, UUID, asset type, path, filename, source row, and actual file availability.
+- `by-short-id/`, `by-uuid/`, and `by-path/`: reverse lookup indexes.
+- `game-entities/`: logic-table rows with their asset references and source provenance.
+- `by-global-id/`: GlobalID-to-entity/asset-reference lookup.
+- `references/`: each extracted reference field, its source table/row, match method, asset keys, and matched/unresolved status.
+- `mapping-rules.json`: rules and identifier namespace definitions.
 
-Dedicated 3D tables/files are excluded. For mixed tables, only explicit 3D-only fields and 3D asset paths/payloads are blanked. The containing record and its non-3D identifiers remain. In `assets.scdb`, 3D-only asset rows are excluded from the 2D ShortID index while source rows remain traceable.
+Mapping precedence is exact normalized asset filename/path, exact paired container/export reference (for example an icon export name paired with its SWF container), then exact basename. No substring/fuzzy matching or guessed IDs are used. Unresolved references are retained for audit.
+
+A matched container export is a reference to an item inside a container file; it does not mean that the export was separately stored as a standalone image.
+
+## `scindex-catalog/` and `binary-indexes/`
+
+SCINDEX inputs are preserved with source paths and decode outcomes. Each SCINDEX file is decoded independently so one malformed index does not block the others. The current `assetdata.scindex` source is retained but remains unresolved because its header row count and physical payload layout disagree. Coverage reports this rather than inventing rows.
+
+## `coverage.json` and provenance
+
+Coverage reports decoded CSV/SCINDEX tables, asset-registry rows, unique GlobalIDs, ShortIDs, embedded 2D/3D assets, and failures. `source-manifest.json` records the APK release, package build, embedded game-data version, APK SHA-256, and extraction rules.
+
+The catalog describes the supplied APK. An asset listed in the asset registry may be delivered on demand and therefore may not have its binary embedded in the APK. Such an item is metadata-mapped but is not marked as a locally stored file.
