@@ -1,66 +1,79 @@
 # ID catalog schema
 
-Generated data is versioned under `data/generated/<game-data-version>/`. The current APK file is build 19.32.4; its embedded game-data fingerprint resolves to 19.32.2. Both values are recorded so the APK build and data version are not confused.
+Generated data is versioned under \`data/generated/<game-data-version>/\`. The current source is APK build \`19.32.4\`; the embedded game-data fingerprint is \`19.32.2\`. These versions are recorded separately.
 
-## `tables/`
+## Source game data and IDs
 
-Decoded CSV tables are preserved with original headers, source types, row values, and row indexes. These are the source records for game entities such as buildings, characters, heroes, pets, skins, obstacles, scenery, and UI/game definitions.
+- \`tables/\`: decoded CSV tables, retaining source headers, row values, and row indexes.
+- \`all-id-records/\` and \`id-index/\`: records and identifier-like values grouped by source table and row.
+- \`global-id-index/\`: deduplicated game GlobalID values and their source references.
+- \`assets-scdb/\`: decoded SQLite asset registry. Its \`meta\` table retains \`path\`, \`assetFilename\`, \`assetType\`, \`shortid\`, \`uuid\`, parent, format, and source row.
+- \`scindex-catalog/\`: independently decoded SCINDEX tables and per-file status.
 
-## `all-id-records/`, `id-index/`, and `global-id-index/`
+GlobalID, asset ShortID, and asset UUID are three different identifier namespaces. Never substitute one for another. ShortID and UUID are keys for asset-registry entries; GlobalID identifies a game entity.
 
-- `all-id-records/` preserves compact records grouped by original table and row.
-- `id-index/` indexes identifier-like fields without conflating their meanings.
-- `global-id-index/` stores deduplicated GlobalID values and links back to source table/row references.
+## Physical assets
 
-GlobalID is a game-entity identifier. It is not an asset ShortID or an asset UUID.
+### \`2d-assets/files/\`
 
-## `assets-scdb/`
+Stores the 317 files in the APK's direct 2D/UI asset bucket, preserving relative paths and SHA-256. It includes PNG, SCTX, SI, SC, and JSON files. These formats have different roles:
 
-The decoded SQLite `meta` table contains the APK's asset registry. It includes fields such as `path`, `assetFilename`, `assetType`, `shortid`, and `uuid`.
+- PNG: raster images.
+- SCTX: Supercell texture resource.
+- SI: icon/vector-style source.
+- SC: container of exported game graphics or UI elements.
+- JSON: UI layout, timeline, or schema data; not necessarily an image.
 
-- `tables/meta/` preserves every source metadata row.
-- `shortid-index/` indexes populated ShortID values.
-- `id-index/` indexes other identifier-like values.
+### \`attachment-assets/files/\`
 
-ShortID and UUID are separate asset identifier namespaces. A missing ShortID is retained as null; it is not fabricated from GlobalID or UUID.
+Stores the payloads from the APK's 2,803 hash-named \`.scattachment\` packages. Their headers contain the original source path. The extraction keeps the payload and strips only the wrapper header, then writes the file under that original path.
 
-## `2d-assets/`
+The current APK yielded 1,122 visual/container payloads: 781 SCTX and 341 SC, about 535.8 MB. Each entry records the hashed attachment path, original source path, payload size, payload SHA-256, full attachment SHA-256, and CRC32. This folder is essential: many game graphics are delivered as attachments rather than as ordinary files directly under \`assets/\`.
 
-`files/` stores the raw files classified by the APK inventory as 2D/UI assets, preserving original relative paths. The manifest stores file size, extension, SHA-256, and source APK path.
+A \`.sc\` file may contain many named exports. The map records the container path and the export name separately. It does not pretend that each export is an independent PNG.
 
-This bucket contains more than raster images. PNG and SCTX files are image/texture resources; SI files are icon/vector-style sources; JSON files are UI layout/schema/timeline sources; SC files are container resources. The manifest keeps these formats separate so consumers do not mistake a UI description for a rendered picture.
+### \`3d-assets/sc3d/\`
 
-## `3d-assets/`
+Stores 631 raw files found directly under APK \`assets/sc3d/\`: 422 GLB models, 138 SCTX resources, and 71 PNG companions. Every file has a source path, size, and SHA-256.
 
-`sc3d/` stores every raw file found under the APK's `assets/sc3d/` directory, including GLB models, SCTX textures/material resources, and PNG companions. The manifest includes original archive path, size, extension, SHA-256, and stored path.
+### \`registry-assets/files/\`
 
-The APK also contains asset-registry metadata for 3D resources that are not bundled as standalone files in this APK. Those records remain in `asset-map/` with availability marked accurately; they are not represented as extracted binaries.
+Stores 36 additional standalone files named by \`assets.scdb\` that were embedded in the APK outside the direct 2D/3D directories: 31 audio files and 5 runtime/effect/data files. They are kept separate from image and model folders.
 
-## `apk-assets/`
+### \`apk-assets/\`
 
-This is the full APK path inventory, not just the visual files. It records the path, size, extension, CRC32, and classification of every inventoried APK asset. It is used to distinguish a file that is present in the APK from a remote/on-demand registry entry.
+The full APK path inventory. It records direct entries and the base-attachment header index, including each attachment's hashed archive member and original embedded source path. Audio attachments are indexed here even though they are not extracted into the visual-asset directories.
 
-## `asset-map/`
+## Unified \`asset-map/\`
 
-This is the unified lookup layer used by applications:
+This is the lookup layer applications should use:
 
-- `assets/`: all asset-registry rows from `assets.scdb`, including ShortID, UUID, asset type, path, filename, source row, and actual file availability.
-- `by-short-id/`, `by-uuid/`, and `by-path/`: reverse lookup indexes.
-- `game-entities/`: logic-table rows with their asset references and source provenance.
-- `by-global-id/`: GlobalID-to-entity/asset-reference lookup.
-- `references/`: each extracted reference field, its source table/row, match method, asset keys, and matched/unresolved status.
-- `mapping-rules.json`: rules and identifier namespace definitions.
+- \`assets/\`: asset-registry records, including ShortID, UUID, type, source path, source row, and physical availability.
+- \`by-short-id/\`, \`by-uuid/\`, and \`by-path/\`: reverse indexes for asset lookup.
+- \`game-entities/\`: logic-table entity rows and their asset references.
+- \`by-global-id/\`: GlobalID-to-entity lookup.
+- \`references/\`: individual reference fields, original row, value, container, export name, match method, matched asset keys, and status.
+- \`mapping-rules.json\`: identifier namespace and exact matching rules.
 
-Mapping precedence is exact normalized asset filename/path, exact paired container/export reference (for example an icon export name paired with its SWF container), then exact basename. No substring/fuzzy matching or guessed IDs are used. Unresolved references are retained for audit.
+### Lookup procedure
 
-A matched container export is a reference to an item inside a container file; it does not mean that the export was separately stored as a standalone image.
+1. Resolve a game entity by GlobalID in \`asset-map/by-global-id/\`.
+2. Read its references and asset keys.
+3. Resolve a ShortID, UUID, or path using the corresponding reverse index.
+4. Read the asset record's \`storage_path\`. Open it under \`data/generated/19.32.2/\` only when \`stored_in_repository=true\`.
+5. For a container export, use its \`container_reference\` and \`export_name\` together. Open the SC container with an SC-compatible renderer; the export is not a separate file unless it has been independently extracted.
 
-## `scindex-catalog/` and `binary-indexes/`
+Matching uses exact normalized paths, exact container/export pairs, and exact basenames only. Continuation level rows may inherit the preceding row's explicit container path within the same named entity. No fuzzy, substring, community, or guessed ID matches are used. Unresolved references remain visible in the map for audit.
 
-SCINDEX inputs are preserved with source paths and decode outcomes. Each SCINDEX file is decoded independently so one malformed index does not block the others. The current `assetdata.scindex` source is retained but remains unresolved because its header row count and physical payload layout disagree. Coverage reports this rather than inventing rows.
+Availability fields are distinct:
+- \`present_in_apk\`: an exact file or base-attachment source path exists in the supplied APK.
+- \`stored_in_repository\`: the corresponding payload was extracted and committed into one of the asset directories.
+- \`storage_path\`: repository-relative path to that extracted payload; null when no extracted file exists.
 
-## `coverage.json` and provenance
+## Current coverage and known gap
 
-Coverage reports decoded CSV/SCINDEX tables, asset-registry rows, unique GlobalIDs, ShortIDs, embedded 2D/3D assets, and failures. `source-manifest.json` records the APK release, package build, embedded game-data version, APK SHA-256, and extraction rules.
+For the supplied APK, 144/144 CSV tables decode, the assets.scdb table decodes, and 20/21 SCINDEX files decode. The remaining \`data/assetdata.scindex\` is retained but unresolved because its header row count and physical payload disagree. It is not used to invent IDs.
 
-The catalog describes the supplied APK. An asset listed in the asset registry may be delivered on demand and therefore may not have its binary embedded in the APK. Such an item is metadata-mapped but is not marked as a locally stored file.
+The current asset map has 7,408 asset records, 2,105 stored binary asset records, 357 distinct ShortIDs, and 6,515 UUIDs. It indexes 14,123 game asset references: 13,989 exact matches (99.05%) and 134 unresolved references. Unresolved references remain marked rather than being guessed.
+
+Some asset-registry entries describe on-demand or externally delivered resources that are not embedded as standalone files in this APK. Those remain metadata-only. The catalog covers this APK build and its embedded game-data version; it does not claim to contain every historical version or every server-delivered resource.
