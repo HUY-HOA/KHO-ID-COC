@@ -16,6 +16,7 @@ on:
       - "scripts/extract-media-assets.py"
       - "scripts/extract-support-assets.py"
       - "scripts/extract-apk-resource-assets.py"
+      - "scripts/decode-multitable-scindex.py"
       - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
 
