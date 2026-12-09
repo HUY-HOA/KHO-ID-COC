@@ -222,3 +222,8 @@ Trước khi sửa:
 - Trước khi thay đổi, kiểm tra diff để bảo đảm không có thao tác xóa ngoài ý muốn; sau thay đổi phải báo rõ số lượng file/thành phần thêm, sửa, xóa. Mặc định số lượng xóa phải là **0**.
 
 Nguyên tắc này áp dụng xuyên suốt cho kho ID, COC-LIO, BOT-COC-LIO, AUTU-LIO và các tài liệu tiếp nối chat. Các quyết định cũ chỉ được xem là bổ sung/bối cảnh; không suy diễn rằng một yêu cầu mới tự động hủy bỏ nội dung hiện tại.
+
+
+### Làm rõ về dữ liệu cũ và phân loại nguồn
+
+Quy tắc bảo toàn không làm mất hiệu lực yêu cầu phân biệt nguồn dữ liệu. Mọi record/file đã tồn tại trong kho phải được giữ; nếu record đến từ cộng đồng hoặc nguồn chưa xác minh thì giữ nguyên trong vùng dữ liệu lịch sử/candidate với provenance và trạng thái phù hợp. Chỉ không đưa record đó vào **canonical APK-derived catalog** hoặc runtime mapping đã xác minh. Khi bổ sung dữ liệu trích APK, tạo namespace/catalog/version riêng và liên kết đối chiếu; không xóa record cũ để đạt tính thuần APK.
