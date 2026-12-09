@@ -201,7 +201,7 @@ manifest = {
     },
     "extension_counts": dict(sorted(extension_counts.items())),
     "top_level_directory_counts": dict(sorted(top_level_counts.items())),
-    "classification_note": "3D counts include every file under an explicit sc3d/3d path and recognized model/mesh names or extensions. Raw files under assets/sc3d/ are extracted with SHA-256 checksums and published in data/generated/<game-data-version>/3d-assets/sc3d/."
+    "classification_note": "3D counts include every file under an explicit sc3d/3d path and recognized model/mesh names or extensions. Raw files under assets/sc3d/ are extracted with SHA-256 checksums and published in data/generated/<game-data-version>/3d-assets/sc3d/.",
     "index_layout": {
         "2d": "2D/UI image and texture paths",
         "3d": "3D model, mesh, material/texture, and other files under 3D asset paths",
