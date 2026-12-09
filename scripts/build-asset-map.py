@@ -369,7 +369,11 @@ for table_path in files_under(ROOT / "tables" / "logic"):
                 current["containers"][str(field)] = value
 
         effective_row = dict(current["containers"])
-        effective_row.update(row)
+        for field, value in row.items():
+            # Blank continuation cells mean "same container as the preceding
+            # level row", not "clear the container reference".
+            if str(value or "").strip() or field not in effective_row:
+                effective_row[field] = value
 
         refs = []
         for field, value in row.items():
