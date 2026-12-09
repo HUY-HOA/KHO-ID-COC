@@ -246,3 +246,15 @@ Cập nhật ngày 10/12/2026:
 - Main catalog snapshot sau publish: SCINDEX 21/21 decoded, 0 failed; 45.069 rows tổng hợp trong SCINDEX manifests; binary index failures sau fallback 0. Tổng coverage vẫn partial do 134 asset refs unresolved và các gap khác.
 - CI parser đã chạy thành công ở workflow 48394532309; lần xuất bản catalog chứa multi-table output từ workflow build 48394498352. Workflow smoke test query mới đang được chạy sau thay đổi CLI.
 - Tất cả thay đổi chỉ thêm script, test, docs, workflow và dữ liệu dẫn xuất mới. Không xóa file. Không BUILD APK ứng dụng, không merge PR, không deploy production.
+
+
+## 15. Crosswalk chính xác từ assetdata sang SWF/asset binary
+
+Đã thêm `scripts/build-assetdata-link-map.py` và `scripts/query-assetdata-links.py`; output `data/generated/19.32.2/assetdata-links/`. CI synthetic và real-catalog crosswalk checks đạt ở workflow 48396974134; query CLI smoke tests đạt ở workflow 48397157560. Các thống kê được kiểm chứng:
+- 803/803 SWF rows nối chính xác theo `assetdata path == assets.scdb.meta.assetFilename` và UUID asset-map. Chỉ 341 file binary đang được lưu; 462 record có `present_in_apk=false`.
+- 26.675/26.675 movie-clip rows nối qua `swf_value_index → value path → SWF row → SCDB UUID/asset-map`. 17.872 export dựa vào SWF binary có lưu; 8.803 export dựa vào bundle chưa có trong APK.
+- 1.681/3.420 sound rows nối chính xác qua `apk-path:<path>`, và cả 1.681 file đã lưu. 1.739 path không có trong asset-map.
+- 781 SWF-texture vẫn là opaque 128-bit key/payload references; chưa có quan hệ UUID/path chính xác, không được đoán.
+- Ví dụ: `april25_event_building → sc/april25.sc → 4b18244b-d09a-61d0-30ce-2e6cf4f180b2 → attachment-assets/files/sc/april25.sc`.
+
+Đây chỉ là liên kết export/container tới file bundle, chưa phải GlobalID-to-artwork mapping hoặc chứng minh renderer hiển thị được. Việc tiếp theo: đối chiếu 462 SWF không có binary, 781 texture key opaque và 1.739 sound path thiếu map; sử dụng nguồn APK/nguồn chính thức được phép, không fuzzy. Sau đó nối ExportName tới logic tables/GlobalID có bằng chứng chính xác.
