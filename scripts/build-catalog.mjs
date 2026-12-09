@@ -250,7 +250,7 @@ await writeJson(join(versionRoot,'id-index','manifest.json'),{
   entry_count:idIndexCount,chunk_size:CHUNK_SIZE,tables:indexManifests
 });
 await writeJson(join(versionRoot,'binary-indexes.json'),{
-  game_version:gameVersion,note:'Opaque decoded binary indexes are preserved but not interpreted as verified 2D ID mappings.',indexes:binaryIndexes
+  game_version:gameVersion,note:'Opaque decoded binary indexes are preserved but not interpreted as verified game-entity or asset mappings.',indexes:binaryIndexes
 });
 const csvComplete=decodedCsv===csvFiles.length && errors.every(e=>e.kind!=='csv_decode_or_parse');
 await writeJson(join(versionRoot,'coverage.json'),{
@@ -272,7 +272,7 @@ await writeJson(join(versionRoot,'source-manifest.json'),{
     apk_sha256:process.env.SOURCE_APK_SHA256||null,
     apk_bytes:Number(process.env.SOURCE_APK_BYTES||0)||null,
     extracted_asset_file_count:files.length,
-    catalog_policy:'2D and 3D rows, fields, paths and SCINDEX references retained; raw model payloads remain in the source APK.'
+    catalog_policy:'2D and 3D rows, fields, paths and SCINDEX references retained; extracted 2D/3D binaries are stored in their versioned asset directories.'
   }:{
     repository:'https://github.com/HUY-HOA/COC-LIO',path:'Dữ liệu game.zip',
     git_blob_sha:'7f863377ff910f70fc3f6bd9b56ceca992700662',
@@ -281,7 +281,7 @@ await writeJson(join(versionRoot,'source-manifest.json'),{
     known_zip_entry_count:172,extracted_file_count:files.length
   },
   generated_at_utc:new Date().toISOString(),decoder:{package:'sc-compression',version:'2.1.0'},
-  filters:{excluded_3d_path_pattern:EX3D.source,stripped_3d_field_pattern:EX3D_FIELD.source,stripped_3d_asset_value_pattern:EX3D_VALUE.source,policy:INCLUDE_3D?'Full APK catalog: dedicated 3D tables, 3D-only fields, 3D paths and SCINDEX records are retained alongside 2D data. Raw model payloads remain in the source APK; this repository stores IDs, mappings and provenance.':'Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified.'}
+  filters:{excluded_3d_path_pattern:EX3D.source,stripped_3d_field_pattern:EX3D_FIELD.source,stripped_3d_asset_value_pattern:EX3D_VALUE.source,policy:INCLUDE_3D?'Full APK catalog: dedicated 3D tables, 3D-only fields, 3D paths and SCINDEX records are retained alongside 2D data. Extracted 2D/3D binaries are stored in their versioned asset directories; other APK entries remain available in the path inventory.':'Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified.'}
 });
 console.log(JSON.stringify({
   game_version:gameVersion,csv_files:csvFiles.length,decoded_csv_files:decodedCsv,failed_csv_files:csvFiles.length-decodedCsv,
