@@ -45,7 +45,7 @@ Kết quả đã kiểm tra từ manifest của APK nguồn:
 
 Đây là số liệu kiểm kê nguồn APK. Tài nguyên được coi là **đã lưu trong kho** chỉ khi manifest có storage_path, file thực tồn tại và validator xác nhận kích thước/hash. Workflow cập nhật hiện đã bổ sung bước trích xuất 1.681 audio attachment và 2 video; chỉ số cuối sau lần chạy mới được ghi trong data/latest.json.
 
-Bản ánh xạ hiện có trước lần tái tạo mới ghi nhận 14.123 tham chiếu tài nguyên từ bảng game: 13.989 khớp chính xác và 134 chưa giải quyết. Các tham chiếu chưa khớp phải giữ trạng thái unresolved để kiểm tra, không được tự đoán file.
+Bản catalog đã xuất bản hiện ghi nhận **9.091 bản ghi asset**, trong đó 3.788 bản ghi có file được nối vào asset map; có 357 ShortID và 6.515 UUID. Bản đồ ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.036 khớp chính xác** và **134 unresolved**. Bộ kiểm tra đã xác minh **3.789/3.789 tệp nhị phân**, không có lỗi kích thước hoặc SHA-256. Các mục unresolved phải giữ để kiểm tra, không được tự đoán file. Một SCINDEX vẫn chưa giải mã được, vì vậy trạng thái coverage tổng thể còn là partial chứ không phải 100%.
 
 ## Cấu trúc dữ liệu
 
