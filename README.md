@@ -205,3 +205,30 @@ python3 scripts/query-assetdata-links.py --path sfx/10_anni_cake_01.ogg
 ```
 
 This is a container/export/resource crosswalk, not yet a GlobalID-to-artwork or level/Base validation map. Missing bundle/audio binaries remain explicitly unavailable; no replacement file or fuzzy mapping is generated.
+
+
+## Exact logic-table → asset export registry and query tool
+
+The published `data/generated/19.32.2/logic-asset-links/` adds source-row-level references from 93 decoded logic tables to SWF exports and direct APK assets. It is additive to the existing ID index and assetdata crosswalk.
+
+Latest verified snapshot:
+- 93/93 populated logic tables have source row files.
+- 22,068 source logic rows scanned.
+- 7,668 direct asset-path references from explicit logic fields; 7,469 resolve exactly to SCDB/asset-map files, 199 remain unresolved.
+- 4,903 exact logic SWF-path + ExportName matches to `assetdata.scindex/movie-clip`; 4,872 point to stored SWF bundles, 31 to metadata-only bundles.
+- 143 ExportName references were not found as exact movie-clip tuples.
+- 788 level-row references gained an SWF path from the contiguous GlobalID group anchor; all 788 were confirmed by exact SWF-path + ExportName matches. They are labelled `continuation_row_path_candidate`, not assigned a verified GlobalID of their own.
+
+Query examples:
+```bash
+python3 scripts/query-logic-assets.py --summary
+python3 scripts/query-logic-assets.py --table-list
+python3 scripts/query-logic-assets.py --global-id 1000001
+python3 scripts/query-logic-assets.py --global-id 1000001 --include-continuation-candidates
+python3 scripts/query-logic-assets.py --export-name town_hall_lvl1
+python3 scripts/query-logic-assets.py --path sc/buildings.sc
+python3 scripts/query-logic-assets.py --uuid 4b18244b-4080-fcdd-00cb-8a4990dfdfd8
+python3 scripts/query-logic-assets.py --storage-path attachment-assets/files/sc/buildings.sc
+```
+
+By default, `--global-id` returns rows whose own source record contains that GlobalID. Add `--include-continuation-candidates` to include contiguous level rows whose GlobalID field is blank; those rows retain an explicit candidate status and are not silently relabelled as direct GlobalID rows.
