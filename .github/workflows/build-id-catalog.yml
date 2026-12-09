@@ -1,13 +1,7 @@
-name: Build APK-derived Clash of Clans ID catalog
+name: Manual legacy ZIP catalog (not the APK asset archive)
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "data/generated/**"
   workflow_dispatch:
-  schedule:
-    - cron: "17 18 * * 1"
 
 permissions:
   contents: write
