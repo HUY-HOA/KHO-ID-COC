@@ -130,3 +130,14 @@ The derived `assetdata-links/manifest.json` and table chunks preserve exact sour
 - `swf-texture` retains opaque key, payload offsets and SHA-256 until an exact dependency relation is proven.
 
 The 16-byte SCINDEX keys are not equivalent to SCDB UUIDs: direct canonical UUID and little-endian UUID matching for SWF-texture keys produced no matches. Do not parse them as UUIDs solely from their length or prefix.
+
+
+## Logic row → exact asset export registry
+
+`logic-asset-links/manifest.json` is a derived registry over all populated `logic/*` tables. It retains the source logic table/file/row, raw entity fields and each asset-bearing source field. For `.sc` fields with an explicit paired export field, it joins exact `(SWF path, ExportName)` to the `assetdata-links` movie-clip table and then to the exact SWF bundle UUID/storage record.
+
+The current fingerprint 19.32.2 snapshot covers 93 logic tables and 22,068 source rows. It records 7,668 direct asset-path references (7,469 exact asset-map joins; 199 unresolved) and 4,903 exact SWF export joins (4,872 bundle binaries stored, 31 metadata-only). There are 143 logic export references that do not have an exact movie-clip tuple in this catalog snapshot.
+
+Rows with a blank GlobalID but a blank Name and a level field may be continuation rows inside a prior entity group. For 788 such rows, a blank SWF path was carried as a **candidate** from that group’s anchor row, then accepted only where the exact movie-clip SWF path + ExportName pair existed. The result records `continuation_row_path_candidate` and the anchor source row; it does not copy the anchor GlobalID into the continuation row's raw fields or mark it as a direct GlobalID. Runtime consumers should opt into these candidates explicitly.
+
+Use `scripts/query-logic-assets.py` to filter by GlobalID, Name, TID, InfoTID, path, ExportName, UUID, storage path, source field, mapping status, source table or level. Querying by GlobalID excludes continuation candidates by default; use `--include-continuation-candidates` to request them.
