@@ -11,7 +11,8 @@ The file points to:
 - active_catalog.paths.asset_map_manifest
 - active_catalog.paths.2d_manifest
 - active_catalog.paths.3d_manifest
-- attachment, media and registry manifests
+- attachment, media, registry and support-assets manifests
+- the original game fingerprint and fingerprint summary
 - summary counts and coverage status
 
 Build the version root as:
@@ -127,6 +128,9 @@ The current repository has not deployed the R2 bucket or Worker. Those require a
 | JSON/CSV | Metadata/data parser |
 | OGG/MP3 | Android media playback |
 | MP4 | Media3/ExoPlayer or platform video player |
+| TTF/OTF | Android Typeface/font loader |
+| FNT | Compatible bitmap-font atlas parser |
+| SHADER | Compatible GPU shader pipeline; not a standard Android image |
 
 A GLB file may not be useful by itself if required textures, material data, rig or animation references are in companion resources. The app should follow the model's exact dependency records where present, rather than guessing from similar filenames.
 
@@ -149,6 +153,7 @@ Currently available in the repository:
 - versioned source data and indexes;
 - direct 2D and 3D file directories;
 - attachment and media extraction scripts;
+- font, shader and game fingerprint extraction;
 - a GlobalID/ShortID/UUID mapping generator;
 - validation and latest-pointer generators.
 
