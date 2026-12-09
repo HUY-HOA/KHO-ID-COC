@@ -31,6 +31,7 @@ audio_attachments = read(root / "media-assets" / "attachments-manifest.json")
 direct_media = read(root / "media-assets" / "manifest.json")
 registry = read(root / "registry-assets" / "manifest.json")
 support = read(root / "support-assets" / "manifest.json")
+apk_resources = read(root / "apk-resource-assets" / "manifest.json")
 fingerprint = read(root / "support-assets" / "fingerprint-summary.json")
 
 source_info = apk.get("source", {})
@@ -56,6 +57,7 @@ payload = {
             "direct_media_manifest": "media-assets/manifest.json",
             "registered_assets_manifest": "registry-assets/manifest.json",
             "support_assets_manifest": "support-assets/manifest.json",
+            "apk_resource_assets_manifest": "apk-resource-assets/manifest.json",
             "game_fingerprint": "support-assets/files/fingerprint.json",
             "game_fingerprint_summary": "support-assets/fingerprint-summary.json",
         },
@@ -73,6 +75,8 @@ payload = {
             "registered_extra_files": len(registry.get("files", [])),
             "support_asset_files": support.get("extracted_support_file_count", 0),
             "support_asset_bytes": support.get("extracted_payload_bytes", 0),
+            "apk_resource_files": apk_resources.get("extracted_resource_file_count", 0),
+            "apk_resource_bytes": apk_resources.get("extracted_payload_bytes", 0),
             "game_fingerprint_file_count": fingerprint.get("file_count", 0),
             "apk_file_entries": apk.get("apk_file_entry_count", 0),
         },
