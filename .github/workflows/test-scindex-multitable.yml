@@ -44,3 +44,19 @@ jobs:
           python3 scripts/decode-multitable-scindex.py \
             data/generated/19.32.2/binary-indexes/data__assetdata.scindex.bin \
             data/generated/19.32.2
+
+      - name: Smoke-test assetdata path lookup
+        run: |
+          python3 scripts/query-scindex-assets.py \
+            --version-root data/generated/19.32.2 \
+            --path sfx/10_anni_cake_01.ogg > /tmp/assetdata-query.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path("/tmp/assetdata-query.json").read_text(encoding="utf-8"))
+          assert result["matched_records"] == 1, result
+          row = result["returned_records"][0]
+          assert row["table_name"] == "sound", row
+          assert row["path"] == "sfx/10_anni_cake_01.ogg", row
+          print("Real assetdata path lookup passed.")
+          PY
