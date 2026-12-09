@@ -1,7 +1,7 @@
 {
   "game_version": "19.32.2",
   "note": "Each entry is [value, field, row_index, internal_name, text_id]. Parent table and source path are in each chunk header.",
-  "entry_count": 351941,
+  "entry_count": 351926,
   "chunk_size": 5000,
   "tables": [
     {
@@ -133,12 +133,12 @@
       "table": "csv/client_globals",
       "source_file": "csv/client_globals.csv",
       "category": "other_game_data",
-      "record_count": 416,
+      "record_count": 402,
       "chunk_count": 1,
       "chunks": [
         {
           "path": "id-index/csv/client_globals/part-0001.json",
-          "count": 416
+          "count": 402
         }
       ]
     },
@@ -813,12 +813,12 @@
       "table": "logic/alliance_badge_layers",
       "source_file": "logic/alliance_badge_layers.csv",
       "category": "other_game_data",
-      "record_count": 224,
+      "record_count": 223,
       "chunk_count": 1,
       "chunks": [
         {
           "path": "id-index/logic/alliance_badge_layers/part-0001.json",
-          "count": 224
+          "count": 223
         }
       ]
     },

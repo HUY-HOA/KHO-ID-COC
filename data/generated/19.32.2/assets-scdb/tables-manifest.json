@@ -27,8 +27,10 @@
       "create_sql": "CREATE TABLE meta(\n                path TEXT PRIMARY KEY,\n                assetType TEXT,\n                shortid INTEGER,\n                assetFilename TEXT,\n                uuid TEXT,\n                tags TEXT,\n                data BLOB,\n                format INTEGER,\n                isbundle INTEGER,\n                parent TEXT\n            ) STRICT\n\t\t",
       "row_count": 6515,
       "global_id_entries": 0,
-      "identifier_entries": 16495,
-      "fields_stripped_3d_asset_refs": 9922,
+      "shortid_entries": 357,
+      "distinct_shortids": 357,
+      "identifier_entries": 16493,
+      "fields_stripped_3d_asset_refs": 14886,
       "row_chunks": [
         {
           "path": "assets-scdb/tables/meta/part-0001.json",
@@ -74,7 +76,7 @@
         },
         {
           "path": "assets-scdb/id-index/meta/part-0004.json",
-          "entry_count": 1495
+          "entry_count": 1493
         }
       ]
     }

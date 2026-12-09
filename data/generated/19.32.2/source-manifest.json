@@ -50653,7 +50653,7 @@
     "known_zip_entry_count": 172,
     "extracted_file_count": 167
   },
-  "generated_at_utc": "2026-12-09T17:08:33.605Z",
+  "generated_at_utc": "2026-12-09T17:12:13.148Z",
   "decoder": {
     "package": "sc-compression",
     "version": "2.1.0"
@@ -50661,7 +50661,7 @@
   "filters": {
     "excluded_3d_path_pattern": "(^|[\\/_.-])3d([\\/_.-]|$)|particle_effects_3d",
     "stripped_3d_field_pattern": "(?:^|[^a-z0-9])3d(?:$|[^a-z0-9])|geometry|normalmap|materialmap|emissionmap|particleeffect3d|abilityeffect3d",
-    "stripped_3d_asset_value_pattern": "(?:^|[\\\\/])sc3d(?:[\\\\/]|$)|(?:^|[\\\\/])3d(?:[\\\\/]|$)|\\.(?:glb|gltf|fbx|obj)(?:$|[?#])",
+    "stripped_3d_asset_value_pattern": "(?:^|[\\\\/])sc3d(?:[\\\\/]|$)|(?:^|[\\\\/])3d(?:[\\\\/]|$)|(?:^|[_/.-])3d(?:$|[_/.-])|_3d(?:_|\\.|$)|\\.(?:glb|gltf|fbx|obj)(?:$|[?#])",
     "policy": "Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified."
   }
 }
