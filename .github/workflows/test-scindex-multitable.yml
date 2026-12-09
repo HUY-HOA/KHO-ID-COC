@@ -21,8 +21,14 @@ on:
     paths:
       - "scripts/decode-multitable-scindex.py"
       - "scripts/query-scindex-assets.py"
+      - "scripts/build-assetdata-link-map.py"
+      - "scripts/query-assetdata-links.py"
+      - "scripts/build-logic-asset-links.py"
       - "tests/test-decode-multitable-scindex.py"
       - "tests/test-query-scindex-assets.py"
+      - "tests/test-build-assetdata-link-map.py"
+      - "tests/test-query-assetdata-links.py"
+      - "tests/test-build-logic-asset-links.py"
       - ".github/workflows/test-scindex-multitable.yml"
   workflow_dispatch:
 
