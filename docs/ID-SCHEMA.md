@@ -84,3 +84,22 @@ Snapshot checked on 2026-12-10 for APK build 19.32.4 / embedded game-data finger
 These are APK archive statistics, not a promise of complete coverage of all historical, server-delivered or runtime resources. The overall catalog state remains partial. See [CURRENT-STATUS.md](CURRENT-STATUS.md) for the latest snapshot and known gaps.
 
 TID, InfoTID and internal-name values are present among identifier-like fields, but the current query CLI only exposes GlobalID, ShortID, UUID and path. A dedicated TID/name/localization query interface remains to be implemented.
+
+
+## Tra cứu ID theo namespace
+
+`id-index/manifest.json` liệt kê từng bảng nguồn và các chunk. Mỗi entry hiện có dạng:
+
+`[value, field, row_index, internal_name, text_id]`
+
+Không được suy ra namespace chỉ từ giá trị; luôn giữ `field` và `table`. Ví dụ trong `logic/buildings`:
+- `GlobalID`: ID entity game.
+- `TID`: khóa tên hiển thị.
+- `InfoTID`: khóa mô tả/thông tin; không phải TID tên thường.
+- `Name`: tên trong cấu hình logic.
+- `ExportName`: tên export trong container, không phải GlobalID.
+- `Icon`, `Projectile`, `AttackEffect` và các field khác: tham chiếu tài nguyên, không được tự gán là ID entity.
+
+Lệnh tra cứu mới `scripts/query-ids.py` đọc toàn bộ `id-index` và có thể trả lại source row từ `tables/`. Các selector chuyên biệt gồm `--global-id`, `--tid`, `--info-tid`, `--name`; `--field FIELD --value VALUE` cho tra cứu exact theo field bất kỳ; `--identifier VALUE` tìm mọi field đã lập chỉ mục; `--list-fields` thống kê các trường đang index. Dùng `--language vi`, `--language en` hoặc `--all-languages` để lấy bản dịch. `--text` tìm chuỗi trong nội dung localization.
+
+Localization được đọc từ bảng `tables/localization/<language>.json`; bảng `localization/texts` được ánh xạ là English (`en`). Nội dung bản dịch không được nhầm với giá trị ID TID. Tìm tên tiếng Việt trong localization trả về TID và source row, nhưng không tự biến nội dung tiếng Việt thành GlobalID.
