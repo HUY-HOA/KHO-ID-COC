@@ -2067,12 +2067,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl2_invisibility",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl2_invisibility",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 11,
@@ -2083,12 +2088,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl3_invisibility",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl3_invisibility",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 12,
@@ -2099,12 +2109,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl4_invisibility",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl4_invisibility",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 13,
@@ -2156,12 +2171,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl2_poison",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl2_poison",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 15,
@@ -2172,12 +2192,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl3_poison",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl3_poison",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 16,
@@ -2188,12 +2213,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl4_poison",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl4_poison",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 17,
@@ -2245,12 +2275,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl2_rage",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl2_rage",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 19,
@@ -2261,12 +2296,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl3_rage",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl3_rage",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 20,
@@ -2277,12 +2317,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl4_rage",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl4_rage",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 21,
@@ -2457,12 +2502,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl4_earthquake",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl4_earthquake",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 26,
@@ -2473,12 +2523,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl4_earthquake",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl4_earthquake",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 27,
@@ -2489,12 +2544,17 @@
     {
       "field": "ExportName",
       "value": "spell_tower_lvl4_earthquake",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "spell_tower_lvl4_earthquake",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/weapons",
       "source_file": "logic/weapons.csv",
       "source_row_index": 28,

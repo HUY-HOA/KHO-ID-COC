@@ -15710,12 +15710,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl1_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl1_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 4,
@@ -15726,12 +15731,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 4,
@@ -15742,12 +15752,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl1_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl1_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 4,
@@ -15758,12 +15773,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl1",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl1",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 4,
@@ -15774,12 +15794,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl3_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl3_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 5,
@@ -15790,12 +15815,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 5,
@@ -15806,12 +15836,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl3_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl3_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 5,
@@ -15822,12 +15857,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 5,
@@ -15838,12 +15878,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl3_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl3_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 6,
@@ -15854,12 +15899,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 6,
@@ -15870,12 +15920,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl3_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl3_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 6,
@@ -15886,12 +15941,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 6,
@@ -15902,12 +15962,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl5_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl5_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 7,
@@ -15918,12 +15983,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 7,
@@ -15934,12 +16004,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl5_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl5_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 7,
@@ -15950,12 +16025,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 7,
@@ -15966,12 +16046,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl5_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl5_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 8,
@@ -15982,12 +16067,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 8,
@@ -15998,12 +16088,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl5_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl5_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 8,
@@ -16014,12 +16109,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 8,
@@ -16030,12 +16130,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl7_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl7_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 9,
@@ -16046,12 +16151,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 9,
@@ -16062,12 +16172,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl7_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl7_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 9,
@@ -16078,12 +16193,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl7",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl7",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 9,
@@ -16094,12 +16214,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl7_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl7_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 10,
@@ -16110,12 +16235,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 10,
@@ -16126,12 +16256,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl7_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl7_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 10,
@@ -16142,12 +16277,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl7",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl7",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 10,
@@ -16158,12 +16298,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl9_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl9_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 11,
@@ -16174,12 +16319,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 11,
@@ -16190,12 +16340,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl9_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl9_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 11,
@@ -16206,12 +16361,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl9",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl9",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 11,
@@ -16222,12 +16382,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl9_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl9_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 12,
@@ -16238,12 +16403,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 12,
@@ -16254,12 +16424,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl9_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl9_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 12,
@@ -16270,12 +16445,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl9",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl9",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 12,
@@ -16286,12 +16466,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl10_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl10_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 13,
@@ -16302,12 +16487,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 13,
@@ -16318,12 +16508,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl10_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl10_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 13,
@@ -16334,12 +16529,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl10",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl10",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 13,
@@ -16350,12 +16550,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl10_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl10_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 14,
@@ -16366,12 +16571,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 14,
@@ -16382,12 +16592,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl10_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl10_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 14,
@@ -16398,12 +16613,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl10",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl10",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 14,
@@ -16414,12 +16634,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl11_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl11_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 15,
@@ -16430,12 +16655,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 15,
@@ -16446,12 +16676,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl11_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl11_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 15,
@@ -16462,12 +16697,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl11",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl11",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 15,
@@ -16478,12 +16718,17 @@
     {
       "field": "ExportName",
       "value": "bomp_trap_lvl11_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl11_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 16,
@@ -16494,12 +16739,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 16,
@@ -16510,12 +16760,17 @@
     {
       "field": "ExportNameBroken",
       "value": "bomp_trap_lvl11_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl11_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 16,
@@ -16526,12 +16781,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "bomp_trap_lvl11",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "bomp_trap_lvl11",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 16,
@@ -16687,12 +16947,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl1_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl1_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 18,
@@ -16703,12 +16968,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 18,
@@ -16719,12 +16989,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl1_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl1_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 18,
@@ -16735,12 +17010,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl1",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl1",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 18,
@@ -16751,12 +17031,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl2_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl2_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 19,
@@ -16767,12 +17052,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 19,
@@ -16783,12 +17073,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl2_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl2_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 19,
@@ -16799,12 +17094,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl2",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl2",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 19,
@@ -16815,12 +17115,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl2_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl2_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 20,
@@ -16831,12 +17136,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 20,
@@ -16847,12 +17157,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl2_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl2_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 20,
@@ -16863,12 +17178,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl2",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl2",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 20,
@@ -16879,12 +17199,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl3_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl3_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 21,
@@ -16895,12 +17220,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 21,
@@ -16911,12 +17241,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl3_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl3_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 21,
@@ -16927,12 +17262,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 21,
@@ -16943,12 +17283,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl3_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl3_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 22,
@@ -16959,12 +17304,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 22,
@@ -16975,12 +17325,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl3_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl3_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 22,
@@ -16991,12 +17346,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 22,
@@ -17007,12 +17367,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl7_8_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl7_8_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 23,
@@ -17023,12 +17388,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 23,
@@ -17039,12 +17409,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl7_8_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl7_8_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 23,
@@ -17055,12 +17430,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl7_8",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl7_8",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 23,
@@ -17071,12 +17451,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl7_8_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl7_8_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 24,
@@ -17087,12 +17472,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 24,
@@ -17103,12 +17493,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl7_8_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl7_8_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 24,
@@ -17119,12 +17514,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl7_8",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl7_8",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 24,
@@ -17135,12 +17535,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl9_10_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl9_10_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 25,
@@ -17151,12 +17556,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 25,
@@ -17167,12 +17577,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl9_10_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl9_10_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 25,
@@ -17183,12 +17598,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl9_10",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl9_10",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 25,
@@ -17199,12 +17619,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl9_10_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl9_10_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 26,
@@ -17215,12 +17640,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 26,
@@ -17231,12 +17661,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl9_10_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl9_10_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 26,
@@ -17247,12 +17682,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl9_10",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl9_10",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 26,
@@ -17263,12 +17703,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl11_12_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl11_12_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 27,
@@ -17279,12 +17724,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 27,
@@ -17295,12 +17745,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl11_12_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl11_12_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 27,
@@ -17311,12 +17766,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl11_12",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl11_12",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 27,
@@ -17327,12 +17787,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl11_12_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl11_12_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 28,
@@ -17343,12 +17808,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 28,
@@ -17359,12 +17829,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl11_12_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl11_12_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 28,
@@ -17375,12 +17850,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl11_12",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl11_12",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 28,
@@ -17391,12 +17871,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl13_14_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl13_14_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 29,
@@ -17407,12 +17892,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 29,
@@ -17423,12 +17913,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl13_14_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl13_14_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 29,
@@ -17439,12 +17934,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl13_14",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl13_14",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 29,
@@ -17455,12 +17955,17 @@
     {
       "field": "ExportName",
       "value": "eject_trap_lvl15_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl15_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 30,
@@ -17471,12 +17976,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "springtrap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "springtrap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 30,
@@ -17487,12 +17997,17 @@
     {
       "field": "ExportNameBroken",
       "value": "eject_trap_lvl15_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl15_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 30,
@@ -17503,12 +18018,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "eject_trap_lvl15",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "eject_trap_lvl15",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 30,
@@ -17664,12 +18184,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 32,
@@ -17680,12 +18205,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 32,
@@ -17696,12 +18226,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 32,
@@ -17712,12 +18247,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 33,
@@ -17728,12 +18268,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 33,
@@ -17744,12 +18289,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 33,
@@ -17760,12 +18310,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 34,
@@ -17776,12 +18331,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 34,
@@ -17792,12 +18352,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 34,
@@ -17808,12 +18373,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 35,
@@ -17824,12 +18394,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 35,
@@ -17840,12 +18415,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 35,
@@ -17856,12 +18436,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 36,
@@ -17872,12 +18457,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 36,
@@ -17888,12 +18478,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 36,
@@ -17904,12 +18499,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl6",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl6",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 37,
@@ -17920,12 +18520,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 37,
@@ -17936,12 +18541,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 37,
@@ -17952,12 +18562,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl6",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl6",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 38,
@@ -17968,12 +18583,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 38,
@@ -17984,12 +18604,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 38,
@@ -18000,12 +18625,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl8",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl8",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 39,
@@ -18016,12 +18646,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 39,
@@ -18032,12 +18667,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 39,
@@ -18048,12 +18688,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl8",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl8",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 40,
@@ -18064,12 +18709,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 40,
@@ -18080,12 +18730,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 40,
@@ -18096,12 +18751,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl11",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl11",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 41,
@@ -18112,12 +18772,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 41,
@@ -18128,12 +18793,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 41,
@@ -18144,12 +18814,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl11",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl11",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 42,
@@ -18160,12 +18835,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 42,
@@ -18176,12 +18856,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 42,
@@ -18192,12 +18877,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl13",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl13",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 43,
@@ -18208,12 +18898,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 43,
@@ -18224,12 +18919,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 43,
@@ -18240,12 +18940,17 @@
     {
       "field": "ExportName",
       "value": "air_trap_setup_lvl14",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_setup_lvl14",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 44,
@@ -18256,12 +18961,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 44,
@@ -18272,12 +18982,17 @@
     {
       "field": "ExportNameBroken",
       "value": "air_trap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "air_trap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 44,
@@ -18433,12 +19148,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 46,
@@ -18449,12 +19169,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 46,
@@ -18465,12 +19190,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 46,
@@ -18481,12 +19211,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 46,
@@ -18497,12 +19232,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 47,
@@ -18513,12 +19253,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 47,
@@ -18529,12 +19274,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl3_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl3_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 47,
@@ -18545,12 +19295,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 47,
@@ -18561,12 +19316,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 48,
@@ -18577,12 +19337,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 48,
@@ -18593,12 +19358,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl3_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl3_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 48,
@@ -18609,12 +19379,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 48,
@@ -18625,12 +19400,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 49,
@@ -18641,12 +19421,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 49,
@@ -18657,12 +19442,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl5_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl5_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 49,
@@ -18673,12 +19463,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 49,
@@ -18689,12 +19484,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 50,
@@ -18705,12 +19505,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 50,
@@ -18721,12 +19526,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl5_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl5_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 50,
@@ -18737,12 +19547,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 50,
@@ -18753,12 +19568,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl6",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl6",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 51,
@@ -18769,12 +19589,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 51,
@@ -18785,12 +19610,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl6_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl6_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 51,
@@ -18801,12 +19631,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl6",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl6",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 51,
@@ -18817,12 +19652,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl6",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl6",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 52,
@@ -18833,12 +19673,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 52,
@@ -18849,12 +19694,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl6_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl6_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 52,
@@ -18865,12 +19715,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl6",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl6",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 52,
@@ -18881,12 +19736,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl7",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl7",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 53,
@@ -18897,12 +19757,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 53,
@@ -18913,12 +19778,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl7_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl7_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 53,
@@ -18929,12 +19799,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl7",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl7",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 53,
@@ -18945,12 +19820,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl7",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl7",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 54,
@@ -18961,12 +19841,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 54,
@@ -18977,12 +19862,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl7_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl7_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 54,
@@ -18993,12 +19883,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl7",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl7",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 54,
@@ -19009,12 +19904,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl8",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl8",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 55,
@@ -19025,12 +19925,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 55,
@@ -19041,12 +19946,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl8_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl8_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 55,
@@ -19057,12 +19967,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl8",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl8",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 55,
@@ -19073,12 +19988,17 @@
     {
       "field": "ExportName",
       "value": "giant_bomb_setup_lvl8",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_setup_lvl8",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 56,
@@ -19089,12 +20009,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "giant_bomb_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 56,
@@ -19105,12 +20030,17 @@
     {
       "field": "ExportNameBroken",
       "value": "giant_bomb_lvl8_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl8_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 56,
@@ -19121,12 +20051,17 @@
     {
       "field": "ExportNameTriggered",
       "value": "giant_bomb_lvl8",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "giant_bomb_lvl8",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 56,
@@ -19282,12 +20217,17 @@
     {
       "field": "ExportName",
       "value": "evil_airTrap_setup",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_setup",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 58,
@@ -19298,12 +20238,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "evil_air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 58,
@@ -19314,12 +20259,17 @@
     {
       "field": "ExportNameBroken",
       "value": "evil_airTrap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 58,
@@ -19330,12 +20280,17 @@
     {
       "field": "ExportName",
       "value": "evil_airTrap_setup_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_setup_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 59,
@@ -19346,12 +20301,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "evil_air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 59,
@@ -19362,12 +20322,17 @@
     {
       "field": "ExportNameBroken",
       "value": "evil_airTrap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 59,
@@ -19378,12 +20343,17 @@
     {
       "field": "ExportName",
       "value": "evil_airTrap_setup_lvl3",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_setup_lvl3",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 60,
@@ -19394,12 +20364,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "evil_air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 60,
@@ -19410,12 +20385,17 @@
     {
       "field": "ExportNameBroken",
       "value": "evil_airTrap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 60,
@@ -19426,12 +20406,17 @@
     {
       "field": "ExportName",
       "value": "evil_airTrap_setup_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_setup_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 61,
@@ -19442,12 +20427,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "evil_air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 61,
@@ -19458,12 +20448,17 @@
     {
       "field": "ExportNameBroken",
       "value": "evil_airTrap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 61,
@@ -19474,12 +20469,17 @@
     {
       "field": "ExportName",
       "value": "evil_airTrap_setup_lvl5",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_setup_lvl5",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 62,
@@ -19490,12 +20490,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "evil_air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 62,
@@ -19506,12 +20511,17 @@
     {
       "field": "ExportNameBroken",
       "value": "evil_airTrap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 62,
@@ -19522,12 +20532,17 @@
     {
       "field": "ExportName",
       "value": "evil_airTrap_setup_lvl7",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_setup_lvl7",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 63,
@@ -19538,12 +20553,17 @@
     {
       "field": "ExportNameBuildAnim",
       "value": "evil_air_trap_upg",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_air_trap_upg",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 63,
@@ -19554,12 +20574,17 @@
     {
       "field": "ExportNameBroken",
       "value": "evil_airTrap_unarmed",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_unarmed",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 63,
@@ -19570,12 +20595,17 @@
     {
       "field": "ExportName",
       "value": "evil_airTrap_setup_lvl7",
-      "relation": "asset_export_or_file_stem",
-      "match_method": null,
-      "asset_keys": [],
-      "matched_asset_filenames": [],
+      "relation": "export_inside_asset_container",
+      "container_reference": "sc/buildings.sc",
+      "match_method": "paired_container_path",
+      "asset_keys": [
+        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+      ],
+      "matched_asset_filenames": [
+        "sc/buildings.sc"
+      ],
       "export_name": "evil_airTrap_setup_lvl7",
-      "status": "unresolved",
+      "status": "matched",
       "table": "logic/traps",
       "source_file": "logic/traps.csv",
       "source_row_index": 64,
