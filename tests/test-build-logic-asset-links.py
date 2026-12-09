@@ -63,7 +63,7 @@ class BuildLogicAssetLinksTests(unittest.TestCase):
                 "BuildingLevel": "2",
                 "TID": "",
                 "InfoTID": "",
-                "SWF": "sc/buildings.sc",
+                "SWF": "",
                 "ExportName": "cannon_level_2",
                 "Geometry": "sc3d/cannon_geo.glb",
             },
@@ -191,6 +191,13 @@ class BuildLogicAssetLinksTests(unittest.TestCase):
             "1000010",
         )
         self.assertEqual(continuation["raw_entity_fields"]["GlobalID"], "")
+        inherited = next(
+            x for x in continuation["asset_references"] if x["source_field"] == "SWF"
+        )
+        self.assertEqual(inherited["reference_origin"], "continuation_row_path_candidate")
+        self.assertEqual(inherited["path_origin_source_row_index"], 3)
+        self.assertEqual(inherited["movie_clip_exports"][0]["mapping_status"], "matched_exact")
+        self.assertEqual(inherited["movie_clip_exports"][0]["export_name"], "cannon_level_2")
 
     def test_manifest_counts_source_rows_and_references(self):
         result = self.build()
