@@ -1,0 +1,171 @@
+# Đặc tả artwork 2D, mô hình 3D và hiển thị COC-LIO
+
+**Nguồn gốc:** tổng hợp từ đặc tả artwork lưu trong Library ngày 08/12/2026 và các yêu cầu tiếp theo về lưu trữ mô hình 3D trong kho Clash-of-Clans-ID.  
+**Tài liệu yêu cầu chuẩn:** [PROJECT-REQUIREMENTS.md](../PROJECT-REQUIREMENTS.md).
+
+## 1. Mục tiêu
+
+Xây dựng một canonical asset/artwork registry để mọi bề mặt của COC-LIO lấy đúng tài nguyên cho đúng item, Base, category, role, level/form và fingerprint. Kho phải lưu file gốc, kiểm chứng binary riêng với mapping riêng, hỗ trợ 2D + 3D và truy xuất nguồn gốc.
+
+Ưu tiên đúng asset hơn là lấp đủ ảnh. Khi không có bằng chứng đúng, hiển thị placeholder/trạng thái thiếu; không sử dụng ảnh gần giống.
+
+## 2. Đối tượng trong phạm vi
+
+Home Village, Builder Base, Nhà chính, công trình, phòng thủ, tường, tài nguyên, bẫy, obstacle, decoration, scenery, Clan Capital, quân, phép, siege machine, anh hùng, thú cưng, Hero Equipment, Guardians, Squads, projectile, effects và mọi nhóm có trong catalog phiên bản đang hoạt động.
+
+## 3. Các loại tài nguyên
+
+### 2D
+
+PNG/JPG/WebP và raster khác; SCTX texture; SI icon/vector source; SC containers và các export được xác định; UI/layout JSON; sprite/icon; ảnh theo cấp và portrait; resource icons; SC/SCTX trong base attachments. Phân biệt tệp gốc trực tiếp trong APK với payload đã tháo wrapper từ attachment.
+
+### 3D
+
+GLB/glTF và định dạng model được tìm thấy; SC3D; SCTX/PNG texture; material; rig/skeleton; animation; scene/geometry; particle/effects; các dependency mà model hoặc bảng logic tham chiếu.
+
+Không được đánh dấu 3D asset “ready to render” khi thiếu dependency cần thiết hoặc chưa có decoder/renderer tương thích. File lớn không được âm thầm bỏ; lưu metadata/hash và thiết kế Git LFS/object storage phù hợp.
+
+### Animation và hiệu ứng
+
+Tìm animation tĩnh/động, idle, movement, attack, hit, die, deploy, projectile, particle, light/emission, smoke, flame, spark và effect liên kết với công trình/quân. Hiệu ứng lửa cấp tối đa chỉ được gắn nếu logic/asset chứng minh đúng đối tượng và điều kiện xuất hiện; không tự thêm hiệu ứng.
+
+## 4. Artwork roles
+
+Mỗi mapping phải có đúng một role chính:
+- `ENTITY_ICON`: portrait không gắn level.
+- `LEVEL_ARTWORK`: artwork theo level thường.
+- `SUPERCHARGE_ARTWORK`: Supercharge, tách khỏi normal progression.
+- `TRANSFORMED_FORM`: dạng biến hình/chiến đấu (ví dụ Druid Bear).
+- `SKIN`, `ANIMATION`, `MARKETING`, `RESOURCE_ICON`, `CLAN_BADGE`, `LEAGUE_BADGE`, `CLAN_LABEL`, `UNKNOWN`.
+
+Không dùng portrait thay level artwork, transformed form thay portrait chuẩn, hoặc skin/marketing/animation thay icon item. Base và level là điều kiện lọc cứng.
+
+## 5. Mô hình registry
+
+### Item
+
+Mỗi catalog item phải có entry kể cả chưa có ảnh:
+- dataId, name, Base, category, catalogFingerprint.
+- entityIcon, levelArtwork, superchargeArtwork, specialForms.
+- coverageStatus, reviewStatus, reviewNotes.
+
+### Asset
+
+Mỗi binary:
+- assetId/assetKey; sourceProvider, sourcePage, sourceUrl/cdnUrl.
+- assetTitle nguyên gốc; declaredBase, verifiedBase; assetRole.
+- MIME thực, width/height nếu là image, size bytes, SHA-256.
+- assetVerificationStatus, verificationMethod, reviewedAt và notes.
+  
+### Mapping
+
+Mỗi quan hệ item–asset–ngữ cảnh:
+- dataId, Base, category, assetId, role, level, progressionType, form.
+- mappingStatus, evidence, reviewNotes, reviewedAt, approvedBy, aliasGroup nếu dùng chung nhiều level.
+
+Không gộp asset verification với mapping verification.
+
+## 6. Status model
+
+- `VERIFIED`: binary có nguồn hợp lệ và mapping đúng item/Base/role/level đã được xác minh.
+- `NEEDS_REVIEW`: candidate còn thiếu bằng chứng, không render.
+- `UNRESOLVED`: chưa xác định/mâu thuẫn, không render.
+- `NOT_AVAILABLE`: đã kiểm tra phạm vi nguồn nhưng chưa có asset phù hợp; render placeholder.
+- `REJECTED`: asset sai item/Base/role/level, không render.
+
+Các trạng thái này dành cho artwork registry. Trong asset archive vẫn tiếp tục dùng status theo đúng nghĩa riêng: decoded, preserved_unparsed, failed, matched, unresolved, metadata_only, not_in_apk và stored_in_repository.
+
+## 7. Nguồn và thu thập
+
+Nguồn ID/game-data chính: APK Clash of Clans do chủ dự án cung cấp. Không nhập ID từ Wiki, Fandom, private server hoặc GitHub cộng đồng.
+
+Nguồn binary artwork bổ sung cho runtime: ưu tiên file trích trực tiếp từ APK và nguồn Supercell chính thức có thể truy xuất như FanKit, API đối với resource API định nghĩa, trang hỗ trợ/phát hành chính thức. Giữ URL/metadata nguồn. Không tự ghép CDN URL từ title hoặc ID; không đánh dấu asset là VERIFIED chỉ vì host CDN hoặc file download thành công.
+
+Repo cộng đồng/Wiki/null server/third-party chỉ có thể là manh mối, không là bằng chứng xác minh; không đưa chúng vào runtime registry VERIFIED. Không dùng ảnh screenshot/crop không có xác minh.
+
+Với mỗi binary: validate HTTPS/host/redirect/content-type, MIME từ bytes thực, size, pixel dimensions, SHA-256; từ chối HTML/error page có phần mở rộng ảnh; giữ source path và checksum.
+
+## 8. Base / identity / level — luật bắt buộc
+
+### Base
+- HOME item không nhận BUILDER asset.
+- BUILDER item không nhận HOME asset.
+- GLOBAL chỉ khi nguồn chứng minh dùng chung.
+- UNKNOWN không được xuất bản mapping runtime.
+- Nếu title/metadata có Base đối nghịch, reject.
+
+### Level
+- Normal và Supercharge là hai progression độc lập.
+- Chỉ parse các title pattern đã có fixture/test.
+- Không suy luận `Level_2_3_4`, `level_12_3` hoặc suffix nhiều số thành nhiều level khi chưa có bằng chứng.
+- Không tự dùng level 1, nearest level, first available hay image đầu tiên khi thiếu level yêu cầu.
+- Asset dùng chung nhiều level chỉ được phép bằng aliasGroup và evidence review.
+
+### Identity
+- Fuzzy/substring/name normalization chỉ được tạo candidate.
+- Exact mapping cần evidence về item, Base, category, role và level.
+- Một asset ID gán cho nhiều item/Base phải fail trừ shared-asset exception đã duyệt tường minh.
+
+## 9. Resolver runtime
+
+Resolver request có dataId, Base, category, requestedLevel, progressionType, requestedRole và form.
+
+Khi yêu cầu level N:
+1. Chỉ tìm exact mapping VERIFIED với cùng dataId, Base, category, role, progressionType, level/form.
+2. Nếu không có, trả MISSING/NOT_AVAILABLE và placeholder.
+3. Không fallback sang level khác, portrait, skin, transformed form hoặc asset khác Base.
+
+Khi yêu cầu portrait:
+1. Chỉ trả ENTITY_ICON VERIFIED đúng item/Base.
+2. Không tự dùng LEVEL_ARTWORK làm icon chung.
+
+Các trạng thái NEEDS_REVIEW, UNRESOLVED, REJECTED không được render trong runtime.
+
+## 10. Chuẩn hóa render và tích hợp Android
+
+- Giữ raw model/texture/animation.
+- Render preview theo camera, scale, frame, centering, lighting và background nhất quán; không kéo giãn mô hình.
+- PNG/WebP ảnh tĩnh; Animated WebP hoạt ảnh nhẹ; GLB cho trang chi tiết; JSON canonical mapping.
+- Lazy-load tài nguyên theo màn hình/chi tiết; không tải toàn bộ mô hình lớn lúc khởi chạy.
+- Cache theo fingerprint/version + asset key + SHA-256; có cache metadata, binary và render riêng.
+- Offline/cache miss/network failure phải có placeholder ổn định; không hiển thị nhầm ảnh.
+- GLB có thể cần renderer glTF như Filament; SC/SCTX/SI cần decoder tương thích riêng và chưa được coi là render-ready chỉ vì file đã lưu.
+
+## 11. Validator và kiểm tra trực quan
+
+CI/validator bắt buộc:
+- Mọi catalog item có record và coverage state.
+- Không trùng dataId hoặc assetId sai quy tắc.
+- Không cross-base.
+- Không wrong item/category/role/level/form.
+- Không trộn normal/Supercharge.
+- Không render mapping chưa VERIFIED.
+- Binary MIME, size, dimensions và SHA-256 hợp lệ.
+- Manifest runtime được sinh từ canonical registry, không sửa tay lệch registry.
+- Candidate mới phải có report; không auto-approve fuzzy.
+
+Sinh contact sheets theo Base/category/role/level; mỗi ô có dataId, name, Base, role, level/form, assetId, title và status. Reviewer xem binary thật, đưa PASS/REJECTED/NEEDS_REVIEW. Case rủi ro phải đối chiếu game client hoặc nguồn FanKit với fingerprint/version ghi rõ.
+
+## 12. Baseline cũ để regression — không coi là trạng thái hiện tại
+
+Artwork audit theo APK COC-LIO-v1.0.1 ghi: 246 catalog IDs, 231 có artwork, 921 image records, 50 IDs đủ normal levels, 33 thiếu một số level, 148 portrait-only, 15 chưa có mapping, 9 resource icons. Đây là baseline riêng của artwork registry cũ. Không gộp với 10.295 asset records của kho APK hiện tại.
+
+Regression cases:
+- Baby Dragon HOME dataId 4000023 không được dùng Icon_BB_Baby_Dragon; Builder dataId 4000041 có Base khác.
+- Druid 4000123 và Druid Bear phải phân biệt.
+- Archer Tower Level 22, Dark Elixir Storage Level 19 không được nhận như normal level nếu catalog hiện tại không có level đó.
+- Builder's Hut title Level_2_3_4 và title nhiều suffix cần review, không tự parse.
+
+## 13. Điều kiện nghiệm thu
+
+Hoàn tất khi:
+- Không còn mapping sai Base/item/role/level.
+- Không có fallback sai cấp hoặc dùng portrait thay level art.
+- Mọi item/level có trạng thái coverage trung thực.
+- Tất cả binary runtime có provenance và hash.
+- Mapping VERIFIED có bằng chứng và review.
+- 3D model dependencies được nạp đúng và render được trên thiết bị thử nghiệm hoặc được ghi rõ chưa render được.
+- Contact sheets/coverage/test reports được tạo.
+- Android lazy loading/cache/offline không làm crash hoặc hiện ảnh sai.
+
+Không đặt mục tiêu 100% bằng mọi giá. NOT_AVAILABLE/UNRESOLVED là kết quả hợp lệ khi nguồn không có hoặc chưa đủ bằng chứng.

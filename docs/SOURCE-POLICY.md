@@ -66,3 +66,12 @@ Never claim 100% coverage of all Clash of Clans assets or IDs. The catalog only 
 ## Intellectual property and sharing
 
 This is an independent technical archive and is not endorsed by Supercell. Supercell and other rights holders retain rights in their game assets and related materials. A public GitHub repository does not grant permission to redistribute or commercially use copyrighted models, textures, audio, images or other game data. Confirm applicable rights and terms before public distribution. Where sharing rights are unclear, keep affected binary assets private and publish only non-infringing metadata or tooling. Do not circumvent DRM, access controls or other technical protections; extraction and format handling must remain within applicable rights and terms.
+
+
+## Asset-source policy is separate from ID-source policy
+
+The authoritative **ID/game-data** catalog is APK-derived only. Asset binaries may include the original APK payloads and supplemental artwork from traceable official Supercell sources (FanKit, official API for API-defined resources, or official support/release pages). Do not combine these concepts.
+
+Community repositories, Wikis, null/private servers and third-party asset collections are not acceptable evidence for a `VERIFIED` runtime mapping. They may only be used as non-authoritative search leads when permitted; record provenance and keep such candidates out of the verified runtime registry. Never import third-party IDs into the APK-derived catalog.
+
+For COC-LIO artwork, enforce exact Base, item identity, role and level. Download success, a working CDN URL or a similar title is not proof that the mapping is correct.

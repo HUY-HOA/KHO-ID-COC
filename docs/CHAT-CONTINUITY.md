@@ -1,0 +1,208 @@
+# Sổ nối tiếp hội thoại và trạng thái dự án COC ID Archive
+
+**Ngày cập nhật:** 10/12/2026  
+**Repository:** https://github.com/HUY-HOA/Clash-of-Clans-ID  
+**Tài liệu chuẩn:** [PROJECT-REQUIREMENTS.md](../PROJECT-REQUIREMENTS.md)
+
+## 1. Mục đích tài liệu
+
+Tài liệu này gom những yêu cầu có thể khôi phục từ các trao đổi liên quan, các đặc tả đã lưu trong Library và trạng thái thực tế của repository. Dùng làm điểm bắt đầu cho mọi chat mới để không lặp lại câu hỏi hoặc làm sai scope.
+
+Nguồn hội thoại chia sẻ do chủ dự án gửi:  
+https://chatgpt.com/share/6b19b00d-8e48-83ec-ae28-bd8f87a1a29c
+
+**Trạng thái truy cập:** đường dẫn chia sẻ không đọc được bằng công cụ truy cập hiện tại (trả lỗi không thể truy cập). Nội dung của đường dẫn này **chưa được đọc và chưa được nhập vào tài liệu**. Những phần bên dưới được tổng hợp từ các trao đổi liên quan đang có trong ngữ cảnh và các tài liệu Library đã đọc; không được tuyên bố đã đọc link chia sẻ đó. Khi có bản export hoặc nội dung của cuộc trò chuyện, bổ sung vào lịch sử quyết định và cập nhật tài liệu này.
+
+## 2. Mục tiêu cuối cùng của kho
+
+Tạo một repository độc lập, dạng thư viện dữ liệu cộng đồng, lưu và tra cứu dữ liệu Clash of Clans có thể kiểm chứng; ban đầu có thể public, về sau chuyển private để dùng cá nhân mà không phải thiết kế lại.
+
+Kho phải chứa:
+- ID và bảng logic trích xuất từ APK do chủ dự án cung cấp.
+- Tài nguyên 2D và 3D trong APK, cùng metadata, dependency, checksum, trạng thái giải mã và ánh xạ.
+- Các tài nguyên cần thiết để nhận diện, xem hoặc render đối tượng: ảnh/icon theo vai trò, ảnh theo cấp, SC/SCTX, GLB, texture, material, rig/skeleton, animation, particle/effects và các cấu hình liên quan.
+- Các chỉ mục tra cứu, lookup hai chiều, manifest, version pointer, validator, coverage report, CLI/API contract và tài liệu tích hợp Android.
+- Tài nguyên media/support hữu ích nhưng được phân namespace rõ; không trộn audio/video vào ảnh hoặc mô hình.
+
+Kho ID là dự án dữ liệu độc lập. COC-LIO và Bot COC-LIO là hai chương trình riêng, có thể dùng chung catalog qua hợp đồng dữ liệu nhưng không gộp mã nguồn, secrets, token, tài khoản hoặc quy trình vận hành. AUTU-LIO cũng là ứng dụng tự động hóa riêng; yêu cầu tính năng kiểu Macrorify thuộc AUTU-LIO, không được nhập nhầm vào kho ID hoặc Bot COC-LIO.
+
+## 3. Những quyết định cuối cùng đã chốt
+
+### 3.1. Nguồn ID và nguồn asset là hai khái niệm khác nhau
+
+**ID/game data:** catalog chính chỉ lấy ID từ APK Clash of Clans do chủ dự án cung cấp và dữ liệu giải mã trực tiếp từ APK. Không nhập, trộn hoặc thay thế bằng ID từ Wiki, Fandom, GitHub cộng đồng, null server/private server hoặc dump bên thứ ba.
+
+**Asset binary:** ưu tiên file gốc trích từ APK và các tài nguyên được nguồn Supercell chính thức tham chiếu/xác minh. Các repository hoặc website bên thứ ba không được dùng làm bằng chứng để đánh dấu ảnh/mapping là VERIFIED. Nếu chỉ dùng làm manh mối tìm kiếm thì phải ghi là candidate, không phải nguồn xác minh và không được ghi đè dữ liệu APK.
+
+Đặc tả artwork đã lưu yêu cầu nguồn ảnh chính thức có thể truy xuất được: Supercell FanKit, Clash of Clans API đối với badge/label do API cung cấp, hoặc trang hỗ trợ/phát hành chính thức. Không tự ghép URL CDN từ title/ID. Giữ source page, URL, asset ID, title nguyên gốc, MIME, kích thước thực, SHA-256 và bằng chứng mapping.
+
+### 3.2. 2D và 3D đều nằm trong phạm vi cuối cùng
+
+Từng có giai đoạn tạm gác SC3D vì file quá lớn và chỉ làm 2D để giảm dung lượng. Đó là quyết định theo giai đoạn, **không phải quyết định cuối cùng**. Yêu cầu mới hơn là đưa mô hình 3D và tất cả dependency cần thiết vào kho để có thể xem/tích hợp trong COC-LIO.
+
+Không được xóa vĩnh viễn hoặc tắt lập chỉ mục 3D. File lớn phải được xử lý bằng phương án phù hợp như Git LFS/object storage/Cloudflare R2 nếu được cấu hình; giữ metadata, nguồn, size, checksum và trạng thái đồng bộ. Không giả vờ mô hình có thể render nếu còn thiếu texture/material/animation/decoder.
+
+### 3.3. Không lấp chỗ trống bằng ảnh sai
+
+Đặc tả artwork yêu cầu độ chính xác cao hơn số lượng:
+- Không nhầm Home Village với Builder Base.
+- Không dùng ảnh Level 1/ảnh đầu tiên/level gần nhất thay cho cấp được yêu cầu.
+- Không dùng portrait chung làm ảnh theo cấp.
+- Không dùng skin, transformed form, animation, marketing art hoặc ảnh gần giống làm ảnh đại diện chuẩn.
+- Normal level và Supercharge phải tách riêng.
+- Khi chưa có ảnh đúng, hiển thị trạng thái thiếu ảnh/placeholder, không tự lấy ảnh khác để lấp.
+- Matcher chỉ tạo candidate. Chỉ mapping đã có bằng chứng và được xác minh mới được render.
+
+### 3.4. Thứ tự xây dựng và vận hành
+
+1. Hoàn thiện kho ID và asset archive.
+2. Kiểm tra ID namespace, mapping, 2D, 3D, dependencies và renderer.
+3. Hoàn thiện CLI/API contract, chunk loading, cache và báo cáo coverage.
+4. Sau đó tích hợp kho vào COC-LIO.
+5. Không BUILD APK ứng dụng nếu chủ dự án chưa gửi yêu cầu rõ ràng đúng lệnh `BUILD APK`.
+6. Không merge PR vào main nếu chưa có yêu cầu cho phép rõ ràng.
+7. Tự chủ làm phần kỹ thuật có thể truy cập qua GitHub/Actions; không yêu cầu người dùng tự xử lý file nếu có thể tự động hóa. Chỉ báo hoàn thành khi có log, artifact, validator hoặc bằng chứng thực.
+
+## 4. Phạm vi ID cần có
+
+Không chỉ GlobalID. Phải giữ riêng và có thể tra cứu:
+- GlobalID: entity ID trong logic game.
+- TID/Text ID và InfoTID: khóa localization.
+- ShortID: khóa số trong assets.scdb.
+- UUID: UUID asset registry.
+- Internal Name/Name và các tên trường định danh khác.
+- ExportName: tên export bên trong container SC.
+- Path, assetFilename, resource key, assetType, parent, format và bundle metadata.
+- Các ID/khóa khác xuất hiện trong CSV, SCINDEX, assets.scdb hoặc JSON phải được lập chỉ mục theo field name và provenance, không gộp vào một namespace.
+
+Tất cả raw table, row, header, type, source file, source row/index và giá trị nguyên gốc phải được giữ. Bảng không có GlobalID vẫn có thể có ID hoặc identifier riêng; không được bỏ qua chỉ vì thiếu cột GlobalID.
+
+## 5. Phạm vi artwork và tài nguyên cần thu thập
+
+### 5.1. Đối tượng
+
+Nhà chính; công trình; phòng thủ; bẫy; tài nguyên; tường; Builder Base; Clan Capital; quân; phép; máy công thành; anh hùng; thú cưng; Hero Equipment; Guardians; Squads; obstacle; decoration; scenery; projectile; effects; các nhóm khác trong catalog APK.
+
+### 5.2. Phân loại artwork
+
+Mỗi item cần có entry ngay cả khi không có ảnh. Các role phải tách:
+- `ENTITY_ICON`: portrait/icon chung không gắn cấp.
+- `LEVEL_ARTWORK`: ảnh đúng cấp thường.
+- `SUPERCHARGE_ARTWORK`: trạng thái Supercharge.
+- `TRANSFORMED_FORM`: dạng biến hình/chiến đấu đặc biệt.
+- `SKIN`, `ANIMATION`, `MARKETING`, `RESOURCE_ICON`, `CLAN_BADGE`, `LEAGUE_BADGE`, `CLAN_LABEL`, `UNKNOWN`.
+
+Không dùng một role thay cho role khác. Phải tách hai lớp kiểm chứng: (1) binary asset hợp lệ, nguồn, MIME, kích thước và hash; (2) mapping có đúng item, Base, category, role và level hay không.
+
+### 5.3. 3D, animation và hiệu ứng
+
+Đối với mô hình, thu thập cả model và dependency được nguồn tham chiếu: texture SCTX/PNG, material, rig/skeleton, animation, scene, particle/effects. Không giả định một GLB đơn lẻ là đủ.
+
+Đặc tả tài nguyên cũ yêu cầu ưu tiên trích hình công trình theo từng cấp và cấp tối đa; điều tra hiệu ứng lửa/ánh sáng/khói/tia lửa ở cấp tối đa. Phải tìm particle system, animation, effect texture, material phát sáng và scene/logic liên kết. Chỉ kết luận hiệu ứng thuộc công trình và điều kiện xuất hiện khi có bằng chứng; không tự thêm lửa nếu game asset không thể hiện.
+
+### 5.4. Đầu ra và hiển thị
+
+- Giữ file gốc không biến đổi.
+- PNG/WebP cho ảnh tĩnh; Animated WebP cho hoạt ảnh nhẹ; GLB cho mô hình 3D; JSON cho mapping và trạng thái.
+- Render/contact sheet phải giữ góc camera, tỷ lệ mô hình, khung kích thước, căn giữa, ánh sáng/bóng và màu sắc nhất quán. Ưu tiên nền trong suốt nếu phù hợp; không kéo giãn hoặc cắt chi tiết.
+- Có thể tạo ảnh render dẫn xuất để dùng trong danh sách, nhưng phải giữ mô hình/file nguồn và truy xuất được hash/fingerprint.
+- Trong Android, tải theo nhu cầu, không tải toàn bộ mô hình lớn khi mở app; có cache theo phiên bản và SHA-256, có placeholder khi offline/cache miss.
+
+## 6. Baseline artwork cũ — không nhầm với asset archive hiện tại
+
+Đặc tả artwork lưu trong Library ngày 08/12/2026 ghi baseline theo APK COC-LIO-v1.0.1:
+- 246 ID item trong catalog.
+- 231 ID có ít nhất một bản ghi artwork.
+- 921 bản ghi ảnh đối tượng/cấp.
+- 50 ID đủ ảnh cho mọi cấp thường.
+- 33 ID có ảnh theo cấp nhưng còn thiếu một số cấp.
+- 148 ID chỉ có portrait.
+- 15 ID chưa có ảnh ánh xạ.
+- 9 icon tài nguyên riêng.
+
+Đây là baseline của artwork registry cũ trong COC-LIO, **không phải** số asset records trong repository Clash-of-Clans-ID. Không gộp với con số 10.295 asset records trong catalog APK. Khi cập nhật phải tính lại từ catalog/fingerprint đang hoạt động, không hardcode baseline.
+
+Các lỗi artwork cũ đã được ghi nhận cần giữ làm regression test:
+- Baby Dragon Home `dataId=4000023` không được dùng asset `Icon_BB_Baby_Dragon`; Builder Baby Dragon `4000041` là Base khác.
+- Resolver không được fallback Level 1 hoặc ảnh đầu tiên khi thiếu level yêu cầu.
+- Druid `4000123` và Druid Bear là dạng/role cần phân biệt.
+- Archer Tower asset Level 22 và Dark Elixir Storage Level 19 không được tự chấp nhận nếu catalog thường có max thấp hơn.
+- Builder's Hut title kiểu `Level_2_3_4`, `level_12_3` không được parse thành nhiều cấp nếu chưa có rule và test fixture.
+
+## 7. Kiến trúc registry và trạng thái
+
+Duy trì một canonical registry; runtime manifest phải được sinh từ registry, không có hai bảng mapping thủ công độc lập.
+
+Item cần có tối thiểu: `dataId`, name, Base (`HOME`/`BUILDER`/`GLOBAL`/`UNKNOWN`), category, catalog fingerprint, entity icon, level artwork, Supercharge artwork, special forms, coverage status, review status và notes.
+
+Asset record cần có: assetId, source provider/page/URL, title gốc, declared/verified Base, role, MIME, width/height, content length, SHA-256, verification status/method, reviewedAt và notes.
+
+Mapping cần có: dataId, Base, category, assetId, role, level, progressionType, form, mappingStatus, evidence, notes, reviewedAt, reviewer và aliasGroup nếu có.
+
+Trạng thái:
+- `VERIFIED`: binary và mapping đã xác minh, dùng đúng ngữ cảnh.
+- `NEEDS_REVIEW`: có candidate nhưng thiếu bằng chứng; không render.
+- `UNRESOLVED`: chưa xác định được mapping; không render.
+- `NOT_AVAILABLE`: đã rà nguồn trong phạm vi nhưng không có asset phù hợp; render placeholder.
+- `REJECTED`: sai item/Base/role/level; không render.
+
+Không nâng candidate fuzzy thành VERIFIED. Asset được tải thành công không đồng nghĩa mapping đúng. Không gộp trạng thái asset verification với mapping verification.
+
+## 8. Các dự án và điều kiện liên quan
+
+- Kho ID: repository dữ liệu độc lập.
+- COC-LIO: app Android đọc catalog, lookup ID và hiển thị artwork/3D theo hợp đồng dữ liệu.
+- BOT-COC-LIO: bot riêng; không gộp source/secret/quy trình với app COC-LIO.
+- AUTU-LIO: app Android tự động hóa riêng. Các chức năng tương tự Macrorify (overlay, chạy nền, điều khiển start/pause/resume/stop, chỉnh tham số, quản lý quyền) phải được thiết kế độc lập và tuân thủ Android; không đưa tính năng này vào kho ID.
+- Build APK ứng dụng chỉ khi người dùng yêu cầu. Ưu tiên kiểm tra và làm phần dữ liệu/scripts/workflows trước.
+
+## 9. Trạng thái hiện tại đã xác minh — snapshot 10/12/2026
+
+Nguồn đang hoạt động:
+- APK build 19.32.4.
+- Game-data fingerprint 19.32.2.
+- SHA-256 APK: `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
+- Branch main HEAD khi cập nhật sổ này: xem commit mới nhất của repository.
+
+Catalog:
+- CSV: 144/144 decoded.
+- SCINDEX: 20/21 decoded.
+- `data/assetdata.scindex` đang failed vì parser hiện tìm `csv/assetdata.json` nhưng file JSON đầu vào này không có; đây là lỗi input/dependency parser theo manifest, không được mô tả nhầm là đã giải quyết hoặc chỉ là row-count warning.
+- Có warning riêng trong log của một SCINDEX về số hàng physical/header và trailing bytes; cần đánh giá dù outcome parser đã ghi decoded. Không được bỏ qua chỉ vì manifest báo decoded.
+- ID index: 365.422 identifier-like entries.
+- GlobalID index: 14.014 GlobalID duy nhất, 17.080 source references; CSV có 3.690 GlobalID references, SCINDEX có 13.390 entries.
+- assets.scdb: 6.515 rows, 357 ShortID duy nhất, 6.515 UUID. Manifest ghi 4.962 hàng thuộc nhóm 3D; đây là metadata classification, không phải 4.962 mô hình đã render.
+- Asset map: 10.295 records, 4.992 records được lưu thành file; 14.170 asset references, 14.036 matched, 134 unresolved.
+- Direct APK files: 317 direct 2D/UI; 631 direct 3D (422 GLB, 138 SCTX, 71 PNG companion).
+- Visual base attachments: 1.122 payload (341 SC, 781 SCTX).
+- Validator snapshot: 4.999/4.999 physical payload file được xác minh size/hash ở lần workflow đã công bố.
+- Overall coverage status hiện vẫn `partial`, không phải 100%.
+
+Chức năng tra cứu hiện có:
+- `scripts/query-assets.py` hỗ trợ `--global-id`, `--short-id`, `--uuid`, `--path`.
+- Chưa có CLI lookup trực tiếp theo TID, internal name, field tùy ý hoặc localization. Dù id-index có các entry TID/name/field, app chưa được cung cấp truy vấn chuyên biệt cho chúng.
+- Chưa có bằng chứng kho đã triển khai REST API hoặc Cloudflare R2 delivery.
+- Chưa có renderer Android đã kiểm chứng cho proprietary SC/SCTX/SI. GLB có thể dùng renderer glTF tương thích nhưng vẫn phải xác minh dependency.
+- Workflow APK gần nhất đã có run success; kiểm tra lại Actions và data/latest.json mỗi lần tiếp tục.
+
+## 10. Các việc tiếp theo — làm theo thứ tự
+
+1. Đọc tài liệu chuẩn và kiểm tra GitHub HEAD, Actions, data/latest.json, manifests, coverage.
+2. Mở rộng query/index cho TID, InfoTID, internal Name, localization và field tùy ý; không gộp namespace.
+3. Điều tra `data/assetdata.scindex` và cảnh báo parser SCINDEX; giữ nguyên binary nguồn và báo cáo lỗi.
+4. Bổ sung công cụ audit/validator trùng ID, missing fields, ID namespace, duplicates và provenance.
+5. Rà soát asset-map theo logic row continuation, export/container, ShortID/UUID/path; xử lý 134 unresolved bằng exact source evidence, không fuzzy.
+6. Hoàn thiện mapping 2D: PNG/SI/SC/SCTX, attachment, SC export, entity icon và level artwork.
+7. Hoàn thiện 3D: GLB/SC3D, textures, materials, skeleton/rig, animation, particle/effects, dependency graph, storage cho file lớn và preview/render tests.
+8. Hoàn thiện canonical artwork registry và resolver strict Base/role/level; đưa 246-ID baseline cũ thành regression input nếu catalog hiện tại còn tương thích, nếu không thì tính baseline mới.
+9. Bổ sung cache/chunk delivery và hợp đồng tích hợp Android.
+10. Viết coverage report và danh sách chưa thể khôi phục; chỉ tích hợp ứng dụng sau khi data contract ổn định.
+
+## 11. Quy trình bắt buộc ở chat mới
+
+Trước khi sửa:
+1. Đọc `PROJECT-REQUIREMENTS.md`, tài liệu này, `docs/ARTWORK-AND-3D-SPEC.md`, `docs/CURRENT-STATUS.md`, README, SOURCE-POLICY, ID-SCHEMA, ASSET-ARCHIVE và INTEGRATION.
+2. Kiểm tra repository/branch/commit và các workflow gần nhất; không tin snapshot cũ nếu manifest đã đổi.
+3. Không hỏi lại các quyết định đã ghi. Nếu link hội thoại chưa truy cập được hoặc yêu cầu mới chưa có trong tài liệu, nói rõ giới hạn.
+4. Trước và sau mỗi đợt thay đổi phải cập nhật CURRENT-STATUS, test/log và commit.
+5. Không BUILD APK, không merge PR và không deploy production nếu người dùng chưa yêu cầu/cho phép.

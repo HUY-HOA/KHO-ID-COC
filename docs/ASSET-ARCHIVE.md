@@ -92,3 +92,6 @@ The original APK currently has 144/144 CSV tables decoded, and 20/21 SCINDEX fil
 ## File sizes and delivery
 
 GitHub is suitable for source metadata, manifests, scripts and moderately sized assets. The complete visual attachment payloads exceed 500 MB, so large-scale app delivery may be more efficient through Cloudflare R2. R2 is not yet deployed by this repository. Moving delivery to R2 must retain the same storage_path, SHA-256, version and asset-map contract; do not replace the archive with external links to community sites.
+
+
+For the up-to-date coverage snapshot and lookup limitations, see [CURRENT-STATUS.md](CURRENT-STATUS.md) and [CHAT-CONTINUITY.md](CHAT-CONTINUITY.md).

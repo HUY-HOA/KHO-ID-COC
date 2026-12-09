@@ -137,3 +137,27 @@ Snapshot sau đây là số liệu của catalog đang có trong repository khi 
 - Nêu chính xác việc đang làm, file đã sửa, kiểm tra đã chạy, commit/workflow status và phần còn thiếu.
 - Không nói đã ghi GitHub, đã build hoặc đã kiểm thử nếu thao tác tương ứng chưa thành công.
 - Khi có thay đổi scope mới của chủ dự án, cập nhật tài liệu này và các tài liệu liên quan trước khi triển khai để tránh mâu thuẫn giữa các chat.
+
+
+## 12. Hợp nhất yêu cầu từ các đặc tả và cuộc trò chuyện liên quan
+
+Các tài liệu Library đã được rà soát:
+- `LIO_MASTER_REQUIREMENTS.md` và `COC-LIO_REQUIREMENTS.md`.
+- `COC-LIO-ARTWORK-SPEC.md` (đặc tả ngày 08/12/2026).
+- Đặc tả trích xuất hình ảnh, mô hình 3D và hoạt ảnh Clash of Clans.
+- Báo cáo audit dữ liệu Supercell ngày 06/12/2026.
+
+Các yêu cầu chi tiết đã được chuyển vào `docs/CHAT-CONTINUITY.md` và `docs/ARTWORK-AND-3D-SPEC.md`. Điểm phải giữ:
+- Tách APK ID archive (10.295 asset records trong snapshot hiện tại) khỏi artwork catalog cũ của COC-LIO (246 ID item/921 artwork records trong baseline APK COC-LIO-v1.0.1). Không cộng hoặc so sánh hai bộ số liệu.
+- Với artwork COC-LIO, dùng canonical registry; tách asset binary validation và mapping validation; khóa Base/role/level; chỉ VERIFIED mới render.
+- Ưu tiên 2D + 3D; model phải có dependency graph cho texture/material/rig/animation/effect.
+- Giữ các regression case Baby Dragon Home/Builder, Druid/Bear, Level 22 Archer Tower, Level 19 Dark Elixir Storage và title level nhiều suffix.
+- Các ảnh thiếu phải để NOT_AVAILABLE/placeholder; không dùng ảnh gần giống.
+- COC-LIO, Bot COC-LIO và AUTU-LIO là các dự án riêng.
+
+### Link hội thoại chia sẻ còn chờ đọc
+
+Chủ dự án đã gửi link:
+`https://chatgpt.com/share/6b19b00d-8e48-83ec-ae28-bd8f87a1a29c`
+
+Tại thời điểm cập nhật, link không truy cập được bằng công cụ web. Không được nói đã đọc nội dung đó. Khi có export/nội dung, bổ sung các quyết định còn thiếu ở đây và cập nhật tài liệu liên quan.

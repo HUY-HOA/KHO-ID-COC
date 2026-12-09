@@ -72,8 +72,15 @@ Availability fields are distinct:
 
 ## Current coverage and known gap
 
-For the supplied APK, 144/144 CSV tables decode, the assets.scdb table decodes, and 20/21 SCINDEX files decode. The remaining \`data/assetdata.scindex\` is retained but unresolved because its header row count and physical payload disagree. It is not used to invent IDs.
+Snapshot checked on 2026-12-10 for APK build 19.32.4 / embedded game-data fingerprint 19.32.2:
 
-The current asset map has 7,408 asset records, 2,105 stored binary asset records, 357 distinct ShortIDs, and 6,515 UUIDs. It indexes 14,123 game asset references: 13,989 exact matches (99.05%) and 134 unresolved references. Unresolved references remain marked rather than being guessed.
+- 144/144 CSV tables decoded.
+- 20/21 SCINDEX sources decoded. `data/assetdata.scindex` currently fails because the parser expects `csv/assetdata.json`, which is absent (ENOENT). Do not describe this as already solved or as merely a row-count mismatch.
+- 365,422 identifier-like entries are indexed; the unified GlobalID index has 14,014 distinct GlobalIDs and 17,080 source references.
+- assets.scdb has 6,515 rows, 357 distinct ShortIDs and 6,515 UUIDs.
+- The current asset map has 10,295 asset records; 4,992 are stored in the repository; 14,170 game asset references, 14,036 matched and 134 unresolved.
+- 317 direct 2D/UI files, 631 direct 3D files, and 1,122 visual SC/SCTX attachment payloads were inventoried/extracted.
 
-Some asset-registry entries describe on-demand or externally delivered resources that are not embedded as standalone files in this APK. Those remain metadata-only. The catalog covers this APK build and its embedded game-data version; it does not claim to contain every historical version or every server-delivered resource.
+These are APK archive statistics, not a promise of complete coverage of all historical, server-delivered or runtime resources. The overall catalog state remains partial. See [CURRENT-STATUS.md](CURRENT-STATUS.md) for the latest snapshot and known gaps.
+
+TID, InfoTID and internal-name values are present among identifier-like fields, but the current query CLI only exposes GlobalID, ShortID, UUID and path. A dedicated TID/name/localization query interface remains to be implemented.
