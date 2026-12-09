@@ -1,18 +1,65 @@
-# Source policy
+# Source policy and data integrity
 
-## Primary source
-The primary dataset is the APK-derived package stored at HUY-HOA/COC-LIO, path Dữ liệu game.zip. The package SHA and Git blob identity are copied into every generated manifest.
+## Authoritative source
+
+The primary catalog is generated from the Clash of Clans APK uploaded by the repository owner and referenced by the APK asset workflow. The current source is:
+
+- APK build: 19.32.4
+- Embedded game-data fingerprint: 19.32.2
+- SHA-256: 99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0
+- Source release: [HUY-HOA/COC-LIO — coc-apk-assets](https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets)
+
+The source APK hash, build, data fingerprint and extraction timestamp must be retained in version manifests. APK build and embedded game-data version are separate fields.
 
 ## No community-ID imports
-Community databases, wikis, Fandom pages, private servers, and other GitHub repositories are not used as sources for the primary catalog. They may not be silently merged into the APK-derived dataset.
+
+Wiki, Fandom, community repositories, private servers and third-party ID dumps are not imported into the primary APK-derived catalog. They must never silently overwrite APK-derived values. A future comparison dataset, if needed, must be kept in a separate namespace with explicit provenance and must not be used as authoritative APK data.
+
+## Retain both 2D and 3D
+
+The archive is 2D + 3D. The main APK workflow sets COC_INCLUDE_3D=1; dedicated 3D tables, 3D-specific asset references, model payloads and related textures must remain in the versioned catalog. Do not run the primary workflow with the 3D filter disabled.
+
+Audio and video resources are stored in a separate media namespace and must not be mislabeled as images or models. SC/SCTX attachment payloads remain distinct from direct APK files.
 
 ## Decoder policy
-sc-compression is used only as a technical decoder for Supercell-compressed bytes. It is not an ID database and contributes no item identifiers. Every resulting record retains the original file/table/row provenance.
 
-## Completeness labels
-- decoded: the source table was decompressed and parsed.
-- preserved-unparsed: an opaque binary index was decoded from its wrapper and preserved, but its internal structure is not yet interpreted.
-- excluded-3d: an explicit 3D source file or row was excluded from the 2D catalog.
-- failed: source decoding or CSV parsing failed and is listed in coverage.json.
+- sc-compression is a technical decompressor, not an ID source.
+- The pinned SCINDEX decoder is used only to interpret APK-derived binary indexes. It must not contribute community sample records or substitute identifiers.
+- Any external decoder/library must have a pinned version/commit and its license must be recorded in third-party notices.
+- Every parsed result must preserve source file, source table, source row/index and identifier field wherever available.
 
-Never claim 100% coverage while any expected source table is failed, any relevant mixed asset index remains unclassified, or a source version/fingerprint cannot be verified.
+## Identifier namespaces
+
+- **GlobalID:** game entity identifier from game logic/source data.
+- **ShortID:** asset registry integer key, such as assets.scdb.meta.shortid.
+- **UUID:** asset-registry UUID.
+- **TID:** localization/text identifier.
+- **ExportName:** named export inside a container such as an SC file.
+
+These namespaces are not interchangeable. A path or an export name is not an ID unless the source schema explicitly defines it as one.
+
+## Binary and mapping status
+
+Use explicit status labels:
+- decoded: binary/source table decoded and parsed.
+- preserved_unparsed: bytes were preserved or decompressed but the internal structure is not fully interpreted.
+- failed: decoding/parsing failed; include the source and error in coverage.
+- matched: mapping resolved by an exact rule.
+- unresolved: a source reference exists but no exact stored resource was found.
+- stored_in_repository: physical payload exists at the recorded storage path.
+
+Never fill an unresolved reference with a guessed or fuzzy match. Never infer that a metadata record has a file merely because its path or ShortID exists.
+
+## Checksums and reproducibility
+
+Every extracted binary should retain source archive path, source path, byte count, SHA-256 and, when available, CRC32. The validator checks presence and size; the full workflow also recomputes SHA-256 before publishing. A failed validation must stop publication.
+
+Version directories must not be merged merely because two APK builds have similar version labels. Use the embedded fingerprint and APK source hash.
+
+## Completeness statements
+
+Never claim 100% coverage of all Clash of Clans assets or IDs. The catalog only describes what is present and extractable from the identified APK/package. Resources may be delivered later by the game client, be server-side, require runtime resolution or remain inside unresolved binary formats. Report every known failed index and unresolved mapping in version manifests.
+
+## Intellectual property and sharing
+
+This is an independent community-style technical archive and is not endorsed by Supercell. Supercell and other rights holders retain rights in their game assets and related materials. A public GitHub repository does not grant permission to redistribute or commercially use copyrighted models, textures, audio, images or other game data. Confirm applicable rights and terms before public distribution. Where sharing rights are unclear, keep affected binary assets private and publish only non-infringing metadata or tooling.
