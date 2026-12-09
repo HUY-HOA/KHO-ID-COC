@@ -119,3 +119,14 @@ Bản giải mã hiện có:
 Mỗi row giữ table name, row index, key index/key hex, path nếu source map có khai báo, uint64 checksum (dạng chuỗi), payload offset/size/SHA-256 và block offsets. `movie-clip` còn giải trường FlatBuffer đã xác định: source SWF value index, source SWF path khi tra được và ExportName. Không tự suy luận field khác khi chưa có schema.
 
 Dùng `scripts/query-scindex-assets.py` để tra exact key, source path, ExportName hoặc tìm chuỗi trong tên bảng/path/export. Đây là lớp asset registry riêng; không gộp 128-bit key với GlobalID/TID/ShortID/UUID. Binary gốc nằm dưới `binary-indexes/data__assetdata.scindex.bin`; các payload offset tham chiếu đến file này.
+
+
+## Cross-reference from assetdata SCINDEX to SCDB and stored assets
+
+The derived `assetdata-links/manifest.json` and table chunks preserve exact source row/key/payload references and connect:
+- `swf` row path → exact `assets.scdb.meta.assetFilename` → exact UUID key in `asset-map/asset-key-index.json` → asset-map record and binary storage path.
+- `movie-clip` FlatBuffer `swf_value_index` → SCINDEX value path → SWF table path → exact SCDB/asset-map record. Keep `ExportName` as a container-internal export key; do not relabel it as GlobalID.
+- `sound` path → exact `apk-path:<path>` key in the asset map.
+- `swf-texture` retains opaque key, payload offsets and SHA-256 until an exact dependency relation is proven.
+
+The 16-byte SCINDEX keys are not equivalent to SCDB UUIDs: direct canonical UUID and little-endian UUID matching for SWF-texture keys produced no matches. Do not parse them as UUIDs solely from their length or prefix.
