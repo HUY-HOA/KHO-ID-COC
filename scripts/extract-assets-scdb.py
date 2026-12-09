@@ -271,12 +271,12 @@ write_json(output_root / "shortid-index" / "manifest.json", {
     "distinct_shortid_count": len(unique_shortids),
     "tables": [
         {
-            "table": item["name"],
-            "source_file": "assets.scdb",
-            "entry_count": item.get("shortid_entries", 0),
+            "table": item["table"],
+            "source_file": item["source_file"],
+            "entry_count": item.get("shortid_entry_count", 0),
             "chunks": item.get("shortid_chunks", []),
         }
-        for item in table_results if item["status"] == "decoded" and item.get("shortid_entries", 0) > 0
+        for item in id_index_tables if item.get("shortid_entry_count", 0) > 0
     ],
 })
 manifest = {
