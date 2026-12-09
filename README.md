@@ -144,3 +144,23 @@ Repo có thể để public để làm thư viện cộng đồng, hoặc đổi
 ## Cập nhật phiên bản mới
 
 Đưa APK mới vào release nguồn COC-LIO theo quy ước hiện tại, cập nhật checksum/build trong workflow, chạy workflow và kiểm tra báo cáo coverage. Phiên bản cũ được giữ trong thư mục versioned; không ghi đè dữ liệu của bản game trước.
+
+
+## Tra cứu mọi namespace ID và localization
+
+Ngoài asset lookup, kho có CLI riêng đọc trực tiếp `id-index/` và trả lại bảng nguồn cùng dòng gốc. Công cụ này không đổi hoặc gộp namespace:
+
+- `python3 scripts/query-ids.py --global-id 1000001`
+- `python3 scripts/query-ids.py --tid TID_BUILDING_CANNON`
+- `python3 scripts/query-ids.py --info-tid TID_TOWN_HALL_INFO`
+- `python3 scripts/query-ids.py --name "Town Hall"`
+- `python3 scripts/query-ids.py --field ExportName --value town_hall_lvl1`
+- `python3 scripts/query-ids.py --identifier icon_unit_barbarian`
+- `python3 scripts/query-ids.py --tid TID_BUILDING_CANNON --language en`
+- `python3 scripts/query-ids.py --tid TID_BUILDING_CANNON --all-languages`
+- `python3 scripts/query-ids.py --text "Đại bác" --language vi`
+- `python3 scripts/query-ids.py --list-fields`
+
+Mặc định tool dùng catalog trong `data/latest.json`, ngôn ngữ bản dịch mặc định là `vi`; `--version-root` cho phép chọn fingerprint cũ. Kết quả có source table, source file, row index, field chính xác, raw source row và bản dịch tương ứng khi tìm được. Với giá trị trùng nhau ở nhiều bảng, xem table/field/row để phân biệt; không coi mọi kết quả cùng chuỗi là một ID duy nhất.
+
+`scripts/query-assets.py` vẫn giữ nguyên cho truy vấn asset-map theo GlobalID/ShortID/UUID/path; CLI mới bổ sung tra cứu bảng ID và localization, không thay thế công cụ cũ.
