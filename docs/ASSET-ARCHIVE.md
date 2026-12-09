@@ -12,15 +12,18 @@ The current game-data catalog is versioned under data/generated/<game-data-versi
 | registry-assets/files/ | Additional standalone assets registered in assets.scdb | Audio and runtime/effect/data resources |
 | media-assets/files/ | Extracted audio/video files | OGG/MP3 audio and MP4/video files |
 | support-assets/files/ | Fonts, font atlases, shaders and original fingerprint.json | UI/rendering support and exact game-data version verification |
+| apk-resource-assets/files/ | Flutter/Android resources, raw logic tables, CSV, localization and selected runtime config | Reusable source resources with APK path/hash provenance |
 | asset-map/ | Unified ID and asset lookup | Resolve entity IDs to stored payloads |
 | assets-scdb/ | Decoded SQLite asset registry | ShortID, UUID, path and assetType metadata |
 | tables/logic/ | Source game logic tables | Entity IDs, names, stats and visual references |
 | global-id-index/ | Deduplicated GlobalID lookup | Resolve a game entity and its source rows |
 | apk-assets/ | APK path inventory and attachment headers | Audit all APK entries, including not-yet-extracted files |
 
-The published APK catalog contains 317 direct 2D/UI files, 631 direct 3D files (422 GLB, 138 SCTX, 71 PNG), 1,122 extracted visual SC/SCTX attachment payloads (341 SC, 781 SCTX), 1,681 extracted OGG attachment files two extracted MP4 videos, 24 font files, 92 shader files and the original fingerprint.json. The attachment, media and support manifests report zero extraction failures. The validator confirmed 3,906/3,906 stored payload files with matching sizes and SHA-256 values. The fingerprint is game-data version 19.32.2, SHA-1 0f8af5ebc59dc7b88f884643c1fb8b57928113d6, with 10,899 fingerprint entries.
+The published APK catalog contains 317 direct 2D/UI files, 631 direct 3D files (422 GLB, 138 SCTX, 71 PNG), 1,122 extracted visual SC/SCTX attachment payloads (341 SC, 781 SCTX), 1,681 extracted OGG attachment files, two extracted MP4 videos, 24 font files, 92 shader files, the original fingerprint.json and 1,093 extra APK resources (645 Flutter, 283 Android, 104 logic, 32 CSV, 23 localization and six metadata/runtime/support files). The APK resource manifest includes 635 JSON, 278 XML, 142 CSV and 17 SCINDEX files among other formats. All extraction manifests report zero failures. The validator confirmed 4,999/4,999 stored payload files with matching sizes and SHA-256 values. The fingerprint is game-data version 19.32.2, SHA-1 0f8af5ebc59dc7b88f884643c1fb8b57928113d6, with 10,899 fingerprint entries.
 
 ## Manifests
+
+The APK resource bundle has its own `apk-resource-assets/manifest.json`. It deliberately excludes the Supercell ID service configuration, telemetry/marketing bridge scripts, platform binaries and one unknown opaque data file. This keeps the archive focused on useful game/UI source data and avoids publishing unnecessary service configuration.
 
 Each asset directory has a manifest.json. Use these fields where available:
 
@@ -82,7 +85,7 @@ These states must not be collapsed into one “available” boolean. A game asse
 
 ## Current mapping baseline
 
-The published map contains 9,208 asset records, 3,905 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 3,906 physical payload files checked and hashed with zero errors. The current coverage still has one unresolved SCINDEX source, so the overall coverage status is partial. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
+The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 4,999 physical payload files checked and hashed with zero errors. The current coverage still has one unresolved SCINDEX source, so the overall coverage status is partial. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
 
 The original APK currently has 144/144 CSV tables decoded, and 20/21 SCINDEX files decoded. data/assetdata.scindex remains unresolved because its header row count conflicts with the physical payload. It is preserved as a known gap rather than used to invent IDs.
 
