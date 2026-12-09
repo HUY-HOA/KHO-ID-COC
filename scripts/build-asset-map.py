@@ -53,11 +53,13 @@ for manifest_path, category in [
     (ROOT / "3d-assets" / "manifest.json", "3d"),
     (ROOT / "registry-assets" / "manifest.json", "registry"),
     (ROOT / "attachment-assets" / "manifest.json", "attachment"),
+    (ROOT / "media-assets" / "manifest.json", "media"),
+    (ROOT / "media-assets" / "attachments-manifest.json", "media"),
 ]:
     if not manifest_path.is_file():
         continue
     manifest = read_json(manifest_path)
-    items = manifest.get("assets", []) if category in {"2d", "3d", "attachment"} else manifest.get("files", [])
+    items = manifest.get("assets", []) if category in {"2d", "3d", "attachment", "media"} else manifest.get("files", [])
     for item in items:
         source_name = item.get("asset_filename") or item.get("asset_path") or item.get("stored_path")
         source_path = norm_path(source_name)
@@ -139,7 +141,8 @@ for row in meta_rows:
         "format": row.get("format"),
         "is_bundle": bool(row.get("isbundle")) if row.get("isbundle") is not None else None,
         "present_in_apk": bool(in_apk or actual),
-        "apk_inventory_category": in_apk[0]["category"] if in_apk else (actual.get("category") if actual else None),
+        "apk_inventory_category": actual.get("category") if actual else (in_apk[0]["category"] if in_apk else None),
+        "asset_dimension": ("3d" if str(actual.get("category", "")).startswith("3d") else "2d" if str(actual.get("category", "")).startswith("2d") else None) if actual else None,
         "stored_in_repository": bool(actual and actual.get("stored_in_repository")),
         "storage_path": actual.get("stored_path") if actual else None,
         "sha256": actual.get("sha256") if actual else None,
@@ -152,7 +155,7 @@ for row in meta_rows:
     if asset_filename:
         db_by_stem[stem(asset_filename)].append(asset)
 
-# Add raw APK visual files that have no matching assets.scdb metadata row.
+# Add extracted APK assets and media that have no matching assets.scdb metadata row.
 meta_filenames = set(db_by_filename)
 apk_only_assets = []
 for asset_path, physical_rec in physical.items():
@@ -166,6 +169,8 @@ for asset_path, physical_rec in physical.items():
         "asset_path": physical_rec.get("asset_path"),
         "asset_filename": physical_rec.get("asset_path"),
         "asset_type": None,
+        "asset_category": physical_rec.get("category"),
+        "asset_dimension": ("3d" if str(physical_rec.get("category", "")).startswith("3d") else "2d" if str(physical_rec.get("category", "")).startswith("2d") else None),
         "short_id": None,
         "uuid": None,
         "present_in_apk": True,
@@ -468,6 +473,19 @@ matched_refs = sum(1 for x in all_references if x["status"] == "matched")
 unmatched_refs = len(all_references) - matched_refs
 stored_meta = sum(1 for x in assets if x.get("stored_in_repository"))
 present_meta = sum(1 for x in assets if x.get("present_in_apk"))
+
+def is_visual_asset(record):
+    category = str(record.get("asset_category") or record.get("apk_inventory_category") or "").casefold()
+    extension = str(record.get("extension") or "").casefold()
+    return category.startswith(("2d", "3d")) or extension in {".png", ".jpg", ".jpeg", ".webp", ".glb", ".gltf", ".fbx", ".obj", ".sc", ".sctx", ".si"}
+
+def is_media_asset(record):
+    category = str(record.get("asset_category") or record.get("apk_inventory_category") or "").casefold()
+    extension = str(record.get("extension") or "").casefold()
+    return category in {"audio", "video"} or extension in {".ogg", ".mp3", ".wav", ".m4a", ".aac", ".flac", ".opus", ".mp4", ".webm", ".mov", ".m4v"}
+
+apk_only_visual_count = sum(1 for x in apk_only_assets if is_visual_asset(x))
+apk_only_media_count = sum(1 for x in apk_only_assets if is_media_asset(x))
 write_json(OUT / "mapping-rules.json", {
     "identifier_policy": {
         "GlobalID": "Game entity identifier from logic tables; never substituted with ShortID or UUID.",
@@ -492,7 +510,9 @@ write_json(OUT / "manifest.json", {
     "asset_records": len(assets),
     "asset_records_present_in_apk": present_meta,
     "asset_records_stored_in_repository": stored_meta,
-    "apk_only_visual_asset_records": len(apk_only_assets),
+    "apk_only_asset_records": len(apk_only_assets),
+    "apk_only_visual_asset_records": apk_only_visual_count,
+    "apk_only_media_asset_records": apk_only_media_count,
     "unique_short_ids": len(by_short_id),
     "unique_asset_uuids": len(by_uuid),
     "game_entity_rows_indexed": len(entity_records),
@@ -516,7 +536,7 @@ write_json(OUT / "manifest.json", {
         "All assets.scdb metadata entries whose exact assetFilename exists as a standalone file in the APK are extracted into 2D-assets, 3D-assets or registry-assets; availability is not fabricated.",
         "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
         "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
-        "The map indexes the decoded logic tables and assets.scdb metadata present in this APK-derived package."
+        "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package."
     ],
 })
 print(json.dumps({
