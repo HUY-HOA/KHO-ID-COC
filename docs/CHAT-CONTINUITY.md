@@ -227,3 +227,10 @@ Nguyên tắc này áp dụng xuyên suốt cho kho ID, COC-LIO, BOT-COC-LIO, AU
 ### Làm rõ về dữ liệu cũ và phân loại nguồn
 
 Quy tắc bảo toàn không làm mất hiệu lực yêu cầu phân biệt nguồn dữ liệu. Mọi record/file đã tồn tại trong kho phải được giữ; nếu record đến từ cộng đồng hoặc nguồn chưa xác minh thì giữ nguyên trong vùng dữ liệu lịch sử/candidate với provenance và trạng thái phù hợp. Chỉ không đưa record đó vào **canonical APK-derived catalog** hoặc runtime mapping đã xác minh. Khi bổ sung dữ liệu trích APK, tạo namespace/catalog/version riêng và liên kết đối chiếu; không xóa record cũ để đạt tính thuần APK.
+
+
+## 13. Tiến độ bổ sung CLI tra cứu ID
+
+Ngày 10/12/2026 đã thêm `scripts/query-ids.py` dựa trên cấu trúc `id-index/manifest.json` thật của catalog 19.32.2. CLI đọc từng entry theo dạng `[value, field, row_index, internal_name, text_id]`, sau đó có thể truy ngược dòng đầy đủ từ `tables/<table>.json`. Các selector riêng cho GlobalID, TID, InfoTID, Name, generic field và localization đã có trong script. `scripts/query-assets.py` giữ nguyên chức năng cũ.
+
+Test fixture và workflow CI riêng đã được thêm. Kiểm tra run trước khi báo tính năng này đã được xác minh. Những bước tiếp tục: kiểm tra CI; mở rộng chỉ mục field/lookup nếu thống kê chỉ ra field chưa được index; audit parser SCINDEX bị thiếu input; sau đó xử lý mapping asset unresolved và dependency 2D/3D. Không build APK, không merge PR, không xóa dữ liệu.
