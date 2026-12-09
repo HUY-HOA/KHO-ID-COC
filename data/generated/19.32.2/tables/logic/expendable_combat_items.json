@@ -1,0 +1,973 @@
+{
+  "source_file": "logic/expendable_combat_items.csv",
+  "table": "logic/expendable_combat_items",
+  "source_headers": [
+    "Name",
+    "GlobalID",
+    "TID",
+    "InfoTID",
+    "CombatItem"
+  ],
+  "headers": [
+    "Name",
+    "GlobalID",
+    "TID",
+    "InfoTID",
+    "CombatItem"
+  ],
+  "source_types_row": [
+    "String",
+    "int",
+    "String",
+    "String",
+    "String"
+  ],
+  "row_count": 118,
+  "rows_excluded_3d": 0,
+  "rows": [
+    {
+      "_row_index": 3,
+      "Name": "Apprentice Warden",
+      "GlobalID": "124000000",
+      "TID": "TID_CHARACTER_APPRENTICE_WARDEN",
+      "InfoTID": "TID_CHARACTER_APPRENTICE_WARDEN_INFO",
+      "CombatItem": "Apprentice Warden"
+    },
+    {
+      "_row_index": 4,
+      "Name": "Archer",
+      "GlobalID": "124000001",
+      "TID": "TID_ARCHER",
+      "InfoTID": "TID_CHARACTER_INFO_ARCHER",
+      "CombatItem": "Archer"
+    },
+    {
+      "_row_index": 5,
+      "Name": "Azure Dragon",
+      "GlobalID": "124000002",
+      "TID": "TID_CHARACTER_WATER_DRAGON",
+      "InfoTID": "TID_CHARACTER_INFO_WATER_DRAGON",
+      "CombatItem": "Azure Dragon"
+    },
+    {
+      "_row_index": 6,
+      "Name": "Baby Dragon",
+      "GlobalID": "124000003",
+      "TID": "TID_BABY_DRAGON",
+      "InfoTID": "TID_BABY_DRAGON_INFO",
+      "CombatItem": "Baby Dragon"
+    },
+    {
+      "_row_index": 7,
+      "Name": "Balloon",
+      "GlobalID": "124000004",
+      "TID": "TID_GOBLIN_BALLOON",
+      "InfoTID": "TID_CHARACTER_INFO_BALLOON",
+      "CombatItem": "Balloon"
+    },
+    {
+      "_row_index": 8,
+      "Name": "Barbarian",
+      "GlobalID": "124000005",
+      "TID": "TID_BARBARIAN",
+      "InfoTID": "TID_CHARACTER_INFO_BARBARIAN",
+      "CombatItem": "Barbarian"
+    },
+    {
+      "_row_index": 9,
+      "Name": "Barbarian Kicker",
+      "GlobalID": "124000006",
+      "TID": "TID_CHARACTER_FREE_KICKER",
+      "InfoTID": "TID_CHARACTER_INFO_FREE_KICKER",
+      "CombatItem": "Barbarian Kicker"
+    },
+    {
+      "_row_index": 10,
+      "Name": "Barcher",
+      "GlobalID": "124000007",
+      "TID": "TID_CHARACTER_BARCHER",
+      "InfoTID": "TID_CHARACTER_INFO_BARCHER",
+      "CombatItem": "Barcher"
+    },
+    {
+      "_row_index": 11,
+      "Name": "Battle Ram",
+      "GlobalID": "124000008",
+      "TID": "TID_BATTLERAM",
+      "InfoTID": "TID_CHARACTER_INFO_BATTLERAM",
+      "CombatItem": "Battle Ram"
+    },
+    {
+      "_row_index": 12,
+      "Name": "Bowler",
+      "GlobalID": "124000009",
+      "TID": "TID_BOWLER",
+      "InfoTID": "TID_CHARACTER_INFO_BOWLER",
+      "CombatItem": "Bowler"
+    },
+    {
+      "_row_index": 13,
+      "Name": "Broom Witch",
+      "GlobalID": "124000010",
+      "TID": "TID_CHARACTER_COURIER",
+      "InfoTID": "TID_CHARACTER_INFO_COURIER",
+      "CombatItem": "Broom Witch"
+    },
+    {
+      "_row_index": 14,
+      "Name": "COOKIE",
+      "GlobalID": "124000011",
+      "TID": "TID_CHARACTER_COOKIE_PEKKA",
+      "InfoTID": "TID_CHARACTER_INFO_COOKIE_PEKKA",
+      "CombatItem": "COOKIE"
+    },
+    {
+      "_row_index": 15,
+      "Name": "Golden Dragon",
+      "GlobalID": "124000012",
+      "TID": "TID_DRAGON",
+      "InfoTID": "TID_CHARACTER_INFO_DRAGON",
+      "CombatItem": "Golden Dragon"
+    },
+    {
+      "_row_index": 16,
+      "Name": "MOMMA",
+      "GlobalID": "124000013",
+      "TID": "TID_SUPER_CHARGED_PEKKA",
+      "InfoTID": "TID_CHARACTER_INFO_SUPER_CHARGED_PEKKA",
+      "CombatItem": "MOMMA"
+    },
+    {
+      "_row_index": 17,
+      "Name": "Disarmer",
+      "GlobalID": "124000014",
+      "TID": "TID_CHARACTER_APRIL25BLTM",
+      "InfoTID": "TID_CHARACTER_INFO_APRIL25BLTM",
+      "CombatItem": "Disarmer"
+    },
+    {
+      "_row_index": 18,
+      "Name": "Dragon",
+      "GlobalID": "124000015",
+      "TID": "TID_DRAGON",
+      "InfoTID": "TID_CHARACTER_INFO_DRAGON",
+      "CombatItem": "Dragon"
+    },
+    {
+      "_row_index": 19,
+      "Name": "Dragon Rider",
+      "GlobalID": "124000016",
+      "TID": "TID_CHARACTER_MECHA_DRAGON",
+      "InfoTID": "TID_CHARACTER_MECHA_DRAGON_INFO",
+      "CombatItem": "Dragon Rider"
+    },
+    {
+      "_row_index": 20,
+      "Name": "Druid",
+      "GlobalID": "124000017",
+      "TID": "TID_CHARACTER_SHAPESHIFTER_DRUID",
+      "InfoTID": "TID_CHARACTER_SHAPESHIFTER_DRUID_INFO",
+      "CombatItem": "Druid"
+    },
+    {
+      "_row_index": 21,
+      "Name": "Electro Dragon",
+      "GlobalID": "124000018",
+      "TID": "TID_LIGHTNINGDRAGON",
+      "InfoTID": "TID_CHARACTER_INFO_LIGHTNINGDRAGON",
+      "CombatItem": "Electro Dragon"
+    },
+    {
+      "_row_index": 22,
+      "Name": "Electro Titan",
+      "GlobalID": "124000019",
+      "TID": "TID_CHARACTER_ELECTRO_TITAN",
+      "InfoTID": "TID_CHARACTER_ELECTRO_TITAN_INFO",
+      "CombatItem": "Electro Titan"
+    },
+    {
+      "_row_index": 23,
+      "Name": "Elephant Rider",
+      "GlobalID": "124000020",
+      "TID": "TID_CHARACTER_ELEPHANT_RIDER",
+      "InfoTID": "TID_CHARACTER_ELEPHANT_RIDER_INFO",
+      "CombatItem": "Elephant Rider"
+    },
+    {
+      "_row_index": 24,
+      "Name": "Event Meteor Golem",
+      "GlobalID": "124000021",
+      "TID": "TID_METEOR_GOLEM",
+      "InfoTID": "TID_METEOR_GOLEM_INFO",
+      "CombatItem": "Event Meteor Golem"
+    },
+    {
+      "_row_index": 25,
+      "Name": "Firecracker",
+      "GlobalID": "124000022",
+      "TID": "TID_CHARACTER_FIRECRACKER",
+      "InfoTID": "TID_CHARACTER_INFO_FIRECRACKER",
+      "CombatItem": "Firecracker"
+    },
+    {
+      "_row_index": 26,
+      "Name": "Furnace",
+      "GlobalID": "124000023",
+      "TID": "TID_CHARACTER_FURNACE",
+      "InfoTID": "TID_CHARACTER_INFO_FURNACE",
+      "CombatItem": "Furnace"
+    },
+    {
+      "_row_index": 27,
+      "Name": "Giant",
+      "GlobalID": "124000024",
+      "TID": "TID_GIANT",
+      "InfoTID": "TID_CHARACTER_INFO_GIANT",
+      "CombatItem": "Giant"
+    },
+    {
+      "_row_index": 28,
+      "Name": "Giant Giant",
+      "GlobalID": "124000025",
+      "TID": "TID_CHARACTER_APRIL25GTG",
+      "InfoTID": "TID_CHARACTER_INFO_APRIL25GTG",
+      "CombatItem": "Giant Giant"
+    },
+    {
+      "_row_index": 29,
+      "Name": "Giant Skeleton",
+      "GlobalID": "124000026",
+      "TID": "TID_GIANT_SKELETON",
+      "InfoTID": "TID_CHARACTER_INFO_GIANT_SKELETON",
+      "CombatItem": "Giant Skeleton"
+    },
+    {
+      "_row_index": 30,
+      "Name": "Giant Thrower",
+      "GlobalID": "124000027",
+      "TID": "TID_CHARACTER_SIDE_THROWER",
+      "InfoTID": "TID_CHARACTER_INFO_SIDE_THROWER",
+      "CombatItem": "Giant Thrower"
+    },
+    {
+      "_row_index": 31,
+      "Name": "Goblin",
+      "GlobalID": "124000028",
+      "TID": "TID_GOBLIN",
+      "InfoTID": "TID_CHARACTER_INFO_GOBLIN",
+      "CombatItem": "Goblin"
+    },
+    {
+      "_row_index": 32,
+      "Name": "Golem",
+      "GlobalID": "124000029",
+      "TID": "TID_GOLEM",
+      "InfoTID": "TID_CHARACTER_INFO_GOLEM",
+      "CombatItem": "Golem"
+    },
+    {
+      "_row_index": 33,
+      "Name": "Headhunter",
+      "GlobalID": "124000030",
+      "TID": "TID_CHARACTER_HEADHUNTER",
+      "InfoTID": "TID_CHARACTER_INFO_HEADHUNTER",
+      "CombatItem": "Headhunter"
+    },
+    {
+      "_row_index": 34,
+      "Name": "Healer",
+      "GlobalID": "124000031",
+      "TID": "TID_HEALER",
+      "InfoTID": "TID_CHARACTER_INFO_HEALER",
+      "CombatItem": "Healer"
+    },
+    {
+      "_row_index": 35,
+      "Name": "Hog Rider",
+      "GlobalID": "124000032",
+      "TID": "TID_BOARRIDER",
+      "InfoTID": "TID_CHARACTER_INFO_RIDER",
+      "CombatItem": "Hog Rider"
+    },
+    {
+      "_row_index": 36,
+      "Name": "Hog Wizard",
+      "GlobalID": "124000033",
+      "TID": "TID_CHARACTER_HOG_WIZARD",
+      "InfoTID": "TID_CHARACTER_INFO_HOG_WIZARD",
+      "CombatItem": "Hog Wizard"
+    },
+    {
+      "_row_index": 37,
+      "Name": "Ice Golem",
+      "GlobalID": "124000034",
+      "TID": "TID_ICEGOLEM",
+      "InfoTID": "TID_CHARACTER_INFO_ICEGOLEM",
+      "CombatItem": "Ice Golem"
+    },
+    {
+      "_row_index": 38,
+      "Name": "Ice Hound",
+      "GlobalID": "124000035",
+      "TID": "TID_ICE_HOUND",
+      "InfoTID": "TID_ICE_HOUND_INFO",
+      "CombatItem": "Ice Hound"
+    },
+    {
+      "_row_index": 39,
+      "Name": "Ice Minion",
+      "GlobalID": "124000036",
+      "TID": "TID_ICEMINION",
+      "InfoTID": "TID_CHARACTER_INFO_ICEMINION",
+      "CombatItem": "Ice Minion"
+    },
+    {
+      "_row_index": 40,
+      "Name": "Ice Wizard",
+      "GlobalID": "124000037",
+      "TID": "TID_WIZARD2",
+      "InfoTID": "TID_CHARACTER_INFO_WIZARD2",
+      "CombatItem": "Ice Wizard"
+    },
+    {
+      "_row_index": 41,
+      "Name": "Inferno Dragon",
+      "GlobalID": "124000038",
+      "TID": "TID_CHARACTER_INFERNO_DRAGON",
+      "InfoTID": "TID_CHARACTER_INFERNO_DRAGON_INFO",
+      "CombatItem": "Inferno Dragon"
+    },
+    {
+      "_row_index": 42,
+      "Name": "KANE",
+      "GlobalID": "124000039",
+      "TID": "TID_CHARACTER_APRIL25TBRM",
+      "InfoTID": "TID_CHARACTER_INFO_APRIL25TBRM",
+      "CombatItem": "KANE"
+    },
+    {
+      "_row_index": 43,
+      "Name": "Lava Hound",
+      "GlobalID": "124000040",
+      "TID": "TID_AD_SEEKER",
+      "InfoTID": "TID_CHARACTER_INFO_AD_SEEKER_WITH_EXPLOSION",
+      "CombatItem": "Lava Hound"
+    },
+    {
+      "_row_index": 44,
+      "Name": "Lavaloon",
+      "GlobalID": "124000041",
+      "TID": "TID_CHARACTER_LAVALOON",
+      "InfoTID": "TID_CHARACTER_INFO_LAVALOON",
+      "CombatItem": "Lavaloon"
+    },
+    {
+      "_row_index": 45,
+      "Name": "MECHA",
+      "GlobalID": "124000042",
+      "TID": "TID_MECHA",
+      "InfoTID": "TID_CHARACTER_INFO_MECHA",
+      "CombatItem": "MECHA"
+    },
+    {
+      "_row_index": 46,
+      "Name": "Mega COOKIE",
+      "GlobalID": "124000043",
+      "TID": "TID_CHARACTER_COOKIE_PEKKA",
+      "InfoTID": "TID_CHARACTER_INFO_COOKIE_PEKKA",
+      "CombatItem": "Mega COOKIE"
+    },
+    {
+      "_row_index": 47,
+      "Name": "Meteor Golem",
+      "GlobalID": "124000044",
+      "TID": "TID_METEOR_GOLEM",
+      "InfoTID": "TID_METEOR_GOLEM_INFO",
+      "CombatItem": "Meteor Golem"
+    },
+    {
+      "_row_index": 48,
+      "Name": "Miner",
+      "GlobalID": "124000045",
+      "TID": "TID_MINER",
+      "InfoTID": "TID_MINER_INFO",
+      "CombatItem": "Miner"
+    },
+    {
+      "_row_index": 49,
+      "Name": "Minion",
+      "GlobalID": "124000046",
+      "TID": "TID_GARGOYLE",
+      "InfoTID": "TID_CHARACTER_INFO_MINION",
+      "CombatItem": "Minion"
+    },
+    {
+      "_row_index": 50,
+      "Name": "PEKKA",
+      "GlobalID": "124000047",
+      "TID": "TID_PEKKA",
+      "InfoTID": "TID_CHARACTER_INFO_PEKKA",
+      "CombatItem": "PEKKA"
+    },
+    {
+      "_row_index": 51,
+      "Name": "Party Wizard",
+      "GlobalID": "124000048",
+      "TID": "TID_PARTY_WIZARD",
+      "InfoTID": "TID_CHARACTER_INFO_PARTY_WIZARD",
+      "CombatItem": "Party Wizard"
+    },
+    {
+      "_row_index": 52,
+      "Name": "Pumpkin Barbarian Armored",
+      "GlobalID": "124000049",
+      "TID": "TID_PUMPKIN_BARBARIAN",
+      "InfoTID": "TID_CHARACTER_INFO_PUMPKIN_BARBARIAN",
+      "CombatItem": "Pumpkin Barbarian Armored"
+    },
+    {
+      "_row_index": 53,
+      "Name": "Ram Rider",
+      "GlobalID": "124000050",
+      "TID": "TID_CHARACTER_RAM_RIDER",
+      "InfoTID": "TID_CHARACTER_INFO_RAM_RIDER",
+      "CombatItem": "Ram Rider"
+    },
+    {
+      "_row_index": 54,
+      "Name": "Rocket Balloon",
+      "GlobalID": "124000051",
+      "TID": "TID_CHARACTER_HASTY_BALLOON",
+      "InfoTID": "TID_CHARACTER_INFO_HASTY_BALLOON",
+      "CombatItem": "Rocket Balloon"
+    },
+    {
+      "_row_index": 55,
+      "Name": "Root Rider",
+      "GlobalID": "124000052",
+      "TID": "TID_CHARACTER_TREANT",
+      "InfoTID": "TID_CHARACTER_INFO_TREANT",
+      "CombatItem": "Root Rider"
+    },
+    {
+      "_row_index": 56,
+      "Name": "Royal Ghost",
+      "GlobalID": "124000053",
+      "TID": "TID_GHOST",
+      "InfoTID": "TID_CHARACTER_INFO_GHOST",
+      "CombatItem": "Royal Ghost"
+    },
+    {
+      "_row_index": 57,
+      "Name": "Ruin Witch",
+      "GlobalID": "124000054",
+      "TID": "TID_CHARACTER_RUIN_WITCH",
+      "InfoTID": "TID_CHARACTER_RUIN_WITCH_INFO",
+      "CombatItem": "Ruin Witch"
+    },
+    {
+      "_row_index": 58,
+      "Name": "Skeleton Barrel",
+      "GlobalID": "124000055",
+      "TID": "TID_CHARACTER_SKELETON_BARREL",
+      "InfoTID": "TID_CHARACTER_INFO_SKELETON_BARREL",
+      "CombatItem": "Skeleton Barrel"
+    },
+    {
+      "_row_index": 59,
+      "Name": "Snake Barrel",
+      "GlobalID": "124000056",
+      "TID": "TID_CHARACTER_SNAKE_BARREL",
+      "InfoTID": "TID_CHARACTER_INFO_SNAKE_BARREL",
+      "CombatItem": "Snake Barrel"
+    },
+    {
+      "_row_index": 60,
+      "Name": "Sneaky Goblin",
+      "GlobalID": "124000057",
+      "TID": "TID_CHARACTER_ELITE_GOBLIN",
+      "InfoTID": "TID_CHARACTER_INFO_ELITE_GOBLIN",
+      "CombatItem": "Sneaky Goblin"
+    },
+    {
+      "_row_index": 61,
+      "Name": "Super Archer",
+      "GlobalID": "124000058",
+      "TID": "TID_CHARACTER_MAGIC_ARCHER",
+      "InfoTID": "TID_CHARACTER_INFO_MAGIC_ARCHER",
+      "CombatItem": "Super Archer"
+    },
+    {
+      "_row_index": 62,
+      "Name": "Super Barbarian",
+      "GlobalID": "124000059",
+      "TID": "TID_CHARACTER_ELITE_BARBARIAN",
+      "InfoTID": "TID_CHARACTER_INFO_ELITE_BARBARIAN",
+      "CombatItem": "Super Barbarian"
+    },
+    {
+      "_row_index": 63,
+      "Name": "Super Bowler",
+      "GlobalID": "124000060",
+      "TID": "TID_SUPER_BOWLER",
+      "InfoTID": "TID_SUPER_BOWLER_INFO",
+      "CombatItem": "Super Bowler"
+    },
+    {
+      "_row_index": 64,
+      "Name": "Super Dragon",
+      "GlobalID": "124000061",
+      "TID": "TID_SUPER_DRAGON",
+      "InfoTID": "TID_SUPER_DRAGON_INFO",
+      "CombatItem": "Super Dragon"
+    },
+    {
+      "_row_index": 65,
+      "Name": "Super Giant",
+      "GlobalID": "124000062",
+      "TID": "TID_CHARACTER_ELITE_GIANT",
+      "InfoTID": "TID_CHARACTER_INFO_ELITE_GIANT",
+      "CombatItem": "Super Giant"
+    },
+    {
+      "_row_index": 66,
+      "Name": "Super Hog Rider",
+      "GlobalID": "124000063",
+      "TID": "TID_CHARACTER_SUPER_HOG_RIDER",
+      "InfoTID": "TID_CHARACTER_SUPER_HOG_RIDER_INFO",
+      "CombatItem": "Super Hog Rider"
+    },
+    {
+      "_row_index": 67,
+      "Name": "Super Miner",
+      "GlobalID": "124000064",
+      "TID": "TID_SUPER_MINER",
+      "InfoTID": "TID_SUPER_MINER_INFO",
+      "CombatItem": "Super Miner"
+    },
+    {
+      "_row_index": 68,
+      "Name": "Super Minion",
+      "GlobalID": "124000065",
+      "TID": "TID_SUPER_MINION",
+      "InfoTID": "TID_CHARACTER_INFO_SUPER_MINION",
+      "CombatItem": "Super Minion"
+    },
+    {
+      "_row_index": 69,
+      "Name": "Super Valkyrie",
+      "GlobalID": "124000066",
+      "TID": "TID_CHARACTER_SUPER_VALKYRIE",
+      "InfoTID": "TID_CHARACTER_SUPER_VALKYRIE_INFO",
+      "CombatItem": "Super Valkyrie"
+    },
+    {
+      "_row_index": 70,
+      "Name": "Super Wall Breaker",
+      "GlobalID": "124000067",
+      "TID": "TID_CHARACTER_ELITE_WALLBREAKER",
+      "InfoTID": "TID_CHARACTER_INFO_ELITE_WALLBREAKER",
+      "CombatItem": "Super Wall Breaker"
+    },
+    {
+      "_row_index": 71,
+      "Name": "Super Witch",
+      "GlobalID": "124000068",
+      "TID": "TID_CHARACTER_SUPER_WITCH",
+      "InfoTID": "TID_CHARACTER_SUPER_WITCH_INFO",
+      "CombatItem": "Super Witch"
+    },
+    {
+      "_row_index": 72,
+      "Name": "Super Wizard",
+      "GlobalID": "124000069",
+      "TID": "TID_SUPER_WIZARD",
+      "InfoTID": "TID_SUPER_WIZARD_INFO",
+      "CombatItem": "Super Wizard"
+    },
+    {
+      "_row_index": 73,
+      "Name": "Super Yeti",
+      "GlobalID": "124000070",
+      "TID": "TID_CHARACTER_SUPER_YETI",
+      "InfoTID": "TID_CHARACTER_INFO_SUPER_YETI",
+      "CombatItem": "Super Yeti"
+    },
+    {
+      "_row_index": 74,
+      "Name": "Tax Collector",
+      "GlobalID": "124000071",
+      "TID": "TID_TAX_COLLECTOR",
+      "InfoTID": "TID_CHARACTER_INFO_TAX_COLLECTOR",
+      "CombatItem": "Tax Collector"
+    },
+    {
+      "_row_index": 75,
+      "Name": "Thrower",
+      "GlobalID": "124000072",
+      "TID": "TID_CHARACTER_THROWER",
+      "InfoTID": "TID_CHARACTER_INFO_THROWER",
+      "CombatItem": "Thrower"
+    },
+    {
+      "_row_index": 76,
+      "Name": "Totem Thrower",
+      "GlobalID": "124000073",
+      "TID": "TID_CHARACTER_TOTEM_THROWER",
+      "InfoTID": "TID_CHARACTER_INFO_TOTEM_THROWER",
+      "CombatItem": "Totem Thrower"
+    },
+    {
+      "_row_index": 77,
+      "Name": "UndeadWrestler",
+      "GlobalID": "124000074",
+      "TID": "TID_CHARACTER_UNDEAD_WRESTLER",
+      "InfoTID": "TID_CHARACTER_INFO_UNDEAD_WRESTLER",
+      "CombatItem": "UndeadWrestler"
+    },
+    {
+      "_row_index": 78,
+      "Name": "Valkyrie",
+      "GlobalID": "124000075",
+      "TID": "TID_WARRIORGIRL",
+      "InfoTID": "TID_CHARACTER_INFO_VALKYRIE",
+      "CombatItem": "Valkyrie"
+    },
+    {
+      "_row_index": 79,
+      "Name": "Wall Breaker",
+      "GlobalID": "124000076",
+      "TID": "TID_WALL_BREAKER",
+      "InfoTID": "TID_CHARACTER_INFO_WALLBREAKER",
+      "CombatItem": "Wall Breaker"
+    },
+    {
+      "_row_index": 80,
+      "Name": "Witch",
+      "GlobalID": "124000077",
+      "TID": "TID_WARLOCK",
+      "InfoTID": "TID_CHARACTER_INFO_WARLOCK",
+      "CombatItem": "Witch"
+    },
+    {
+      "_row_index": 81,
+      "Name": "Witch Golem",
+      "GlobalID": "124000078",
+      "TID": "TID_CHARACTER_GRAVE_GOLEM",
+      "InfoTID": "TID_CHARACTER_INFO_GRAVE_GOLEM",
+      "CombatItem": "Witch Golem"
+    },
+    {
+      "_row_index": 82,
+      "Name": "Wizard",
+      "GlobalID": "124000079",
+      "TID": "TID_WIZARD",
+      "InfoTID": "TID_CHARACTER_INFO_WIZARD",
+      "CombatItem": "Wizard"
+    },
+    {
+      "_row_index": 83,
+      "Name": "YEETer",
+      "GlobalID": "124000080",
+      "TID": "TID_CHARACTER_APRIL25RRBL",
+      "InfoTID": "TID_CHARACTER_INFO_APRIL25RRBL",
+      "CombatItem": "YEETer"
+    },
+    {
+      "_row_index": 84,
+      "Name": "Yeti",
+      "GlobalID": "124000081",
+      "TID": "TID_CHARACTER_YETI",
+      "InfoTID": "TID_CHARACTER_INFO_YETI",
+      "CombatItem": "Yeti"
+    },
+    {
+      "_row_index": 85,
+      "Name": "AngrySpell",
+      "GlobalID": "124000082",
+      "TID": "TID_ANGRY_SPELL_ANGER",
+      "InfoTID": "TID_ANGRY_SPELL_ANGER_INFO",
+      "CombatItem": "AngrySpell"
+    },
+    {
+      "_row_index": 86,
+      "Name": "BagOfFrostmites",
+      "GlobalID": "124000083",
+      "TID": "TID_SPELL_BAG_OF_FROSTMITES",
+      "InfoTID": "TID_SPELL_BAG_OF_FROSTMITES_INFO",
+      "CombatItem": "BagOfFrostmites"
+    },
+    {
+      "_row_index": 87,
+      "Name": "Bat Spell",
+      "GlobalID": "124000084",
+      "TID": "TID_SPELL_BATS",
+      "InfoTID": "TID_SPELL_BATS_INFO",
+      "CombatItem": "Bat Spell"
+    },
+    {
+      "_row_index": 88,
+      "Name": "Birthday2017",
+      "GlobalID": "124000085",
+      "TID": "TID_BIRTHDAY_SPELL",
+      "InfoTID": "TID_BIRTHDAY_SPELL_INFO",
+      "CombatItem": "Birthday2017"
+    },
+    {
+      "_row_index": 89,
+      "Name": "Clone",
+      "GlobalID": "124000086",
+      "TID": "TID_DUPLICATE_SPELL",
+      "InfoTID": "TID_DUPLICATE_SPELL_INFO",
+      "CombatItem": "Clone"
+    },
+    {
+      "_row_index": 90,
+      "Name": "Earthquake",
+      "GlobalID": "124000087",
+      "TID": "TID_EARTHQUAKE",
+      "InfoTID": "TID_EARTHQUAKE_INFO",
+      "CombatItem": "Earthquake"
+    },
+    {
+      "_row_index": 91,
+      "Name": "Freeze",
+      "GlobalID": "124000088",
+      "TID": "TID_FREEZE_SPELL",
+      "InfoTID": "TID_FREEZE_SPELL_INFO",
+      "CombatItem": "Freeze"
+    },
+    {
+      "_row_index": 92,
+      "Name": "Haste",
+      "GlobalID": "124000089",
+      "TID": "TID_SPEEDUP",
+      "InfoTID": "TID_SPEEDUP_INFO",
+      "CombatItem": "Haste"
+    },
+    {
+      "_row_index": 93,
+      "Name": "Healing",
+      "GlobalID": "124000090",
+      "TID": "TID_HEALING_WAVE",
+      "InfoTID": "TID_HEALING_WAVE_INFO",
+      "CombatItem": "Healing"
+    },
+    {
+      "_row_index": 94,
+      "Name": "Ice Block",
+      "GlobalID": "124000091",
+      "TID": "TID_ICE_BLOCK_SPELL",
+      "InfoTID": "TID_ICE_BLOCK_SPELL_INFO",
+      "CombatItem": "Ice Block"
+    },
+    {
+      "_row_index": 95,
+      "Name": "Invisibility",
+      "GlobalID": "124000092",
+      "TID": "TID_INVISIBILITY_SPELL",
+      "InfoTID": "TID_INVISIBILITY_SPELL_INFO",
+      "CombatItem": "Invisibility"
+    },
+    {
+      "_row_index": 96,
+      "Name": "Jump",
+      "GlobalID": "124000093",
+      "TID": "TID_JUMP_SPELL",
+      "InfoTID": "TID_JUMP_SPELL_INFO",
+      "CombatItem": "Jump"
+    },
+    {
+      "_row_index": 97,
+      "Name": "Lightning",
+      "GlobalID": "124000094",
+      "TID": "TID_LIGHTNING_STORM",
+      "InfoTID": "TID_LIGHTNING_STORM_INFO",
+      "CombatItem": "Lightning"
+    },
+    {
+      "_row_index": 98,
+      "Name": "Overgrowth",
+      "GlobalID": "124000095",
+      "TID": "TID_SPELL_OVERGROWTH",
+      "InfoTID": "TID_SPELL_OVERGROWTH_INFO",
+      "CombatItem": "Overgrowth"
+    },
+    {
+      "_row_index": 99,
+      "Name": "Poison",
+      "GlobalID": "124000096",
+      "TID": "TID_POISON_CLOUD",
+      "InfoTID": "TID_POISON_CLOUD_INFO",
+      "CombatItem": "Poison"
+    },
+    {
+      "_row_index": 100,
+      "Name": "Rage",
+      "GlobalID": "124000097",
+      "TID": "TID_HASTE",
+      "InfoTID": "TID_HASTE_INFO",
+      "CombatItem": "Rage"
+    },
+    {
+      "_row_index": 101,
+      "Name": "Revive",
+      "GlobalID": "124000098",
+      "TID": "TID_SPELL_REVIVE",
+      "InfoTID": "TID_SPELL_REVIVE_INFO",
+      "CombatItem": "Revive"
+    },
+    {
+      "_row_index": 102,
+      "Name": "Skeleton Spell",
+      "GlobalID": "124000099",
+      "TID": "TID_CREATE_SKELETONS_SPELL",
+      "InfoTID": "TID_CREATE_SKELETONS_SPELL_INFO",
+      "CombatItem": "Skeleton Spell"
+    },
+    {
+      "_row_index": 103,
+      "Name": "Totem Spell",
+      "GlobalID": "124000100",
+      "TID": "TID_TOTEM_SPELL",
+      "InfoTID": "TID_TOTEM_SPELL_INFO",
+      "CombatItem": "Totem Spell"
+    },
+    {
+      "_row_index": 104,
+      "Name": "Yellow Card",
+      "GlobalID": "124000101",
+      "TID": "TID_SPELL_YELLOW_CARD",
+      "InfoTID": "TID_SPELL_YELLOW_CARD_INFO",
+      "CombatItem": "Yellow Card"
+    },
+    {
+      "_row_index": 105,
+      "Name": "Santas Surprise",
+      "GlobalID": "124000102",
+      "TID": "TID_XMAS_SPELL",
+      "InfoTID": "TID_XMAS_SPELL_INFO",
+      "CombatItem": "Santas Surprise"
+    },
+    {
+      "_row_index": 106,
+      "Name": "Baby Dragon Squad",
+      "GlobalID": "124000103",
+      "TID": "TID_BABY_DRAGON_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_BABY_DRAGON_SQUAD",
+      "CombatItem": "Baby Dragon Squad"
+    },
+    {
+      "_row_index": 107,
+      "Name": "Balloon Squad",
+      "GlobalID": "124000104",
+      "TID": "TID_BALLOON_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_BALLOON_SQUAD",
+      "CombatItem": "Balloon Squad"
+    },
+    {
+      "_row_index": 108,
+      "Name": "Barcher Squad",
+      "GlobalID": "124000105",
+      "TID": "TID_BARCHER_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_BARCHER_SQUAD",
+      "CombatItem": "Barcher Squad"
+    },
+    {
+      "_row_index": 109,
+      "Name": "Dragon Squad",
+      "GlobalID": "124000106",
+      "TID": "TID_DRAGON_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_DRAGON_SQUAD",
+      "CombatItem": "Dragon Squad"
+    },
+    {
+      "_row_index": 110,
+      "Name": "Giant Wizard Squad",
+      "GlobalID": "124000107",
+      "TID": "TID_GIANT_WIZARD_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_GIANT_WIZARD_SQUAD",
+      "CombatItem": "Giant Wizard Squad"
+    },
+    {
+      "_row_index": 111,
+      "Name": "Golemwitch Squad",
+      "GlobalID": "124000108",
+      "TID": "TID_GOLEMWITCH_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_GOLEMWITCH_SQUAD",
+      "CombatItem": "Golemwitch Squad"
+    },
+    {
+      "_row_index": 112,
+      "Name": "Healer Squad",
+      "GlobalID": "124000109",
+      "TID": "TID_HEALER_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_HEALER_SQUAD",
+      "CombatItem": "Healer Squad"
+    },
+    {
+      "_row_index": 113,
+      "Name": "Hog Rider Squad",
+      "GlobalID": "124000110",
+      "TID": "TID_HOG_RIDER_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_HOG_RIDER_SQUAD",
+      "CombatItem": "Hog Rider Squad"
+    },
+    {
+      "_row_index": 114,
+      "Name": "Miner Squad",
+      "GlobalID": "124000111",
+      "TID": "TID_MINER_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_MINER_SQUAD",
+      "CombatItem": "Miner Squad"
+    },
+    {
+      "_row_index": 115,
+      "Name": "Minion Squad",
+      "GlobalID": "124000112",
+      "TID": "TID_MINION_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_MINION_SQUAD",
+      "CombatItem": "Minion Squad"
+    },
+    {
+      "_row_index": 116,
+      "Name": "PEKKA Etitan Squad",
+      "GlobalID": "124000113",
+      "TID": "TID_PEKKA_ETITAN_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_PEKKA_ETITAN_SQUAD",
+      "CombatItem": "PEKKA Etitan Squad"
+    },
+    {
+      "_row_index": 117,
+      "Name": "Wall Breaker Squad",
+      "GlobalID": "124000114",
+      "TID": "TID_WALL_BREAKER_SQUAD",
+      "InfoTID": "TID_CHARACTER_INFO_WALL_BREAKER_SQUAD",
+      "CombatItem": "Wall Breaker Squad"
+    },
+    {
+      "_row_index": 118,
+      "Name": "Tribal Tag Team",
+      "GlobalID": "124000115",
+      "TID": "TID_CHARACTER_TRIBAL_TAG_TEAM",
+      "InfoTID": "TID_CHARACTER_TRIBAL_TAG_TEAM_INFO",
+      "CombatItem": "Tribal Tag Team"
+    },
+    {
+      "_row_index": 119,
+      "Name": "Christmas Yeti",
+      "GlobalID": "124000116",
+      "TID": "TID_CHARACTER_CHRISTMAS_YETI",
+      "InfoTID": "TID_CHARACTER_INFO_CHRISTMAS_YETI",
+      "CombatItem": "Christmas Yeti"
+    },
+    {
+      "_row_index": 120,
+      "Name": "FireGoat",
+      "GlobalID": "124000117",
+      "TID": "TID_CHARACTER_FIRE_GOAT",
+      "InfoTID": "TID_CHARACTER_INFO_FIRE_GOAT",
+      "CombatItem": "FireGoat"
+    }
+  ]
+}

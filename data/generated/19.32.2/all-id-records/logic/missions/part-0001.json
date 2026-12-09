@@ -1,0 +1,3774 @@
+{
+  "category": "other_game_data",
+  "table": "logic/missions",
+  "source_file": "logic/missions.csv",
+  "record_count": 380,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "step1 cannon",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step1 cannon",
+        "BuildBuilding": "Cannon",
+        "BuildBuildingLevel": "1",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_enemy_goblin",
+        "CharacterSWF": "sc/tutorial_characters.sc"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_fear",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "step2 defend",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step2 defend",
+        "TutorialCharacter": "character_enemy_goblin",
+        "CharacterSWF": "sc/tutorial_characters.sc"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "step3 first attack",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step3 first attack",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "step4 second builder",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step4 second builder",
+        "BuildBuilding": "Builders Hut",
+        "BuildBuildingLevel": "1",
+        "BuildBuildingCount": "2",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "step5 elixir pump",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step5 elixir pump",
+        "BuildBuilding": "Elixir Collector",
+        "BuildBuildingLevel": "1",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "step6 elixir storage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step6 elixir storage",
+        "BuildBuilding": "Elixir Storage",
+        "BuildBuildingLevel": "1",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "RewardResource": "Elixir",
+        "RewardResourceCount": "1500"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "step7 gold storage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step7 gold storage",
+        "BuildBuilding": "Gold Storage",
+        "BuildBuildingLevel": "1",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "RewardResource": "Gold",
+        "RewardResourceCount": "1500"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_enemy_goblin",
+        "CharacterSWF": "sc/tutorial_characters.sc"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "step8 barrack",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step8 barrack",
+        "BuildBuilding": "Barracks",
+        "BuildBuildingLevel": "1",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_friendly_fear",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "step9 train warriors",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step9 train warriors",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "step10 second attack",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step10 second attack",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "step11 change name",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step11 change name",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "RewardResource": "Elixir",
+        "RewardResourceCount": "400"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "step12 upgrade town hall",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step12 upgrade town hall",
+        "BuildBuilding": "Town Hall",
+        "BuildBuildingLevel": "2",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "RewardResource": "Gold",
+        "RewardResourceCount": "900"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "step13 show builder menu",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step13 show builder menu"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "step14 war map own side",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step14 war map own side",
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "step15 war map enemy",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step15 war map enemy",
+        "TutorialCharacter": "character_friendly_fear",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "step16 show info",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step16 show info",
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "step17 show state",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step17 show state",
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "ship repair move",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ship repair move",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "ship repair finished",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ship repair finished",
+        "FixVillageObject": "Shipyard",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "ship fix1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ship fix1",
+        "BuildBuilding": "BB Builder Hall",
+        "BuildBuildingLevel": "2",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "ship fix2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ship fix2",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "upgrade unit",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "upgrade unit",
+        "Character": "BB Raged Barbarian",
+        "TutorialCharacter": "character_builder_sleeping",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_sleep_to_talk",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_fear",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "duel",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "duel",
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": "duel done",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "duel done"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": "duel done2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "duel done2",
+        "TutorialCharacter": "character_friendly_happy_open",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": "worker task",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "worker task",
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talk_to_sleep",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "clan games tutorial",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "clan games tutorial",
+        "TutorialCharacter": "character_strongman_neutral",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_strongman_neutral",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": "magic items tutorial",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "magic items tutorial",
+        "BuildBuilding": "Clan Castle",
+        "BuildBuildingLevel": "2",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": "clan castle tutorial",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "clan castle tutorial",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": "th12 tutorial",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "th12 tutorial"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": "wl initial intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "wl initial intro",
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": "wl ui tutorial",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "wl ui tutorial",
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": "wl rewards talk",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "wl rewards talk",
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "RewardResource": "Medals",
+        "RewardResourceCount": "50"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral_war",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": "master builder start",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "master builder start",
+        "BuildBuilding": "BB BOB Control",
+        "BuildBuildingLevel": "1",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": "master builder finished",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "master builder finished",
+        "BuildBuilding": "BB BOB Control",
+        "BuildBuildingLevel": "5",
+        "BuildBuildingCount": "1",
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_bob_left",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": "reengage intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage intro",
+        "TutorialCharacter": "character_friendly_hostile",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_hostile",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_hostile",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_hostile",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": "reengage apology",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage apology",
+        "TutorialCharacter": "character_friendly_sad",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_sad",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_remembers",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_relieved",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_happy_open",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_happy_open",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": "reengage lootcart",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage lootcart"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_thinking",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_happy_open",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": "reengage builders",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage builders"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": "reengage laboratory",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage laboratory"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": "reengage training",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage training"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_happy_closed",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": "reengage builders alt",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage builders alt"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_thinking",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": "reengage laboratory alt",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage laboratory alt"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": "reengage laboratory alt2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage laboratory alt2"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": "reengage laboratory alt3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage laboratory alt3"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": "step11a enter age",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step11a enter age",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": "starter challenge intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "starter challenge intro"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": "starter challenge rewards",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "starter challenge rewards"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": "season challenge intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "season challenge intro"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": "season challenge perks",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "season challenge perks"
+      }
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": "battle builders intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "battle builders intro"
+      }
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": "pet shop intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "pet shop intro"
+      }
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": "assign pet",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "assign pet"
+      }
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": "step11b parental consent",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step11b parental consent",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": "Capital Intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Capital Intro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "RewardResource": "CapitalResource",
+        "RewardResourceCount": "100"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_thinking",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_happy",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": "Capital Intro Sentry",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Capital Intro Sentry"
+      }
+    },
+    {
+      "row_index": 173,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 174,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 175,
+      "primary_id": null,
+      "internal_name": "Forge Intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Forge Intro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 176,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 177,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 178,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 179,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 180,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_thinking",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 181,
+      "primary_id": null,
+      "internal_name": "Forge Crafting",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Forge Crafting"
+      }
+    },
+    {
+      "row_index": 182,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 183,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 184,
+      "primary_id": null,
+      "internal_name": "Self Donate",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Self Donate"
+      }
+    },
+    {
+      "row_index": 185,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 186,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 187,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 188,
+      "primary_id": null,
+      "internal_name": "Capital Army",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Capital Army"
+      }
+    },
+    {
+      "row_index": 189,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 190,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_angry",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 191,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 192,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 193,
+      "primary_id": null,
+      "internal_name": "Capital Raid Info",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Capital Raid Info",
+        "TutorialCharacter": "grand_builder_angry",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 194,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 195,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 196,
+      "primary_id": null,
+      "internal_name": "Capital Raid",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Capital Raid"
+      }
+    },
+    {
+      "row_index": 197,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 198,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 199,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 200,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 201,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 202,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "grand_builder_default",
+        "CharacterSWF": "sc/tutorial_character_grand_builder.sc"
+      }
+    },
+    {
+      "row_index": 203,
+      "primary_id": null,
+      "internal_name": "gold earning intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "gold earning intro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 204,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 205,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 206,
+      "primary_id": null,
+      "internal_name": "elixir cart intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "elixir cart intro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 207,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 208,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 209,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 210,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 211,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 212,
+      "primary_id": null,
+      "internal_name": "elixir cart collect",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "elixir cart collect"
+      }
+    },
+    {
+      "row_index": 213,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 214,
+      "primary_id": null,
+      "internal_name": "stage2 intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "stage2 intro",
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 215,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 216,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 217,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 218,
+      "primary_id": null,
+      "internal_name": "outpost intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "outpost intro"
+      }
+    },
+    {
+      "row_index": 219,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 220,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 221,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 222,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_otto_left",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 223,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 224,
+      "primary_id": null,
+      "internal_name": "reinforcement camp intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reinforcement camp intro"
+      }
+    },
+    {
+      "row_index": 225,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 226,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 227,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 228,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_builder_talking",
+        "CharacterSWF": "sc/tutorial_characters_v2.sc"
+      }
+    },
+    {
+      "row_index": 229,
+      "primary_id": null,
+      "internal_name": "clashoween intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "clashoween intro",
+        "TutorialCharacter": "character_tutorial_halloween_intro",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 230,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 231,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 232,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 233,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_laughing",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 234,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 235,
+      "primary_id": null,
+      "internal_name": "clashoween placed cauldron",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "clashoween placed cauldron",
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 236,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_laughing",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 237,
+      "primary_id": null,
+      "internal_name": "clashoween infect storage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "clashoween infect storage",
+        "TutorialCharacter": "character_tutorial_halloween_pointing",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 238,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 239,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 240,
+      "primary_id": null,
+      "internal_name": "clashoween collect cauldron",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "clashoween collect cauldron",
+        "TutorialCharacter": "character_tutorial_halloween_pointing",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 241,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 242,
+      "primary_id": null,
+      "internal_name": "reengage challenges",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage challenges"
+      }
+    },
+    {
+      "row_index": 243,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 244,
+      "primary_id": null,
+      "internal_name": "reengage challenges alt",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage challenges alt"
+      }
+    },
+    {
+      "row_index": 245,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 246,
+      "primary_id": null,
+      "internal_name": "reengage challenges finished",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage challenges finished",
+        "TutorialCharacter": "character_friendly_happy_open",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 247,
+      "primary_id": null,
+      "internal_name": "clashoween ui",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "clashoween ui"
+      }
+    },
+    {
+      "row_index": 248,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 249,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 250,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_pointing",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 251,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_tutorial_halloween_talking",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 252,
+      "primary_id": null,
+      "internal_name": "reengage daily calendar",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage daily calendar",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 253,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 254,
+      "primary_id": null,
+      "internal_name": "reengage daily calendar alt",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage daily calendar alt"
+      }
+    },
+    {
+      "row_index": 255,
+      "primary_id": null,
+      "internal_name": "reengage bp bonus",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage bp bonus"
+      }
+    },
+    {
+      "row_index": 256,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 257,
+      "primary_id": null,
+      "internal_name": "reengage bp bonus alt",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage bp bonus alt"
+      }
+    },
+    {
+      "row_index": 258,
+      "primary_id": null,
+      "internal_name": "reengage challenges finished alt",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage challenges finished alt"
+      }
+    },
+    {
+      "row_index": 259,
+      "primary_id": null,
+      "internal_name": "medal event intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "medal event intro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 260,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 261,
+      "primary_id": null,
+      "internal_name": "medal event outro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "medal event outro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 262,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 263,
+      "primary_id": null,
+      "internal_name": "merging intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "merging intro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 264,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 265,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 266,
+      "primary_id": null,
+      "internal_name": "merging outro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "merging outro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 267,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 268,
+      "primary_id": null,
+      "internal_name": "smithy intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "smithy intro"
+      }
+    },
+    {
+      "row_index": 269,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 270,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 271,
+      "primary_id": null,
+      "internal_name": "step0 enter age",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step0 enter age",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 272,
+      "primary_id": null,
+      "internal_name": "step0b parental consent",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "step0b parental consent",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 273,
+      "primary_id": null,
+      "internal_name": "reengage hub",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "reengage hub"
+      }
+    },
+    {
+      "row_index": 274,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 275,
+      "primary_id": null,
+      "internal_name": "hero_tavern_attract",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_attract"
+      }
+    },
+    {
+      "row_index": 276,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 277,
+      "primary_id": null,
+      "internal_name": "hero_tavern_intro_1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_intro_1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 278,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "tutorial_character_BK",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 279,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 280,
+      "primary_id": null,
+      "internal_name": "hero_tavern_intro_2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_intro_2",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 281,
+      "primary_id": null,
+      "internal_name": "hero_tavern_intro_3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_intro_3"
+      }
+    },
+    {
+      "row_index": 282,
+      "primary_id": null,
+      "internal_name": "hero_tavern_intro_4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_intro_4",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 283,
+      "primary_id": null,
+      "internal_name": "hero_tavern_migration_1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_migration_1",
+        "TutorialCharacter": "tutorial_character_BK",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 284,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 285,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 286,
+      "primary_id": null,
+      "internal_name": "hero_tavern_migration_2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_migration_2",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 287,
+      "primary_id": null,
+      "internal_name": "hero_tavern_migration_3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_migration_3"
+      }
+    },
+    {
+      "row_index": 288,
+      "primary_id": null,
+      "internal_name": "hero_tavern_migration_4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_migration_4"
+      }
+    },
+    {
+      "row_index": 289,
+      "primary_id": null,
+      "internal_name": "hero_tavern_defensive_swapping_1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_defensive_swapping_1"
+      }
+    },
+    {
+      "row_index": 290,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 291,
+      "primary_id": null,
+      "internal_name": "hero_tavern_defensive_swapping_2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_defensive_swapping_2"
+      }
+    },
+    {
+      "row_index": 292,
+      "primary_id": null,
+      "internal_name": "hero_tavern_offensive_attract",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_offensive_attract"
+      }
+    },
+    {
+      "row_index": 293,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 294,
+      "primary_id": null,
+      "internal_name": "hero_tavern_offensive_swapping_1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_offensive_swapping_1",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 295,
+      "primary_id": null,
+      "internal_name": "challenge campaign level intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "challenge campaign level intro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 296,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 297,
+      "primary_id": null,
+      "internal_name": "villager apprentice migration",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "villager apprentice migration",
+        "TutorialCharacter": "tutorial_ba_excited",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 298,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "tutorial_lab_interrupt",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 299,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "tutorial_lab_proud",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 300,
+      "primary_id": null,
+      "internal_name": "hero_tavern_migration_2a",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_migration_2a",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 301,
+      "primary_id": null,
+      "internal_name": "hero_tavern_migration_2b",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_migration_2b",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 302,
+      "primary_id": null,
+      "internal_name": "alchemist_intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "alchemist_intro",
+        "TutorialCharacter": "tutorial_alchemist_default",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 303,
+      "primary_id": null,
+      "internal_name": "hero_tavern_offensive_swapping_new_army_training",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_offensive_swapping_new_army_training",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 304,
+      "primary_id": null,
+      "internal_name": "seasonal_defense_intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "seasonal_defense_intro"
+      }
+    },
+    {
+      "row_index": 305,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 306,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 307,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 308,
+      "primary_id": null,
+      "internal_name": "ranked_mode_intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ranked_mode_intro",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 309,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_happy_open",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 310,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 311,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 312,
+      "primary_id": null,
+      "internal_name": "ranked_mode_join_attract",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ranked_mode_join_attract"
+      }
+    },
+    {
+      "row_index": 313,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 314,
+      "primary_id": null,
+      "internal_name": "ranked_mode_battle_setup",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ranked_mode_battle_setup",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 315,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 316,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 317,
+      "primary_id": null,
+      "internal_name": "magic_shield_attract",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "magic_shield_attract"
+      }
+    },
+    {
+      "row_index": 318,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 319,
+      "primary_id": null,
+      "internal_name": "legend_shield_attract",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "legend_shield_attract"
+      }
+    },
+    {
+      "row_index": 320,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 321,
+      "primary_id": null,
+      "internal_name": "th18_guardians_tutorial",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "th18_guardians_tutorial"
+      }
+    },
+    {
+      "row_index": 322,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 323,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 324,
+      "primary_id": null,
+      "internal_name": "th18 upgrade intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "th18 upgrade intro"
+      }
+    },
+    {
+      "row_index": 325,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_happy_open",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 326,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_fear",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 327,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 328,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 329,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 330,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 331,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 332,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_relieved",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 333,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_thinking",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 334,
+      "primary_id": null,
+      "internal_name": "th18 upgrade finished",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "th18 upgrade finished",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 335,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 336,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 337,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 338,
+      "primary_id": null,
+      "internal_name": "new_task_cards_ftue",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "new_task_cards_ftue",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 339,
+      "primary_id": null,
+      "internal_name": "new_season_pass_attract",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "new_season_pass_attract"
+      }
+    },
+    {
+      "row_index": 340,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 341,
+      "primary_id": null,
+      "internal_name": "hero_rewards_tab_ftue",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_rewards_tab_ftue",
+        "TutorialCharacter": "tutorial_character_BK",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 342,
+      "primary_id": null,
+      "internal_name": "hero_rewards_tab_migration_claim",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_rewards_tab_migration_claim",
+        "TutorialCharacter": "tutorial_character_BK",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 343,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "tutorial_character_BK",
+        "CharacterSWF": "sc/ui.sc"
+      }
+    },
+    {
+      "row_index": 344,
+      "primary_id": null,
+      "internal_name": "card_collection_event_intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "card_collection_event_intro",
+        "TutorialCharacter": "character_friendly_trader",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 345,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_trader",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 346,
+      "primary_id": null,
+      "internal_name": "hero_tavern_purchase_prompt",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hero_tavern_purchase_prompt",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 347,
+      "primary_id": null,
+      "internal_name": "crafting event intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "crafting event intro",
+        "TutorialCharacter": "me_tutorial_pose_1",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 348,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_2",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 349,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_3",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 350,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_1",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 351,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_3",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 352,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_1",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 353,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_2",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 354,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 355,
+      "primary_id": null,
+      "internal_name": "hud_migration",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hud_migration",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 356,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 357,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 358,
+      "primary_id": null,
+      "internal_name": "hud_migration_settings",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hud_migration_settings"
+      }
+    },
+    {
+      "row_index": 359,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 360,
+      "primary_id": null,
+      "internal_name": "hud_migration_battle",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hud_migration_battle"
+      }
+    },
+    {
+      "row_index": 361,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 362,
+      "primary_id": null,
+      "internal_name": "hud_migration_social",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "hud_migration_social"
+      }
+    },
+    {
+      "row_index": 363,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 364,
+      "primary_id": null,
+      "internal_name": "worker task short",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "worker task short",
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 365,
+      "primary_id": null,
+      "internal_name": "crafting event screen intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "crafting event screen intro"
+      }
+    },
+    {
+      "row_index": 366,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_4",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 367,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_5",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 368,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "me_tutorial_pose_6",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 369,
+      "primary_id": null,
+      "internal_name": "th19 upgrade intro",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "th19 upgrade intro"
+      }
+    },
+    {
+      "row_index": 370,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 371,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 372,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 373,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_thinking",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc"
+      }
+    },
+    {
+      "row_index": 374,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 375,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 376,
+      "primary_id": null,
+      "internal_name": "th19 variants tutorial",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "th19 variants tutorial"
+      }
+    },
+    {
+      "row_index": 377,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_fear",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 378,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 379,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 380,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_neutral",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 381,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "TutorialCharacter": "character_friendly_happy_open",
+        "CharacterSWF": "sc/tutorial_character_neutral.sc",
+        "DisableObjectSelection": "TRUE"
+      }
+    },
+    {
+      "row_index": 382,
+      "primary_id": null,
+      "internal_name": "th19 upgrade variant",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "th19 upgrade variant"
+      }
+    }
+  ]
+}

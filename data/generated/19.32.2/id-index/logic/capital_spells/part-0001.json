@@ -1,0 +1,532 @@
+{
+  "table": "logic/capital_spells",
+  "source_file": "logic/capital_spells.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 74,
+  "entries": [
+    [
+      "Capital Heal",
+      "Name",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "TID_HEALING_WAVE",
+      "TID",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "TID_HEALING_WAVE_INFO",
+      "InfoTID",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "icon_spell_cc_heal",
+      "IconExportName",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "Capital Heal Predeploy",
+      "PreDeployEffect",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "Capital Heal",
+      "DeployEffect",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "Capital Heal spell",
+      "HitEffect",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "Heal Spell Factory",
+      "ProductionBuilding",
+      3,
+      "Capital Heal",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "Capital Jump",
+      "Name",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "TID_JUMP_SPELL",
+      "TID",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "TID_CAPITAL_JUMP_INFO",
+      "InfoTID",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "icon_spell_cc_jump",
+      "IconExportName",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "Capital Jump Predeploy",
+      "PreDeployEffect",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "Capital Jump",
+      "DeployEffect",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "Jump Spell Factory",
+      "ProductionBuilding",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "TRUE",
+      "ScaleDeployEffects",
+      8,
+      "Capital Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "Capital Lightning",
+      "Name",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "TID_LIGHTNING_STORM",
+      "TID",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "TID_LIGHTNING_STORM_INFO",
+      "InfoTID",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "icon_spell_cc_lightning",
+      "IconExportName",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "Capital Lightning Predeploy",
+      "PreDeployEffect",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "Capital Lightning Area",
+      "DeployEffect",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "Capital Lightning Spell",
+      "ChargingEffect",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "Capital Lightning Spell Hit",
+      "HitEffect",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "Lightning Spell Factory",
+      "ProductionBuilding",
+      13,
+      "Capital Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "Capital Frost",
+      "Name",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "TID_CAPITAL_FROST",
+      "TID",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "TID_CAPITAL_FROST_INFO",
+      "InfoTID",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "icon_spell_cc_frost",
+      "IconExportName",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "Capital Frost Predeploy",
+      "PreDeployEffect",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "Capital Frost",
+      "DeployEffect",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "Frost Spell Factory",
+      "ProductionBuilding",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "TRUE",
+      "ScaleDeployEffects",
+      18,
+      "Capital Frost",
+      "TID_CAPITAL_FROST"
+    ],
+    [
+      "Capital Rage",
+      "Name",
+      23,
+      "Capital Rage",
+      "TID_HASTE"
+    ],
+    [
+      "TID_HASTE",
+      "TID",
+      23,
+      "Capital Rage",
+      "TID_HASTE"
+    ],
+    [
+      "TID_HASTE_INFO",
+      "InfoTID",
+      23,
+      "Capital Rage",
+      "TID_HASTE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      23,
+      "Capital Rage",
+      "TID_HASTE"
+    ],
+    [
+      "icon_spell_cc_rage",
+      "IconExportName",
+      23,
+      "Capital Rage",
+      "TID_HASTE"
+    ],
+    [
+      "Capital Rage Predeploy",
+      "PreDeployEffect",
+      23,
+      "Capital Rage",
+      "TID_HASTE"
+    ],
+    [
+      "Capital Rage",
+      "DeployEffect",
+      23,
+      "Capital Rage",
+      "TID_HASTE"
+    ],
+    [
+      "Rage Spell Factory",
+      "ProductionBuilding",
+      23,
+      "Capital Rage",
+      "TID_HASTE"
+    ],
+    [
+      "TroopRage",
+      "Name",
+      28,
+      "TroopRage",
+      null
+    ],
+    [
+      "TroopHaste",
+      "Name",
+      29,
+      "TroopHaste",
+      null
+    ],
+    [
+      "Blast Bow Strike",
+      "Name",
+      30,
+      "Blast Bow Strike",
+      null
+    ],
+    [
+      "Blast Bow Hit",
+      "HitEffect",
+      30,
+      "Blast Bow Strike",
+      null
+    ],
+    [
+      "CapitalFortressSpawner",
+      "Name",
+      35,
+      "CapitalFortressSpawner",
+      null
+    ],
+    [
+      "DestroyWalls",
+      "Name",
+      40,
+      "DestroyWalls",
+      null
+    ],
+    [
+      "Unused1",
+      "Name",
+      41,
+      "Unused1",
+      null
+    ],
+    [
+      "Capital Graveyard",
+      "Name",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "TID_CAPITAL_GRAVEYARD_SPELL",
+      "TID",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "TID_CAPITAL_GRAVEYARD_INFO",
+      "InfoTID",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "icon_spell_cc_graveyard",
+      "IconExportName",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "Capital Graveyard Predeploy",
+      "PreDeployEffect",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "Capital Graveyard",
+      "DeployEffect",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "Graveyard Spell Factory",
+      "ProductionBuilding",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "TRUE",
+      "ScaleDeployEffects",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "Capital Graveyard inactive",
+      "InactiveEffect",
+      42,
+      "Capital Graveyard",
+      "TID_CAPITAL_GRAVEYARD_SPELL"
+    ],
+    [
+      "Endless Haste",
+      "Name",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL",
+      "TID",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL_INFO",
+      "InfoTID",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "icon_spell_cc_speed",
+      "IconExportName",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "Capital Long Haste Predeploy",
+      "PreDeployEffect",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "Capital Long Haste Deploy",
+      "DeployEffect",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "Capital Long Haste SFX",
+      "DeployEffect2",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "Endless Haste Spell Factory",
+      "ProductionBuilding",
+      46,
+      "Endless Haste",
+      "TID_CAPITAL_ENDLESS_HASTE_SPELL"
+    ],
+    [
+      "Unused2",
+      "Name",
+      50,
+      "Unused2",
+      null
+    ],
+    [
+      "Unused3",
+      "Name",
+      51,
+      "Unused3",
+      null
+    ],
+    [
+      "Unused4",
+      "Name",
+      52,
+      "Unused4",
+      null
+    ]
+  ]
+}

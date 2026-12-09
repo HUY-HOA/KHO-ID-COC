@@ -1,0 +1,2393 @@
+{
+  "category": "obstacles",
+  "table": "logic/obstacles",
+  "source_file": "logic/obstacles.csv",
+  "record_count": 142,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": "8000000",
+      "internal_name": "Pine Tree",
+      "text_id": "TID_OBSTACLE_TREE",
+      "identifier_fields": {
+        "Name": "Pine Tree",
+        "TID": "TID_OBSTACLE_TREE",
+        "InfoTID": "TID_OBSTACLE_TREE",
+        "ExportName": "env_pinetree_1",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000000"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": "8000001",
+      "internal_name": "Large Stone",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Large Stone",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_large_stone",
+        "ExportNameBase": "large_stone2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000001"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": "8000002",
+      "internal_name": "Small Stone 1",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 1",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_a",
+        "ExportNameBase": "small_stone_a_base",
+        "ClearResource": "Gold",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000002"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": "8000003",
+      "internal_name": "Small Stone 2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_b",
+        "ExportNameBase": "small_stone_a_base",
+        "ClearResource": "Gold",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000003"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": "8000004",
+      "internal_name": "Square Bush",
+      "text_id": "TID_OBSTACLE_BUSH",
+      "identifier_fields": {
+        "Name": "Square Bush",
+        "TID": "TID_OBSTACLE_BUSH",
+        "InfoTID": "TID_OBSTACLE_BUSH",
+        "ExportName": "env_square_bush_a",
+        "ExportNameBase": "square_bush_a_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Bush Pickup",
+        "GlobalID": "8000004"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": "8000005",
+      "internal_name": "Square Tree",
+      "text_id": "TID_OBSTACLE_TREE",
+      "identifier_fields": {
+        "Name": "Square Tree",
+        "TID": "TID_OBSTACLE_TREE",
+        "InfoTID": "TID_OBSTACLE_TREE",
+        "ExportName": "env_square_tree_a",
+        "ExportNameBase": "square_tree_a_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000005"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": "8000006",
+      "internal_name": "Tree Trunk 1",
+      "text_id": "TID_OBSTACLE_TRUNK",
+      "identifier_fields": {
+        "Name": "Tree Trunk 1",
+        "TID": "TID_OBSTACLE_TRUNK",
+        "InfoTID": "TID_OBSTACLE_TRUNK",
+        "ExportName": "env_treetrunk_a",
+        "ExportNameBase": "tree_trunk_a_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000006"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": "8000007",
+      "internal_name": "Tree Trunk 2",
+      "text_id": "TID_OBSTACLE_TRUNK",
+      "identifier_fields": {
+        "Name": "Tree Trunk 2",
+        "TID": "TID_OBSTACLE_TRUNK",
+        "InfoTID": "TID_OBSTACLE_TRUNK",
+        "ExportName": "env_treetrunk_b",
+        "ExportNameBase": "tree_trunk_a_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000007"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": "8000008",
+      "internal_name": "Mushrooms",
+      "text_id": "TID_OBSTACLE_MUSHROOM",
+      "identifier_fields": {
+        "Name": "Mushrooms",
+        "TID": "TID_OBSTACLE_MUSHROOM",
+        "InfoTID": "TID_OBSTACLE_MUSHROOM",
+        "ExportName": "env_mushrooms",
+        "ExportNameBase": "mushrooms_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Flower Pickup",
+        "GlobalID": "8000008"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": "8000009",
+      "internal_name": "TombStone",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "TombStone",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "tombstone",
+        "ClearResource": "Gold",
+        "LootResource": "Elixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000009"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": "8000010",
+      "internal_name": "Fallen Tree",
+      "text_id": "TID_OBSTACLE_TRUNK",
+      "identifier_fields": {
+        "Name": "Fallen Tree",
+        "TID": "TID_OBSTACLE_TRUNK",
+        "InfoTID": "TID_OBSTACLE_TRUNK",
+        "ExportName": "env_fallen_tree",
+        "ExportNameBase": "fallen_tree2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000010"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": "8000011",
+      "internal_name": "Small Stone 3",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 3",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_c",
+        "ExportNameBase": "small_stone_c_base",
+        "ClearResource": "Gold",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000011"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": "8000012",
+      "internal_name": "Small Stone 4",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 4",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_d",
+        "ExportNameBase": "small_stone_c_base",
+        "ClearResource": "Gold",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000012"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": "8000013",
+      "internal_name": "Square Tree 2",
+      "text_id": "TID_OBSTACLE_TREE",
+      "identifier_fields": {
+        "Name": "Square Tree 2",
+        "TID": "TID_OBSTACLE_TREE",
+        "InfoTID": "TID_OBSTACLE_TREE",
+        "ExportName": "env_square_tree_b",
+        "ExportNameBase": "square_tree_a_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000013"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": "8000014",
+      "internal_name": "Stone Pillar 1",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Stone Pillar 1",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_stonepillar_a",
+        "ExportNameBase": "small_stone_a_base",
+        "ClearResource": "Gold",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000014"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": "8000015",
+      "internal_name": "Large Stone2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Large Stone2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_large_stone_b",
+        "ExportNameBase": "large_stone_b_base",
+        "ClearResource": "Gold",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000015"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": "8000016",
+      "internal_name": "Sharp Stone 1",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Sharp Stone 1",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_sharpstone_1",
+        "ExportNameBase": "env_sharpstone_1_base",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000016"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": "8000017",
+      "internal_name": "Sharp Stone 2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Sharp Stone 2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_sharpstone_2",
+        "ExportNameBase": "env_sharpstone_2_base",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000017"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": "8000018",
+      "internal_name": "Sharp Stone 3",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Sharp Stone 3",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_sharpstone_3",
+        "ExportNameBase": "env_sharpstone_3_base",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000018"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": "8000019",
+      "internal_name": "Sharp Stone 4",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Sharp Stone 4",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_sharpstone_4",
+        "ExportNameBase": "env_sharpstone_4_base",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000019"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": "8000020",
+      "internal_name": "Sharp Stone 5",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Sharp Stone 5",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_sharpstone_5",
+        "ExportNameBase": "env_sharpstone_5_base",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000020"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": "8000021",
+      "internal_name": "Xmas tree",
+      "text_id": "TID_2012_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree",
+        "TID": "TID_2012_CLASHMAS_TREE",
+        "InfoTID": "TID_2012_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_1",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000021"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": "8000022",
+      "internal_name": "Hero TombStone",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "Hero TombStone",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "tombstone_hero",
+        "ClearResource": "Gold",
+        "LootResource": "DarkElixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000022"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": "8000023",
+      "internal_name": "DarkTombStone",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "DarkTombStone",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "tombstone_dark",
+        "ClearResource": "Gold",
+        "LootResource": "DarkElixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000023"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": "8000024",
+      "internal_name": "Passable Stone 1",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Passable Stone 1",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_c",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000024"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": "8000025",
+      "internal_name": "Passable Stone 2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Passable Stone 2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_d",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000025"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": "8000026",
+      "internal_name": "Campfire",
+      "text_id": "TID_CAMP_FIRE_DECO",
+      "identifier_fields": {
+        "Name": "Campfire",
+        "TID": "TID_CAMP_FIRE_DECO",
+        "InfoTID": "TID_CAMP_FIRE_DECO",
+        "ExportName": "fireplace_lvl7_deco",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000026"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": "8000027",
+      "internal_name": "Campfire2",
+      "text_id": "TID_CAMP_FIRE_DECO",
+      "identifier_fields": {
+        "Name": "Campfire2",
+        "TID": "TID_CAMP_FIRE_DECO",
+        "InfoTID": "TID_CAMP_FIRE_DECO",
+        "ExportName": "fireplace_lvl1_deco",
+        "ExportNameBase": "npc_small_stone_a_base",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000027"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": "8000028",
+      "internal_name": "Xmas tree2013",
+      "text_id": "TID_2013_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2013",
+        "TID": "TID_2013_CLASHMAS_TREE",
+        "InfoTID": "TID_2013_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_2",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000028"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": "8000029",
+      "internal_name": "Xmas TombStone",
+      "text_id": "TID_OBSTACLE_XMASPRESENT",
+      "identifier_fields": {
+        "Name": "Xmas TombStone",
+        "TID": "TID_OBSTACLE_XMASPRESENT",
+        "InfoTID": "TID_OBSTACLE_XMASPRESENT",
+        "ExportName": "tombstone_xmas",
+        "ClearResource": "Gold",
+        "LootResource": "Elixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000029"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": "8000030",
+      "internal_name": "Bonus Gembox",
+      "text_id": "TID_BONUS_GEMBOX",
+      "identifier_fields": {
+        "Name": "Bonus Gembox",
+        "TID": "TID_BONUS_GEMBOX",
+        "InfoTID": "TID_BONUS_GEMBOX",
+        "ExportName": "bonus_gembox",
+        "ExportNameBase": "bonus_gembox_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "ClearEffect": "Clear Bonus Gems",
+        "PickUpEffect": "Chest Pickup",
+        "GlobalID": "8000030"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": "8000031",
+      "internal_name": "Halloween2014",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2014",
+      "identifier_fields": {
+        "Name": "Halloween2014",
+        "TID": "TID_OBSTACLE_HALLOWEEN2014",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2014",
+        "ExportName": "env_tombArm_Hween",
+        "ExportNameBase": "bonus_gembox_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Headstone Pickup",
+        "GlobalID": "8000031"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": "8000032",
+      "internal_name": "Xmas tree2014",
+      "text_id": "TID_2014_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2014",
+        "TID": "TID_2014_CLASHMAS_TREE",
+        "InfoTID": "TID_2014_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_3",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000032"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": "8000033",
+      "internal_name": "Xmas TombStone2014",
+      "text_id": "TID_OBSTACLE_XMASPRESENT",
+      "identifier_fields": {
+        "Name": "Xmas TombStone2014",
+        "TID": "TID_OBSTACLE_XMASPRESENT",
+        "InfoTID": "TID_OBSTACLE_XMASPRESENT",
+        "ExportName": "tombstone_xmas",
+        "ClearResource": "Gold",
+        "LootResource": "Elixir",
+        "ClearEffect": "Present Open",
+        "PickUpEffect": "Chest Pickup",
+        "GlobalID": "8000033"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": "8000034",
+      "internal_name": "Npc Plant 1",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Npc Plant 1",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_npc_plant1",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000034"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": "8000035",
+      "internal_name": "Npc Plant 2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Npc Plant 2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_npc_plant2",
+        "ClearResource": "Gold",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000035"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": "8000036",
+      "internal_name": "Halloween2015",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2015",
+      "identifier_fields": {
+        "Name": "Halloween2015",
+        "TID": "TID_OBSTACLE_HALLOWEEN2015",
+        "InfoTID": "TID_2015_CLASHMAS_TREE",
+        "ExportName": "env_cauldron",
+        "ExportNameBase": "env_sharpstone_2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Cauldron Pickup",
+        "GlobalID": "8000036"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": "8000037",
+      "internal_name": "Xmas tree2015",
+      "text_id": "TID_2015_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2015",
+        "TID": "TID_2015_CLASHMAS_TREE",
+        "InfoTID": "TID_OBSTACLE_XMASTREE",
+        "ExportName": "env_xmastree_4",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000037"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": "8000038",
+      "internal_name": "LegacyLootCart",
+      "text_id": "TID_LOOT_CART",
+      "identifier_fields": {
+        "Name": "LegacyLootCart",
+        "TID": "TID_LOOT_CART",
+        "InfoTID": "TID_LOOT_CART_INFO",
+        "ExportName": "mega_tombstone",
+        "ClearResource": "Gold",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Gold Storage Pickup",
+        "GlobalID": "8000038"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": "8000039",
+      "internal_name": "Halloween2016",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2016",
+      "identifier_fields": {
+        "Name": "Halloween2016",
+        "TID": "TID_OBSTACLE_HALLOWEEN2016",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2016",
+        "ExportName": "env_halloween2016_maw",
+        "ExportNameBase": "env_sharpstone_2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Pumpkin Pickup",
+        "GlobalID": "8000039"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": "8000040",
+      "internal_name": "Xmas tree2016",
+      "text_id": "TID_2016_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2016",
+        "TID": "TID_2016_CLASHMAS_TREE",
+        "InfoTID": "TID_2016_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_5",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000040"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": "8000041",
+      "internal_name": "Pine Tree_village2",
+      "text_id": "TID_OBSTACLE_TREE",
+      "identifier_fields": {
+        "Name": "Pine Tree_village2",
+        "TID": "TID_OBSTACLE_TREE",
+        "InfoTID": "TID_OBSTACLE_TREE",
+        "ExportName": "env_pinetree_2",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000041"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": "8000042",
+      "internal_name": "Large Stone_village2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Large Stone_village2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_large_stone",
+        "ExportNameBase": "large_stone2_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000042"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": "8000043",
+      "internal_name": "Small Stone 1_village2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 1_village2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_a",
+        "ExportNameBase": "small_stone_a_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000043"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": "8000044",
+      "internal_name": "Small Stone 2_village2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 2_village2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_b",
+        "ExportNameBase": "small_stone_a_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000044"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": "8000045",
+      "internal_name": "Square Bush_village2",
+      "text_id": "TID_OBSTACLE_BUSH",
+      "identifier_fields": {
+        "Name": "Square Bush_village2",
+        "TID": "TID_OBSTACLE_BUSH",
+        "InfoTID": "TID_OBSTACLE_BUSH",
+        "ExportName": "env_square_bush_a",
+        "ExportNameBase": "square_bush_a_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Bush Pickup",
+        "GlobalID": "8000045"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": "8000046",
+      "internal_name": "Square Tree_village2",
+      "text_id": "TID_OBSTACLE_TREE",
+      "identifier_fields": {
+        "Name": "Square Tree_village2",
+        "TID": "TID_OBSTACLE_TREE",
+        "InfoTID": "TID_OBSTACLE_TREE",
+        "ExportName": "env_square_tree_a",
+        "ExportNameBase": "square_tree_a_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000046"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": "8000047",
+      "internal_name": "Mushrooms_village2",
+      "text_id": "TID_OBSTACLE_MUSHROOM",
+      "identifier_fields": {
+        "Name": "Mushrooms_village2",
+        "TID": "TID_OBSTACLE_MUSHROOM",
+        "InfoTID": "TID_OBSTACLE_MUSHROOM",
+        "ExportName": "env_mushrooms",
+        "ExportNameBase": "mushrooms_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Flower Pickup",
+        "GlobalID": "8000047"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": "8000048",
+      "internal_name": "TombStone_village2",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "TombStone_village2",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "tombstone",
+        "ClearResource": "Gold2",
+        "LootResource": "Elixir2",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000048"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": "8000049",
+      "internal_name": "Fallen Tree_village2",
+      "text_id": "TID_OBSTACLE_TRUNK",
+      "identifier_fields": {
+        "Name": "Fallen Tree_village2",
+        "TID": "TID_OBSTACLE_TRUNK",
+        "InfoTID": "TID_OBSTACLE_TRUNK",
+        "ExportName": "env_fallen_tree",
+        "ExportNameBase": "fallen_tree2_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000049"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": "8000050",
+      "internal_name": "Small Stone 3_village2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 3_village2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_c",
+        "ExportNameBase": "small_stone_c_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000050"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": "8000051",
+      "internal_name": "Small Stone 4_village2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 4_village2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_small_stone_d",
+        "ExportNameBase": "small_stone_c_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000051"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": "8000052",
+      "internal_name": "Square Tree 2_village2",
+      "text_id": "TID_OBSTACLE_TREE",
+      "identifier_fields": {
+        "Name": "Square Tree 2_village2",
+        "TID": "TID_OBSTACLE_TREE",
+        "InfoTID": "TID_OBSTACLE_TREE",
+        "ExportName": "env_square_tree_b",
+        "ExportNameBase": "square_tree_a_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000052"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": "8000053",
+      "internal_name": "Stone Pillar 1_village2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Stone Pillar 1_village2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_stonepillar_a",
+        "ExportNameBase": "small_stone_a_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000053"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": "8000054",
+      "internal_name": "Large Stone_village22",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Large Stone_village22",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_large_stone_b",
+        "ExportNameBase": "large_stone_b_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000054"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": "8000055",
+      "internal_name": "Old Barbarian Statue",
+      "text_id": "TID_OBSTACLE_OLD_BARBARIAN_STATUE",
+      "identifier_fields": {
+        "Name": "Old Barbarian Statue",
+        "TID": "TID_OBSTACLE_OLD_BARBARIAN_STATUE",
+        "InfoTID": "TID_OBSTACLE_OLD_BARBARIAN_STATUE",
+        "ExportName": "env_barbarian_stone_3x3",
+        "ExportNameBase": "large_stone_b_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000055"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": "8000056",
+      "internal_name": "Tree Stump",
+      "text_id": "TID_OBSTACLE_TREE_STUMP",
+      "identifier_fields": {
+        "Name": "Tree Stump",
+        "TID": "TID_OBSTACLE_TREE_STUMP",
+        "InfoTID": "TID_OBSTACLE_TREE_STUMP",
+        "ExportName": "env_tree_stump_1x1",
+        "ExportNameBase": "small_stone_c_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000056"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": "8000057",
+      "internal_name": "Large_Pine_tree",
+      "text_id": "TID_OBSTACLE_LARGE_PINE_TREE",
+      "identifier_fields": {
+        "Name": "Large_Pine_tree",
+        "TID": "TID_OBSTACLE_LARGE_PINE_TREE",
+        "InfoTID": "TID_OBSTACLE_LARGE_PINE_TREE",
+        "ExportName": "env_pine_patch_4x4",
+        "ExportNameBase": "large_stone_b_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000057"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": "8000058",
+      "internal_name": "Small_Pine Tree",
+      "text_id": "TID_OBSTACLE_SMALL_TREE",
+      "identifier_fields": {
+        "Name": "Small_Pine Tree",
+        "TID": "TID_OBSTACLE_SMALL_TREE",
+        "InfoTID": "TID_OBSTACLE_SMALL_TREE",
+        "ExportName": "env_small_pine_tree_1x1",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000058"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": "8000059",
+      "internal_name": "Big_Pine Tree",
+      "text_id": "TID_OBSTACLE_BIG_TREE",
+      "identifier_fields": {
+        "Name": "Big_Pine Tree",
+        "TID": "TID_OBSTACLE_BIG_TREE",
+        "InfoTID": "TID_OBSTACLE_BIG_TREE",
+        "ExportName": "env_big_pine_tree_1x1",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000059"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": "8000060",
+      "internal_name": "Small Stone 1 new",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 1 new",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env2_small_rock_1x1",
+        "ExportNameBase": "small_stone_c_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000060"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": "8000061",
+      "internal_name": "Small Stone 2 new",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Stone 2 new",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env2_small_rocks_1x1",
+        "ExportNameBase": "small_stone_c_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000061"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": "8000062",
+      "internal_name": "Small Pillar 1 new",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "Small Pillar 1 new",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env2_rock_pillar_1x1",
+        "ExportNameBase": "small_stone_c_base",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000062"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": "8000063",
+      "internal_name": "Tall grass 1",
+      "text_id": "TID_GRASS",
+      "identifier_fields": {
+        "Name": "Tall grass 1",
+        "TID": "TID_GRASS",
+        "InfoTID": "TID_GRASS",
+        "ExportName": "TallGrass_01_1",
+        "ClearResource": "Elixir2",
+        "LootResource": "Elixir2",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000063"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": "8000064",
+      "internal_name": "Tall grass 2",
+      "text_id": "TID_GRASS",
+      "identifier_fields": {
+        "Name": "Tall grass 2",
+        "TID": "TID_GRASS",
+        "InfoTID": "TID_GRASS",
+        "ExportName": "TallGrass_02_1",
+        "ClearResource": "Elixir2",
+        "LootResource": "Elixir2",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000064"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": "8000065",
+      "internal_name": "Birthday2017",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2017",
+      "identifier_fields": {
+        "Name": "Birthday2017",
+        "TID": "TID_OBSTACLE_BIRTHDAY2017",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2017",
+        "ExportName": "deco_birthday_cake",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Cake Pickup",
+        "GlobalID": "8000065"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": "8000066",
+      "internal_name": "Birthday TombStone",
+      "text_id": "TID_OBSTACLE_XMASPRESENT",
+      "identifier_fields": {
+        "Name": "Birthday TombStone",
+        "TID": "TID_OBSTACLE_XMASPRESENT",
+        "InfoTID": "TID_OBSTACLE_XMASPRESENT",
+        "ExportName": "tombstone_birthday",
+        "ClearResource": "Gold",
+        "LootResource": "Elixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000066"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": "8000067",
+      "internal_name": "Halloween2017",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2017",
+      "identifier_fields": {
+        "Name": "Halloween2017",
+        "TID": "TID_OBSTACLE_HALLOWEEN2017",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2017",
+        "ExportName": "env_halloween2017",
+        "ExportNameBase": "square_bush_a_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Bone Pickup",
+        "GlobalID": "8000067"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": "8000068",
+      "internal_name": "fireworksCNY2018",
+      "text_id": "TID_OBSTACLE_CNY2017",
+      "identifier_fields": {
+        "Name": "fireworksCNY2018",
+        "TID": "TID_OBSTACLE_CNY2017",
+        "InfoTID": "TID_OBSTACLE_CNY2017",
+        "ExportName": "fireworks_cny2018",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Fireworks_remove_01",
+        "PickUpEffect": "Fireworks_tap_01",
+        "GlobalID": "8000068"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": "8000069",
+      "internal_name": "Xmas tree2017",
+      "text_id": "TID_2017_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2017",
+        "TID": "TID_2017_CLASHMAS_TREE",
+        "InfoTID": "TID_2017_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_6",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Snow_remove_01",
+        "PickUpEffect": "Snow_tap_01",
+        "GlobalID": "8000069"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": "8000070",
+      "internal_name": "treeCNY2018",
+      "text_id": "TID_OBSTACLE_FORTUNE_TREE",
+      "identifier_fields": {
+        "Name": "treeCNY2018",
+        "TID": "TID_OBSTACLE_FORTUNE_TREE",
+        "InfoTID": "TID_OBSTACLE_FORTUNE_TREE",
+        "ExportName": "fortunetree_cny2018",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Fortune_remove_01",
+        "PickUpEffect": "Fortune_tap_01",
+        "GlobalID": "8000070"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": "8000071",
+      "internal_name": "Birthday2018",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2018",
+      "identifier_fields": {
+        "Name": "Birthday2018",
+        "TID": "TID_OBSTACLE_BIRTHDAY2018",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2018",
+        "ExportName": "deco_6y_birthday_cake",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Cake Pickup",
+        "GlobalID": "8000071"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": "8000072",
+      "internal_name": "Xmas tree2018",
+      "text_id": "TID_2018_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2018",
+        "TID": "TID_2018_CLASHMAS_TREE",
+        "InfoTID": "TID_2018_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_7",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Snow_remove_01",
+        "PickUpEffect": "Snow_tap_01",
+        "GlobalID": "8000072"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": "8000073",
+      "internal_name": "Halloween2018",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2018",
+      "identifier_fields": {
+        "Name": "Halloween2018",
+        "TID": "TID_OBSTACLE_HALLOWEEN2018",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2018",
+        "ExportName": "env_halloween2018_idle",
+        "ExportNameBase": "env_sharpstone_2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Bone Pickup",
+        "SelectedExportName": "env_halloween2018_anim",
+        "GlobalID": "8000073"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": "8000074",
+      "internal_name": "Spike Obstacle",
+      "text_id": "TID_OBSTACLE_SPIKE",
+      "identifier_fields": {
+        "Name": "Spike Obstacle",
+        "TID": "TID_OBSTACLE_SPIKE",
+        "InfoTID": "TID_OBSTACLE_SPIKE",
+        "ExportName": "spike_obstacle",
+        "ClearResource": "Elixir",
+        "LootResource": "Gold",
+        "PickUpEffect": "Bush Pickup",
+        "GlobalID": "8000074"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": "8000075",
+      "internal_name": "lanternCNY2019",
+      "text_id": "TID_OBSTACLE_LANTERN_CNY2019",
+      "identifier_fields": {
+        "Name": "lanternCNY2019",
+        "TID": "TID_OBSTACLE_LANTERN_CNY2019",
+        "InfoTID": "TID_OBSTACLE_LANTERN_CNY2019",
+        "ExportName": "lantern_cny2019",
+        "ClearResource": "Gold2",
+        "LootResource": "Elixir2",
+        "ClearEffect": "Fortune_remove_01",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000075"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": "8000076",
+      "internal_name": "Birthday2019",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2019",
+      "identifier_fields": {
+        "Name": "Birthday2019",
+        "TID": "TID_OBSTACLE_BIRTHDAY2019",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2019",
+        "ExportName": "env_birthday2019_balloon_idle",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Cake Pickup",
+        "SelectedExportName": "env_birthday2019_balloon_anim",
+        "GlobalID": "8000076"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": "8000077",
+      "internal_name": "Halloween2019",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2019",
+      "identifier_fields": {
+        "Name": "Halloween2019",
+        "TID": "TID_OBSTACLE_HALLOWEEN2019",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2019",
+        "ExportName": "env_halloween2019_idle",
+        "ExportNameBase": "env_sharpstone_2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Ghost_sword_vo",
+        "SelectedExportName": "env_halloween2019_anim",
+        "GlobalID": "8000077"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": "8000078",
+      "internal_name": "Xmas tree2019",
+      "text_id": "TID_2019_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2019",
+        "TID": "TID_2019_CLASHMAS_TREE",
+        "InfoTID": "TID_2019_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_8",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Snow_remove_01",
+        "PickUpEffect": "Snow_tap_01",
+        "GlobalID": "8000078"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": "8000079",
+      "internal_name": "LanternCNY2020",
+      "text_id": "TID_OBSTACLE_LANTERN_CNY2019",
+      "identifier_fields": {
+        "Name": "LanternCNY2020",
+        "TID": "TID_OBSTACLE_LANTERN_CNY2019",
+        "InfoTID": "TID_OBSTACLE_LANTERN_CNY2019",
+        "ExportName": "floating_cny_lantern",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "ClearEffect": "CNY_Lantern_remove_01",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000079"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": "8000080",
+      "internal_name": "Birthday2020",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2020",
+      "identifier_fields": {
+        "Name": "Birthday2020",
+        "TID": "TID_OBSTACLE_BIRTHDAY2020",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2020",
+        "ExportName": "deco_8y_birthday_cake",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Cake Pickup",
+        "GlobalID": "8000080"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": "8000081",
+      "internal_name": "Halloween2020",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2020",
+      "identifier_fields": {
+        "Name": "Halloween2020",
+        "TID": "TID_OBSTACLE_HALLOWEEN2020",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2020",
+        "ExportName": "env_halloween2020",
+        "ExportNameBase": "env_sharpstone_2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Clear Halloween Coffin",
+        "GlobalID": "8000081"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": "8000082",
+      "internal_name": "Xmas tree2020",
+      "text_id": "TID_2020_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2020",
+        "TID": "TID_2020_CLASHMAS_TREE",
+        "InfoTID": "TID_2020_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_9",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Snow_remove_01",
+        "PickUpEffect": "Snow_tap_01",
+        "GlobalID": "8000082"
+      }
+    },
+    {
+      "row_index": 86,
+      "primary_id": "8000083",
+      "internal_name": "Tree Branch CNY2021",
+      "text_id": "TID_OBSTACLE_CNY2021",
+      "identifier_fields": {
+        "Name": "Tree Branch CNY2021",
+        "TID": "TID_OBSTACLE_CNY2021",
+        "InfoTID": "TID_OBSTACLE_CNY2021",
+        "ExportName": "treebranch_cny2021",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "ClearEffect": "Fortune_remove_01",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000083"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": "8000084",
+      "internal_name": "Birthday2021",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2021",
+      "identifier_fields": {
+        "Name": "Birthday2021",
+        "TID": "TID_OBSTACLE_BIRTHDAY2021",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2021",
+        "ExportName": "deco_9y_birthday_cake",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Cake Pickup",
+        "GlobalID": "8000084"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": "8000085",
+      "internal_name": "Halloween2021",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2021",
+      "identifier_fields": {
+        "Name": "Halloween2021",
+        "TID": "TID_OBSTACLE_HALLOWEEN2021",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2021",
+        "ExportName": "env_halloween2021_idle",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Halloween2021 Tap",
+        "SelectedExportName": "env_halloween2021_anim",
+        "GlobalID": "8000085"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": "8000086",
+      "internal_name": "Xmas tree2021",
+      "text_id": "TID_2021_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2021",
+        "TID": "TID_2021_CLASHMAS_TREE",
+        "InfoTID": "TID_2021_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_10",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Present Open",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000086"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": "8000087",
+      "internal_name": "Birthday2022",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2022",
+      "identifier_fields": {
+        "Name": "Birthday2022",
+        "TID": "TID_OBSTACLE_BIRTHDAY2022",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2022",
+        "ExportName": "deco_10y_birthday_cake_idle",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "10 Year Cake Pickup",
+        "SelectedExportName": "deco_10y_birthday_cake_anim",
+        "GlobalID": "8000087"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": "8000088",
+      "internal_name": "Halloween2022",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2022",
+      "identifier_fields": {
+        "Name": "Halloween2022",
+        "TID": "TID_OBSTACLE_HALLOWEEN2022",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2022",
+        "ExportName": "env_halloween2022_idle",
+        "ExportNameBase": "env_sharpstone_2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Halloween2022 Tap",
+        "SelectedExportName": "env_halloween2022_anim",
+        "GlobalID": "8000088"
+      }
+    },
+    {
+      "row_index": 92,
+      "primary_id": "8000089",
+      "internal_name": "Xmas tree2022",
+      "text_id": "TID_2022_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2022",
+        "TID": "TID_2022_CLASHMAS_TREE",
+        "InfoTID": "TID_2022_CLASHMAS_TREE",
+        "ExportName": "env_xmastree_11",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Present Open",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000089"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": "8000090",
+      "internal_name": "LanternCNY2023",
+      "text_id": "TID_OBSTACLE_LNY_LANTERN_2023",
+      "identifier_fields": {
+        "Name": "LanternCNY2023",
+        "TID": "TID_OBSTACLE_LNY_LANTERN_2023",
+        "InfoTID": "TID_OBSTACLE_LNY_LANTERN_2023",
+        "ExportName": "floating_bunny_lantern",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000090"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": "8000091",
+      "internal_name": "BB2_Root_1",
+      "text_id": "TID_OBSTACLE_ROOT",
+      "identifier_fields": {
+        "Name": "BB2_Root_1",
+        "TID": "TID_OBSTACLE_ROOT",
+        "InfoTID": "TID_OBSTACLE_ROOT",
+        "ExportName": "env_bb2_Bigtree_2x2",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Root Pickup",
+        "GlobalID": "8000091"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": "8000092",
+      "internal_name": "BB2_Root_Large",
+      "text_id": "TID_OBSTACLE_ROOT_LARGE",
+      "identifier_fields": {
+        "Name": "BB2_Root_Large",
+        "TID": "TID_OBSTACLE_ROOT_LARGE",
+        "InfoTID": "TID_OBSTACLE_ROOT_LARGE",
+        "ExportName": "env_bb2_grove_3x3",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Root Pickup",
+        "GlobalID": "8000092"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": "8000093",
+      "internal_name": "BB2_Stone_1",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "BB2_Stone_1",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_bb2_stone_1x1",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000093"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": "8000094",
+      "internal_name": "BB2_Stone_2",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "BB2_Stone_2",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_bb2_stone_1x2",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000094"
+      }
+    },
+    {
+      "row_index": 98,
+      "primary_id": "8000095",
+      "internal_name": "BB2_Stone_3",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "BB2_Stone_3",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_bb2_stone_path_1x1",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000095"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": "8000096",
+      "internal_name": "BB2_Stone_4",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "BB2_Stone_4",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_bb2_stone_pillar_1x1",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000096"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": "8000097",
+      "internal_name": "BB2_Root_Small_1",
+      "text_id": "TID_OBSTACLE_ROOT_SMALL",
+      "identifier_fields": {
+        "Name": "BB2_Root_Small_1",
+        "TID": "TID_OBSTACLE_ROOT_SMALL",
+        "InfoTID": "TID_OBSTACLE_ROOT_SMALL",
+        "ExportName": "env_bb2_tallgrass_01_1x1",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Root Pickup",
+        "GlobalID": "8000097"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": "8000098",
+      "internal_name": "BB2_Root_Small_2",
+      "text_id": "TID_OBSTACLE_ROOT_SMALL",
+      "identifier_fields": {
+        "Name": "BB2_Root_Small_2",
+        "TID": "TID_OBSTACLE_ROOT_SMALL",
+        "InfoTID": "TID_OBSTACLE_ROOT_SMALL",
+        "ExportName": "env_bb2_tallgrass_02_1x1",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Root Pickup",
+        "GlobalID": "8000098"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": "8000099",
+      "internal_name": "BB2_Root_Small_3",
+      "text_id": "TID_OBSTACLE_ROOT_SMALL",
+      "identifier_fields": {
+        "Name": "BB2_Root_Small_3",
+        "TID": "TID_OBSTACLE_ROOT_SMALL",
+        "InfoTID": "TID_OBSTACLE_ROOT_SMALL",
+        "ExportName": "env_bb2_treestump_2x2",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Root Pickup",
+        "GlobalID": "8000099"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": "8000100",
+      "internal_name": "BB2_Root_2",
+      "text_id": "TID_OBSTACLE_ROOT",
+      "identifier_fields": {
+        "Name": "BB2_Root_2",
+        "TID": "TID_OBSTACLE_ROOT",
+        "InfoTID": "TID_OBSTACLE_ROOT",
+        "ExportName": "env_bb2_vine_tree_2x2",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Root Pickup",
+        "GlobalID": "8000100"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": "8000101",
+      "internal_name": "BB2_Root_Small_4",
+      "text_id": "TID_OBSTACLE_ROOT_SMALL",
+      "identifier_fields": {
+        "Name": "BB2_Root_Small_4",
+        "TID": "TID_OBSTACLE_ROOT_SMALL",
+        "InfoTID": "TID_OBSTACLE_ROOT_SMALL",
+        "ExportName": "env_bb2_vine_tree_small_1x1",
+        "ClearResource": "Elixir2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Root Pickup",
+        "GlobalID": "8000101"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": "8000102",
+      "internal_name": "BB2_Stone_5",
+      "text_id": "TID_OBSTACLE_STONE",
+      "identifier_fields": {
+        "Name": "BB2_Stone_5",
+        "TID": "TID_OBSTACLE_STONE",
+        "InfoTID": "TID_OBSTACLE_STONE",
+        "ExportName": "env_bb2_stone_path_1x2",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000102"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": "8000103",
+      "internal_name": "BB2_Pond_1",
+      "text_id": "TID_OBSTACLE_POND",
+      "identifier_fields": {
+        "Name": "BB2_Pond_1",
+        "TID": "TID_OBSTACLE_POND",
+        "InfoTID": "TID_OBSTACLE_POND",
+        "ExportName": "env_bb2_pond_01_2x2",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tap_Puddle_SFX",
+        "GlobalID": "8000103"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": "8000104",
+      "internal_name": "BB2_Pond_2",
+      "text_id": "TID_OBSTACLE_POND",
+      "identifier_fields": {
+        "Name": "BB2_Pond_2",
+        "TID": "TID_OBSTACLE_POND",
+        "InfoTID": "TID_OBSTACLE_POND",
+        "ExportName": "env_bb2_pond_02_2x2",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tap_Puddle_SFX",
+        "GlobalID": "8000104"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": "8000105",
+      "internal_name": "BB2_Pond_3",
+      "text_id": "TID_OBSTACLE_POND_OVERGROWN",
+      "identifier_fields": {
+        "Name": "BB2_Pond_3",
+        "TID": "TID_OBSTACLE_POND_OVERGROWN",
+        "InfoTID": "TID_OBSTACLE_POND_OVERGROWN",
+        "ExportName": "env_bb2_pond_03_3x3",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tap_Puddle_SFX",
+        "GlobalID": "8000105"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": "8000106",
+      "internal_name": "BB2_Pond_4",
+      "text_id": "TID_OBSTACLE_POND_LARGE",
+      "identifier_fields": {
+        "Name": "BB2_Pond_4",
+        "TID": "TID_OBSTACLE_POND_LARGE",
+        "InfoTID": "TID_OBSTACLE_POND_LARGE",
+        "ExportName": "env_bb2_pond_01_3x3",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tap_Puddle_SFX",
+        "GlobalID": "8000106"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": "8000107",
+      "internal_name": "BB2_Pond_5",
+      "text_id": "TID_OBSTACLE_POND_LARGE",
+      "identifier_fields": {
+        "Name": "BB2_Pond_5",
+        "TID": "TID_OBSTACLE_POND_LARGE",
+        "InfoTID": "TID_OBSTACLE_POND_LARGE",
+        "ExportName": "env_bb2_pond_02_3x3",
+        "ClearResource": "Gold2",
+        "LootResource": "Diamonds",
+        "PickUpEffect": "Tap_Puddle_SFX",
+        "GlobalID": "8000107"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": "8000108",
+      "internal_name": "Birthday2023",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2023",
+      "identifier_fields": {
+        "Name": "Birthday2023",
+        "TID": "TID_OBSTACLE_BIRTHDAY2023",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2023",
+        "ExportName": "deco_11y_birthday_cake_idle",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Present Open",
+        "PickUpEffect": "11 Year Cake Pickup",
+        "SelectedExportName": "deco_11y_birthday_cake_animation",
+        "GlobalID": "8000108"
+      }
+    },
+    {
+      "row_index": 112,
+      "primary_id": "8000109",
+      "internal_name": "SourTombStone",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "SourTombStone",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "tombstone_sour",
+        "ClearResource": "Gold",
+        "LootResource": "SourElixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000109"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": "8000110",
+      "internal_name": "Halloween2023",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2023",
+      "identifier_fields": {
+        "Name": "Halloween2023",
+        "TID": "TID_OBSTACLE_HALLOWEEN2023",
+        "InfoTID": "TID_OBSTACLE_HALLOWEEN2023",
+        "ExportName": "env_halloween2023_idle",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "halloween23_tree_Pickup",
+        "SelectedExportName": "env_halloween2023_anim",
+        "GlobalID": "8000110"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": "8000111",
+      "internal_name": "Xmas tree2023",
+      "text_id": "TID_2023_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2023",
+        "TID": "TID_2023_CLASHMAS_TREE",
+        "InfoTID": "TID_2023_CLASHMAS_TREE",
+        "ExportName": "gingerbread_tree",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Snow_remove_01",
+        "PickUpEffect": "Snow_tap_01",
+        "GlobalID": "8000111"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": "8000112",
+      "internal_name": "GingerbreadTombStone",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "GingerbreadTombStone",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "gingerbread_ tombstone",
+        "ClearResource": "Gold",
+        "LootResource": "SourElixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000112"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": "8000113",
+      "internal_name": "MailBoxCNY2023",
+      "text_id": "TID_OBSTACLE_LNY2024",
+      "identifier_fields": {
+        "Name": "MailBoxCNY2023",
+        "TID": "TID_OBSTACLE_LNY2024",
+        "InfoTID": "TID_OBSTACLE_LNY2024",
+        "ExportName": "cny_2023_mailbox",
+        "ExportNameBase": "small_stone_a_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000113"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": "8000114",
+      "internal_name": "OvergrowthGrass",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "OvergrowthGrass",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "entangle_grass",
+        "ClearResource": "Gold",
+        "LootResource": "Elixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000114"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": "8000115",
+      "internal_name": "FootballPlant",
+      "text_id": "TID_OBSTACLE_BALL",
+      "identifier_fields": {
+        "Name": "FootballPlant",
+        "TID": "TID_OBSTACLE_BALL",
+        "InfoTID": "TID_OBSTACLE_BALL",
+        "ExportName": "env_obstacle_football_asset_idle",
+        "ExportNameBase": "football_shadow",
+        "ClearResource": "Gold",
+        "LootResource": "Diamonds",
+        "ClearEffect": "env_obstacle_football_asset_remove",
+        "PickUpEffect": "Stone Pickup",
+        "SelectedExportName": "env_obstacle_football_asset_selected",
+        "GlobalID": "8000115"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": "8000116",
+      "internal_name": "Birthday2024",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2024",
+      "identifier_fields": {
+        "Name": "Birthday2024",
+        "TID": "TID_OBSTACLE_BIRTHDAY2024",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2024",
+        "ExportName": "12th_anni_cake_idle",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "12th_anni_cake_remove",
+        "PickUpEffect": "Cake Pickup",
+        "SelectedExportName": "12th_anni_cake_animation_selected",
+        "GlobalID": "8000116"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": "8000117",
+      "internal_name": "Clashween_2024",
+      "text_id": "TID_OBSTACLE_CLASHWEEN_2024",
+      "identifier_fields": {
+        "Name": "Clashween_2024",
+        "TID": "TID_OBSTACLE_CLASHWEEN_2024",
+        "InfoTID": "TID_OBSTACLE_CLASHWEEN_2024",
+        "ExportName": "env_halloween_2024",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "ClearEffect": "halloween24 ghost remove",
+        "PickUpEffect": "halloween24 ghost pickup",
+        "GlobalID": "8000117"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": "8000118",
+      "internal_name": "DeployAreaMarker",
+      "text_id": "TID_OBSTACLE_DEPLOY_AREA_MARKER",
+      "identifier_fields": {
+        "Name": "DeployAreaMarker",
+        "TID": "TID_OBSTACLE_DEPLOY_AREA_MARKER",
+        "InfoTID": "TID_OBSTACLE_DEPLOY_AREA_MARKER",
+        "ExportName": "ground_endTop",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000118"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": "8000119",
+      "internal_name": "mountain 2x2 1",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 2x2 1",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_2x2_01",
+        "ExportNameBase": "cc_mountain_2x2_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "8000119"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": "8000120",
+      "internal_name": "mountain 2x2 2",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 2x2 2",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_2x2_02",
+        "ExportNameBase": "cc_mountain_2x2_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "8000120"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": "8000121",
+      "internal_name": "mountain 3x3 1",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 3x3 1",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_3x3_01",
+        "ExportNameBase": "cc_mountain_3x3_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "8000121"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": "8000122",
+      "internal_name": "mountain 3x3 2",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 3x3 2",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_3x3_02",
+        "ExportNameBase": "cc_mountain_3x3_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "8000122"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": "8000123",
+      "internal_name": "mountain 4x4 1",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 4x4 1",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_4x4_01",
+        "ExportNameBase": "cc_mountain_4x4_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "8000123"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": "8000124",
+      "internal_name": "mountain 4x4 2",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 4x4 2",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_4x4_02",
+        "ExportNameBase": "cc_mountain_4x4_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "8000124"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": "8000125",
+      "internal_name": "Fence",
+      "text_id": "TID_WATER",
+      "identifier_fields": {
+        "Name": "Fence",
+        "TID": "TID_WATER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_impassable_01",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "8000125"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": "8000126",
+      "internal_name": "Mountain 4x4 Gold Mine",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "Mountain 4x4 Gold Mine",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_4x4_02_mine",
+        "ExportNameBase": "cc_mountain_4x4_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "8000126"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": "8000127",
+      "internal_name": "Xmas tree2024",
+      "text_id": "TID_2024_CLASHMAS_TREE",
+      "identifier_fields": {
+        "Name": "Xmas tree2024",
+        "TID": "TID_2024_CLASHMAS_TREE",
+        "InfoTID": "TID_2024_CLASHMAS_TREE",
+        "ExportName": "toy_tree",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Present Open",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000127"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": "8000128",
+      "internal_name": "Lny25_Wooden_Egg",
+      "text_id": "TID_OBSTACLE_LNY2025_EGG",
+      "identifier_fields": {
+        "Name": "Lny25_Wooden_Egg",
+        "TID": "TID_OBSTACLE_LNY2025_EGG",
+        "InfoTID": "TID_OBSTACLE_LNY2025_EGG",
+        "ExportName": "lny25_obstacle_wooden_snake_egg_2x2",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000128"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": "8000129",
+      "internal_name": "obstacle_april25",
+      "text_id": "TID_OBSTACLE_APRIL25",
+      "identifier_fields": {
+        "Name": "obstacle_april25",
+        "TID": "TID_OBSTACLE_APRIL25",
+        "InfoTID": "TID_OBSTACLE_APRIL25",
+        "ExportName": "obstacle_april25",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "goblinbox Pickup",
+        "PickUpEffect": "goblinbox Pickup",
+        "GlobalID": "8000129"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": "8000130",
+      "internal_name": "April25TombStone",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "April25TombStone",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "tombstone_april25",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "8000130"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": "8000131",
+      "internal_name": "Birthday2025",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2025",
+      "identifier_fields": {
+        "Name": "Birthday2025",
+        "TID": "TID_OBSTACLE_BIRTHDAY2025",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2025",
+        "ExportName": "obstacle_birthday_cake_13y",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Cake Pickup",
+        "SelectedExportName": "obstacle_birthday_cake_13y_selected",
+        "GlobalID": "8000131"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": "8000132",
+      "internal_name": "CommonOreStone",
+      "text_id": "TID_OBSTACLE_COMMON_ORE_STONE",
+      "identifier_fields": {
+        "Name": "CommonOreStone",
+        "TID": "TID_OBSTACLE_COMMON_ORE_STONE",
+        "InfoTID": "TID_OBSTACLE_COMMON_ORE_STONE",
+        "ExportName": "meteor01_obstacle_idle",
+        "ExportNameBase": "mushrooms_base",
+        "ClearResource": "Elixir",
+        "LootResource": "CommonOre",
+        "ClearEffect": "meteor01_obstacle_remove",
+        "PickUpEffect": "Flower Pickup",
+        "SelectedExportName": "meteor01_obstacle_selected",
+        "GlobalID": "8000132"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": "8000133",
+      "internal_name": "RareOreStone",
+      "text_id": "TID_OBSTACLE_RARE_ORE_STONE",
+      "identifier_fields": {
+        "Name": "RareOreStone",
+        "TID": "TID_OBSTACLE_RARE_ORE_STONE",
+        "InfoTID": "TID_OBSTACLE_RARE_ORE_STONE",
+        "ExportName": "meteor02_obstacle_idle",
+        "ExportNameBase": "mushrooms_base",
+        "ClearResource": "Gold",
+        "LootResource": "RareOre",
+        "ClearEffect": "meteor02_obstacle_remove",
+        "PickUpEffect": "Flower Pickup",
+        "SelectedExportName": "meteor02_obstacle_selected",
+        "GlobalID": "8000133"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": "8000134",
+      "internal_name": "EpicOreStone",
+      "text_id": "TID_OBSTACLE_EPIC_ORE_STONE",
+      "identifier_fields": {
+        "Name": "EpicOreStone",
+        "TID": "TID_OBSTACLE_EPIC_ORE_STONE",
+        "InfoTID": "TID_OBSTACLE_EPIC_ORE_STONE",
+        "ExportName": "meteor03_obstacle_idle",
+        "ExportNameBase": "mushrooms_base",
+        "ClearResource": "DarkElixir",
+        "LootResource": "EpicOre",
+        "ClearEffect": "meteor03_obstacle_remove",
+        "PickUpEffect": "Flower Pickup",
+        "SelectedExportName": "meteor03_obstacle_selected",
+        "GlobalID": "8000134"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": "8000135",
+      "internal_name": "Cosmic Tree",
+      "text_id": "TID_OBSTACLE_COSMICTREE",
+      "identifier_fields": {
+        "Name": "Cosmic Tree",
+        "TID": "TID_OBSTACLE_COSMICTREE",
+        "InfoTID": "TID_OBSTACLE_COSMICTREE",
+        "ExportName": "env_obstacle_cosmictree_idle",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "ClearEffect": "env_obstacle_cosmictree_remove",
+        "PickUpEffect": "Tree Pickup",
+        "SelectedExportName": "env_obstacle_cosmictree_selected",
+        "GlobalID": "8000135"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": "8000136",
+      "internal_name": "Kumquat Tree",
+      "text_id": "TID_DECO_KUMQUAT_TREE",
+      "identifier_fields": {
+        "Name": "Kumquat Tree",
+        "TID": "TID_DECO_KUMQUAT_TREE",
+        "ExportName": "kumquattree_2x2_idle",
+        "ExportNameBase": "tree_trunk_b_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "PickUpEffect": "Tree Pickup",
+        "GlobalID": "8000136"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": "8000137",
+      "internal_name": "2025 Clashmas Tree",
+      "text_id": "TID_OBSTACLE_XMAS_TREE_2025",
+      "identifier_fields": {
+        "Name": "2025 Clashmas Tree",
+        "TID": "TID_OBSTACLE_XMAS_TREE_2025",
+        "InfoTID": "TID_OBSTACLE_XMAS_TREE_2025",
+        "ExportName": "obs_xmas_tree_2025",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Present Open",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000137"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": "8000138",
+      "internal_name": "Birthday2026",
+      "text_id": "TID_OBSTACLE_BIRTHDAY2026",
+      "identifier_fields": {
+        "Name": "Birthday2026",
+        "TID": "TID_OBSTACLE_BIRTHDAY2026",
+        "InfoTID": "TID_OBSTACLE_BIRTHDAY2026",
+        "ExportName": "deco_14y_birthday_cake",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "PickUpEffect": "Cake Pickup",
+        "GlobalID": "8000138"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": "8000139",
+      "internal_name": "Halloween2026",
+      "text_id": "TID_OBSTACLE_HALLOWEEN2026",
+      "identifier_fields": {
+        "Name": "Halloween2026",
+        "TID": "TID_OBSTACLE_HALLOWEEN2026",
+        "ExportName": "cosmic2_obstacle_flesheye01_idle",
+        "ExportNameBase": "npc_env_plant2_2_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Elixir",
+        "ClearEffect": "cosmic2_obstacle_flesheye01_remove",
+        "PickUpEffect": "Stone Pickup",
+        "SelectedExportName": "cosmic2_obstacle_flesheye01_selected",
+        "GlobalID": "8000139"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": "8000140",
+      "internal_name": "2026 Clashmas Tree",
+      "text_id": "TID_OBSTACLE_CLASHMAS26",
+      "identifier_fields": {
+        "Name": "2026 Clashmas Tree",
+        "TID": "TID_OBSTACLE_CLASHMAS26",
+        "ExportName": "obs_clashmas_tree_2026",
+        "ExportNameBase": "pine_tree2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "Present Open",
+        "PickUpEffect": "Xmas Tree Pickup",
+        "GlobalID": "8000140"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": "8000141",
+      "internal_name": "2702_lny27_shield",
+      "text_id": "TID_OBSTACLE_LNY27",
+      "identifier_fields": {
+        "Name": "2702_lny27_shield",
+        "TID": "TID_OBSTACLE_LNY27",
+        "ExportName": "2702_obstacle_lny27_shield_idle",
+        "ExportNameBase": "npc_env_plant2_2_base",
+        "ClearResource": "Gold",
+        "LootResource": "Gold",
+        "ClearEffect": "lny27_shield_remove",
+        "PickUpEffect": "Stone Pickup",
+        "SelectedExportName": "2702_obstacle_lny27_shield_selected",
+        "GlobalID": "8000141"
+      }
+    }
+  ]
+}

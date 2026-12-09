@@ -1,0 +1,30 @@
+{
+  "category": "buildings",
+  "table": "logic/capital_village_objects",
+  "source_file": "logic/capital_village_objects.csv",
+  "record_count": 2,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "BalloonBus",
+      "text_id": "TID_BALLOON_BUS",
+      "identifier_fields": {
+        "Name": "BalloonBus",
+        "TID": "TID_BALLOON_BUS",
+        "InfoTID": "TID_BALLOON_BUS",
+        "ExportName": "balloon_bus1_broken",
+        "PickUpEffect": "Tap Ship"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "balloon_bus1",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "balloon_bus1"
+      }
+    }
+  ]
+}

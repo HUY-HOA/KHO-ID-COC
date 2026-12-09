@@ -1,0 +1,53 @@
+{
+  "source_file": "logic/legend_prestige_rewards.csv",
+  "table": "logic/legend_prestige_rewards",
+  "source_headers": [
+    "Name",
+    "MinRank",
+    "PrestigeReward"
+  ],
+  "headers": [
+    "Name",
+    "MinRank",
+    "PrestigeReward"
+  ],
+  "source_types_row": [
+    "String",
+    "int",
+    "int"
+  ],
+  "row_count": 5,
+  "rows_excluded_3d": 0,
+  "rows": [
+    {
+      "_row_index": 3,
+      "Name": "band_1_200",
+      "MinRank": "1",
+      "PrestigeReward": "4000"
+    },
+    {
+      "_row_index": 4,
+      "Name": "band_201_500",
+      "MinRank": "201",
+      "PrestigeReward": "3500"
+    },
+    {
+      "_row_index": 5,
+      "Name": "band_501_1000",
+      "MinRank": "501",
+      "PrestigeReward": "3000"
+    },
+    {
+      "_row_index": 6,
+      "Name": "band_1001_5000",
+      "MinRank": "1001",
+      "PrestigeReward": "2500"
+    },
+    {
+      "_row_index": 7,
+      "Name": "band_5001_plus",
+      "MinRank": "5001",
+      "PrestigeReward": "2000"
+    }
+  ]
+}

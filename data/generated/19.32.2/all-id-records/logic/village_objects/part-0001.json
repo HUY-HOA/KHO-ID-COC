@@ -1,0 +1,678 @@
+{
+  "category": "buildings",
+  "table": "logic/village_objects",
+  "source_file": "logic/village_objects.csv",
+  "record_count": 62,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Shipyard",
+      "text_id": "TID_VILLAGE_OBJECT_SHIP",
+      "identifier_fields": {
+        "Name": "Shipyard",
+        "TID": "TID_VILLAGE_OBJECT_SHIP",
+        "InfoTID": "TID_VILLAGE_OBJECT_SHIP_INFO",
+        "ExportName": "northwestern_wreck",
+        "BuildResource": "Gold",
+        "PickUpEffect": "Tap Ship"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "northwestern",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "northwestern",
+        "PickUpEffect": "Tap Ship"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Shipyard2",
+      "text_id": "TID_VILLAGE_OBJECT_SHIP",
+      "identifier_fields": {
+        "Name": "Shipyard2",
+        "TID": "TID_VILLAGE_OBJECT_SHIP",
+        "InfoTID": "TID_VILLAGE_OBJECT_SHIP_INFO",
+        "ExportName": "northwestern",
+        "PickUpEffect": "Tap Ship"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "Rowboat",
+      "text_id": "TID_VILLAGE_ROWBOAT",
+      "identifier_fields": {
+        "Name": "Rowboat",
+        "TID": "TID_VILLAGE_ROWBOAT",
+        "InfoTID": "TID_VILLAGE_OBJECT_ROWBOAT_INFO",
+        "ExportName": "rowboat_idle_nowheel",
+        "BuildResource": "Gold",
+        "PickUpEffect": "Tap Ship"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "Rowboat2",
+      "text_id": "TID_VILLAGE_ROWBOAT",
+      "identifier_fields": {
+        "Name": "Rowboat2",
+        "TID": "TID_VILLAGE_ROWBOAT",
+        "InfoTID": "TID_VILLAGE_OBJECT_ROWBOAT_INFO",
+        "ExportName": "rowboat_idle",
+        "PickUpEffect": "Tap Ship"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "ClanGate",
+      "text_id": "TID_CLAN_GATE",
+      "identifier_fields": {
+        "Name": "ClanGate",
+        "TID": "TID_CLAN_GATE",
+        "ExportName": "clan_gate_0",
+        "PickUpEffect": "Alliance Castle Pickup",
+        "AllianceBuilding": "TRUE"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "clan_gate_1",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "clan_gate_1"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "clan_gate_2",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "clan_gate_2"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "clan_gate_3",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "clan_gate_3"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "clan_gate_4",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "clan_gate_4"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "clan_gate_5",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "clan_gate_5"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "clan_gate_6",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "clan_gate_6"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "clan_gate_7",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "clan_gate_7"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "Reserved1",
+      "text_id": "TID_CLAN_GATE",
+      "identifier_fields": {
+        "Name": "Reserved1",
+        "TID": "TID_CLAN_GATE",
+        "ExportName": "clan_gate_1",
+        "PickUpEffect": "Alliance Castle Pickup"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "Reserved2",
+      "text_id": "TID_CLAN_GATE",
+      "identifier_fields": {
+        "Name": "Reserved2",
+        "TID": "TID_CLAN_GATE",
+        "ExportName": "clan_gate_2",
+        "PickUpEffect": "Alliance Castle Pickup"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "Reserved3",
+      "text_id": "TID_CLAN_GATE",
+      "identifier_fields": {
+        "Name": "Reserved3",
+        "TID": "TID_CLAN_GATE",
+        "ExportName": "clan_gate_3",
+        "PickUpEffect": "Alliance Castle Pickup"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "Reserved4",
+      "text_id": "TID_CLAN_GATE",
+      "identifier_fields": {
+        "Name": "Reserved4",
+        "TID": "TID_CLAN_GATE",
+        "ExportName": "clan_gate_4",
+        "PickUpEffect": "Alliance Castle Pickup"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "Reserved5",
+      "text_id": "TID_CLAN_GATE",
+      "identifier_fields": {
+        "Name": "Reserved5",
+        "TID": "TID_CLAN_GATE",
+        "ExportName": "clan_gate_5",
+        "PickUpEffect": "Alliance Castle Pickup"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "Reserved6",
+      "text_id": "TID_CLAN_GATE",
+      "identifier_fields": {
+        "Name": "Reserved6",
+        "TID": "TID_CLAN_GATE",
+        "ExportName": "clan_gate_6",
+        "PickUpEffect": "Alliance Castle Pickup"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "Reserved7",
+      "text_id": "TID_CLAN_GATE",
+      "identifier_fields": {
+        "Name": "Reserved7",
+        "TID": "TID_CLAN_GATE",
+        "ExportName": "clan_gate_7",
+        "PickUpEffect": "Alliance Castle Pickup"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "ClanGamesCentre",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "ClanGamesCentre",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "InfoTID": "TID_CLAN_GAMES_CENTRE_INFO",
+        "ExportName": "derby_01_active"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "derby_01_inactive",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "derby_01_inactive"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "derby_01_anticipation",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "derby_01_anticipation"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "ClanGamesDeco1",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "ClanGamesDeco1",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "derby_fireworks_01",
+        "PickUpEffect": "Fireworks_01"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "ClanGamesDeco2",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "ClanGamesDeco2",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "derby_pony_01",
+        "PickUpEffect": "Derby_Pony"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "TraderBuilding",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "TraderBuilding",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "trader_tent_01"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "TraderDeco1",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "TraderDeco1",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "trader_pot_01"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "TraderDeco2",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "TraderDeco2",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "trader_rug_01"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "TraderCharacter",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "TraderCharacter",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "trader_idle1_2"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "ClanGamesHiddenDeco",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "ClanGamesHiddenDeco",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "derby_butterfly_01"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "TraderHiddenDeco",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "TraderHiddenDeco",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "trader_sign_01"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "ClanGamesCharacter",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "ClanGamesCharacter",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "strongman_idle1_2"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "LootCart",
+      "text_id": "TID_LOOT_CART",
+      "identifier_fields": {
+        "Name": "LootCart",
+        "TID": "TID_LOOT_CART",
+        "InfoTID": "TID_LOOT_CART_INFO",
+        "ExportName": "mega_tombstone"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "SuperTroopsBuilding",
+      "text_id": "TID_LOOT_CART",
+      "identifier_fields": {
+        "Name": "SuperTroopsBuilding",
+        "TID": "TID_LOOT_CART",
+        "InfoTID": "TID_LOOT_CART_INFO",
+        "ExportName": "sauna_anticipation"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "trader_sauna_inactive",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "trader_sauna_inactive"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "trader_sauna_active",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "trader_sauna_active"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "trader_sauna_active_enter",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "trader_sauna_active_enter"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "Forge",
+      "text_id": "TID_FORGE",
+      "identifier_fields": {
+        "Name": "Forge",
+        "TID": "TID_FORGE",
+        "InfoTID": "TID_FORGE",
+        "ExportName": "cc_forge_01"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "BalloonBus",
+      "text_id": "TID_BALLOON_BUS",
+      "identifier_fields": {
+        "Name": "BalloonBus",
+        "TID": "TID_BALLOON_BUS",
+        "InfoTID": "TID_BALLOON_BUS",
+        "ExportName": "balloon_bus1_broken"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "balloon_bus1",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "balloon_bus1"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "Arcade",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "Arcade",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "arcade_machine_off"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "arcade_machine_on",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "arcade_machine_on"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "TraderNewSign",
+      "text_id": "TID_CLAN_GAMES_CENTRE",
+      "identifier_fields": {
+        "Name": "TraderNewSign",
+        "TID": "TID_CLAN_GAMES_CENTRE",
+        "ExportName": "trader_new_sign_01"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "LootCartBB",
+      "text_id": "TID_LOOT_CART",
+      "identifier_fields": {
+        "Name": "LootCartBB",
+        "TID": "TID_LOOT_CART",
+        "InfoTID": "TID_LOOT_CART_INFO",
+        "ExportName": "elixir_cart"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "StageGateNext",
+      "text_id": "TID_VILLAGE_OBJECT_SHIP",
+      "identifier_fields": {
+        "Name": "StageGateNext",
+        "TID": "TID_VILLAGE_OBJECT_SHIP",
+        "InfoTID": "TID_VILLAGE_OBJECT_SHIP_INFO",
+        "ExportName": "stage_gate_next_open",
+        "PickUpEffect": "Tap Gate"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "stage_gate_next_broken",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "stage_gate_next_broken"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "stage_gate_next_closed",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "stage_gate_next_closed",
+        "PickUpEffect": "Tap Gate Closed"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "stage_gate_next_open_anim",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "stage_gate_next_open_anim"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "StageGatePrev",
+      "text_id": "TID_VILLAGE_OBJECT_SHIP",
+      "identifier_fields": {
+        "Name": "StageGatePrev",
+        "TID": "TID_VILLAGE_OBJECT_SHIP",
+        "InfoTID": "TID_VILLAGE_OBJECT_SHIP_INFO",
+        "ExportName": "stage_gate_prev",
+        "PickUpEffect": "Tap Gate"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "BB_harbor",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BB_harbor",
+        "ExportName": "bb_harbor"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": "EventHubAccess",
+      "text_id": "TID_EVENT_HUB_ACCESS",
+      "identifier_fields": {
+        "Name": "EventHubAccess",
+        "TID": "TID_EVENT_HUB_ACCESS",
+        "InfoTID": "TID_EVENT_HUB_ACCESS_INFO",
+        "ExportName": "super_troop_ice_bath_building"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": "TemporaryWorkerHome",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TemporaryWorkerHome",
+        "ExportName": "worker_building"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": "GoblinHastlerCharacter",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "GoblinHastlerCharacter",
+        "ExportName": "goblin_hustler_idle"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "HeroTavernUpgradeObject",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "HeroTavernUpgradeObject",
+        "ExportName": "arcade_machine_on"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": "ClanProgressEventAccess",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ClanProgressEventAccess",
+        "ExportName": "arcade_machine_on"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": "SeaonalDefenseUpgradeObject",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeaonalDefenseUpgradeObject",
+        "ExportName": "arcade_machine_on",
+        "IsSeasonalDefenseUpgradeObject": "TRUE"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": "DynamicVillageObject1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DynamicVillageObject1",
+        "ExportName": "arcade_machine_on"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": "DynamicVillageObject2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DynamicVillageObject2",
+        "ExportName": "arcade_machine_on"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": "DynamicVillageObjectBB1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DynamicVillageObjectBB1",
+        "ExportName": "elixir_cart"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": "GuardianUpgradeObject",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "GuardianUpgradeObject",
+        "ExportName": "arcade_machine_on"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": "BehindTempWorker",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BehindTempWorker",
+        "ExportName": "arcade_machine_on"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "CraftingEventAccess",
+      "text_id": "TID_EVENT_TITLE_CRAFTING",
+      "identifier_fields": {
+        "Name": "CraftingEventAccess",
+        "TID": "TID_EVENT_TITLE_CRAFTING",
+        "ExportName": "derby_01_active"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3318 @@
+{
+  "table": "logic/expendable_combat_items",
+  "source_file": "logic/expendable_combat_items.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 472,
+  "entries": [
+    [
+      "Apprentice Warden",
+      "Name",
+      3,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "124000000",
+      "GlobalID",
+      3,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "TID_CHARACTER_APPRENTICE_WARDEN",
+      "TID",
+      3,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "TID_CHARACTER_APPRENTICE_WARDEN_INFO",
+      "InfoTID",
+      3,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "Archer",
+      "Name",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "124000001",
+      "GlobalID",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "TID_ARCHER",
+      "TID",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "TID_CHARACTER_INFO_ARCHER",
+      "InfoTID",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "Azure Dragon",
+      "Name",
+      5,
+      "Azure Dragon",
+      "TID_CHARACTER_WATER_DRAGON"
+    ],
+    [
+      "124000002",
+      "GlobalID",
+      5,
+      "Azure Dragon",
+      "TID_CHARACTER_WATER_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_WATER_DRAGON",
+      "TID",
+      5,
+      "Azure Dragon",
+      "TID_CHARACTER_WATER_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFO_WATER_DRAGON",
+      "InfoTID",
+      5,
+      "Azure Dragon",
+      "TID_CHARACTER_WATER_DRAGON"
+    ],
+    [
+      "Baby Dragon",
+      "Name",
+      6,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "124000003",
+      "GlobalID",
+      6,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "TID_BABY_DRAGON",
+      "TID",
+      6,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "TID_BABY_DRAGON_INFO",
+      "InfoTID",
+      6,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "Balloon",
+      "Name",
+      7,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "124000004",
+      "GlobalID",
+      7,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "TID_GOBLIN_BALLOON",
+      "TID",
+      7,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "TID_CHARACTER_INFO_BALLOON",
+      "InfoTID",
+      7,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "Barbarian",
+      "Name",
+      8,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "124000005",
+      "GlobalID",
+      8,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "TID_BARBARIAN",
+      "TID",
+      8,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_INFO_BARBARIAN",
+      "InfoTID",
+      8,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "Barbarian Kicker",
+      "Name",
+      9,
+      "Barbarian Kicker",
+      "TID_CHARACTER_FREE_KICKER"
+    ],
+    [
+      "124000006",
+      "GlobalID",
+      9,
+      "Barbarian Kicker",
+      "TID_CHARACTER_FREE_KICKER"
+    ],
+    [
+      "TID_CHARACTER_FREE_KICKER",
+      "TID",
+      9,
+      "Barbarian Kicker",
+      "TID_CHARACTER_FREE_KICKER"
+    ],
+    [
+      "TID_CHARACTER_INFO_FREE_KICKER",
+      "InfoTID",
+      9,
+      "Barbarian Kicker",
+      "TID_CHARACTER_FREE_KICKER"
+    ],
+    [
+      "Barcher",
+      "Name",
+      10,
+      "Barcher",
+      "TID_CHARACTER_BARCHER"
+    ],
+    [
+      "124000007",
+      "GlobalID",
+      10,
+      "Barcher",
+      "TID_CHARACTER_BARCHER"
+    ],
+    [
+      "TID_CHARACTER_BARCHER",
+      "TID",
+      10,
+      "Barcher",
+      "TID_CHARACTER_BARCHER"
+    ],
+    [
+      "TID_CHARACTER_INFO_BARCHER",
+      "InfoTID",
+      10,
+      "Barcher",
+      "TID_CHARACTER_BARCHER"
+    ],
+    [
+      "Battle Ram",
+      "Name",
+      11,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "124000008",
+      "GlobalID",
+      11,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "TID_BATTLERAM",
+      "TID",
+      11,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "TID_CHARACTER_INFO_BATTLERAM",
+      "InfoTID",
+      11,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "Bowler",
+      "Name",
+      12,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "124000009",
+      "GlobalID",
+      12,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "TID_BOWLER",
+      "TID",
+      12,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "TID_CHARACTER_INFO_BOWLER",
+      "InfoTID",
+      12,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "Broom Witch",
+      "Name",
+      13,
+      "Broom Witch",
+      "TID_CHARACTER_COURIER"
+    ],
+    [
+      "124000010",
+      "GlobalID",
+      13,
+      "Broom Witch",
+      "TID_CHARACTER_COURIER"
+    ],
+    [
+      "TID_CHARACTER_COURIER",
+      "TID",
+      13,
+      "Broom Witch",
+      "TID_CHARACTER_COURIER"
+    ],
+    [
+      "TID_CHARACTER_INFO_COURIER",
+      "InfoTID",
+      13,
+      "Broom Witch",
+      "TID_CHARACTER_COURIER"
+    ],
+    [
+      "COOKIE",
+      "Name",
+      14,
+      "COOKIE",
+      "TID_CHARACTER_COOKIE_PEKKA"
+    ],
+    [
+      "124000011",
+      "GlobalID",
+      14,
+      "COOKIE",
+      "TID_CHARACTER_COOKIE_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_COOKIE_PEKKA",
+      "TID",
+      14,
+      "COOKIE",
+      "TID_CHARACTER_COOKIE_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_INFO_COOKIE_PEKKA",
+      "InfoTID",
+      14,
+      "COOKIE",
+      "TID_CHARACTER_COOKIE_PEKKA"
+    ],
+    [
+      "Golden Dragon",
+      "Name",
+      15,
+      "Golden Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "124000012",
+      "GlobalID",
+      15,
+      "Golden Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "TID_DRAGON",
+      "TID",
+      15,
+      "Golden Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFO_DRAGON",
+      "InfoTID",
+      15,
+      "Golden Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "MOMMA",
+      "Name",
+      16,
+      "MOMMA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "124000013",
+      "GlobalID",
+      16,
+      "MOMMA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "TID_SUPER_CHARGED_PEKKA",
+      "TID",
+      16,
+      "MOMMA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_CHARGED_PEKKA",
+      "InfoTID",
+      16,
+      "MOMMA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Disarmer",
+      "Name",
+      17,
+      "Disarmer",
+      "TID_CHARACTER_APRIL25BLTM"
+    ],
+    [
+      "124000014",
+      "GlobalID",
+      17,
+      "Disarmer",
+      "TID_CHARACTER_APRIL25BLTM"
+    ],
+    [
+      "TID_CHARACTER_APRIL25BLTM",
+      "TID",
+      17,
+      "Disarmer",
+      "TID_CHARACTER_APRIL25BLTM"
+    ],
+    [
+      "TID_CHARACTER_INFO_APRIL25BLTM",
+      "InfoTID",
+      17,
+      "Disarmer",
+      "TID_CHARACTER_APRIL25BLTM"
+    ],
+    [
+      "Dragon",
+      "Name",
+      18,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "124000015",
+      "GlobalID",
+      18,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "TID_DRAGON",
+      "TID",
+      18,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFO_DRAGON",
+      "InfoTID",
+      18,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "Dragon Rider",
+      "Name",
+      19,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "124000016",
+      "GlobalID",
+      19,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_MECHA_DRAGON",
+      "TID",
+      19,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_MECHA_DRAGON_INFO",
+      "InfoTID",
+      19,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "Druid",
+      "Name",
+      20,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "124000017",
+      "GlobalID",
+      20,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "TID_CHARACTER_SHAPESHIFTER_DRUID",
+      "TID",
+      20,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "TID_CHARACTER_SHAPESHIFTER_DRUID_INFO",
+      "InfoTID",
+      20,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "Electro Dragon",
+      "Name",
+      21,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "124000018",
+      "GlobalID",
+      21,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "TID_LIGHTNINGDRAGON",
+      "TID",
+      21,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFO_LIGHTNINGDRAGON",
+      "InfoTID",
+      21,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "Electro Titan",
+      "Name",
+      22,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "124000019",
+      "GlobalID",
+      22,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "TID_CHARACTER_ELECTRO_TITAN",
+      "TID",
+      22,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "TID_CHARACTER_ELECTRO_TITAN_INFO",
+      "InfoTID",
+      22,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "Elephant Rider",
+      "Name",
+      23,
+      "Elephant Rider",
+      "TID_CHARACTER_ELEPHANT_RIDER"
+    ],
+    [
+      "124000020",
+      "GlobalID",
+      23,
+      "Elephant Rider",
+      "TID_CHARACTER_ELEPHANT_RIDER"
+    ],
+    [
+      "TID_CHARACTER_ELEPHANT_RIDER",
+      "TID",
+      23,
+      "Elephant Rider",
+      "TID_CHARACTER_ELEPHANT_RIDER"
+    ],
+    [
+      "TID_CHARACTER_ELEPHANT_RIDER_INFO",
+      "InfoTID",
+      23,
+      "Elephant Rider",
+      "TID_CHARACTER_ELEPHANT_RIDER"
+    ],
+    [
+      "Event Meteor Golem",
+      "Name",
+      24,
+      "Event Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "124000021",
+      "GlobalID",
+      24,
+      "Event Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "TID_METEOR_GOLEM",
+      "TID",
+      24,
+      "Event Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "TID_METEOR_GOLEM_INFO",
+      "InfoTID",
+      24,
+      "Event Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "Firecracker",
+      "Name",
+      25,
+      "Firecracker",
+      "TID_CHARACTER_FIRECRACKER"
+    ],
+    [
+      "124000022",
+      "GlobalID",
+      25,
+      "Firecracker",
+      "TID_CHARACTER_FIRECRACKER"
+    ],
+    [
+      "TID_CHARACTER_FIRECRACKER",
+      "TID",
+      25,
+      "Firecracker",
+      "TID_CHARACTER_FIRECRACKER"
+    ],
+    [
+      "TID_CHARACTER_INFO_FIRECRACKER",
+      "InfoTID",
+      25,
+      "Firecracker",
+      "TID_CHARACTER_FIRECRACKER"
+    ],
+    [
+      "Furnace",
+      "Name",
+      26,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "124000023",
+      "GlobalID",
+      26,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "TID_CHARACTER_FURNACE",
+      "TID",
+      26,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "TID_CHARACTER_INFO_FURNACE",
+      "InfoTID",
+      26,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "Giant",
+      "Name",
+      27,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "124000024",
+      "GlobalID",
+      27,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "TID_GIANT",
+      "TID",
+      27,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "TID_CHARACTER_INFO_GIANT",
+      "InfoTID",
+      27,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "Giant Giant",
+      "Name",
+      28,
+      "Giant Giant",
+      "TID_CHARACTER_APRIL25GTG"
+    ],
+    [
+      "124000025",
+      "GlobalID",
+      28,
+      "Giant Giant",
+      "TID_CHARACTER_APRIL25GTG"
+    ],
+    [
+      "TID_CHARACTER_APRIL25GTG",
+      "TID",
+      28,
+      "Giant Giant",
+      "TID_CHARACTER_APRIL25GTG"
+    ],
+    [
+      "TID_CHARACTER_INFO_APRIL25GTG",
+      "InfoTID",
+      28,
+      "Giant Giant",
+      "TID_CHARACTER_APRIL25GTG"
+    ],
+    [
+      "Giant Skeleton",
+      "Name",
+      29,
+      "Giant Skeleton",
+      "TID_GIANT_SKELETON"
+    ],
+    [
+      "124000026",
+      "GlobalID",
+      29,
+      "Giant Skeleton",
+      "TID_GIANT_SKELETON"
+    ],
+    [
+      "TID_GIANT_SKELETON",
+      "TID",
+      29,
+      "Giant Skeleton",
+      "TID_GIANT_SKELETON"
+    ],
+    [
+      "TID_CHARACTER_INFO_GIANT_SKELETON",
+      "InfoTID",
+      29,
+      "Giant Skeleton",
+      "TID_GIANT_SKELETON"
+    ],
+    [
+      "Giant Thrower",
+      "Name",
+      30,
+      "Giant Thrower",
+      "TID_CHARACTER_SIDE_THROWER"
+    ],
+    [
+      "124000027",
+      "GlobalID",
+      30,
+      "Giant Thrower",
+      "TID_CHARACTER_SIDE_THROWER"
+    ],
+    [
+      "TID_CHARACTER_SIDE_THROWER",
+      "TID",
+      30,
+      "Giant Thrower",
+      "TID_CHARACTER_SIDE_THROWER"
+    ],
+    [
+      "TID_CHARACTER_INFO_SIDE_THROWER",
+      "InfoTID",
+      30,
+      "Giant Thrower",
+      "TID_CHARACTER_SIDE_THROWER"
+    ],
+    [
+      "Goblin",
+      "Name",
+      31,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "124000028",
+      "GlobalID",
+      31,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "TID_GOBLIN",
+      "TID",
+      31,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOBLIN",
+      "InfoTID",
+      31,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "Golem",
+      "Name",
+      32,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "124000029",
+      "GlobalID",
+      32,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_GOLEM",
+      "TID",
+      32,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEM",
+      "InfoTID",
+      32,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "Headhunter",
+      "Name",
+      33,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "124000030",
+      "GlobalID",
+      33,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "TID_CHARACTER_HEADHUNTER",
+      "TID",
+      33,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "TID_CHARACTER_INFO_HEADHUNTER",
+      "InfoTID",
+      33,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "Healer",
+      "Name",
+      34,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "124000031",
+      "GlobalID",
+      34,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "TID_HEALER",
+      "TID",
+      34,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "TID_CHARACTER_INFO_HEALER",
+      "InfoTID",
+      34,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "Hog Rider",
+      "Name",
+      35,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "124000032",
+      "GlobalID",
+      35,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "TID_BOARRIDER",
+      "TID",
+      35,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "TID_CHARACTER_INFO_RIDER",
+      "InfoTID",
+      35,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "Hog Wizard",
+      "Name",
+      36,
+      "Hog Wizard",
+      "TID_CHARACTER_HOG_WIZARD"
+    ],
+    [
+      "124000033",
+      "GlobalID",
+      36,
+      "Hog Wizard",
+      "TID_CHARACTER_HOG_WIZARD"
+    ],
+    [
+      "TID_CHARACTER_HOG_WIZARD",
+      "TID",
+      36,
+      "Hog Wizard",
+      "TID_CHARACTER_HOG_WIZARD"
+    ],
+    [
+      "TID_CHARACTER_INFO_HOG_WIZARD",
+      "InfoTID",
+      36,
+      "Hog Wizard",
+      "TID_CHARACTER_HOG_WIZARD"
+    ],
+    [
+      "Ice Golem",
+      "Name",
+      37,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "124000034",
+      "GlobalID",
+      37,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "TID_ICEGOLEM",
+      "TID",
+      37,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_ICEGOLEM",
+      "InfoTID",
+      37,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "Ice Hound",
+      "Name",
+      38,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "124000035",
+      "GlobalID",
+      38,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "TID_ICE_HOUND",
+      "TID",
+      38,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "TID_ICE_HOUND_INFO",
+      "InfoTID",
+      38,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "Ice Minion",
+      "Name",
+      39,
+      "Ice Minion",
+      "TID_ICEMINION"
+    ],
+    [
+      "124000036",
+      "GlobalID",
+      39,
+      "Ice Minion",
+      "TID_ICEMINION"
+    ],
+    [
+      "TID_ICEMINION",
+      "TID",
+      39,
+      "Ice Minion",
+      "TID_ICEMINION"
+    ],
+    [
+      "TID_CHARACTER_INFO_ICEMINION",
+      "InfoTID",
+      39,
+      "Ice Minion",
+      "TID_ICEMINION"
+    ],
+    [
+      "Ice Wizard",
+      "Name",
+      40,
+      "Ice Wizard",
+      "TID_WIZARD2"
+    ],
+    [
+      "124000037",
+      "GlobalID",
+      40,
+      "Ice Wizard",
+      "TID_WIZARD2"
+    ],
+    [
+      "TID_WIZARD2",
+      "TID",
+      40,
+      "Ice Wizard",
+      "TID_WIZARD2"
+    ],
+    [
+      "TID_CHARACTER_INFO_WIZARD2",
+      "InfoTID",
+      40,
+      "Ice Wizard",
+      "TID_WIZARD2"
+    ],
+    [
+      "Inferno Dragon",
+      "Name",
+      41,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "124000038",
+      "GlobalID",
+      41,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFERNO_DRAGON",
+      "TID",
+      41,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFERNO_DRAGON_INFO",
+      "InfoTID",
+      41,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "KANE",
+      "Name",
+      42,
+      "KANE",
+      "TID_CHARACTER_APRIL25TBRM"
+    ],
+    [
+      "124000039",
+      "GlobalID",
+      42,
+      "KANE",
+      "TID_CHARACTER_APRIL25TBRM"
+    ],
+    [
+      "TID_CHARACTER_APRIL25TBRM",
+      "TID",
+      42,
+      "KANE",
+      "TID_CHARACTER_APRIL25TBRM"
+    ],
+    [
+      "TID_CHARACTER_INFO_APRIL25TBRM",
+      "InfoTID",
+      42,
+      "KANE",
+      "TID_CHARACTER_APRIL25TBRM"
+    ],
+    [
+      "Lava Hound",
+      "Name",
+      43,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "124000040",
+      "GlobalID",
+      43,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "TID_AD_SEEKER",
+      "TID",
+      43,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "TID_CHARACTER_INFO_AD_SEEKER_WITH_EXPLOSION",
+      "InfoTID",
+      43,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "Lavaloon",
+      "Name",
+      44,
+      "Lavaloon",
+      "TID_CHARACTER_LAVALOON"
+    ],
+    [
+      "124000041",
+      "GlobalID",
+      44,
+      "Lavaloon",
+      "TID_CHARACTER_LAVALOON"
+    ],
+    [
+      "TID_CHARACTER_LAVALOON",
+      "TID",
+      44,
+      "Lavaloon",
+      "TID_CHARACTER_LAVALOON"
+    ],
+    [
+      "TID_CHARACTER_INFO_LAVALOON",
+      "InfoTID",
+      44,
+      "Lavaloon",
+      "TID_CHARACTER_LAVALOON"
+    ],
+    [
+      "MECHA",
+      "Name",
+      45,
+      "MECHA",
+      "TID_MECHA"
+    ],
+    [
+      "124000042",
+      "GlobalID",
+      45,
+      "MECHA",
+      "TID_MECHA"
+    ],
+    [
+      "TID_MECHA",
+      "TID",
+      45,
+      "MECHA",
+      "TID_MECHA"
+    ],
+    [
+      "TID_CHARACTER_INFO_MECHA",
+      "InfoTID",
+      45,
+      "MECHA",
+      "TID_MECHA"
+    ],
+    [
+      "Mega COOKIE",
+      "Name",
+      46,
+      "Mega COOKIE",
+      "TID_CHARACTER_COOKIE_PEKKA"
+    ],
+    [
+      "124000043",
+      "GlobalID",
+      46,
+      "Mega COOKIE",
+      "TID_CHARACTER_COOKIE_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_COOKIE_PEKKA",
+      "TID",
+      46,
+      "Mega COOKIE",
+      "TID_CHARACTER_COOKIE_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_INFO_COOKIE_PEKKA",
+      "InfoTID",
+      46,
+      "Mega COOKIE",
+      "TID_CHARACTER_COOKIE_PEKKA"
+    ],
+    [
+      "Meteor Golem",
+      "Name",
+      47,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "124000044",
+      "GlobalID",
+      47,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "TID_METEOR_GOLEM",
+      "TID",
+      47,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "TID_METEOR_GOLEM_INFO",
+      "InfoTID",
+      47,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "Miner",
+      "Name",
+      48,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "124000045",
+      "GlobalID",
+      48,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "TID_MINER",
+      "TID",
+      48,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "TID_MINER_INFO",
+      "InfoTID",
+      48,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "Minion",
+      "Name",
+      49,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "124000046",
+      "GlobalID",
+      49,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "TID_GARGOYLE",
+      "TID",
+      49,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "TID_CHARACTER_INFO_MINION",
+      "InfoTID",
+      49,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "PEKKA",
+      "Name",
+      50,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "124000047",
+      "GlobalID",
+      50,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "TID_PEKKA",
+      "TID",
+      50,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_INFO_PEKKA",
+      "InfoTID",
+      50,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "Party Wizard",
+      "Name",
+      51,
+      "Party Wizard",
+      "TID_PARTY_WIZARD"
+    ],
+    [
+      "124000048",
+      "GlobalID",
+      51,
+      "Party Wizard",
+      "TID_PARTY_WIZARD"
+    ],
+    [
+      "TID_PARTY_WIZARD",
+      "TID",
+      51,
+      "Party Wizard",
+      "TID_PARTY_WIZARD"
+    ],
+    [
+      "TID_CHARACTER_INFO_PARTY_WIZARD",
+      "InfoTID",
+      51,
+      "Party Wizard",
+      "TID_PARTY_WIZARD"
+    ],
+    [
+      "Pumpkin Barbarian Armored",
+      "Name",
+      52,
+      "Pumpkin Barbarian Armored",
+      "TID_PUMPKIN_BARBARIAN"
+    ],
+    [
+      "124000049",
+      "GlobalID",
+      52,
+      "Pumpkin Barbarian Armored",
+      "TID_PUMPKIN_BARBARIAN"
+    ],
+    [
+      "TID_PUMPKIN_BARBARIAN",
+      "TID",
+      52,
+      "Pumpkin Barbarian Armored",
+      "TID_PUMPKIN_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_INFO_PUMPKIN_BARBARIAN",
+      "InfoTID",
+      52,
+      "Pumpkin Barbarian Armored",
+      "TID_PUMPKIN_BARBARIAN"
+    ],
+    [
+      "Ram Rider",
+      "Name",
+      53,
+      "Ram Rider",
+      "TID_CHARACTER_RAM_RIDER"
+    ],
+    [
+      "124000050",
+      "GlobalID",
+      53,
+      "Ram Rider",
+      "TID_CHARACTER_RAM_RIDER"
+    ],
+    [
+      "TID_CHARACTER_RAM_RIDER",
+      "TID",
+      53,
+      "Ram Rider",
+      "TID_CHARACTER_RAM_RIDER"
+    ],
+    [
+      "TID_CHARACTER_INFO_RAM_RIDER",
+      "InfoTID",
+      53,
+      "Ram Rider",
+      "TID_CHARACTER_RAM_RIDER"
+    ],
+    [
+      "Rocket Balloon",
+      "Name",
+      54,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "124000051",
+      "GlobalID",
+      54,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "TID_CHARACTER_HASTY_BALLOON",
+      "TID",
+      54,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "TID_CHARACTER_INFO_HASTY_BALLOON",
+      "InfoTID",
+      54,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Root Rider",
+      "Name",
+      55,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "124000052",
+      "GlobalID",
+      55,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "TID_CHARACTER_TREANT",
+      "TID",
+      55,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "TID_CHARACTER_INFO_TREANT",
+      "InfoTID",
+      55,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "Royal Ghost",
+      "Name",
+      56,
+      "Royal Ghost",
+      "TID_GHOST"
+    ],
+    [
+      "124000053",
+      "GlobalID",
+      56,
+      "Royal Ghost",
+      "TID_GHOST"
+    ],
+    [
+      "TID_GHOST",
+      "TID",
+      56,
+      "Royal Ghost",
+      "TID_GHOST"
+    ],
+    [
+      "TID_CHARACTER_INFO_GHOST",
+      "InfoTID",
+      56,
+      "Royal Ghost",
+      "TID_GHOST"
+    ],
+    [
+      "Ruin Witch",
+      "Name",
+      57,
+      "Ruin Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "124000054",
+      "GlobalID",
+      57,
+      "Ruin Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "TID_CHARACTER_RUIN_WITCH",
+      "TID",
+      57,
+      "Ruin Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "TID_CHARACTER_RUIN_WITCH_INFO",
+      "InfoTID",
+      57,
+      "Ruin Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "Skeleton Barrel",
+      "Name",
+      58,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "124000055",
+      "GlobalID",
+      58,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "TID_CHARACTER_SKELETON_BARREL",
+      "TID",
+      58,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "TID_CHARACTER_INFO_SKELETON_BARREL",
+      "InfoTID",
+      58,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "Snake Barrel",
+      "Name",
+      59,
+      "Snake Barrel",
+      "TID_CHARACTER_SNAKE_BARREL"
+    ],
+    [
+      "124000056",
+      "GlobalID",
+      59,
+      "Snake Barrel",
+      "TID_CHARACTER_SNAKE_BARREL"
+    ],
+    [
+      "TID_CHARACTER_SNAKE_BARREL",
+      "TID",
+      59,
+      "Snake Barrel",
+      "TID_CHARACTER_SNAKE_BARREL"
+    ],
+    [
+      "TID_CHARACTER_INFO_SNAKE_BARREL",
+      "InfoTID",
+      59,
+      "Snake Barrel",
+      "TID_CHARACTER_SNAKE_BARREL"
+    ],
+    [
+      "Sneaky Goblin",
+      "Name",
+      60,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "124000057",
+      "GlobalID",
+      60,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "TID_CHARACTER_ELITE_GOBLIN",
+      "TID",
+      60,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_GOBLIN",
+      "InfoTID",
+      60,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "Super Archer",
+      "Name",
+      61,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "124000058",
+      "GlobalID",
+      61,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "TID_CHARACTER_MAGIC_ARCHER",
+      "TID",
+      61,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "TID_CHARACTER_INFO_MAGIC_ARCHER",
+      "InfoTID",
+      61,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "Super Barbarian",
+      "Name",
+      62,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "124000059",
+      "GlobalID",
+      62,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_ELITE_BARBARIAN",
+      "TID",
+      62,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_BARBARIAN",
+      "InfoTID",
+      62,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "Super Bowler",
+      "Name",
+      63,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "124000060",
+      "GlobalID",
+      63,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "TID_SUPER_BOWLER",
+      "TID",
+      63,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "TID_SUPER_BOWLER_INFO",
+      "InfoTID",
+      63,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "Super Dragon",
+      "Name",
+      64,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "124000061",
+      "GlobalID",
+      64,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "TID_SUPER_DRAGON",
+      "TID",
+      64,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "TID_SUPER_DRAGON_INFO",
+      "InfoTID",
+      64,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Super Giant",
+      "Name",
+      65,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "124000062",
+      "GlobalID",
+      65,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "TID_CHARACTER_ELITE_GIANT",
+      "TID",
+      65,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_GIANT",
+      "InfoTID",
+      65,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Super Hog Rider",
+      "Name",
+      66,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "124000063",
+      "GlobalID",
+      66,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "TID_CHARACTER_SUPER_HOG_RIDER",
+      "TID",
+      66,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "TID_CHARACTER_SUPER_HOG_RIDER_INFO",
+      "InfoTID",
+      66,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "Super Miner",
+      "Name",
+      67,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "124000064",
+      "GlobalID",
+      67,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "TID_SUPER_MINER",
+      "TID",
+      67,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "TID_SUPER_MINER_INFO",
+      "InfoTID",
+      67,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Minion",
+      "Name",
+      68,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "124000065",
+      "GlobalID",
+      68,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "TID_SUPER_MINION",
+      "TID",
+      68,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_MINION",
+      "InfoTID",
+      68,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "Super Valkyrie",
+      "Name",
+      69,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "124000066",
+      "GlobalID",
+      69,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "TID_CHARACTER_SUPER_VALKYRIE",
+      "TID",
+      69,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "TID_CHARACTER_SUPER_VALKYRIE_INFO",
+      "InfoTID",
+      69,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "Super Wall Breaker",
+      "Name",
+      70,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "124000067",
+      "GlobalID",
+      70,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "TID_CHARACTER_ELITE_WALLBREAKER",
+      "TID",
+      70,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_WALLBREAKER",
+      "InfoTID",
+      70,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "Super Witch",
+      "Name",
+      71,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "124000068",
+      "GlobalID",
+      71,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "TID_CHARACTER_SUPER_WITCH",
+      "TID",
+      71,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "TID_CHARACTER_SUPER_WITCH_INFO",
+      "InfoTID",
+      71,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "Super Wizard",
+      "Name",
+      72,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "124000069",
+      "GlobalID",
+      72,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "TID_SUPER_WIZARD",
+      "TID",
+      72,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "TID_SUPER_WIZARD_INFO",
+      "InfoTID",
+      72,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Super Yeti",
+      "Name",
+      73,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "124000070",
+      "GlobalID",
+      73,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "TID_CHARACTER_SUPER_YETI",
+      "TID",
+      73,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_YETI",
+      "InfoTID",
+      73,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "Tax Collector",
+      "Name",
+      74,
+      "Tax Collector",
+      "TID_TAX_COLLECTOR"
+    ],
+    [
+      "124000071",
+      "GlobalID",
+      74,
+      "Tax Collector",
+      "TID_TAX_COLLECTOR"
+    ],
+    [
+      "TID_TAX_COLLECTOR",
+      "TID",
+      74,
+      "Tax Collector",
+      "TID_TAX_COLLECTOR"
+    ],
+    [
+      "TID_CHARACTER_INFO_TAX_COLLECTOR",
+      "InfoTID",
+      74,
+      "Tax Collector",
+      "TID_TAX_COLLECTOR"
+    ],
+    [
+      "Thrower",
+      "Name",
+      75,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "124000072",
+      "GlobalID",
+      75,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "TID_CHARACTER_THROWER",
+      "TID",
+      75,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "TID_CHARACTER_INFO_THROWER",
+      "InfoTID",
+      75,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "Totem Thrower",
+      "Name",
+      76,
+      "Totem Thrower",
+      "TID_CHARACTER_TOTEM_THROWER"
+    ],
+    [
+      "124000073",
+      "GlobalID",
+      76,
+      "Totem Thrower",
+      "TID_CHARACTER_TOTEM_THROWER"
+    ],
+    [
+      "TID_CHARACTER_TOTEM_THROWER",
+      "TID",
+      76,
+      "Totem Thrower",
+      "TID_CHARACTER_TOTEM_THROWER"
+    ],
+    [
+      "TID_CHARACTER_INFO_TOTEM_THROWER",
+      "InfoTID",
+      76,
+      "Totem Thrower",
+      "TID_CHARACTER_TOTEM_THROWER"
+    ],
+    [
+      "UndeadWrestler",
+      "Name",
+      77,
+      "UndeadWrestler",
+      "TID_CHARACTER_UNDEAD_WRESTLER"
+    ],
+    [
+      "124000074",
+      "GlobalID",
+      77,
+      "UndeadWrestler",
+      "TID_CHARACTER_UNDEAD_WRESTLER"
+    ],
+    [
+      "TID_CHARACTER_UNDEAD_WRESTLER",
+      "TID",
+      77,
+      "UndeadWrestler",
+      "TID_CHARACTER_UNDEAD_WRESTLER"
+    ],
+    [
+      "TID_CHARACTER_INFO_UNDEAD_WRESTLER",
+      "InfoTID",
+      77,
+      "UndeadWrestler",
+      "TID_CHARACTER_UNDEAD_WRESTLER"
+    ],
+    [
+      "Valkyrie",
+      "Name",
+      78,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "124000075",
+      "GlobalID",
+      78,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "TID_WARRIORGIRL",
+      "TID",
+      78,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "TID_CHARACTER_INFO_VALKYRIE",
+      "InfoTID",
+      78,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "Wall Breaker",
+      "Name",
+      79,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "124000076",
+      "GlobalID",
+      79,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "TID_WALL_BREAKER",
+      "TID",
+      79,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "TID_CHARACTER_INFO_WALLBREAKER",
+      "InfoTID",
+      79,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "Witch",
+      "Name",
+      80,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "124000077",
+      "GlobalID",
+      80,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "TID_WARLOCK",
+      "TID",
+      80,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "TID_CHARACTER_INFO_WARLOCK",
+      "InfoTID",
+      80,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "Witch Golem",
+      "Name",
+      81,
+      "Witch Golem",
+      "TID_CHARACTER_GRAVE_GOLEM"
+    ],
+    [
+      "124000078",
+      "GlobalID",
+      81,
+      "Witch Golem",
+      "TID_CHARACTER_GRAVE_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_GRAVE_GOLEM",
+      "TID",
+      81,
+      "Witch Golem",
+      "TID_CHARACTER_GRAVE_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GRAVE_GOLEM",
+      "InfoTID",
+      81,
+      "Witch Golem",
+      "TID_CHARACTER_GRAVE_GOLEM"
+    ],
+    [
+      "Wizard",
+      "Name",
+      82,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "124000079",
+      "GlobalID",
+      82,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "TID_WIZARD",
+      "TID",
+      82,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "TID_CHARACTER_INFO_WIZARD",
+      "InfoTID",
+      82,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "YEETer",
+      "Name",
+      83,
+      "YEETer",
+      "TID_CHARACTER_APRIL25RRBL"
+    ],
+    [
+      "124000080",
+      "GlobalID",
+      83,
+      "YEETer",
+      "TID_CHARACTER_APRIL25RRBL"
+    ],
+    [
+      "TID_CHARACTER_APRIL25RRBL",
+      "TID",
+      83,
+      "YEETer",
+      "TID_CHARACTER_APRIL25RRBL"
+    ],
+    [
+      "TID_CHARACTER_INFO_APRIL25RRBL",
+      "InfoTID",
+      83,
+      "YEETer",
+      "TID_CHARACTER_APRIL25RRBL"
+    ],
+    [
+      "Yeti",
+      "Name",
+      84,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "124000081",
+      "GlobalID",
+      84,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "TID_CHARACTER_YETI",
+      "TID",
+      84,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "TID_CHARACTER_INFO_YETI",
+      "InfoTID",
+      84,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "AngrySpell",
+      "Name",
+      85,
+      "AngrySpell",
+      "TID_ANGRY_SPELL_ANGER"
+    ],
+    [
+      "124000082",
+      "GlobalID",
+      85,
+      "AngrySpell",
+      "TID_ANGRY_SPELL_ANGER"
+    ],
+    [
+      "TID_ANGRY_SPELL_ANGER",
+      "TID",
+      85,
+      "AngrySpell",
+      "TID_ANGRY_SPELL_ANGER"
+    ],
+    [
+      "TID_ANGRY_SPELL_ANGER_INFO",
+      "InfoTID",
+      85,
+      "AngrySpell",
+      "TID_ANGRY_SPELL_ANGER"
+    ],
+    [
+      "BagOfFrostmites",
+      "Name",
+      86,
+      "BagOfFrostmites",
+      "TID_SPELL_BAG_OF_FROSTMITES"
+    ],
+    [
+      "124000083",
+      "GlobalID",
+      86,
+      "BagOfFrostmites",
+      "TID_SPELL_BAG_OF_FROSTMITES"
+    ],
+    [
+      "TID_SPELL_BAG_OF_FROSTMITES",
+      "TID",
+      86,
+      "BagOfFrostmites",
+      "TID_SPELL_BAG_OF_FROSTMITES"
+    ],
+    [
+      "TID_SPELL_BAG_OF_FROSTMITES_INFO",
+      "InfoTID",
+      86,
+      "BagOfFrostmites",
+      "TID_SPELL_BAG_OF_FROSTMITES"
+    ],
+    [
+      "Bat Spell",
+      "Name",
+      87,
+      "Bat Spell",
+      "TID_SPELL_BATS"
+    ],
+    [
+      "124000084",
+      "GlobalID",
+      87,
+      "Bat Spell",
+      "TID_SPELL_BATS"
+    ],
+    [
+      "TID_SPELL_BATS",
+      "TID",
+      87,
+      "Bat Spell",
+      "TID_SPELL_BATS"
+    ],
+    [
+      "TID_SPELL_BATS_INFO",
+      "InfoTID",
+      87,
+      "Bat Spell",
+      "TID_SPELL_BATS"
+    ],
+    [
+      "Birthday2017",
+      "Name",
+      88,
+      "Birthday2017",
+      "TID_BIRTHDAY_SPELL"
+    ],
+    [
+      "124000085",
+      "GlobalID",
+      88,
+      "Birthday2017",
+      "TID_BIRTHDAY_SPELL"
+    ],
+    [
+      "TID_BIRTHDAY_SPELL",
+      "TID",
+      88,
+      "Birthday2017",
+      "TID_BIRTHDAY_SPELL"
+    ],
+    [
+      "TID_BIRTHDAY_SPELL_INFO",
+      "InfoTID",
+      88,
+      "Birthday2017",
+      "TID_BIRTHDAY_SPELL"
+    ],
+    [
+      "Clone",
+      "Name",
+      89,
+      "Clone",
+      "TID_DUPLICATE_SPELL"
+    ],
+    [
+      "124000086",
+      "GlobalID",
+      89,
+      "Clone",
+      "TID_DUPLICATE_SPELL"
+    ],
+    [
+      "TID_DUPLICATE_SPELL",
+      "TID",
+      89,
+      "Clone",
+      "TID_DUPLICATE_SPELL"
+    ],
+    [
+      "TID_DUPLICATE_SPELL_INFO",
+      "InfoTID",
+      89,
+      "Clone",
+      "TID_DUPLICATE_SPELL"
+    ],
+    [
+      "Earthquake",
+      "Name",
+      90,
+      "Earthquake",
+      "TID_EARTHQUAKE"
+    ],
+    [
+      "124000087",
+      "GlobalID",
+      90,
+      "Earthquake",
+      "TID_EARTHQUAKE"
+    ],
+    [
+      "TID_EARTHQUAKE",
+      "TID",
+      90,
+      "Earthquake",
+      "TID_EARTHQUAKE"
+    ],
+    [
+      "TID_EARTHQUAKE_INFO",
+      "InfoTID",
+      90,
+      "Earthquake",
+      "TID_EARTHQUAKE"
+    ],
+    [
+      "Freeze",
+      "Name",
+      91,
+      "Freeze",
+      "TID_FREEZE_SPELL"
+    ],
+    [
+      "124000088",
+      "GlobalID",
+      91,
+      "Freeze",
+      "TID_FREEZE_SPELL"
+    ],
+    [
+      "TID_FREEZE_SPELL",
+      "TID",
+      91,
+      "Freeze",
+      "TID_FREEZE_SPELL"
+    ],
+    [
+      "TID_FREEZE_SPELL_INFO",
+      "InfoTID",
+      91,
+      "Freeze",
+      "TID_FREEZE_SPELL"
+    ],
+    [
+      "Haste",
+      "Name",
+      92,
+      "Haste",
+      "TID_SPEEDUP"
+    ],
+    [
+      "124000089",
+      "GlobalID",
+      92,
+      "Haste",
+      "TID_SPEEDUP"
+    ],
+    [
+      "TID_SPEEDUP",
+      "TID",
+      92,
+      "Haste",
+      "TID_SPEEDUP"
+    ],
+    [
+      "TID_SPEEDUP_INFO",
+      "InfoTID",
+      92,
+      "Haste",
+      "TID_SPEEDUP"
+    ],
+    [
+      "Healing",
+      "Name",
+      93,
+      "Healing",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "124000090",
+      "GlobalID",
+      93,
+      "Healing",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "TID_HEALING_WAVE",
+      "TID",
+      93,
+      "Healing",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "TID_HEALING_WAVE_INFO",
+      "InfoTID",
+      93,
+      "Healing",
+      "TID_HEALING_WAVE"
+    ],
+    [
+      "Ice Block",
+      "Name",
+      94,
+      "Ice Block",
+      "TID_ICE_BLOCK_SPELL"
+    ],
+    [
+      "124000091",
+      "GlobalID",
+      94,
+      "Ice Block",
+      "TID_ICE_BLOCK_SPELL"
+    ],
+    [
+      "TID_ICE_BLOCK_SPELL",
+      "TID",
+      94,
+      "Ice Block",
+      "TID_ICE_BLOCK_SPELL"
+    ],
+    [
+      "TID_ICE_BLOCK_SPELL_INFO",
+      "InfoTID",
+      94,
+      "Ice Block",
+      "TID_ICE_BLOCK_SPELL"
+    ],
+    [
+      "Invisibility",
+      "Name",
+      95,
+      "Invisibility",
+      "TID_INVISIBILITY_SPELL"
+    ],
+    [
+      "124000092",
+      "GlobalID",
+      95,
+      "Invisibility",
+      "TID_INVISIBILITY_SPELL"
+    ],
+    [
+      "TID_INVISIBILITY_SPELL",
+      "TID",
+      95,
+      "Invisibility",
+      "TID_INVISIBILITY_SPELL"
+    ],
+    [
+      "TID_INVISIBILITY_SPELL_INFO",
+      "InfoTID",
+      95,
+      "Invisibility",
+      "TID_INVISIBILITY_SPELL"
+    ],
+    [
+      "Jump",
+      "Name",
+      96,
+      "Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "124000093",
+      "GlobalID",
+      96,
+      "Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "TID_JUMP_SPELL",
+      "TID",
+      96,
+      "Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "TID_JUMP_SPELL_INFO",
+      "InfoTID",
+      96,
+      "Jump",
+      "TID_JUMP_SPELL"
+    ],
+    [
+      "Lightning",
+      "Name",
+      97,
+      "Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "124000094",
+      "GlobalID",
+      97,
+      "Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "TID_LIGHTNING_STORM",
+      "TID",
+      97,
+      "Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "TID_LIGHTNING_STORM_INFO",
+      "InfoTID",
+      97,
+      "Lightning",
+      "TID_LIGHTNING_STORM"
+    ],
+    [
+      "Overgrowth",
+      "Name",
+      98,
+      "Overgrowth",
+      "TID_SPELL_OVERGROWTH"
+    ],
+    [
+      "124000095",
+      "GlobalID",
+      98,
+      "Overgrowth",
+      "TID_SPELL_OVERGROWTH"
+    ],
+    [
+      "TID_SPELL_OVERGROWTH",
+      "TID",
+      98,
+      "Overgrowth",
+      "TID_SPELL_OVERGROWTH"
+    ],
+    [
+      "TID_SPELL_OVERGROWTH_INFO",
+      "InfoTID",
+      98,
+      "Overgrowth",
+      "TID_SPELL_OVERGROWTH"
+    ],
+    [
+      "Poison",
+      "Name",
+      99,
+      "Poison",
+      "TID_POISON_CLOUD"
+    ],
+    [
+      "124000096",
+      "GlobalID",
+      99,
+      "Poison",
+      "TID_POISON_CLOUD"
+    ],
+    [
+      "TID_POISON_CLOUD",
+      "TID",
+      99,
+      "Poison",
+      "TID_POISON_CLOUD"
+    ],
+    [
+      "TID_POISON_CLOUD_INFO",
+      "InfoTID",
+      99,
+      "Poison",
+      "TID_POISON_CLOUD"
+    ],
+    [
+      "Rage",
+      "Name",
+      100,
+      "Rage",
+      "TID_HASTE"
+    ],
+    [
+      "124000097",
+      "GlobalID",
+      100,
+      "Rage",
+      "TID_HASTE"
+    ],
+    [
+      "TID_HASTE",
+      "TID",
+      100,
+      "Rage",
+      "TID_HASTE"
+    ],
+    [
+      "TID_HASTE_INFO",
+      "InfoTID",
+      100,
+      "Rage",
+      "TID_HASTE"
+    ],
+    [
+      "Revive",
+      "Name",
+      101,
+      "Revive",
+      "TID_SPELL_REVIVE"
+    ],
+    [
+      "124000098",
+      "GlobalID",
+      101,
+      "Revive",
+      "TID_SPELL_REVIVE"
+    ],
+    [
+      "TID_SPELL_REVIVE",
+      "TID",
+      101,
+      "Revive",
+      "TID_SPELL_REVIVE"
+    ],
+    [
+      "TID_SPELL_REVIVE_INFO",
+      "InfoTID",
+      101,
+      "Revive",
+      "TID_SPELL_REVIVE"
+    ],
+    [
+      "Skeleton Spell",
+      "Name",
+      102,
+      "Skeleton Spell",
+      "TID_CREATE_SKELETONS_SPELL"
+    ],
+    [
+      "124000099",
+      "GlobalID",
+      102,
+      "Skeleton Spell",
+      "TID_CREATE_SKELETONS_SPELL"
+    ],
+    [
+      "TID_CREATE_SKELETONS_SPELL",
+      "TID",
+      102,
+      "Skeleton Spell",
+      "TID_CREATE_SKELETONS_SPELL"
+    ],
+    [
+      "TID_CREATE_SKELETONS_SPELL_INFO",
+      "InfoTID",
+      102,
+      "Skeleton Spell",
+      "TID_CREATE_SKELETONS_SPELL"
+    ],
+    [
+      "Totem Spell",
+      "Name",
+      103,
+      "Totem Spell",
+      "TID_TOTEM_SPELL"
+    ],
+    [
+      "124000100",
+      "GlobalID",
+      103,
+      "Totem Spell",
+      "TID_TOTEM_SPELL"
+    ],
+    [
+      "TID_TOTEM_SPELL",
+      "TID",
+      103,
+      "Totem Spell",
+      "TID_TOTEM_SPELL"
+    ],
+    [
+      "TID_TOTEM_SPELL_INFO",
+      "InfoTID",
+      103,
+      "Totem Spell",
+      "TID_TOTEM_SPELL"
+    ],
+    [
+      "Yellow Card",
+      "Name",
+      104,
+      "Yellow Card",
+      "TID_SPELL_YELLOW_CARD"
+    ],
+    [
+      "124000101",
+      "GlobalID",
+      104,
+      "Yellow Card",
+      "TID_SPELL_YELLOW_CARD"
+    ],
+    [
+      "TID_SPELL_YELLOW_CARD",
+      "TID",
+      104,
+      "Yellow Card",
+      "TID_SPELL_YELLOW_CARD"
+    ],
+    [
+      "TID_SPELL_YELLOW_CARD_INFO",
+      "InfoTID",
+      104,
+      "Yellow Card",
+      "TID_SPELL_YELLOW_CARD"
+    ],
+    [
+      "Santas Surprise",
+      "Name",
+      105,
+      "Santas Surprise",
+      "TID_XMAS_SPELL"
+    ],
+    [
+      "124000102",
+      "GlobalID",
+      105,
+      "Santas Surprise",
+      "TID_XMAS_SPELL"
+    ],
+    [
+      "TID_XMAS_SPELL",
+      "TID",
+      105,
+      "Santas Surprise",
+      "TID_XMAS_SPELL"
+    ],
+    [
+      "TID_XMAS_SPELL_INFO",
+      "InfoTID",
+      105,
+      "Santas Surprise",
+      "TID_XMAS_SPELL"
+    ],
+    [
+      "Baby Dragon Squad",
+      "Name",
+      106,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ],
+    [
+      "124000103",
+      "GlobalID",
+      106,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ],
+    [
+      "TID_BABY_DRAGON_SQUAD",
+      "TID",
+      106,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_BABY_DRAGON_SQUAD",
+      "InfoTID",
+      106,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ],
+    [
+      "Balloon Squad",
+      "Name",
+      107,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "124000104",
+      "GlobalID",
+      107,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "TID_BALLOON_SQUAD",
+      "TID",
+      107,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_BALLOON_SQUAD",
+      "InfoTID",
+      107,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "Barcher Squad",
+      "Name",
+      108,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "124000105",
+      "GlobalID",
+      108,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "TID_BARCHER_SQUAD",
+      "TID",
+      108,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_BARCHER_SQUAD",
+      "InfoTID",
+      108,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "Dragon Squad",
+      "Name",
+      109,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "124000106",
+      "GlobalID",
+      109,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "TID_DRAGON_SQUAD",
+      "TID",
+      109,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_DRAGON_SQUAD",
+      "InfoTID",
+      109,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "Giant Wizard Squad",
+      "Name",
+      110,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "124000107",
+      "GlobalID",
+      110,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "TID_GIANT_WIZARD_SQUAD",
+      "TID",
+      110,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_GIANT_WIZARD_SQUAD",
+      "InfoTID",
+      110,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "Golemwitch Squad",
+      "Name",
+      111,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "124000108",
+      "GlobalID",
+      111,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "TID_GOLEMWITCH_SQUAD",
+      "TID",
+      111,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEMWITCH_SQUAD",
+      "InfoTID",
+      111,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "Healer Squad",
+      "Name",
+      112,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "124000109",
+      "GlobalID",
+      112,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "TID_HEALER_SQUAD",
+      "TID",
+      112,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_HEALER_SQUAD",
+      "InfoTID",
+      112,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "Hog Rider Squad",
+      "Name",
+      113,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "124000110",
+      "GlobalID",
+      113,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "TID_HOG_RIDER_SQUAD",
+      "TID",
+      113,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_HOG_RIDER_SQUAD",
+      "InfoTID",
+      113,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "Miner Squad",
+      "Name",
+      114,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "124000111",
+      "GlobalID",
+      114,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "TID_MINER_SQUAD",
+      "TID",
+      114,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_MINER_SQUAD",
+      "InfoTID",
+      114,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "Minion Squad",
+      "Name",
+      115,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "124000112",
+      "GlobalID",
+      115,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "TID_MINION_SQUAD",
+      "TID",
+      115,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_MINION_SQUAD",
+      "InfoTID",
+      115,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "PEKKA Etitan Squad",
+      "Name",
+      116,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "124000113",
+      "GlobalID",
+      116,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "TID_PEKKA_ETITAN_SQUAD",
+      "TID",
+      116,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_PEKKA_ETITAN_SQUAD",
+      "InfoTID",
+      116,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "Wall Breaker Squad",
+      "Name",
+      117,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "124000114",
+      "GlobalID",
+      117,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "TID_WALL_BREAKER_SQUAD",
+      "TID",
+      117,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "TID_CHARACTER_INFO_WALL_BREAKER_SQUAD",
+      "InfoTID",
+      117,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "Tribal Tag Team",
+      "Name",
+      118,
+      "Tribal Tag Team",
+      "TID_CHARACTER_TRIBAL_TAG_TEAM"
+    ],
+    [
+      "124000115",
+      "GlobalID",
+      118,
+      "Tribal Tag Team",
+      "TID_CHARACTER_TRIBAL_TAG_TEAM"
+    ],
+    [
+      "TID_CHARACTER_TRIBAL_TAG_TEAM",
+      "TID",
+      118,
+      "Tribal Tag Team",
+      "TID_CHARACTER_TRIBAL_TAG_TEAM"
+    ],
+    [
+      "TID_CHARACTER_TRIBAL_TAG_TEAM_INFO",
+      "InfoTID",
+      118,
+      "Tribal Tag Team",
+      "TID_CHARACTER_TRIBAL_TAG_TEAM"
+    ],
+    [
+      "Christmas Yeti",
+      "Name",
+      119,
+      "Christmas Yeti",
+      "TID_CHARACTER_CHRISTMAS_YETI"
+    ],
+    [
+      "124000116",
+      "GlobalID",
+      119,
+      "Christmas Yeti",
+      "TID_CHARACTER_CHRISTMAS_YETI"
+    ],
+    [
+      "TID_CHARACTER_CHRISTMAS_YETI",
+      "TID",
+      119,
+      "Christmas Yeti",
+      "TID_CHARACTER_CHRISTMAS_YETI"
+    ],
+    [
+      "TID_CHARACTER_INFO_CHRISTMAS_YETI",
+      "InfoTID",
+      119,
+      "Christmas Yeti",
+      "TID_CHARACTER_CHRISTMAS_YETI"
+    ],
+    [
+      "FireGoat",
+      "Name",
+      120,
+      "FireGoat",
+      "TID_CHARACTER_FIRE_GOAT"
+    ],
+    [
+      "124000117",
+      "GlobalID",
+      120,
+      "FireGoat",
+      "TID_CHARACTER_FIRE_GOAT"
+    ],
+    [
+      "TID_CHARACTER_FIRE_GOAT",
+      "TID",
+      120,
+      "FireGoat",
+      "TID_CHARACTER_FIRE_GOAT"
+    ],
+    [
+      "TID_CHARACTER_INFO_FIRE_GOAT",
+      "InfoTID",
+      120,
+      "FireGoat",
+      "TID_CHARACTER_FIRE_GOAT"
+    ]
+  ]
+}

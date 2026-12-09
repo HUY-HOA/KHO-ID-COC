@@ -1,0 +1,98 @@
+{
+  "table": "logic/battle_modifiers",
+  "source_file": "logic/battle_modifiers.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 12,
+  "entries": [
+    [
+      "Hard Mode",
+      "Name",
+      3,
+      "Hard Mode",
+      "TID_CHALLENGE_TITLE_HARD_MODE"
+    ],
+    [
+      "TID_CHALLENGE_TITLE_HARD_MODE",
+      "TID",
+      3,
+      "Hard Mode",
+      "TID_CHALLENGE_TITLE_HARD_MODE"
+    ],
+    [
+      "Any Building",
+      "BuildingClass",
+      3,
+      "Hard Mode",
+      "TID_CHALLENGE_TITLE_HARD_MODE"
+    ],
+    [
+      "Minus One",
+      "Name",
+      7,
+      "Minus One",
+      "TID_MODE_TITLE_MINUS_ONE"
+    ],
+    [
+      "TID_MODE_TITLE_MINUS_ONE",
+      "TID",
+      7,
+      "Minus One",
+      "TID_MODE_TITLE_MINUS_ONE"
+    ],
+    [
+      "Any Building",
+      "BuildingClass",
+      7,
+      "Minus One",
+      "TID_MODE_TITLE_MINUS_ONE"
+    ],
+    [
+      "Minus Two",
+      "Name",
+      11,
+      "Minus Two",
+      "TID_MODE_TITLE_MINUS_TWO"
+    ],
+    [
+      "TID_MODE_TITLE_MINUS_TWO",
+      "TID",
+      11,
+      "Minus Two",
+      "TID_MODE_TITLE_MINUS_TWO"
+    ],
+    [
+      "Any Building",
+      "BuildingClass",
+      11,
+      "Minus Two",
+      "TID_MODE_TITLE_MINUS_TWO"
+    ],
+    [
+      "Minus Three",
+      "Name",
+      15,
+      "Minus Three",
+      "TID_MODE_TITLE_MINUS_THREE"
+    ],
+    [
+      "TID_MODE_TITLE_MINUS_THREE",
+      "TID",
+      15,
+      "Minus Three",
+      "TID_MODE_TITLE_MINUS_THREE"
+    ],
+    [
+      "Any Building",
+      "BuildingClass",
+      15,
+      "Minus Three",
+      "TID_MODE_TITLE_MINUS_THREE"
+    ]
+  ]
+}

@@ -1,0 +1,669 @@
+{
+  "source_file": "csv/deeplinks.csv",
+  "table": "csv/deeplinks",
+  "source_headers": [
+    "Name",
+    "ParameterType",
+    "ParameterName",
+    "Description",
+    "Public"
+  ],
+  "headers": [
+    "Name",
+    "ParameterType",
+    "ParameterName",
+    "Description",
+    "Public"
+  ],
+  "source_types_row": [
+    "String",
+    "String",
+    "String",
+    "String",
+    "boolean"
+  ],
+  "row_count": 80,
+  "rows_excluded_3d": 0,
+  "rows": [
+    {
+      "_row_index": 3,
+      "Name": "OpenShop",
+      "ParameterType": "int",
+      "ParameterName": "village",
+      "Description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 4,
+      "Name": "OpenShopBillingPackage",
+      "ParameterType": "BillingPackage",
+      "ParameterName": "package",
+      "Description": "Open the shop and show the billing package",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 5,
+      "Name": "OpenShopOfferBundle",
+      "ParameterType": "Bundle",
+      "ParameterName": "bundle",
+      "Description": "Open the shop and show bundle",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 6,
+      "Name": "OpenShopBuilding",
+      "ParameterType": "Building",
+      "ParameterName": "building",
+      "Description": "Open the shop and show the building",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 7,
+      "Name": "OpenShopTrap",
+      "ParameterType": "Trap",
+      "ParameterName": "trap",
+      "Description": "Open the shop and show the trap",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 8,
+      "Name": "OpenTraining",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open the training screen",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 9,
+      "Name": "OpenTrainingTroop",
+      "ParameterType": "Troop",
+      "ParameterName": "troop",
+      "Description": "Open the training screen and show the troop",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 10,
+      "Name": "OpenTrainingSpell",
+      "ParameterType": "Spell",
+      "ParameterName": "spell",
+      "Description": "Open the training screen and show the spell",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 11,
+      "Name": "OpenWeb",
+      "ParameterType": "String",
+      "ParameterName": "url",
+      "Description": "Open default browser and go to address",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 12,
+      "Name": "Share",
+      "ParameterType": "String",
+      "ParameterName": "url",
+      "Description": "Open native share dialogue with message",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 13,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "message",
+      "Description": "",
+      "Public": ""
+    },
+    {
+      "_row_index": 14,
+      "Name": "OpenPlayerProfile",
+      "ParameterType": "String",
+      "ParameterName": "tag",
+      "Description": "Open player profile",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 15,
+      "Name": "OpenClanProfile",
+      "ParameterType": "String",
+      "ParameterName": "tag",
+      "Description": "Open a clans profile",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 16,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "group",
+      "Description": "Optional global chat group id sent with JoinAllianceMessage",
+      "Public": ""
+    },
+    {
+      "_row_index": 17,
+      "Name": "OpenEvents",
+      "ParameterType": "int",
+      "ParameterName": "eventId",
+      "Description": "Open event calendar and highlight event",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 18,
+      "Name": "SelectGameObject",
+      "ParameterType": "GameObject",
+      "ParameterName": "name",
+      "Description": "Select first game object with name",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 19,
+      "Name": "OpenHelpshift",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Helpshift. article and section parameters are deprecated.",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 20,
+      "Name": "OpenClanSearch",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open the clan search screen.",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 21,
+      "Name": "OpenCreateClan",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open the create clan screen.",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 22,
+      "Name": "OpenClanGames",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open clan games UI if available",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 23,
+      "Name": "OpenSCID",
+      "ParameterType": "String",
+      "ParameterName": "p",
+      "Description": "Open SCID UI. Optional p = player guid.",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 24,
+      "Name": "Purchase",
+      "ParameterType": "Offer",
+      "ParameterName": "offer",
+      "Description": "Initiate offer purchase",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 25,
+      "Name": "OpenMyClan",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open ”My Clan” page",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 26,
+      "Name": "OpenClanChat",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open clan chat",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 27,
+      "Name": "OpenSettings",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open settings",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 28,
+      "Name": "OpenMoreSettings",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open ”More Settings”",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 29,
+      "Name": "OpenLayoutEditor",
+      "ParameterType": "int",
+      "ParameterName": "village",
+      "Description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 30,
+      "Name": "ChallengeAttack",
+      "ParameterType": "String",
+      "ParameterName": "map",
+      "Description": "Attack challenge npc map",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 31,
+      "Name": "",
+      "ParameterType": "int",
+      "ParameterName": "challengeEventId",
+      "Description": "",
+      "Public": ""
+    },
+    {
+      "_row_index": 32,
+      "Name": "",
+      "ParameterType": "int",
+      "ParameterName": "sourceEventId",
+      "Description": "",
+      "Public": ""
+    },
+    {
+      "_row_index": 33,
+      "Name": "",
+      "ParameterType": "int",
+      "ParameterName": "challengeIndex",
+      "Description": "",
+      "Public": ""
+    },
+    {
+      "_row_index": 34,
+      "Name": "OpenNews",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open News",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 35,
+      "Name": "OpenLayout",
+      "ParameterType": "String",
+      "ParameterName": "id",
+      "Description": "Description",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 36,
+      "Name": "OpenSeasonChallenges",
+      "ParameterType": "boolean",
+      "ParameterName": "passactivation",
+      "Description": "Open season challenges UI if available",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 37,
+      "Name": "OpenShopOffer",
+      "ParameterType": "Offer",
+      "ParameterName": "offer",
+      "Description": "Open the shop and show offer page",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 38,
+      "Name": "OpenTrader",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Trader",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 39,
+      "Name": "SupportCreator",
+      "ParameterType": "String",
+      "ParameterName": "id",
+      "Description": "Creator id",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 40,
+      "Name": "ShowSuperTroop",
+      "ParameterType": "String",
+      "ParameterName": "troop",
+      "Description": "Troop to focus on",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 41,
+      "Name": "StartEsportWar",
+      "ParameterType": "String",
+      "ParameterName": "opponents",
+      "Description": "Opponent clan to challenge",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 42,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "players",
+      "Description": "comma separated array of own clan players to take part in the war",
+      "Public": ""
+    },
+    {
+      "_row_index": 43,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "signature",
+      "Description": "validation signature from API",
+      "Public": ""
+    },
+    {
+      "_row_index": 44,
+      "Name": "TournamentHub",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 45,
+      "Name": "OpenWar",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open War",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 46,
+      "Name": "CopyArmy",
+      "ParameterType": "String",
+      "ParameterName": "army",
+      "Description": "ArmyShareUtil encoded army composition",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 47,
+      "Name": "OpenCapital",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "",
+      "Public": ""
+    },
+    {
+      "_row_index": 48,
+      "Name": "Voucher",
+      "ParameterType": "String",
+      "ParameterName": "code",
+      "Description": "Claim SpellFactory voucher",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 49,
+      "Name": "OpenProgressTrack",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open progrees track event UI if available",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 50,
+      "Name": "OpenDailyLogin",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Daily Login Calendar UI",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 51,
+      "Name": "OpenStreakEvent",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Streak Event UI if available",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 52,
+      "Name": "OpenPurchaseGoldPass",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open the purchase pass screen",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 53,
+      "Name": "OpenChallengeCampaignScreen",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open challenge campaign event screen if such event is ongoing",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 54,
+      "Name": "OpenWebview",
+      "ParameterType": "String",
+      "ParameterName": "url",
+      "Description": "Open a URL in a webview",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 55,
+      "Name": "Appstore",
+      "ParameterType": "String",
+      "ParameterName": "ios_id",
+      "Description": "Open App Store or Play Store page in a popup",
+      "Public": ""
+    },
+    {
+      "_row_index": 56,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "android_id",
+      "Description": "",
+      "Public": ""
+    },
+    {
+      "_row_index": 57,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "referrer",
+      "Description": "",
+      "Public": ""
+    },
+    {
+      "_row_index": 58,
+      "Name": "OpenTreasureHunt",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Attack Screen and treasure hunt info UI",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 59,
+      "Name": "OpenAttackScreen",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Opens Attack Screen (map screen)",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 60,
+      "Name": "OpenClanProgressEvent",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Clan Progress Event Screen",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 61,
+      "Name": "OpenScidSSOWeb",
+      "ParameterType": "String",
+      "ParameterName": "url",
+      "Description": "Open url via SCID SSO link",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 62,
+      "Name": "QuietVoucher",
+      "ParameterType": "String",
+      "ParameterName": "code",
+      "Description": "Claim SpellFactory voucher without UI prompt",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 63,
+      "Name": "OpenFullscreenWebview",
+      "ParameterType": "String",
+      "ParameterName": "url",
+      "Description": "Open a URL in a fullscreen webview without any game UI around it",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 64,
+      "Name": "PlayMovie",
+      "ParameterType": "String",
+      "ParameterName": "url",
+      "Description": "Play a movie file from web URL or bundled file if local is true",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 65,
+      "Name": "",
+      "ParameterType": "boolean",
+      "ParameterName": "local",
+      "Description": "If true, url is treated as a local file path instead of a web URL",
+      "Public": ""
+    },
+    {
+      "_row_index": 66,
+      "Name": "Home",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Navigate to home village and close textboxes",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 67,
+      "Name": "OpenCookbook",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Cookbook tab in the training screen",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 68,
+      "Name": "OpenWebEvent",
+      "ParameterType": "int",
+      "ParameterName": "eventId",
+      "Description": "Open event in a fullscreen webview",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 69,
+      "Name": "OpenHeroHall",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Hero Hall screen",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 70,
+      "Name": "OpenLaboratory",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Laboratory screen",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 71,
+      "Name": "OpenPetHouse",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Pet House screen",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 72,
+      "Name": "OpenBlacksmith",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Blacksmith screen",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 73,
+      "Name": "OpenGlobalChat",
+      "ParameterType": "String",
+      "ParameterName": "chatId",
+      "Description": "Open global chat",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 74,
+      "Name": "ReportSocial",
+      "ParameterType": "String",
+      "ParameterName": "tag",
+      "Description": "Report player",
+      "Public": "FALSE"
+    },
+    {
+      "_row_index": 75,
+      "Name": "OpenCollection",
+      "ParameterType": "",
+      "ParameterName": "",
+      "Description": "Open Collection event screen if a Collection Season event is active",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 76,
+      "Name": "Takeover",
+      "ParameterType": "String",
+      "ParameterName": "account",
+      "Description": "Dev-only: take over the given account on this device",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 77,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "env",
+      "Description": "Env the link was minted for; client refuses if it doesn't match its own env",
+      "Public": ""
+    },
+    {
+      "_row_index": 78,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "name",
+      "Description": "Optional target-player display name; shown in the confirmation dialog",
+      "Public": ""
+    },
+    {
+      "_row_index": 79,
+      "Name": "AddFriend",
+      "ParameterType": "String",
+      "ParameterName": "tag",
+      "Description": "Open the social add friend popup",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 80,
+      "Name": "zendesk",
+      "ParameterType": "String",
+      "ParameterName": "conversationId",
+      "Description": "Open Zendesk Messaging. Optional conversationId.",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 81,
+      "Name": "OpenReplay",
+      "ParameterType": "String",
+      "ParameterName": "id",
+      "Description": "Watch a battle replay shared to Social group chat: <replay shard>-<64-bit replay id>",
+      "Public": "TRUE"
+    },
+    {
+      "_row_index": 82,
+      "Name": "",
+      "ParameterType": "String",
+      "ParameterName": "version",
+      "Description": "Replay version <major>.<minor>.<content>; the client refuses a replay whose version is missing or does not match",
+      "Public": ""
+    }
+  ]
+}

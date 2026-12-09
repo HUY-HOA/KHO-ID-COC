@@ -1,0 +1,84 @@
+{
+  "category": "buildings",
+  "table": "logic/building_variants",
+  "source_file": "logic/building_variants.csv",
+  "record_count": 6,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Wizard Town Hall",
+      "text_id": "TID_BUILDING_VARIANT_WIZARD_TH",
+      "identifier_fields": {
+        "Name": "Wizard Town Hall",
+        "TID": "TID_BUILDING_VARIANT_WIZARD_TH",
+        "InfoTID": "TID_BUILDING_VARIANT_WIZARD_TH_INFO",
+        "Building": "Town Hall",
+        "MinBuildingLevel": "18",
+        "MaxBuildingLevel": "18",
+        "IconSWF": "sc/buildings.sc",
+        "IconExportName": "town_hall_lvl19_wizard",
+        "RequiredCharacter": "Wizard",
+        "RequiredCharacterLevel": "15",
+        "SwapEffect": "ps_th19_wizard_switch"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Archer Town Hall",
+      "text_id": "TID_BUILDING_VARIANT_ARCHER_TH",
+      "identifier_fields": {
+        "Name": "Archer Town Hall",
+        "TID": "TID_BUILDING_VARIANT_ARCHER_TH",
+        "InfoTID": "TID_BUILDING_VARIANT_ARCHER_TH_INFO",
+        "Building": "Town Hall",
+        "MinBuildingLevel": "18",
+        "MaxBuildingLevel": "18",
+        "IconSWF": "sc/buildings.sc",
+        "IconExportName": "town_hall_lvl19_archer",
+        "RequiredCharacter": "Archer",
+        "RequiredCharacterLevel": "15",
+        "SwapEffect": "ps_th19_archer_switch"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "Barbarian Town Hall",
+      "text_id": "TID_BUILDING_VARIANT_BARBARIAN_TH",
+      "identifier_fields": {
+        "Name": "Barbarian Town Hall",
+        "TID": "TID_BUILDING_VARIANT_BARBARIAN_TH",
+        "InfoTID": "TID_BUILDING_VARIANT_BARBARIAN_TH_INFO",
+        "Building": "Town Hall",
+        "MinBuildingLevel": "18",
+        "MaxBuildingLevel": "18",
+        "IconSWF": "sc/buildings.sc",
+        "IconExportName": "town_hall_lvl19_barbarian",
+        "SwapEffect": "ps_th19_barbarian_switch"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "category": "heroes",
+  "table": "logic/hero_flags",
+  "source_file": "logic/hero_flags.csv",
+  "record_count": 1,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "EmptyHeroFlag",
+      "text_id": "TID_HERO_FLAG",
+      "identifier_fields": {
+        "Name": "EmptyHeroFlag",
+        "TID": "TID_HERO_FLAG",
+        "InfoTID": "TID_HERO_FLAG_INFO",
+        "ExportName": "empty_rally_point",
+        "ExportNameConstruction": "generic_construction_state1",
+        "ExportNameBase": "empty_rally_point_base",
+        "HeroSwappedEffect": "Hero Health Full"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "source_file": "csv/chat_rules.csv",
+  "table": "csv/chat_rules",
+  "source_headers": [
+    "Name",
+    "Version",
+    "Rules"
+  ],
+  "headers": [
+    "Name",
+    "Version",
+    "Rules"
+  ],
+  "source_types_row": [
+    "String",
+    "int",
+    "String"
+  ],
+  "row_count": 7,
+  "rows_excluded_3d": 0,
+  "rows": [
+    {
+      "_row_index": 3,
+      "Name": "GlobalChatRules",
+      "Version": "1",
+      "Rules": "TID_CHAT_RULES_RESPECT"
+    },
+    {
+      "_row_index": 4,
+      "Name": "",
+      "Version": "",
+      "Rules": "TID_CHAT_RULES_PRIVATE"
+    },
+    {
+      "_row_index": 5,
+      "Name": "",
+      "Version": "",
+      "Rules": "TID_CHAT_RULES_MUTE"
+    },
+    {
+      "_row_index": 6,
+      "Name": "",
+      "Version": "",
+      "Rules": "TID_CHAT_RULES_REPORT"
+    },
+    {
+      "_row_index": 7,
+      "Name": "ClanChatRules",
+      "Version": "1",
+      "Rules": "TID_CHAT_RULES_RESPECT"
+    },
+    {
+      "_row_index": 8,
+      "Name": "",
+      "Version": "",
+      "Rules": "TID_CHAT_RULES_PRIVATE"
+    },
+    {
+      "_row_index": 9,
+      "Name": "",
+      "Version": "",
+      "Rules": "TID_CHAT_RULES_REPORT"
+    }
+  ]
+}

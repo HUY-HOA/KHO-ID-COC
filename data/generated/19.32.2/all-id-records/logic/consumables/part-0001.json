@@ -1,0 +1,192 @@
+{
+  "category": "other_game_data",
+  "table": "logic/consumables",
+  "source_file": "logic/consumables.csv",
+  "record_count": 13,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Builder Bite",
+      "text_id": "TID_CONSUMABLE_BOOST_BUILDER",
+      "identifier_fields": {
+        "Name": "Builder Bite",
+        "TID": "TID_CONSUMABLE_BOOST_BUILDER",
+        "InfoTID": "TID_CONSUMABLE_BOOST_BUILDER_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_BOOST_BUILDER_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_builder_boost"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "Lab Licorice",
+      "text_id": "TID_CONSUMABLE_BOOST_LAB",
+      "identifier_fields": {
+        "Name": "Lab Licorice",
+        "TID": "TID_CONSUMABLE_BOOST_LAB",
+        "InfoTID": "TID_CONSUMABLE_BOOST_LAB_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_BOOST_LAB_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_lab_boost"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Hero Honey",
+      "text_id": "TID_CONSUMABLE_BOOST_HERO",
+      "identifier_fields": {
+        "Name": "Hero Honey",
+        "TID": "TID_CONSUMABLE_BOOST_HERO",
+        "InfoTID": "TID_CONSUMABLE_BOOST_HERO_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_BOOST_HERO_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_hero_boost"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "Power Pancakes",
+      "text_id": "TID_CONSUMABLE_BOOST_ARMY",
+      "identifier_fields": {
+        "Name": "Power Pancakes",
+        "TID": "TID_CONSUMABLE_BOOST_ARMY",
+        "InfoTID": "TID_CONSUMABLE_BOOST_ARMY_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_BOOST_ARMY_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_army_boost"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "Training Treat",
+      "text_id": "TID_CONSUMABLE_INSTANT_TRAINING",
+      "identifier_fields": {
+        "Name": "Training Treat",
+        "TID": "TID_CONSUMABLE_INSTANT_TRAINING",
+        "InfoTID": "TID_CONSUMABLE_INSTANT_TRAINING_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_INSTANT_TRAINING_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_training_boost"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "Clan Castle Cake",
+      "text_id": "TID_CONSUMABLE_CC_REFILL",
+      "identifier_fields": {
+        "Name": "Clan Castle Cake",
+        "TID": "TID_CONSUMABLE_CC_REFILL",
+        "InfoTID": "TID_CONSUMABLE_CC_REFILL_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_CC_REFILL_WARN",
+        "UseTID": "TID_STORAGE_ITEM_USE_CC_REFILL",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_free_cc_refill"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "Challenge Ticket",
+      "text_id": "TID_CONSUMABLE_CHALLENGE_TICKET",
+      "identifier_fields": {
+        "Name": "Challenge Ticket",
+        "TID": "TID_CONSUMABLE_CHALLENGE_TICKET",
+        "InfoTID": "TID_CONSUMABLE_CHALLENGE_TICKET_INFO",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_ticket_wwe"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "Multiplayer Elite Muffins",
+      "text_id": "TID_CONSUMABLE_BOOST_LOOT_ELITE",
+      "identifier_fields": {
+        "Name": "Multiplayer Elite Muffins",
+        "TID": "TID_CONSUMABLE_BOOST_LOOT_ELITE",
+        "InfoTID": "TID_CONSUMABLE_BOOST_LOOT_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_BOOST_LOOT_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_hv_loot_bonus_large"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "Loot Lollipop",
+      "text_id": "TID_CONSUMABLE_BOOST_DEFENSE_LOOT",
+      "identifier_fields": {
+        "Name": "Loot Lollipop",
+        "TID": "TID_CONSUMABLE_BOOST_DEFENSE_LOOT",
+        "InfoTID": "TID_CONSUMABLE_BOOST_DEFENSE_LOOT_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_BOOST_DEFENSE_LOOT_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_loot_cart_bonus"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "Clan Castle Crumbs",
+      "text_id": "TID_CONSUMABLE_CC_CRUMBS",
+      "identifier_fields": {
+        "Name": "Clan Castle Crumbs",
+        "TID": "TID_CONSUMABLE_CC_CRUMBS",
+        "InfoTID": "TID_CONSUMABLE_CC_CRUMBS_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_CC_CRUMBS_WARN",
+        "UseTID": "TID_STORAGE_ITEM_USE_CC_CRUMBS",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_free_cc_refill_small"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "Multiplayer Pro Muffins",
+      "text_id": "TID_CONSUMABLE_BOOST_LOOT_PRO",
+      "identifier_fields": {
+        "Name": "Multiplayer Pro Muffins",
+        "TID": "TID_CONSUMABLE_BOOST_LOOT_PRO",
+        "InfoTID": "TID_CONSUMABLE_BOOST_LOOT_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_BOOST_LOOT_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_hv_loot_bonus_medium"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "Multiplayer Signature Muffins",
+      "text_id": "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE",
+      "identifier_fields": {
+        "Name": "Multiplayer Signature Muffins",
+        "TID": "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE",
+        "InfoTID": "TID_CONSUMABLE_BOOST_LOOT_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_BOOST_LOOT_WARN",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_hv_loot_bonus_small"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "Star Snicker",
+      "text_id": "TID_CONSUMABLE_HV_STAR_BONUS",
+      "identifier_fields": {
+        "Name": "Star Snicker",
+        "TID": "TID_CONSUMABLE_HV_STAR_BONUS",
+        "InfoTID": "TID_CONSUMABLE_HV_STAR_BONUS_INFO",
+        "WarnBoosterTID": "TID_CONSUMABLE_HV_STAR_BONUS_WARN",
+        "UseTID": "TID_STORAGE_ITEM_USE_HV_STAR_BONUS",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "consumable_hv_star_bonus"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3027 @@
+{
+  "category": "skins_and_equipment",
+  "table": "csv/skin_projectile_vis",
+  "source_file": "csv/skin_projectile_vis.csv",
+  "record_count": 237,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "AmazonQueen_shield_rogue",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "AmazonQueen_shield_rogue",
+        "ExportName": "shield_projectile_rogue",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "AmazonQueen_shield_winter",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "AmazonQueen_shield_winter",
+        "ExportName": "shield_projectile_winter",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "ArcherQueenChamp arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenChamp arrow",
+        "ExportName": "hero_cny_multi_arrow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "ArcherQueenChamp arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenChamp arrow rage",
+        "ExportName": "hero_cny_multi_arrow_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "ArcherQueenChess arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenChess arrow rage",
+        "ExportName": "hero_archerqueen_arrow_chess_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "ArcherQueenChess_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenChess_arrow",
+        "ExportName": "hero_archerqueen_arrow_chess",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "ArcherQueenClashiversary arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenClashiversary arrow rage",
+        "ExportName": "hero_archerqueen_arrow_clashiversary_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "ArcherQueenClashiversary_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenClashiversary_arrow",
+        "ExportName": "hero_archerqueen_arrow_clashiversary",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "ArcherQueenCNY arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenCNY arrow",
+        "ExportName": "hero_cny_multi_arrow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "ArcherQueenCNY arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenCNY arrow rage",
+        "ExportName": "hero_cny_multi_arrow_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "ArcherQueenDark arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenDark arrow",
+        "ExportName": "hero_archerqueen_stake_dark",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "ArcherQueenDark arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenDark arrow rage",
+        "ExportName": "hero_archerqueen_stake_dark_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "ArcherQueenDarkAges arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenDarkAges arrow rage",
+        "ExportName": "hero_archerqueen_arrow_darkages_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "ArcherQueenDarkAges_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenDarkAges_arrow",
+        "ExportName": "hero_archerqueen_arrow_darkages",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "ArcherQueenGhost arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenGhost arrow rage",
+        "ExportName": "hero_archerqueen_arrow_ghost_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "ArcherQueenGhost_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenGhost_arrow",
+        "ExportName": "hero_archerqueen_arrow_ghost",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "ArcherQueenGingerbread arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenGingerbread arrow rage",
+        "ExportName": "hero_archerqueen_arrow_gingerbread_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "ArcherQueenGingerbread_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenGingerbread_arrow",
+        "ExportName": "hero_archerqueen_arrow_gingerbread",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "ArcherQueenGoblin arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenGoblin arrow rage",
+        "ExportName": "hero_archerqueen_arrow_goblin_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "ArcherQueenGoblin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenGoblin_arrow",
+        "ExportName": "hero_archerqueen_arrow_goblin",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "ArcherQueenJolly arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenJolly arrow rage",
+        "ExportName": "hero_archerqueen_arrow_jolly_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "ArcherQueenJolly_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenJolly_arrow",
+        "ExportName": "hero_archerqueen_arrow_jolly",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "ArcherQueenLeague arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenLeague arrow rage",
+        "ExportName": "hero_archerqueen_arrow_league_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "ArcherQueenLeague_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenLeague_arrow",
+        "ExportName": "hero_archerqueen_arrow_league",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "ArcherQueenLNY24 arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenLNY24 arrow rage",
+        "ExportName": "hero_archerqueen_arrow_lny24_rage",
+        "ParticleEmitter": "hero_water_arrow_trail1",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "ArcherQueenLNY24_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenLNY24_arrow",
+        "ExportName": "hero_archerqueen_arrow_lny24",
+        "ParticleEmitter": "hero_water_arrow_trail1",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "ArcherQueenLunar arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenLunar arrow rage",
+        "ExportName": "hero_archerqueen_arrow_lunar_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "ArcherQueenLunar_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenLunar_arrow",
+        "ExportName": "hero_archerqueen_arrow_lunar",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "ArcherQueenMiner arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenMiner arrow",
+        "ExportName": "hero_archerqueen_bomb_miner",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "ArcherQueenMiner arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenMiner arrow rage",
+        "ExportName": "hero_archerqueen_bomb_miner_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "ArcherQueenOTN arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenOTN arrow rage",
+        "ExportName": "hero_archerqueen_arrow_otn_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "ArcherQueenOTN_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenOTN_arrow",
+        "ExportName": "hero_archerqueen_arrow_otn",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "ArcherQueenPainter arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenPainter arrow rage",
+        "ExportName": "hero_archerqueen_arrow_painter_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "ArcherQueenPainter_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenPainter_arrow",
+        "ExportName": "hero_archerqueen_arrow_painter",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "ArcherQueenParty_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenParty_arrow",
+        "ExportName": "hero_archerqueen_vinyl_party",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "ArcherQueenParty_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenParty_arrow_rage",
+        "ExportName": "hero_archerqueen_vinyl_party_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "ArcherQueenPixel arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenPixel arrow rage",
+        "ExportName": "hero_archerqueen_arrow_pixel_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "ArcherQueenPixel_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenPixel_arrow",
+        "ExportName": "hero_archerqueen_arrow_pixel",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "ArcherQueenSummer arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenSummer arrow rage",
+        "ExportName": "hero_archerqueen_arrow_summer_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "ArcherQueenSummer_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenSummer_arrow",
+        "ExportName": "hero_archerqueen_arrow_summer",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "ArcherQueenTH15 arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenTH15 arrow rage",
+        "ExportName": "hero_archerqueen_arrow_th15_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "ArcherQueenTH15_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenTH15_arrow",
+        "ExportName": "hero_archerqueen_arrow_th15",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "ArcherQueenValentines arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenValentines arrow rage",
+        "ExportName": "hero_archerqueen_arrow_valentines_rage",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "ArcherQueenValentines_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenValentines_arrow",
+        "ExportName": "hero_archerqueen_arrow_valentines",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "flying_fortress_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "flying_fortress_projectile",
+        "ExportName": "projectile_bomb",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "RoyalChampionChampion shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionChampion shield",
+        "ExportName": "shield_projectile_champion",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "RoyalChampionChampion spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionChampion spear",
+        "ExportName": "hero_warriorprincess_javelin_champion",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "RoyalChampionClashiversary shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionClashiversary shield",
+        "ExportName": "shield_projectile_clashiversary",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "RoyalChampionClashiversary spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionClashiversary spear",
+        "ExportName": "hero_warriorprincess_javelin_clashiversary",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "RoyalChampionDark shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionDark shield",
+        "ExportName": "shield_projectile_dark",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": "RoyalChampionDark spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionDark spear",
+        "ExportName": "hero_warriorprincess_javelin_dark",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": "RoyalChampionDarkAges shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionDarkAges shield",
+        "ExportName": "shield_projectile_darkages",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": "RoyalChampionDarkAges spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionDarkAges spear",
+        "ExportName": "hero_warriorprincess_javelin_darkages",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "RoyalChampionGhost shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionGhost shield",
+        "ExportName": "shield_projectile_ghost",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": "RoyalChampionGhost spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionGhost spear",
+        "ExportName": "hero_warriorprincess_javelin_ghost",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": "RoyalChampionGingerbread shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionGingerbread shield",
+        "ExportName": "shield_projectile_gingerbread",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": "RoyalChampionGingerbread spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionGingerbread spear",
+        "ExportName": "hero_warriorprincess_javelin_gingerbread",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": "RoyalChampionGladiator shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionGladiator shield",
+        "ExportName": "shield_projectile_gladiator",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": "RoyalChampionGladiator spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionGladiator spear",
+        "ExportName": "hero_warriorprincess_javelin_gladiator",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": "RoyalChampionGoblin shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionGoblin shield",
+        "ExportName": "shield_projectile_goblin",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": "RoyalChampionGoblin spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionGoblin spear",
+        "ExportName": "hero_warriorprincess_javelin_goblin",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "RoyalChampionJolly shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionJolly shield",
+        "ExportName": "shield_projectile_jolly",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": "RoyalChampionJolly spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionJolly spear",
+        "ExportName": "hero_warriorprincess_javelin_jolly",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": "RoyalChampionJungle shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionJungle shield",
+        "ExportName": "shield_projectile_jungle",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": "RoyalChampionJungle spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionJungle spear",
+        "ExportName": "hero_warriorprincess_javelin_jungle",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": "RoyalChampionLNY24 shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionLNY24 shield",
+        "ExportName": "shield_projectile_lny24",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": "RoyalChampionLNY24 spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionLNY24 spear",
+        "ExportName": "hero_warriorprincess_javelin_lny24",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": "RoyalChampionLunar shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionLunar shield",
+        "ExportName": "shield_projectile_lunar",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": "RoyalChampionLunar spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionLunar spear",
+        "ExportName": "hero_warriorprincess_javelin_lunar",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": "RoyalChampionPainter shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionPainter shield",
+        "ExportName": "shield_projectile_painter",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": "RoyalChampionPainter spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionPainter spear",
+        "ExportName": "hero_warriorprincess_javelin_painter",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": "RoyalChampionParty shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionParty shield",
+        "ExportName": "shield_projectile_party",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": "RoyalChampionParty spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionParty spear",
+        "ExportName": "hero_warriorprincess_javelin_party",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": "RoyalChampionPirate shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionPirate shield",
+        "ExportName": "shield_projectile_pirate",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": "RoyalChampionPirate spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionPirate spear",
+        "ExportName": "hero_warriorprincess_javelin_pirate",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": "RoyalChampionPixel shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionPixel shield",
+        "ExportName": "shield_projectile_pixel",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": "RoyalChampionPixel spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionPixel spear",
+        "ExportName": "hero_warriorprincess_javelin_pixel",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": "RoyalChampionPrimal shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionPrimal shield",
+        "ExportName": "shield_projectile_primal",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": "RoyalChampionPrimal spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionPrimal spear",
+        "ExportName": "hero_warriorprincess_javelin_primal",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": "RoyalChampionRogue spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionRogue spear",
+        "ExportName": "hero_warriorprincess_javelin_rogue",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": "RoyalChampionSummer shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionSummer shield",
+        "ExportName": "shield_projectile_summer",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": "RoyalChampionSummer spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionSummer spear",
+        "ExportName": "hero_warriorprincess_javelin_summer",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": "RoyalChampionTh15 shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionTh15 shield",
+        "ExportName": "shield_projectile_th15",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": "RoyalChampionTH15 spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionTH15 spear",
+        "ExportName": "hero_warriorprincess_javelin_th15",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": "RoyalChampionWinter spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionWinter spear",
+        "ExportName": "hero_warriorprincess_javelin_winter",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": "GrandWardenLNY24_magic",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "GrandWardenLNY24_magic",
+        "ExportName": "gw_lny24_attack",
+        "ParticleEmitter": "hero_water_arrow_trail1",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": "ArcherQueenWinter24 arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenWinter24 arrow rage",
+        "ExportName": "hero_archerqueen_arrow_winter_rage",
+        "ParticleEmitter": "hero_winter_aq_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": "ArcherQueenWinter24_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenWinter24_arrow",
+        "ExportName": "hero_archerqueen_arrow_winter",
+        "ParticleEmitter": "hero_winter_aq_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": "ArcherQueenSpace_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenSpace_arrow_rage",
+        "ExportName": "hero_archerqueen_arrow_space_rage",
+        "ParticleEmitter": "hero_space_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": "ArcherQueenSpace_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenSpace_arrow",
+        "ExportName": "hero_archerqueen_arrow_space",
+        "ParticleEmitter": "hero_space_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": "RoyalChampionSpace shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionSpace shield",
+        "ExportName": "shield_projectile_space",
+        "ParticleEmitter": "shield_trail_glow_space",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": "RoyalChampionSpace spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionSpace spear",
+        "ExportName": "hero_warriorprincess_javelin_space",
+        "ParticleEmitter": "javelin_trail_glow_space",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": "ArcherQueenEgypt_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenEgypt_arrow_rage",
+        "ExportName": "hero_archerqueen_arrow_egypt_rage",
+        "ParticleEmitter": "arrow_trail_aq_egypt",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": "ArcherQueenEgypt_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenEgypt_arrow",
+        "ExportName": "hero_archerqueen_arrow_egypt",
+        "ParticleEmitter": "arrow_trail_aq_egypt",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": "RoyalChampionEgypt shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionEgypt shield",
+        "ExportName": "shield_projectile_egypt",
+        "ParticleEmitter": "shield_trail_glow_space",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": "RoyalChampionEgypt spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionEgypt spear",
+        "ExportName": "hero_warriorprincess_javelin_egypt",
+        "ParticleEmitter": "unicorn_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": "ArcherQueen football arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen football arrow",
+        "ExportName": "football_projectile_aq",
+        "ParticleEmitter": "football_skin_ball_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": "ArcherQueen football arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen football arrow rage",
+        "ExportName": "football_projectile_aq",
+        "ParticleEmitter": "football_skin_ball_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_football",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_football",
+        "ExportName": "football_projectile_rc",
+        "ParticleEmitter": "football_skin_ball_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": "ArcherQueen wildwest arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen wildwest arrow",
+        "ExportName": "gun_bullet_aq",
+        "ParticleEmitter": "aq_wildwest_bullet_Trail",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": "RoyalChampionwildwest spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionwildwest spear",
+        "ExportName": "rc_wildwest_projectile",
+        "ParticleEmitter": "unicorn_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": "RoyalChampionwildwest shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionwildwest shield",
+        "ExportName": "rc_wildwest_shield",
+        "ParticleEmitter": "Spark Trail B",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": "ArcherQueenClashGames_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenClashGames_arrow",
+        "ExportName": "hero_archerqueen_arrow_clash_games_rage",
+        "ParticleEmitter": "arrow_trail_aq_clash_games",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": "ArcherQueenClashGames_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenClashGames_arrow_rage",
+        "ExportName": "hero_archerqueen_arrow_clash_games",
+        "ParticleEmitter": "arrow_trail_aq_clash_games",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": "Battlecopter_steampunk_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Battlecopter_steampunk_projectile",
+        "ExportName": "battle_copter_projectile",
+        "ParticleEmitter": "BC_steampunk_projectile_Trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": "Battlecopter_steampunk_bomb",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Battlecopter_steampunk_bomb",
+        "ExportName": "projectile_battle_copter_bomb",
+        "ParticleEmitter": "BC_steampunk_projectile_Trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_ttrpg_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_ttrpg_arrow_rage",
+        "ExportName": "aq_ttrpg_arrow_rage",
+        "ParticleEmitter": "aq_ttrpg_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_ttrpg_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_ttrpg_arrow",
+        "ExportName": "aq_ttrpg_arrow",
+        "ParticleEmitter": "aq_ttrpg_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_ttrpg_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_ttrpg_shield",
+        "ExportName": "rc_ttrpg_shield",
+        "ParticleEmitter": "rc_shield_trail_ttrpg",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_ttrpg_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_ttrpg_spear",
+        "ExportName": "rc_ttrpg_projectile",
+        "ParticleEmitter": "unicorn_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_anime_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_anime_arrow",
+        "ExportName": "aq_anime_arrow",
+        "ParticleEmitter": "aq_anime_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_anime_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_anime_arrow_rage",
+        "ExportName": "aq_anime_arrow_rage",
+        "ParticleEmitter": "aq_ttrpg_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_anime_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_anime_shield",
+        "ExportName": "rc_anime_shield",
+        "ParticleEmitter": "aq_anime_arrow_trail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_anime_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_anime_spear",
+        "ExportName": "rc_anime_projectile",
+        "ParticleEmitter": "unicorn_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": "ArcherQueen Clashoween24 arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen Clashoween24 arrow rage",
+        "ExportName": "hero_archerqueen_arrow_ghost_rage",
+        "ParticleEmitter": "aq_clashoween24_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": "ArcherQueen Clashoween24 arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen Clashoween24 arrow",
+        "ExportName": "aq_clashoween24_arrow",
+        "ParticleEmitter": "aq_clashoween24_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_judgement_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_judgement_arrow",
+        "ExportName": "aq_judgement_arrow",
+        "ParticleEmitter": "aq_judgement_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_judgement_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_judgement_arrow_rage",
+        "ExportName": "aq_judgement_arrow_rage",
+        "ParticleEmitter": "aq_judgement_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": "Battlecopter_pirate_bomb",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Battlecopter_pirate_bomb",
+        "ExportName": "bc_pirate_projectile_battle_copter_bomb",
+        "ParticleEmitter": "BC_pirate_projectile_Trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": "Battlecopter_pirate_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Battlecopter_pirate_projectile",
+        "ExportName": "bc_pirate_battle_copter_projectile",
+        "ParticleEmitter": "BC_pirate_projectile_Trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": "ArcherQueen Toy arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen Toy arrow",
+        "ExportName": "aq_toy_arrow",
+        "ParticleEmitter": "aq_toy_bullet_Trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": "ArcherQueen Toy arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen Toy arrow rage",
+        "ExportName": "aq_toy_arrow_rage",
+        "ParticleEmitter": "aq_toy_bullet_Trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": "Minion Prince projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Minion Prince projectile",
+        "ExportName": "monolith_projectile_loaded",
+        "ParticleEmitter": "minionprince_trail_purple",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": "ArcherQueenFire_Arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenFire_Arrow",
+        "ExportName": "vfx_chr_aqfire_Projectile",
+        "ParticleEmitter": "e_aq_fireskin_ArrowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_iceSkin_Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_iceSkin_Spear",
+        "ExportName": "vfx_rc_iceSkin_Javelin",
+        "ParticleEmitter": "e_rc_iceSkin_SpearGlowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_iceSkin_Shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_iceSkin_Shield",
+        "ExportName": "vfx_rc_iceSkin_Shield",
+        "ParticleEmitter": "e_rc_iceSkin_ShieldAuraTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": "ArcherQueen LNY2025 arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen LNY2025 arrow",
+        "ExportName": "aq_LNY2025_projectile_01",
+        "ParticleEmitter": "aq_LNY2025_arrow_trail_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": "ArcherQueen LNY2025 arrow rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen LNY2025 arrow rage",
+        "ExportName": "aq_LNY2025_projectile_01",
+        "ParticleEmitter": "aq_LNY2025_arrow_trail_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": "MinionPrince lny2025 projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince lny2025 projectile",
+        "ExportName": "minion_LNY2025_attack",
+        "ParticleEmitter": "minion_LNY2025_attack_smoke_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": "RoyalChampion LNY2025 shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion LNY2025 shield",
+        "ExportName": "rc_LNY2025_projectile_02",
+        "ParticleEmitter": "rc_LNY2025_arrow_trail_01",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": "RoyalChampion LNY2025 spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion LNY2025 spear",
+        "ExportName": "rc_LNY2025_projectile_01",
+        "ParticleEmitter": "rc_LNY2025_arrow_trail_02",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": "skin_MP_lny2025_AttackProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "skin_MP_lny2025_AttackProjectile",
+        "ExportName": "minion_LNY2025_attack",
+        "ParticleEmitter": "minion_LNY2025_attack_smoke_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": "skin_MP_lny2025_projectile_DarkOrb",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "skin_MP_lny2025_projectile_DarkOrb",
+        "ExportName": "minion_LNY2025_Crystal",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_action_heroes_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_action_heroes_arrow",
+        "ExportName": "aq_action_heroes_arrow",
+        "ParticleEmitter": "aq_action_heroes_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_action_heroes_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_action_heroes_arrow_rage",
+        "ExportName": "aq_action_heroes_arrow_rage",
+        "ParticleEmitter": "aq_action_heroes_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": "MinionPrince_MilitarySkin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince_MilitarySkin_Projectile",
+        "ExportName": "vfx_mp_MilitarySkin_Projectile",
+        "ParticleEmitter": "e_mp_MilitarySkin_AttackTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_militaryskin_Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_militaryskin_Spear",
+        "ExportName": "vfx_chr_rc_militaryskin_Spear",
+        "ParticleEmitter": "e_rc_militaryskin_SpearGlowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE",
+        "SpawnEffect": "ps_rc_militaryskin_attack"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_militaryskin_Shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_militaryskin_Shield",
+        "ExportName": "vfx_chr_rc_militaryskin_shield",
+        "ParticleEmitter": "e_rc_militaryskin_ShieldAuraTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": "ps_aq_militaryskin_arrow_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_militaryskin_arrow_rage",
+        "ExportName": "vfx_aq_militaryskin_Arrow",
+        "ParticleEmitter": "e_aq_militaryskin_ArrowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": "ps_aq_militaryskin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_militaryskin_arrow",
+        "ExportName": "vfx_aq_militaryskin_Arrow",
+        "ParticleEmitter": "e_aq_militaryskin_ArrowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE",
+        "SpawnEffect": "ps_aq_militaryskin_Attack"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": "ArcherQueenApril25_Arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenApril25_Arrow",
+        "ExportName": "vfx_aq_april25skin_Projectile",
+        "ParticleEmitter": "e_aq_april25skin_ProjectileTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_april25Skin_Shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_april25Skin_Shield",
+        "ExportName": "vfx_rc_april25Skin_Shield",
+        "ParticleEmitter": "e_rc_april25Skin_ShieldTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_april25Skin_Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_april25Skin_Spear",
+        "ExportName": "vfx_rc_april25Skin_Spear",
+        "ParticleEmitter": "e_rc_april25Skin_SpearTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": "MinionPrince_April25Skin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince_April25Skin_Projectile",
+        "ExportName": "vfx_mp_april25skin_projbase",
+        "ParticleEmitter": "e_mp_April25Skin_AttackTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": "ps_aq_japan25skin_Arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_japan25skin_Arrow",
+        "ExportName": "vfx_aq_japan25skin_Arrow",
+        "ParticleEmitter": "e_aq_japan25skin_ArrowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": "ps_aq_japan25skin_Arrow_Rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_japan25skin_Arrow_Rage",
+        "ExportName": "vfx_aq_japan25skin_ArrowRage",
+        "ParticleEmitter": "e_aq_japan25skin_ArrowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": "MinionPrince_Japan25skin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince_Japan25skin_Projectile",
+        "ExportName": "vfx_chr_mp_japan25skin_projectile",
+        "ParticleEmitter": "e_mp_Japan25Skin_AttackTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_japan25skin_Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_japan25skin_Spear",
+        "ExportName": "vfx_rc_japan25skin_javelin",
+        "ParticleEmitter": "e_rc_japan25skin_SpearGlowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_japan25skin_Shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_japan25skin_Shield",
+        "ExportName": "vfx_rc_japan25skin_Shield",
+        "ParticleEmitter": "e_rc_japan25skin_ShieldAuraTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_darkdaysskin_Shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_darkdaysskin_Shield",
+        "ExportName": "vfx_rc_darkdaysskin_ShieldAttack",
+        "ParticleEmitter": "e_rc_darkdays_ShieldTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_darkdaysskin_Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_darkdaysskin_Spear",
+        "ExportName": "vfx_rc_darkdaysskin_SpearAttack",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": "ps_aq_darkdaysskin_Arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_darkdaysskin_Arrow",
+        "ExportName": "vfx_aq_darkdaysskin_arrow_empty",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": "MinionPrince_darkdaysskin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince_darkdaysskin_Projectile",
+        "ExportName": "vfx_mp_darkdaysskin_Projectile",
+        "ParticleEmitter": "e_mp_darkdaysskin_ProjectileTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": "ps_aq_cyberclashskin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_cyberclashskin_arrow",
+        "ExportName": "vfx_aq_cyberclashskin_Attack_PlasmaArrow",
+        "ParticleEmitter": "e_aq_cyberclashskin_ArrowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_cyberclashskin_Shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_cyberclashskin_Shield",
+        "ExportName": "vfx_rc_cyberclashskin_Shield",
+        "ParticleEmitter": "e_rc_cyberclashskin_ShieldTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_cyberclashskin_Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_cyberclashskin_Spear",
+        "ExportName": "vfx_rc_cyberclashskin_Spear",
+        "ParticleEmitter": "e_rc_cyberclashskin_SpearTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": "mp_cyberclashskin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "mp_cyberclashskin_projectile",
+        "ExportName": "mp_cyberclashskin_attack_projectile",
+        "ParticleEmitter": "e_mp_cyberclashskin_attacktrailparticle",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": "MinionPrince_clasharamaskin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince_clasharamaskin_Projectile",
+        "ExportName": "vfx_chr_mp_clasharamaskin_Projectile",
+        "ParticleEmitter": "e_mp_clasharamaskin_AttackTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "TRUE",
+        "SpawnEffect": "ps_mp_clasharamaskin_AttackStart"
+      }
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_clasharamaskin_Shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_clasharamaskin_Shield",
+        "ExportName": "vfx_rc_clasharamaskin_Shield",
+        "ParticleEmitter": "e_rc_clasharamaskin_ShieldTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_clasharamaskin_Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_clasharamaskin_Spear",
+        "ExportName": "vfx_rc_clasharamaskin_Spear",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": "ps_aq_clasharamaskin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_clasharamaskin_arrow",
+        "ExportName": "vfx_aq_clasharamaskin_attack_arrow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": "ps_aq_masharamaskin_Arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_masharamaskin_Arrow",
+        "ExportName": "vfx_aq_masharamaskin_Arrow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_masharamaskin_Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_masharamaskin_Spear",
+        "ExportName": "vfx_rc_masharamaskin_projectile_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": "RoyalChampion_masharamaskin_Shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampion_masharamaskin_Shield",
+        "ExportName": "vfx_rc_masharamaskin_shield_01",
+        "ParticleEmitter": "e_rc_masharamaskin_ShieldTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": "MinionPrince_MasharamaSkin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince_MasharamaSkin_Projectile",
+        "ExportName": "vfx_mp_masharamaskin_lavaball",
+        "ParticleEmitter": "e_mp_masharamaSkin_AttackTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": "ps_aq_cosmiccurseskin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_cosmiccurseskin_Projectile",
+        "ExportName": "vfx_aq_cosmiccurseskin_Projectile",
+        "ParticleEmitter": "e_aq_cosmiccurse_attack_trail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": "rc_cosmiccurseskin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_cosmiccurseskin_shield",
+        "ExportName": "vfx_rc_cosmiccurseskin_shield",
+        "ParticleEmitter": "e_rc_cosmiccurseskin_ShieldTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": "rc_cosmiccurseskin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_cosmiccurseskin_spear",
+        "ExportName": "vfx_rc_cosmiccurseskin_spear",
+        "ParticleEmitter": "e_rc_cosmiccurseskin_SpearTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": "MinionPrince_CosmicCurseSkin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince_CosmicCurseSkin_Projectile",
+        "ExportName": "vfx_mp_cosmiccurseskin_fireball_trail_01",
+        "ParticleEmitter": "e_mp_cosmiccurseskin_Fireball_01",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": "rc_wastelandsskin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_wastelandsskin_shield",
+        "ExportName": "vfx_rc_wastelands_Shield",
+        "ParticleEmitter": "e_rc_wastelandsskin_ShieldTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 173,
+      "primary_id": null,
+      "internal_name": "rc_wastelandsskin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_wastelandsskin_spear",
+        "ExportName": "vfx_rc_wastelands_Spear",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 174,
+      "primary_id": null,
+      "internal_name": "MinionPrince_WasteLandsSkin_Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionPrince_WasteLandsSkin_Projectile",
+        "ExportName": "vfx_mp_wastelandsskin_attack_projectile_01",
+        "ParticleEmitter": "e_mp_wastelandsskin_Attack_Proj_Smoke_01",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 175,
+      "primary_id": null,
+      "internal_name": "ps_aq_wastelandsskin_Arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_wastelandsskin_Arrow",
+        "ExportName": "vfx_aq_wastelandsskin_projectile",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 176,
+      "primary_id": null,
+      "internal_name": "ps_aq_wastelandsskin_Arrow_Rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_wastelandsskin_Arrow_Rage",
+        "ExportName": "vfx_aq_wastelandsskin_rage_projectile",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 177,
+      "primary_id": null,
+      "internal_name": "rc_frostageskin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_frostageskin_shield",
+        "ExportName": "vfx_rc_frostage_Ability_FireTrail",
+        "ParticleEmitter": "e_rc_frostageskin_ShieldTrail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 178,
+      "primary_id": null,
+      "internal_name": "rc_frostageskin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_frostageskin_spear",
+        "ExportName": "vfx_rc_frostage_Attack_FireAttack",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 179,
+      "primary_id": null,
+      "internal_name": "ps_mp_frostageskin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_frostageskin_projectile",
+        "ExportName": "vfx_mp_frostageskin_Projectile",
+        "ParticleEmitter": "e_mp_frostageskin_A_Projectile_Trail",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 180,
+      "primary_id": null,
+      "internal_name": "ps_aq_frostage_Arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_frostage_Arrow",
+        "ExportName": "vfx_aq_frostageskin_Projectile",
+        "ParticleEmitter": "e_aq_frostageskin_Attack_Trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 181,
+      "primary_id": null,
+      "internal_name": "rc_desertnightsskin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_desertnightsskin_shield",
+        "ExportName": "vfx_rc_desertnightsskin_shield",
+        "ParticleEmitter": "e_rc_desertnightsskin_shield_smoke",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 182,
+      "primary_id": null,
+      "internal_name": "rc_desertnightsskin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_desertnightsskin_spear",
+        "ExportName": "vfx_rc_desertnightsskin_spear",
+        "ParticleEmitter": "e_rc_desertnightsskin_spear_smoke",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 183,
+      "primary_id": null,
+      "internal_name": "ArcherQueen_desertnightsskin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueen_desertnightsskin_arrow",
+        "ExportName": "vfx_aq_desertnightsskin_arrow",
+        "ParticleEmitter": "e_aq_desertnightsskin_arrowtrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 184,
+      "primary_id": null,
+      "internal_name": "ps_mp_desertnightsskin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_desertnightsskin_projectile",
+        "ExportName": "vfx_mp_desertnightsskin_Projectile",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 185,
+      "primary_id": null,
+      "internal_name": "ps_mp_lny2026skin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_lny2026skin_projectile",
+        "ExportName": "vfx_mp_lny2026skin_ball",
+        "ParticleEmitter": "e_mp_lny2026skin_a_projectile",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 186,
+      "primary_id": null,
+      "internal_name": "ps_aq_lny2026skin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_lny2026skin_arrow",
+        "ExportName": "vfx_aq_lny2026skin_attack_arrow",
+        "ParticleEmitter": "e_aq_lny2026skin_attack_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 187,
+      "primary_id": null,
+      "internal_name": "rc_lny2026skin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_lny2026skin_spear",
+        "ExportName": "rc_lny2026skin_attack_trail_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 188,
+      "primary_id": null,
+      "internal_name": "rc_lny2026skin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_lny2026skin_shield",
+        "ExportName": "rc_lny2026skin_ability_trail_01",
+        "ParticleEmitter": "e_rc_lny2026skin_Smoke_01",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 189,
+      "primary_id": null,
+      "internal_name": "ps_mp_dragonescapeskin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_dragonescapeskin_projectile",
+        "ExportName": "vfx_mp_dragonescapeskin_projectile",
+        "ParticleEmitter": "e_mp_dragonescapeskin_attack_smoketrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 190,
+      "primary_id": null,
+      "internal_name": "ps_aq_dragonescapeskin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_dragonescapeskin_arrow",
+        "ExportName": "vfx_aq_dragonescapeskin_arrow",
+        "ParticleEmitter": "e_aq_dragonescapeskin_arrow_trail_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 191,
+      "primary_id": null,
+      "internal_name": "rc_dragonescapeskin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_dragonescapeskin_spear",
+        "ExportName": "vfx_rc_dragonescapeskin_attack_spear",
+        "ParticleEmitter": "e_rc_dragonescapeskin_trail_smoke",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 192,
+      "primary_id": null,
+      "internal_name": "rc_dragonescapeskin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_dragonescapeskin_shield",
+        "ExportName": "vfx_rc_dragonescapeskin_ability_shield",
+        "ParticleEmitter": "e_rc_dragonescapeskin_shield_trail_smoke",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 193,
+      "primary_id": null,
+      "internal_name": "rc_soundofclashskin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_soundofclashskin_shield",
+        "ExportName": "vfx_rc_soundofclashskin_shield",
+        "ParticleEmitter": "e_rc_soundofclashskin_shield_trail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 194,
+      "primary_id": null,
+      "internal_name": "rc_soundofclashskin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "rc_soundofclashskin_spear",
+        "ExportName": "vfx_rc_soundofclashskin_spear",
+        "ParticleEmitter": "e_rc_soundofclashskin_spear_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 195,
+      "primary_id": null,
+      "internal_name": "ps_mp_soundofclashskin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_soundofclashskin_projectile",
+        "ExportName": "vfx_mp_soundofclash_attack_projectile",
+        "ParticleEmitter": "e_mp_soundofclashskin_attack_smoketrail",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 196,
+      "primary_id": null,
+      "internal_name": "ps_aq_soundofclashskin_Arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_soundofclashskin_Arrow",
+        "ExportName": "vfx_aq_soundofclashskin_Atk_Attow",
+        "ParticleEmitter": "e_aq_soundofclashskin_ArrowTrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 197,
+      "primary_id": null,
+      "internal_name": "ps_rc_skeletonskin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_skeletonskin_spear",
+        "ExportName": "vfx_rc_skeletonskin_Spear",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 198,
+      "primary_id": null,
+      "internal_name": "ps_rc_skeletonskin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_skeletonskin_shield",
+        "ExportName": "vfx_rc_skeletonskin_Shield",
+        "ParticleEmitter": "e_rc_skeletonskin_shield_smoke",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 199,
+      "primary_id": null,
+      "internal_name": "ps_aq_skeletonskin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_skeletonskin_arrow",
+        "ExportName": "vfx_aq_skeletonskin_Arrow",
+        "ParticleEmitter": "e_aq_skeletonskin_arrow_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 200,
+      "primary_id": null,
+      "internal_name": "ps_mp_skeletonskin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_skeletonskin_projectile",
+        "ExportName": "vfx_mp_skeletonskin_AttackOrb",
+        "ParticleEmitter": "e_mp_skeletonskin_projectile_trail",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 201,
+      "primary_id": null,
+      "internal_name": "ps_aq_anime26skin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_anime26skin_arrow",
+        "ExportName": "vfx_aq_anime26skin_arrow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 202,
+      "primary_id": null,
+      "internal_name": "ps_rc_anime26skin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_anime26skin_spear",
+        "ExportName": "vfx_rc_anime26skin_a_spear",
+        "ParticleEmitter": "e_rc_anime26skin_a_spear_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 203,
+      "primary_id": null,
+      "internal_name": "ps_rc_anime26skin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_anime26skin_shield",
+        "ExportName": "vfx_rc_anime26skin_shield",
+        "ParticleEmitter": "e_rc_anime26skin_a_shield_trail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 204,
+      "primary_id": null,
+      "internal_name": "ps_aq_manga26skin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_manga26skin_arrow",
+        "ExportName": "vfx_aq_manga26skin_arrow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 205,
+      "primary_id": null,
+      "internal_name": "ps_rc_manga26skin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_manga26skin_shield",
+        "ExportName": "vfx_rc_manga26skin_shield",
+        "ParticleEmitter": "e_rc_manga26skin_a_shield_trail",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 206,
+      "primary_id": null,
+      "internal_name": "ps_rc_manga26skin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_manga26skin_spear",
+        "ExportName": "vfx_rc_manga26skin_a_spear",
+        "ParticleEmitter": "e_rc_manga26skin_a_spear_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 207,
+      "primary_id": null,
+      "internal_name": "ps_mp_anime26skin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_anime26skin_projectile",
+        "ExportName": "vfx_mp_anime26skin_Projectile_02",
+        "ParticleEmitter": "e_mp_anime26skin_projectile_trail",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE",
+        "SpawnEffect": "ps_mp_anime26skin_a_start"
+      }
+    },
+    {
+      "row_index": 208,
+      "primary_id": null,
+      "internal_name": "ps_mp_manga26skin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_manga26skin_projectile",
+        "ExportName": "vfx_mp_manga26skin_Projectile_02",
+        "ParticleEmitter": "e_mp_manga26skin_projectile_trail",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE",
+        "SpawnEffect": "ps_mp_manga26skin_a_start"
+      }
+    },
+    {
+      "row_index": 209,
+      "primary_id": null,
+      "internal_name": "ArcherQueenWorldcup2024_arrow_rage_02",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenWorldcup2024_arrow_rage_02",
+        "ExportName": "aq_red_arrow_zuqiu_k2",
+        "ParticleEmitter": "worldcup_aq_arrow_trail_02",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 210,
+      "primary_id": null,
+      "internal_name": "ArcherQueenWorldcup2024_arrow_02",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenWorldcup2024_arrow_02",
+        "ExportName": "aq_red_arrow_zuqiu_k2",
+        "ParticleEmitter": "worldcup_aq_arrow_trail_02",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 211,
+      "primary_id": null,
+      "internal_name": "RoyalChampionWorldcup2024_spear_02",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionWorldcup2024_spear_02",
+        "ExportName": "rc_red_zuqiu_shield_projectile_01_k2",
+        "ParticleEmitter": "worldcup_rc_arrow_trail_02",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 212,
+      "primary_id": null,
+      "internal_name": "RoyalChampionWorldcup2024_shield_02",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RoyalChampionWorldcup2024_shield_02",
+        "ExportName": "rc_red_zuqiu_shield_projectile_02_k2",
+        "ParticleEmitter": "worldcup_rc_arrow_trail_02",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 213,
+      "primary_id": null,
+      "internal_name": "ps_aq_odyssey26skin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_odyssey26skin_arrow",
+        "ExportName": "vfx_aq_odyssey26skin_arrow",
+        "ParticleEmitter": "e_aq_odyssey26skin_a_arrowtrail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 214,
+      "primary_id": null,
+      "internal_name": "ps_mp_odyssey26skin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_odyssey26skin_projectile",
+        "ExportName": "vfx_mp_odysse26yskin_projectile",
+        "ParticleEmitter": "e_mp_odyssey26skin_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE",
+        "SpawnEffect": "ps_mp_odyssey26skin_attack_start"
+      }
+    },
+    {
+      "row_index": 215,
+      "primary_id": null,
+      "internal_name": "Upgraded Minion Prince projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Upgraded Minion Prince projectile",
+        "ExportName": "monolith_projectile_loaded",
+        "ParticleEmitter": "minionprince_trail_purple",
+        "ShadowExportName": "bolt_projectile_shadow"
+      }
+    },
+    {
+      "row_index": 216,
+      "primary_id": null,
+      "internal_name": "ps_rc_necroskin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_necroskin_shield",
+        "ExportName": "vfx_rc_necroskin_shield",
+        "ParticleEmitter": "e_rc_necroskin_shield_wisp_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 217,
+      "primary_id": null,
+      "internal_name": "ps_rc_necroskin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_necroskin_spear",
+        "ExportName": "vfx_rc_necro_spear_01",
+        "ParticleEmitter": "e_rc_necroskin_spear_wisp_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 218,
+      "primary_id": null,
+      "internal_name": "ps_rc_upgraded_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_upgraded_shield",
+        "ExportName": "vfx_rc_defaultskin_shield",
+        "ParticleEmitter": "shield_trail_glow",
+        "ShadowExportName": "simple_shadow_small"
+      }
+    },
+    {
+      "row_index": 219,
+      "primary_id": null,
+      "internal_name": "ps_rc_upgraded_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_upgraded_spear",
+        "ExportName": "vfx_rc_defaultskin_spear",
+        "ParticleEmitter": "javelin_trail_glow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 220,
+      "primary_id": null,
+      "internal_name": "QueenFrozenArrowVis",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "QueenFrozenArrowVis",
+        "ExportName": "hero_equip_aq_frozen_arrow",
+        "ParticleEmitter": "hero_equip_aq_frost_arrow_trail_emitter",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 221,
+      "primary_id": null,
+      "internal_name": "ArcherQueenMonolithVisMax",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenMonolithVisMax",
+        "ExportName": "hero_equip_aq_monolith_arrow_max",
+        "Effect": "ArcherQueenMonolithProjectileTrailMax",
+        "RotateEffect": "TRUE",
+        "SpawnEffect": "MonolithArrowAtkMax"
+      }
+    },
+    {
+      "row_index": 222,
+      "primary_id": null,
+      "internal_name": "ArcherQueenMonolithVisMed",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenMonolithVisMed",
+        "ExportName": "hero_equip_aq_monolith_arrow_med",
+        "Effect": "ArcherQueenMonolithProjectileTrailMed",
+        "RotateEffect": "TRUE",
+        "SpawnEffect": "MonolithArrowAtkMed"
+      }
+    },
+    {
+      "row_index": 223,
+      "primary_id": null,
+      "internal_name": "ArcherQueenMonolithVisMin",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenMonolithVisMin",
+        "ExportName": "hero_equip_aq_monolith_arrow_min",
+        "Effect": "ArcherQueenMonolithProjectileTrailMin",
+        "RotateEffect": "TRUE",
+        "SpawnEffect": "MonolithArrowAtkMin"
+      }
+    },
+    {
+      "row_index": 224,
+      "primary_id": null,
+      "internal_name": "ps_rc_odyssey26skin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_odyssey26skin_shield",
+        "ExportName": "vfx_rc_odyssey26skin_shield",
+        "ParticleEmitter": "e_rc_odyssey26skin_shield_fire_02",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 225,
+      "primary_id": null,
+      "internal_name": "ps_rc_odyssey26skin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_odyssey26skin_spear",
+        "ExportName": "vfx_rc_odyssey26skin_spear",
+        "ParticleEmitter": "e_rc_odyssey26skin_spear_fire_03",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 226,
+      "primary_id": null,
+      "internal_name": "mp_tcg26skin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "mp_tcg26skin_projectile",
+        "ExportName": "vfx_mp_tcg26skin_orb_01",
+        "ShadowExportName": "simple_shadow_small",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 227,
+      "primary_id": null,
+      "internal_name": "ps_aq_tcg26skin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_tcg26skin_arrow",
+        "ExportName": "vfx_aq_tcg26skin_arrow",
+        "ParticleEmitter": "e_aq_tcg26skin_a_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 228,
+      "primary_id": null,
+      "internal_name": "ps_mp_league26skin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_league26skin_projectile",
+        "ExportName": "vfx_mp_league26skin_meteor_01",
+        "ParticleEmitter": "e_mp_league26skin_shield_trail_smoke",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 229,
+      "primary_id": null,
+      "internal_name": "ps_rc_tcg26skin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_tcg26skin_shield",
+        "ExportName": "vfx_rc_tcg26skin_ability_shield",
+        "ParticleEmitter": "e_rc_tcg26skin_shield_trailglow",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 230,
+      "primary_id": null,
+      "internal_name": "ps_rc_tcg26skin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_tcg26skin_spear",
+        "ExportName": "vfx_rc_tcg26skin_spear",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 231,
+      "primary_id": null,
+      "internal_name": "ps_aq_sep26skin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_sep26skin_arrow",
+        "ExportName": "vfx_aq_sep26skin_arrow_01",
+        "ParticleEmitter": "e_aq_sep26skin_a_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 232,
+      "primary_id": null,
+      "internal_name": "ps_aq_sep26skin_ragearrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_sep26skin_ragearrow",
+        "ExportName": "vfx_aq_sep26skin_arrow_01",
+        "ParticleEmitter": "e_aq_sep26skin_a_projectile_trail",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 233,
+      "primary_id": null,
+      "internal_name": "ps_mp_sep26skin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_sep26skin_projectile",
+        "ExportName": "vfx_mp_sep26_projectile",
+        "ParticleEmitter": "e_mp_sep26skin_t_droplets",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "SpawnEffect": "ps_mp_sep26skin_attack_spawn"
+      }
+    },
+    {
+      "row_index": 234,
+      "primary_id": null,
+      "internal_name": "ps_rc_sep26skin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_sep26skin_shield",
+        "ExportName": "vfx_rc_sep26skin_ability_shield",
+        "ParticleEmitter": "e_rc_sep26skin_ability_ember_trail_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 235,
+      "primary_id": null,
+      "internal_name": "ps_rc_sep26skin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_sep26skin_spear",
+        "ExportName": "vfx_rc_sep26skin_spear",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "FALSE"
+      }
+    },
+    {
+      "row_index": 236,
+      "primary_id": null,
+      "internal_name": "ps_aq_cosmic2skin_arrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_aq_cosmic2skin_arrow",
+        "ExportName": "vfx_aq_cosmic2skin_projectile",
+        "ParticleEmitter": "e_aq_cosmic2skin_a_projectile_trail_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "SpawnEffect": "ps_aq_cosmic2skin_a_start"
+      }
+    },
+    {
+      "row_index": 237,
+      "primary_id": null,
+      "internal_name": "ps_mp_cosmic2skin_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_mp_cosmic2skin_projectile",
+        "ExportName": "vfx_mp_cosmic2skin_orb_01",
+        "ParticleEmitter": "e_mp_cosmic2skin_p_trail",
+        "ShadowExportName": "vfx_mp_cosmiccurseskin_attackprojectile_empty_01",
+        "RotateEffect": "TRUE"
+      }
+    },
+    {
+      "row_index": 238,
+      "primary_id": null,
+      "internal_name": "ps_rc_cosmic2skin_spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_cosmic2skin_spear",
+        "ExportName": "vfx_rc_cosmic2skin_spear",
+        "ShadowExportName": "bolt_projectile_shadow"
+      }
+    },
+    {
+      "row_index": 239,
+      "primary_id": null,
+      "internal_name": "ps_rc_cosmic2skin_shield",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ps_rc_cosmic2skin_shield",
+        "ExportName": "vfx_rc_cosmic2skin_shield",
+        "ParticleEmitter": "e_rc_cosmic2skin_ability_trail_01",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RotateEffect": "TRUE"
+      }
+    }
+  ]
+}

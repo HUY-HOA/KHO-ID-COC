@@ -1,0 +1,3269 @@
+{
+  "table": "csv/hints",
+  "source_file": "csv/hints.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 465,
+  "entries": [
+    [
+      "welcome message",
+      "Name",
+      3,
+      "welcome message",
+      "TID_HINT_WELCOME"
+    ],
+    [
+      "27000000",
+      "GlobalID",
+      3,
+      "welcome message",
+      "TID_HINT_WELCOME"
+    ],
+    [
+      "TID_HINT_WELCOME",
+      "TID",
+      3,
+      "welcome message",
+      "TID_HINT_WELCOME"
+    ],
+    [
+      "Account security",
+      "Name",
+      4,
+      "Account security",
+      null
+    ],
+    [
+      "27000001",
+      "GlobalID",
+      4,
+      "Account security",
+      null
+    ],
+    [
+      "TID_HINT_ACCOUNT_SECURITY_1",
+      "iOSTID",
+      4,
+      "Account security",
+      null
+    ],
+    [
+      "Account security2",
+      "Name",
+      5,
+      "Account security2",
+      null
+    ],
+    [
+      "27000002",
+      "GlobalID",
+      5,
+      "Account security2",
+      null
+    ],
+    [
+      "TID_HINT_ACCOUNT_SECURITY_2",
+      "iOSTID",
+      5,
+      "Account security2",
+      null
+    ],
+    [
+      "upgrade cannons",
+      "Name",
+      6,
+      "upgrade cannons",
+      "TID_HINT_UPGRADE_CANNONS"
+    ],
+    [
+      "27000003",
+      "GlobalID",
+      6,
+      "upgrade cannons",
+      "TID_HINT_UPGRADE_CANNONS"
+    ],
+    [
+      "TID_HINT_UPGRADE_CANNONS",
+      "TID",
+      6,
+      "upgrade cannons",
+      "TID_HINT_UPGRADE_CANNONS"
+    ],
+    [
+      "shield",
+      "Name",
+      7,
+      "shield",
+      "TID_HINT_SHIELD"
+    ],
+    [
+      "27000004",
+      "GlobalID",
+      7,
+      "shield",
+      "TID_HINT_SHIELD"
+    ],
+    [
+      "TID_HINT_SHIELD",
+      "TID",
+      7,
+      "shield",
+      "TID_HINT_SHIELD"
+    ],
+    [
+      "upgrade troops",
+      "Name",
+      8,
+      "upgrade troops",
+      "TID_HINT_UPGRADE_TROOPS"
+    ],
+    [
+      "27000005",
+      "GlobalID",
+      8,
+      "upgrade troops",
+      "TID_HINT_UPGRADE_TROOPS"
+    ],
+    [
+      "TID_HINT_UPGRADE_TROOPS",
+      "TID",
+      8,
+      "upgrade troops",
+      "TID_HINT_UPGRADE_TROOPS"
+    ],
+    [
+      "upgrade mines",
+      "Name",
+      9,
+      "upgrade mines",
+      "TID_HINT_UPGRADE_MINES"
+    ],
+    [
+      "27000006",
+      "GlobalID",
+      9,
+      "upgrade mines",
+      "TID_HINT_UPGRADE_MINES"
+    ],
+    [
+      "TID_HINT_UPGRADE_MINES",
+      "TID",
+      9,
+      "upgrade mines",
+      "TID_HINT_UPGRADE_MINES"
+    ],
+    [
+      "buy housing",
+      "Name",
+      10,
+      "buy housing",
+      "TID_HINT_BUY_TROOP_HOUSING"
+    ],
+    [
+      "27000007",
+      "GlobalID",
+      10,
+      "buy housing",
+      "TID_HINT_BUY_TROOP_HOUSING"
+    ],
+    [
+      "TID_HINT_BUY_TROOP_HOUSING",
+      "TID",
+      10,
+      "buy housing",
+      "TID_HINT_BUY_TROOP_HOUSING"
+    ],
+    [
+      "upgrade walls",
+      "Name",
+      11,
+      "upgrade walls",
+      "TID_HINT_UPGRADE_WALLS"
+    ],
+    [
+      "27000008",
+      "GlobalID",
+      11,
+      "upgrade walls",
+      "TID_HINT_UPGRADE_WALLS"
+    ],
+    [
+      "TID_HINT_UPGRADE_WALLS",
+      "TID",
+      11,
+      "upgrade walls",
+      "TID_HINT_UPGRADE_WALLS"
+    ],
+    [
+      "cannons do not work while upgrading",
+      "Name",
+      12,
+      "cannons do not work while upgrading",
+      "TID_HINT_CANNON_UPGRADE_NOT_FUNCTIONING"
+    ],
+    [
+      "27000009",
+      "GlobalID",
+      12,
+      "cannons do not work while upgrading",
+      "TID_HINT_CANNON_UPGRADE_NOT_FUNCTIONING"
+    ],
+    [
+      "TID_HINT_CANNON_UPGRADE_NOT_FUNCTIONING",
+      "TID",
+      12,
+      "cannons do not work while upgrading",
+      "TID_HINT_CANNON_UPGRADE_NOT_FUNCTIONING"
+    ],
+    [
+      "Resource buildings do not work while upgrading",
+      "Name",
+      13,
+      "Resource buildings do not work while upgrading",
+      "TID_HINT_RESOURCE_UPGRADE_NOT_FUNCTIONING"
+    ],
+    [
+      "27000010",
+      "GlobalID",
+      13,
+      "Resource buildings do not work while upgrading",
+      "TID_HINT_RESOURCE_UPGRADE_NOT_FUNCTIONING"
+    ],
+    [
+      "TID_HINT_RESOURCE_UPGRADE_NOT_FUNCTIONING",
+      "TID",
+      13,
+      "Resource buildings do not work while upgrading",
+      "TID_HINT_RESOURCE_UPGRADE_NOT_FUNCTIONING"
+    ],
+    [
+      "Resource losses",
+      "Name",
+      14,
+      "Resource losses",
+      "TID_HINT_RESOURCE_LOSSES"
+    ],
+    [
+      "27000011",
+      "GlobalID",
+      14,
+      "Resource losses",
+      "TID_HINT_RESOURCE_LOSSES"
+    ],
+    [
+      "TID_HINT_RESOURCE_LOSSES",
+      "TID",
+      14,
+      "Resource losses",
+      "TID_HINT_RESOURCE_LOSSES"
+    ],
+    [
+      "Defense and offence",
+      "Name",
+      15,
+      "Defense and offence",
+      "TID_HINT_DEFENSE"
+    ],
+    [
+      "27000012",
+      "GlobalID",
+      15,
+      "Defense and offence",
+      "TID_HINT_DEFENSE"
+    ],
+    [
+      "TID_HINT_DEFENSE",
+      "TID",
+      15,
+      "Defense and offence",
+      "TID_HINT_DEFENSE"
+    ],
+    [
+      "Barbarian",
+      "Name",
+      16,
+      "Barbarian",
+      "TID_HINT_BARBARIAN_TARGET"
+    ],
+    [
+      "27000013",
+      "GlobalID",
+      16,
+      "Barbarian",
+      "TID_HINT_BARBARIAN_TARGET"
+    ],
+    [
+      "TID_HINT_BARBARIAN_TARGET",
+      "TID",
+      16,
+      "Barbarian",
+      "TID_HINT_BARBARIAN_TARGET"
+    ],
+    [
+      "Archer",
+      "Name",
+      17,
+      "Archer",
+      "TID_HINT_ARCHER_TARGET"
+    ],
+    [
+      "27000014",
+      "GlobalID",
+      17,
+      "Archer",
+      "TID_HINT_ARCHER_TARGET"
+    ],
+    [
+      "TID_HINT_ARCHER_TARGET",
+      "TID",
+      17,
+      "Archer",
+      "TID_HINT_ARCHER_TARGET"
+    ],
+    [
+      "Goblin",
+      "Name",
+      18,
+      "Goblin",
+      "TID_HINT_GOBLIN_TARGET"
+    ],
+    [
+      "27000015",
+      "GlobalID",
+      18,
+      "Goblin",
+      "TID_HINT_GOBLIN_TARGET"
+    ],
+    [
+      "TID_HINT_GOBLIN_TARGET",
+      "TID",
+      18,
+      "Goblin",
+      "TID_HINT_GOBLIN_TARGET"
+    ],
+    [
+      "Goblin dmg",
+      "Name",
+      19,
+      "Goblin dmg",
+      "TID_HINT_GOBLIN_DAMAGE"
+    ],
+    [
+      "27000016",
+      "GlobalID",
+      19,
+      "Goblin dmg",
+      "TID_HINT_GOBLIN_DAMAGE"
+    ],
+    [
+      "TID_HINT_GOBLIN_DAMAGE",
+      "TID",
+      19,
+      "Goblin dmg",
+      "TID_HINT_GOBLIN_DAMAGE"
+    ],
+    [
+      "Giant",
+      "Name",
+      20,
+      "Giant",
+      "TID_HINT_GIANT_TARGET"
+    ],
+    [
+      "27000017",
+      "GlobalID",
+      20,
+      "Giant",
+      "TID_HINT_GIANT_TARGET"
+    ],
+    [
+      "TID_HINT_GIANT_TARGET",
+      "TID",
+      20,
+      "Giant",
+      "TID_HINT_GIANT_TARGET"
+    ],
+    [
+      "Giant Deploy",
+      "Name",
+      21,
+      "Giant Deploy",
+      "TID_HINT_GIANT_DEPLOY"
+    ],
+    [
+      "27000018",
+      "GlobalID",
+      21,
+      "Giant Deploy",
+      "TID_HINT_GIANT_DEPLOY"
+    ],
+    [
+      "TID_HINT_GIANT_DEPLOY",
+      "TID",
+      21,
+      "Giant Deploy",
+      "TID_HINT_GIANT_DEPLOY"
+    ],
+    [
+      "Wall breaker",
+      "Name",
+      22,
+      "Wall breaker",
+      "TID_HINT_WALLBREAKER_TARGET"
+    ],
+    [
+      "27000019",
+      "GlobalID",
+      22,
+      "Wall breaker",
+      "TID_HINT_WALLBREAKER_TARGET"
+    ],
+    [
+      "TID_HINT_WALLBREAKER_TARGET",
+      "TID",
+      22,
+      "Wall breaker",
+      "TID_HINT_WALLBREAKER_TARGET"
+    ],
+    [
+      "Wall breaker dmg",
+      "Name",
+      23,
+      "Wall breaker dmg",
+      "TID_HINT_WALLBREAKER_DAMAGE"
+    ],
+    [
+      "27000020",
+      "GlobalID",
+      23,
+      "Wall breaker dmg",
+      "TID_HINT_WALLBREAKER_DAMAGE"
+    ],
+    [
+      "TID_HINT_WALLBREAKER_DAMAGE",
+      "TID",
+      23,
+      "Wall breaker dmg",
+      "TID_HINT_WALLBREAKER_DAMAGE"
+    ],
+    [
+      "Balloon",
+      "Name",
+      24,
+      "Balloon",
+      "TID_HINT_BALLOON_TARGET"
+    ],
+    [
+      "27000021",
+      "GlobalID",
+      24,
+      "Balloon",
+      "TID_HINT_BALLOON_TARGET"
+    ],
+    [
+      "TID_HINT_BALLOON_TARGET",
+      "TID",
+      24,
+      "Balloon",
+      "TID_HINT_BALLOON_TARGET"
+    ],
+    [
+      "Balloon air",
+      "Name",
+      25,
+      "Balloon air",
+      "TID_HINT_BALLOON_AIR"
+    ],
+    [
+      "27000022",
+      "GlobalID",
+      25,
+      "Balloon air",
+      "TID_HINT_BALLOON_AIR"
+    ],
+    [
+      "TID_HINT_BALLOON_AIR",
+      "TID",
+      25,
+      "Balloon air",
+      "TID_HINT_BALLOON_AIR"
+    ],
+    [
+      "Wizard",
+      "Name",
+      26,
+      "Wizard",
+      "TID_HINT_WIZARD_INFO"
+    ],
+    [
+      "27000023",
+      "GlobalID",
+      26,
+      "Wizard",
+      "TID_HINT_WIZARD_INFO"
+    ],
+    [
+      "TID_HINT_WIZARD_INFO",
+      "TID",
+      26,
+      "Wizard",
+      "TID_HINT_WIZARD_INFO"
+    ],
+    [
+      "Healer",
+      "Name",
+      27,
+      "Healer",
+      "TID_HINT_HEALER_INFO"
+    ],
+    [
+      "27000024",
+      "GlobalID",
+      27,
+      "Healer",
+      "TID_HINT_HEALER_INFO"
+    ],
+    [
+      "TID_HINT_HEALER_INFO",
+      "TID",
+      27,
+      "Healer",
+      "TID_HINT_HEALER_INFO"
+    ],
+    [
+      "Healer air",
+      "Name",
+      28,
+      "Healer air",
+      "TID_HINT_HEALER_AIR"
+    ],
+    [
+      "27000025",
+      "GlobalID",
+      28,
+      "Healer air",
+      "TID_HINT_HEALER_AIR"
+    ],
+    [
+      "TID_HINT_HEALER_AIR",
+      "TID",
+      28,
+      "Healer air",
+      "TID_HINT_HEALER_AIR"
+    ],
+    [
+      "Dragon",
+      "Name",
+      29,
+      "Dragon",
+      "TID_HINT_DRAGON_AIR"
+    ],
+    [
+      "27000026",
+      "GlobalID",
+      29,
+      "Dragon",
+      "TID_HINT_DRAGON_AIR"
+    ],
+    [
+      "TID_HINT_DRAGON_AIR",
+      "TID",
+      29,
+      "Dragon",
+      "TID_HINT_DRAGON_AIR"
+    ],
+    [
+      "Pekka",
+      "Name",
+      30,
+      "Pekka",
+      "TID_HINT_PEKKA_INFO"
+    ],
+    [
+      "27000027",
+      "GlobalID",
+      30,
+      "Pekka",
+      "TID_HINT_PEKKA_INFO"
+    ],
+    [
+      "TID_HINT_PEKKA_INFO",
+      "TID",
+      30,
+      "Pekka",
+      "TID_HINT_PEKKA_INFO"
+    ],
+    [
+      "Pekka Trap",
+      "Name",
+      31,
+      "Pekka Trap",
+      "TID_HINT_PEKKA_TRAP"
+    ],
+    [
+      "27000028",
+      "GlobalID",
+      31,
+      "Pekka Trap",
+      "TID_HINT_PEKKA_TRAP"
+    ],
+    [
+      "TID_HINT_PEKKA_TRAP",
+      "TID",
+      31,
+      "Pekka Trap",
+      "TID_HINT_PEKKA_TRAP"
+    ],
+    [
+      "Witch info 1",
+      "Name",
+      32,
+      "Witch info 1",
+      "TID_HINT_WARLOCK_INFO_1"
+    ],
+    [
+      "27000029",
+      "GlobalID",
+      32,
+      "Witch info 1",
+      "TID_HINT_WARLOCK_INFO_1"
+    ],
+    [
+      "TID_HINT_WARLOCK_INFO_1",
+      "TID",
+      32,
+      "Witch info 1",
+      "TID_HINT_WARLOCK_INFO_1"
+    ],
+    [
+      "Witch info 2",
+      "Name",
+      33,
+      "Witch info 2",
+      "TID_HINT_WARLOCK_INFO_2"
+    ],
+    [
+      "27000030",
+      "GlobalID",
+      33,
+      "Witch info 2",
+      "TID_HINT_WARLOCK_INFO_2"
+    ],
+    [
+      "TID_HINT_WARLOCK_INFO_2",
+      "TID",
+      33,
+      "Witch info 2",
+      "TID_HINT_WARLOCK_INFO_2"
+    ],
+    [
+      "Cannon",
+      "Name",
+      34,
+      "Cannon",
+      "TID_HINT_CANNON_TARGET"
+    ],
+    [
+      "27000031",
+      "GlobalID",
+      34,
+      "Cannon",
+      "TID_HINT_CANNON_TARGET"
+    ],
+    [
+      "TID_HINT_CANNON_TARGET",
+      "TID",
+      34,
+      "Cannon",
+      "TID_HINT_CANNON_TARGET"
+    ],
+    [
+      "Mortar",
+      "Name",
+      35,
+      "Mortar",
+      "TID_HINT_MORTAR_TARGET"
+    ],
+    [
+      "27000032",
+      "GlobalID",
+      35,
+      "Mortar",
+      "TID_HINT_MORTAR_TARGET"
+    ],
+    [
+      "TID_HINT_MORTAR_TARGET",
+      "TID",
+      35,
+      "Mortar",
+      "TID_HINT_MORTAR_TARGET"
+    ],
+    [
+      "Mortar Damage",
+      "Name",
+      36,
+      "Mortar Damage",
+      "TID_HINT_MORTAR_DAMAGE"
+    ],
+    [
+      "27000033",
+      "GlobalID",
+      36,
+      "Mortar Damage",
+      "TID_HINT_MORTAR_DAMAGE"
+    ],
+    [
+      "TID_HINT_MORTAR_DAMAGE",
+      "TID",
+      36,
+      "Mortar Damage",
+      "TID_HINT_MORTAR_DAMAGE"
+    ],
+    [
+      "Archer Tower",
+      "Name",
+      37,
+      "Archer Tower",
+      "TID_HINT_ARCHER_TOWER_TARGET"
+    ],
+    [
+      "27000034",
+      "GlobalID",
+      37,
+      "Archer Tower",
+      "TID_HINT_ARCHER_TOWER_TARGET"
+    ],
+    [
+      "TID_HINT_ARCHER_TOWER_TARGET",
+      "TID",
+      37,
+      "Archer Tower",
+      "TID_HINT_ARCHER_TOWER_TARGET"
+    ],
+    [
+      "Air Defense",
+      "Name",
+      38,
+      "Air Defense",
+      "TID_HINT_AIR_DEFENSE_TARGET"
+    ],
+    [
+      "27000035",
+      "GlobalID",
+      38,
+      "Air Defense",
+      "TID_HINT_AIR_DEFENSE_TARGET"
+    ],
+    [
+      "TID_HINT_AIR_DEFENSE_TARGET",
+      "TID",
+      38,
+      "Air Defense",
+      "TID_HINT_AIR_DEFENSE_TARGET"
+    ],
+    [
+      "Wizard Tower Dmg",
+      "Name",
+      39,
+      "Wizard Tower Dmg",
+      "TID_HINT_WIZARD_TOWER_DAMAGE"
+    ],
+    [
+      "27000036",
+      "GlobalID",
+      39,
+      "Wizard Tower Dmg",
+      "TID_HINT_WIZARD_TOWER_DAMAGE"
+    ],
+    [
+      "TID_HINT_WIZARD_TOWER_DAMAGE",
+      "TID",
+      39,
+      "Wizard Tower Dmg",
+      "TID_HINT_WIZARD_TOWER_DAMAGE"
+    ],
+    [
+      "Wizard Tower",
+      "Name",
+      40,
+      "Wizard Tower",
+      "TID_HINT_WIZARD_TOWER_TARGET"
+    ],
+    [
+      "27000037",
+      "GlobalID",
+      40,
+      "Wizard Tower",
+      "TID_HINT_WIZARD_TOWER_TARGET"
+    ],
+    [
+      "TID_HINT_WIZARD_TOWER_TARGET",
+      "TID",
+      40,
+      "Wizard Tower",
+      "TID_HINT_WIZARD_TOWER_TARGET"
+    ],
+    [
+      "Tesla hidden",
+      "Name",
+      41,
+      "Tesla hidden",
+      "TID_HINT_TESLA_HIDDEN"
+    ],
+    [
+      "27000038",
+      "GlobalID",
+      41,
+      "Tesla hidden",
+      "TID_HINT_TESLA_HIDDEN"
+    ],
+    [
+      "TID_HINT_TESLA_HIDDEN",
+      "TID",
+      41,
+      "Tesla hidden",
+      "TID_HINT_TESLA_HIDDEN"
+    ],
+    [
+      "Tesla Target",
+      "Name",
+      42,
+      "Tesla Target",
+      "TID_HINT_TESLA_TARGET"
+    ],
+    [
+      "27000039",
+      "GlobalID",
+      42,
+      "Tesla Target",
+      "TID_HINT_TESLA_TARGET"
+    ],
+    [
+      "TID_HINT_TESLA_TARGET",
+      "TID",
+      42,
+      "Tesla Target",
+      "TID_HINT_TESLA_TARGET"
+    ],
+    [
+      "Traps info",
+      "Name",
+      43,
+      "Traps info",
+      "TID_HINT_TRAPS_TARGET"
+    ],
+    [
+      "27000040",
+      "GlobalID",
+      43,
+      "Traps info",
+      "TID_HINT_TRAPS_TARGET"
+    ],
+    [
+      "TID_HINT_TRAPS_TARGET",
+      "TID",
+      43,
+      "Traps info",
+      "TID_HINT_TRAPS_TARGET"
+    ],
+    [
+      "Obstacles",
+      "Name",
+      44,
+      "Obstacles",
+      "TID_HINT_OBSTACLES"
+    ],
+    [
+      "27000041",
+      "GlobalID",
+      44,
+      "Obstacles",
+      "TID_HINT_OBSTACLES"
+    ],
+    [
+      "TID_HINT_OBSTACLES",
+      "TID",
+      44,
+      "Obstacles",
+      "TID_HINT_OBSTACLES"
+    ],
+    [
+      "Battle Log",
+      "Name",
+      45,
+      "Battle Log",
+      "TID_HINT_BATTLE_LOG"
+    ],
+    [
+      "27000042",
+      "GlobalID",
+      45,
+      "Battle Log",
+      "TID_HINT_BATTLE_LOG"
+    ],
+    [
+      "TID_HINT_BATTLE_LOG",
+      "TID",
+      45,
+      "Battle Log",
+      "TID_HINT_BATTLE_LOG"
+    ],
+    [
+      "Replay",
+      "Name",
+      46,
+      "Replay",
+      "TID_HINT_REPLAY"
+    ],
+    [
+      "27000043",
+      "GlobalID",
+      46,
+      "Replay",
+      "TID_HINT_REPLAY"
+    ],
+    [
+      "TID_HINT_REPLAY",
+      "TID",
+      46,
+      "Replay",
+      "TID_HINT_REPLAY"
+    ],
+    [
+      "Enemy Town Hall",
+      "Name",
+      47,
+      "Enemy Town Hall",
+      "TID_HINT_ENEMY_TOWN_HALL"
+    ],
+    [
+      "27000044",
+      "GlobalID",
+      47,
+      "Enemy Town Hall",
+      "TID_HINT_ENEMY_TOWN_HALL"
+    ],
+    [
+      "TID_HINT_ENEMY_TOWN_HALL",
+      "TID",
+      47,
+      "Enemy Town Hall",
+      "TID_HINT_ENEMY_TOWN_HALL"
+    ],
+    [
+      "Clan Castle",
+      "Name",
+      48,
+      "Clan Castle",
+      "TID_HINT_CLAN_CASTLE"
+    ],
+    [
+      "27000045",
+      "GlobalID",
+      48,
+      "Clan Castle",
+      "TID_HINT_CLAN_CASTLE"
+    ],
+    [
+      "TID_HINT_CLAN_CASTLE",
+      "TID",
+      48,
+      "Clan Castle",
+      "TID_HINT_CLAN_CASTLE"
+    ],
+    [
+      "Camp",
+      "Name",
+      49,
+      "Camp",
+      "TID_HINT_CAMP"
+    ],
+    [
+      "27000046",
+      "GlobalID",
+      49,
+      "Camp",
+      "TID_HINT_CAMP"
+    ],
+    [
+      "TID_HINT_CAMP",
+      "TID",
+      49,
+      "Camp",
+      "TID_HINT_CAMP"
+    ],
+    [
+      "shield2",
+      "Name",
+      50,
+      "shield2",
+      "TID_HINT_SHIELD2"
+    ],
+    [
+      "27000047",
+      "GlobalID",
+      50,
+      "shield2",
+      "TID_HINT_SHIELD2"
+    ],
+    [
+      "TID_HINT_SHIELD2",
+      "TID",
+      50,
+      "shield2",
+      "TID_HINT_SHIELD2"
+    ],
+    [
+      "Shield Gain",
+      "Name",
+      51,
+      "Shield Gain",
+      "TID_HINT_SHIELD_GAIN"
+    ],
+    [
+      "27000048",
+      "GlobalID",
+      51,
+      "Shield Gain",
+      "TID_HINT_SHIELD_GAIN"
+    ],
+    [
+      "TID_HINT_SHIELD_GAIN",
+      "TID",
+      51,
+      "Shield Gain",
+      "TID_HINT_SHIELD_GAIN"
+    ],
+    [
+      "Shield Gain Time",
+      "Name",
+      52,
+      "Shield Gain Time",
+      "TID_HINT_SHIELD_GAIN_TIME"
+    ],
+    [
+      "27000049",
+      "GlobalID",
+      52,
+      "Shield Gain Time",
+      "TID_HINT_SHIELD_GAIN_TIME"
+    ],
+    [
+      "TID_HINT_SHIELD_GAIN_TIME",
+      "TID",
+      52,
+      "Shield Gain Time",
+      "TID_HINT_SHIELD_GAIN_TIME"
+    ],
+    [
+      "Shield Lose",
+      "Name",
+      53,
+      "Shield Lose",
+      "TID_HINT_SHIELD_LOSE"
+    ],
+    [
+      "27000050",
+      "GlobalID",
+      53,
+      "Shield Lose",
+      "TID_HINT_SHIELD_LOSE"
+    ],
+    [
+      "TID_HINT_SHIELD_LOSE",
+      "TID",
+      53,
+      "Shield Lose",
+      "TID_HINT_SHIELD_LOSE"
+    ],
+    [
+      "Shield Single Player",
+      "Name",
+      54,
+      "Shield Single Player",
+      "TID_HINT_SHIELD_SINGLE_PLAYER"
+    ],
+    [
+      "27000051",
+      "GlobalID",
+      54,
+      "Shield Single Player",
+      "TID_HINT_SHIELD_SINGLE_PLAYER"
+    ],
+    [
+      "TID_HINT_SHIELD_SINGLE_PLAYER",
+      "TID",
+      54,
+      "Shield Single Player",
+      "TID_HINT_SHIELD_SINGLE_PLAYER"
+    ],
+    [
+      "Guard",
+      "Name",
+      55,
+      "Guard",
+      "TID_HINT_GUARD"
+    ],
+    [
+      "27000052",
+      "GlobalID",
+      55,
+      "Guard",
+      "TID_HINT_GUARD"
+    ],
+    [
+      "TID_HINT_GUARD",
+      "TID",
+      55,
+      "Guard",
+      "TID_HINT_GUARD"
+    ],
+    [
+      "Guard Gain",
+      "Name",
+      56,
+      "Guard Gain",
+      "TID_HINT_GUARD_GAIN"
+    ],
+    [
+      "27000053",
+      "GlobalID",
+      56,
+      "Guard Gain",
+      "TID_HINT_GUARD_GAIN"
+    ],
+    [
+      "TID_HINT_GUARD_GAIN",
+      "TID",
+      56,
+      "Guard Gain",
+      "TID_HINT_GUARD_GAIN"
+    ],
+    [
+      "Guard Gain Time",
+      "Name",
+      57,
+      "Guard Gain Time",
+      "TID_HINT_GUARD_GAIN_TIME"
+    ],
+    [
+      "27000054",
+      "GlobalID",
+      57,
+      "Guard Gain Time",
+      "TID_HINT_GUARD_GAIN_TIME"
+    ],
+    [
+      "TID_HINT_GUARD_GAIN_TIME",
+      "TID",
+      57,
+      "Guard Gain Time",
+      "TID_HINT_GUARD_GAIN_TIME"
+    ],
+    [
+      "Guard Lose",
+      "Name",
+      58,
+      "Guard Lose",
+      "TID_HINT_GUARD_LOSE"
+    ],
+    [
+      "27000055",
+      "GlobalID",
+      58,
+      "Guard Lose",
+      "TID_HINT_GUARD_LOSE"
+    ],
+    [
+      "TID_HINT_GUARD_LOSE",
+      "TID",
+      58,
+      "Guard Lose",
+      "TID_HINT_GUARD_LOSE"
+    ],
+    [
+      "Single Player",
+      "Name",
+      59,
+      "Single Player",
+      "TID_HINT_SINGLE_PLAYER_REWARDS"
+    ],
+    [
+      "27000056",
+      "GlobalID",
+      59,
+      "Single Player",
+      "TID_HINT_SINGLE_PLAYER_REWARDS"
+    ],
+    [
+      "TID_HINT_SINGLE_PLAYER_REWARDS",
+      "TID",
+      59,
+      "Single Player",
+      "TID_HINT_SINGLE_PLAYER_REWARDS"
+    ],
+    [
+      "Trophy Count",
+      "Name",
+      60,
+      "Trophy Count",
+      "TID_HINT_TROPHY_COUNT"
+    ],
+    [
+      "27000057",
+      "GlobalID",
+      60,
+      "Trophy Count",
+      "TID_HINT_TROPHY_COUNT"
+    ],
+    [
+      "TID_HINT_TROPHY_COUNT",
+      "TID",
+      60,
+      "Trophy Count",
+      "TID_HINT_TROPHY_COUNT"
+    ],
+    [
+      "Achievements",
+      "Name",
+      61,
+      "Achievements",
+      "TID_HINT_ACHIEVEMENT_GEMS"
+    ],
+    [
+      "27000058",
+      "GlobalID",
+      61,
+      "Achievements",
+      "TID_HINT_ACHIEVEMENT_GEMS"
+    ],
+    [
+      "TID_HINT_ACHIEVEMENT_GEMS",
+      "TID",
+      61,
+      "Achievements",
+      "TID_HINT_ACHIEVEMENT_GEMS"
+    ],
+    [
+      "Town Hall Unlocks",
+      "Name",
+      62,
+      "Town Hall Unlocks",
+      "TID_HINT_UNLOCKS"
+    ],
+    [
+      "27000059",
+      "GlobalID",
+      62,
+      "Town Hall Unlocks",
+      "TID_HINT_UNLOCKS"
+    ],
+    [
+      "TID_HINT_UNLOCKS",
+      "TID",
+      62,
+      "Town Hall Unlocks",
+      "TID_HINT_UNLOCKS"
+    ],
+    [
+      "Rebuild clan castle",
+      "Name",
+      63,
+      "Rebuild clan castle",
+      "TID_HINT_REBUILD_CLANCASTLE"
+    ],
+    [
+      "27000060",
+      "GlobalID",
+      63,
+      "Rebuild clan castle",
+      "TID_HINT_REBUILD_CLANCASTLE"
+    ],
+    [
+      "TID_HINT_REBUILD_CLANCASTLE",
+      "TID",
+      63,
+      "Rebuild clan castle",
+      "TID_HINT_REBUILD_CLANCASTLE"
+    ],
+    [
+      "Clan Requests",
+      "Name",
+      64,
+      "Clan Requests",
+      "TID_HINT_CLAN_REINFORCEMENTS"
+    ],
+    [
+      "27000061",
+      "GlobalID",
+      64,
+      "Clan Requests",
+      "TID_HINT_CLAN_REINFORCEMENTS"
+    ],
+    [
+      "TID_HINT_CLAN_REINFORCEMENTS",
+      "TID",
+      64,
+      "Clan Requests",
+      "TID_HINT_CLAN_REINFORCEMENTS"
+    ],
+    [
+      "Clan Defend",
+      "Name",
+      65,
+      "Clan Defend",
+      "TID_HINT_CLAN_TROOP_DEPLOY"
+    ],
+    [
+      "27000062",
+      "GlobalID",
+      65,
+      "Clan Defend",
+      "TID_HINT_CLAN_TROOP_DEPLOY"
+    ],
+    [
+      "TID_HINT_CLAN_TROOP_DEPLOY",
+      "TID",
+      65,
+      "Clan Defend",
+      "TID_HINT_CLAN_TROOP_DEPLOY"
+    ],
+    [
+      "Lightning Spell",
+      "Name",
+      66,
+      "Lightning Spell",
+      "TID_HINT_SPELL_LIGTHNING"
+    ],
+    [
+      "27000063",
+      "GlobalID",
+      66,
+      "Lightning Spell",
+      "TID_HINT_SPELL_LIGTHNING"
+    ],
+    [
+      "TID_HINT_SPELL_LIGTHNING",
+      "TID",
+      66,
+      "Lightning Spell",
+      "TID_HINT_SPELL_LIGTHNING"
+    ],
+    [
+      "Healing Spell",
+      "Name",
+      67,
+      "Healing Spell",
+      "TID_HINT_SPELL_HEALING"
+    ],
+    [
+      "27000064",
+      "GlobalID",
+      67,
+      "Healing Spell",
+      "TID_HINT_SPELL_HEALING"
+    ],
+    [
+      "TID_HINT_SPELL_HEALING",
+      "TID",
+      67,
+      "Healing Spell",
+      "TID_HINT_SPELL_HEALING"
+    ],
+    [
+      "Rage Spell",
+      "Name",
+      68,
+      "Rage Spell",
+      "TID_HINT_SPELL_RAGE"
+    ],
+    [
+      "27000065",
+      "GlobalID",
+      68,
+      "Rage Spell",
+      "TID_HINT_SPELL_RAGE"
+    ],
+    [
+      "TID_HINT_SPELL_RAGE",
+      "TID",
+      68,
+      "Rage Spell",
+      "TID_HINT_SPELL_RAGE"
+    ],
+    [
+      "Jump spell",
+      "Name",
+      69,
+      "Jump spell",
+      "TID_HINT_SPELL_JUMP"
+    ],
+    [
+      "27000066",
+      "GlobalID",
+      69,
+      "Jump spell",
+      "TID_HINT_SPELL_JUMP"
+    ],
+    [
+      "TID_HINT_SPELL_JUMP",
+      "TID",
+      69,
+      "Jump spell",
+      "TID_HINT_SPELL_JUMP"
+    ],
+    [
+      "Jump spell2",
+      "Name",
+      70,
+      "Jump spell2",
+      "TID_HINT_SPELL_JUMP_2"
+    ],
+    [
+      "27000067",
+      "GlobalID",
+      70,
+      "Jump spell2",
+      "TID_HINT_SPELL_JUMP_2"
+    ],
+    [
+      "TID_HINT_SPELL_JUMP_2",
+      "TID",
+      70,
+      "Jump spell2",
+      "TID_HINT_SPELL_JUMP_2"
+    ],
+    [
+      "Jump spell Upgrade",
+      "Name",
+      71,
+      "Jump spell Upgrade",
+      "TID_HINT_SPELL_JUMP_DURATION"
+    ],
+    [
+      "27000068",
+      "GlobalID",
+      71,
+      "Jump spell Upgrade",
+      "TID_HINT_SPELL_JUMP_DURATION"
+    ],
+    [
+      "TID_HINT_SPELL_JUMP_DURATION",
+      "TID",
+      71,
+      "Jump spell Upgrade",
+      "TID_HINT_SPELL_JUMP_DURATION"
+    ],
+    [
+      "Freeze spell",
+      "Name",
+      72,
+      "Freeze spell",
+      "TID_HINT_SPELL_FREEZE"
+    ],
+    [
+      "27000069",
+      "GlobalID",
+      72,
+      "Freeze spell",
+      "TID_HINT_SPELL_FREEZE"
+    ],
+    [
+      "TID_HINT_SPELL_FREEZE",
+      "TID",
+      72,
+      "Freeze spell",
+      "TID_HINT_SPELL_FREEZE"
+    ],
+    [
+      "Freeze spell Upgrade",
+      "Name",
+      73,
+      "Freeze spell Upgrade",
+      "TID_HINT_SPELL_FREEZE_DURATION"
+    ],
+    [
+      "27000070",
+      "GlobalID",
+      73,
+      "Freeze spell Upgrade",
+      "TID_HINT_SPELL_FREEZE_DURATION"
+    ],
+    [
+      "TID_HINT_SPELL_FREEZE_DURATION",
+      "TID",
+      73,
+      "Freeze spell Upgrade",
+      "TID_HINT_SPELL_FREEZE_DURATION"
+    ],
+    [
+      "Forums",
+      "Name",
+      74,
+      "Forums",
+      "TID_HINT_FORUMS"
+    ],
+    [
+      "27000071",
+      "GlobalID",
+      74,
+      "Forums",
+      "TID_HINT_FORUMS"
+    ],
+    [
+      "TID_HINT_FORUMS",
+      "TID",
+      74,
+      "Forums",
+      "TID_HINT_FORUMS"
+    ],
+    [
+      "Laboratory",
+      "Name",
+      75,
+      "Laboratory",
+      "TID_HINT_LABORATORY"
+    ],
+    [
+      "27000072",
+      "GlobalID",
+      75,
+      "Laboratory",
+      "TID_HINT_LABORATORY"
+    ],
+    [
+      "TID_HINT_LABORATORY",
+      "TID",
+      75,
+      "Laboratory",
+      "TID_HINT_LABORATORY"
+    ],
+    [
+      "DPS",
+      "Name",
+      76,
+      "DPS",
+      "TID_HINT_DPS"
+    ],
+    [
+      "27000073",
+      "GlobalID",
+      76,
+      "DPS",
+      "TID_HINT_DPS"
+    ],
+    [
+      "TID_HINT_DPS",
+      "TID",
+      76,
+      "DPS",
+      "TID_HINT_DPS"
+    ],
+    [
+      "Cancel upgrades",
+      "Name",
+      77,
+      "Cancel upgrades",
+      "TID_HINT_LABORATORY_UPGRADES"
+    ],
+    [
+      "27000074",
+      "GlobalID",
+      77,
+      "Cancel upgrades",
+      "TID_HINT_LABORATORY_UPGRADES"
+    ],
+    [
+      "TID_HINT_LABORATORY_UPGRADES",
+      "TID",
+      77,
+      "Cancel upgrades",
+      "TID_HINT_LABORATORY_UPGRADES"
+    ],
+    [
+      "Usable While upgrading",
+      "Name",
+      78,
+      "Usable While upgrading",
+      "TID_HINT_USABLE_WHILE_UPGRADING"
+    ],
+    [
+      "27000075",
+      "GlobalID",
+      78,
+      "Usable While upgrading",
+      "TID_HINT_USABLE_WHILE_UPGRADING"
+    ],
+    [
+      "TID_HINT_USABLE_WHILE_UPGRADING",
+      "TID",
+      78,
+      "Usable While upgrading",
+      "TID_HINT_USABLE_WHILE_UPGRADING"
+    ],
+    [
+      "End Battle",
+      "Name",
+      79,
+      "End Battle",
+      "TID_HINT_END_BATTLE"
+    ],
+    [
+      "27000076",
+      "GlobalID",
+      79,
+      "End Battle",
+      "TID_HINT_END_BATTLE"
+    ],
+    [
+      "TID_HINT_END_BATTLE",
+      "TID",
+      79,
+      "End Battle",
+      "TID_HINT_END_BATTLE"
+    ],
+    [
+      "Report",
+      "Name",
+      80,
+      "Report",
+      "TID_HINT_CHAT_REPORT"
+    ],
+    [
+      "27000077",
+      "GlobalID",
+      80,
+      "Report",
+      "TID_HINT_CHAT_REPORT"
+    ],
+    [
+      "TID_HINT_CHAT_REPORT",
+      "TID",
+      80,
+      "Report",
+      "TID_HINT_CHAT_REPORT"
+    ],
+    [
+      "Report limit",
+      "Name",
+      81,
+      "Report limit",
+      "TID_HINT_CHAT_REPORT_LIMIT"
+    ],
+    [
+      "27000078",
+      "GlobalID",
+      81,
+      "Report limit",
+      "TID_HINT_CHAT_REPORT_LIMIT"
+    ],
+    [
+      "TID_HINT_CHAT_REPORT_LIMIT",
+      "TID",
+      81,
+      "Report limit",
+      "TID_HINT_CHAT_REPORT_LIMIT"
+    ],
+    [
+      "Revenge of revenge",
+      "Name",
+      82,
+      "Revenge of revenge",
+      "TID_HINT_REVENGE_OF_REVENGE"
+    ],
+    [
+      "27000079",
+      "GlobalID",
+      82,
+      "Revenge of revenge",
+      "TID_HINT_REVENGE_OF_REVENGE"
+    ],
+    [
+      "TID_HINT_REVENGE_OF_REVENGE",
+      "TID",
+      82,
+      "Revenge of revenge",
+      "TID_HINT_REVENGE_OF_REVENGE"
+    ],
+    [
+      "Battle end",
+      "Name",
+      83,
+      "Battle end",
+      "TID_HINT_BATTLE_ENDS"
+    ],
+    [
+      "27000080",
+      "GlobalID",
+      83,
+      "Battle end",
+      "TID_HINT_BATTLE_ENDS"
+    ],
+    [
+      "TID_HINT_BATTLE_ENDS",
+      "TID",
+      83,
+      "Battle end",
+      "TID_HINT_BATTLE_ENDS"
+    ],
+    [
+      "Ad for X-Bow",
+      "Name",
+      84,
+      "Ad for X-Bow",
+      "TID_HINT_XBOW_LVL_8"
+    ],
+    [
+      "27000081",
+      "GlobalID",
+      84,
+      "Ad for X-Bow",
+      "TID_HINT_XBOW_LVL_8"
+    ],
+    [
+      "TID_HINT_XBOW_LVL_8",
+      "TID",
+      84,
+      "Ad for X-Bow",
+      "TID_HINT_XBOW_LVL_8"
+    ],
+    [
+      "X-Bow target",
+      "Name",
+      85,
+      "X-Bow target",
+      "TID_HINT_XBOW_TARGETS_1"
+    ],
+    [
+      "27000082",
+      "GlobalID",
+      85,
+      "X-Bow target",
+      "TID_HINT_XBOW_TARGETS_1"
+    ],
+    [
+      "TID_HINT_XBOW_TARGETS_1",
+      "TID",
+      85,
+      "X-Bow target",
+      "TID_HINT_XBOW_TARGETS_1"
+    ],
+    [
+      "X-Bow target2",
+      "Name",
+      86,
+      "X-Bow target2",
+      "TID_HINT_XBOW_TARGETS_2"
+    ],
+    [
+      "27000083",
+      "GlobalID",
+      86,
+      "X-Bow target2",
+      "TID_HINT_XBOW_TARGETS_2"
+    ],
+    [
+      "TID_HINT_XBOW_TARGETS_2",
+      "TID",
+      86,
+      "X-Bow target2",
+      "TID_HINT_XBOW_TARGETS_2"
+    ],
+    [
+      "Inferno target",
+      "Name",
+      87,
+      "Inferno target",
+      "TID_HINT_INFERNO_TOWER_TARGETS_1"
+    ],
+    [
+      "27000084",
+      "GlobalID",
+      87,
+      "Inferno target",
+      "TID_HINT_INFERNO_TOWER_TARGETS_1"
+    ],
+    [
+      "TID_HINT_INFERNO_TOWER_TARGETS_1",
+      "TID",
+      87,
+      "Inferno target",
+      "TID_HINT_INFERNO_TOWER_TARGETS_1"
+    ],
+    [
+      "Inferno target2",
+      "Name",
+      88,
+      "Inferno target2",
+      "TID_HINT_INFERNO_TOWER_TARGETS_2"
+    ],
+    [
+      "27000085",
+      "GlobalID",
+      88,
+      "Inferno target2",
+      "TID_HINT_INFERNO_TOWER_TARGETS_2"
+    ],
+    [
+      "TID_HINT_INFERNO_TOWER_TARGETS_2",
+      "TID",
+      88,
+      "Inferno target2",
+      "TID_HINT_INFERNO_TOWER_TARGETS_2"
+    ],
+    [
+      "Resource boost",
+      "Name",
+      89,
+      "Resource boost",
+      "TID_HINT_BOOST_RESOURCES"
+    ],
+    [
+      "27000086",
+      "GlobalID",
+      89,
+      "Resource boost",
+      "TID_HINT_BOOST_RESOURCES"
+    ],
+    [
+      "TID_HINT_BOOST_RESOURCES",
+      "TID",
+      89,
+      "Resource boost",
+      "TID_HINT_BOOST_RESOURCES"
+    ],
+    [
+      "Spell boost",
+      "Name",
+      90,
+      "Spell boost",
+      "TID_HINT_BOOST_SPELLS"
+    ],
+    [
+      "27000087",
+      "GlobalID",
+      90,
+      "Spell boost",
+      "TID_HINT_BOOST_SPELLS"
+    ],
+    [
+      "TID_HINT_BOOST_SPELLS",
+      "TID",
+      90,
+      "Spell boost",
+      "TID_HINT_BOOST_SPELLS"
+    ],
+    [
+      "Training boost",
+      "Name",
+      91,
+      "Training boost",
+      "TID_HINT_BOOST_TRAINING"
+    ],
+    [
+      "27000088",
+      "GlobalID",
+      91,
+      "Training boost",
+      "TID_HINT_BOOST_TRAINING"
+    ],
+    [
+      "TID_HINT_BOOST_TRAINING",
+      "TID",
+      91,
+      "Training boost",
+      "TID_HINT_BOOST_TRAINING"
+    ],
+    [
+      "Use spells",
+      "Name",
+      92,
+      "Use spells",
+      "TID_HINT_USE_SPELLS"
+    ],
+    [
+      "27000089",
+      "GlobalID",
+      92,
+      "Use spells",
+      "TID_HINT_USE_SPELLS"
+    ],
+    [
+      "TID_HINT_USE_SPELLS",
+      "TID",
+      92,
+      "Use spells",
+      "TID_HINT_USE_SPELLS"
+    ],
+    [
+      "Dark Elixir Usage",
+      "Name",
+      93,
+      "Dark Elixir Usage",
+      "TID_HINT_DARK_ELIXIR_USAGE"
+    ],
+    [
+      "27000090",
+      "GlobalID",
+      93,
+      "Dark Elixir Usage",
+      "TID_HINT_DARK_ELIXIR_USAGE"
+    ],
+    [
+      "TID_HINT_DARK_ELIXIR_USAGE",
+      "TID",
+      93,
+      "Dark Elixir Usage",
+      "TID_HINT_DARK_ELIXIR_USAGE"
+    ],
+    [
+      "Dark Elixir Buildings",
+      "Name",
+      94,
+      "Dark Elixir Buildings",
+      "TID_HINT_DARK_ELIXIR_BUILDINGS"
+    ],
+    [
+      "27000091",
+      "GlobalID",
+      94,
+      "Dark Elixir Buildings",
+      "TID_HINT_DARK_ELIXIR_BUILDINGS"
+    ],
+    [
+      "TID_HINT_DARK_ELIXIR_BUILDINGS",
+      "TID",
+      94,
+      "Dark Elixir Buildings",
+      "TID_HINT_DARK_ELIXIR_BUILDINGS"
+    ],
+    [
+      "Dark Elixir Loot",
+      "Name",
+      95,
+      "Dark Elixir Loot",
+      "TID_HINT_DARK_ELIXIR_LOOT"
+    ],
+    [
+      "27000092",
+      "GlobalID",
+      95,
+      "Dark Elixir Loot",
+      "TID_HINT_DARK_ELIXIR_LOOT"
+    ],
+    [
+      "TID_HINT_DARK_ELIXIR_LOOT",
+      "TID",
+      95,
+      "Dark Elixir Loot",
+      "TID_HINT_DARK_ELIXIR_LOOT"
+    ],
+    [
+      "Use of heroes",
+      "Name",
+      96,
+      "Use of heroes",
+      "TID_HINT HEROES_USE"
+    ],
+    [
+      "27000093",
+      "GlobalID",
+      96,
+      "Use of heroes",
+      "TID_HINT HEROES_USE"
+    ],
+    [
+      "TID_HINT HEROES_USE",
+      "TID",
+      96,
+      "Use of heroes",
+      "TID_HINT HEROES_USE"
+    ],
+    [
+      "Heroes dont die",
+      "Name",
+      97,
+      "Heroes dont die",
+      "TID_HINT HEROES_DIE"
+    ],
+    [
+      "27000094",
+      "GlobalID",
+      97,
+      "Heroes dont die",
+      "TID_HINT HEROES_DIE"
+    ],
+    [
+      "TID_HINT HEROES_DIE",
+      "TID",
+      97,
+      "Heroes dont die",
+      "TID_HINT HEROES_DIE"
+    ],
+    [
+      "Heroes regenerate",
+      "Name",
+      98,
+      "Heroes regenerate",
+      "TID_HINT HEROES_REGENERATE"
+    ],
+    [
+      "27000095",
+      "GlobalID",
+      98,
+      "Heroes regenerate",
+      "TID_HINT HEROES_REGENERATE"
+    ],
+    [
+      "TID_HINT HEROES_REGENERATE",
+      "TID",
+      98,
+      "Heroes regenerate",
+      "TID_HINT HEROES_REGENERATE"
+    ],
+    [
+      "Barbarian king hint",
+      "Name",
+      99,
+      "Barbarian king hint",
+      "TID_HINT HERO_BARBARIAN_KING"
+    ],
+    [
+      "27000096",
+      "GlobalID",
+      99,
+      "Barbarian king hint",
+      "TID_HINT HERO_BARBARIAN_KING"
+    ],
+    [
+      "TID_HINT HERO_BARBARIAN_KING",
+      "TID",
+      99,
+      "Barbarian king hint",
+      "TID_HINT HERO_BARBARIAN_KING"
+    ],
+    [
+      "Archer Queen hint",
+      "Name",
+      100,
+      "Archer Queen hint",
+      "TID_HINT HERO_ARCHER_QUEEN"
+    ],
+    [
+      "27000097",
+      "GlobalID",
+      100,
+      "Archer Queen hint",
+      "TID_HINT HERO_ARCHER_QUEEN"
+    ],
+    [
+      "TID_HINT HERO_ARCHER_QUEEN",
+      "TID",
+      100,
+      "Archer Queen hint",
+      "TID_HINT HERO_ARCHER_QUEEN"
+    ],
+    [
+      "Loot bonus",
+      "Name",
+      101,
+      "Loot bonus",
+      "TID_HINT LOOT_BONUS"
+    ],
+    [
+      "27000098",
+      "GlobalID",
+      101,
+      "Loot bonus",
+      "TID_HINT LOOT_BONUS"
+    ],
+    [
+      "TID_HINT LOOT_BONUS",
+      "TID",
+      101,
+      "Loot bonus",
+      "TID_HINT LOOT_BONUS"
+    ],
+    [
+      "League placement",
+      "Name",
+      102,
+      "League placement",
+      "TID_HINT LEAGUE_PLACEMENT"
+    ],
+    [
+      "27000099",
+      "GlobalID",
+      102,
+      "League placement",
+      "TID_HINT LEAGUE_PLACEMENT"
+    ],
+    [
+      "TID_HINT LEAGUE_PLACEMENT",
+      "TID",
+      102,
+      "League placement",
+      "TID_HINT LEAGUE_PLACEMENT"
+    ],
+    [
+      "League promotion",
+      "Name",
+      103,
+      "League promotion",
+      "TID_HINT LEAGUE_PROMOTION"
+    ],
+    [
+      "27000100",
+      "GlobalID",
+      103,
+      "League promotion",
+      "TID_HINT LEAGUE_PROMOTION"
+    ],
+    [
+      "TID_HINT LEAGUE_PROMOTION",
+      "TID",
+      103,
+      "League promotion",
+      "TID_HINT LEAGUE_PROMOTION"
+    ],
+    [
+      "League demotion",
+      "Name",
+      104,
+      "League demotion",
+      "TID_HINT LEAGUE_DEMOTION"
+    ],
+    [
+      "27000101",
+      "GlobalID",
+      104,
+      "League demotion",
+      "TID_HINT LEAGUE_DEMOTION"
+    ],
+    [
+      "TID_HINT LEAGUE_DEMOTION",
+      "TID",
+      104,
+      "League demotion",
+      "TID_HINT LEAGUE_DEMOTION"
+    ],
+    [
+      "League shuffling",
+      "Name",
+      105,
+      "League shuffling",
+      "TID_HINT LEAGUE_SHUFFLING"
+    ],
+    [
+      "27000102",
+      "GlobalID",
+      105,
+      "League shuffling",
+      "TID_HINT LEAGUE_SHUFFLING"
+    ],
+    [
+      "TID_HINT LEAGUE_SHUFFLING",
+      "TID",
+      105,
+      "League shuffling",
+      "TID_HINT LEAGUE_SHUFFLING"
+    ],
+    [
+      "Tournament",
+      "Name",
+      106,
+      "Tournament",
+      "TID_HINT TOURNAMENT"
+    ],
+    [
+      "27000103",
+      "GlobalID",
+      106,
+      "Tournament",
+      "TID_HINT TOURNAMENT"
+    ],
+    [
+      "TID_HINT TOURNAMENT",
+      "TID",
+      106,
+      "Tournament",
+      "TID_HINT TOURNAMENT"
+    ],
+    [
+      "Air Mine Minion",
+      "Name",
+      107,
+      "Air Mine Minion",
+      "TID_HINT_AIR_MINE_MINION"
+    ],
+    [
+      "27000104",
+      "GlobalID",
+      107,
+      "Air Mine Minion",
+      "TID_HINT_AIR_MINE_MINION"
+    ],
+    [
+      "TID_HINT_AIR_MINE_MINION",
+      "TID",
+      107,
+      "Air Mine Minion",
+      "TID_HINT_AIR_MINE_MINION"
+    ],
+    [
+      "Village Edit Mode",
+      "Name",
+      108,
+      "Village Edit Mode",
+      "TID_HINT_VILLAGE_EDIT_MODE"
+    ],
+    [
+      "27000105",
+      "GlobalID",
+      108,
+      "Village Edit Mode",
+      "TID_HINT_VILLAGE_EDIT_MODE"
+    ],
+    [
+      "TID_HINT_VILLAGE_EDIT_MODE",
+      "TID",
+      108,
+      "Village Edit Mode",
+      "TID_HINT_VILLAGE_EDIT_MODE"
+    ],
+    [
+      "Trap upgrading",
+      "Name",
+      109,
+      "Trap upgrading",
+      "TID_HINT_TRAP_UPGRADING"
+    ],
+    [
+      "27000106",
+      "GlobalID",
+      109,
+      "Trap upgrading",
+      "TID_HINT_TRAP_UPGRADING"
+    ],
+    [
+      "TID_HINT_TRAP_UPGRADING",
+      "TID",
+      109,
+      "Trap upgrading",
+      "TID_HINT_TRAP_UPGRADING"
+    ],
+    [
+      "Safeguard progress",
+      "Name",
+      110,
+      "Safeguard progress",
+      "TID_HINT_SAFEGUARD_PROGRESS"
+    ],
+    [
+      "27000107",
+      "GlobalID",
+      110,
+      "Safeguard progress",
+      "TID_HINT_SAFEGUARD_PROGRESS"
+    ],
+    [
+      "TID_HINT_SAFEGUARD_PROGRESS",
+      "TID",
+      110,
+      "Safeguard progress",
+      "TID_HINT_SAFEGUARD_PROGRESS"
+    ],
+    [
+      "Clan War",
+      "Name",
+      111,
+      "Clan War",
+      "TID_HINT_CLAN_WAR"
+    ],
+    [
+      "27000108",
+      "GlobalID",
+      111,
+      "Clan War",
+      "TID_HINT_CLAN_WAR"
+    ],
+    [
+      "TID_HINT_CLAN_WAR",
+      "TID",
+      111,
+      "Clan War",
+      "TID_HINT_CLAN_WAR"
+    ],
+    [
+      "Name change",
+      "Name",
+      112,
+      "Name change",
+      "TID_HINT_NAMECHANGE"
+    ],
+    [
+      "27000109",
+      "GlobalID",
+      112,
+      "Name change",
+      "TID_HINT_NAMECHANGE"
+    ],
+    [
+      "TID_HINT_NAMECHANGE",
+      "TID",
+      112,
+      "Name change",
+      "TID_HINT_NAMECHANGE"
+    ],
+    [
+      "Storages are immune to damaging spells",
+      "Name",
+      113,
+      "Storages are immune to damaging spells",
+      "TID_HINT_STORAGES_SPELL_IMMUNITY"
+    ],
+    [
+      "27000110",
+      "GlobalID",
+      113,
+      "Storages are immune to damaging spells",
+      "TID_HINT_STORAGES_SPELL_IMMUNITY"
+    ],
+    [
+      "TID_HINT_STORAGES_SPELL_IMMUNITY",
+      "TID",
+      113,
+      "Storages are immune to damaging spells",
+      "TID_HINT_STORAGES_SPELL_IMMUNITY"
+    ],
+    [
+      "Clan chat profanity filter",
+      "Name",
+      114,
+      "Clan chat profanity filter",
+      "TID_HINT_CLAN_CHAT_PROFANITY_FILTER"
+    ],
+    [
+      "27000111",
+      "GlobalID",
+      114,
+      "Clan chat profanity filter",
+      "TID_HINT_CLAN_CHAT_PROFANITY_FILTER"
+    ],
+    [
+      "TID_HINT_CLAN_CHAT_PROFANITY_FILTER",
+      "TID",
+      114,
+      "Clan chat profanity filter",
+      "TID_HINT_CLAN_CHAT_PROFANITY_FILTER"
+    ],
+    [
+      "Haste Spell",
+      "Name",
+      115,
+      "Haste Spell",
+      "TID_HINT_SPELL_SPEEDUP"
+    ],
+    [
+      "27000112",
+      "GlobalID",
+      115,
+      "Haste Spell",
+      "TID_HINT_SPELL_SPEEDUP"
+    ],
+    [
+      "TID_HINT_SPELL_SPEEDUP",
+      "TID",
+      115,
+      "Haste Spell",
+      "TID_HINT_SPELL_SPEEDUP"
+    ],
+    [
+      "Earthquake Spell 1",
+      "Name",
+      116,
+      "Earthquake Spell 1",
+      "TID_HINT_SPELL_EARTHQUAKE1"
+    ],
+    [
+      "27000113",
+      "GlobalID",
+      116,
+      "Earthquake Spell 1",
+      "TID_HINT_SPELL_EARTHQUAKE1"
+    ],
+    [
+      "TID_HINT_SPELL_EARTHQUAKE1",
+      "TID",
+      116,
+      "Earthquake Spell 1",
+      "TID_HINT_SPELL_EARTHQUAKE1"
+    ],
+    [
+      "Earthquake Spell 2",
+      "Name",
+      117,
+      "Earthquake Spell 2",
+      "TID_HINT_SPELL_EARTHQUAKE2"
+    ],
+    [
+      "27000114",
+      "GlobalID",
+      117,
+      "Earthquake Spell 2",
+      "TID_HINT_SPELL_EARTHQUAKE2"
+    ],
+    [
+      "TID_HINT_SPELL_EARTHQUAKE2",
+      "TID",
+      117,
+      "Earthquake Spell 2",
+      "TID_HINT_SPELL_EARTHQUAKE2"
+    ],
+    [
+      "Toxic Spell 1",
+      "Name",
+      118,
+      "Toxic Spell 1",
+      "TID_HINT_SPELL_POISON_CLOUD1"
+    ],
+    [
+      "27000115",
+      "GlobalID",
+      118,
+      "Toxic Spell 1",
+      "TID_HINT_SPELL_POISON_CLOUD1"
+    ],
+    [
+      "TID_HINT_SPELL_POISON_CLOUD1",
+      "TID",
+      118,
+      "Toxic Spell 1",
+      "TID_HINT_SPELL_POISON_CLOUD1"
+    ],
+    [
+      "Toxic Spell 2",
+      "Name",
+      119,
+      "Toxic Spell 2",
+      "TID_HINT_SPELL_POISON_CLOUD2"
+    ],
+    [
+      "27000116",
+      "GlobalID",
+      119,
+      "Toxic Spell 2",
+      "TID_HINT_SPELL_POISON_CLOUD2"
+    ],
+    [
+      "TID_HINT_SPELL_POISON_CLOUD2",
+      "TID",
+      119,
+      "Toxic Spell 2",
+      "TID_HINT_SPELL_POISON_CLOUD2"
+    ],
+    [
+      "Dark Spells",
+      "Name",
+      120,
+      "Dark Spells",
+      "TID_HINT_DARK_SPELLS"
+    ],
+    [
+      "27000117",
+      "GlobalID",
+      120,
+      "Dark Spells",
+      "TID_HINT_DARK_SPELLS"
+    ],
+    [
+      "TID_HINT_DARK_SPELLS",
+      "TID",
+      120,
+      "Dark Spells",
+      "TID_HINT_DARK_SPELLS"
+    ],
+    [
+      "Artillery",
+      "Name",
+      121,
+      "Artillery",
+      "TID_HINT_ARTILLERY"
+    ],
+    [
+      "27000118",
+      "GlobalID",
+      121,
+      "Artillery",
+      "TID_HINT_ARTILLERY"
+    ],
+    [
+      "TID_HINT_ARTILLERY",
+      "TID",
+      121,
+      "Artillery",
+      "TID_HINT_ARTILLERY"
+    ],
+    [
+      "Artillery2",
+      "Name",
+      122,
+      "Artillery2",
+      "TID_HINT_ARTILLERY2"
+    ],
+    [
+      "27000119",
+      "GlobalID",
+      122,
+      "Artillery2",
+      "TID_HINT_ARTILLERY2"
+    ],
+    [
+      "TID_HINT_ARTILLERY2",
+      "TID",
+      122,
+      "Artillery2",
+      "TID_HINT_ARTILLERY2"
+    ],
+    [
+      "Artillery3",
+      "Name",
+      123,
+      "Artillery3",
+      "TID_HINT_ARTILLERY3"
+    ],
+    [
+      "27000120",
+      "GlobalID",
+      123,
+      "Artillery3",
+      "TID_HINT_ARTILLERY3"
+    ],
+    [
+      "TID_HINT_ARTILLERY3",
+      "TID",
+      123,
+      "Artillery3",
+      "TID_HINT_ARTILLERY3"
+    ],
+    [
+      "Grand Warden Hint",
+      "Name",
+      124,
+      "Grand Warden Hint",
+      "TID_HINT_HERO_GRAND_WARDEN"
+    ],
+    [
+      "27000121",
+      "GlobalID",
+      124,
+      "Grand Warden Hint",
+      "TID_HINT_HERO_GRAND_WARDEN"
+    ],
+    [
+      "TID_HINT_HERO_GRAND_WARDEN",
+      "TID",
+      124,
+      "Grand Warden Hint",
+      "TID_HINT_HERO_GRAND_WARDEN"
+    ],
+    [
+      "Grand Warden Mode",
+      "Name",
+      125,
+      "Grand Warden Mode",
+      "TID_HINT_HERO_GRAND_WARDEN"
+    ],
+    [
+      "27000122",
+      "GlobalID",
+      125,
+      "Grand Warden Mode",
+      "TID_HINT_HERO_GRAND_WARDEN"
+    ],
+    [
+      "TID_HINT_HERO_GRAND_WARDEN",
+      "TID",
+      125,
+      "Grand Warden Mode",
+      "TID_HINT_HERO_GRAND_WARDEN"
+    ],
+    [
+      "Artillery Target",
+      "Name",
+      126,
+      "Artillery Target",
+      "TID_HINT_ARTILLERY_TARGET"
+    ],
+    [
+      "27000123",
+      "GlobalID",
+      126,
+      "Artillery Target",
+      "TID_HINT_ARTILLERY_TARGET"
+    ],
+    [
+      "TID_HINT_ARTILLERY_TARGET",
+      "TID",
+      126,
+      "Artillery Target",
+      "TID_HINT_ARTILLERY_TARGET"
+    ],
+    [
+      "Artillery Target2",
+      "Name",
+      127,
+      "Artillery Target2",
+      "TID_HINT_ARTILLERY_TARGET2"
+    ],
+    [
+      "27000124",
+      "GlobalID",
+      127,
+      "Artillery Target2",
+      "TID_HINT_ARTILLERY_TARGET2"
+    ],
+    [
+      "TID_HINT_ARTILLERY_TARGET2",
+      "TID",
+      127,
+      "Artillery Target2",
+      "TID_HINT_ARTILLERY_TARGET2"
+    ],
+    [
+      "Artillery Target3",
+      "Name",
+      128,
+      "Artillery Target3",
+      "TID_HINT_ARTILLERY_TARGET3"
+    ],
+    [
+      "27000125",
+      "GlobalID",
+      128,
+      "Artillery Target3",
+      "TID_HINT_ARTILLERY_TARGET3"
+    ],
+    [
+      "TID_HINT_ARTILLERY_TARGET3",
+      "TID",
+      128,
+      "Artillery Target3",
+      "TID_HINT_ARTILLERY_TARGET3"
+    ],
+    [
+      "Treasury",
+      "Name",
+      129,
+      "Treasury",
+      "TID_HINT_TREASURY"
+    ],
+    [
+      "27000126",
+      "GlobalID",
+      129,
+      "Treasury",
+      "TID_HINT_TREASURY"
+    ],
+    [
+      "TID_HINT_TREASURY",
+      "TID",
+      129,
+      "Treasury",
+      "TID_HINT_TREASURY"
+    ],
+    [
+      "Loot Cart",
+      "Name",
+      130,
+      "Loot Cart",
+      "TID_HINT_LOOT_CART"
+    ],
+    [
+      "27000127",
+      "GlobalID",
+      130,
+      "Loot Cart",
+      "TID_HINT_LOOT_CART"
+    ],
+    [
+      "TID_HINT_LOOT_CART",
+      "TID",
+      130,
+      "Loot Cart",
+      "TID_HINT_LOOT_CART"
+    ],
+    [
+      "Star Bonus",
+      "Name",
+      131,
+      "Star Bonus",
+      "TID_HINT_STAR_BONUS"
+    ],
+    [
+      "27000128",
+      "GlobalID",
+      131,
+      "Star Bonus",
+      "TID_HINT_STAR_BONUS"
+    ],
+    [
+      "TID_HINT_STAR_BONUS",
+      "TID",
+      131,
+      "Star Bonus",
+      "TID_HINT_STAR_BONUS"
+    ],
+    [
+      "Star Bonus League",
+      "Name",
+      132,
+      "Star Bonus League",
+      "TID_HINT_STAR_BONUS_LEAGUE"
+    ],
+    [
+      "27000129",
+      "GlobalID",
+      132,
+      "Star Bonus League",
+      "TID_HINT_STAR_BONUS_LEAGUE"
+    ],
+    [
+      "TID_HINT_STAR_BONUS_LEAGUE",
+      "TID",
+      132,
+      "Star Bonus League",
+      "TID_HINT_STAR_BONUS_LEAGUE"
+    ],
+    [
+      "Rebuild boat",
+      "Name",
+      133,
+      "Rebuild boat",
+      "TID_HINT_REBUILD_BOAT"
+    ],
+    [
+      "27000130",
+      "GlobalID",
+      133,
+      "Rebuild boat",
+      "TID_HINT_REBUILD_BOAT"
+    ],
+    [
+      "TID_HINT_REBUILD_BOAT",
+      "TID",
+      133,
+      "Rebuild boat",
+      "TID_HINT_REBUILD_BOAT"
+    ],
+    [
+      "Troop abilities",
+      "Name",
+      134,
+      "Troop abilities",
+      "TID_HINT_TROOP_ABILITIES"
+    ],
+    [
+      "27000131",
+      "GlobalID",
+      134,
+      "Troop abilities",
+      "TID_HINT_TROOP_ABILITIES"
+    ],
+    [
+      "TID_HINT_TROOP_ABILITIES",
+      "TID",
+      134,
+      "Troop abilities",
+      "TID_HINT_TROOP_ABILITIES"
+    ],
+    [
+      "Resources are safe",
+      "Name",
+      135,
+      "Resources are safe",
+      "TID_HINT_RESOURCES_ARE_SAFE"
+    ],
+    [
+      "27000132",
+      "GlobalID",
+      135,
+      "Resources are safe",
+      "TID_HINT_RESOURCES_ARE_SAFE"
+    ],
+    [
+      "TID_HINT_RESOURCES_ARE_SAFE",
+      "TID",
+      135,
+      "Resources are safe",
+      "TID_HINT_RESOURCES_ARE_SAFE"
+    ],
+    [
+      "Archer Tower2",
+      "Name",
+      136,
+      "Archer Tower2",
+      "TID_HINT_ARCHER_TOWER2"
+    ],
+    [
+      "27000133",
+      "GlobalID",
+      136,
+      "Archer Tower2",
+      "TID_HINT_ARCHER_TOWER2"
+    ],
+    [
+      "TID_HINT_ARCHER_TOWER2",
+      "TID",
+      136,
+      "Archer Tower2",
+      "TID_HINT_ARCHER_TOWER2"
+    ],
+    [
+      "Swap Troops",
+      "Name",
+      137,
+      "Swap Troops",
+      "TID_HINT_SWAP_TROOPS"
+    ],
+    [
+      "27000134",
+      "GlobalID",
+      137,
+      "Swap Troops",
+      "TID_HINT_SWAP_TROOPS"
+    ],
+    [
+      "TID_HINT_SWAP_TROOPS",
+      "TID",
+      137,
+      "Swap Troops",
+      "TID_HINT_SWAP_TROOPS"
+    ],
+    [
+      "Gem Mine",
+      "Name",
+      138,
+      "Gem Mine",
+      "TID_HINT_GEM_MINE"
+    ],
+    [
+      "27000135",
+      "GlobalID",
+      138,
+      "Gem Mine",
+      "TID_HINT_GEM_MINE"
+    ],
+    [
+      "TID_HINT_GEM_MINE",
+      "TID",
+      138,
+      "Gem Mine",
+      "TID_HINT_GEM_MINE"
+    ],
+    [
+      "Airground Mines",
+      "Name",
+      139,
+      "Airground Mines",
+      "TID_HINT_AIRGROUND_MINES"
+    ],
+    [
+      "27000136",
+      "GlobalID",
+      139,
+      "Airground Mines",
+      "TID_HINT_AIRGROUND_MINES"
+    ],
+    [
+      "TID_HINT_AIRGROUND_MINES",
+      "TID",
+      139,
+      "Airground Mines",
+      "TID_HINT_AIRGROUND_MINES"
+    ],
+    [
+      "Push Trap",
+      "Name",
+      140,
+      "Push Trap",
+      "TID_HINT_PUSH_TRAP"
+    ],
+    [
+      "27000137",
+      "GlobalID",
+      140,
+      "Push Trap",
+      "TID_HINT_PUSH_TRAP"
+    ],
+    [
+      "TID_HINT_PUSH_TRAP",
+      "TID",
+      140,
+      "Push Trap",
+      "TID_HINT_PUSH_TRAP"
+    ],
+    [
+      "Crusher",
+      "Name",
+      141,
+      "Crusher",
+      "TID_HINT_CRUSHER"
+    ],
+    [
+      "27000138",
+      "GlobalID",
+      141,
+      "Crusher",
+      "TID_HINT_CRUSHER"
+    ],
+    [
+      "TID_HINT_CRUSHER",
+      "TID",
+      141,
+      "Crusher",
+      "TID_HINT_CRUSHER"
+    ],
+    [
+      "Clock Tower",
+      "Name",
+      142,
+      "Clock Tower",
+      "TID_HINT_CLOCK_TOWER"
+    ],
+    [
+      "27000139",
+      "GlobalID",
+      142,
+      "Clock Tower",
+      "TID_HINT_CLOCK_TOWER"
+    ],
+    [
+      "TID_HINT_CLOCK_TOWER",
+      "TID",
+      142,
+      "Clock Tower",
+      "TID_HINT_CLOCK_TOWER"
+    ],
+    [
+      "Toxic Minion",
+      "Name",
+      143,
+      "Toxic Minion",
+      "TID_HINT_TOXIC_MINION"
+    ],
+    [
+      "27000140",
+      "GlobalID",
+      143,
+      "Toxic Minion",
+      "TID_HINT_TOXIC_MINION"
+    ],
+    [
+      "TID_HINT_TOXIC_MINION",
+      "TID",
+      143,
+      "Toxic Minion",
+      "TID_HINT_TOXIC_MINION"
+    ],
+    [
+      "Warmachine1",
+      "Name",
+      144,
+      "Warmachine1",
+      "TID_HINT_WARMACHINE1"
+    ],
+    [
+      "27000141",
+      "GlobalID",
+      144,
+      "Warmachine1",
+      "TID_HINT_WARMACHINE1"
+    ],
+    [
+      "TID_HINT_WARMACHINE1",
+      "TID",
+      144,
+      "Warmachine1",
+      "TID_HINT_WARMACHINE1"
+    ],
+    [
+      "Warmachine2",
+      "Name",
+      145,
+      "Warmachine2",
+      "TID_HINT_WARMACHINE2"
+    ],
+    [
+      "27000142",
+      "GlobalID",
+      145,
+      "Warmachine2",
+      "TID_HINT_WARMACHINE2"
+    ],
+    [
+      "TID_HINT_WARMACHINE2",
+      "TID",
+      145,
+      "Warmachine2",
+      "TID_HINT_WARMACHINE2"
+    ],
+    [
+      "Gear Up",
+      "Name",
+      146,
+      "Gear Up",
+      "TID_HINT_GEAR_UP"
+    ],
+    [
+      "27000143",
+      "GlobalID",
+      146,
+      "Gear Up",
+      "TID_HINT_GEAR_UP"
+    ],
+    [
+      "TID_HINT_GEAR_UP",
+      "TID",
+      146,
+      "Gear Up",
+      "TID_HINT_GEAR_UP"
+    ],
+    [
+      "VS Battle2",
+      "Name",
+      147,
+      "VS Battle2",
+      "TID_HINT_VERSUS_BATTLE2"
+    ],
+    [
+      "27000144",
+      "GlobalID",
+      147,
+      "VS Battle2",
+      "TID_HINT_VERSUS_BATTLE2"
+    ],
+    [
+      "TID_HINT_VERSUS_BATTLE2",
+      "TID",
+      147,
+      "VS Battle2",
+      "TID_HINT_VERSUS_BATTLE2"
+    ],
+    [
+      "Clan Games",
+      "Name",
+      148,
+      "Clan Games",
+      "TID_HINT_CLAN_GAMES"
+    ],
+    [
+      "27000145",
+      "GlobalID",
+      148,
+      "Clan Games",
+      "TID_HINT_CLAN_GAMES"
+    ],
+    [
+      "TID_HINT_CLAN_GAMES",
+      "TID",
+      148,
+      "Clan Games",
+      "TID_HINT_CLAN_GAMES"
+    ],
+    [
+      "Trader",
+      "Name",
+      149,
+      "Trader",
+      "TID_HINT_TRADER"
+    ],
+    [
+      "27000146",
+      "GlobalID",
+      149,
+      "Trader",
+      "TID_HINT_TRADER"
+    ],
+    [
+      "TID_HINT_TRADER",
+      "TID",
+      149,
+      "Trader",
+      "TID_HINT_TRADER"
+    ],
+    [
+      "TH12 Weapon",
+      "Name",
+      150,
+      "TH12 Weapon",
+      "TID_HINT_TH12_WEAPON"
+    ],
+    [
+      "27000147",
+      "GlobalID",
+      150,
+      "TH12 Weapon",
+      "TID_HINT_TH12_WEAPON"
+    ],
+    [
+      "TID_HINT_TH12_WEAPON",
+      "TID",
+      150,
+      "TH12 Weapon",
+      "TID_HINT_TH12_WEAPON"
+    ],
+    [
+      "TH12 Max Weapon",
+      "Name",
+      151,
+      "TH12 Max Weapon",
+      "TID_HINT_TH12_MAX_LEVEL_WEAPON"
+    ],
+    [
+      "27000148",
+      "GlobalID",
+      151,
+      "TH12 Max Weapon",
+      "TID_HINT_TH12_MAX_LEVEL_WEAPON"
+    ],
+    [
+      "TID_HINT_TH12_MAX_LEVEL_WEAPON",
+      "TID",
+      151,
+      "TH12 Max Weapon",
+      "TID_HINT_TH12_MAX_LEVEL_WEAPON"
+    ],
+    [
+      "Clan War Leagues",
+      "Name",
+      152,
+      "Clan War Leagues",
+      "TID_HINT_CLAN_WAR_LEAGUES_1"
+    ],
+    [
+      "27000149",
+      "GlobalID",
+      152,
+      "Clan War Leagues",
+      "TID_HINT_CLAN_WAR_LEAGUES_1"
+    ],
+    [
+      "TID_HINT_CLAN_WAR_LEAGUES_1",
+      "TID",
+      152,
+      "Clan War Leagues",
+      "TID_HINT_CLAN_WAR_LEAGUES_1"
+    ],
+    [
+      "League Shop",
+      "Name",
+      153,
+      "League Shop",
+      "TID_HINT_LEAGUE_SHOP"
+    ],
+    [
+      "27000150",
+      "GlobalID",
+      153,
+      "League Shop",
+      "TID_HINT_LEAGUE_SHOP"
+    ],
+    [
+      "TID_HINT_LEAGUE_SHOP",
+      "TID",
+      153,
+      "League Shop",
+      "TID_HINT_LEAGUE_SHOP"
+    ],
+    [
+      "Scattershot",
+      "Name",
+      154,
+      "Scattershot",
+      "TID_HINT_SCATTERSHOT"
+    ],
+    [
+      "27000151",
+      "GlobalID",
+      154,
+      "Scattershot",
+      "TID_HINT_SCATTERSHOT"
+    ],
+    [
+      "TID_HINT_SCATTERSHOT",
+      "TID",
+      154,
+      "Scattershot",
+      "TID_HINT_SCATTERSHOT"
+    ],
+    [
+      "Royal Champion Hint",
+      "Name",
+      155,
+      "Royal Champion Hint",
+      "TID_HINT_ROYAL_CHAMPION"
+    ],
+    [
+      "27000152",
+      "GlobalID",
+      155,
+      "Royal Champion Hint",
+      "TID_HINT_ROYAL_CHAMPION"
+    ],
+    [
+      "TID_HINT_ROYAL_CHAMPION",
+      "TID",
+      155,
+      "Royal Champion Hint",
+      "TID_HINT_ROYAL_CHAMPION"
+    ],
+    [
+      "Yeti",
+      "Name",
+      156,
+      "Yeti",
+      "TID_HINT_YETI"
+    ],
+    [
+      "27000153",
+      "GlobalID",
+      156,
+      "Yeti",
+      "TID_HINT_YETI"
+    ],
+    [
+      "TID_HINT_YETI",
+      "TID",
+      156,
+      "Yeti",
+      "TID_HINT_YETI"
+    ],
+    [
+      "Siege Barracks",
+      "Name",
+      157,
+      "Siege Barracks",
+      "TID_HINT_SIEGE BARRACKS"
+    ],
+    [
+      "27000154",
+      "GlobalID",
+      157,
+      "Siege Barracks",
+      "TID_HINT_SIEGE BARRACKS"
+    ],
+    [
+      "TID_HINT_SIEGE BARRACKS",
+      "TID",
+      157,
+      "Siege Barracks",
+      "TID_HINT_SIEGE BARRACKS"
+    ]
+  ]
+}

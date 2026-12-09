@@ -1,0 +1,87 @@
+{
+  "category": "buildings",
+  "table": "logic/building_parts_layout",
+  "source_file": "logic/building_parts_layout.csv",
+  "record_count": 7,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "CcPlayerHouse",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CcPlayerHouse",
+        "PartSlots": "Ground",
+        "SlotTID": "TID_BUILDING_CUSTOMIZE_CATEGORY_GROUND",
+        "DefaultPart": "PlayerHouse_Ground_Fence01"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "PartSlots": "Foot",
+        "SlotTID": "TID_BUILDING_CUSTOMIZE_CATEGORY_FOOT",
+        "DefaultPart": "PlayerHouse_Foot_Classic01"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "PartSlots": "Roof",
+        "SlotTID": "TID_BUILDING_CUSTOMIZE_CATEGORY_ROOF",
+        "DefaultPart": "PlayerHouse_Roof_Classic01"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "PartSlots": "Deco",
+        "SlotTID": "TID_BUILDING_CUSTOMIZE_CATEGORY_DECO",
+        "DefaultPart": "PlayerHouse_Deco_Mundane01"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "CcPlayerHouseUnoccupied",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CcPlayerHouseUnoccupied",
+        "PartSlots": "Ground",
+        "SlotTID": "TID_BUILDING_CUSTOMIZE_CATEGORY_GROUND",
+        "DefaultPart": "EmptyHouse_Ground_01"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "PartSlots": "Roof",
+        "SlotTID": "TID_BUILDING_CUSTOMIZE_CATEGORY_ROOF",
+        "DefaultPart": "EmptyHouse_Roof_01"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "PartSlots": "Deco",
+        "SlotTID": "TID_BUILDING_CUSTOMIZE_CATEGORY_DECO",
+        "DefaultPart": "EmptyHouse_Deco_01"
+      }
+    }
+  ]
+}

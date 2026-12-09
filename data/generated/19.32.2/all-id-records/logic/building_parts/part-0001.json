@@ -1,0 +1,2218 @@
+{
+  "category": "buildings",
+  "table": "logic/building_parts",
+  "source_file": "logic/building_parts.csv",
+  "record_count": 170,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Fence01",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Fence01",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_fence01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Terrace01",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Terrace01",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_terrace01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Stones01",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Stones01",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_stones01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Stones02",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Stones02",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_stones02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Gold01",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Gold01",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_gold01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Winter01",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Winter01",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_winter01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Clashmas01",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Clashmas01",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_clashmas01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Grass01",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Grass01",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_grass01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Classic01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Classic01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_classic01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Classic02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Classic02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_classic02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Classic03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Classic03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_classic03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Classic04",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Classic04",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_classic04",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "DEPRECATED_PlayerHouse_Roof_Classic05",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "DEPRECATED_PlayerHouse_Roof_Classic05",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_classic05",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Thatch01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Thatch01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_thatch01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Thatch04",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Thatch04",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_thatch04",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Square01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Square01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_square01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Square02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Square02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_square02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Square03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Square03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_square03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "DEPRECATED_PlayerHouse_Roof_Square04",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "DEPRECATED_PlayerHouse_Roof_Square04",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_square04",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Tent01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Tent01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_tent01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Tent02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Tent02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_tent02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Tent03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Tent03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_tent03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Tent04",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Tent04",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_tent04",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Cross01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Cross01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_cross01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Cross02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Cross02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_cross02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Cross03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Cross03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_cross03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Castle01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Castle01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_castle01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Castle02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Castle02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_castle02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Castle03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Castle03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_castle03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Castle04",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Castle04",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_castle04",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Castle05",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Castle05",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_castle05",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Gold01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Gold01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_gold01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Gold02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Gold02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_gold02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Gold03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Gold03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_gold03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Gold04",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Gold04",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_gold04",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Gold05",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Gold05",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_gold05",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Gold06",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Gold06",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_gold06",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Gold07",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Gold07",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_gold07",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Stone01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Stone01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_stone01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Grass01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Grass01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_grass01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Grass02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Grass02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_grass02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Windmill01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Windmill01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_windmill01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Windmill02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Windmill02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_windmill02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Windmill03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Windmill03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_windmill03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Windmill04",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Windmill04",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_windmill04",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Windmill05",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Windmill05",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_windmill05",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Clashmas01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Clashmas01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_clashmas02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Winter01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Winter01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_winter01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Classic01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Classic01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_classic01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Stone01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Stone01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_stone01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Stone02",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Stone02",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_stone02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Stilt01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Stilt01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_stilt01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Hole01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Hole01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_hole01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Thatch01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Thatch01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_thatch01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Grass01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Grass01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_grass01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Clashmas01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Clashmas01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_clashmas01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Winter01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Winter01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_winter01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Winter02",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Winter02",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_winter02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Mundane01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Mundane01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_mundane01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Mundane02",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Mundane02",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_mundane02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Mundane03",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Mundane03",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_mundane03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Mundane04",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Mundane04",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_mundane04",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Weapon01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Weapon01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_weapon01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Weapon02",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Weapon02",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_weapon02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Food01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Food01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_food01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Tree01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Tree01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_tree01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Gold02",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Gold02",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_gold02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Clashmas01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Clashmas01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_clashmas01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Clashmas02",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Clashmas02",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_clashmas02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": "DEPRECATED_PlayerHouse_Deco_Clashmas03",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "DEPRECATED_PlayerHouse_Deco_Clashmas03",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_clashmas03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Winter01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Winter01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_winter01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Flamingo",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Flamingo",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_flamingo01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": "EmptyHouse_Ground_01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "EmptyHouse_Ground_01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_empty01",
+        "Layout": "CcPlayerHouseUnoccupied",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": "EmptyHouse_Ground_02",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "EmptyHouse_Ground_02",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_empty02",
+        "Layout": "CcPlayerHouseUnoccupied",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": "EmptyHouse_Roof_01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "EmptyHouse_Roof_01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_empty01",
+        "Layout": "CcPlayerHouseUnoccupied",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": "EmptyHouse_Roof_02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "EmptyHouse_Roof_02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_empty02",
+        "Layout": "CcPlayerHouseUnoccupied",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": "EmptyHouse_Roof_03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "EmptyHouse_Roof_03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_empty03",
+        "Layout": "CcPlayerHouseUnoccupied",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": "EmptyHouse_Deco_01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "EmptyHouse_Deco_01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_empty01",
+        "Layout": "CcPlayerHouseUnoccupied",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Fancy01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Fancy01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_fancy01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Fancy01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Fancy01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_fancy01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Gold01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Gold01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_gold01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Fancy02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Fancy02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_fancy02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Fancy03",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Fancy03",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_fancy03",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Stone01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Stone01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_stone01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Fence02",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Fence02",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_fence02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Winter02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Winter02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_winter02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Gold02",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Gold02",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_gold02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Goblin",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Goblin",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_goblin01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Goblin",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Goblin",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_goblin01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Goblin",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Goblin",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_goblin01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Goblin",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Goblin",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_goblin01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Chess",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Chess",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_chess01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Chess",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Chess",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_chess01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Chess",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Chess",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_chess01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Chess",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Chess",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_chess01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Laundry",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Laundry",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_laundry01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Crystals",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Crystals",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_crystals01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Cauldron",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Cauldron",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_cauldron01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Chess02",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Chess02",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_chess02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Chess02",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Chess02",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_chess02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Greenhouse01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Greenhouse01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_greenhouse01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Greenhouse01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Greenhouse01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_greenhouse01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Greenhouse01",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Greenhouse01",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_greenhouse01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Greenhouse01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Greenhouse01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_greenhouse01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Summer01",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Summer01",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_summer01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Summer01",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Summer01",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_summer01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Summer01",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Summer01",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_summer01",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Summer02",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Summer02",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_summer02",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Halloween23",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Halloween23",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_halloween23",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Halloween23",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Halloween23",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_halloween23",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Clashmas23",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Clashmas23",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_clashmas23",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Clashmas23",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Clashmas23",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_clashmas23",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_Clashmas23",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_Clashmas23",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_clashmas23",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_Clashmas23",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_Clashmas23",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_clashmas23",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_lny24",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_lny24",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_lny24",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_lny24",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_lny24",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_lny24",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_lny24",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_lny24",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_lny24",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_lny24",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_lny24",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_lny24",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_wildwest",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_wildwest",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_wildwest",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_wildwest",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_wildwest",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_wildwest",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_football",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_football",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_haaland",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_football",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_football",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_haaland",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_football",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_football",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_haaland",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_football",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_football",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_haaland",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_clashgames",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_clashgames",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_clash_games",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_clashgames",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_clashgames",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_clash_games",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_anime",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_anime",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_anime",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_anime",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_anime",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_anime",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_anime",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_anime",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_anime",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_anime",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_anime",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_anime",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_ttrpg",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_ttrpg",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_ttrpg",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_ttrpg",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_ttrpg",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_ttrpg",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_halloween_2024",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_halloween_2024",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_halloween_2024",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_halloween_2024",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_halloween_2024",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_halloween_2024",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_clashmas_2024",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_clashmas_2024",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_clashmas24",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_clashmas_2024",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_clashmas_2024",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_clashmas24",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_lny25",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_lny25",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_lny25",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_lny25",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_lny25",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_lny25",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_april25",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_april25",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/april25.sc#playerhouse_parts/deco_april25",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_april25",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_april25",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/april25.sc#playerhouse_parts/ground_april25",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_darkdays",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_darkdays",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_darkdays",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_darkdays",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_darkdays",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_darkdays",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_clasharama",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_clasharama",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_clasharama",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_clasharama",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_clasharama",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_clasharama",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_clasharama",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_clasharama",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_clasharama",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_clasharama",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_clasharama",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_clasharama",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_clashoween25",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_clashoween25",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_clashoween25",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_clashoween25",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_clashoween25",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_clashoween25",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_frostage",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_frostage",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_frostage",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_frostage",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_frostage",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_frostage",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_lny26",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_lny26",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_lny26",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_lny26",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_lny26",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_lny26",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_clash_hella",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_clash_hella",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_clash_hella",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_clash_hella",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_clash_hella",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_clash_hella",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_anime26",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_anime26",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_anime26",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_anime26",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_anime26",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_anime26",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_anime26",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_anime26",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_anime26",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_anime26",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_anime26",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_anime26",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_quest",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_quest",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_quest",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_quest",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_quest",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_quest",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_quest",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_quest",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_quest",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_quest",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_quest",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_quest",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Cosmic2",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Cosmic2",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_cosmic2",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_WWE26",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_WWE26",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_wwe26",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_WWE26",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_WWE26",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_wwe26",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Cosmic2",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Cosmic2",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_cosmic2",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Deco_Winter_Hunt",
+      "text_id": "TID_PART_HOUSE_DECO",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Deco_Winter_Hunt",
+        "TID": "TID_PART_HOUSE_DECO",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/deco_winterhunt",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Deco"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Roof_Winter_Hunt",
+      "text_id": "TID_PART_HOUSE_ROOF",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Roof_Winter_Hunt",
+        "TID": "TID_PART_HOUSE_ROOF",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/roof_winterhunt",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Roof"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Foot_lny27",
+      "text_id": "TID_PART_HOUSE_FOOT",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Foot_lny27",
+        "TID": "TID_PART_HOUSE_FOOT",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/walls_lny27",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Foot"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": "PlayerHouse_Ground_lny27",
+      "text_id": "TID_PART_HOUSE_GROUND",
+      "identifier_fields": {
+        "Name": "PlayerHouse_Ground_lny27",
+        "TID": "TID_PART_HOUSE_GROUND",
+        "Sprite": "sc/buildings_cc.sc#playerhouse_parts/ground_lny27",
+        "Layout": "CcPlayerHouse",
+        "LayoutSlot": "Ground"
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "source_file": "csv/button_tags.csv",
+  "table": "csv/button_tags",
+  "source_headers": [
+    "Name",
+    "SWF",
+    "ExportName",
+    "AnimationMode",
+    "Anchor",
+    "OffsetX",
+    "OffsetY"
+  ],
+  "headers": [
+    "Name",
+    "SWF",
+    "ExportName",
+    "AnimationMode",
+    "Anchor",
+    "OffsetX",
+    "OffsetY"
+  ],
+  "source_types_row": [
+    "String",
+    "String",
+    "String",
+    "String",
+    "String",
+    "int",
+    "int"
+  ],
+  "row_count": 10,
+  "rows_excluded_3d": 0,
+  "rows": [
+    {
+      "_row_index": 3,
+      "Name": "NewNotification",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "TOP_RIGHT",
+      "OffsetX": "-5",
+      "OffsetY": "20"
+    },
+    {
+      "_row_index": 4,
+      "Name": "NewNotificationEditLayouts",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "TOP",
+      "OffsetX": "0",
+      "OffsetY": "0"
+    },
+    {
+      "_row_index": 5,
+      "Name": "NewNotificationInventory",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "TOP_LEFT",
+      "OffsetX": "5",
+      "OffsetY": "10"
+    },
+    {
+      "_row_index": 6,
+      "Name": "NewNotificationProfile",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "BOTTOM_LEFT",
+      "OffsetX": "100",
+      "OffsetY": "-20"
+    },
+    {
+      "_row_index": 7,
+      "Name": "NewNotificationTop",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "TOP",
+      "OffsetX": "0",
+      "OffsetY": "0"
+    },
+    {
+      "_row_index": 8,
+      "Name": "NewNotificationRight",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "RIGHT",
+      "OffsetX": "0",
+      "OffsetY": "0"
+    },
+    {
+      "_row_index": 9,
+      "Name": "NewNotificationArmy",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "TOP_LEFT",
+      "OffsetX": "0",
+      "OffsetY": "0"
+    },
+    {
+      "_row_index": 10,
+      "Name": "NewNotificationBattle",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "TOP_RIGHT",
+      "OffsetX": "0",
+      "OffsetY": "55"
+    },
+    {
+      "_row_index": 11,
+      "Name": "NewNotificationLeft",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "CENTER",
+      "OffsetX": "0",
+      "OffsetY": "0"
+    },
+    {
+      "_row_index": 12,
+      "Name": "NewNotificationTopLeft",
+      "SWF": "sc/hud.sc",
+      "ExportName": "hud_notification_new",
+      "AnimationMode": "PLAY_ASSET",
+      "Anchor": "TOP_LEFT",
+      "OffsetX": "0",
+      "OffsetY": "1"
+    }
+  ]
+}

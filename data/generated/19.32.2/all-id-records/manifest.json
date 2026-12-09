@@ -1,0 +1,2024 @@
+{
+  "game_version": "19.32.2",
+  "note": "Split by source table and chunk. Complete table rows are stored under tables/. ID records keep only key and identifier-like columns.",
+  "record_count": 287021,
+  "chunk_size": 5000,
+  "tables": [
+    {
+      "table": "csv/animation_expressions",
+      "source_file": "csv/animation_expressions.csv",
+      "category": "other_game_data",
+      "record_count": 1,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/animation_expressions/part-0001.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "table": "csv/animation_transitions",
+      "source_file": "csv/animation_transitions.csv",
+      "category": "other_game_data",
+      "record_count": 21,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/animation_transitions/part-0001.json",
+          "count": 21
+        }
+      ]
+    },
+    {
+      "table": "csv/animations",
+      "source_file": "csv/animations.csv",
+      "category": "other_game_data",
+      "record_count": 11057,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/animations/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/csv/animations/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/csv/animations/part-0003.json",
+          "count": 1057
+        }
+      ]
+    },
+    {
+      "table": "csv/assets",
+      "source_file": "csv/assets.csv",
+      "category": "other_game_data",
+      "record_count": 57,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/assets/part-0001.json",
+          "count": 57
+        }
+      ]
+    },
+    {
+      "table": "csv/billing_packages",
+      "source_file": "csv/billing_packages.csv",
+      "category": "other_game_data",
+      "record_count": 427,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/billing_packages/part-0001.json",
+          "count": 427
+        }
+      ]
+    },
+    {
+      "table": "csv/boombox",
+      "source_file": "csv/boombox.csv",
+      "category": "other_game_data",
+      "record_count": 18,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/boombox/part-0001.json",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "table": "csv/builder_menu",
+      "source_file": "csv/builder_menu.csv",
+      "category": "other_game_data",
+      "record_count": 1,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/builder_menu/part-0001.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "table": "csv/button_tags",
+      "source_file": "csv/button_tags.csv",
+      "category": "other_game_data",
+      "record_count": 10,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/button_tags/part-0001.json",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "table": "csv/chat_rules",
+      "source_file": "csv/chat_rules.csv",
+      "category": "other_game_data",
+      "record_count": 7,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/chat_rules/part-0001.json",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "table": "csv/chiefs_journey_features",
+      "source_file": "csv/chiefs_journey_features.csv",
+      "category": "other_game_data",
+      "record_count": 32,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/chiefs_journey_features/part-0001.json",
+          "count": 32
+        }
+      ]
+    },
+    {
+      "table": "csv/client_globals",
+      "source_file": "csv/client_globals.csv",
+      "category": "other_game_data",
+      "record_count": 640,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/client_globals/part-0001.json",
+          "count": 640
+        }
+      ]
+    },
+    {
+      "table": "csv/credits",
+      "source_file": "csv/credits.csv",
+      "category": "other_game_data",
+      "record_count": 212,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/credits/part-0001.json",
+          "count": 212
+        }
+      ]
+    },
+    {
+      "table": "csv/deeplinks",
+      "source_file": "csv/deeplinks.csv",
+      "category": "other_game_data",
+      "record_count": 80,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/deeplinks/part-0001.json",
+          "count": 80
+        }
+      ]
+    },
+    {
+      "table": "csv/deploy_steps",
+      "source_file": "csv/deploy_steps.csv",
+      "category": "other_game_data",
+      "record_count": 333,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/deploy_steps/part-0001.json",
+          "count": 333
+        }
+      ]
+    },
+    {
+      "table": "csv/event_entries",
+      "source_file": "csv/event_entries.csv",
+      "category": "other_game_data",
+      "record_count": 46,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/event_entries/part-0001.json",
+          "count": 46
+        }
+      ]
+    },
+    {
+      "table": "csv/event_themes",
+      "source_file": "csv/event_themes.csv",
+      "category": "other_game_data",
+      "record_count": 3,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/event_themes/part-0001.json",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "table": "csv/helpshift",
+      "source_file": "csv/helpshift.csv",
+      "category": "other_game_data",
+      "record_count": 5,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/helpshift/part-0001.json",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "table": "csv/hints",
+      "source_file": "csv/hints.csv",
+      "category": "other_game_data",
+      "record_count": 155,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/hints/part-0001.json",
+          "count": 155
+        }
+      ]
+    },
+    {
+      "table": "csv/hud_infos",
+      "source_file": "csv/hud_infos.csv",
+      "category": "other_game_data",
+      "record_count": 6,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/hud_infos/part-0001.json",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "table": "csv/preview_scenarios",
+      "source_file": "csv/preview_scenarios.csv",
+      "category": "other_game_data",
+      "record_count": 6778,
+      "chunk_count": 2,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/preview_scenarios/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/csv/preview_scenarios/part-0002.json",
+          "count": 1778
+        }
+      ]
+    },
+    {
+      "table": "csv/resource_packs",
+      "source_file": "csv/resource_packs.csv",
+      "category": "other_game_data",
+      "record_count": 15,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/resource_packs/part-0001.json",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "table": "csv/skin_cameras",
+      "source_file": "csv/skin_cameras.csv",
+      "category": "skins_and_equipment",
+      "record_count": 118,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/skin_cameras/part-0001.json",
+          "count": 118
+        }
+      ]
+    },
+    {
+      "table": "csv/skin_projectile_vis",
+      "source_file": "csv/skin_projectile_vis.csv",
+      "category": "skins_and_equipment",
+      "record_count": 237,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/skin_projectile_vis/part-0001.json",
+          "count": 237
+        }
+      ]
+    },
+    {
+      "table": "localization/ar",
+      "source_file": "localization/ar.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/ar/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/ar/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/ar/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/cn",
+      "source_file": "localization/cn.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/cn/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/cn/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/cn/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/cnt",
+      "source_file": "localization/cnt.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/cnt/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/cnt/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/cnt/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/de",
+      "source_file": "localization/de.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/de/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/de/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/de/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/es",
+      "source_file": "localization/es.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/es/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/es/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/es/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/fa",
+      "source_file": "localization/fa.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/fa/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/fa/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/fa/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/fi",
+      "source_file": "localization/fi.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/fi/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/fi/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/fi/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/fr",
+      "source_file": "localization/fr.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/fr/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/fr/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/fr/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/id",
+      "source_file": "localization/id.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/id/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/id/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/id/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/it",
+      "source_file": "localization/it.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/it/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/it/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/it/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/jp",
+      "source_file": "localization/jp.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/jp/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/jp/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/jp/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/kr",
+      "source_file": "localization/kr.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/kr/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/kr/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/kr/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/ms",
+      "source_file": "localization/ms.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/ms/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/ms/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/ms/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/nl",
+      "source_file": "localization/nl.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/nl/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/nl/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/nl/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/no",
+      "source_file": "localization/no.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/no/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/no/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/no/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/pl",
+      "source_file": "localization/pl.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/pl/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/pl/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/pl/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/pt",
+      "source_file": "localization/pt.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/pt/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/pt/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/pt/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/ru",
+      "source_file": "localization/ru.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/ru/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/ru/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/ru/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/texts",
+      "source_file": "localization/texts.csv",
+      "category": "localization",
+      "record_count": 11150,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/texts/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/texts/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/texts/part-0003.json",
+          "count": 1150
+        }
+      ]
+    },
+    {
+      "table": "localization/texts_patch",
+      "source_file": "localization/texts_patch.csv",
+      "category": "localization",
+      "record_count": 19,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/texts_patch/part-0001.json",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "table": "localization/th",
+      "source_file": "localization/th.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/th/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/th/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/th/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/tr",
+      "source_file": "localization/tr.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/tr/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/tr/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/tr/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "localization/vi",
+      "source_file": "localization/vi.csv",
+      "category": "localization",
+      "record_count": 11120,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/localization/vi/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/vi/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/localization/vi/part-0003.json",
+          "count": 1120
+        }
+      ]
+    },
+    {
+      "table": "logic/achievements",
+      "source_file": "logic/achievements.csv",
+      "category": "other_game_data",
+      "record_count": 172,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/achievements/part-0001.json",
+          "count": 172
+        }
+      ]
+    },
+    {
+      "table": "logic/alliance_badge_layers",
+      "source_file": "logic/alliance_badge_layers.csv",
+      "category": "other_game_data",
+      "record_count": 112,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/alliance_badge_layers/part-0001.json",
+          "count": 112
+        }
+      ]
+    },
+    {
+      "table": "logic/alliance_badges",
+      "source_file": "logic/alliance_badges.csv",
+      "category": "other_game_data",
+      "record_count": 50,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/alliance_badges/part-0001.json",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "table": "logic/alliance_levels",
+      "source_file": "logic/alliance_levels.csv",
+      "category": "other_game_data",
+      "record_count": 50,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/alliance_levels/part-0001.json",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "table": "logic/alliance_portal",
+      "source_file": "logic/alliance_portal.csv",
+      "category": "other_game_data",
+      "record_count": 8,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/alliance_portal/part-0001.json",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "table": "logic/battle_modifiers",
+      "source_file": "logic/battle_modifiers.csv",
+      "category": "other_game_data",
+      "record_count": 16,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/battle_modifiers/part-0001.json",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "table": "logic/bb_stages",
+      "source_file": "logic/bb_stages.csv",
+      "category": "other_game_data",
+      "record_count": 10,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/bb_stages/part-0001.json",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "table": "logic/bb_trophies",
+      "source_file": "logic/bb_trophies.csv",
+      "category": "other_game_data",
+      "record_count": 10,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/bb_trophies/part-0001.json",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "table": "logic/bb_unit_slots",
+      "source_file": "logic/bb_unit_slots.csv",
+      "category": "other_game_data",
+      "record_count": 13,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/bb_unit_slots/part-0001.json",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "table": "logic/boosters",
+      "source_file": "logic/boosters.csv",
+      "category": "other_game_data",
+      "record_count": 26,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/boosters/part-0001.json",
+          "count": 26
+        }
+      ]
+    },
+    {
+      "table": "logic/building_classes",
+      "source_file": "logic/building_classes.csv",
+      "category": "buildings",
+      "record_count": 15,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/building_classes/part-0001.json",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "table": "logic/building_parts",
+      "source_file": "logic/building_parts.csv",
+      "category": "buildings",
+      "record_count": 170,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/building_parts/part-0001.json",
+          "count": 170
+        }
+      ]
+    },
+    {
+      "table": "logic/building_parts_layout",
+      "source_file": "logic/building_parts_layout.csv",
+      "category": "buildings",
+      "record_count": 7,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/building_parts_layout/part-0001.json",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "table": "logic/building_variants",
+      "source_file": "logic/building_variants.csv",
+      "category": "buildings",
+      "record_count": 6,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/building_variants/part-0001.json",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "table": "logic/buildings",
+      "source_file": "logic/buildings.csv",
+      "category": "buildings",
+      "record_count": 806,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/buildings/part-0001.json",
+          "count": 806
+        }
+      ]
+    },
+    {
+      "table": "logic/calendar_event_functions",
+      "source_file": "logic/calendar_event_functions.csv",
+      "category": "other_game_data",
+      "record_count": 97,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/calendar_event_functions/part-0001.json",
+          "count": 97
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_buildings",
+      "source_file": "logic/capital_buildings.csv",
+      "category": "buildings",
+      "record_count": 259,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_buildings/part-0001.json",
+          "count": 259
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_characters",
+      "source_file": "logic/capital_characters.csv",
+      "category": "troops_and_units",
+      "record_count": 165,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_characters/part-0001.json",
+          "count": 165
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_districts",
+      "source_file": "logic/capital_districts.csv",
+      "category": "clan_capital",
+      "record_count": 44,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_districts/part-0001.json",
+          "count": 44
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_leagues",
+      "source_file": "logic/capital_leagues.csv",
+      "category": "clan_capital",
+      "record_count": 23,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_leagues/part-0001.json",
+          "count": 23
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_missions",
+      "source_file": "logic/capital_missions.csv",
+      "category": "clan_capital",
+      "record_count": 35,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_missions/part-0001.json",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_obstacles",
+      "source_file": "logic/capital_obstacles.csv",
+      "category": "obstacles",
+      "record_count": 82,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_obstacles/part-0001.json",
+          "count": 82
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_projectiles",
+      "source_file": "logic/capital_projectiles.csv",
+      "category": "clan_capital",
+      "record_count": 54,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_projectiles/part-0001.json",
+          "count": 54
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_reputation",
+      "source_file": "logic/capital_reputation.csv",
+      "category": "clan_capital",
+      "record_count": 300,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_reputation/part-0001.json",
+          "count": 300
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_ruins",
+      "source_file": "logic/capital_ruins.csv",
+      "category": "clan_capital",
+      "record_count": 1431,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_ruins/part-0001.json",
+          "count": 1431
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_spells",
+      "source_file": "logic/capital_spells.csv",
+      "category": "spells",
+      "record_count": 50,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_spells/part-0001.json",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_squads",
+      "source_file": "logic/capital_squads.csv",
+      "category": "troops_and_units",
+      "record_count": 9,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_squads/part-0001.json",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_traps",
+      "source_file": "logic/capital_traps.csv",
+      "category": "traps",
+      "record_count": 24,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_traps/part-0001.json",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "table": "logic/capital_village_objects",
+      "source_file": "logic/capital_village_objects.csv",
+      "category": "buildings",
+      "record_count": 2,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/capital_village_objects/part-0001.json",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "table": "logic/character_items",
+      "source_file": "logic/character_items.csv",
+      "category": "troops_and_units",
+      "record_count": 1119,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/character_items/part-0001.json",
+          "count": 1119
+        }
+      ]
+    },
+    {
+      "table": "logic/characters",
+      "source_file": "logic/characters.csv",
+      "category": "troops_and_units",
+      "record_count": 1818,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/characters/part-0001.json",
+          "count": 1818
+        }
+      ]
+    },
+    {
+      "table": "logic/chat_locales",
+      "source_file": "logic/chat_locales.csv",
+      "category": "other_game_data",
+      "record_count": 22,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/chat_locales/part-0001.json",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "table": "logic/clan_tags",
+      "source_file": "logic/clan_tags.csv",
+      "category": "other_game_data",
+      "record_count": 17,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/clan_tags/part-0001.json",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "table": "logic/collection_item_seasons",
+      "source_file": "logic/collection_item_seasons.csv",
+      "category": "decorations_and_collections",
+      "record_count": 121,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/collection_item_seasons/part-0001.json",
+          "count": 121
+        }
+      ]
+    },
+    {
+      "table": "logic/collection_items",
+      "source_file": "logic/collection_items.csv",
+      "category": "decorations_and_collections",
+      "record_count": 121,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/collection_items/part-0001.json",
+          "count": 121
+        }
+      ]
+    },
+    {
+      "table": "logic/collection_rarities",
+      "source_file": "logic/collection_rarities.csv",
+      "category": "other_game_data",
+      "record_count": 8,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/collection_rarities/part-0001.json",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "table": "logic/consumables",
+      "source_file": "logic/consumables.csv",
+      "category": "other_game_data",
+      "record_count": 13,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/consumables/part-0001.json",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "table": "logic/cookbook_armies",
+      "source_file": "logic/cookbook_armies.csv",
+      "category": "other_game_data",
+      "record_count": 37,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/cookbook_armies/part-0001.json",
+          "count": 37
+        }
+      ]
+    },
+    {
+      "table": "logic/emotes",
+      "source_file": "logic/emotes.csv",
+      "category": "other_game_data",
+      "record_count": 20,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/emotes/part-0001.json",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "table": "logic/expendable_combat_items",
+      "source_file": "logic/expendable_combat_items.csv",
+      "category": "other_game_data",
+      "record_count": 118,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/expendable_combat_items/part-0001.json",
+          "count": 118
+        }
+      ]
+    },
+    {
+      "table": "logic/experience_levels",
+      "source_file": "logic/experience_levels.csv",
+      "category": "other_game_data",
+      "record_count": 500,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/experience_levels/part-0001.json",
+          "count": 500
+        }
+      ]
+    },
+    {
+      "table": "logic/forge",
+      "source_file": "logic/forge.csv",
+      "category": "other_game_data",
+      "record_count": 36,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/forge/part-0001.json",
+          "count": 36
+        }
+      ]
+    },
+    {
+      "table": "logic/gem_bundles",
+      "source_file": "logic/gem_bundles.csv",
+      "category": "other_game_data",
+      "record_count": 507,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/gem_bundles/part-0001.json",
+          "count": 507
+        }
+      ]
+    },
+    {
+      "table": "logic/globals",
+      "source_file": "logic/globals.csv",
+      "category": "other_game_data",
+      "record_count": 703,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/globals/part-0001.json",
+          "count": 703
+        }
+      ]
+    },
+    {
+      "table": "logic/guardians",
+      "source_file": "logic/guardians.csv",
+      "category": "other_game_data",
+      "record_count": 27,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/guardians/part-0001.json",
+          "count": 27
+        }
+      ]
+    },
+    {
+      "table": "logic/hero_flags",
+      "source_file": "logic/hero_flags.csv",
+      "category": "heroes",
+      "record_count": 1,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/hero_flags/part-0001.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "table": "logic/heroes",
+      "source_file": "logic/heroes.csv",
+      "category": "heroes",
+      "record_count": 566,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/heroes/part-0001.json",
+          "count": 566
+        }
+      ]
+    },
+    {
+      "table": "logic/league_tier_migrations",
+      "source_file": "logic/league_tier_migrations.csv",
+      "category": "other_game_data",
+      "record_count": 30,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/league_tier_migrations/part-0001.json",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "table": "logic/league_tiers",
+      "source_file": "logic/league_tiers.csv",
+      "category": "other_game_data",
+      "record_count": 523,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/league_tiers/part-0001.json",
+          "count": 523
+        }
+      ]
+    },
+    {
+      "table": "logic/leagues",
+      "source_file": "logic/leagues.csv",
+      "category": "other_game_data",
+      "record_count": 74,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/leagues/part-0001.json",
+          "count": 74
+        }
+      ]
+    },
+    {
+      "table": "logic/leagues2",
+      "source_file": "logic/leagues2.csv",
+      "category": "other_game_data",
+      "record_count": 42,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/leagues2/part-0001.json",
+          "count": 42
+        }
+      ]
+    },
+    {
+      "table": "logic/legend_prestige_rewards",
+      "source_file": "logic/legend_prestige_rewards.csv",
+      "category": "other_game_data",
+      "record_count": 5,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/legend_prestige_rewards/part-0001.json",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "table": "logic/locales",
+      "source_file": "logic/locales.csv",
+      "category": "other_game_data",
+      "record_count": 34,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/locales/part-0001.json",
+          "count": 34
+        }
+      ]
+    },
+    {
+      "table": "logic/mini_levels",
+      "source_file": "logic/mini_levels.csv",
+      "category": "other_game_data",
+      "record_count": 41,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/mini_levels/part-0001.json",
+          "count": 41
+        }
+      ]
+    },
+    {
+      "table": "logic/missions",
+      "source_file": "logic/missions.csv",
+      "category": "other_game_data",
+      "record_count": 380,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/missions/part-0001.json",
+          "count": 380
+        }
+      ]
+    },
+    {
+      "table": "logic/npcs",
+      "source_file": "logic/npcs.csv",
+      "category": "other_game_data",
+      "record_count": 1113,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/npcs/part-0001.json",
+          "count": 1113
+        }
+      ]
+    },
+    {
+      "table": "logic/obstacles",
+      "source_file": "logic/obstacles.csv",
+      "category": "obstacles",
+      "record_count": 142,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/obstacles/part-0001.json",
+          "count": 142
+        }
+      ]
+    },
+    {
+      "table": "logic/offer_settings",
+      "source_file": "logic/offer_settings.csv",
+      "category": "other_game_data",
+      "record_count": 50,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/offer_settings/part-0001.json",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "table": "logic/pass_tasks",
+      "source_file": "logic/pass_tasks.csv",
+      "category": "other_game_data",
+      "record_count": 436,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/pass_tasks/part-0001.json",
+          "count": 436
+        }
+      ]
+    },
+    {
+      "table": "logic/pets",
+      "source_file": "logic/pets.csv",
+      "category": "pets",
+      "record_count": 175,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/pets/part-0001.json",
+          "count": 175
+        }
+      ]
+    },
+    {
+      "table": "logic/player_tags",
+      "source_file": "logic/player_tags.csv",
+      "category": "other_game_data",
+      "record_count": 19,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/player_tags/part-0001.json",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "table": "logic/price_points",
+      "source_file": "logic/price_points.csv",
+      "category": "other_game_data",
+      "record_count": 1340,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/price_points/part-0001.json",
+          "count": 1340
+        }
+      ]
+    },
+    {
+      "table": "logic/projectiles",
+      "source_file": "logic/projectiles.csv",
+      "category": "other_game_data",
+      "record_count": 555,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/projectiles/part-0001.json",
+          "count": 555
+        }
+      ]
+    },
+    {
+      "table": "logic/random_reward_boxes",
+      "source_file": "logic/random_reward_boxes.csv",
+      "category": "other_game_data",
+      "record_count": 405,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/random_reward_boxes/part-0001.json",
+          "count": 405
+        }
+      ]
+    },
+    {
+      "table": "logic/random_reward_pools",
+      "source_file": "logic/random_reward_pools.csv",
+      "category": "other_game_data",
+      "record_count": 21,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/random_reward_pools/part-0001.json",
+          "count": 21
+        }
+      ]
+    },
+    {
+      "table": "logic/random_rewards",
+      "source_file": "logic/random_rewards.csv",
+      "category": "other_game_data",
+      "record_count": 538,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/random_rewards/part-0001.json",
+          "count": 538
+        }
+      ]
+    },
+    {
+      "table": "logic/reengagement_pass_tasks",
+      "source_file": "logic/reengagement_pass_tasks.csv",
+      "category": "other_game_data",
+      "record_count": 43,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/reengagement_pass_tasks/part-0001.json",
+          "count": 43
+        }
+      ]
+    },
+    {
+      "table": "logic/regions",
+      "source_file": "logic/regions.csv",
+      "category": "other_game_data",
+      "record_count": 268,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/regions/part-0001.json",
+          "count": 268
+        }
+      ]
+    },
+    {
+      "table": "logic/resources",
+      "source_file": "logic/resources.csv",
+      "category": "other_game_data",
+      "record_count": 31,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/resources/part-0001.json",
+          "count": 31
+        }
+      ]
+    },
+    {
+      "table": "logic/scenery_clickable_locations",
+      "source_file": "logic/scenery_clickable_locations.csv",
+      "category": "scenery",
+      "record_count": 20,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/scenery_clickable_locations/part-0001.json",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "table": "logic/scenery_clickables",
+      "source_file": "logic/scenery_clickables.csv",
+      "category": "scenery",
+      "record_count": 34,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/scenery_clickables/part-0001.json",
+          "count": 34
+        }
+      ]
+    },
+    {
+      "table": "logic/seasonal_defense",
+      "source_file": "logic/seasonal_defense.csv",
+      "category": "other_game_data",
+      "record_count": 15,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/seasonal_defense/part-0001.json",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "table": "logic/seasonal_defense_archetypes",
+      "source_file": "logic/seasonal_defense_archetypes.csv",
+      "category": "other_game_data",
+      "record_count": 17,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/seasonal_defense_archetypes/part-0001.json",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "table": "logic/seasonal_defense_modules",
+      "source_file": "logic/seasonal_defense_modules.csv",
+      "category": "other_game_data",
+      "record_count": 510,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/seasonal_defense_modules/part-0001.json",
+          "count": 510
+        }
+      ]
+    },
+    {
+      "table": "logic/shields",
+      "source_file": "logic/shields.csv",
+      "category": "other_game_data",
+      "record_count": 9,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/shields/part-0001.json",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "table": "logic/skins",
+      "source_file": "logic/skins.csv",
+      "category": "skins_and_equipment",
+      "record_count": 461,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/skins/part-0001.json",
+          "count": 461
+        }
+      ]
+    },
+    {
+      "table": "logic/special_abilities",
+      "source_file": "logic/special_abilities.csv",
+      "category": "other_game_data",
+      "record_count": 2223,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/special_abilities/part-0001.json",
+          "count": 2223
+        }
+      ]
+    },
+    {
+      "table": "logic/spells",
+      "source_file": "logic/spells.csv",
+      "category": "spells",
+      "record_count": 949,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/spells/part-0001.json",
+          "count": 949
+        }
+      ]
+    },
+    {
+      "table": "logic/squads",
+      "source_file": "logic/squads.csv",
+      "category": "troops_and_units",
+      "record_count": 36,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/squads/part-0001.json",
+          "count": 36
+        }
+      ]
+    },
+    {
+      "table": "logic/star_bonus",
+      "source_file": "logic/star_bonus.csv",
+      "category": "other_game_data",
+      "record_count": 38,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/star_bonus/part-0001.json",
+          "count": 38
+        }
+      ]
+    },
+    {
+      "table": "logic/starter_pass",
+      "source_file": "logic/starter_pass.csv",
+      "category": "other_game_data",
+      "record_count": 0,
+      "chunk_count": 0,
+      "chunks": []
+    },
+    {
+      "table": "logic/starter_pass_tasks",
+      "source_file": "logic/starter_pass_tasks.csv",
+      "category": "other_game_data",
+      "record_count": 63,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/starter_pass_tasks/part-0001.json",
+          "count": 63
+        }
+      ]
+    },
+    {
+      "table": "logic/super_licences",
+      "source_file": "logic/super_licences.csv",
+      "category": "other_game_data",
+      "record_count": 17,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/super_licences/part-0001.json",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "table": "logic/tasks",
+      "source_file": "logic/tasks.csv",
+      "category": "other_game_data",
+      "record_count": 668,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/tasks/part-0001.json",
+          "count": 668
+        }
+      ]
+    },
+    {
+      "table": "logic/townhall_levels",
+      "source_file": "logic/townhall_levels.csv",
+      "category": "buildings",
+      "record_count": 19,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/townhall_levels/part-0001.json",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "table": "logic/traps",
+      "source_file": "logic/traps.csv",
+      "category": "traps",
+      "record_count": 119,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/traps/part-0001.json",
+          "count": 119
+        }
+      ]
+    },
+    {
+      "table": "logic/upgrade_data",
+      "source_file": "logic/upgrade_data.csv",
+      "category": "other_game_data",
+      "record_count": 15,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/upgrade_data/part-0001.json",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "table": "logic/upgrade_tasks",
+      "source_file": "logic/upgrade_tasks.csv",
+      "category": "other_game_data",
+      "record_count": 6,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/upgrade_tasks/part-0001.json",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "table": "logic/variables",
+      "source_file": "logic/variables.csv",
+      "category": "other_game_data",
+      "record_count": 210,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/variables/part-0001.json",
+          "count": 210
+        }
+      ]
+    },
+    {
+      "table": "logic/village_backgrounds",
+      "source_file": "logic/village_backgrounds.csv",
+      "category": "scenery",
+      "record_count": 421,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/village_backgrounds/part-0001.json",
+          "count": 421
+        }
+      ]
+    },
+    {
+      "table": "logic/village_objects",
+      "source_file": "logic/village_objects.csv",
+      "category": "buildings",
+      "record_count": 62,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/village_objects/part-0001.json",
+          "count": 62
+        }
+      ]
+    },
+    {
+      "table": "logic/villager_apprentices",
+      "source_file": "logic/villager_apprentices.csv",
+      "category": "other_game_data",
+      "record_count": 34,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/villager_apprentices/part-0001.json",
+          "count": 34
+        }
+      ]
+    },
+    {
+      "table": "logic/war",
+      "source_file": "logic/war.csv",
+      "category": "other_game_data",
+      "record_count": 13,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/war/part-0001.json",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "table": "logic/war_leagues",
+      "source_file": "logic/war_leagues.csv",
+      "category": "other_game_data",
+      "record_count": 23,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/war_leagues/part-0001.json",
+          "count": 23
+        }
+      ]
+    },
+    {
+      "table": "logic/weapons",
+      "source_file": "logic/weapons.csv",
+      "category": "other_game_data",
+      "record_count": 26,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/logic/weapons/part-0001.json",
+          "count": 26
+        }
+      ]
+    }
+  ]
+}

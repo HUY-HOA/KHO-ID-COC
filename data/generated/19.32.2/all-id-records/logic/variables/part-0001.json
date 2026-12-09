@@ -1,0 +1,1958 @@
+{
+  "category": "other_game_data",
+  "table": "logic/variables",
+  "source_file": "logic/variables.csv",
+  "record_count": 210,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "StarBonusCounter",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonusCounter"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "StarBonusCooldown",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonusCooldown"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "StarBonusTimerEndSubTick",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonusTimerEndSubTick"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "StarBonusTimerEndTimestep",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonusTimerEndTimestep"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "StarBonusTimesCollected",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonusTimesCollected"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "ChallengeStarted",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ChallengeStarted"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "ChallengeLayoutIsWar",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ChallengeLayoutIsWar"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "FriendListLastOpened",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "FriendListLastOpened"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "BeenInArrangedWar",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BeenInArrangedWar"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "UNUSED_WITH_OLD_VALUE",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "UNUSED_WITH_OLD_VALUE"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "AccountBound",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "AccountBound"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "EventUseTroop",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "EventUseTroop"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "VillageToGoTo",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageToGoTo"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "LootLimitWinCount",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LootLimitWinCount"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "LootLimitTimerEndSubTick",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LootLimitTimerEndSubTick"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "LootLimitTimerEndTimestamp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LootLimitTimerEndTimestamp"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "LootLimitCooldown",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LootLimitCooldown"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "Village2BarrackLevel",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Village2BarrackLevel"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "LootLimitFreeSpeedUp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LootLimitFreeSpeedUp"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "BooleanFlags",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BooleanFlags"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "MaxArmyTimerEndSubTick",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MaxArmyTimerEndSubTick"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "MaxArmyTimerEndTimeStamp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MaxArmyTimerEndTimeStamp"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "MaxArmyTimerPausedTicksLeft",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MaxArmyTimerPausedTicksLeft"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "AllianceUnitDeploymentMethod",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "AllianceUnitDeploymentMethod"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "ShowOnlyRelevantTroopRequests",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ShowOnlyRelevantTroopRequests"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "HeroPotionTimerEndSubTick",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "HeroPotionTimerEndSubTick"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "HeroPotionTimerEndTimeStamp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "HeroPotionTimerEndTimeStamp"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "HeroPotionTimerPausedTicksLeft",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "HeroPotionTimerPausedTicksLeft"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress1"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress2"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress3"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "ClanChatRulesVersion",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ClanChatRulesVersion"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "ClanChatRulesVersionTimestamp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ClanChatRulesVersionTimestamp"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "CurrentBattlePassSeason",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CurrentBattlePassSeason"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "PassPerkTroopTrainingBoost",
+      "text_id": "TID_BP_PERK_TRAINING_BOOST",
+      "identifier_fields": {
+        "Name": "PassPerkTroopTrainingBoost",
+        "TID": "TID_BP_PERK_TRAINING_BOOST",
+        "InfoTID": "TID_BP_PERK_TRAINING_BOOST_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Troop_Training_Time"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "TriggerHeroAbilityOnDeath",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TriggerHeroAbilityOnDeath"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "RejectClanInviteCounter",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RejectClanInviteCounter"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "PassPerkBuildingBoost",
+      "text_id": "TID_BP_PERK_BUILDING_BOOST",
+      "identifier_fields": {
+        "Name": "PassPerkBuildingBoost",
+        "TID": "TID_BP_PERK_BUILDING_BOOST",
+        "InfoTID": "TID_BP_PERK_BUILDING_BOOST_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Building_Time"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "ReengagementProgress",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ReengagementProgress"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "PassPerkSavingsPayout",
+      "text_id": "TID_BP_PERK_SAVINGS_PAYOUT",
+      "identifier_fields": {
+        "Name": "PassPerkSavingsPayout",
+        "TID": "TID_BP_PERK_SAVINGS_PAYOUT",
+        "InfoTID": "TID_BP_PERK_SAVINGS_PAYOUT_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Piggy_Bank"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "PassPerkGemDonationCost",
+      "text_id": "TID_BP_PERK_GEM_DONATION_COST",
+      "identifier_fields": {
+        "Name": "PassPerkGemDonationCost",
+        "TID": "TID_BP_PERK_GEM_DONATION_COST",
+        "InfoTID": "TID_BP_PERK_GEM_DONATION_COST_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Troop_Gem_Donation_Cost"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "DailyPassTaskProgress1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DailyPassTaskProgress1"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "DailyPassTaskProgress2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DailyPassTaskProgress2"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "DailyPassTaskProgress3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DailyPassTaskProgress3"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress1"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress2"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress3"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress4"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress5"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress6",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress6"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress7",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress7"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress8",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress8"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress9",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress9"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress10",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress10"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress11",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress11"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress12",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress12"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress13",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress13"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress14",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress14"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress15",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress15"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress16",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress16"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress17",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress17"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress18",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress18"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress19",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress19"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress20",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress20"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress21",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress21"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress22",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress22"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress23",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress23"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress24",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress24"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress25",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress25"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress26",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress26"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress27",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress27"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress28",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress28"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress29",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress29"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress30",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress30"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": "PassPerkResearchBoost",
+      "text_id": "TID_BP_PERK_RESEARCH_BOOST",
+      "identifier_fields": {
+        "Name": "PassPerkResearchBoost",
+        "TID": "TID_BP_PERK_RESEARCH_BOOST",
+        "InfoTID": "TID_BP_PERK_RESEARCH_BOOST_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Lab_Research_Time"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress31",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress31"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress32",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress32"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress33",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress33"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress34",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress34"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress35",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress35"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress36",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress36"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress37",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress37"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress38",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress38"
+      }
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress39",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress39"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress40",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress40"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress41",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress41"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress42",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress42"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress43",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress43"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress44",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress44"
+      }
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress45",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress45"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress46",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress46"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress47",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress47"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress48",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress48"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress49",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress49"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress50",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress50"
+      }
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": "DeployStepState",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DeployStepState"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": "MaxLayoutShareRequestsPerHour",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MaxLayoutShareRequestsPerHour"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": "StarBonusMultiplierTimerEndSubTick",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonusMultiplierTimerEndSubTick"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": "StarBonusMultiplierTimerEndTimestamp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonusMultiplierTimerEndTimestamp"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": "PVPReducedDifficultyAttacksLeft",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "PVPReducedDifficultyAttacksLeft"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": "PVPReducedDifficultyAttacksSource",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "PVPReducedDifficultyAttacksSource"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": "LastReengaged",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LastReengaged"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress51",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress51"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress52",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress52"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress53",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress53"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress54",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress54"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress55",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress55"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress56",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress56"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress57",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress57"
+      }
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress58",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress58"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress59",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress59"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": "SeasonalPassTaskProgress60",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonalPassTaskProgress60"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": "CapitalRaidCalendarEventId",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalRaidCalendarEventId"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": "CapitalRaidAllianceIdHigh",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalRaidAllianceIdHigh"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": "CapitalRaidAllianceIdLow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalRaidAllianceIdLow"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": "ShowLastRaidSeasonResultsScreen",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ShowLastRaidSeasonResultsScreen"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": "CapitalRaidSeenIdHigh",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalRaidSeenIdHigh"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": "CapitalRaidSeenIdLow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalRaidSeenIdLow"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": "ChiefsJourneySeenNewTownHall",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ChiefsJourneySeenNewTownHall"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": "BuilderBaseDefenseRewardCollectedIdHigh",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BuilderBaseDefenseRewardCollectedIdHigh"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": "BuilderBaseDefenseRewardCollectedIdLow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BuilderBaseDefenseRewardCollectedIdLow"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": "ChiefsJourneySeenNewBuilderHall",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ChiefsJourneySeenNewBuilderHall"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": "PassPerkSavingsPayoutBB",
+      "text_id": "TID_BP_PERK_SAVINGS_PAYOUT_BB",
+      "identifier_fields": {
+        "Name": "PassPerkSavingsPayoutBB",
+        "TID": "TID_BP_PERK_SAVINGS_PAYOUT_BB",
+        "InfoTID": "TID_BP_PERK_SAVINGS_PAYOUT_BB_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Piggy_Bank_BB"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": "PassPerkAutoForge",
+      "text_id": "TID_BP_PERK_AUTO_FORGE",
+      "identifier_fields": {
+        "Name": "PassPerkAutoForge",
+        "TID": "TID_BP_PERK_AUTO_FORGE",
+        "InfoTID": "TID_BP_PERK_AUTO_FORGE_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Forge_Boost"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": "PassPerkSavingsMultiplier",
+      "text_id": "TID_BP_PERK_SAVINGS_MULTIPLIER",
+      "identifier_fields": {
+        "Name": "PassPerkSavingsMultiplier",
+        "TID": "TID_BP_PERK_SAVINGS_MULTIPLIER",
+        "InfoTID": "TID_BP_PERK_SAVINGS_MULTIPLIER_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Piggy_Bank_multiply"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": "PassPerkSavingsBBMultiplier",
+      "text_id": "TID_BP_PERK_SAVINGS_MULTIPLIER_BB",
+      "identifier_fields": {
+        "Name": "PassPerkSavingsBBMultiplier",
+        "TID": "TID_BP_PERK_SAVINGS_MULTIPLIER_BB",
+        "InfoTID": "TID_BP_PERK_SAVINGS_MULTIPLIER_BB_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_Piggy_Bank_BB_multipy"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": "CurrentProgressTrackEventId",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CurrentProgressTrackEventId"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": "ProgressTrackEventTroopTrainingBoost",
+      "text_id": "TID_PTE_PERK_TRAINING_BOOST",
+      "identifier_fields": {
+        "Name": "ProgressTrackEventTroopTrainingBoost",
+        "TID": "TID_PTE_PERK_TRAINING_BOOST",
+        "InfoTID": "TID_PTE_PERK_TRAINING_BOOST_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "Perk_Troop_Training_Time"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": "ProgressTrackEventBuildingBoost",
+      "text_id": "TID_PTE_PERK_BUILDING_BOOST",
+      "identifier_fields": {
+        "Name": "ProgressTrackEventBuildingBoost",
+        "TID": "TID_PTE_PERK_BUILDING_BOOST",
+        "InfoTID": "TID_PTE_PERK_BUILDING_BOOST_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "Perk_Building_Time"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": "ProgressTrackEventResearchBoost",
+      "text_id": "TID_PTE_PERK_RESEARCH_BOOST",
+      "identifier_fields": {
+        "Name": "ProgressTrackEventResearchBoost",
+        "TID": "TID_PTE_PERK_RESEARCH_BOOST",
+        "InfoTID": "TID_PTE_PERK_RESEARCH_BOOST_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "Perk_Lab_Research_Time"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": "CurrentProgressTrackEventFinished",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CurrentProgressTrackEventFinished"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": "StreakEventTroopTrainingBoost",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakEventTroopTrainingBoost"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": "StreakEventBuildingBoost",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakEventBuildingBoost"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": "StreakEventResearchBoost",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakEventResearchBoost"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": "StreakEventLeagueBonus",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakEventLeagueBonus"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": "ActiveStreakEventId",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ActiveStreakEventId"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": "StreakEventBankGold",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakEventBankGold"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": "StreakEventBankElixir",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakEventBankElixir"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": "StreakEventBankDarkElixir",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakEventBankDarkElixir"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": "StreakEventBankMultiplier",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakEventBankMultiplier"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": "ProgressTrackEventBoostedTroop1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ProgressTrackEventBoostedTroop1"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": "DiscountBubbleSeenTimestamp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DiscountBubbleSeenTimestamp"
+      }
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": "GoldPassInfoScreenTeaserSeenTimestamp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "GoldPassInfoScreenTeaserSeenTimestamp"
+      }
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": "SelectedSiegeMachineIndex",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SelectedSiegeMachineIndex"
+      }
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": "StreakTaskRequirement",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StreakTaskRequirement"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": "PendingRewardBoxCommon",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "PendingRewardBoxCommon"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": "PendingRewardBoxRare",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "PendingRewardBoxRare"
+      }
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": "PendingRewardBoxEpic",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "PendingRewardBoxEpic"
+      }
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": "LastSCIDShopCampaignId",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LastSCIDShopCampaignId"
+      }
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": "LastSCIDUICampaignId",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LastSCIDUICampaignId"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": "HiddenTreasureRemaining",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "HiddenTreasureRemaining"
+      }
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": "HiddenTreasureNextRefreshTime",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "HiddenTreasureNextRefreshTime"
+      }
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": "ConsumablesAttackCount",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ConsumablesAttackCount"
+      }
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": "HardModeSelectedFC",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "HardModeSelectedFC"
+      }
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": "AcceptedTosID",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "AcceptedTosID"
+      }
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": "UnusedPlaceholder2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "UnusedPlaceholder2"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": "UnusedPlaceholder3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "UnusedPlaceholder3"
+      }
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": "UnusedPlaceholder4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "UnusedPlaceholder4"
+      }
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": "DonateWithGems",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DonateWithGems"
+      }
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": "UnusedPlaceholder6",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "UnusedPlaceholder6"
+      }
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": "PassPerkClanCastleRequestCooldown",
+      "text_id": "TID_BP_PERK_CLAN_CASTLE_REQUEST_COOLDOWN",
+      "identifier_fields": {
+        "Name": "PassPerkClanCastleRequestCooldown",
+        "TID": "TID_BP_PERK_CLAN_CASTLE_REQUEST_COOLDOWN",
+        "InfoTID": "TID_BP_PERK_CLAN_CASTLE_REQUEST_COOLDOWN_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "PassPerk_CC_Duration"
+      }
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": "BattleCooldownPVPTimestampSeconds",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BattleCooldownPVPTimestampSeconds"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": "BattleCooldownBBTimestampSeconds",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BattleCooldownBBTimestampSeconds"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": "BattleCooldownCapitalraidTimestampSeconds",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BattleCooldownCapitalraidTimestampSeconds"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": "ActiveArmyLoadoutType",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ActiveArmyLoadoutType"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": "FriendlyArmyLoadoutType",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "FriendlyArmyLoadoutType"
+      }
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": "LastSurveyCompleted",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LastSurveyCompleted"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": "ProspectorAppprenticeLevel",
+      "text_id": "TID_PROSPECTOR_LEVEL",
+      "identifier_fields": {
+        "Name": "ProspectorAppprenticeLevel",
+        "TID": "TID_PROSPECTOR_LEVEL",
+        "InfoTID": "TID_PROSPECTOR_LEVEL_DESC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_select_prospector"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": "SeasonPassTaskWinBattle",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonPassTaskWinBattle"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": "SeasonPassTaskDestroyTH",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonPassTaskDestroyTH"
+      }
+    },
+    {
+      "row_index": 173,
+      "primary_id": null,
+      "internal_name": "SeasonPassTaskStarBonus",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SeasonPassTaskStarBonus"
+      }
+    },
+    {
+      "row_index": 174,
+      "primary_id": null,
+      "internal_name": "SeasonPassBankPayoutMultiplier",
+      "text_id": "TID_SEASON_PASS_BANK_PAYOUT_MUL",
+      "identifier_fields": {
+        "Name": "SeasonPassBankPayoutMultiplier",
+        "TID": "TID_SEASON_PASS_BANK_PAYOUT_MUL",
+        "InfoTID": "TID_SEASON_PASS_BANK_PAYOUT_MUL_DESC",
+        "IconSWF": "ui/sc/goldpass_ui.sc",
+        "IconExportName": "bank_icon_gold"
+      }
+    },
+    {
+      "row_index": 175,
+      "primary_id": null,
+      "internal_name": "BattleCooldownRankedLeagueTimestampSeconds",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BattleCooldownRankedLeagueTimestampSeconds"
+      }
+    },
+    {
+      "row_index": 176,
+      "primary_id": null,
+      "internal_name": "ArcherQueenProjectileVisuals",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherQueenProjectileVisuals"
+      }
+    },
+    {
+      "row_index": 177,
+      "primary_id": null,
+      "internal_name": "LootBattleCountSinceReengaged",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LootBattleCountSinceReengaged"
+      }
+    },
+    {
+      "row_index": 178,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress4"
+      }
+    },
+    {
+      "row_index": 179,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress5"
+      }
+    },
+    {
+      "row_index": 180,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress6",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress6"
+      }
+    },
+    {
+      "row_index": 181,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress7",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress7"
+      }
+    },
+    {
+      "row_index": 182,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress8",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress8"
+      }
+    },
+    {
+      "row_index": 183,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress9",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress9"
+      }
+    },
+    {
+      "row_index": 184,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress10",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress10"
+      }
+    },
+    {
+      "row_index": 185,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress11",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress11"
+      }
+    },
+    {
+      "row_index": 186,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress12",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress12"
+      }
+    },
+    {
+      "row_index": 187,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress13",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress13"
+      }
+    },
+    {
+      "row_index": 188,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress14",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress14"
+      }
+    },
+    {
+      "row_index": 189,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress15",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress15"
+      }
+    },
+    {
+      "row_index": 190,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress16",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress16"
+      }
+    },
+    {
+      "row_index": 191,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress17",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress17"
+      }
+    },
+    {
+      "row_index": 192,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress18",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress18"
+      }
+    },
+    {
+      "row_index": 193,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress19",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress19"
+      }
+    },
+    {
+      "row_index": 194,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress20",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress20"
+      }
+    },
+    {
+      "row_index": 195,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress21",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress21"
+      }
+    },
+    {
+      "row_index": 196,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress22",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress22"
+      }
+    },
+    {
+      "row_index": 197,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress23",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress23"
+      }
+    },
+    {
+      "row_index": 198,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress24",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress24"
+      }
+    },
+    {
+      "row_index": 199,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress25",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress25"
+      }
+    },
+    {
+      "row_index": 200,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress26",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress26"
+      }
+    },
+    {
+      "row_index": 201,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress27",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress27"
+      }
+    },
+    {
+      "row_index": 202,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress28",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress28"
+      }
+    },
+    {
+      "row_index": 203,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress29",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress29"
+      }
+    },
+    {
+      "row_index": 204,
+      "primary_id": null,
+      "internal_name": "TaskEventProgress30",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TaskEventProgress30"
+      }
+    },
+    {
+      "row_index": 205,
+      "primary_id": null,
+      "internal_name": "BattleOptionsMenuSeenCount",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BattleOptionsMenuSeenCount"
+      }
+    },
+    {
+      "row_index": 206,
+      "primary_id": null,
+      "internal_name": "BattleOptionsSeenCountEventId",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BattleOptionsSeenCountEventId"
+      }
+    },
+    {
+      "row_index": 207,
+      "primary_id": null,
+      "internal_name": "ConsumablesDefenseCount",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ConsumablesDefenseCount"
+      }
+    },
+    {
+      "row_index": 208,
+      "primary_id": null,
+      "internal_name": "ConsumablesClanCastleUnitsDeployed",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ConsumablesClanCastleUnitsDeployed"
+      }
+    },
+    {
+      "row_index": 209,
+      "primary_id": null,
+      "internal_name": "ConsumablesWarAttackCount",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ConsumablesWarAttackCount"
+      }
+    },
+    {
+      "row_index": 210,
+      "primary_id": null,
+      "internal_name": "CraftingRareResourceMissCount",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CraftingRareResourceMissCount"
+      }
+    },
+    {
+      "row_index": 211,
+      "primary_id": null,
+      "internal_name": "CraftingRareResourcePityEventId",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CraftingRareResourcePityEventId"
+      }
+    },
+    {
+      "row_index": 212,
+      "primary_id": null,
+      "internal_name": "RankedPrestigeEarnedTotal",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RankedPrestigeEarnedTotal"
+      }
+    }
+  ]
+}

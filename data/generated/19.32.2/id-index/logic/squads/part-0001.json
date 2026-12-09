@@ -1,0 +1,434 @@
+{
+  "table": "logic/squads",
+  "source_file": "logic/squads.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 60,
+  "entries": [
+    [
+      "Barcher Squad",
+      "Name",
+      3,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "TID_BARCHER_SQUAD",
+      "TID",
+      3,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "Barbarian;Archer",
+      "Characters",
+      3,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "Barcher Squad Deploy Effect",
+      "DeployEffect",
+      3,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "Barcher Squad Barbarian Deploy Effect;Barcher Squad Archer Deploy Effect",
+      "MemberDeployEffects",
+      3,
+      "Barcher Squad",
+      "TID_BARCHER_SQUAD"
+    ],
+    [
+      "Giant Wizard Squad",
+      "Name",
+      6,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "TID_GIANT_WIZARD_SQUAD",
+      "TID",
+      6,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "Giant;Wizard",
+      "Characters",
+      6,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "Giant Wizard Squad Deploy Effect",
+      "DeployEffect",
+      6,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "Giant Wizard Squad Giant Deploy Effect;Giant Wizard Squad Wizard Deploy Effect",
+      "MemberDeployEffects",
+      6,
+      "Giant Wizard Squad",
+      "TID_GIANT_WIZARD_SQUAD"
+    ],
+    [
+      "Wall Breaker Squad",
+      "Name",
+      9,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "TID_WALL_BREAKER_SQUAD",
+      "TID",
+      9,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "Wall Breaker",
+      "Characters",
+      9,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "Wall Breaker Squad Deploy Effect",
+      "DeployEffect",
+      9,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "Wall Breaker Squad Wall Breaker Deploy Effect",
+      "MemberDeployEffects",
+      9,
+      "Wall Breaker Squad",
+      "TID_WALL_BREAKER_SQUAD"
+    ],
+    [
+      "Minion Squad",
+      "Name",
+      12,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "TID_MINION_SQUAD",
+      "TID",
+      12,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "Minion",
+      "Characters",
+      12,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "Minion Squad Deploy Effect",
+      "DeployEffect",
+      12,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "Minion Squad Minion Deploy Effect",
+      "MemberDeployEffects",
+      12,
+      "Minion Squad",
+      "TID_MINION_SQUAD"
+    ],
+    [
+      "Balloon Squad",
+      "Name",
+      15,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "TID_BALLOON_SQUAD",
+      "TID",
+      15,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "Balloon",
+      "Characters",
+      15,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "Balloon Squad Deploy Effect",
+      "DeployEffect",
+      15,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "Balloon Squad Balloon Deploy Effect",
+      "MemberDeployEffects",
+      15,
+      "Balloon Squad",
+      "TID_BALLOON_SQUAD"
+    ],
+    [
+      "Golemwitch Squad",
+      "Name",
+      18,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "TID_GOLEMWITCH_SQUAD",
+      "TID",
+      18,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "Golem;Witch",
+      "Characters",
+      18,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "Golemwitch Squad Deploy Effect",
+      "DeployEffect",
+      18,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "Golemwitch Squad Golem Deploy Effect;Golemwitch Squad Witch Deploy Effect",
+      "MemberDeployEffects",
+      18,
+      "Golemwitch Squad",
+      "TID_GOLEMWITCH_SQUAD"
+    ],
+    [
+      "Hog Rider Squad",
+      "Name",
+      21,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "TID_HOG_RIDER_SQUAD",
+      "TID",
+      21,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "Hog Rider",
+      "Characters",
+      21,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "Hog Rider Squad Deploy Effect",
+      "DeployEffect",
+      21,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "Hog Rider Squad Hog Rider Deploy Effect",
+      "MemberDeployEffects",
+      21,
+      "Hog Rider Squad",
+      "TID_HOG_RIDER_SQUAD"
+    ],
+    [
+      "Miner Squad",
+      "Name",
+      24,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "TID_MINER_SQUAD",
+      "TID",
+      24,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "Miner",
+      "Characters",
+      24,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "Miner Squad Deploy Effect",
+      "DeployEffect",
+      24,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "Miner Squad Miner Deploy Effect",
+      "MemberDeployEffects",
+      24,
+      "Miner Squad",
+      "TID_MINER_SQUAD"
+    ],
+    [
+      "Healer Squad",
+      "Name",
+      27,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "TID_HEALER_SQUAD",
+      "TID",
+      27,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "Healer;Balloon",
+      "Characters",
+      27,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "Healer Squad Deploy Effect",
+      "DeployEffect",
+      27,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "Healer Squad Healer Deploy Effect;Healer Squad Balloon Deploy Effect",
+      "MemberDeployEffects",
+      27,
+      "Healer Squad",
+      "TID_HEALER_SQUAD"
+    ],
+    [
+      "PEKKA Etitan Squad",
+      "Name",
+      30,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "TID_PEKKA_ETITAN_SQUAD",
+      "TID",
+      30,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "PEKKA;Electro Titan",
+      "Characters",
+      30,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "PEKKA Etitan Squad Deploy Effect",
+      "DeployEffect",
+      30,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "PEKKA Etitan Squad PEKKA Deploy Effect;PEKKA Etitan Squad Electro Titan Deploy Effect",
+      "MemberDeployEffects",
+      30,
+      "PEKKA Etitan Squad",
+      "TID_PEKKA_ETITAN_SQUAD"
+    ],
+    [
+      "Dragon Squad",
+      "Name",
+      33,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "TID_DRAGON_SQUAD",
+      "TID",
+      33,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "Dragon;Dragon Rider",
+      "Characters",
+      33,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "Dragon Squad Deploy Effect",
+      "DeployEffect",
+      33,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "Dragon Squad Dragon Deploy Effect;Dragon Squad Dragon Rider Deploy Effect",
+      "MemberDeployEffects",
+      33,
+      "Dragon Squad",
+      "TID_DRAGON_SQUAD"
+    ],
+    [
+      "Baby Dragon Squad",
+      "Name",
+      36,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ],
+    [
+      "TID_BABY_DRAGON_SQUAD",
+      "TID",
+      36,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ],
+    [
+      "Baby Dragon",
+      "Characters",
+      36,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ],
+    [
+      "Baby Dragon Squad Deploy Effect",
+      "DeployEffect",
+      36,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ],
+    [
+      "Baby Dragon Squad Baby Dragon Deploy Effect",
+      "MemberDeployEffects",
+      36,
+      "Baby Dragon Squad",
+      "TID_BABY_DRAGON_SQUAD"
+    ]
+  ]
+}

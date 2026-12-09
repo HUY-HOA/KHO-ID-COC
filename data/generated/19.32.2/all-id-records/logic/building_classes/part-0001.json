@@ -1,0 +1,153 @@
+{
+  "category": "buildings",
+  "table": "logic/building_classes",
+  "source_file": "logic/building_classes.csv",
+  "record_count": 15,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Resource",
+      "text_id": "TID_BUILDING_CLASS_RESOURCE",
+      "identifier_fields": {
+        "Name": "Resource",
+        "TID": "TID_BUILDING_CLASS_RESOURCE",
+        "ShopCategoryResource": "TRUE"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "Army",
+      "text_id": "TID_BUILDING_CLASS_ARMY",
+      "identifier_fields": {
+        "Name": "Army",
+        "TID": "TID_BUILDING_CLASS_ARMY"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Defense",
+      "text_id": "TID_BUILDING_CLASS_DEFENSE",
+      "identifier_fields": {
+        "Name": "Defense",
+        "TID": "TID_BUILDING_CLASS_DEFENSE"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "Town Hall",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Town Hall"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "Wall",
+      "text_id": "TID_BUILDING_CLASS_WALL",
+      "identifier_fields": {
+        "Name": "Wall",
+        "TID": "TID_BUILDING_CLASS_WALL"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "Worker",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Worker",
+        "ShopCategoryResource": "TRUE"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "Npc",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Npc"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "Specialized",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Specialized"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "BB Builder Hall",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BB Builder Hall"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "Worker2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Worker2",
+        "ShopCategoryResource": "TRUE"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "Npc Town Hall",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Npc Town Hall"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "NonFunctional",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "NonFunctional"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "Any Building",
+      "text_id": "TID_BUILDING_CLASS_ANY_BUILDING",
+      "identifier_fields": {
+        "Name": "Any Building",
+        "TID": "TID_BUILDING_CLASS_ANY_BUILDING"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "Helper",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Helper",
+        "ShopCategoryResource": "TRUE"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "Air Defense",
+      "text_id": "TID_BUILDING_CLASS_AIR_DEFENSE",
+      "identifier_fields": {
+        "Name": "Air Defense",
+        "TID": "TID_BUILDING_CLASS_AIR_DEFENSE"
+      }
+    }
+  ]
+}

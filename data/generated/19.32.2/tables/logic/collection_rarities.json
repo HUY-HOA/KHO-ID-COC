@@ -1,0 +1,137 @@
+{
+  "source_file": "logic/collection_rarities.csv",
+  "table": "logic/collection_rarities",
+  "source_headers": [
+    "Name",
+    "GlobalID",
+    "TID",
+    "SortOrder",
+    "CardFrameLabel",
+    "CardBackgroundName",
+    "CardGlowName",
+    "CardVariantClipName",
+    "CounterExportName"
+  ],
+  "headers": [
+    "Name",
+    "GlobalID",
+    "TID",
+    "SortOrder",
+    "CardFrameLabel",
+    "CardBackgroundName",
+    "CardGlowName",
+    "CardVariantClipName",
+    "CounterExportName"
+  ],
+  "source_types_row": [
+    "String",
+    "int",
+    "String",
+    "int",
+    "String",
+    "String",
+    "String",
+    "String",
+    "String"
+  ],
+  "row_count": 8,
+  "rows_excluded_3d": 0,
+  "rows": [
+    {
+      "_row_index": 3,
+      "Name": "Elixir",
+      "GlobalID": "127000000",
+      "TID": "TID_ELIXIR_CARDS",
+      "SortOrder": "1",
+      "CardFrameLabel": "elixir",
+      "CardBackgroundName": "elixir_bg",
+      "CardGlowName": "elixir_glow",
+      "CardVariantClipName": "",
+      "CounterExportName": ""
+    },
+    {
+      "_row_index": 4,
+      "Name": "DarkElixir",
+      "GlobalID": "127000001",
+      "TID": "TID_DARK_ELIXIR_CARDS",
+      "SortOrder": "2",
+      "CardFrameLabel": "darkelixir",
+      "CardBackgroundName": "darkelixir_bg",
+      "CardGlowName": "darkelixir_glow",
+      "CardVariantClipName": "",
+      "CounterExportName": ""
+    },
+    {
+      "_row_index": 5,
+      "Name": "SuperTroop",
+      "GlobalID": "127000002",
+      "TID": "TID_SUPERTROOP_CARDS",
+      "SortOrder": "3",
+      "CardFrameLabel": "supertroop",
+      "CardBackgroundName": "super_bg",
+      "CardGlowName": "super_glow",
+      "CardVariantClipName": "",
+      "CounterExportName": ""
+    },
+    {
+      "_row_index": 6,
+      "Name": "BuilderBase",
+      "GlobalID": "127000003",
+      "TID": "TID_BUILDERBASE_CARDS",
+      "SortOrder": "4",
+      "CardFrameLabel": "builderbase",
+      "CardBackgroundName": "builderbase_bg",
+      "CardGlowName": "builderbase_glow",
+      "CardVariantClipName": "",
+      "CounterExportName": ""
+    },
+    {
+      "_row_index": 7,
+      "Name": "CommonEquipment",
+      "GlobalID": "127000004",
+      "TID": "TID_COMMON_EQUIPMENT_CARDS",
+      "SortOrder": "5",
+      "CardFrameLabel": "commonequipment",
+      "CardBackgroundName": "common_bg",
+      "CardGlowName": "builderbase_glow",
+      "CardVariantClipName": "",
+      "CounterExportName": "card_counter_equipment_common"
+    },
+    {
+      "_row_index": 8,
+      "Name": "EpicEquipment",
+      "GlobalID": "127000005",
+      "TID": "TID_EPIC_EQUIPMENT_CARDS",
+      "SortOrder": "6",
+      "CardFrameLabel": "epicequipment",
+      "CardBackgroundName": "epic_bg",
+      "CardGlowName": "builderbase_glow",
+      "CardVariantClipName": "",
+      "CounterExportName": "card_counter_equipment_epic"
+    },
+    {
+      "_row_index": 9,
+      "Name": "Pets",
+      "GlobalID": "127000006",
+      "TID": "TID_PETS_CARDS",
+      "SortOrder": "7",
+      "CardFrameLabel": "pets",
+      "CardBackgroundName": "pets_bg",
+      "CardGlowName": "builderbase_glow",
+      "CardVariantClipName": "",
+      "CounterExportName": "card_counter_pets"
+    },
+    {
+      "_row_index": 10,
+      "Name": "Heroes",
+      "GlobalID": "127000007",
+      "TID": "TID_HEROES_CARDS",
+      "SortOrder": "8",
+      "CardFrameLabel": "heroes",
+      "CardBackgroundName": "heroes_bg",
+      "CardGlowName": "builderbase_glow",
+      "CardVariantClipName": "hero_title",
+      "CounterExportName": "card_counter_heroes"
+    }
+  ]
+}

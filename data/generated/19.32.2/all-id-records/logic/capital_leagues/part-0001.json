@@ -1,0 +1,353 @@
+{
+  "category": "clan_capital",
+  "table": "logic/capital_leagues",
+  "source_file": "logic/capital_leagues.csv",
+  "record_count": 23,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Unranked",
+      "text_id": "TID_LEAGUE_UNRANKED",
+      "identifier_fields": {
+        "Name": "Unranked",
+        "TID": "TID_LEAGUE_UNRANKED",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_none1",
+        "LeagueBannerIcon": "icon_league_none_big",
+        "LeagueBannerIconNum": "icon_league_none_big",
+        "LeagueBannerIconHUD": "icon_league_none_big"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "Bronze3",
+      "text_id": "TID_LEAGUE_BRONZE3",
+      "identifier_fields": {
+        "Name": "Bronze3",
+        "TID": "TID_LEAGUE_BRONZE3",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_bronze3",
+        "LeagueBannerIcon": "icon_league_bronze",
+        "LeagueBannerIconNum": "icon_league_bronze_big3",
+        "LeagueBannerIconHUD": "icon_league_bronze_big3"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Bronze2",
+      "text_id": "TID_LEAGUE_BRONZE2",
+      "identifier_fields": {
+        "Name": "Bronze2",
+        "TID": "TID_LEAGUE_BRONZE2",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_bronze2",
+        "LeagueBannerIcon": "icon_league_bronze",
+        "LeagueBannerIconNum": "icon_league_bronze_big2",
+        "LeagueBannerIconHUD": "icon_league_bronze_big2"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "Bronze1",
+      "text_id": "TID_LEAGUE_BRONZE1",
+      "identifier_fields": {
+        "Name": "Bronze1",
+        "TID": "TID_LEAGUE_BRONZE1",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_bronze1",
+        "LeagueBannerIcon": "icon_league_bronze",
+        "LeagueBannerIconNum": "icon_league_bronze_big1",
+        "LeagueBannerIconHUD": "icon_league_bronze_big1"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "Silver3",
+      "text_id": "TID_LEAGUE_SILVER3",
+      "identifier_fields": {
+        "Name": "Silver3",
+        "TID": "TID_LEAGUE_SILVER3",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_silver3",
+        "LeagueBannerIcon": "icon_league_silver",
+        "LeagueBannerIconNum": "icon_league_silver_big3",
+        "LeagueBannerIconHUD": "icon_league_silver_big3"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "Silver2",
+      "text_id": "TID_LEAGUE_SILVER2",
+      "identifier_fields": {
+        "Name": "Silver2",
+        "TID": "TID_LEAGUE_SILVER2",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_silver2",
+        "LeagueBannerIcon": "icon_league_silver",
+        "LeagueBannerIconNum": "icon_league_silver_big2",
+        "LeagueBannerIconHUD": "icon_league_silver_big2"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "Silver1",
+      "text_id": "TID_LEAGUE_SILVER1",
+      "identifier_fields": {
+        "Name": "Silver1",
+        "TID": "TID_LEAGUE_SILVER1",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_silver1",
+        "LeagueBannerIcon": "icon_league_silver",
+        "LeagueBannerIconNum": "icon_league_silver_big1",
+        "LeagueBannerIconHUD": "icon_league_silver_big1"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "Gold3",
+      "text_id": "TID_LEAGUE_GOLD3",
+      "identifier_fields": {
+        "Name": "Gold3",
+        "TID": "TID_LEAGUE_GOLD3",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_gold3",
+        "LeagueBannerIcon": "icon_league_gold",
+        "LeagueBannerIconNum": "icon_league_gold_big3",
+        "LeagueBannerIconHUD": "icon_league_gold_big3"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "Gold2",
+      "text_id": "TID_LEAGUE_GOLD2",
+      "identifier_fields": {
+        "Name": "Gold2",
+        "TID": "TID_LEAGUE_GOLD2",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_gold2",
+        "LeagueBannerIcon": "icon_league_gold",
+        "LeagueBannerIconNum": "icon_league_gold_big2",
+        "LeagueBannerIconHUD": "icon_league_gold_big2"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "Gold1",
+      "text_id": "TID_LEAGUE_GOLD1",
+      "identifier_fields": {
+        "Name": "Gold1",
+        "TID": "TID_LEAGUE_GOLD1",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_gold1",
+        "LeagueBannerIcon": "icon_league_gold",
+        "LeagueBannerIconNum": "icon_league_gold_big1",
+        "LeagueBannerIconHUD": "icon_league_gold_big1"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "Crystal3",
+      "text_id": "TID_LEAGUE_CRYSTAL3",
+      "identifier_fields": {
+        "Name": "Crystal3",
+        "TID": "TID_LEAGUE_CRYSTAL3",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_crystal3",
+        "LeagueBannerIcon": "icon_league_crystal",
+        "LeagueBannerIconNum": "icon_league_crystal_big3",
+        "LeagueBannerIconHUD": "icon_league_crystal_big3"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "Crystal2",
+      "text_id": "TID_LEAGUE_CRYSTAL2",
+      "identifier_fields": {
+        "Name": "Crystal2",
+        "TID": "TID_LEAGUE_CRYSTAL2",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_crystal2",
+        "LeagueBannerIcon": "icon_league_crystal",
+        "LeagueBannerIconNum": "icon_league_crystal_big2",
+        "LeagueBannerIconHUD": "icon_league_crystal_big2"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "Crystal1",
+      "text_id": "TID_LEAGUE_CRYSTAL1",
+      "identifier_fields": {
+        "Name": "Crystal1",
+        "TID": "TID_LEAGUE_CRYSTAL1",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_crystal1",
+        "LeagueBannerIcon": "icon_league_crystal",
+        "LeagueBannerIconNum": "icon_league_crystal_big1",
+        "LeagueBannerIconHUD": "icon_league_crystal_big1"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "Master3",
+      "text_id": "TID_LEAGUE_MASTER3",
+      "identifier_fields": {
+        "Name": "Master3",
+        "TID": "TID_LEAGUE_MASTER3",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_master3",
+        "LeagueBannerIcon": "icon_league_master",
+        "LeagueBannerIconNum": "icon_league_master_big3",
+        "LeagueBannerIconHUD": "icon_league_master_big3"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "Master2",
+      "text_id": "TID_LEAGUE_MASTER2",
+      "identifier_fields": {
+        "Name": "Master2",
+        "TID": "TID_LEAGUE_MASTER2",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_master2",
+        "LeagueBannerIcon": "icon_league_master",
+        "LeagueBannerIconNum": "icon_league_master_big2",
+        "LeagueBannerIconHUD": "icon_league_master_big2"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "Master1",
+      "text_id": "TID_LEAGUE_MASTER1",
+      "identifier_fields": {
+        "Name": "Master1",
+        "TID": "TID_LEAGUE_MASTER1",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_master1",
+        "LeagueBannerIcon": "icon_league_master",
+        "LeagueBannerIconNum": "icon_league_master_big1",
+        "LeagueBannerIconHUD": "icon_league_master_big1"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "Champion3",
+      "text_id": "TID_LEAGUE_CHAMPION3",
+      "identifier_fields": {
+        "Name": "Champion3",
+        "TID": "TID_LEAGUE_CHAMPION3",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_champion3",
+        "LeagueBannerIcon": "icon_league_champion",
+        "LeagueBannerIconNum": "icon_league_champion_big3",
+        "LeagueBannerIconHUD": "icon_league_champion_big3"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "Champion2",
+      "text_id": "TID_LEAGUE_CHAMPION2",
+      "identifier_fields": {
+        "Name": "Champion2",
+        "TID": "TID_LEAGUE_CHAMPION2",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_champion2",
+        "LeagueBannerIcon": "icon_league_champion",
+        "LeagueBannerIconNum": "icon_league_champion_big2",
+        "LeagueBannerIconHUD": "icon_league_champion_big2"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "Champion1",
+      "text_id": "TID_LEAGUE_CHAMPION1",
+      "identifier_fields": {
+        "Name": "Champion1",
+        "TID": "TID_LEAGUE_CHAMPION1",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_champion1",
+        "LeagueBannerIcon": "icon_league_champion",
+        "LeagueBannerIconNum": "icon_league_champion_big1",
+        "LeagueBannerIconHUD": "icon_league_champion_big1"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "Titan3",
+      "text_id": "TID_LEAGUE_HERO3",
+      "identifier_fields": {
+        "Name": "Titan3",
+        "TID": "TID_LEAGUE_HERO3",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_legend3",
+        "LeagueBannerIcon": "icon_league_legend",
+        "LeagueBannerIconNum": "icon_league_legend_big3",
+        "LeagueBannerIconHUD": "icon_league_legend_big3"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "Titan2",
+      "text_id": "TID_LEAGUE_HERO2",
+      "identifier_fields": {
+        "Name": "Titan2",
+        "TID": "TID_LEAGUE_HERO2",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_legend2",
+        "LeagueBannerIcon": "icon_league_legend",
+        "LeagueBannerIconNum": "icon_league_legend_big2",
+        "LeagueBannerIconHUD": "icon_league_legend_big2"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "Titan1",
+      "text_id": "TID_LEAGUE_HERO1",
+      "identifier_fields": {
+        "Name": "Titan1",
+        "TID": "TID_LEAGUE_HERO1",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_legend1",
+        "LeagueBannerIcon": "icon_league_legend",
+        "LeagueBannerIconNum": "icon_league_legend_big1",
+        "LeagueBannerIconHUD": "icon_league_legend_big1"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "Legend",
+      "text_id": "TID_LEAGUE_LEGENDARY",
+      "identifier_fields": {
+        "Name": "Legend",
+        "TID": "TID_LEAGUE_LEGENDARY",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_league_immortal",
+        "LeagueBannerIcon": "icon_league_immortal_big",
+        "LeagueBannerIconNum": "icon_league_immortal_big",
+        "LeagueBannerIconHUD": "icon_league_immortal_hud"
+      }
+    }
+  ]
+}

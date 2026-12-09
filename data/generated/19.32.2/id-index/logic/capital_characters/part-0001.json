@@ -1,0 +1,2926 @@
+{
+  "table": "logic/capital_characters",
+  "source_file": "logic/capital_characters.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 416,
+  "entries": [
+    [
+      "Super Barbarian Squad",
+      "Name",
+      3,
+      "Super Barbarian Squad",
+      "TID_SUPER_BARBARIANS"
+    ],
+    [
+      "TID_SUPER_BARBARIANS",
+      "TID",
+      3,
+      "Super Barbarian Squad",
+      "TID_SUPER_BARBARIANS"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_BARBARIANS",
+      "InfoTID",
+      3,
+      "Super Barbarian Squad",
+      "TID_SUPER_BARBARIANS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      3,
+      "Super Barbarian Squad",
+      "TID_SUPER_BARBARIANS"
+    ],
+    [
+      "icon_unit_elite_barbarian_group_cc",
+      "IconExportName",
+      3,
+      "Super Barbarian Squad",
+      "TID_SUPER_BARBARIANS"
+    ],
+    [
+      "Super Barbarian",
+      "Name",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_ELITE_BARBARIAN",
+      "TID",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_BARBARIAN",
+      "InfoTID",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "icon_unit_elite_barbarian",
+      "IconExportName",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "Super Barbarian Deploy",
+      "DeployEffect",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "Barbarian Attack",
+      "AttackEffect",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "Barbarian Hit",
+      "HitEffect",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "Barbarian Die",
+      "DieEffect",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "Super Barbarian Barracks",
+      "ProductionBuilding",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      8,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "Sneaky Archer Squad",
+      "Name",
+      13,
+      "Sneaky Archer Squad",
+      "TID_SNEAKY_ARCHERS"
+    ],
+    [
+      "TID_SNEAKY_ARCHERS",
+      "TID",
+      13,
+      "Sneaky Archer Squad",
+      "TID_SNEAKY_ARCHERS"
+    ],
+    [
+      "TID_CHARACTER_INFO_SNEAKY_ARCHERS",
+      "InfoTID",
+      13,
+      "Sneaky Archer Squad",
+      "TID_SNEAKY_ARCHERS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      13,
+      "Sneaky Archer Squad",
+      "TID_SNEAKY_ARCHERS"
+    ],
+    [
+      "icon_unit_stealthy_archer_group_cc",
+      "IconExportName",
+      13,
+      "Sneaky Archer Squad",
+      "TID_SNEAKY_ARCHERS"
+    ],
+    [
+      "Sneaky Archer Barracks",
+      "ProductionBuilding",
+      13,
+      "Sneaky Archer Squad",
+      "TID_SNEAKY_ARCHERS"
+    ],
+    [
+      "Sneaky Archer",
+      "Name",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "TID_SNEAKY_ARCHER",
+      "TID",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "TID_CHARACTER_INFO_SNEAKY_ARCHER",
+      "InfoTID",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "icon_unit_stealthy_archer",
+      "IconExportName",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "ArcherArrow",
+      "Projectile",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "Sneaky Archer Dep",
+      "DeployEffect",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "Archer2 Attack",
+      "AttackEffect",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "Archer2 Hit",
+      "HitEffect",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "Archer2 Die",
+      "DieEffect",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "Sneaky Archer Barracks",
+      "ProductionBuilding",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      18,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "Super Giant Squad",
+      "Name",
+      23,
+      "Super Giant Squad",
+      "TID_SUPER_GIANTS"
+    ],
+    [
+      "TID_SUPER_GIANTS",
+      "TID",
+      23,
+      "Super Giant Squad",
+      "TID_SUPER_GIANTS"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_GIANTS",
+      "InfoTID",
+      23,
+      "Super Giant Squad",
+      "TID_SUPER_GIANTS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      23,
+      "Super Giant Squad",
+      "TID_SUPER_GIANTS"
+    ],
+    [
+      "icon_unit_elite_giant_cc",
+      "IconExportName",
+      23,
+      "Super Giant Squad",
+      "TID_SUPER_GIANTS"
+    ],
+    [
+      "Super Giant",
+      "Name",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "TID_CHARACTER_ELITE_GIANT",
+      "TID",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_GIANT",
+      "InfoTID",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "icon_unit_elite_giant",
+      "IconExportName",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Super Giant Deploy",
+      "DeployEffect",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Giant Attack",
+      "AttackEffect",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Giant Hit",
+      "HitEffect",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Giant Die",
+      "DieEffect",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Super Giant Barracks",
+      "ProductionBuilding",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      28,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Battle Ram",
+      "Name",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "TID_BATTLERAM",
+      "TID",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "TID_CHARACTER_INFO_BATTLERAM",
+      "InfoTID",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "icon_unit_battleram_cc",
+      "IconExportName",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "Wall",
+      "PreferedTargetBuildingClass",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "BattleRam Deploy",
+      "DeployEffect",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "BattleRam Attack",
+      "AttackEffect",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "Battle Ram Die",
+      "DieEffect",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "Battle Ram Barracks",
+      "ProductionBuilding",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      33,
+      "Battle Ram",
+      "TID_BATTLERAM"
+    ],
+    [
+      "Capital Barbarian",
+      "Name",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "TID_BARBARIAN",
+      "TID",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_INFO_BARBARIAN",
+      "InfoTID",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "icon_unit_barbarian",
+      "IconExportName",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "Barbarian Deploy",
+      "DeployEffect",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "Barbarian Attack",
+      "AttackEffect",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "Barbarian Hit",
+      "HitEffect",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "Barbarian Die",
+      "DieEffect",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      38,
+      "Capital Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "Minion Squad",
+      "Name",
+      43,
+      "Minion Squad",
+      "TID_MINION_HORDE"
+    ],
+    [
+      "TID_MINION_HORDE",
+      "TID",
+      43,
+      "Minion Squad",
+      "TID_MINION_HORDE"
+    ],
+    [
+      "TID_CHARACTER_INFO_MINION_HORDE",
+      "InfoTID",
+      43,
+      "Minion Squad",
+      "TID_MINION_HORDE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      43,
+      "Minion Squad",
+      "TID_MINION_HORDE"
+    ],
+    [
+      "icon_unit_minion_horde_cc",
+      "IconExportName",
+      43,
+      "Minion Squad",
+      "TID_MINION_HORDE"
+    ],
+    [
+      "Minion Barracks",
+      "ProductionBuilding",
+      43,
+      "Minion Squad",
+      "TID_MINION_HORDE"
+    ],
+    [
+      "Minion",
+      "Name",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "TID_GARGOYLE",
+      "TID",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "TID_CHARACTER_INFO_MINION",
+      "InfoTID",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "icon_unit_gargoyle",
+      "IconExportName",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "MinionProjectile",
+      "Projectile",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "Gargoyle Deploy",
+      "DeployEffect",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "Gargoyle Attack",
+      "AttackEffect",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "Gargoyle Hit",
+      "HitEffect",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "Gargoyle Die",
+      "DieEffect",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "45",
+      "TargetedEffectOffset",
+      48,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "Super Wizard Squad",
+      "Name",
+      53,
+      "Super Wizard Squad",
+      "TID_SUPER_WIZARDS"
+    ],
+    [
+      "TID_SUPER_WIZARDS",
+      "TID",
+      53,
+      "Super Wizard Squad",
+      "TID_SUPER_WIZARDS"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_WIZARDS",
+      "InfoTID",
+      53,
+      "Super Wizard Squad",
+      "TID_SUPER_WIZARDS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      53,
+      "Super Wizard Squad",
+      "TID_SUPER_WIZARDS"
+    ],
+    [
+      "icon_unit_elite_wizard_cc",
+      "IconExportName",
+      53,
+      "Super Wizard Squad",
+      "TID_SUPER_WIZARDS"
+    ],
+    [
+      "Super Wizard",
+      "Name",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "TID_SUPER_WIZARD",
+      "TID",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "TID_SUPER_WIZARD_INFO",
+      "InfoTID",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "icon_unit_elite_wizard",
+      "IconExportName",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Super Wizard Deploy",
+      "DeployEffect",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Super Wizard Attack",
+      "AttackEffect",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Super Wizard Hit",
+      "HitEffect",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Wizard Die",
+      "DieEffect",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Super Wizard Barracks",
+      "ProductionBuilding",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Super Wizard Attack Chain",
+      "ChainAttackEffect",
+      58,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Rocket Balloon Squad",
+      "Name",
+      63,
+      "Rocket Balloon Squad",
+      "TID_ROCKET_BALLOONS"
+    ],
+    [
+      "TID_ROCKET_BALLOONS",
+      "TID",
+      63,
+      "Rocket Balloon Squad",
+      "TID_ROCKET_BALLOONS"
+    ],
+    [
+      "TID_CHARACTER_INFO_ROCKET_BALLOONS",
+      "InfoTID",
+      63,
+      "Rocket Balloon Squad",
+      "TID_ROCKET_BALLOONS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      63,
+      "Rocket Balloon Squad",
+      "TID_ROCKET_BALLOONS"
+    ],
+    [
+      "icon_unit_elite_balloon_cc",
+      "IconExportName",
+      63,
+      "Rocket Balloon Squad",
+      "TID_ROCKET_BALLOONS"
+    ],
+    [
+      "Rocket Balloon Barracks",
+      "ProductionBuilding",
+      63,
+      "Rocket Balloon Squad",
+      "TID_ROCKET_BALLOONS"
+    ],
+    [
+      "Rocket Balloon",
+      "Name",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "TID_CHARACTER_HASTY_BALLOON",
+      "TID",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "TID_CHARACTER_INFO_HASTY_BALLOON",
+      "InfoTID",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "icon_unit_elite_balloon",
+      "IconExportName",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Balloon Rocket Deploy",
+      "DeployEffect",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Balloon Goblin Attack",
+      "AttackEffect",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Balloon Goblin Hit",
+      "HitEffect",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Balloon Goblin Die",
+      "DieEffect",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Capital Rocket Balloon Explosion",
+      "DieDamageEffect",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "75",
+      "TargetedEffectOffset",
+      68,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Capital Rocket Balloon Explosion",
+      "DieDamageEffect",
+      69,
+      null,
+      null
+    ],
+    [
+      "Capital Rocket Balloon Explosion",
+      "DieDamageEffect",
+      70,
+      null,
+      null
+    ],
+    [
+      "Capital Rocket Balloon Explosion",
+      "DieDamageEffect",
+      71,
+      null,
+      null
+    ],
+    [
+      "Capital Rocket Balloon Explosion",
+      "DieDamageEffect",
+      72,
+      null,
+      null
+    ],
+    [
+      "Skeleton Barrel Squad",
+      "Name",
+      73,
+      "Skeleton Barrel Squad",
+      "TID_SKELETON_BARRELS"
+    ],
+    [
+      "TID_SKELETON_BARRELS",
+      "TID",
+      73,
+      "Skeleton Barrel Squad",
+      "TID_SKELETON_BARRELS"
+    ],
+    [
+      "TID_CHARACTER_INFO_SKELETON_BARRELS",
+      "InfoTID",
+      73,
+      "Skeleton Barrel Squad",
+      "TID_SKELETON_BARRELS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      73,
+      "Skeleton Barrel Squad",
+      "TID_SKELETON_BARRELS"
+    ],
+    [
+      "icon_unit_skeletonBarrel_cc",
+      "IconExportName",
+      73,
+      "Skeleton Barrel Squad",
+      "TID_SKELETON_BARRELS"
+    ],
+    [
+      "Skeleton Barrel Barracks",
+      "ProductionBuilding",
+      73,
+      "Skeleton Barrel Squad",
+      "TID_SKELETON_BARRELS"
+    ],
+    [
+      "Skeleton Barrel",
+      "Name",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "TID_CHARACTER_SKELETON_BARREL",
+      "TID",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "TID_CHARACTER_INFO_SKELETON_BARREL",
+      "InfoTID",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "icon_unit_skeletonBarrel",
+      "IconExportName",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "Skeleton Barrel Deploy",
+      "DeployEffect",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "Balloon Goblin Attack",
+      "AttackEffect",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "Balloon Goblin Hit",
+      "HitEffect",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "Skeleton Barrel Die",
+      "DieEffect",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "60",
+      "TargetedEffectOffset",
+      78,
+      "Skeleton Barrel",
+      "TID_CHARACTER_SKELETON_BARREL"
+    ],
+    [
+      "Flying Fortress",
+      "Name",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "TID_FLYING_FORTRESS",
+      "TID",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "TID_FLYING_FORTRESS_INFO",
+      "InfoTID",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "icon_unit_flyingFortress_cc",
+      "IconExportName",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "FlyingFortressProjectile",
+      "Projectile",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "Flying Fortress Deploy",
+      "DeployEffect",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "Flying Fortress Hit",
+      "HitEffect",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "Flying Fortress Destroyed Top",
+      "DieEffect",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "Flying Fortress Destroyed Bottom",
+      "DieEffect2",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "Flying Fortress Barracks",
+      "ProductionBuilding",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "60",
+      "TargetedEffectOffset",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "CapitalFlyingFortressDefault",
+      "DefaultSkin",
+      83,
+      "Flying Fortress",
+      "TID_FLYING_FORTRESS"
+    ],
+    [
+      "Skeleton Glider",
+      "Name",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "TID_SKELETON_GLIDER",
+      "TID",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "TID_CHARACTER_INFO_SKELETON_GLIDER",
+      "InfoTID",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "HogGlider Deploy",
+      "DeployEffect",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "BoarRider Attack",
+      "AttackEffect",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "BoarRider Hit",
+      "HitEffect",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "Giant Big Hit",
+      "HitEffect2",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "Moving Cannon Die",
+      "DieEffect",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "45",
+      "TargetedEffectOffset",
+      88,
+      "Skeleton Glider",
+      "TID_SKELETON_GLIDER"
+    ],
+    [
+      "Skeleton",
+      "Name",
+      93,
+      "Skeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "TID_SKELETON",
+      "TID",
+      93,
+      "Skeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "TID_CHARACTER_INFO_SKELETON3",
+      "InfoTID",
+      93,
+      "Skeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Deploy",
+      "DeployEffect",
+      93,
+      "Skeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Attack",
+      "AttackEffect",
+      93,
+      "Skeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Hit",
+      "HitEffect",
+      93,
+      "Skeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Die",
+      "DieEffect",
+      93,
+      "Skeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      93,
+      "Skeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Siege Cart Squad",
+      "Name",
+      94,
+      "Siege Cart Squad",
+      "TID_RAID_CART"
+    ],
+    [
+      "TID_RAID_CART",
+      "TID",
+      94,
+      "Siege Cart Squad",
+      "TID_RAID_CART"
+    ],
+    [
+      "TID_CHARACTER_INFO_RAID_CART",
+      "InfoTID",
+      94,
+      "Siege Cart Squad",
+      "TID_RAID_CART"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      94,
+      "Siege Cart Squad",
+      "TID_RAID_CART"
+    ],
+    [
+      "icon_unit_siegeCart_cc",
+      "IconExportName",
+      94,
+      "Siege Cart Squad",
+      "TID_RAID_CART"
+    ],
+    [
+      "Raid Cart Barracks",
+      "ProductionBuilding",
+      94,
+      "Siege Cart Squad",
+      "TID_RAID_CART"
+    ],
+    [
+      "Siege Cart",
+      "Name",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "TID_SIEGE_CART",
+      "TID",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "TID_CHARACTER_INFO_SIEGE_CART",
+      "InfoTID",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "icon_unit_movingCannon",
+      "IconExportName",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "Moving Cannon Cannonball",
+      "Projectile",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "Moving Cannon Deploy",
+      "DeployEffect",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "Moving Cannon Attack",
+      "AttackEffect",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "Moving Cannon Hit",
+      "HitEffect",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "Moving Cannon Die",
+      "DieEffect",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "Moving_cannon_move",
+      "MoveStartsEffect",
+      99,
+      "Siege Cart",
+      "TID_SIEGE_CART"
+    ],
+    [
+      "Siege Cart Immobile",
+      "Name",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "TID_MOVING_CANNON",
+      "TID",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "TID_CHARACTER_INFO_MOVING_CANNON",
+      "InfoTID",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "Moving Cannon Cannonball",
+      "Projectile",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "Moving Cannon Deploy",
+      "DeployEffect",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "Moving Cannon Attack",
+      "AttackEffect",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "Moving Cannon Hit",
+      "HitEffect",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "Moving Cannon Die",
+      "DieEffect",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "Lose Hp",
+      "LoseHpEffect",
+      104,
+      "Siege Cart Immobile",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "Super PEKKA",
+      "Name",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "TID_SUPER_CHARGED_PEKKA",
+      "TID",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_CHARGED_PEKKA",
+      "InfoTID",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "icon_unit_electric_pekka",
+      "IconExportName",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Pekka Deploy",
+      "DeployEffect",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Pekka Attack",
+      "AttackEffect",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Pekka Hit",
+      "HitEffect",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Capital PEKKA Pre-Death",
+      "DieEffect",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Super PEKKA Barracks",
+      "ProductionBuilding",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Capital PEKKA Death",
+      "DieDamageEffect",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      109,
+      "Super PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Hog Squad",
+      "Name",
+      114,
+      "Hog Squad",
+      "TID_HOG_RAIDERS"
+    ],
+    [
+      "TID_HOG_RAIDERS",
+      "TID",
+      114,
+      "Hog Squad",
+      "TID_HOG_RAIDERS"
+    ],
+    [
+      "TID_CHARACTER_INFO_HOG_RAIDERS",
+      "InfoTID",
+      114,
+      "Hog Squad",
+      "TID_HOG_RAIDERS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      114,
+      "Hog Squad",
+      "TID_HOG_RAIDERS"
+    ],
+    [
+      "icon_unit_hog_raiders_cc",
+      "IconExportName",
+      114,
+      "Hog Squad",
+      "TID_HOG_RAIDERS"
+    ],
+    [
+      "Hog Rider Barracks",
+      "ProductionBuilding",
+      114,
+      "Hog Squad",
+      "TID_HOG_RAIDERS"
+    ],
+    [
+      "Hog Glider",
+      "Name",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "TID_HOG_GLIDER",
+      "TID",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "TID_CHARACTER_INFO_HOG_GLIDER",
+      "InfoTID",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "icon_unit_hog_glider",
+      "IconExportName",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "HogGlider Deploy",
+      "DeployEffect",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "BoarRider Attack",
+      "AttackEffect",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "BoarRider Hit",
+      "HitEffect",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "Giant Big Hit",
+      "HitEffect2",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "Moving Cannon Die",
+      "DieEffect",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "45",
+      "TargetedEffectOffset",
+      119,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "Hog Rider",
+      "Name",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "TID_HOG_RIDER",
+      "TID",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "TID_CHARACTER_INFO_HOG_RIDER",
+      "InfoTID",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "icon_unit_boarRider",
+      "IconExportName",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "BoarRider Deploy",
+      "DeployEffect",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "BoarRider Attack",
+      "AttackEffect",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "BoarRider Hit",
+      "HitEffect",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "BoarRider Die",
+      "DieEffect",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      124,
+      "Hog Rider",
+      "TID_HOG_RIDER"
+    ],
+    [
+      "Super Dragon",
+      "Name",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "TID_SUPER_DRAGON",
+      "TID",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "TID_SUPER_DRAGON_INFO",
+      "InfoTID",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "icon_unit_elite_dragon",
+      "IconExportName",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "SuperDragonProjectile",
+      "Projectile",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Super Dragon Deploy",
+      "DeployEffect",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Super Dragon Attack",
+      "AttackEffect",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Capital Super Dragon Hit",
+      "HitEffect",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Dragon Die",
+      "DieEffect",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Super Dragon Barracks",
+      "ProductionBuilding",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "60",
+      "TargetedEffectOffset",
+      129,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Mountain Golem",
+      "Name",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "TID_MOUNTAIN_GOLEM",
+      "TID",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "TID_MOUNTAIN_GOLEM_INFO",
+      "InfoTID",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "icon_unit_king_golem_cc",
+      "IconExportName",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "Mountain Golem Deploy",
+      "DeployEffect",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "Mountain Golem Hit",
+      "HitEffect",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "Mountain Golem Barracks",
+      "ProductionBuilding",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "Mountain Golem Explosion",
+      "DieDamageEffect",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "0",
+      "TargetedEffectOffset",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "Mountain Golem Attack",
+      "PreAttackEffect",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "CapitalMountainGolemDefault",
+      "DefaultSkin",
+      134,
+      "Mountain Golem",
+      "TID_MOUNTAIN_GOLEM"
+    ],
+    [
+      "InfernoDragon",
+      "Name",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFERNO_DRAGON",
+      "TID",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFERNO_DRAGON_INFO",
+      "InfoTID",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "icon_unit_elite_infernodragon",
+      "IconExportName",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Infdragon Deploy",
+      "DeployEffect",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Inferno Dragon Attack 1",
+      "AttackEffect",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Inferno Fire2",
+      "AttackEffect2",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Dark Tower Hit",
+      "HitEffect",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Infdragon Die",
+      "DieEffect",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Inferno Dragon Barracks",
+      "ProductionBuilding",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Inferno Dragon Attack 2",
+      "AttackEffectLv2",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Inferno Dragon Attack 3",
+      "AttackEffectLv3",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Capital Inf Dragon Up 2",
+      "TransitionEffectLv2",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Capital Inf Dragon Up 3",
+      "TransitionEffectLv3",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "60",
+      "TargetedEffectOffset",
+      139,
+      "InfernoDragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "SkeletonAir",
+      "Name",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "TID_SKELETON",
+      "TID",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "TID_CHARACTER_INFO_SKELETON",
+      "InfoTID",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "icon_unit_gargoyle",
+      "IconExportName",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Attack",
+      "AttackEffect",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Hit",
+      "HitEffect",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Die",
+      "DieEffect",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "60",
+      "TargetedEffectOffset",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "trap_skeleton_icon",
+      "CustomDefenderIcon",
+      143,
+      "SkeletonAir",
+      "TID_SKELETON"
+    ],
+    [
+      "ShieldedSkeleton",
+      "Name",
+      144,
+      "ShieldedSkeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "TID_SKELETON",
+      "TID",
+      144,
+      "ShieldedSkeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "TID_CHARACTER_INFO_SKELETON",
+      "InfoTID",
+      144,
+      "ShieldedSkeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Deploy",
+      "DeployEffect",
+      144,
+      "ShieldedSkeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Attack",
+      "AttackEffect",
+      144,
+      "ShieldedSkeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Skeleton Hit",
+      "HitEffect",
+      144,
+      "ShieldedSkeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      144,
+      "ShieldedSkeleton",
+      "TID_SKELETON"
+    ],
+    [
+      "Super Miner",
+      "Name",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "TID_SUPER_MINER",
+      "TID",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "TID_SUPER_MINER_INFO",
+      "InfoTID",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "icon_unit_elite_miner",
+      "IconExportName",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Miner Deploy",
+      "DeployEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Miner Attack",
+      "AttackEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Miner Hit",
+      "HitEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Miner Die",
+      "DieEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Capital Super Miner Bomb Appear",
+      "DieEffect2",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Miner Barracks",
+      "ProductionBuilding",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Capital Super Miner death",
+      "DieDamageEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Miner Move",
+      "UndergroundEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Miner Move Water",
+      "UnderwaterEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Miner Appear",
+      "BecomesTargetableEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Miner Hide",
+      "HideEffect",
+      145,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Mega Sparky",
+      "Name",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "TID_CHARACTER_MEGA_SPARKY",
+      "TID",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "TID_CHARACTER_INFO_MEGA_SPARKY",
+      "InfoTID",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "icon_unit_zappywagon",
+      "IconExportName",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "Sparky Deploy",
+      "DeployEffect",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "Sparky Attack",
+      "AttackEffect",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "Sparky Hit",
+      "HitEffect",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "Flying Fortress Destroyed Bottom",
+      "DieEffect",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "Mega Sparky Barracks",
+      "ProductionBuilding",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "Sparky Pre Attack",
+      "PreAttackEffect",
+      149,
+      "Mega Sparky",
+      "TID_CHARACTER_MEGA_SPARKY"
+    ],
+    [
+      "Spear Goblin",
+      "Name",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "TID_CHARACTER_SPEAR_GOBLIN",
+      "TID",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "TID_CHARACTER_INFO_SPEAR_GOBLIN",
+      "InfoTID",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "icon_unit_goblin",
+      "IconExportName",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "Spear Goblin Spear",
+      "Projectile",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "Goblin Deploy",
+      "DeployEffect",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "Spear Goblin Attack",
+      "AttackEffect",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "Goblin Hit",
+      "HitEffect",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "Goblin Die",
+      "DieEffect",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      153,
+      "Spear Goblin",
+      "TID_CHARACTER_SPEAR_GOBLIN"
+    ],
+    [
+      "Unused1",
+      "Name",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_GOLEM",
+      "TID",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEM",
+      "InfoTID",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "icon_unit_golem",
+      "IconExportName",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Deploy",
+      "DeployEffect",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Attack",
+      "AttackEffect",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Hit",
+      "HitEffect",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      157,
+      "Unused1",
+      "TID_GOLEM"
+    ],
+    [
+      "Defensive Super Dragon",
+      "Name",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "TID_SUPER_DRAGON",
+      "TID",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "TID_SUPER_DRAGON_INFO",
+      "InfoTID",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "icon_unit_elite_dragon",
+      "IconExportName",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "SuperDragonProjectile",
+      "Projectile",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Super Dragon Deploy",
+      "DeployEffect",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Super Dragon Attack",
+      "AttackEffect",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Capital Super Dragon Hit",
+      "HitEffect",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Dragon Die",
+      "DieEffect",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Super Dragon Barracks",
+      "ProductionBuilding",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "60",
+      "TargetedEffectOffset",
+      158,
+      "Defensive Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Unused2",
+      "Name",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_GOLEM",
+      "TID",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEM",
+      "InfoTID",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "icon_unit_golem",
+      "IconExportName",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Deploy",
+      "DeployEffect",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Attack",
+      "AttackEffect",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Hit",
+      "HitEffect",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      163,
+      "Unused2",
+      "TID_GOLEM"
+    ],
+    [
+      "Unused3",
+      "Name",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_GOLEM",
+      "TID",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEM",
+      "InfoTID",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "icon_unit_golem",
+      "IconExportName",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Deploy",
+      "DeployEffect",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Attack",
+      "AttackEffect",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Hit",
+      "HitEffect",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      164,
+      "Unused3",
+      "TID_GOLEM"
+    ],
+    [
+      "Unused4",
+      "Name",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_GOLEM",
+      "TID",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEM",
+      "InfoTID",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "icon_unit_golem",
+      "IconExportName",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Deploy",
+      "DeployEffect",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Attack",
+      "AttackEffect",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Hit",
+      "HitEffect",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      165,
+      "Unused4",
+      "TID_GOLEM"
+    ],
+    [
+      "Unused5",
+      "Name",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_GOLEM",
+      "TID",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEM",
+      "InfoTID",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "icon_unit_golem",
+      "IconExportName",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Deploy",
+      "DeployEffect",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Attack",
+      "AttackEffect",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Hit",
+      "HitEffect",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      166,
+      "Unused5",
+      "TID_GOLEM"
+    ],
+    [
+      "Unused6",
+      "Name",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_GOLEM",
+      "TID",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEM",
+      "InfoTID",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "icon_unit_golem",
+      "IconExportName",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "Defense",
+      "PreferedTargetBuildingClass",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Deploy",
+      "DeployEffect",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Attack",
+      "AttackEffect",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "Golem Hit",
+      "HitEffect",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ],
+    [
+      "-40",
+      "TargetedEffectOffset",
+      167,
+      "Unused6",
+      "TID_GOLEM"
+    ]
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "category": "other_game_data",
+  "table": "logic/weapons",
+  "source_file": "logic/weapons.csv",
+  "record_count": 26,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Townhall12",
+      "text_id": "TID_WEAPON_TOWN_HALL",
+      "identifier_fields": {
+        "Name": "Townhall12",
+        "TID": "TID_WEAPON_TOWN_HALL",
+        "InfoTID": "TID_TOWN_HALL_WEAPON_INFO",
+        "ExportName": "town_hall_lvl12_t5",
+        "BuildResource": "Gold",
+        "AttackEffect": "th12_teslat5_attack_bolt",
+        "AttackEffect2": "th12_teslat5_attack",
+        "HitEffect": "Tesla Hit",
+        "DieDamageEffect": "Super_Bomb",
+        "ActivationEffect": "th12_teslat5_activate"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "GoblinTh02",
+      "text_id": "TID_WEAPON_TOWN_HALL",
+      "identifier_fields": {
+        "Name": "GoblinTh02",
+        "TID": "TID_WEAPON_TOWN_HALL",
+        "InfoTID": "TID_TOWN_HALL_WEAPON_INFO",
+        "ExportName": "goblin_th02",
+        "BuildResource": "Gold",
+        "AttackEffect": "Goblin Townhall Attack",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Goblin Townhall Arrow",
+        "ActivationEffect": "Goblin Townhall Activate"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Townhall13",
+      "text_id": "TID_WEAPON_TOWN_HALL_13",
+      "identifier_fields": {
+        "Name": "Townhall13",
+        "TID": "TID_WEAPON_TOWN_HALL_13",
+        "InfoTID": "TID_TOWN_HALL_13_WEAPON_INFO",
+        "ExportName": "town_hall_lvl13_t5",
+        "BuildResource": "Gold",
+        "AttackEffect": "TH13 Attack 2",
+        "HitEffect": "Dark Tower Hit",
+        "DieDamageEffect": "Super_Bomb",
+        "ActivationEffect": "TH13_inferno_activate"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "Townhall14",
+      "text_id": "TID_WEAPON_TOWN_HALL_14",
+      "identifier_fields": {
+        "Name": "Townhall14",
+        "TID": "TID_WEAPON_TOWN_HALL_14",
+        "InfoTID": "TID_WEAPON_TOWN_HALL_14_INFO",
+        "ExportName": "town_hall_lvl14_t5",
+        "BuildResource": "Gold",
+        "AttackEffect": "TH14 Attack 1",
+        "HitEffect": "Dark Tower Hit",
+        "DieDamageEffect": "Super_Bomb",
+        "ActivationEffect": "TH13_inferno_activate"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "GoblinBossTH",
+      "text_id": "TID_WEAPON_TOWN_HALL",
+      "identifier_fields": {
+        "Name": "GoblinBossTH",
+        "TID": "TID_WEAPON_TOWN_HALL",
+        "InfoTID": "TID_TOWN_HALL_WEAPON_INFO",
+        "ExportName": "goblin_th02",
+        "AttackEffect": "Bomb Tower Throw Start",
+        "HitEffect": "Bomb Tower Hit",
+        "Projectile": "Bomb Tower Ammo1"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "Townhall15",
+      "text_id": "TID_WEAPON_TOWN_HALL_14",
+      "identifier_fields": {
+        "Name": "Townhall15",
+        "TID": "TID_WEAPON_TOWN_HALL_14",
+        "InfoTID": "TID_WEAPON_TOWN_HALL_14_INFO",
+        "ExportName": "town_hall_lvl15_t5",
+        "BuildResource": "Gold",
+        "AttackEffect": "TH15 Attack 1",
+        "HitEffect": "Dark Tower Hit",
+        "DieDamageEffect": "Super_Bomb",
+        "ActivationEffect": "TH13_inferno_activate"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "Unused",
+      "text_id": "TID_WEAPON_TOWN_HALL",
+      "identifier_fields": {
+        "Name": "Unused",
+        "TID": "TID_WEAPON_TOWN_HALL",
+        "InfoTID": "TID_TOWN_HALL_WEAPON_INFO",
+        "ExportName": "goblin_th02",
+        "BuildResource": "Gold",
+        "AttackEffect": "Goblin Townhall Attack",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Goblin Townhall Arrow",
+        "ActivationEffect": "Goblin Townhall Activate"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "SpellTowerInvisibility",
+      "text_id": "TID_WEAPON_INVISIBILITY_SPELL",
+      "identifier_fields": {
+        "Name": "SpellTowerInvisibility",
+        "TID": "TID_WEAPON_INVISIBILITY_SPELL",
+        "InfoTID": "TID_INVISIBILITY_TOWER_INFO",
+        "ShortTID": "TID_INVISIBILITY_TOWER_SHORT",
+        "ExportName": "spell_tower_lvl1_invisibility",
+        "BuildResource": "Gold",
+        "Projectile": "SpellTowerInvisibilityProjectile",
+        "CustomTargetHitBuildingInRange": "TRUE",
+        "HighlightEffectRed": "0",
+        "HighlightEffectGreen": "210",
+        "HighlightEffectBlue": "180"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl2_invisibility",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl2_invisibility",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl3_invisibility",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl3_invisibility",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl4_invisibility",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl4_invisibility",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "SpellTowerPoison",
+      "text_id": "TID_WEAPON_POISON_SPELL",
+      "identifier_fields": {
+        "Name": "SpellTowerPoison",
+        "TID": "TID_WEAPON_POISON_SPELL",
+        "InfoTID": "TID_POISON_TOWER_INFO",
+        "ShortTID": "TID_POISON_TOWER_SHORT",
+        "ExportName": "spell_tower_lvl1_poison",
+        "BuildResource": "Gold",
+        "Projectile": "SpellTowerPoisonProjectile"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl2_poison",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl2_poison",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl3_poison",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl3_poison",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl4_poison",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl4_poison",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "SpellTowerRage",
+      "text_id": "TID_WEAPON_RAGE_SPELL",
+      "identifier_fields": {
+        "Name": "SpellTowerRage",
+        "TID": "TID_WEAPON_RAGE_SPELL",
+        "InfoTID": "TID_RAGE_TOWER_INFO",
+        "ShortTID": "TID_RAGE_TOWER_SHORT",
+        "ExportName": "spell_tower_lvl1_rage",
+        "BuildResource": "Gold",
+        "Projectile": "SpellTowerRageProjectile",
+        "HighlightEffectRed": "230",
+        "HighlightEffectGreen": "0",
+        "HighlightEffectBlue": "230"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl2_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl2_rage",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl3_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl3_rage",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl4_rage",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl4_rage",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "Townhall16",
+      "text_id": "TID_WEAPON_TOWN_HALL_14",
+      "identifier_fields": {
+        "Name": "Townhall16",
+        "TID": "TID_WEAPON_TOWN_HALL_14",
+        "InfoTID": "TID_WEAPON_TOWN_HALL_14_INFO",
+        "ExportName": "town_hall_lvl16",
+        "BuildResource": "Gold",
+        "AttackEffect": "TH16 Attack 1",
+        "AttackEffect2": "TH16_attack_FX",
+        "HitEffect": "TH16 Hit",
+        "DieDamageEffect": "Super_Bomb",
+        "ActivationEffect": "TH13_inferno_activate"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "Townhall17",
+      "text_id": "TID_WEAPON_TOWN_HALL_17",
+      "identifier_fields": {
+        "Name": "Townhall17",
+        "TID": "TID_WEAPON_TOWN_HALL_17",
+        "InfoTID": "TID_WEAPON_TOWN_HALL_17_INFO",
+        "ExportName": "town_hall_lvl17_t5",
+        "BuildResource": "Gold",
+        "AttackEffect": "TH17_attack",
+        "HitEffect": "TH17_GroundHitEffect",
+        "Projectile": "TH17CannonProjectile",
+        "ActivationEffect": "TH17_activate"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "Townhall18",
+      "text_id": "TID_WEAPON_TOWN_HALL_17",
+      "identifier_fields": {
+        "Name": "Townhall18",
+        "TID": "TID_WEAPON_TOWN_HALL_17",
+        "InfoTID": "TID_WEAPON_TOWN_HALL_17_INFO",
+        "ExportName": "town_hall_lvl18_t1",
+        "BuildResource": "Gold",
+        "AttackEffect": "Healer Attack",
+        "HitEffect": "Healer Hit",
+        "Projectile": "TH18Heal",
+        "ActivationEffect": "TH17_activate"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "SpellTowerEarthquake",
+      "text_id": "TID_WEAPON_EARTHQUAKE_SPELL",
+      "identifier_fields": {
+        "Name": "SpellTowerEarthquake",
+        "TID": "TID_WEAPON_EARTHQUAKE_SPELL",
+        "InfoTID": "TID_EARTHQUAKE_TOWER_INFO",
+        "ShortTID": "TID_EARTHQUAKE_TOWER_SHORT",
+        "ExportName": "spell_tower_lvl4_earthquake",
+        "BuildResource": "Gold",
+        "Projectile": "SpellTowerEarthquakeProjectile"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl4_earthquake",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl4_earthquake",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl4_earthquake",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl4_earthquake",
+        "BuildResource": "Gold"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "spell_tower_lvl4_earthquake",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "spell_tower_lvl4_earthquake",
+        "BuildResource": "Gold"
+      }
+    }
+  ]
+}

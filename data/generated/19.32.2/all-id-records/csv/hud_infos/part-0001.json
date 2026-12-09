@@ -1,0 +1,80 @@
+{
+  "category": "other_game_data",
+  "table": "csv/hud_infos",
+  "source_file": "csv/hud_infos.csv",
+  "record_count": 6,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "step1_battle",
+      "text_id": "TID_HUD_INFO_BATTLE",
+      "identifier_fields": {
+        "Name": "step1_battle",
+        "TID": "TID_HUD_INFO_BATTLE",
+        "InfoTID": "TID_HUD_INFO_BATTLE_DESC",
+        "ButtonId": "HUD_BUTTON_MAP"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "step2_build",
+      "text_id": "TID_HUD_INFO_BUILD",
+      "identifier_fields": {
+        "Name": "step2_build",
+        "TID": "TID_HUD_INFO_BUILD",
+        "InfoTID": "TID_HUD_INFO_BUILD_DESC",
+        "ButtonId": "HUD_BUTTON_WORKER_MENU"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "step3_shop",
+      "text_id": "TID_HUD_INFO_SHOP",
+      "identifier_fields": {
+        "Name": "step3_shop",
+        "TID": "TID_HUD_INFO_SHOP",
+        "InfoTID": "TID_HUD_INFO_SHOP_DESC",
+        "ButtonId": "HUD_BUTTON_SHOP"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "step4_research",
+      "text_id": "TID_HUD_INFO_RESEARCH",
+      "identifier_fields": {
+        "Name": "step4_research",
+        "TID": "TID_HUD_INFO_RESEARCH",
+        "InfoTID": "TID_HUD_INFO_RESEARCH_DESC",
+        "ButtonId": "HUD_BUTTON_RESEARCHER_MENU"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "step5_townhall",
+      "text_id": "TID_HUD_INFO_TH",
+      "identifier_fields": {
+        "Name": "step5_townhall",
+        "TID": "TID_HUD_INFO_TH",
+        "InfoTID": "TID_HUD_INFO_TH_DESC",
+        "BuildingName": "Town Hall"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "step6_clans",
+      "text_id": "TID_HUD_INFO_CLANS",
+      "identifier_fields": {
+        "Name": "step6_clans",
+        "TID": "TID_HUD_INFO_CLANS",
+        "InfoTID": "TID_HUD_INFO_CLANS_DESC",
+        "ButtonId": "HUD_BUTTON_ALLIANCE_STREAM"
+      }
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+{
+  "category": "other_game_data",
+  "table": "csv/event_entries",
+  "source_file": "csv/event_entries.csv",
+  "record_count": 46,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "ArmyBoost",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArmyBoost",
+        "ItemExportName": "event_entry_boost_training",
+        "UpcomingItemExportName": "event_upcoming_boost_training",
+        "TitleTID": "TID_EVENT_ARMY_BOOST",
+        "InfoTID": "TID_EVENT_ARMY_BOOST_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "SpellBoost",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellBoost",
+        "ItemExportName": "event_entry_boost_brewing",
+        "UpcomingItemExportName": "event_upcoming_boost_brewing",
+        "TitleTID": "TID_EVENT_SPELL_BOOST",
+        "InfoTID": "TID_EVENT_SPELL_BOOST_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "ArmySpellBoost",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArmySpellBoost",
+        "ItemExportName": "event_entry_boost_training_brewing",
+        "UpcomingItemExportName": "event_upcoming_boost_training_brewing",
+        "TitleTID": "TID_EVENT_ARMYSPELL_BOOST",
+        "InfoTID": "TID_EVENT_ARMYSPELL_BOOST_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "CollectorBoost",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CollectorBoost",
+        "ItemExportName": "event_entry_boost_collectors",
+        "UpcomingItemExportName": "event_upcoming_boost_collectors",
+        "TitleTID": "TID_EVENT_COLLECTOR_BOOST",
+        "InfoTID": "TID_COLLECTOR_BOOST_INFO"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "ClanWar",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ClanWar",
+        "ItemExportName": "event_entry_xp_clan_war",
+        "UpcomingItemExportName": "event_upcoming_xp_clan_war",
+        "TitleTID": "TID_EVENT_CW_TITLE",
+        "InfoTID": "TID_EVENT_CW_INFO"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "ClanWar3x",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ClanWar3x",
+        "ItemExportName": "event_entry_3x_clanxp",
+        "UpcomingItemExportName": "event_entry_3x_clanxp_upcoming",
+        "TitleTID": "TID_EVENT_CW_TITLE",
+        "InfoTID": "TID_EVENT_CW_INFO"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "StarBonus",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonus",
+        "ItemExportName": "event_entry_starbonus",
+        "UpcomingItemExportName": "event_upcoming_starbonus",
+        "TitleTID": "TID_EVENT_STAR_BONUS",
+        "InfoTID": "TID_EVENT_STAR_BONUS_INFO"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "StarBonus4x",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "StarBonus4x",
+        "ItemExportName": "event_entry_starbonusx4",
+        "UpcomingItemExportName": "event_entry_starbonusx4_upcoming",
+        "TitleTID": "TID_EVENT_STAR_BONUS",
+        "InfoTID": "TID_EVENT_STAR_BONUS_INFO"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "TroopDiscountBarbarian",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountBarbarian",
+        "ItemExportName": "event_entry_barbarian",
+        "UpcomingItemExportName": "event_entry_barbarian_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "TroopDiscountArcher",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountArcher",
+        "ItemExportName": "event_entry_archer",
+        "UpcomingItemExportName": "event_entry_archer_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "TroopDiscountGoblin",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountGoblin",
+        "ItemExportName": "event_entry_goblin",
+        "UpcomingItemExportName": "event_entry_goblin_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "TroopDiscountGiant",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountGiant",
+        "ItemExportName": "event_entry_giant",
+        "UpcomingItemExportName": "event_entry_giant_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "TroopDiscountWB",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountWB",
+        "ItemExportName": "event_entry_wb",
+        "UpcomingItemExportName": "event_entry_wb_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "TroopDiscountLoon",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountLoon",
+        "ItemExportName": "event_entry_discount_loon",
+        "UpcomingItemExportName": "event_upcoming_discount_loon",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "TroopDiscountWizard",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountWizard",
+        "ItemExportName": "event_entry_discount_wizard",
+        "UpcomingItemExportName": "event_upcoming_discount_wizard",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "TroopDiscountHealer",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountHealer",
+        "ItemExportName": "event_entry_discount_healer",
+        "UpcomingItemExportName": "event_upcoming_discount_healer",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "TroopDiscountDragon",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountDragon",
+        "ItemExportName": "event_entry_discount_dragon",
+        "UpcomingItemExportName": "event_upcoming_discount_dragon",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "TroopDiscountPekka",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountPekka",
+        "ItemExportName": "event_entry_discount_pekka",
+        "UpcomingItemExportName": "event_upcoming_discount_pekka",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "TroopDiscountBabyDragon",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountBabyDragon",
+        "ItemExportName": "event_entry_bdragon",
+        "UpcomingItemExportName": "event_entry_bdragon_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "TroopDiscountMiner",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountMiner",
+        "ItemExportName": "event_entry_miner",
+        "UpcomingItemExportName": "event_entry_miner_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "TroopDiscountMinion",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountMinion",
+        "ItemExportName": "event_entry_minion",
+        "UpcomingItemExportName": "event_entry_minion_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "TroopDiscountHog",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountHog",
+        "ItemExportName": "event_entry_discount_hog",
+        "UpcomingItemExportName": "event_upcoming_discount_hog",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "TroopDiscountValkyrie",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountValkyrie",
+        "ItemExportName": "event_entry_valkyrie",
+        "UpcomingItemExportName": "event_entry_valkyrie_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "TroopDiscountGolem",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountGolem",
+        "ItemExportName": "event_entry_discount_golem",
+        "UpcomingItemExportName": "event_upcoming_discount_golem",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "TroopDiscountWitch",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountWitch",
+        "ItemExportName": "event_entry_discount_witch",
+        "UpcomingItemExportName": "event_upcoming_discount_witch",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "TroopDiscountHound",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountHound",
+        "ItemExportName": "event_entry_discount_hound",
+        "UpcomingItemExportName": "event_upcoming_discount_hound",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "TroopDiscountBowler",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopDiscountBowler",
+        "ItemExportName": "event_entry_bowler",
+        "UpcomingItemExportName": "event_entry_bowler_upcoming",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "SpellDiscountLightning",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountLightning",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "SpellDiscountHeal",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountHeal",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "SpellDiscountRage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountRage",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "SpellDiscountJump",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountJump",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "SpellDiscounrFreeze",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscounrFreeze",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "SpellDiscountClone",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountClone",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "SpellDiscountPoison",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountPoison",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "SpellDiscountQuake",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountQuake",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "SpellDiscountHaste",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountHaste",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "SpellDiscountSkeleton",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpellDiscountSkeleton",
+        "ItemExportName": "event_entry_discount_jump",
+        "UpcomingItemExportName": "event_upcoming_discount_jump",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "TroopSpell",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopSpell",
+        "ItemExportName": "event_entry_haste_balloon",
+        "UpcomingItemExportName": "event_upcoming_discount_haste_balloon",
+        "TitleTID": "TID_BALLOON_HASTE_EVENT_TITLE",
+        "InfoTID": "TID_BALLOON_HASTE_EVENT_INFO"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "DynamicDiscountTroop",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DynamicDiscountTroop",
+        "ItemExportName": "event_dynamic_discount",
+        "UpcomingItemExportName": "event_upcoming_dynamic_discount",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "DynamicDiscountSpell",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DynamicDiscountSpell",
+        "ItemExportName": "event_dynamic_discount",
+        "UpcomingItemExportName": "event_upcoming_dynamic_discount",
+        "TitleTID": "TID_EVENT_SPELL",
+        "InfoTID": "TID_EVENT_SPELL_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_SPELLS"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "DynamicArmy",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DynamicArmy",
+        "ItemExportName": "event_dynamic_generic",
+        "UpcomingItemExportName": "event_upcoming_dynamic_generic",
+        "TitleTID": "TID_EVENT_TROOP",
+        "InfoTID": "TID_EVENT_TROOP_INFO",
+        "ButtonTID": "TID_OPEN_TRAIN_TROOPS"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "CustomSCLoading",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CustomSCLoading",
+        "ItemExportName": "event_dynamic_generic",
+        "UpcomingItemExportName": "event_upcoming_dynamic_generic",
+        "TitleTID": "TID_LOADING",
+        "InfoTID": "TID_LOADING"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "DailyLoginCalendar",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DailyLoginCalendar",
+        "ItemExportName": "event_dynamic_generic",
+        "UpcomingItemExportName": "event_upcoming_dynamic_generic",
+        "TitleTID": "TID_EVENT_DAILYLOGIN_TITLE",
+        "InfoTID": "TID_EVENT_DAILYLOGIN_INFO",
+        "IconSWF": "sc/daily_reward.sc",
+        "IconExportName": "daily_login_banner",
+        "ButtonTID": "TID_OPEN_DAILYLOGIN"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "Streak",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Streak",
+        "ItemExportName": "event_dynamic_generic",
+        "UpcomingItemExportName": "event_upcoming_dynamic_generic",
+        "TitleTID": "TID_EVENT_DAILYLOGIN_TITLE",
+        "InfoTID": "TID_EVENT_DAILYLOGIN_INFO",
+        "IconSWF": "sc/daily_reward.sc",
+        "IconExportName": "daily_login_banner",
+        "ButtonTID": "TID_OPEN_STREAK_EVENT"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "ProgressTrack",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ProgressTrack",
+        "ItemExportName": "event_dynamic_generic",
+        "UpcomingItemExportName": "event_upcoming_dynamic_generic",
+        "TitleTID": "TID_LOADING",
+        "InfoTID": "TID_LOADING"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "ClanProgress",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ClanProgress",
+        "ItemExportName": "event_dynamic_generic",
+        "UpcomingItemExportName": "event_upcoming_dynamic_generic",
+        "TitleTID": "TID_CLAN_PROGRESS_EVENT_TITLE",
+        "InfoTID": "TID_CLAN_PROGRESS_EVENT_INFO",
+        "ButtonTID": "TID_OPEN_CLAN_PROGRESS_EVENT"
+      }
+    }
+  ]
+}

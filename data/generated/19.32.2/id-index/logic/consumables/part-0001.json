@@ -1,0 +1,574 @@
+{
+  "table": "logic/consumables",
+  "source_file": "logic/consumables.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 80,
+  "entries": [
+    [
+      "Builder Bite",
+      "Name",
+      3,
+      "Builder Bite",
+      "TID_CONSUMABLE_BOOST_BUILDER"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_BUILDER",
+      "TID",
+      3,
+      "Builder Bite",
+      "TID_CONSUMABLE_BOOST_BUILDER"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_BUILDER_INFO",
+      "InfoTID",
+      3,
+      "Builder Bite",
+      "TID_CONSUMABLE_BOOST_BUILDER"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_BUILDER_WARN",
+      "WarnBoosterTID",
+      3,
+      "Builder Bite",
+      "TID_CONSUMABLE_BOOST_BUILDER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      3,
+      "Builder Bite",
+      "TID_CONSUMABLE_BOOST_BUILDER"
+    ],
+    [
+      "consumable_builder_boost",
+      "IconExportName",
+      3,
+      "Builder Bite",
+      "TID_CONSUMABLE_BOOST_BUILDER"
+    ],
+    [
+      "Lab Licorice",
+      "Name",
+      4,
+      "Lab Licorice",
+      "TID_CONSUMABLE_BOOST_LAB"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LAB",
+      "TID",
+      4,
+      "Lab Licorice",
+      "TID_CONSUMABLE_BOOST_LAB"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LAB_INFO",
+      "InfoTID",
+      4,
+      "Lab Licorice",
+      "TID_CONSUMABLE_BOOST_LAB"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LAB_WARN",
+      "WarnBoosterTID",
+      4,
+      "Lab Licorice",
+      "TID_CONSUMABLE_BOOST_LAB"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      4,
+      "Lab Licorice",
+      "TID_CONSUMABLE_BOOST_LAB"
+    ],
+    [
+      "consumable_lab_boost",
+      "IconExportName",
+      4,
+      "Lab Licorice",
+      "TID_CONSUMABLE_BOOST_LAB"
+    ],
+    [
+      "Hero Honey",
+      "Name",
+      5,
+      "Hero Honey",
+      "TID_CONSUMABLE_BOOST_HERO"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_HERO",
+      "TID",
+      5,
+      "Hero Honey",
+      "TID_CONSUMABLE_BOOST_HERO"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_HERO_INFO",
+      "InfoTID",
+      5,
+      "Hero Honey",
+      "TID_CONSUMABLE_BOOST_HERO"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_HERO_WARN",
+      "WarnBoosterTID",
+      5,
+      "Hero Honey",
+      "TID_CONSUMABLE_BOOST_HERO"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      5,
+      "Hero Honey",
+      "TID_CONSUMABLE_BOOST_HERO"
+    ],
+    [
+      "consumable_hero_boost",
+      "IconExportName",
+      5,
+      "Hero Honey",
+      "TID_CONSUMABLE_BOOST_HERO"
+    ],
+    [
+      "Power Pancakes",
+      "Name",
+      6,
+      "Power Pancakes",
+      "TID_CONSUMABLE_BOOST_ARMY"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_ARMY",
+      "TID",
+      6,
+      "Power Pancakes",
+      "TID_CONSUMABLE_BOOST_ARMY"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_ARMY_INFO",
+      "InfoTID",
+      6,
+      "Power Pancakes",
+      "TID_CONSUMABLE_BOOST_ARMY"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_ARMY_WARN",
+      "WarnBoosterTID",
+      6,
+      "Power Pancakes",
+      "TID_CONSUMABLE_BOOST_ARMY"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      6,
+      "Power Pancakes",
+      "TID_CONSUMABLE_BOOST_ARMY"
+    ],
+    [
+      "consumable_army_boost",
+      "IconExportName",
+      6,
+      "Power Pancakes",
+      "TID_CONSUMABLE_BOOST_ARMY"
+    ],
+    [
+      "Training Treat",
+      "Name",
+      7,
+      "Training Treat",
+      "TID_CONSUMABLE_INSTANT_TRAINING"
+    ],
+    [
+      "TID_CONSUMABLE_INSTANT_TRAINING",
+      "TID",
+      7,
+      "Training Treat",
+      "TID_CONSUMABLE_INSTANT_TRAINING"
+    ],
+    [
+      "TID_CONSUMABLE_INSTANT_TRAINING_INFO",
+      "InfoTID",
+      7,
+      "Training Treat",
+      "TID_CONSUMABLE_INSTANT_TRAINING"
+    ],
+    [
+      "TID_CONSUMABLE_INSTANT_TRAINING_WARN",
+      "WarnBoosterTID",
+      7,
+      "Training Treat",
+      "TID_CONSUMABLE_INSTANT_TRAINING"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      7,
+      "Training Treat",
+      "TID_CONSUMABLE_INSTANT_TRAINING"
+    ],
+    [
+      "consumable_training_boost",
+      "IconExportName",
+      7,
+      "Training Treat",
+      "TID_CONSUMABLE_INSTANT_TRAINING"
+    ],
+    [
+      "Clan Castle Cake",
+      "Name",
+      8,
+      "Clan Castle Cake",
+      "TID_CONSUMABLE_CC_REFILL"
+    ],
+    [
+      "TID_CONSUMABLE_CC_REFILL",
+      "TID",
+      8,
+      "Clan Castle Cake",
+      "TID_CONSUMABLE_CC_REFILL"
+    ],
+    [
+      "TID_CONSUMABLE_CC_REFILL_INFO",
+      "InfoTID",
+      8,
+      "Clan Castle Cake",
+      "TID_CONSUMABLE_CC_REFILL"
+    ],
+    [
+      "TID_CONSUMABLE_CC_REFILL_WARN",
+      "WarnBoosterTID",
+      8,
+      "Clan Castle Cake",
+      "TID_CONSUMABLE_CC_REFILL"
+    ],
+    [
+      "TID_STORAGE_ITEM_USE_CC_REFILL",
+      "UseTID",
+      8,
+      "Clan Castle Cake",
+      "TID_CONSUMABLE_CC_REFILL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      8,
+      "Clan Castle Cake",
+      "TID_CONSUMABLE_CC_REFILL"
+    ],
+    [
+      "consumable_free_cc_refill",
+      "IconExportName",
+      8,
+      "Clan Castle Cake",
+      "TID_CONSUMABLE_CC_REFILL"
+    ],
+    [
+      "Challenge Ticket",
+      "Name",
+      9,
+      "Challenge Ticket",
+      "TID_CONSUMABLE_CHALLENGE_TICKET"
+    ],
+    [
+      "TID_CONSUMABLE_CHALLENGE_TICKET",
+      "TID",
+      9,
+      "Challenge Ticket",
+      "TID_CONSUMABLE_CHALLENGE_TICKET"
+    ],
+    [
+      "TID_CONSUMABLE_CHALLENGE_TICKET_INFO",
+      "InfoTID",
+      9,
+      "Challenge Ticket",
+      "TID_CONSUMABLE_CHALLENGE_TICKET"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      9,
+      "Challenge Ticket",
+      "TID_CONSUMABLE_CHALLENGE_TICKET"
+    ],
+    [
+      "icon_ticket_wwe",
+      "IconExportName",
+      9,
+      "Challenge Ticket",
+      "TID_CONSUMABLE_CHALLENGE_TICKET"
+    ],
+    [
+      "Multiplayer Elite Muffins",
+      "Name",
+      10,
+      "Multiplayer Elite Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_ELITE"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_ELITE",
+      "TID",
+      10,
+      "Multiplayer Elite Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_ELITE"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_INFO",
+      "InfoTID",
+      10,
+      "Multiplayer Elite Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_ELITE"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_WARN",
+      "WarnBoosterTID",
+      10,
+      "Multiplayer Elite Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_ELITE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      10,
+      "Multiplayer Elite Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_ELITE"
+    ],
+    [
+      "consumable_hv_loot_bonus_large",
+      "IconExportName",
+      10,
+      "Multiplayer Elite Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_ELITE"
+    ],
+    [
+      "Loot Lollipop",
+      "Name",
+      11,
+      "Loot Lollipop",
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT",
+      "TID",
+      11,
+      "Loot Lollipop",
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT_INFO",
+      "InfoTID",
+      11,
+      "Loot Lollipop",
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT_WARN",
+      "WarnBoosterTID",
+      11,
+      "Loot Lollipop",
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      11,
+      "Loot Lollipop",
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT"
+    ],
+    [
+      "consumable_loot_cart_bonus",
+      "IconExportName",
+      11,
+      "Loot Lollipop",
+      "TID_CONSUMABLE_BOOST_DEFENSE_LOOT"
+    ],
+    [
+      "Clan Castle Crumbs",
+      "Name",
+      12,
+      "Clan Castle Crumbs",
+      "TID_CONSUMABLE_CC_CRUMBS"
+    ],
+    [
+      "TID_CONSUMABLE_CC_CRUMBS",
+      "TID",
+      12,
+      "Clan Castle Crumbs",
+      "TID_CONSUMABLE_CC_CRUMBS"
+    ],
+    [
+      "TID_CONSUMABLE_CC_CRUMBS_INFO",
+      "InfoTID",
+      12,
+      "Clan Castle Crumbs",
+      "TID_CONSUMABLE_CC_CRUMBS"
+    ],
+    [
+      "TID_CONSUMABLE_CC_CRUMBS_WARN",
+      "WarnBoosterTID",
+      12,
+      "Clan Castle Crumbs",
+      "TID_CONSUMABLE_CC_CRUMBS"
+    ],
+    [
+      "TID_STORAGE_ITEM_USE_CC_CRUMBS",
+      "UseTID",
+      12,
+      "Clan Castle Crumbs",
+      "TID_CONSUMABLE_CC_CRUMBS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      12,
+      "Clan Castle Crumbs",
+      "TID_CONSUMABLE_CC_CRUMBS"
+    ],
+    [
+      "consumable_free_cc_refill_small",
+      "IconExportName",
+      12,
+      "Clan Castle Crumbs",
+      "TID_CONSUMABLE_CC_CRUMBS"
+    ],
+    [
+      "Multiplayer Pro Muffins",
+      "Name",
+      13,
+      "Multiplayer Pro Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_PRO"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_PRO",
+      "TID",
+      13,
+      "Multiplayer Pro Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_PRO"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_INFO",
+      "InfoTID",
+      13,
+      "Multiplayer Pro Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_PRO"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_WARN",
+      "WarnBoosterTID",
+      13,
+      "Multiplayer Pro Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_PRO"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      13,
+      "Multiplayer Pro Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_PRO"
+    ],
+    [
+      "consumable_hv_loot_bonus_medium",
+      "IconExportName",
+      13,
+      "Multiplayer Pro Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_PRO"
+    ],
+    [
+      "Multiplayer Signature Muffins",
+      "Name",
+      14,
+      "Multiplayer Signature Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE",
+      "TID",
+      14,
+      "Multiplayer Signature Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_INFO",
+      "InfoTID",
+      14,
+      "Multiplayer Signature Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE"
+    ],
+    [
+      "TID_CONSUMABLE_BOOST_LOOT_WARN",
+      "WarnBoosterTID",
+      14,
+      "Multiplayer Signature Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      14,
+      "Multiplayer Signature Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE"
+    ],
+    [
+      "consumable_hv_loot_bonus_small",
+      "IconExportName",
+      14,
+      "Multiplayer Signature Muffins",
+      "TID_CONSUMABLE_BOOST_LOOT_SIGNATURE"
+    ],
+    [
+      "Star Snicker",
+      "Name",
+      15,
+      "Star Snicker",
+      "TID_CONSUMABLE_HV_STAR_BONUS"
+    ],
+    [
+      "TID_CONSUMABLE_HV_STAR_BONUS",
+      "TID",
+      15,
+      "Star Snicker",
+      "TID_CONSUMABLE_HV_STAR_BONUS"
+    ],
+    [
+      "TID_CONSUMABLE_HV_STAR_BONUS_INFO",
+      "InfoTID",
+      15,
+      "Star Snicker",
+      "TID_CONSUMABLE_HV_STAR_BONUS"
+    ],
+    [
+      "TID_CONSUMABLE_HV_STAR_BONUS_WARN",
+      "WarnBoosterTID",
+      15,
+      "Star Snicker",
+      "TID_CONSUMABLE_HV_STAR_BONUS"
+    ],
+    [
+      "TID_STORAGE_ITEM_USE_HV_STAR_BONUS",
+      "UseTID",
+      15,
+      "Star Snicker",
+      "TID_CONSUMABLE_HV_STAR_BONUS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      15,
+      "Star Snicker",
+      "TID_CONSUMABLE_HV_STAR_BONUS"
+    ],
+    [
+      "consumable_hv_star_bonus",
+      "IconExportName",
+      15,
+      "Star Snicker",
+      "TID_CONSUMABLE_HV_STAR_BONUS"
+    ]
+  ]
+}

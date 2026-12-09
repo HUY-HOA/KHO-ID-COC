@@ -1,0 +1,5912 @@
+{
+  "category": "heroes",
+  "table": "logic/heroes",
+  "source_file": "logic/heroes.csv",
+  "record_count": 566,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Barbarian King",
+      "text_id": "TID_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "Barbarian King",
+        "VisualLevel": "1",
+        "TID": "TID_BARBARIAN_KING",
+        "InfoTID": "TID_HERO_INSTRUCTIONS_BARBARIAN",
+        "UpgradeResource": "DarkElixir",
+        "UpgradeCost": "5000",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_hero_barbarianKing",
+        "DeployEffect": "Hero Deploy",
+        "HitEffect": "Barbarian King Hit",
+        "TrainingResource": "Elixir",
+        "CelebrateEffect": "Barbarian King Scream",
+        "AbilityDescTID": "TID_HERO_ABILITY_BARBARIAN_DESC",
+        "AbilityIcon": "icon_hero_barbarianKing_ability1",
+        "AbilityBigPictureExportName": "unit_barbarianKing_ability_big",
+        "TargetedEffectOffset": "-50",
+        "DefaultSkin": "BarbarianKingDefault",
+        "HeroFlagExportName": "BK_rally_point",
+        "HeroFlagBaseExportName": "BK_rally_point_base",
+        "ControlledMoveEffect": "ForceMoveBK"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "2",
+        "UpgradeCost": "5500"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "3",
+        "UpgradeCost": "6000"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "4",
+        "UpgradeCost": "6500"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "5",
+        "UpgradeCost": "7000"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "6",
+        "UpgradeCost": "7500"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "7",
+        "UpgradeCost": "8000"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "8",
+        "UpgradeCost": "8500"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "9",
+        "UpgradeCost": "10000"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "10",
+        "UpgradeCost": "10500"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "11",
+        "UpgradeCost": "11000"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "12",
+        "UpgradeCost": "11500"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "13",
+        "UpgradeCost": "12000"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "14",
+        "UpgradeCost": "12500"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "15",
+        "UpgradeCost": "13000"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "16",
+        "UpgradeCost": "13500"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "17",
+        "UpgradeCost": "14000"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "18",
+        "UpgradeCost": "14500"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "19",
+        "UpgradeCost": "15000"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "20",
+        "UpgradeCost": "17000"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "21",
+        "UpgradeCost": "19000"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "22",
+        "UpgradeCost": "21000"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "23",
+        "UpgradeCost": "23000"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "24",
+        "UpgradeCost": "25000"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "25",
+        "UpgradeCost": "27000"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "26",
+        "UpgradeCost": "29000"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "27",
+        "UpgradeCost": "31000"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "28",
+        "UpgradeCost": "33000"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "29",
+        "UpgradeCost": "35000"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "30",
+        "UpgradeCost": "37000"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "31",
+        "UpgradeCost": "39000"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "32",
+        "UpgradeCost": "41000"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "33",
+        "UpgradeCost": "43000"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "34",
+        "UpgradeCost": "45000"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "35",
+        "UpgradeCost": "47000"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "36",
+        "UpgradeCost": "49000"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "37",
+        "UpgradeCost": "51000"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "38",
+        "UpgradeCost": "53000"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "39",
+        "UpgradeCost": "55000"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "40",
+        "UpgradeCost": "58000"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "41",
+        "UpgradeCost": "61000"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "42",
+        "UpgradeCost": "64000"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "43",
+        "UpgradeCost": "67000"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "44",
+        "UpgradeCost": "70000"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "45",
+        "UpgradeCost": "73000"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "46",
+        "UpgradeCost": "76000"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "47",
+        "UpgradeCost": "79000"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "48",
+        "UpgradeCost": "82000"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "49",
+        "UpgradeCost": "85000"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "50",
+        "UpgradeCost": "86000"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "51",
+        "UpgradeCost": "87000"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "52",
+        "UpgradeCost": "88000"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "53",
+        "UpgradeCost": "89000"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "54",
+        "UpgradeCost": "90000"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "55",
+        "UpgradeCost": "93000"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "56",
+        "UpgradeCost": "96000"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "57",
+        "UpgradeCost": "99000"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "58",
+        "UpgradeCost": "102000"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "59",
+        "UpgradeCost": "105000"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "60",
+        "UpgradeCost": "107000"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "61",
+        "UpgradeCost": "109000"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "62",
+        "UpgradeCost": "111000"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "63",
+        "UpgradeCost": "113000"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "64",
+        "UpgradeCost": "115000"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "65",
+        "UpgradeCost": "117000"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "66",
+        "UpgradeCost": "119000"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "67",
+        "UpgradeCost": "121000"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "68",
+        "UpgradeCost": "123000"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "69",
+        "UpgradeCost": "125000"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "70",
+        "UpgradeCost": "130000"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "71",
+        "UpgradeCost": "135000"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "72",
+        "UpgradeCost": "140000"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "73",
+        "UpgradeCost": "145000"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "74",
+        "UpgradeCost": "150000"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "75",
+        "UpgradeCost": "155000"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "76",
+        "UpgradeCost": "160000"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "77",
+        "UpgradeCost": "165000"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "78",
+        "UpgradeCost": "170000"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "79",
+        "UpgradeCost": "175000"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "80",
+        "UpgradeCost": "180000"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "81",
+        "UpgradeCost": "185000"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "82",
+        "UpgradeCost": "190000"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "83",
+        "UpgradeCost": "195000"
+      }
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "84",
+        "UpgradeCost": "200000"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "85",
+        "UpgradeCost": "215000"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "86",
+        "UpgradeCost": "225000"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "87",
+        "UpgradeCost": "235000"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "88",
+        "UpgradeCost": "245000"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "89",
+        "UpgradeCost": "255000"
+      }
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "90",
+        "UpgradeCost": "280000"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "91",
+        "UpgradeCost": "290000"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "92",
+        "UpgradeCost": "300000"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "93",
+        "UpgradeCost": "310000"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "94",
+        "UpgradeCost": "320000"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "95",
+        "UpgradeCost": "340000"
+      }
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "96",
+        "UpgradeCost": "350000"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "97",
+        "UpgradeCost": "360000"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "98",
+        "UpgradeCost": "370000"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "99",
+        "UpgradeCost": "380000"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "100",
+        "UpgradeCost": "400000"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "101",
+        "UpgradeCost": "410000"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "102",
+        "UpgradeCost": "420000"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "103",
+        "UpgradeCost": "430000"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "104",
+        "UpgradeCost": "440000"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "105",
+        "UpgradeCost": "445000"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "106",
+        "UpgradeCost": "450000"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "107",
+        "UpgradeCost": "455000"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "108",
+        "UpgradeCost": "460000"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "109",
+        "UpgradeCost": "465000"
+      }
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "110",
+        "UpgradeCost": "500000"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "111",
+        "UpgradeCost": "505000"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "112",
+        "UpgradeCost": "510000"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "113",
+        "UpgradeCost": "515000"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "114",
+        "UpgradeCost": "520000"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "115"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": "Archer Queen",
+      "text_id": "TID_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "Archer Queen",
+        "VisualLevel": "1",
+        "TID": "TID_ARCHER_QUEEN",
+        "InfoTID": "TID_HERO_INSTRUCTIONS_QUEEN",
+        "UpgradeResource": "DarkElixir",
+        "UpgradeCost": "5000",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_hero_archerQueen",
+        "Projectile": "ArcherQueen arrow lvl1",
+        "DeployEffect": "Hero Deploy",
+        "HitEffect": "Archer Queen Hit",
+        "TrainingResource": "Elixir",
+        "CelebrateEffect": "Archer Queen Scream",
+        "AbilityDescTID": "TID_HERO_ABILITY_QUEEN_DESC",
+        "AbilityIcon": "icon_hero_archerQueen_ability1",
+        "AbilityBigPictureExportName": "unit_archerQueen_ability1_big",
+        "TargetedEffectOffset": "-50",
+        "DefaultSkin": "ArcherQueenDefault",
+        "HeroFlagExportName": "AQ_rally_point",
+        "HeroFlagBaseExportName": "AQ_rally_point_base",
+        "ControlledMoveEffect": "ForceMoveAQ"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "2",
+        "UpgradeCost": "5500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "3",
+        "UpgradeCost": "6000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "4",
+        "UpgradeCost": "6500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "5",
+        "UpgradeCost": "7000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "6",
+        "UpgradeCost": "7500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "7",
+        "UpgradeCost": "8000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "8",
+        "UpgradeCost": "8500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "9",
+        "UpgradeCost": "10000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "10",
+        "UpgradeCost": "10500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "11",
+        "UpgradeCost": "11000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "12",
+        "UpgradeCost": "11500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "13",
+        "UpgradeCost": "12000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "14",
+        "UpgradeCost": "12500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "15",
+        "UpgradeCost": "13000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "16",
+        "UpgradeCost": "13500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "17",
+        "UpgradeCost": "14000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "18",
+        "UpgradeCost": "14500",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "19",
+        "UpgradeCost": "15000",
+        "Projectile": "ArcherQueen arrow lvl1"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "20",
+        "UpgradeCost": "17000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "21",
+        "UpgradeCost": "19000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "22",
+        "UpgradeCost": "21000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "23",
+        "UpgradeCost": "23000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "24",
+        "UpgradeCost": "25000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "25",
+        "UpgradeCost": "27000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "26",
+        "UpgradeCost": "29000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "27",
+        "UpgradeCost": "31000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "28",
+        "UpgradeCost": "33000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "29",
+        "UpgradeCost": "35000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "30",
+        "UpgradeCost": "37000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "31",
+        "UpgradeCost": "39000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "32",
+        "UpgradeCost": "41000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "33",
+        "UpgradeCost": "43000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "34",
+        "UpgradeCost": "45000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "35",
+        "UpgradeCost": "47000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "36",
+        "UpgradeCost": "49000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "37",
+        "UpgradeCost": "51000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "38",
+        "UpgradeCost": "53000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "39",
+        "UpgradeCost": "55000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "40",
+        "UpgradeCost": "58000",
+        "Projectile": "ArcherQueen arrow lvl2"
+      }
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "41",
+        "UpgradeCost": "61000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "42",
+        "UpgradeCost": "64000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "43",
+        "UpgradeCost": "67000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "44",
+        "UpgradeCost": "70000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "45",
+        "UpgradeCost": "73000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "46",
+        "UpgradeCost": "76000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "47",
+        "UpgradeCost": "79000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "48",
+        "UpgradeCost": "82000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "49",
+        "UpgradeCost": "85000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "50",
+        "UpgradeCost": "86000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "51",
+        "UpgradeCost": "87000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "52",
+        "UpgradeCost": "88000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "53",
+        "UpgradeCost": "89000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "54",
+        "UpgradeCost": "90000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "55",
+        "UpgradeCost": "93000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 173,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "56",
+        "UpgradeCost": "96000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 174,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "57",
+        "UpgradeCost": "99000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 175,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "58",
+        "UpgradeCost": "102000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 176,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "59",
+        "UpgradeCost": "105000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 177,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "60",
+        "UpgradeCost": "107000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 178,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "61",
+        "UpgradeCost": "109000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 179,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "62",
+        "UpgradeCost": "111000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 180,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "63",
+        "UpgradeCost": "113000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 181,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "64",
+        "UpgradeCost": "115000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 182,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "65",
+        "UpgradeCost": "117000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 183,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "66",
+        "UpgradeCost": "119000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 184,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "67",
+        "UpgradeCost": "121000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 185,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "68",
+        "UpgradeCost": "123000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 186,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "69",
+        "UpgradeCost": "125000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 187,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "70",
+        "UpgradeCost": "130000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 188,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "71",
+        "UpgradeCost": "135000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 189,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "72",
+        "UpgradeCost": "140000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 190,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "73",
+        "UpgradeCost": "145000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 191,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "74",
+        "UpgradeCost": "150000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 192,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "75",
+        "UpgradeCost": "155000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 193,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "76",
+        "UpgradeCost": "160000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 194,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "77",
+        "UpgradeCost": "165000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 195,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "78",
+        "UpgradeCost": "170000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 196,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "79",
+        "UpgradeCost": "175000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 197,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "80",
+        "UpgradeCost": "180000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 198,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "81",
+        "UpgradeCost": "185000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 199,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "82",
+        "UpgradeCost": "190000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 200,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "83",
+        "UpgradeCost": "195000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 201,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "84",
+        "UpgradeCost": "200000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 202,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "85",
+        "UpgradeCost": "215000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 203,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "86",
+        "UpgradeCost": "225000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 204,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "87",
+        "UpgradeCost": "235000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 205,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "88",
+        "UpgradeCost": "245000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 206,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "89",
+        "UpgradeCost": "255000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 207,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "90",
+        "UpgradeCost": "280000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 208,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "91",
+        "UpgradeCost": "290000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 209,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "92",
+        "UpgradeCost": "300000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 210,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "93",
+        "UpgradeCost": "310000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 211,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "94",
+        "UpgradeCost": "320000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 212,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "95",
+        "UpgradeCost": "340000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 213,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "96",
+        "UpgradeCost": "350000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 214,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "97",
+        "UpgradeCost": "360000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 215,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "98",
+        "UpgradeCost": "370000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 216,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "99",
+        "UpgradeCost": "380000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 217,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "100",
+        "UpgradeCost": "400000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 218,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "101",
+        "UpgradeCost": "410000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 219,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "102",
+        "UpgradeCost": "420000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 220,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "103",
+        "UpgradeCost": "430000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 221,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "104",
+        "UpgradeCost": "440000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 222,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "105",
+        "UpgradeCost": "445000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 223,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "106",
+        "UpgradeCost": "450000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 224,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "107",
+        "UpgradeCost": "455000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 225,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "108",
+        "UpgradeCost": "460000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 226,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "109",
+        "UpgradeCost": "465000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 227,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "110",
+        "UpgradeCost": "500000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 228,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "111",
+        "UpgradeCost": "505000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 229,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "112",
+        "UpgradeCost": "510000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 230,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "113",
+        "UpgradeCost": "515000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 231,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "114",
+        "UpgradeCost": "520000",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 232,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "115",
+        "Projectile": "ArcherQueen arrow lvl3"
+      }
+    },
+    {
+      "row_index": 233,
+      "primary_id": null,
+      "internal_name": "Grand Warden",
+      "text_id": "TID_GRAND_WARDEN",
+      "identifier_fields": {
+        "Name": "Grand Warden",
+        "VisualLevel": "1",
+        "TID": "TID_GRAND_WARDEN",
+        "InfoTID": "TID_HERO_INSTRUCTIONS_WARDEN",
+        "UpgradeResource": "Elixir",
+        "UpgradeCost": "1000000",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_hero_grandwarden",
+        "DeployEffect": "Hero Deploy",
+        "HitEffect": "Grand Warden Hit",
+        "TrainingResource": "Elixir",
+        "CelebrateEffect": "Grand Warden Scream",
+        "AbilityDescTID": "TID_HERO_ABILITY_WARDEN_DESC",
+        "AbilityIcon": "icon_hero_grandwarden_ability1",
+        "AbilityBigPictureExportName": "unit_elder_ability_big",
+        "AttackEffectShared": "Grand Warden Statue Attack",
+        "TargetedEffectOffset": "-50",
+        "DefaultSkin": "GrandWardenDefault",
+        "HeroFlagExportName": "GW_rally_point",
+        "HeroFlagBaseExportName": "GW_rally_point_base",
+        "ControlledMoveEffect": "ForceMoveGW"
+      }
+    },
+    {
+      "row_index": 234,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "2",
+        "UpgradeCost": "1100000"
+      }
+    },
+    {
+      "row_index": 235,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "3",
+        "UpgradeCost": "1200000"
+      }
+    },
+    {
+      "row_index": 236,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "4",
+        "UpgradeCost": "1400000"
+      }
+    },
+    {
+      "row_index": 237,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "5",
+        "UpgradeCost": "1500000"
+      }
+    },
+    {
+      "row_index": 238,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "6",
+        "UpgradeCost": "1700000"
+      }
+    },
+    {
+      "row_index": 239,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "7",
+        "UpgradeCost": "1800000"
+      }
+    },
+    {
+      "row_index": 240,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "8",
+        "UpgradeCost": "2000000"
+      }
+    },
+    {
+      "row_index": 241,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "9",
+        "UpgradeCost": "2300000"
+      }
+    },
+    {
+      "row_index": 242,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "10",
+        "UpgradeCost": "2700000"
+      }
+    },
+    {
+      "row_index": 243,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "11",
+        "UpgradeCost": "3000000"
+      }
+    },
+    {
+      "row_index": 244,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "12",
+        "UpgradeCost": "3400000"
+      }
+    },
+    {
+      "row_index": 245,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "13",
+        "UpgradeCost": "3700000"
+      }
+    },
+    {
+      "row_index": 246,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "14",
+        "UpgradeCost": "4100000"
+      }
+    },
+    {
+      "row_index": 247,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "15",
+        "UpgradeCost": "4400000"
+      }
+    },
+    {
+      "row_index": 248,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "16",
+        "UpgradeCost": "4800000"
+      }
+    },
+    {
+      "row_index": 249,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "17",
+        "UpgradeCost": "5100000"
+      }
+    },
+    {
+      "row_index": 250,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "18",
+        "UpgradeCost": "5500000"
+      }
+    },
+    {
+      "row_index": 251,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "19",
+        "UpgradeCost": "6000000"
+      }
+    },
+    {
+      "row_index": 252,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "20",
+        "UpgradeCost": "6100000"
+      }
+    },
+    {
+      "row_index": 253,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "21",
+        "UpgradeCost": "6200000"
+      }
+    },
+    {
+      "row_index": 254,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "22",
+        "UpgradeCost": "6300000"
+      }
+    },
+    {
+      "row_index": 255,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "23",
+        "UpgradeCost": "6400000"
+      }
+    },
+    {
+      "row_index": 256,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "24",
+        "UpgradeCost": "6500000"
+      }
+    },
+    {
+      "row_index": 257,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "25",
+        "UpgradeCost": "6600000"
+      }
+    },
+    {
+      "row_index": 258,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "26",
+        "UpgradeCost": "6700000"
+      }
+    },
+    {
+      "row_index": 259,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "27",
+        "UpgradeCost": "6800000"
+      }
+    },
+    {
+      "row_index": 260,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "28",
+        "UpgradeCost": "6900000"
+      }
+    },
+    {
+      "row_index": 261,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "29",
+        "UpgradeCost": "7000000"
+      }
+    },
+    {
+      "row_index": 262,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "30",
+        "UpgradeCost": "7100000"
+      }
+    },
+    {
+      "row_index": 263,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "31",
+        "UpgradeCost": "7200000"
+      }
+    },
+    {
+      "row_index": 264,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "32",
+        "UpgradeCost": "7300000"
+      }
+    },
+    {
+      "row_index": 265,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "33",
+        "UpgradeCost": "7400000"
+      }
+    },
+    {
+      "row_index": 266,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "34",
+        "UpgradeCost": "7500000"
+      }
+    },
+    {
+      "row_index": 267,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "35",
+        "UpgradeCost": "7600000"
+      }
+    },
+    {
+      "row_index": 268,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "36",
+        "UpgradeCost": "7700000"
+      }
+    },
+    {
+      "row_index": 269,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "37",
+        "UpgradeCost": "7800000"
+      }
+    },
+    {
+      "row_index": 270,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "38",
+        "UpgradeCost": "7900000"
+      }
+    },
+    {
+      "row_index": 271,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "39",
+        "UpgradeCost": "8000000"
+      }
+    },
+    {
+      "row_index": 272,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "40",
+        "UpgradeCost": "8300000"
+      }
+    },
+    {
+      "row_index": 273,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "41",
+        "UpgradeCost": "8600000"
+      }
+    },
+    {
+      "row_index": 274,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "42",
+        "UpgradeCost": "8900000"
+      }
+    },
+    {
+      "row_index": 275,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "43",
+        "UpgradeCost": "9200000"
+      }
+    },
+    {
+      "row_index": 276,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "44",
+        "UpgradeCost": "9500000"
+      }
+    },
+    {
+      "row_index": 277,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "45",
+        "UpgradeCost": "9800000"
+      }
+    },
+    {
+      "row_index": 278,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "46",
+        "UpgradeCost": "10100000"
+      }
+    },
+    {
+      "row_index": 279,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "47",
+        "UpgradeCost": "10400000"
+      }
+    },
+    {
+      "row_index": 280,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "48",
+        "UpgradeCost": "10700000"
+      }
+    },
+    {
+      "row_index": 281,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "49",
+        "UpgradeCost": "11000000"
+      }
+    },
+    {
+      "row_index": 282,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "50",
+        "UpgradeCost": "11400000"
+      }
+    },
+    {
+      "row_index": 283,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "51",
+        "UpgradeCost": "11800000"
+      }
+    },
+    {
+      "row_index": 284,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "52",
+        "UpgradeCost": "12200000"
+      }
+    },
+    {
+      "row_index": 285,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "53",
+        "UpgradeCost": "12600000"
+      }
+    },
+    {
+      "row_index": 286,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "54",
+        "UpgradeCost": "13000000"
+      }
+    },
+    {
+      "row_index": 287,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "55",
+        "UpgradeCost": "13400000"
+      }
+    },
+    {
+      "row_index": 288,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "56",
+        "UpgradeCost": "13800000"
+      }
+    },
+    {
+      "row_index": 289,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "57",
+        "UpgradeCost": "14200000"
+      }
+    },
+    {
+      "row_index": 290,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "58",
+        "UpgradeCost": "14600000"
+      }
+    },
+    {
+      "row_index": 291,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "59",
+        "UpgradeCost": "15000000"
+      }
+    },
+    {
+      "row_index": 292,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "60",
+        "UpgradeCost": "15500000"
+      }
+    },
+    {
+      "row_index": 293,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "61",
+        "UpgradeCost": "16000000"
+      }
+    },
+    {
+      "row_index": 294,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "62",
+        "UpgradeCost": "16500000"
+      }
+    },
+    {
+      "row_index": 295,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "63",
+        "UpgradeCost": "17000000"
+      }
+    },
+    {
+      "row_index": 296,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "64",
+        "UpgradeCost": "17500000"
+      }
+    },
+    {
+      "row_index": 297,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "65",
+        "UpgradeCost": "18000000"
+      }
+    },
+    {
+      "row_index": 298,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "66",
+        "UpgradeCost": "18500000"
+      }
+    },
+    {
+      "row_index": 299,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "67",
+        "UpgradeCost": "19000000"
+      }
+    },
+    {
+      "row_index": 300,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "68",
+        "UpgradeCost": "19500000"
+      }
+    },
+    {
+      "row_index": 301,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "69",
+        "UpgradeCost": "20000000"
+      }
+    },
+    {
+      "row_index": 302,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "70",
+        "UpgradeCost": "20500000"
+      }
+    },
+    {
+      "row_index": 303,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "71",
+        "UpgradeCost": "21000000"
+      }
+    },
+    {
+      "row_index": 304,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "72",
+        "UpgradeCost": "21500000"
+      }
+    },
+    {
+      "row_index": 305,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "73",
+        "UpgradeCost": "22000000"
+      }
+    },
+    {
+      "row_index": 306,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "74",
+        "UpgradeCost": "22500000"
+      }
+    },
+    {
+      "row_index": 307,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "75",
+        "UpgradeCost": "23000000"
+      }
+    },
+    {
+      "row_index": 308,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "76",
+        "UpgradeCost": "23500000"
+      }
+    },
+    {
+      "row_index": 309,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "77",
+        "UpgradeCost": "24000000"
+      }
+    },
+    {
+      "row_index": 310,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "78",
+        "UpgradeCost": "24500000"
+      }
+    },
+    {
+      "row_index": 311,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "79",
+        "UpgradeCost": "25500000"
+      }
+    },
+    {
+      "row_index": 312,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "80",
+        "UpgradeCost": "26500000"
+      }
+    },
+    {
+      "row_index": 313,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "81",
+        "UpgradeCost": "27500000"
+      }
+    },
+    {
+      "row_index": 314,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "82",
+        "UpgradeCost": "28500000"
+      }
+    },
+    {
+      "row_index": 315,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "83",
+        "UpgradeCost": "29000000"
+      }
+    },
+    {
+      "row_index": 316,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "84",
+        "UpgradeCost": "29500000"
+      }
+    },
+    {
+      "row_index": 317,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "85",
+        "UpgradeCost": "31000000"
+      }
+    },
+    {
+      "row_index": 318,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "86",
+        "UpgradeCost": "31250000"
+      }
+    },
+    {
+      "row_index": 319,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "87",
+        "UpgradeCost": "31500000"
+      }
+    },
+    {
+      "row_index": 320,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "88",
+        "UpgradeCost": "31750000"
+      }
+    },
+    {
+      "row_index": 321,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "89",
+        "UpgradeCost": "32000000"
+      }
+    },
+    {
+      "row_index": 322,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "90"
+      }
+    },
+    {
+      "row_index": 323,
+      "primary_id": null,
+      "internal_name": "BB Battle Machine",
+      "text_id": "TID_WARMACHINE",
+      "identifier_fields": {
+        "Name": "BB Battle Machine",
+        "VisualLevel": "1",
+        "TID": "TID_WARMACHINE",
+        "InfoTID": "TID_HERO_INSTRUCTIONS_WARMACHINE",
+        "UpgradeResource": "Elixir2",
+        "UpgradeCost": "1000000",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_hero_warmachine",
+        "TrainingResource": "Elixir2",
+        "CelebrateEffect": "Warmachine Scream",
+        "AbilityDescTID": "TID_HERO_ABILITY_WARMACHINE_DESC",
+        "AbilityIcon": "icon_hero_warmachine_ability1",
+        "AbilityBigPictureExportName": "unit_warmachine_ability_big",
+        "TargetedEffectOffset": "-50",
+        "DefaultSkin": "WarmachineDefault"
+      }
+    },
+    {
+      "row_index": 324,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "2",
+        "UpgradeCost": "1100000"
+      }
+    },
+    {
+      "row_index": 325,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "3",
+        "UpgradeCost": "1200000"
+      }
+    },
+    {
+      "row_index": 326,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "4",
+        "UpgradeCost": "1300000"
+      }
+    },
+    {
+      "row_index": 327,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "5",
+        "UpgradeCost": "1500000"
+      }
+    },
+    {
+      "row_index": 328,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "6",
+        "UpgradeCost": "1600000"
+      }
+    },
+    {
+      "row_index": 329,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "7",
+        "UpgradeCost": "1700000"
+      }
+    },
+    {
+      "row_index": 330,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "8",
+        "UpgradeCost": "1800000"
+      }
+    },
+    {
+      "row_index": 331,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "9",
+        "UpgradeCost": "1900000"
+      }
+    },
+    {
+      "row_index": 332,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "10",
+        "UpgradeCost": "2100000"
+      }
+    },
+    {
+      "row_index": 333,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "11",
+        "UpgradeCost": "2200000"
+      }
+    },
+    {
+      "row_index": 334,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "12",
+        "UpgradeCost": "2300000"
+      }
+    },
+    {
+      "row_index": 335,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "13",
+        "UpgradeCost": "2400000"
+      }
+    },
+    {
+      "row_index": 336,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "14",
+        "UpgradeCost": "2500000"
+      }
+    },
+    {
+      "row_index": 337,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "15",
+        "UpgradeCost": "2600000"
+      }
+    },
+    {
+      "row_index": 338,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "16",
+        "UpgradeCost": "2700000"
+      }
+    },
+    {
+      "row_index": 339,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "17",
+        "UpgradeCost": "2800000"
+      }
+    },
+    {
+      "row_index": 340,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "18",
+        "UpgradeCost": "2900000"
+      }
+    },
+    {
+      "row_index": 341,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "19",
+        "UpgradeCost": "3000000"
+      }
+    },
+    {
+      "row_index": 342,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "20",
+        "UpgradeCost": "3100000"
+      }
+    },
+    {
+      "row_index": 343,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "21",
+        "UpgradeCost": "3200000"
+      }
+    },
+    {
+      "row_index": 344,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "22",
+        "UpgradeCost": "3300000"
+      }
+    },
+    {
+      "row_index": 345,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "23",
+        "UpgradeCost": "3400000"
+      }
+    },
+    {
+      "row_index": 346,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "24",
+        "UpgradeCost": "3500000"
+      }
+    },
+    {
+      "row_index": 347,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "25",
+        "UpgradeCost": "3600000"
+      }
+    },
+    {
+      "row_index": 348,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "26",
+        "UpgradeCost": "3700000"
+      }
+    },
+    {
+      "row_index": 349,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "27",
+        "UpgradeCost": "3800000"
+      }
+    },
+    {
+      "row_index": 350,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "28",
+        "UpgradeCost": "3900000"
+      }
+    },
+    {
+      "row_index": 351,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "29",
+        "UpgradeCost": "4000000"
+      }
+    },
+    {
+      "row_index": 352,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "30",
+        "UpgradeCost": "4100000"
+      }
+    },
+    {
+      "row_index": 353,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "31",
+        "UpgradeCost": "4200000"
+      }
+    },
+    {
+      "row_index": 354,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "32",
+        "UpgradeCost": "4300000"
+      }
+    },
+    {
+      "row_index": 355,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "33",
+        "UpgradeCost": "4400000"
+      }
+    },
+    {
+      "row_index": 356,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "34",
+        "UpgradeCost": "4500000"
+      }
+    },
+    {
+      "row_index": 357,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "35"
+      }
+    },
+    {
+      "row_index": 358,
+      "primary_id": null,
+      "internal_name": "Royal Champion",
+      "text_id": "TID_HERO_ROYAL_CHAMPION",
+      "identifier_fields": {
+        "Name": "Royal Champion",
+        "VisualLevel": "1",
+        "TID": "TID_HERO_ROYAL_CHAMPION",
+        "InfoTID": "TID_HERO_INSTRUCTIONS_ROYAL_CHAMPION",
+        "UpgradeResource": "DarkElixir",
+        "UpgradeCost": "10000",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_hero_warriorPrincess",
+        "Projectile": "AmazonQueen_javelin",
+        "DeployEffect": "Hero Deploy",
+        "HitEffect": "AmazonQ ability hit",
+        "TrainingResource": "Elixir",
+        "CelebrateEffect": "Warrior Princess Scream",
+        "AbilityDescTID": "TID_HERO_ABILITY_ROYAL_CHAMPION_DESC",
+        "AbilityIcon": "icon_hero_warriorPrincess_ability1",
+        "AbilityBigPictureExportName": "unit_royal_champion_ability_big",
+        "PreferedTargetBuildingClass": "Defense",
+        "TargetedEffectOffset": "-50",
+        "DefaultSkin": "WarriorPrincessDefault",
+        "HeroFlagExportName": "RC_rally_point",
+        "HeroFlagBaseExportName": "RC_rally_point_base",
+        "ControlledMoveEffect": "ForceMoveRC"
+      }
+    },
+    {
+      "row_index": 359,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "2",
+        "UpgradeCost": "15000"
+      }
+    },
+    {
+      "row_index": 360,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "3",
+        "UpgradeCost": "20000"
+      }
+    },
+    {
+      "row_index": 361,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "4",
+        "UpgradeCost": "25000"
+      }
+    },
+    {
+      "row_index": 362,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "5",
+        "UpgradeCost": "30000"
+      }
+    },
+    {
+      "row_index": 363,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "6",
+        "UpgradeCost": "35000"
+      }
+    },
+    {
+      "row_index": 364,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "7",
+        "UpgradeCost": "40000"
+      }
+    },
+    {
+      "row_index": 365,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "8",
+        "UpgradeCost": "45000"
+      }
+    },
+    {
+      "row_index": 366,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "9",
+        "UpgradeCost": "50000"
+      }
+    },
+    {
+      "row_index": 367,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "10",
+        "UpgradeCost": "53000"
+      }
+    },
+    {
+      "row_index": 368,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "11",
+        "UpgradeCost": "56000"
+      }
+    },
+    {
+      "row_index": 369,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "12",
+        "UpgradeCost": "59000"
+      }
+    },
+    {
+      "row_index": 370,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "13",
+        "UpgradeCost": "62000"
+      }
+    },
+    {
+      "row_index": 371,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "14",
+        "UpgradeCost": "65000"
+      }
+    },
+    {
+      "row_index": 372,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "15",
+        "UpgradeCost": "70000"
+      }
+    },
+    {
+      "row_index": 373,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "16",
+        "UpgradeCost": "75000"
+      }
+    },
+    {
+      "row_index": 374,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "17",
+        "UpgradeCost": "80000"
+      }
+    },
+    {
+      "row_index": 375,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "18",
+        "UpgradeCost": "85000"
+      }
+    },
+    {
+      "row_index": 376,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "19",
+        "UpgradeCost": "90000"
+      }
+    },
+    {
+      "row_index": 377,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "20",
+        "UpgradeCost": "95000"
+      }
+    },
+    {
+      "row_index": 378,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "21",
+        "UpgradeCost": "100000"
+      }
+    },
+    {
+      "row_index": 379,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "22",
+        "UpgradeCost": "105000"
+      }
+    },
+    {
+      "row_index": 380,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "23",
+        "UpgradeCost": "110000"
+      }
+    },
+    {
+      "row_index": 381,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "24",
+        "UpgradeCost": "115000"
+      }
+    },
+    {
+      "row_index": 382,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "25",
+        "UpgradeCost": "120000"
+      }
+    },
+    {
+      "row_index": 383,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "26",
+        "UpgradeCost": "125000"
+      }
+    },
+    {
+      "row_index": 384,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "27",
+        "UpgradeCost": "130000"
+      }
+    },
+    {
+      "row_index": 385,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "28",
+        "UpgradeCost": "135000"
+      }
+    },
+    {
+      "row_index": 386,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "29",
+        "UpgradeCost": "140000"
+      }
+    },
+    {
+      "row_index": 387,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "30",
+        "UpgradeCost": "145000"
+      }
+    },
+    {
+      "row_index": 388,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "31",
+        "UpgradeCost": "150000"
+      }
+    },
+    {
+      "row_index": 389,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "32",
+        "UpgradeCost": "155000"
+      }
+    },
+    {
+      "row_index": 390,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "33",
+        "UpgradeCost": "160000"
+      }
+    },
+    {
+      "row_index": 391,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "34",
+        "UpgradeCost": "165000"
+      }
+    },
+    {
+      "row_index": 392,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "35",
+        "UpgradeCost": "170000"
+      }
+    },
+    {
+      "row_index": 393,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "36",
+        "UpgradeCost": "175000"
+      }
+    },
+    {
+      "row_index": 394,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "37",
+        "UpgradeCost": "180000"
+      }
+    },
+    {
+      "row_index": 395,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "38",
+        "UpgradeCost": "200000"
+      }
+    },
+    {
+      "row_index": 396,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "39",
+        "UpgradeCost": "220000"
+      }
+    },
+    {
+      "row_index": 397,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "40",
+        "UpgradeCost": "240000"
+      }
+    },
+    {
+      "row_index": 398,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "41",
+        "UpgradeCost": "260000"
+      }
+    },
+    {
+      "row_index": 399,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "42",
+        "UpgradeCost": "280000"
+      }
+    },
+    {
+      "row_index": 400,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "43",
+        "UpgradeCost": "300000"
+      }
+    },
+    {
+      "row_index": 401,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "44",
+        "UpgradeCost": "320000"
+      }
+    },
+    {
+      "row_index": 402,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "45",
+        "UpgradeCost": "340000"
+      }
+    },
+    {
+      "row_index": 403,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "46",
+        "UpgradeCost": "350000"
+      }
+    },
+    {
+      "row_index": 404,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "47",
+        "UpgradeCost": "360000"
+      }
+    },
+    {
+      "row_index": 405,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "48",
+        "UpgradeCost": "370000"
+      }
+    },
+    {
+      "row_index": 406,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "49",
+        "UpgradeCost": "380000"
+      }
+    },
+    {
+      "row_index": 407,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "50",
+        "UpgradeCost": "400000"
+      }
+    },
+    {
+      "row_index": 408,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "51",
+        "UpgradeCost": "410000"
+      }
+    },
+    {
+      "row_index": 409,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "52",
+        "UpgradeCost": "420000"
+      }
+    },
+    {
+      "row_index": 410,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "53",
+        "UpgradeCost": "430000"
+      }
+    },
+    {
+      "row_index": 411,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "54",
+        "UpgradeCost": "450000"
+      }
+    },
+    {
+      "row_index": 412,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "55",
+        "UpgradeCost": "500000"
+      }
+    },
+    {
+      "row_index": 413,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "56",
+        "UpgradeCost": "505000"
+      }
+    },
+    {
+      "row_index": 414,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "57",
+        "UpgradeCost": "510000"
+      }
+    },
+    {
+      "row_index": 415,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "58",
+        "UpgradeCost": "515000"
+      }
+    },
+    {
+      "row_index": 416,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "59",
+        "UpgradeCost": "520000"
+      }
+    },
+    {
+      "row_index": 417,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "60"
+      }
+    },
+    {
+      "row_index": 418,
+      "primary_id": null,
+      "internal_name": "BB Battle Copter",
+      "text_id": "TID_HERO_BATTLE_COPTER",
+      "identifier_fields": {
+        "Name": "BB Battle Copter",
+        "VisualLevel": "15",
+        "TID": "TID_HERO_BATTLE_COPTER",
+        "InfoTID": "TID_HERO_INFO_BATTLE_COPTER",
+        "UpgradeResource": "Elixir2",
+        "UpgradeCost": "2600000",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_hero_battlecopter",
+        "Projectile": "BattleCopterProjectile",
+        "TrainingResource": "Elixir2",
+        "CelebrateEffect": "Warmachine Scream",
+        "AbilityDescTID": "TID_HERO_ABILITY_BATTLE_COPTER_DESC",
+        "AbilityIcon": "icon_hero_battlecopter_ability1",
+        "AbilityBigPictureExportName": "unit_battlecopter_ability_big",
+        "TargetedEffectOffset": "100",
+        "DefaultSkin": "BattleCopterDefault"
+      }
+    },
+    {
+      "row_index": 419,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "16",
+        "UpgradeCost": "2700000"
+      }
+    },
+    {
+      "row_index": 420,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "17",
+        "UpgradeCost": "2800000"
+      }
+    },
+    {
+      "row_index": 421,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "18",
+        "UpgradeCost": "2900000"
+      }
+    },
+    {
+      "row_index": 422,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "19",
+        "UpgradeCost": "3000000"
+      }
+    },
+    {
+      "row_index": 423,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "20",
+        "UpgradeCost": "3100000"
+      }
+    },
+    {
+      "row_index": 424,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "21",
+        "UpgradeCost": "3200000"
+      }
+    },
+    {
+      "row_index": 425,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "22",
+        "UpgradeCost": "3300000"
+      }
+    },
+    {
+      "row_index": 426,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "23",
+        "UpgradeCost": "3400000"
+      }
+    },
+    {
+      "row_index": 427,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "24",
+        "UpgradeCost": "3500000"
+      }
+    },
+    {
+      "row_index": 428,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "25",
+        "UpgradeCost": "3600000"
+      }
+    },
+    {
+      "row_index": 429,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "26",
+        "UpgradeCost": "3700000"
+      }
+    },
+    {
+      "row_index": 430,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "27",
+        "UpgradeCost": "3800000"
+      }
+    },
+    {
+      "row_index": 431,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "28",
+        "UpgradeCost": "3900000"
+      }
+    },
+    {
+      "row_index": 432,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "29",
+        "UpgradeCost": "4000000"
+      }
+    },
+    {
+      "row_index": 433,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "30",
+        "UpgradeCost": "4100000"
+      }
+    },
+    {
+      "row_index": 434,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "31",
+        "UpgradeCost": "4200000"
+      }
+    },
+    {
+      "row_index": 435,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "32",
+        "UpgradeCost": "4300000"
+      }
+    },
+    {
+      "row_index": 436,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "33",
+        "UpgradeCost": "4400000"
+      }
+    },
+    {
+      "row_index": 437,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "34",
+        "UpgradeCost": "4500000"
+      }
+    },
+    {
+      "row_index": 438,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "35"
+      }
+    },
+    {
+      "row_index": 439,
+      "primary_id": null,
+      "internal_name": "Minion Prince",
+      "text_id": "TID_MINION_HERO",
+      "identifier_fields": {
+        "Name": "Minion Prince",
+        "VisualLevel": "1",
+        "TID": "TID_MINION_HERO",
+        "InfoTID": "TID_HERO_INSTRUCTIONS_MINION_HERO",
+        "UpgradeResource": "DarkElixir",
+        "UpgradeCost": "5000",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_hero_minionprince",
+        "Projectile": "MinionHeroAttackProjectile",
+        "DeployEffect": "Hero Deploy",
+        "HitEffect": "Minion Prince Hit",
+        "TrainingResource": "Elixir",
+        "CelebrateEffect": "Barbarian King Scream",
+        "AbilityDescTID": "TID_HERO_ABILITY_BARBARIAN_DESC",
+        "AbilityIcon": "icon_hero_minionprince_ability1",
+        "AbilityBigPictureExportName": "unit_minion_prince_ability_big",
+        "TargetedEffectOffset": "80",
+        "DefaultSkin": "MinionHeroDefault",
+        "HeroFlagExportName": "MH_rally_point",
+        "HeroFlagBaseExportName": "MH_rally_point_base",
+        "ControlledMoveEffect": "ForceMoveMP"
+      }
+    },
+    {
+      "row_index": 440,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "2",
+        "UpgradeCost": "5500"
+      }
+    },
+    {
+      "row_index": 441,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "3",
+        "UpgradeCost": "6000"
+      }
+    },
+    {
+      "row_index": 442,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "4",
+        "UpgradeCost": "6500"
+      }
+    },
+    {
+      "row_index": 443,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "5",
+        "UpgradeCost": "7000"
+      }
+    },
+    {
+      "row_index": 444,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "6",
+        "UpgradeCost": "7500"
+      }
+    },
+    {
+      "row_index": 445,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "7",
+        "UpgradeCost": "8000"
+      }
+    },
+    {
+      "row_index": 446,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "8",
+        "UpgradeCost": "8500"
+      }
+    },
+    {
+      "row_index": 447,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "9",
+        "UpgradeCost": "10000"
+      }
+    },
+    {
+      "row_index": 448,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "10",
+        "UpgradeCost": "10500"
+      }
+    },
+    {
+      "row_index": 449,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "11",
+        "UpgradeCost": "11000"
+      }
+    },
+    {
+      "row_index": 450,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "12",
+        "UpgradeCost": "11500"
+      }
+    },
+    {
+      "row_index": 451,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "13",
+        "UpgradeCost": "12000"
+      }
+    },
+    {
+      "row_index": 452,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "14",
+        "UpgradeCost": "12500"
+      }
+    },
+    {
+      "row_index": 453,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "15",
+        "UpgradeCost": "13000"
+      }
+    },
+    {
+      "row_index": 454,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "16",
+        "UpgradeCost": "13500"
+      }
+    },
+    {
+      "row_index": 455,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "17",
+        "UpgradeCost": "14000"
+      }
+    },
+    {
+      "row_index": 456,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "18",
+        "UpgradeCost": "14500"
+      }
+    },
+    {
+      "row_index": 457,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "19",
+        "UpgradeCost": "15000"
+      }
+    },
+    {
+      "row_index": 458,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "20",
+        "UpgradeCost": "17000"
+      }
+    },
+    {
+      "row_index": 459,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "21",
+        "UpgradeCost": "19000"
+      }
+    },
+    {
+      "row_index": 460,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "22",
+        "UpgradeCost": "21000"
+      }
+    },
+    {
+      "row_index": 461,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "23",
+        "UpgradeCost": "23000"
+      }
+    },
+    {
+      "row_index": 462,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "24",
+        "UpgradeCost": "25000"
+      }
+    },
+    {
+      "row_index": 463,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "25",
+        "UpgradeCost": "27000"
+      }
+    },
+    {
+      "row_index": 464,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "26",
+        "UpgradeCost": "29000"
+      }
+    },
+    {
+      "row_index": 465,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "27",
+        "UpgradeCost": "31000"
+      }
+    },
+    {
+      "row_index": 466,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "28",
+        "UpgradeCost": "33000"
+      }
+    },
+    {
+      "row_index": 467,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "29",
+        "UpgradeCost": "35000"
+      }
+    },
+    {
+      "row_index": 468,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "30",
+        "UpgradeCost": "36000"
+      }
+    },
+    {
+      "row_index": 469,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "31",
+        "UpgradeCost": "37000"
+      }
+    },
+    {
+      "row_index": 470,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "32",
+        "UpgradeCost": "38000"
+      }
+    },
+    {
+      "row_index": 471,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "33",
+        "UpgradeCost": "39000"
+      }
+    },
+    {
+      "row_index": 472,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "34",
+        "UpgradeCost": "40000"
+      }
+    },
+    {
+      "row_index": 473,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "35",
+        "UpgradeCost": "41000"
+      }
+    },
+    {
+      "row_index": 474,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "36",
+        "UpgradeCost": "42000"
+      }
+    },
+    {
+      "row_index": 475,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "37",
+        "UpgradeCost": "43000"
+      }
+    },
+    {
+      "row_index": 476,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "38",
+        "UpgradeCost": "44000"
+      }
+    },
+    {
+      "row_index": 477,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "39",
+        "UpgradeCost": "45000"
+      }
+    },
+    {
+      "row_index": 478,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "40",
+        "UpgradeCost": "50000"
+      }
+    },
+    {
+      "row_index": 479,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "41",
+        "UpgradeCost": "55000"
+      }
+    },
+    {
+      "row_index": 480,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "42",
+        "UpgradeCost": "60000"
+      }
+    },
+    {
+      "row_index": 481,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "43",
+        "UpgradeCost": "65000"
+      }
+    },
+    {
+      "row_index": 482,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "44",
+        "UpgradeCost": "70000"
+      }
+    },
+    {
+      "row_index": 483,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "45",
+        "UpgradeCost": "75000"
+      }
+    },
+    {
+      "row_index": 484,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "46",
+        "UpgradeCost": "80000"
+      }
+    },
+    {
+      "row_index": 485,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "47",
+        "UpgradeCost": "85000"
+      }
+    },
+    {
+      "row_index": 486,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "48",
+        "UpgradeCost": "90000"
+      }
+    },
+    {
+      "row_index": 487,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "49",
+        "UpgradeCost": "95000"
+      }
+    },
+    {
+      "row_index": 488,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "50",
+        "UpgradeCost": "100000"
+      }
+    },
+    {
+      "row_index": 489,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "51",
+        "UpgradeCost": "105000"
+      }
+    },
+    {
+      "row_index": 490,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "52",
+        "UpgradeCost": "110000"
+      }
+    },
+    {
+      "row_index": 491,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "53",
+        "UpgradeCost": "115000"
+      }
+    },
+    {
+      "row_index": 492,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "54",
+        "UpgradeCost": "120000"
+      }
+    },
+    {
+      "row_index": 493,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "55",
+        "UpgradeCost": "125000"
+      }
+    },
+    {
+      "row_index": 494,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "56",
+        "UpgradeCost": "130000"
+      }
+    },
+    {
+      "row_index": 495,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "57",
+        "UpgradeCost": "135000"
+      }
+    },
+    {
+      "row_index": 496,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "58",
+        "UpgradeCost": "140000"
+      }
+    },
+    {
+      "row_index": 497,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "59",
+        "UpgradeCost": "145000"
+      }
+    },
+    {
+      "row_index": 498,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "60",
+        "UpgradeCost": "150000"
+      }
+    },
+    {
+      "row_index": 499,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "61",
+        "UpgradeCost": "155000"
+      }
+    },
+    {
+      "row_index": 500,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "62",
+        "UpgradeCost": "160000"
+      }
+    },
+    {
+      "row_index": 501,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "63",
+        "UpgradeCost": "165000"
+      }
+    },
+    {
+      "row_index": 502,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "64",
+        "UpgradeCost": "170000"
+      }
+    },
+    {
+      "row_index": 503,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "65",
+        "UpgradeCost": "175000"
+      }
+    },
+    {
+      "row_index": 504,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "66",
+        "UpgradeCost": "180000"
+      }
+    },
+    {
+      "row_index": 505,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "67",
+        "UpgradeCost": "185000"
+      }
+    },
+    {
+      "row_index": 506,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "68",
+        "UpgradeCost": "190000"
+      }
+    },
+    {
+      "row_index": 507,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "69",
+        "UpgradeCost": "195000"
+      }
+    },
+    {
+      "row_index": 508,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "70",
+        "UpgradeCost": "200000"
+      }
+    },
+    {
+      "row_index": 509,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "71",
+        "UpgradeCost": "205000"
+      }
+    },
+    {
+      "row_index": 510,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "72",
+        "UpgradeCost": "210000"
+      }
+    },
+    {
+      "row_index": 511,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "73",
+        "UpgradeCost": "220000"
+      }
+    },
+    {
+      "row_index": 512,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "74",
+        "UpgradeCost": "230000"
+      }
+    },
+    {
+      "row_index": 513,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "75",
+        "UpgradeCost": "240000"
+      }
+    },
+    {
+      "row_index": 514,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "76",
+        "UpgradeCost": "250000"
+      }
+    },
+    {
+      "row_index": 515,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "77",
+        "UpgradeCost": "260000"
+      }
+    },
+    {
+      "row_index": 516,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "78",
+        "UpgradeCost": "270000"
+      }
+    },
+    {
+      "row_index": 517,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "79",
+        "UpgradeCost": "280000"
+      }
+    },
+    {
+      "row_index": 518,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "80",
+        "UpgradeCost": "290000"
+      }
+    },
+    {
+      "row_index": 519,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "81",
+        "UpgradeCost": "300000"
+      }
+    },
+    {
+      "row_index": 520,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "82",
+        "UpgradeCost": "310000"
+      }
+    },
+    {
+      "row_index": 521,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "83",
+        "UpgradeCost": "320000"
+      }
+    },
+    {
+      "row_index": 522,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "84",
+        "UpgradeCost": "330000"
+      }
+    },
+    {
+      "row_index": 523,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "85",
+        "UpgradeCost": "340000"
+      }
+    },
+    {
+      "row_index": 524,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "86",
+        "UpgradeCost": "350000"
+      }
+    },
+    {
+      "row_index": 525,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "87",
+        "UpgradeCost": "360000"
+      }
+    },
+    {
+      "row_index": 526,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "88",
+        "UpgradeCost": "370000"
+      }
+    },
+    {
+      "row_index": 527,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "89",
+        "UpgradeCost": "380000"
+      }
+    },
+    {
+      "row_index": 528,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "90",
+        "UpgradeCost": "400000"
+      }
+    },
+    {
+      "row_index": 529,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "91",
+        "UpgradeCost": "410000"
+      }
+    },
+    {
+      "row_index": 530,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "92",
+        "UpgradeCost": "420000"
+      }
+    },
+    {
+      "row_index": 531,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "93",
+        "UpgradeCost": "430000"
+      }
+    },
+    {
+      "row_index": 532,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "94",
+        "UpgradeCost": "450000"
+      }
+    },
+    {
+      "row_index": 533,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "95",
+        "UpgradeCost": "500000"
+      }
+    },
+    {
+      "row_index": 534,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "96",
+        "UpgradeCost": "505000"
+      }
+    },
+    {
+      "row_index": 535,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "97",
+        "UpgradeCost": "510000"
+      }
+    },
+    {
+      "row_index": 536,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "98",
+        "UpgradeCost": "515000"
+      }
+    },
+    {
+      "row_index": 537,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "99",
+        "UpgradeCost": "520000"
+      }
+    },
+    {
+      "row_index": 538,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "100"
+      }
+    },
+    {
+      "row_index": 539,
+      "primary_id": null,
+      "internal_name": "Dragon Duke",
+      "text_id": "TID_DRAGON_DUKE",
+      "identifier_fields": {
+        "Name": "Dragon Duke",
+        "VisualLevel": "1",
+        "TID": "TID_DRAGON_DUKE",
+        "InfoTID": "TID_HERO_INFO_DRAGON_DUKE",
+        "UpgradeResource": "DarkElixir",
+        "UpgradeCost": "50000",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_hero_dragonDuke",
+        "DeployEffect": "Hero Deploy",
+        "HitEffect": "Dragon Hit",
+        "AbilityDescTID": "TID_HERO_ABILITY_BATTLE_COPTER_DESC",
+        "AbilityIcon": "icon_hero_dragonDuke_ability1",
+        "AbilityBigPictureExportName": "unit_battlecopter_ability_big",
+        "TargetedEffectOffset": "80",
+        "DefaultSkin": "DragonDukeDefault",
+        "HeroFlagExportName": "DD_rally_point",
+        "HeroFlagBaseExportName": "DD_rally_point_base",
+        "ControlledMoveEffect": "ForceMoveDD"
+      }
+    },
+    {
+      "row_index": 540,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "2",
+        "UpgradeCost": "60000"
+      }
+    },
+    {
+      "row_index": 541,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "3",
+        "UpgradeCost": "70000"
+      }
+    },
+    {
+      "row_index": 542,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "4",
+        "UpgradeCost": "80000"
+      }
+    },
+    {
+      "row_index": 543,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "5",
+        "UpgradeCost": "90000"
+      }
+    },
+    {
+      "row_index": 544,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "6",
+        "UpgradeCost": "100000"
+      }
+    },
+    {
+      "row_index": 545,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "7",
+        "UpgradeCost": "110000"
+      }
+    },
+    {
+      "row_index": 546,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "8",
+        "UpgradeCost": "120000"
+      }
+    },
+    {
+      "row_index": 547,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "9",
+        "UpgradeCost": "130000"
+      }
+    },
+    {
+      "row_index": 548,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "10",
+        "UpgradeCost": "150000"
+      }
+    },
+    {
+      "row_index": 549,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "11",
+        "UpgradeCost": "175000"
+      }
+    },
+    {
+      "row_index": 550,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "12",
+        "UpgradeCost": "200000"
+      }
+    },
+    {
+      "row_index": 551,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "13",
+        "UpgradeCost": "225000"
+      }
+    },
+    {
+      "row_index": 552,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "14",
+        "UpgradeCost": "250000"
+      }
+    },
+    {
+      "row_index": 553,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "15",
+        "UpgradeCost": "275000"
+      }
+    },
+    {
+      "row_index": 554,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "16",
+        "UpgradeCost": "300000"
+      }
+    },
+    {
+      "row_index": 555,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "17",
+        "UpgradeCost": "325000"
+      }
+    },
+    {
+      "row_index": 556,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "18",
+        "UpgradeCost": "350000"
+      }
+    },
+    {
+      "row_index": 557,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "19",
+        "UpgradeCost": "375000"
+      }
+    },
+    {
+      "row_index": 558,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "20",
+        "UpgradeCost": "400000"
+      }
+    },
+    {
+      "row_index": 559,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "21",
+        "UpgradeCost": "415000"
+      }
+    },
+    {
+      "row_index": 560,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "22",
+        "UpgradeCost": "430000"
+      }
+    },
+    {
+      "row_index": 561,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "23",
+        "UpgradeCost": "445000"
+      }
+    },
+    {
+      "row_index": 562,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "24",
+        "UpgradeCost": "460000"
+      }
+    },
+    {
+      "row_index": 563,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "25",
+        "UpgradeCost": "500000"
+      }
+    },
+    {
+      "row_index": 564,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "26",
+        "UpgradeCost": "505000"
+      }
+    },
+    {
+      "row_index": 565,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "27",
+        "UpgradeCost": "510000"
+      }
+    },
+    {
+      "row_index": 566,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "28",
+        "UpgradeCost": "515000"
+      }
+    },
+    {
+      "row_index": 567,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "29",
+        "UpgradeCost": "520000"
+      }
+    },
+    {
+      "row_index": 568,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VisualLevel": "30"
+      }
+    }
+  ]
+}

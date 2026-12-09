@@ -1,0 +1,448 @@
+{
+  "category": "spells",
+  "table": "logic/capital_spells",
+  "source_file": "logic/capital_spells.csv",
+  "record_count": 50,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Capital Heal",
+      "text_id": "TID_HEALING_WAVE",
+      "identifier_fields": {
+        "Name": "Capital Heal",
+        "TID": "TID_HEALING_WAVE",
+        "InfoTID": "TID_HEALING_WAVE_INFO",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_spell_cc_heal",
+        "PreDeployEffect": "Capital Heal Predeploy",
+        "DeployEffect": "Capital Heal",
+        "HitEffect": "Capital Heal spell",
+        "ProductionBuilding": "Heal Spell Factory"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "Capital Jump",
+      "text_id": "TID_JUMP_SPELL",
+      "identifier_fields": {
+        "Name": "Capital Jump",
+        "TID": "TID_JUMP_SPELL",
+        "InfoTID": "TID_CAPITAL_JUMP_INFO",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_spell_cc_jump",
+        "PreDeployEffect": "Capital Jump Predeploy",
+        "DeployEffect": "Capital Jump",
+        "ProductionBuilding": "Jump Spell Factory",
+        "ScaleDeployEffects": "TRUE"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "Capital Lightning",
+      "text_id": "TID_LIGHTNING_STORM",
+      "identifier_fields": {
+        "Name": "Capital Lightning",
+        "TID": "TID_LIGHTNING_STORM",
+        "InfoTID": "TID_LIGHTNING_STORM_INFO",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_spell_cc_lightning",
+        "PreDeployEffect": "Capital Lightning Predeploy",
+        "DeployEffect": "Capital Lightning Area",
+        "ChargingEffect": "Capital Lightning Spell",
+        "HitEffect": "Capital Lightning Spell Hit",
+        "ProductionBuilding": "Lightning Spell Factory"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "Capital Frost",
+      "text_id": "TID_CAPITAL_FROST",
+      "identifier_fields": {
+        "Name": "Capital Frost",
+        "TID": "TID_CAPITAL_FROST",
+        "InfoTID": "TID_CAPITAL_FROST_INFO",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_spell_cc_frost",
+        "PreDeployEffect": "Capital Frost Predeploy",
+        "DeployEffect": "Capital Frost",
+        "ProductionBuilding": "Frost Spell Factory",
+        "ScaleDeployEffects": "TRUE"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "Capital Rage",
+      "text_id": "TID_HASTE",
+      "identifier_fields": {
+        "Name": "Capital Rage",
+        "TID": "TID_HASTE",
+        "InfoTID": "TID_HASTE_INFO",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_spell_cc_rage",
+        "PreDeployEffect": "Capital Rage Predeploy",
+        "DeployEffect": "Capital Rage",
+        "ProductionBuilding": "Rage Spell Factory"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "TroopRage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopRage"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "TroopHaste",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TroopHaste"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "Blast Bow Strike",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Blast Bow Strike",
+        "HitEffect": "Blast Bow Hit"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "CapitalFortressSpawner",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalFortressSpawner"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "DestroyWalls",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "DestroyWalls"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "Unused1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Unused1"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "Capital Graveyard",
+      "text_id": "TID_CAPITAL_GRAVEYARD_SPELL",
+      "identifier_fields": {
+        "Name": "Capital Graveyard",
+        "TID": "TID_CAPITAL_GRAVEYARD_SPELL",
+        "InfoTID": "TID_CAPITAL_GRAVEYARD_INFO",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_spell_cc_graveyard",
+        "PreDeployEffect": "Capital Graveyard Predeploy",
+        "DeployEffect": "Capital Graveyard",
+        "ProductionBuilding": "Graveyard Spell Factory",
+        "ScaleDeployEffects": "TRUE",
+        "InactiveEffect": "Capital Graveyard inactive"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "Endless Haste",
+      "text_id": "TID_CAPITAL_ENDLESS_HASTE_SPELL",
+      "identifier_fields": {
+        "Name": "Endless Haste",
+        "TID": "TID_CAPITAL_ENDLESS_HASTE_SPELL",
+        "InfoTID": "TID_CAPITAL_ENDLESS_HASTE_SPELL_INFO",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_spell_cc_speed",
+        "PreDeployEffect": "Capital Long Haste Predeploy",
+        "DeployEffect": "Capital Long Haste Deploy",
+        "DeployEffect2": "Capital Long Haste SFX",
+        "ProductionBuilding": "Endless Haste Spell Factory"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "Unused2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Unused2"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "Unused3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Unused3"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "Unused4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Unused4"
+      }
+    }
+  ]
+}

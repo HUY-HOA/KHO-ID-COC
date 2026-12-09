@@ -1,0 +1,189 @@
+{
+  "table": "logic/building_classes",
+  "source_file": "logic/building_classes.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 25,
+  "entries": [
+    [
+      "Resource",
+      "Name",
+      3,
+      "Resource",
+      "TID_BUILDING_CLASS_RESOURCE"
+    ],
+    [
+      "TID_BUILDING_CLASS_RESOURCE",
+      "TID",
+      3,
+      "Resource",
+      "TID_BUILDING_CLASS_RESOURCE"
+    ],
+    [
+      "TRUE",
+      "ShopCategoryResource",
+      3,
+      "Resource",
+      "TID_BUILDING_CLASS_RESOURCE"
+    ],
+    [
+      "Army",
+      "Name",
+      4,
+      "Army",
+      "TID_BUILDING_CLASS_ARMY"
+    ],
+    [
+      "TID_BUILDING_CLASS_ARMY",
+      "TID",
+      4,
+      "Army",
+      "TID_BUILDING_CLASS_ARMY"
+    ],
+    [
+      "Defense",
+      "Name",
+      5,
+      "Defense",
+      "TID_BUILDING_CLASS_DEFENSE"
+    ],
+    [
+      "TID_BUILDING_CLASS_DEFENSE",
+      "TID",
+      5,
+      "Defense",
+      "TID_BUILDING_CLASS_DEFENSE"
+    ],
+    [
+      "Town Hall",
+      "Name",
+      6,
+      "Town Hall",
+      null
+    ],
+    [
+      "Wall",
+      "Name",
+      7,
+      "Wall",
+      "TID_BUILDING_CLASS_WALL"
+    ],
+    [
+      "TID_BUILDING_CLASS_WALL",
+      "TID",
+      7,
+      "Wall",
+      "TID_BUILDING_CLASS_WALL"
+    ],
+    [
+      "Worker",
+      "Name",
+      8,
+      "Worker",
+      null
+    ],
+    [
+      "TRUE",
+      "ShopCategoryResource",
+      8,
+      "Worker",
+      null
+    ],
+    [
+      "Npc",
+      "Name",
+      9,
+      "Npc",
+      null
+    ],
+    [
+      "Specialized",
+      "Name",
+      10,
+      "Specialized",
+      null
+    ],
+    [
+      "BB Builder Hall",
+      "Name",
+      11,
+      "BB Builder Hall",
+      null
+    ],
+    [
+      "Worker2",
+      "Name",
+      12,
+      "Worker2",
+      null
+    ],
+    [
+      "TRUE",
+      "ShopCategoryResource",
+      12,
+      "Worker2",
+      null
+    ],
+    [
+      "Npc Town Hall",
+      "Name",
+      13,
+      "Npc Town Hall",
+      null
+    ],
+    [
+      "NonFunctional",
+      "Name",
+      14,
+      "NonFunctional",
+      null
+    ],
+    [
+      "Any Building",
+      "Name",
+      15,
+      "Any Building",
+      "TID_BUILDING_CLASS_ANY_BUILDING"
+    ],
+    [
+      "TID_BUILDING_CLASS_ANY_BUILDING",
+      "TID",
+      15,
+      "Any Building",
+      "TID_BUILDING_CLASS_ANY_BUILDING"
+    ],
+    [
+      "Helper",
+      "Name",
+      16,
+      "Helper",
+      null
+    ],
+    [
+      "TRUE",
+      "ShopCategoryResource",
+      16,
+      "Helper",
+      null
+    ],
+    [
+      "Air Defense",
+      "Name",
+      17,
+      "Air Defense",
+      "TID_BUILDING_CLASS_AIR_DEFENSE"
+    ],
+    [
+      "TID_BUILDING_CLASS_AIR_DEFENSE",
+      "TID",
+      17,
+      "Air Defense",
+      "TID_BUILDING_CLASS_AIR_DEFENSE"
+    ]
+  ]
+}

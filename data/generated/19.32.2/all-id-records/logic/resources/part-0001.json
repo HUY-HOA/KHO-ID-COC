@@ -1,0 +1,541 @@
+{
+  "category": "other_game_data",
+  "table": "logic/resources",
+  "source_file": "logic/resources.csv",
+  "record_count": 31,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Diamonds",
+      "text_id": "TID_DIAMONDS",
+      "identifier_fields": {
+        "Name": "Diamonds",
+        "TID": "TID_DIAMONDS",
+        "AltTID": "TID_DIAMONDS",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "info_icon_gem",
+        "CollectEffect": "Collect Diamonds",
+        "ResourceIconExportName": "building_resources_gem",
+        "BundleIconExportName": "special_offer_item_gem_0"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "Gold",
+      "text_id": "TID_GOLD",
+      "identifier_fields": {
+        "Name": "Gold",
+        "TID": "TID_GOLD",
+        "AltTID": "TID_GOLD",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_gold1",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "building_resources_gold",
+        "StealEffect": "Steal Gold",
+        "StealLimitMid": "30000",
+        "StealEffectMid": "Steal Gold Mid",
+        "StealEffectBig": "Steal Gold Big",
+        "CapFullTID": "TID_RESOURCE_CAP_FULL_GOLD",
+        "BundleIconExportName": "special_offer_item_gold_1",
+        "AltIconSwf": "sc/shop.sc",
+        "AltIconExportName": "icon_gold_medium",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Elixir",
+      "text_id": "TID_ELIXIR",
+      "identifier_fields": {
+        "Name": "Elixir",
+        "TID": "TID_ELIXIR",
+        "AltTID": "TID_ELIXIR",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_elixir1",
+        "CollectEffect": "Collect Elixir",
+        "ResourceIconExportName": "building_resources_elixir",
+        "StealEffect": "Steal Elixir",
+        "StealLimitMid": "30000",
+        "StealEffectMid": "Steal Elixir Mid",
+        "StealEffectBig": "Steal Elixir Big",
+        "CapFullTID": "TID_RESOURCE_CAP_FULL_ELIXIR",
+        "BundleIconExportName": "special_offer_item_elixir_1",
+        "AltIconSwf": "sc/shop.sc",
+        "AltIconExportName": "icon_elixir_medium",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "DarkElixir",
+      "text_id": "TID_DARK_ELIXIR",
+      "identifier_fields": {
+        "Name": "DarkElixir",
+        "TID": "TID_DARK_ELIXIR",
+        "AltTID": "TID_DARK_ELIXIR",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_dark_elixir1",
+        "CollectEffect": "Collect Dark Elixir",
+        "ResourceIconExportName": "building_resources_dark_elixir",
+        "StealEffect": "Steal Dark Elixir",
+        "StealLimitMid": "200",
+        "StealEffectMid": "Steal Dark Elixir Mid",
+        "StealEffectBig": "Steal Dark Elixir Big",
+        "CapFullTID": "TID_RESOURCE_CAP_FULL_DARK_ELIXIR",
+        "BundleIconExportName": "special_offer_item_dark_1",
+        "AltIconSwf": "sc/shop.sc",
+        "AltIconExportName": "icon_dark_elixir_medium",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "WarGold",
+      "text_id": "TID_TREASURY_GOLD",
+      "identifier_fields": {
+        "Name": "WarGold",
+        "TID": "TID_TREASURY_GOLD",
+        "AltTID": "TID_TREASURY_GOLD",
+        "IconSWF": "sc/ui.sc",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "building_resources_gold",
+        "WarRefResource": "Gold"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "WarElixir",
+      "text_id": "TID_TREASURY_ELIXIR",
+      "identifier_fields": {
+        "Name": "WarElixir",
+        "TID": "TID_TREASURY_ELIXIR",
+        "AltTID": "TID_TREASURY_ELIXIR",
+        "IconSWF": "sc/ui.sc",
+        "CollectEffect": "Collect Elixir",
+        "ResourceIconExportName": "building_resources_elixir",
+        "WarRefResource": "Elixir"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "WarDarkElixir",
+      "text_id": "TID_TREASURY_DARK_ELIXIR",
+      "identifier_fields": {
+        "Name": "WarDarkElixir",
+        "TID": "TID_TREASURY_DARK_ELIXIR",
+        "AltTID": "TID_TREASURY_DARK_ELIXIR",
+        "IconSWF": "sc/ui.sc",
+        "CollectEffect": "Collect Dark Elixir",
+        "ResourceIconExportName": "building_resources_dark_elixir",
+        "WarRefResource": "DarkElixir"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "Gold2",
+      "text_id": "TID_GOLD2",
+      "identifier_fields": {
+        "Name": "Gold2",
+        "TID": "TID_GOLD2",
+        "AltTID": "TID_GOLD2_ALT",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_gold2",
+        "CollectEffect": "Collect Gold_2",
+        "ResourceIconExportName": "building_resources_gold2",
+        "StealEffect": "Steal Gold",
+        "StealLimitMid": "30000",
+        "StealEffectMid": "Steal Gold Mid",
+        "StealEffectBig": "Steal Gold Big",
+        "CapFullTID": "TID_RESOURCE_CAP_FULL_GOLD",
+        "BundleIconExportName": "special_offer_item_gold_1_v2",
+        "AltIconSwf": "sc/shop.sc",
+        "AltIconExportName": "icon_gold_medium_square",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "Elixir2",
+      "text_id": "TID_ELIXIR2",
+      "identifier_fields": {
+        "Name": "Elixir2",
+        "TID": "TID_ELIXIR2",
+        "AltTID": "TID_ELIXIR2_ALT",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_elixir2",
+        "CollectEffect": "Collect Elixir",
+        "ResourceIconExportName": "building_resources_elixir2",
+        "StealEffect": "Steal Elixir",
+        "StealLimitMid": "30000",
+        "StealEffectMid": "Steal Elixir Mid",
+        "StealEffectBig": "Steal Elixir Big",
+        "CapFullTID": "TID_RESOURCE_CAP_FULL_ELIXIR",
+        "BundleIconExportName": "special_offer_item_elixir_1_v2",
+        "AltIconSwf": "sc/shop.sc",
+        "AltIconExportName": "icon_elixir_medium_v2",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "Medals",
+      "text_id": "TID_MEDALS",
+      "identifier_fields": {
+        "Name": "Medals",
+        "TID": "TID_MEDALS",
+        "AltTID": "TID_MEDALS",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "war_medal_icon",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "war_medal_icon"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "BankedGold",
+      "text_id": "TID_GOLD",
+      "identifier_fields": {
+        "Name": "BankedGold",
+        "TID": "TID_GOLD",
+        "AltTID": "TID_GOLD",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_gold1",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "building_resources_gold",
+        "StealEffect": "Steal Gold",
+        "BankedRefResource": "Gold",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "BankedElixir",
+      "text_id": "TID_ELIXIR",
+      "identifier_fields": {
+        "Name": "BankedElixir",
+        "TID": "TID_ELIXIR",
+        "AltTID": "TID_ELIXIR",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_elixir1",
+        "CollectEffect": "Collect Elixir",
+        "ResourceIconExportName": "building_resources_elixir",
+        "StealEffect": "Steal Elixir",
+        "BankedRefResource": "Elixir",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "BankedDarkElixir",
+      "text_id": "TID_DARK_ELIXIR",
+      "identifier_fields": {
+        "Name": "BankedDarkElixir",
+        "TID": "TID_DARK_ELIXIR",
+        "AltTID": "TID_DARK_ELIXIR",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_dark_elixir1",
+        "CollectEffect": "Collect Dark Elixir",
+        "ResourceIconExportName": "building_resources_dark_elixir",
+        "StealEffect": "Steal Dark Elixir",
+        "BankedRefResource": "DarkElixir",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "CapitalResource",
+      "text_id": "TID_CAPITAL_RESOURCE",
+      "identifier_fields": {
+        "Name": "CapitalResource",
+        "TID": "TID_CAPITAL_RESOURCE",
+        "AltTID": "TID_CAPITAL_RESOURCE",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_capital_resource",
+        "CollectEffect": "Collect Capital Gold",
+        "ResourceIconExportName": "building_resources_capital_resource",
+        "StealEffect": "Steal Capital Gold",
+        "CapFullTID": "TID_CAPITAL_RESOURCE_FULL",
+        "BundleIconExportName": "special_offer_item_capital_gold_1",
+        "AltIconSwf": "sc/shop.sc",
+        "AltIconExportName": "icon_capital_gold_noscale"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "CapitalReward",
+      "text_id": "TID_CAPITAL_REWARD",
+      "identifier_fields": {
+        "Name": "CapitalReward",
+        "TID": "TID_CAPITAL_REWARD",
+        "AltTID": "TID_CAPITAL_REWARD",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_capital_reward",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "building_resources_gold",
+        "CapFullTID": "TID_CAPITAL_REWARD_FULL",
+        "BundleIconExportName": "special_offer_item_raid_medals_1"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "BankedGold2",
+      "text_id": "TID_GOLD2",
+      "identifier_fields": {
+        "Name": "BankedGold2",
+        "TID": "TID_GOLD2",
+        "AltTID": "TID_GOLD2_ALT",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_gold2",
+        "CollectEffect": "Collect Gold_2",
+        "ResourceIconExportName": "building_resources_gold2",
+        "StealEffect": "Steal Gold",
+        "BankedRefResource": "Gold2",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "BankedElixir2",
+      "text_id": "TID_ELIXIR2",
+      "identifier_fields": {
+        "Name": "BankedElixir2",
+        "TID": "TID_ELIXIR2",
+        "AltTID": "TID_ELIXIR2_ALT",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_elixir2",
+        "CollectEffect": "Collect Elixir",
+        "ResourceIconExportName": "building_resources_elixir2",
+        "StealEffect": "Steal Elixir",
+        "BankedRefResource": "Elixir2",
+        "UseResourceScaling": "TRUE"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "SourElixir",
+      "text_id": "TID_MEDAL_EVENT_SOFT_CURRENCY",
+      "identifier_fields": {
+        "Name": "SourElixir",
+        "TID": "TID_MEDAL_EVENT_SOFT_CURRENCY",
+        "AltTID": "TID_MEDAL_EVENT_SOFT_CURRENCY",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_sour_elixir",
+        "CollectEffect": "Collect Dough Elixir",
+        "ResourceIconExportName": "building_resources_sour_elixir",
+        "StealEffect": "Steal Dough Elixir",
+        "StealLimitMid": "200",
+        "StealEffectMid": "Steal Dough Elixir",
+        "StealEffectBig": "Steal Dough Elixir",
+        "BundleIconExportName": "special_offer_item_sour_elixir_1"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "EventTokens",
+      "text_id": "TID_MEDAL_EVENT_HARD_CURRENCY",
+      "identifier_fields": {
+        "Name": "EventTokens",
+        "TID": "TID_MEDAL_EVENT_HARD_CURRENCY",
+        "AltTID": "TID_MEDAL_EVENT_HARD_CURRENCY",
+        "IconSWF": "sc/medal_event_supertroop.sc",
+        "IconExportName": "me_medal",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "me_medal",
+        "BundleIconExportName": "medal_event_offer_small"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "CommonOre",
+      "text_id": "TID_GEAR_RESOURCE_COMMON",
+      "identifier_fields": {
+        "Name": "CommonOre",
+        "TID": "TID_GEAR_RESOURCE_COMMON",
+        "InfoTID": "TID_GEAR_RESOURCE_GENERIC_INFO",
+        "AltTID": "TID_GEAR_RESOURCE_COMMON",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "herogear_resource_default",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "herogear_resource_default",
+        "BundleIconExportName": "special_offer_item_gear_resource1"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "RareOre",
+      "text_id": "TID_GEAR_RESOURCE_RARE",
+      "identifier_fields": {
+        "Name": "RareOre",
+        "TID": "TID_GEAR_RESOURCE_RARE",
+        "InfoTID": "TID_GEAR_RESOURCE_GENERIC_INFO",
+        "AltTID": "TID_GEAR_RESOURCE_RARE",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "herogear_resource_special1",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "herogear_resource_special1",
+        "BundleIconExportName": "special_offer_item_gear_resource2"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "EpicOre",
+      "text_id": "TID_GEAR_RESOURCE_EPIC",
+      "identifier_fields": {
+        "Name": "EpicOre",
+        "TID": "TID_GEAR_RESOURCE_EPIC",
+        "InfoTID": "TID_GEAR_RESOURCE_GENERIC_INFO",
+        "AltTID": "TID_GEAR_RESOURCE_EPIC",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "herogear_resource_special2",
+        "CollectEffect": "Collect Gold",
+        "ResourceIconExportName": "herogear_resource_special2",
+        "BundleIconExportName": "special_offer_item_gear_resource3"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "ClanEventResource",
+      "text_id": "TID_CLAN_PROGRESS_EVENT_RESOURCE",
+      "identifier_fields": {
+        "Name": "ClanEventResource",
+        "TID": "TID_CLAN_PROGRESS_EVENT_RESOURCE",
+        "AltTID": "TID_CLAN_PROGRESS_EVENT_RESOURCE",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_gold1",
+        "ResourceIconExportName": "icon_gold1"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "SparkyStone",
+      "text_id": "TID_PRESTIGE_RESOURCE",
+      "identifier_fields": {
+        "Name": "SparkyStone",
+        "TID": "TID_PRESTIGE_RESOURCE",
+        "AltTID": "TID_PRESTIGE_RESOURCE",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_sapphire",
+        "CollectEffect": "Collect Gold_2",
+        "ResourceIconExportName": "icon_sapphire"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "Stars",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Stars"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "CraftingResource3",
+      "text_id": "TID_CRAFTING_RESOURCE_3",
+      "identifier_fields": {
+        "Name": "CraftingResource3",
+        "TID": "TID_CRAFTING_RESOURCE_3",
+        "AltTID": "TID_CRAFTING_RESOURCE_3",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_dark_elixir1",
+        "ResourceIconExportName": "building_resources_dark_elixir"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "CraftingResource1",
+      "text_id": "TID_CRAFTING_RESOURCE_1",
+      "identifier_fields": {
+        "Name": "CraftingResource1",
+        "TID": "TID_CRAFTING_RESOURCE_1",
+        "AltTID": "TID_CRAFTING_RESOURCE_1",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_gold1",
+        "ResourceIconExportName": "building_resources_gold"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "CraftingResource4",
+      "text_id": "TID_CRAFTING_RESOURCE_4",
+      "identifier_fields": {
+        "Name": "CraftingResource4",
+        "TID": "TID_CRAFTING_RESOURCE_4",
+        "AltTID": "TID_CRAFTING_RESOURCE_4",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_capital_resource",
+        "ResourceIconExportName": "building_resources_capital_resource"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "CraftingResource2",
+      "text_id": "TID_CRAFTING_RESOURCE_2",
+      "identifier_fields": {
+        "Name": "CraftingResource2",
+        "TID": "TID_CRAFTING_RESOURCE_2",
+        "AltTID": "TID_CRAFTING_RESOURCE_2",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_elixir1",
+        "ResourceIconExportName": "building_resources_elixir"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "CraftingCurrency",
+      "text_id": "TID_CRAFTING_CURRENCY",
+      "identifier_fields": {
+        "Name": "CraftingCurrency",
+        "TID": "TID_CRAFTING_CURRENCY",
+        "AltTID": "TID_CRAFTING_CURRENCY",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "war_medal_icon",
+        "ResourceIconExportName": "war_medal_icon"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "RankedPrestige",
+      "text_id": "TID_RANKED_PRESTIGE_RESOURCE",
+      "identifier_fields": {
+        "Name": "RankedPrestige",
+        "TID": "TID_RANKED_PRESTIGE_RESOURCE",
+        "AltTID": "TID_RANKED_PRESTIGE_RESOURCE",
+        "IconSWF": "sc/ui.sc",
+        "IconExportName": "icon_currency_prestige_trophy",
+        "CollectEffect": "Collect Gold_2",
+        "ResourceIconExportName": "icon_currency_prestige_trophy"
+      }
+    }
+  ]
+}

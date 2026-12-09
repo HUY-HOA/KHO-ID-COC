@@ -1,0 +1,3941 @@
+{
+  "category": "buildings",
+  "table": "logic/capital_buildings",
+  "source_file": "logic/capital_buildings.csv",
+  "record_count": 259,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Capital Hall",
+      "text_id": "TID_CAPBUILD_CAPHQ",
+      "identifier_fields": {
+        "Name": "Capital Hall",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_CAPHQ",
+        "InfoTID": "TID_CAPBUILD_CAPHQ_INFO",
+        "BuildingClass": "Town Hall",
+        "ExportName": "d0_HQ_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_6x6_th",
+        "DestroyEffect": "Town Hall Destroyed",
+        "AttackEffect": "Artillery Attack",
+        "HitEffect": "Ancient Hit",
+        "Projectile": "Capital Hall Ammo1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "Capital_Hall_Broken",
+        "BuildingW": "5",
+        "BuildingH": "5",
+        "ExportNameBase": "capitalhall_base",
+        "PickUpEffect": "Town Hall Pickup",
+        "PlacingEffect": "Town Hall Placing",
+        "ExportNameBeamEnd": "beam_down",
+        "HitEffect2": "Artillery Hit",
+        "PreAttackEffect": "Artillery PreAttack",
+        "ActivatedCombatAddBuildingClass": "Defense"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "d0_HQ_lvl02",
+        "Projectile": "Capital Hall Ammo1"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "d0_HQ_lvl03",
+        "Projectile": "Capital Hall Ammo1"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "d0_HQ_lvl04",
+        "Projectile": "Capital Hall Ammo1"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "d0_HQ_lvl05",
+        "Projectile": "Capital Hall Ammo1"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl06",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "6",
+        "ExportName": "d0_HQ_lvl06",
+        "Projectile": "Capital Hall Ammo2"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl07",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "7",
+        "ExportName": "d0_HQ_lvl07",
+        "Projectile": "Capital Hall Ammo3"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl08",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "8",
+        "ExportName": "d0_HQ_lvl08",
+        "Projectile": "Capital Hall Ammo3"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl09",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "9",
+        "ExportName": "d0_HQ_lvl09",
+        "Projectile": "Capital Hall Ammo3"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "d0_HQ_lvl10",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "10",
+        "ExportName": "d0_HQ_lvl10",
+        "Projectile": "Capital Hall Ammo3"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "District Hall",
+      "text_id": "TID_CAPBUILD_DISHQ",
+      "identifier_fields": {
+        "Name": "District Hall",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_DISHQ",
+        "InfoTID": "TID_CAPBUILD_DISHQ_INFO",
+        "BuildingClass": "Town Hall",
+        "ExportName": "d1_HQ_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_4x4_th",
+        "DestroyEffect": "Town Hall Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "District_Hall_Broken",
+        "BuildingW": "3",
+        "BuildingH": "3",
+        "ExportNameBase": "districthall_base",
+        "PickUpEffect": "Town Hall Pickup",
+        "PlacingEffect": "Town Hall Placing"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "d1_HQ_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "d1_HQ_lvl02"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "d1_HQ_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "d1_HQ_lvl03"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "d1_HQ_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "d1_HQ_lvl04"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "d1_HQ_lvl06",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "d1_HQ_lvl06"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "Wall",
+      "text_id": "TID_BUILDING_WALL",
+      "identifier_fields": {
+        "Name": "Wall",
+        "BuildingLevel": "1",
+        "TID": "TID_BUILDING_WALL",
+        "InfoTID": "TID_CAPBUILD_WALL_INFO",
+        "BuildingClass": "Wall",
+        "ExportName": "cc_defense_wall_big_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "cc_defense_wall_big_lvl0",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "dummy_particle",
+        "DestroyEffect": "wall_lvl1_destroyed",
+        "ExportNameDamaged": "wall_destructed_lvl1",
+        "PickUpEffect": "Weak Wall Pickup",
+        "PlacingEffect": "Weak Wall Placing"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "cc_defense_wall_big_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "cc_defense_wall_big_lvl2",
+        "DestroyEffect": "wall_lvl1_destroyed",
+        "ExportNameDamaged": "wall_destructed_lvl1"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "cc_defense_wall_big_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "cc_defense_wall_big_lvl3",
+        "DestroyEffect": "wall_lvl2_destroyed",
+        "ExportNameDamaged": "wall_destructed_lvl2"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "cc_defense_wall_big_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "cc_defense_wall_big_lvl4",
+        "DestroyEffect": "wall_lvl4_destroyed",
+        "ExportNameDamaged": "wall_destructed_lvl5"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "cc_defense_wall_big_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "cc_defense_wall_big_lvl5",
+        "DestroyEffect": "wall_lvl4_destroyed",
+        "ExportNameDamaged": "wall_destructed_lvl5"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "Player House",
+      "text_id": "TID_PLAYER_HOUSE",
+      "identifier_fields": {
+        "Name": "Player House",
+        "BuildingLevel": "1",
+        "TID": "TID_PLAYER_HOUSE",
+        "InfoTID": "TID_PLAYER_HOUSE_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "playerhouse_dummy",
+        "PartsLayout": "CcPlayerHouse",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_player_house",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "playerhouse_base",
+        "PickUpEffect": "Capital House Pick Up",
+        "PlacingEffect": "Generic Placing",
+        "UnoccupiedPartsLayout": "CcPlayerHouseUnoccupied"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "Army Camp",
+      "text_id": "TID_BUILDING_HOUSING",
+      "identifier_fields": {
+        "Name": "Army Camp",
+        "BuildingLevel": "1",
+        "TID": "TID_BUILDING_HOUSING",
+        "InfoTID": "TID_CAPBUILD_ARMY_FIELD_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "armyfield_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_army_field",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_4x4",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "gen_destructed_state4",
+        "BuildingW": "3",
+        "BuildingH": "3",
+        "ExportNameBase": "cc_fireplace_lvl1_base",
+        "PickUpEffect": "Troop Housing Pickup",
+        "PlacingEffect": "Troop Housing Placing"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "armyfield_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "armyfield_lvl02"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "armyfield_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "armyfield_lvl03"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "armyfield_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "armyfield_lvl04"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "armyfield_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "armyfield_lvl05"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "Spell Storage",
+      "text_id": "TID_CAPBUILD_SPELL_STORAGE",
+      "identifier_fields": {
+        "Name": "Spell Storage",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPELL_STORAGE",
+        "InfoTID": "TID_CAPBUILD_SPELL_STORAGE_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "spell_housing_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spell_storage",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "basic_cannon_lvl1_base",
+        "PickUpEffect": "Elixir Storage Pickup",
+        "PlacingEffect": "Elixir Storage Placing"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "spell_housing_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "spell_housing_lvl2"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "spell_housing_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "spell_housing_lvl3"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "spell_housing_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "spell_housing_lvl4"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "spell_housing_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "spell_housing_lvl5"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "Super Barbarian Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_BARBARIAN",
+      "identifier_fields": {
+        "Name": "Super Barbarian Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_BARBARIAN",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_BARBARIAN_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_super_barbarian_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_barbarian_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_super_barbarian_lvl2"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_barbarian_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_super_barbarian_lvl3"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_barbarian_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_super_barbarian_lvl4"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_barbarian_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_super_barbarian_lvl5"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "Sneaky Archer Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_ARCHER",
+      "identifier_fields": {
+        "Name": "Sneaky Archer Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_ARCHER",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_ARCHER_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_sneaky_archer_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "troop_barrack_sneaky_archer_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_sneaky_archer_lvl2"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "troop_barrack_sneaky_archer_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_sneaky_archer_lvl3"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "troop_barrack_sneaky_archer_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_sneaky_archer_lvl4"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "troop_barrack_sneaky_archer_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_sneaky_archer_lvl5"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "Super Giant Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_GIANT",
+      "identifier_fields": {
+        "Name": "Super Giant Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_GIANT",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_GIANT_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_giant_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "troop_barrack_giant_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_giant_lvl2"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "troop_barrack_giant_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_giant_lvl3"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "troop_barrack_giant_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_giant_lvl4"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "troop_barrack_giant_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_giant_lvl5"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "Battle Ram Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_BATTLERAM",
+      "identifier_fields": {
+        "Name": "Battle Ram Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_BATTLERAM",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_BATTLERAM_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_battle_ram_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "troop_barrack_battle_ram_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_battle_ram_lvl2"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "troop_barrack_battle_ram_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_battle_ram_lvl3"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "troop_barrack_battle_ram_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_battle_ram_lvl4"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": "troop_barrack_battle_ram_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_battle_ram_lvl5"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": "Minion Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_MINION",
+      "identifier_fields": {
+        "Name": "Minion Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_MINION",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_MINION_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_minion_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": "troop_barrack_minion_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_minion_lvl2"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "troop_barrack_minion_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_minion_lvl3"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": "troop_barrack_minion_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_minion_lvl4"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": "troop_barrack_minion_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_minion_lvl5"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": "Super Wizard Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_WIZARD",
+      "identifier_fields": {
+        "Name": "Super Wizard Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_WIZARD",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_WIZARD_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_super_wizard_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_wizard_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_super_wizard_lvl2"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_wizard_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_super_wizard_lvl3"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_wizard_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_super_wizard_lvl4"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_wizard_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_super_wizard_lvl5"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "Rocket Balloon Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_BALLOON",
+      "identifier_fields": {
+        "Name": "Rocket Balloon Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_BALLOON",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_BALLOON_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_hasty_balloon_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": "troop_barrack_hasty_balloon_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_hasty_balloon_lvl2"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": "troop_barrack_hasty_balloon_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_hasty_balloon_lvl3"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": "troop_barrack_hasty_balloon_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_hasty_balloon_lvl4"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": "troop_barrack_hasty_balloon_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_hasty_balloon_lvl5"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": "Skeleton Barrel Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_SKELETON_BARREL",
+      "identifier_fields": {
+        "Name": "Skeleton Barrel Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_SKELETON_BARREL",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_SKELETON_BARREL_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_skeleton_balloon_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": "troop_barrack_skeleton_balloon_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_skeleton_balloon_lvl2"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": "troop_barrack_skeleton_balloon_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_skeleton_balloon_lvl3"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": "troop_barrack_skeleton_balloon_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_skeleton_balloon_lvl4"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": "troop_barrack_skeleton_balloon_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_skeleton_balloon_lvl5"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": "Flying Fortress Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_MEGAAIR",
+      "identifier_fields": {
+        "Name": "Flying Fortress Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_MEGAAIR",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_MEGAAIR_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_airship_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_flying_fortress",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_4x4",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "airship_destroyed_tiles",
+        "BuildingW": "3",
+        "BuildingH": "3",
+        "ExportNameBase": "cc_flying_fort_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": "troop_barrack_airship_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_airship_lvl2"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": "troop_barrack_airship_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_airship_lvl3"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": "troop_barrack_airship_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_airship_lvl4"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": "troop_barrack_airship_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_airship_lvl5"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": "Raid Cart Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_CANNONCART",
+      "identifier_fields": {
+        "Name": "Raid Cart Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_CANNONCART",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_CANNONCART_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_cannon_cart_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": "troop_barrack_cannon_cart_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_cannon_cart_lvl2"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": "troop_barrack_cannon_cart_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_cannon_cart_lvl3"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": "troop_barrack_cannon_cart_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_cannon_cart_lvl4"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": "troop_barrack_cannon_cart_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_cannon_cart_lvl5"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": "Super PEKKA Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_MEGAPEKKA",
+      "identifier_fields": {
+        "Name": "Super PEKKA Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_MEGAPEKKA",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_MEGAPEKKA_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_super_pekka_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_pekka_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_super_pekka_lvl2"
+      }
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_pekka_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_super_pekka_lvl3"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_pekka_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_super_pekka_lvl4"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_pekka_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_super_pekka_lvl5"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": "Hog Rider Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_HOG_RIDER",
+      "identifier_fields": {
+        "Name": "Hog Rider Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_HOG_RIDER",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_HOG_RIDER_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_hog_glider_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": "troop_barrack_hog_glider_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_hog_glider_lvl2"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": "troop_barrack_hog_glider_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_hog_glider_lvl3"
+      }
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": "troop_barrack_hog_glider_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_hog_glider_lvl4"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": "troop_barrack_hog_glider_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_hog_glider_lvl5"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": "Super Dragon Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_SUPER_DRAGON",
+      "identifier_fields": {
+        "Name": "Super Dragon Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_SUPER_DRAGON",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_SUPER_DRAGON_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_super_dragon_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_dragon_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_super_dragon_lvl2"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_dragon_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_super_dragon_lvl3"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_dragon_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_super_dragon_lvl4"
+      }
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": "troop_barrack_super_dragon_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_super_dragon_lvl5"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": "Mountain Golem Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_MEGAGROUND",
+      "identifier_fields": {
+        "Name": "Mountain Golem Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_MEGAGROUND",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_MEGAGROUND_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_golem_quarry_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_golem_quarry",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_5x5",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "quarry_destroyed_tiles",
+        "BuildingW": "4",
+        "BuildingH": "4",
+        "ExportNameBase": "golem_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": "troop_barrack_golem_quarry_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_golem_quarry_lvl2"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": "troop_barrack_golem_quarry_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_golem_quarry_lvl3"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": "troop_barrack_golem_quarry_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_golem_quarry_lvl4"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": "troop_barrack_golem_quarry_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "troop_barrack_golem_quarry_lvl5"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": "Heal Spell Factory",
+      "text_id": "TID_CAPBUILD_SPELLLAB_HEAL",
+      "identifier_fields": {
+        "Name": "Heal Spell Factory",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPELLLAB_HEAL",
+        "InfoTID": "TID_CAPBUILD_SPELLLAB_HEAL_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "spellfactory_heal_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spell_factory",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Spell Factory Pickup",
+        "PlacingEffect": "Spell Factory Place"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": "spellfactory_heal_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "spellfactory_heal_lvl02"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": "spellfactory_heal_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "spellfactory_heal_lvl03"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": "spellfactory_heal_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "spellfactory_heal_lvl04"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": "spellfactory_heal_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "spellfactory_heal_lvl05"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": "Jump Spell Factory",
+      "text_id": "TID_CAPBUILD_SPELLLAB_JUMP",
+      "identifier_fields": {
+        "Name": "Jump Spell Factory",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPELLLAB_JUMP",
+        "InfoTID": "TID_CAPBUILD_SPELLLAB_JUMP_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "spellfactory_jump_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spell_factory",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Spell Factory Pickup",
+        "PlacingEffect": "Spell Factory Place"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": "spellfactory_jump_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "spellfactory_jump_lvl02"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": "spellfactory_jump_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "spellfactory_jump_lvl03"
+      }
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": "spellfactory_jump_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "spellfactory_jump_lvl04"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": "spellfactory_jump_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "spellfactory_jump_lvl05"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": "Lightning Spell Factory",
+      "text_id": "TID_CAPBUILD_SPELLLAB_LIGHTNING",
+      "identifier_fields": {
+        "Name": "Lightning Spell Factory",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPELLLAB_LIGHTNING",
+        "InfoTID": "TID_CAPBUILD_SPELLLAB_LIGHTNING_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "spellfactory_lightning_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spell_factory",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Spell Factory Pickup",
+        "PlacingEffect": "Spell Factory Place"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": "spellfactory_lightning_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "spellfactory_lightning_lvl02"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": "spellfactory_lightning_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "spellfactory_lightning_lvl03"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": "spellfactory_lightning_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "spellfactory_lightning_lvl04"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": "spellfactory_lightning_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "spellfactory_lightning_lvl05"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": "Rage Spell Factory",
+      "text_id": "TID_CAPBUILD_SPELLLAB_RAGE",
+      "identifier_fields": {
+        "Name": "Rage Spell Factory",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPELLLAB_RAGE",
+        "InfoTID": "TID_CAPBUILD_SPELLLAB_RAGE_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "spellfactory_rage_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spell_factory",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Spell Factory Pickup",
+        "PlacingEffect": "Spell Factory Place"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": "spellfactory_rage_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "spellfactory_rage_lvl02"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": "spellfactory_rage_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "spellfactory_rage_lvl03"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": "spellfactory_rage_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "spellfactory_rage_lvl04"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": "spellfactory_rage_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "spellfactory_rage_lvl05"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": "Frost Spell Factory",
+      "text_id": "TID_CAPBUILD_SPELLLAB_FREEZE",
+      "identifier_fields": {
+        "Name": "Frost Spell Factory",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPELLLAB_FREEZE",
+        "InfoTID": "TID_CAPBUILD_SPELLLAB_FREEZE_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "spellfactory_frost_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spell_factory",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Spell Factory Pickup",
+        "PlacingEffect": "Spell Factory Place"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": "spellfactory_frost_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "spellfactory_frost_lvl02"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": "spellfactory_frost_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "spellfactory_frost_lvl03"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": "spellfactory_frost_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "spellfactory_frost_lvl04"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": "spellfactory_frost_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "spellfactory_frost_lvl05"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": "Cannon",
+      "text_id": "TID_CAPBUILD_CANNON",
+      "identifier_fields": {
+        "Name": "Cannon",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_CANNON",
+        "InfoTID": "TID_CAPBUILD_CANNON_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_cannon_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_cannon",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Cannon Attack",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Cannonball",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_small_base",
+        "PickUpEffect": "Basic Turret Pickup",
+        "PlacingEffect": "Basic Turret Placing"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": "capital_cannon_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_cannon_lvl2",
+        "AttackEffect": "Cannon Attack",
+        "Projectile": "Cannonball2",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_small_base"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": "capital_cannon_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_cannon_lvl3",
+        "AttackEffect": "Cannon Attack",
+        "Projectile": "Cannonball2",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_small_base"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": "capital_cannon_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_cannon_lvl4",
+        "AttackEffect": "Cannon Attack",
+        "Projectile": "Cannonball4",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_small_base"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": "capital_cannon_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_cannon_lvl5",
+        "AttackEffect": "Cannon Attack Large",
+        "Projectile": "Cannonball4",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": "Spear Thrower",
+      "text_id": "TID_CAPBUILD_SPEAR_THROWER",
+      "identifier_fields": {
+        "Name": "Spear Thrower",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPEAR_THROWER",
+        "InfoTID": "TID_CAPBUILD_SPEAR_THROWER_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "ballista_tower_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spear_thrower",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Capital Spear Thrower Attack",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Spear_01",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_rapid_big_base",
+        "PickUpEffect": "Tower Turret Pickup",
+        "PlacingEffect": "Tower Turret Placing"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": "ballista_tower_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "ballista_tower_lvl2",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Spear_01",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "ExportNameBase": "cc_rapid_big_base"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": "ballista_tower_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "ballista_tower_lvl3",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Spear_01",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_rapid_big_base"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": "ballista_tower_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "ballista_tower_lvl4",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Spear_01",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_rapid_big_base"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": "ballista_tower_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "ballista_tower_lvl5",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Spear_01",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_rapid_big_base"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": "Air Defense",
+      "text_id": "TID_CAPBUILD_AIR_DEFENSE",
+      "identifier_fields": {
+        "Name": "Air Defense",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_AIR_DEFENSE",
+        "InfoTID": "TID_CAPBUILD_AIR_DEFENSE_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_firecrackers_01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_air_defense",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Air Defence Mini Attack",
+        "HitEffect": "Capital Air Defence hit1",
+        "Projectile": "Fireworks1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_air_defense_small_base",
+        "PickUpEffect": "Air Defence Pickup",
+        "PlacingEffect": "Air Defence Placing"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": "capital_firecrackers_02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_firecrackers_02",
+        "AttackEffect": "Air Defence Mini Attack",
+        "HitEffect": "Capital Air Defence hit1",
+        "Projectile": "Fireworks2",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "ExportNameBase": "cc_air_defense_small_base"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": "capital_firecrackers_03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_firecrackers_03",
+        "AttackEffect": "Air Defence Mini Attack",
+        "HitEffect": "Capital Air Defence hit2",
+        "Projectile": "Fireworks3",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_air_defense_big_base"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": "capital_firecrackers_04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_firecrackers_04",
+        "AttackEffect": "Air Defence Mini Attack",
+        "HitEffect": "Capital Air Defence hit2",
+        "Projectile": "Fireworks4",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_air_defense_big_base"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": "capital_firecrackers_05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_firecrackers_05",
+        "AttackEffect": "Air Defence Mini Attack",
+        "HitEffect": "Capital Air Defence hit3",
+        "Projectile": "Fireworks5",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_air_defense_big_base"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": "Multi Cannon",
+      "text_id": "TID_CAPBUILD_MULTICANNON",
+      "identifier_fields": {
+        "Name": "Multi Cannon",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_MULTICANNON",
+        "InfoTID": "TID_CAPBUILD_MULTICANNON_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_multicannon_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_multi_cannon",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Multi Cannon Attack Small",
+        "HitEffect": "Generic Hit",
+        "Projectile": "MultiCannonball1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_big_base",
+        "PickUpEffect": "Double Cannon Pickup",
+        "PlacingEffect": "Double Cannon Placing"
+      }
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": "capital_multicannon_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_multicannon_lvl2",
+        "AttackEffect": "Multi Cannon Attack Small",
+        "Projectile": "MultiCannonball1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": "capital_multicannon_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_multicannon_lvl3",
+        "AttackEffect": "Multi Cannon Attack Small",
+        "Projectile": "MultiCannonball1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": "capital_multicannon_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_multicannon_lvl4",
+        "AttackEffect": "Multi Cannon Attack Small",
+        "Projectile": "MultiCannonball1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": "capital_multicannon_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_multicannon_lvl5",
+        "AttackEffect": "Multi Cannon Attack Small",
+        "Projectile": "MultiCannonball1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": "Bomb Tower",
+      "text_id": "TID_CAPBUILD_BOMBTOWER",
+      "identifier_fields": {
+        "Name": "Bomb Tower",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BOMBTOWER",
+        "InfoTID": "TID_CAPBUILD_BOMBTOWER_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_bombtower_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_bomb_tower",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "DestroyDamageEffect": "Bomb Tower Destroyed1",
+        "AttackEffect": "Bomb Tower Throw Start",
+        "HitEffect": "Bomb Tower Hit",
+        "Projectile": "Bomb Tower Ammo1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_bombtower_big_base",
+        "PickUpEffect": "Mortar Pickup",
+        "PlacingEffect": "Mortar Placing",
+        "DefenderCharacter": "Capital Bomber",
+        "DieDamageEffect": "Bomb Tower Explode"
+      }
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": "capital_bombtower_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_bombtower_lvl2",
+        "DestroyDamageEffect": "Bomb Tower Destroyed1",
+        "HitEffect": "Bomb Tower Hit",
+        "Projectile": "Bomb Tower Ammo1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_bombtower_big_base",
+        "DefenderCharacter": "Capital Bomber"
+      }
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": "capital_bombtower_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_bombtower_lvl3",
+        "DestroyDamageEffect": "Bomb Tower Destroyed2",
+        "HitEffect": "Bomb Tower Hit2",
+        "Projectile": "Bomb Tower Ammo1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_bombtower_big_base",
+        "DefenderCharacter": "Capital Bomber"
+      }
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": "capital_bombtower_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_bombtower_lvl4",
+        "DestroyDamageEffect": "Bomb Tower Destroyed3",
+        "HitEffect": "Bomb Tower Hit2",
+        "Projectile": "Bomb Tower Ammo2",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_bombtower_big_base",
+        "DefenderCharacter": "Capital Bomber"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": "capital_bombtower_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_bombtower_lvl5",
+        "DestroyDamageEffect": "Bomb Tower Destroyed3",
+        "HitEffect": "Bomb Tower Hit3",
+        "Projectile": "Bomb Tower Ammo2",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_bombtower_big_base",
+        "DefenderCharacter": "Capital Bomber"
+      }
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": "Multi Mortar",
+      "text_id": "TID_CAPBUILD_MULTIMORTAR",
+      "identifier_fields": {
+        "Name": "Multi Mortar",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_MULTIMORTAR",
+        "InfoTID": "TID_CAPBUILD_MULTIMORTAR_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_multimortar_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_multi_mortar",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Multi Mortar Attack",
+        "HitEffect": "Multi Mortar Hit",
+        "Projectile": "CapitalMortar Ammo1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_mortar_small_base",
+        "PickUpEffect": "Multi Mortar Pickup",
+        "PlacingEffect": "Multi Mortar Placing"
+      }
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": "capital_multimortar_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_multimortar_lvl2",
+        "AttackEffect": "Multi Mortar Attack",
+        "HitEffect": "Multi Mortar Hit",
+        "Projectile": "CapitalMortar Ammo2",
+        "ExportNameBase": "cc_mortar_small_base"
+      }
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": "capital_multimortar_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_multimortar_lvl3",
+        "AttackEffect": "Multi Mortar Attack",
+        "HitEffect": "Multi Mortar Hit",
+        "Projectile": "CapitalMortar Ammo3",
+        "ExportNameBase": "cc_mortar_big_base"
+      }
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": "capital_multimortar_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_multimortar_lvl4",
+        "AttackEffect": "Multi Mortar Attack",
+        "HitEffect": "Multi Mortar Hit",
+        "Projectile": "CapitalMortar Ammo4",
+        "ExportNameBase": "cc_mortar_big_base"
+      }
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": "capital_multimortar_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_multimortar_lvl5",
+        "AttackEffect": "Multi Mortar Attack",
+        "HitEffect": "Multi Mortar Hit",
+        "Projectile": "CapitalMortar Ammo4",
+        "ExportNameBase": "cc_mortar_big_base"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": "Super Wizard Tower",
+      "text_id": "TID_CAPBUILD_SUPERWIZARDTOWER",
+      "identifier_fields": {
+        "Name": "Super Wizard Tower",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SUPERWIZARDTOWER",
+        "InfoTID": "TID_CAPBUILD_SUPERWIZARDTOWER_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_wizard_tower_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_wizard_tower",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Super Wizard Tower Attack",
+        "AttackEffectAlt": "Super Wizard Attack Chain",
+        "HitEffect": "Super Wizard Hit",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_big_base",
+        "PickUpEffect": "Wizard Tower Pickup",
+        "PlacingEffect": "Wizard Tower Placing",
+        "DefenderCharacter": "Capital Super Wizard"
+      }
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": "capital_wizard_tower_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_wizard_tower_lvl2",
+        "AttackEffect": "Super Wizard Tower Attack",
+        "ExportNameBase": "cc_cannon_big_base",
+        "DefenderCharacter": "Capital Super Wizard"
+      }
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": "capital_wizard_tower_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_wizard_tower_lvl3",
+        "AttackEffect": "Super Wizard Tower Attack",
+        "ExportNameBase": "cc_cannon_big_base",
+        "DefenderCharacter": "Capital Super Wizard"
+      }
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": "capital_wizard_tower_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_wizard_tower_lvl4",
+        "AttackEffect": "Super Wizard Tower Attack",
+        "ExportNameBase": "cc_cannon_big_base",
+        "DefenderCharacter": "Capital Super Wizard"
+      }
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": "capital_wizard_tower_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_wizard_tower_lvl5",
+        "AttackEffect": "Super Wizard Tower Attack",
+        "ExportNameBase": "cc_cannon_big_base",
+        "DefenderCharacter": "Capital Super Wizard"
+      }
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": "Air Bombs",
+      "text_id": "TID_CAPBUILD_AIRBOMBS",
+      "identifier_fields": {
+        "Name": "Air Bombs",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_AIRBOMBS",
+        "InfoTID": "TID_CAPBUILD_AIRBOMBS_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "cc_airDefence_factory_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_air_bombs",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Air Defence Barrel Attack",
+        "HitEffect": "Capital Air Bomb Hit",
+        "Projectile": "Air Bomb Projectile1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_big_base",
+        "PickUpEffect": "Air Defence Pickup",
+        "PlacingEffect": "Air Defence Placing"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": "cc_airDefence_factory_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "cc_airDefence_factory_lvl2",
+        "AttackEffect": "Air Defence Barrel Attack",
+        "HitEffect": "Capital Air Bomb Hit",
+        "Projectile": "Air Bomb Projectile1",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": "cc_airDefence_factory_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "cc_airDefence_factory_lvl3",
+        "AttackEffect": "Air Defence Barrel Attack",
+        "HitEffect": "Capital Air Bomb Hit",
+        "Projectile": "Air Bomb Projectile2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": "cc_airDefence_factory_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "cc_airDefence_factory_lvl4",
+        "AttackEffect": "Air Defence Barrel Attack",
+        "HitEffect": "Capital Air Bomb Hit",
+        "Projectile": "Air Bomb Projectile2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": "cc_airDefence_factory_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "cc_airDefence_factory_lvl5",
+        "AttackEffect": "Air Defence Barrel Attack",
+        "HitEffect": "Capital Air Bomb Hit",
+        "Projectile": "Air Bomb Projectile3",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": "Rapid Rockets",
+      "text_id": "TID_CAPBUILD_RAPID_ROCKETS",
+      "identifier_fields": {
+        "Name": "Rapid Rockets",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_RAPID_ROCKETS",
+        "InfoTID": "TID_CAPBUILD_RAPID_ROCKETS_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_airdefense_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_rapid_rockets",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Air Defence Mini Attack",
+        "HitEffect": "Rapid Rocket Hit",
+        "Projectile": "RapidRocketProjectile",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_small_base",
+        "PickUpEffect": "Air Defence Pickup",
+        "PlacingEffect": "Air Defence Placing"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": "capital_airdefense_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_airdefense_lvl2",
+        "HitEffect": "Rapid Rocket Hit",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_small_base"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": "capital_airdefense_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_airdefense_lvl3",
+        "HitEffect": "Rapid Rocket Hit",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": "capital_airdefense_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_airdefense_lvl4",
+        "HitEffect": "Rapid Rocket Hit",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 173,
+      "primary_id": null,
+      "internal_name": "capital_airdefense_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_airdefense_lvl5",
+        "HitEffect": "Rapid Rocket Hit",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 174,
+      "primary_id": null,
+      "internal_name": "Crusher",
+      "text_id": "TID_CAPBUILD_CRUSHER",
+      "identifier_fields": {
+        "Name": "Crusher",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_CRUSHER",
+        "InfoTID": "TID_CAPBUILD_CRUSHER_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_crusher_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_crusher",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "CrusherAttack",
+        "HitEffect": "Generic Hit",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_small_base",
+        "PickUpEffect": "Basic Turret Pickup",
+        "PlacingEffect": "Basic Turret Placing"
+      }
+    },
+    {
+      "row_index": 175,
+      "primary_id": null,
+      "internal_name": "capital_crusher_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_crusher_lvl2",
+        "AttackEffect": "CrusherAttack",
+        "HitEffect": "Generic Hit",
+        "ExportNameBase": "cc_cannon_small_base"
+      }
+    },
+    {
+      "row_index": 176,
+      "primary_id": null,
+      "internal_name": "capital_crusher_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_crusher_lvl3",
+        "AttackEffect": "CrusherAttack",
+        "HitEffect": "Generic Hit",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 177,
+      "primary_id": null,
+      "internal_name": "capital_crusher_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_crusher_lvl4",
+        "AttackEffect": "CrusherAttack",
+        "HitEffect": "Generic Hit",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 178,
+      "primary_id": null,
+      "internal_name": "capital_crusher_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_crusher_lvl5",
+        "AttackEffect": "CrusherAttack",
+        "HitEffect": "Generic Hit",
+        "ExportNameBase": "cc_cannon_big_base"
+      }
+    },
+    {
+      "row_index": 179,
+      "primary_id": null,
+      "internal_name": "Mega Tesla",
+      "text_id": "TID_CAPBUILD_MEGATESLA",
+      "identifier_fields": {
+        "Name": "Mega Tesla",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_MEGATESLA",
+        "InfoTID": "TID_CAPBUILD_MEGATESLA_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "cc_mega_tesla_lvl1_setup",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_mega_tesla",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "CapitalMegaTesla Attack_1",
+        "AttackEffectAlt": "CapitalMegaTesla Attack_1_chain",
+        "HitEffect": "Mega Tesla Hit",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "PickUpEffect": "Tesla Pickup",
+        "PlacingEffect": "Tesla Placing",
+        "ExportNameTriggered": "cc_mega_tesla_lvl1",
+        "AppearEffect": "Megatesla Appear"
+      }
+    },
+    {
+      "row_index": 180,
+      "primary_id": null,
+      "internal_name": "cc_mega_tesla_lvl2_setup",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "cc_mega_tesla_lvl2_setup",
+        "AttackEffect": "CapitalMegaTesla Attack_2",
+        "ExportNameTriggered": "cc_mega_tesla_lvl2"
+      }
+    },
+    {
+      "row_index": 181,
+      "primary_id": null,
+      "internal_name": "cc_mega_tesla_lvl3_setup",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "cc_mega_tesla_lvl3_setup",
+        "AttackEffect": "CapitalMegaTesla Attack_2",
+        "ExportNameTriggered": "cc_mega_tesla_lvl3"
+      }
+    },
+    {
+      "row_index": 182,
+      "primary_id": null,
+      "internal_name": "cc_mega_tesla_lvl4_setup",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "cc_mega_tesla_lvl4_setup",
+        "AttackEffect": "CapitalMegaTesla Attack_3",
+        "ExportNameTriggered": "cc_mega_tesla_lvl4"
+      }
+    },
+    {
+      "row_index": 183,
+      "primary_id": null,
+      "internal_name": "cc_mega_tesla_lvl5_setup",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "cc_mega_tesla_lvl5_setup",
+        "AttackEffect": "CapitalMegaTesla Attack_3",
+        "ExportNameTriggered": "cc_mega_tesla_lvl5"
+      }
+    },
+    {
+      "row_index": 184,
+      "primary_id": null,
+      "internal_name": "Giant Cannon",
+      "text_id": "TID_BUILDING_GIANT_CANNON",
+      "identifier_fields": {
+        "Name": "Giant Cannon",
+        "BuildingLevel": "1",
+        "TID": "TID_BUILDING_GIANT_CANNON",
+        "InfoTID": "TID_GIANT_CANNON_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_giant_cannon_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_giant_cannon",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Giant Cannon Attack",
+        "HitEffect": "Generic Hit",
+        "Projectile": "Giant Cannon Projectile",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_rocket_big_base",
+        "PickUpEffect": "Basic Turret Pickup",
+        "PlacingEffect": "Basic Turret Placing",
+        "PenetratingProjectile": "TRUE"
+      }
+    },
+    {
+      "row_index": 185,
+      "primary_id": null,
+      "internal_name": "capital_giant_cannon_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_giant_cannon_lvl2",
+        "AttackEffect": "Giant Cannon Attack",
+        "Projectile": "Giant Cannon Projectile",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "ExportNameBase": "cc_rocket_big_base"
+      }
+    },
+    {
+      "row_index": 186,
+      "primary_id": null,
+      "internal_name": "capital_giant_cannon_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_giant_cannon_lvl3",
+        "AttackEffect": "Giant Cannon Attack",
+        "Projectile": "Giant Cannon Projectile",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "ExportNameBase": "cc_rocket_big_base"
+      }
+    },
+    {
+      "row_index": 187,
+      "primary_id": null,
+      "internal_name": "capital_giant_cannon_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_giant_cannon_lvl4",
+        "AttackEffect": "Giant Cannon Attack",
+        "Projectile": "Giant Cannon Projectile",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles3",
+        "ExportNameBase": "cc_rocket_big_base"
+      }
+    },
+    {
+      "row_index": 188,
+      "primary_id": null,
+      "internal_name": "capital_giant_cannon_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_giant_cannon_lvl5",
+        "AttackEffect": "Giant Cannon Attack",
+        "Projectile": "Giant Cannon Projectile",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles3",
+        "ExportNameBase": "cc_rocket_big_base"
+      }
+    },
+    {
+      "row_index": 189,
+      "primary_id": null,
+      "internal_name": "Rocket Artillery",
+      "text_id": "TID_CAPBUILD_ROCKET",
+      "identifier_fields": {
+        "Name": "Rocket Artillery",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_ROCKET",
+        "InfoTID": "TID_CAPBUILD_ROCKET_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_mortar_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_rocket_artillery",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Rocket Attack",
+        "HitEffect": "Super_Bomb",
+        "Projectile": "Rocket Artillery Ammo1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_rocket_big_base",
+        "PickUpEffect": "Scattershot Pickup",
+        "PlacingEffect": "Scattershot Placing"
+      }
+    },
+    {
+      "row_index": 190,
+      "primary_id": null,
+      "internal_name": "capital_mortar_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_mortar_lvl2",
+        "AttackEffect": "Rocket Attack",
+        "HitEffect": "Super_Bomb",
+        "Projectile": "Rocket Artillery Ammo1",
+        "ExportNameBase": "cc_rocket_big_base"
+      }
+    },
+    {
+      "row_index": 191,
+      "primary_id": null,
+      "internal_name": "capital_mortar_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_mortar_lvl3",
+        "AttackEffect": "Rocket Attack",
+        "HitEffect": "Super_Bomb",
+        "Projectile": "Rocket Artillery Ammo2",
+        "ExportNameBase": "cc_rocket_big_base"
+      }
+    },
+    {
+      "row_index": 192,
+      "primary_id": null,
+      "internal_name": "capital_mortar_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_mortar_lvl4",
+        "AttackEffect": "Rocket Attack",
+        "HitEffect": "Super_Bomb",
+        "Projectile": "Rocket Artillery Ammo2",
+        "ExportNameBase": "cc_rocket_big_base"
+      }
+    },
+    {
+      "row_index": 193,
+      "primary_id": null,
+      "internal_name": "capital_mortar_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_mortar_lvl5",
+        "AttackEffect": "Rocket Attack",
+        "HitEffect": "Super_Bomb",
+        "Projectile": "Rocket Artillery Ammo5",
+        "ExportNameBase": "cc_rocket_big_base"
+      }
+    },
+    {
+      "row_index": 194,
+      "primary_id": null,
+      "internal_name": "Inferno Tower",
+      "text_id": "TID_CAPBUILD_INFERNO",
+      "identifier_fields": {
+        "Name": "Inferno Tower",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_INFERNO",
+        "InfoTID": "TID_CAPBUILD_INFERNO_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_inferno_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_inferno_tower",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Dark Tower Attack 1",
+        "HitEffect": "Dark Tower Hit",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rock_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_rocket_big_base",
+        "PickUpEffect": "Dark Tower Pickup",
+        "PlacingEffect": "Dark Tower Placing",
+        "AttackEffectLv2": "Dark Tower Attack 2",
+        "AttackEffectLv3": "Dark Tower Attack 3",
+        "TransitionEffectLv2": "Dark Tower Up 2",
+        "TransitionEffectLv3": "Dark Tower Up 3"
+      }
+    },
+    {
+      "row_index": 195,
+      "primary_id": null,
+      "internal_name": "capital_inferno_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_inferno_lvl2",
+        "AttackEffect": "Dark Tower Attack 1",
+        "ExportNameBase": "cc_rocket_big_base",
+        "AttackEffectLv2": "Dark Tower Attack 2",
+        "AttackEffectLv3": "Dark Tower Attack 3"
+      }
+    },
+    {
+      "row_index": 196,
+      "primary_id": null,
+      "internal_name": "capital_inferno_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_inferno_lvl3",
+        "AttackEffect": "Dark Tower lvl3 Attack 1",
+        "ExportNameBase": "cc_rocket_big_base",
+        "AttackEffectLv2": "Dark Tower lvl3 Attack 2",
+        "AttackEffectLv3": "Dark Tower lvl3 Attack 3"
+      }
+    },
+    {
+      "row_index": 197,
+      "primary_id": null,
+      "internal_name": "capital_inferno_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_inferno_lvl4",
+        "AttackEffect": "Dark Tower lvl3 Attack 1",
+        "ExportNameBase": "cc_rocket_big_base",
+        "AttackEffectLv2": "Dark Tower lvl3 Attack 2",
+        "AttackEffectLv3": "Dark Tower lvl3 Attack 3"
+      }
+    },
+    {
+      "row_index": 198,
+      "primary_id": null,
+      "internal_name": "capital_inferno_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_inferno_lvl5",
+        "AttackEffect": "Dark Tower lvl3 Attack 1",
+        "ExportNameBase": "cc_rocket_big_base",
+        "AttackEffectLv2": "Dark Tower lvl3 Attack 2",
+        "AttackEffectLv3": "Dark Tower lvl3 Attack 3"
+      }
+    },
+    {
+      "row_index": 199,
+      "primary_id": null,
+      "internal_name": "Blast Bow",
+      "text_id": "TID_CAPBUILD_BLAST_BOW",
+      "identifier_fields": {
+        "Name": "Blast Bow",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BLAST_BOW",
+        "InfoTID": "TID_CAPBUILD_BLAST_BOW_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_queen_tower_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_blast_bow",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_4x4",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Blast Bow Attack",
+        "HitEffect": "Mortar Hit lvl8",
+        "Projectile": "Blast Bow Projectile1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "Blast_Bow_Broken",
+        "BuildingW": "3",
+        "BuildingH": "3",
+        "ExportNameBase": "cc_blast_bow_big_base",
+        "PickUpEffect": "Blast Bow Pickup",
+        "PlacingEffect": "Tower Turret Placing"
+      }
+    },
+    {
+      "row_index": 200,
+      "primary_id": null,
+      "internal_name": "capital_queen_tower_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_queen_tower_lvl2",
+        "Projectile": "Blast Bow Projectile2",
+        "ExportNameBase": "cc_blast_bow_big_base"
+      }
+    },
+    {
+      "row_index": 201,
+      "primary_id": null,
+      "internal_name": "capital_queen_tower_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_queen_tower_lvl3",
+        "Projectile": "Blast Bow Projectile3",
+        "ExportNameBase": "cc_blast_bow_big_base"
+      }
+    },
+    {
+      "row_index": 202,
+      "primary_id": null,
+      "internal_name": "capital_queen_tower_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_queen_tower_lvl4",
+        "Projectile": "Blast Bow Projectile4",
+        "ExportNameBase": "cc_blast_bow_big_base"
+      }
+    },
+    {
+      "row_index": 203,
+      "primary_id": null,
+      "internal_name": "capital_queen_tower_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "capital_queen_tower_lvl5",
+        "Projectile": "Blast Bow Projectile5",
+        "ExportNameBase": "cc_blast_bow_big_base"
+      }
+    },
+    {
+      "row_index": 204,
+      "primary_id": null,
+      "internal_name": "Super Giant Post",
+      "text_id": "TID_CAPBUILD_GUARDPOST_GIANTS",
+      "identifier_fields": {
+        "Name": "Super Giant Post",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_GUARDPOST_GIANTS",
+        "InfoTID": "TID_CAPBUILD_GUARDPOST_GIANTS_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "cc_guard_tower_giant_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_guard_post",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "basic_cannon_lvl9_base",
+        "PickUpEffect": "Worker Building Pickup",
+        "PlacingEffect": "Worker Building Placing",
+        "DefenceTroopCharacter": "Super Giant"
+      }
+    },
+    {
+      "row_index": 205,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_giant_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "cc_guard_tower_giant_lvl02"
+      }
+    },
+    {
+      "row_index": 206,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_giant_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "cc_guard_tower_giant_lvl03"
+      }
+    },
+    {
+      "row_index": 207,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_giant_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "cc_guard_tower_giant_lvl04"
+      }
+    },
+    {
+      "row_index": 208,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_giant_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "cc_guard_tower_giant_lvl05"
+      }
+    },
+    {
+      "row_index": 209,
+      "primary_id": null,
+      "internal_name": "Siege Cart Post",
+      "text_id": "TID_CAPBUILD_GUARDPOST_CART",
+      "identifier_fields": {
+        "Name": "Siege Cart Post",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_GUARDPOST_CART",
+        "InfoTID": "TID_CAPBUILD_GUARDPOST_CART_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "cc_guard_tower_card_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_guard_post",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "basic_cannon_lvl9_base",
+        "PickUpEffect": "Worker Building Pickup",
+        "PlacingEffect": "Worker Building Placing",
+        "DefenceTroopCharacter": "Siege Cart"
+      }
+    },
+    {
+      "row_index": 210,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_card_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "cc_guard_tower_card_lvl02"
+      }
+    },
+    {
+      "row_index": 211,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_card_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "cc_guard_tower_card_lvl03"
+      }
+    },
+    {
+      "row_index": 212,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_card_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "cc_guard_tower_card_lvl04"
+      }
+    },
+    {
+      "row_index": 213,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_card_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "cc_guard_tower_card_lvl05"
+      }
+    },
+    {
+      "row_index": 214,
+      "primary_id": null,
+      "internal_name": "Super Dragon Post",
+      "text_id": "TID_CAPBUILD_GUARDPOST_DRAGONS",
+      "identifier_fields": {
+        "Name": "Super Dragon Post",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_GUARDPOST_DRAGONS",
+        "InfoTID": "TID_CAPBUILD_GUARDPOST_DRAGONS_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "cc_guard_tower_dragon_lvl02",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_guard_post",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "basic_cannon_lvl9_base",
+        "PickUpEffect": "Worker Building Pickup",
+        "PlacingEffect": "Worker Building Placing",
+        "DefenceTroopCharacter": "Defensive Super Dragon"
+      }
+    },
+    {
+      "row_index": 215,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_dragon_lvl01",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "cc_guard_tower_dragon_lvl01"
+      }
+    },
+    {
+      "row_index": 216,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_dragon_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "cc_guard_tower_dragon_lvl03"
+      }
+    },
+    {
+      "row_index": 217,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_dragon_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "cc_guard_tower_dragon_lvl04"
+      }
+    },
+    {
+      "row_index": 218,
+      "primary_id": null,
+      "internal_name": "cc_guard_tower_dragon_lvl05",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "5",
+        "ExportName": "cc_guard_tower_dragon_lvl05"
+      }
+    },
+    {
+      "row_index": 219,
+      "primary_id": null,
+      "internal_name": "Small Cabin",
+      "text_id": "TID_COSMETIC_ESTATE_2X2_SMALL_CABIN",
+      "identifier_fields": {
+        "Name": "Small Cabin",
+        "BuildingLevel": "1",
+        "TID": "TID_COSMETIC_ESTATE_2X2_SMALL_CABIN",
+        "InfoTID": "TID_COSMETIC_ESTATE_2X2_SMALL_CABIN_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "capital_filler_building_01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_small_cabin",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "defense_tower_turret_base_offset_01",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 220,
+      "primary_id": null,
+      "internal_name": "Small Hut",
+      "text_id": "TID_COSMETIC_ESTATE_2X2_SMALL_HUT",
+      "identifier_fields": {
+        "Name": "Small Hut",
+        "BuildingLevel": "1",
+        "TID": "TID_COSMETIC_ESTATE_2X2_SMALL_HUT",
+        "InfoTID": "TID_COSMETIC_ESTATE_2X2_SMALL_HUT_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "capital_filler_building_02",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_small_hut",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "wood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "defense_tower_turret_base_offset_01",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 221,
+      "primary_id": null,
+      "internal_name": "Slanted House",
+      "text_id": "TID_COSMETIC_ESTATE_3X3_SLANTED_HOUSE",
+      "identifier_fields": {
+        "Name": "Slanted House",
+        "BuildingLevel": "1",
+        "TID": "TID_COSMETIC_ESTATE_3X3_SLANTED_HOUSE",
+        "InfoTID": "TID_COSMETIC_ESTATE_3X3_SLANTED_HOUSE_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "capital_filler_building_03",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_slanted_house",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 222,
+      "primary_id": null,
+      "internal_name": "Thatched Hut",
+      "text_id": "TID_COSMETIC_ESTATE_3X3_THATCHED_HUT",
+      "identifier_fields": {
+        "Name": "Thatched Hut",
+        "BuildingLevel": "1",
+        "TID": "TID_COSMETIC_ESTATE_3X3_THATCHED_HUT",
+        "InfoTID": "TID_COSMETIC_ESTATE_3X3_THATCHED_HUT_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "capital_filler_building_04",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_thatched_house",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 223,
+      "primary_id": null,
+      "internal_name": "Wooden House",
+      "text_id": "TID_COSMETIC_ESTATE_3X3_WOODEN_HOUSE",
+      "identifier_fields": {
+        "Name": "Wooden House",
+        "BuildingLevel": "1",
+        "TID": "TID_COSMETIC_ESTATE_3X3_WOODEN_HOUSE",
+        "InfoTID": "TID_COSMETIC_ESTATE_3X3_WOODEN_HOUSE_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "capital_filler_building_05",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_wooden_house",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 224,
+      "primary_id": null,
+      "internal_name": "Wooden Cabin",
+      "text_id": "TID_COSMETIC_ESTATE_3X3_WOODEN_CABIN",
+      "identifier_fields": {
+        "Name": "Wooden Cabin",
+        "BuildingLevel": "1",
+        "TID": "TID_COSMETIC_ESTATE_3X3_WOODEN_CABIN",
+        "InfoTID": "TID_COSMETIC_ESTATE_3X3_WOODEN_CABIN_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "capital_filler_building_06",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_wooden_cabin",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 225,
+      "primary_id": null,
+      "internal_name": "Large House",
+      "text_id": "TID_COSMETIC_ESTATE_4X4_GIANTS_HOUSE",
+      "identifier_fields": {
+        "Name": "Large House",
+        "BuildingLevel": "1",
+        "TID": "TID_COSMETIC_ESTATE_4X4_GIANTS_HOUSE",
+        "InfoTID": "TID_COSMETIC_ESTATE_4X4_GIANTS_HOUSE_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "capital_filler_building_07",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_large_house",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_4x4",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "District_Hall_Broken",
+        "BuildingW": "3",
+        "BuildingH": "3",
+        "ExportNameBase": "laboratory_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 226,
+      "primary_id": null,
+      "internal_name": "Large House2",
+      "text_id": "TID_COSMETIC_ESTATE_4X4_LARGE_HOUSE",
+      "identifier_fields": {
+        "Name": "Large House2",
+        "BuildingLevel": "1",
+        "TID": "TID_COSMETIC_ESTATE_4X4_LARGE_HOUSE",
+        "InfoTID": "TID_COSMETIC_ESTATE_4X4_LARGE_HOUSE_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "capital_filler_building_08",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_large_house",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_4x4",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "District_Hall_Broken",
+        "BuildingW": "3",
+        "BuildingH": "3",
+        "ExportNameBase": "laboratory_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 227,
+      "primary_id": null,
+      "internal_name": "Mini-Minion Hive",
+      "text_id": "TID_CAPBUILD_MINION_CRYPT",
+      "identifier_fields": {
+        "Name": "Mini-Minion Hive",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_MINION_CRYPT",
+        "InfoTID": "TID_CAPBUILD_MINION_CRYPT_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_minion_crypt_lvl_1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_minion_crypt",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Mini Hive Attack",
+        "Projectile": "MiniMinionProjectile1",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_rocket_big_base",
+        "PickUpEffect": "Scattershot Pickup",
+        "PlacingEffect": "Scattershot Placing",
+        "PreAttackEffect": "Minion_Crypt_Cage_Effect_Blue"
+      }
+    },
+    {
+      "row_index": 228,
+      "primary_id": null,
+      "internal_name": "capital_minion_crypt_lvl_2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_minion_crypt_lvl_2",
+        "Projectile": "MiniMinionProjectile2",
+        "ExportNameBase": "cc_rocket_big_base",
+        "PreAttackEffect": "Minion_Crypt_Cage_Effect_Blue"
+      }
+    },
+    {
+      "row_index": 229,
+      "primary_id": null,
+      "internal_name": "capital_minion_crypt_lvl_3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_minion_crypt_lvl_3",
+        "Projectile": "MiniMinionProjectile3",
+        "ExportNameBase": "cc_rocket_big_base",
+        "PreAttackEffect": "Minion_Crypt_Cage_Effect_Blue_lvl3"
+      }
+    },
+    {
+      "row_index": 230,
+      "primary_id": null,
+      "internal_name": "capital_minion_crypt_lvl_4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_minion_crypt_lvl_4",
+        "Projectile": "MiniMinionProjectile4",
+        "ExportNameBase": "cc_rocket_big_base",
+        "PreAttackEffect": "Minion_Crypt_Cage_Effect_Purple"
+      }
+    },
+    {
+      "row_index": 231,
+      "primary_id": null,
+      "internal_name": "Inferno Dragon Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_INFERNO_DRAGON",
+      "identifier_fields": {
+        "Name": "Inferno Dragon Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_INFERNO_DRAGON",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_INFERNO_DRAGON_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_inf_baby_dragon_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 232,
+      "primary_id": null,
+      "internal_name": "troop_barrack_inf_baby_dragon_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_inf_baby_dragon_lvl2"
+      }
+    },
+    {
+      "row_index": 233,
+      "primary_id": null,
+      "internal_name": "troop_barrack_inf_baby_dragon_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_inf_baby_dragon_lvl3"
+      }
+    },
+    {
+      "row_index": 234,
+      "primary_id": null,
+      "internal_name": "troop_barrack_inf_baby_dragon_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_inf_baby_dragon_lvl4"
+      }
+    },
+    {
+      "row_index": 235,
+      "primary_id": null,
+      "internal_name": "Graveyard Spell Factory",
+      "text_id": "TID_CAPBUILD_SPELLLAB_GRAVEYARD",
+      "identifier_fields": {
+        "Name": "Graveyard Spell Factory",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPELLLAB_GRAVEYARD",
+        "InfoTID": "TID_CAPBUILD_SPELLLAB_GRAVEYARD_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "spellfactory_skeleton_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spell_factory",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Spell Factory Pickup",
+        "PlacingEffect": "Spell Factory Place"
+      }
+    },
+    {
+      "row_index": 236,
+      "primary_id": null,
+      "internal_name": "spellfactory_skeleton_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "spellfactory_skeleton_lvl02"
+      }
+    },
+    {
+      "row_index": 237,
+      "primary_id": null,
+      "internal_name": "spellfactory_skeleton_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "spellfactory_skeleton_lvl03"
+      }
+    },
+    {
+      "row_index": 238,
+      "primary_id": null,
+      "internal_name": "spellfactory_skeleton_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "spellfactory_skeleton_lvl04"
+      }
+    },
+    {
+      "row_index": 239,
+      "primary_id": null,
+      "internal_name": "Reflector",
+      "text_id": "TID_CAPBUILD_REFLECTOR",
+      "identifier_fields": {
+        "Name": "Reflector",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_REFLECTOR",
+        "InfoTID": "TID_CAPBUILD_REFLECTOR_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_reflector_01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_reflector",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "HitEffect": "Reflector_Hit",
+        "Projectile": "ReflectorProjectile",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_small_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 240,
+      "primary_id": null,
+      "internal_name": "capital_reflector_02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_reflector_02",
+        "ExportNameBase": "cc_cannon_small_base"
+      }
+    },
+    {
+      "row_index": 241,
+      "primary_id": null,
+      "internal_name": "capital_reflector_03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_reflector_03",
+        "ExportNameBase": "cc_cannon_small_base"
+      }
+    },
+    {
+      "row_index": 242,
+      "primary_id": null,
+      "internal_name": "capital_reflector_04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_reflector_04",
+        "ExportNameBase": "cc_cannon_small_base"
+      }
+    },
+    {
+      "row_index": 243,
+      "primary_id": null,
+      "internal_name": "Goblin Thrower",
+      "text_id": "TID_GOBLIN_THROWER",
+      "identifier_fields": {
+        "Name": "Goblin Thrower",
+        "BuildingLevel": "1",
+        "TID": "TID_GOBLIN_THROWER",
+        "InfoTID": "TID_GOBLIN_THROWER_INFO",
+        "BuildingClass": "Defense",
+        "ExportName": "capital_goblin_thrower_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "capital_goblin_thrower_lvl0",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "AttackEffect": "Goblin Thrower Attack",
+        "HitEffect": "Goblin Thrower Hit",
+        "Projectile": "Goblin Barrel2",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 244,
+      "primary_id": null,
+      "internal_name": "capital_goblin_thrower_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "capital_goblin_thrower_lvl2",
+        "Projectile": "Goblin Barrel2"
+      }
+    },
+    {
+      "row_index": 245,
+      "primary_id": null,
+      "internal_name": "capital_goblin_thrower_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "capital_goblin_thrower_lvl3",
+        "Projectile": "Goblin Barrel"
+      }
+    },
+    {
+      "row_index": 246,
+      "primary_id": null,
+      "internal_name": "capital_goblin_thrower_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "capital_goblin_thrower_lvl4",
+        "Projectile": "Goblin Barrel"
+      }
+    },
+    {
+      "row_index": 247,
+      "primary_id": null,
+      "internal_name": "Mega Sparky Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_MEGA_SPARKY",
+      "identifier_fields": {
+        "Name": "Mega Sparky Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_MEGA_SPARKY",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_MEGA_SPARKY_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_zappy_barracks_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "troop_barrack_zappy_barracks_lvl0",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_4x4",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "airship_destroyed_tiles",
+        "BuildingW": "3",
+        "BuildingH": "3",
+        "ExportNameBase": "cc_flying_fort_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 248,
+      "primary_id": null,
+      "internal_name": "troop_barrack_zappy_barracks_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_zappy_barracks_lvl2"
+      }
+    },
+    {
+      "row_index": 249,
+      "primary_id": null,
+      "internal_name": "troop_barrack_zappy_barracks_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_zappy_barracks_lvl3"
+      }
+    },
+    {
+      "row_index": 250,
+      "primary_id": null,
+      "internal_name": "troop_barrack_zappy_barracks_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_zappy_barracks_lvl4"
+      }
+    },
+    {
+      "row_index": 251,
+      "primary_id": null,
+      "internal_name": "Super Miner Barracks",
+      "text_id": "TID_CAPBUILD_BARRACKS_SUPER_MINER",
+      "identifier_fields": {
+        "Name": "Super Miner Barracks",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_BARRACKS_SUPER_MINER",
+        "InfoTID": "TID_CAPBUILD_BARRACKS_SUPER_MINER_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "troop_barrack_miner_lvl1",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_troop_barrack",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "cc_barracks_base",
+        "PickUpEffect": "Training Barrack Pickup",
+        "PlacingEffect": "Training Barrack Placing"
+      }
+    },
+    {
+      "row_index": 252,
+      "primary_id": null,
+      "internal_name": "troop_barrack_miner_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "troop_barrack_miner_lvl2"
+      }
+    },
+    {
+      "row_index": 253,
+      "primary_id": null,
+      "internal_name": "troop_barrack_miner_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "troop_barrack_miner_lvl3"
+      }
+    },
+    {
+      "row_index": 254,
+      "primary_id": null,
+      "internal_name": "troop_barrack_miner_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "troop_barrack_miner_lvl4"
+      }
+    },
+    {
+      "row_index": 255,
+      "primary_id": null,
+      "internal_name": "Endless Haste Spell Factory",
+      "text_id": "TID_CAPBUILD_SPELLLAB_LONG_HASTE",
+      "identifier_fields": {
+        "Name": "Endless Haste Spell Factory",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_SPELLLAB_LONG_HASTE",
+        "InfoTID": "TID_CAPBUILD_SPELLLAB_LONG_HASTE_INFO",
+        "BuildingClass": "Army",
+        "ExportName": "spellfactory_speed_lvl01",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "ruin_spell_factory",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Spell Factory Pickup",
+        "PlacingEffect": "Spell Factory Place"
+      }
+    },
+    {
+      "row_index": 256,
+      "primary_id": null,
+      "internal_name": "spellfactory_speed_lvl02",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "2",
+        "ExportName": "spellfactory_speed_lvl02"
+      }
+    },
+    {
+      "row_index": 257,
+      "primary_id": null,
+      "internal_name": "spellfactory_speed_lvl03",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "3",
+        "ExportName": "spellfactory_speed_lvl03"
+      }
+    },
+    {
+      "row_index": 258,
+      "primary_id": null,
+      "internal_name": "spellfactory_speed_lvl04",
+      "text_id": null,
+      "identifier_fields": {
+        "BuildingLevel": "4",
+        "ExportName": "spellfactory_speed_lvl04"
+      }
+    },
+    {
+      "row_index": 259,
+      "primary_id": null,
+      "internal_name": "Goblin Hut",
+      "text_id": "TID_CAPBUILD_GOBLIN_HUT",
+      "identifier_fields": {
+        "Name": "Goblin Hut",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_GOBLIN_HUT",
+        "InfoTID": "TID_CAPBUILD_GOBLIN_HUT_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "cc_goblin_hut_fixed",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "cc_goblin_abandoned_hut",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_small_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 260,
+      "primary_id": null,
+      "internal_name": "Goblin Post",
+      "text_id": "TID_CAPBUILD_GOBLIN_OUTPOST",
+      "identifier_fields": {
+        "Name": "Goblin Post",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_GOBLIN_OUTPOST",
+        "InfoTID": "TID_CAPBUILD_GOBLIN_OUTPOST_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "cc_goblin_abandoned_outpost_fixed",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "cc_goblin_abandoned_outpost",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_2x2",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles2",
+        "BuildingW": "1",
+        "BuildingH": "1",
+        "ExportNameBase": "cc_cannon_small_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    },
+    {
+      "row_index": 261,
+      "primary_id": null,
+      "internal_name": "Goblin Hall",
+      "text_id": "TID_CAPBUILD_GOBLIN_HALL",
+      "identifier_fields": {
+        "Name": "Goblin Hall",
+        "BuildingLevel": "1",
+        "TID": "TID_CAPBUILD_GOBLIN_HALL",
+        "InfoTID": "TID_CAPBUILD_GOBLIN_HALL_INFO",
+        "BuildingClass": "NonFunctional",
+        "ExportName": "cc_goblin_hall_fixed",
+        "ExportNameConstruction": "dummy_particle",
+        "ExportNameLocked": "cc_goblin_abandoned_hall",
+        "BuildResource": "CapitalResource",
+        "ExportNameBuildAnim": "upgrade_fence_3x3",
+        "DestroyEffect": "Building Destroyed",
+        "ExportNameDamagedSWF": "sc/buildings_cc.sc",
+        "ExportNameDamaged": "rockWood_destructed_tiles3",
+        "BuildingW": "2",
+        "BuildingH": "2",
+        "ExportNameBase": "goldmine_base",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing"
+      }
+    }
+  ]
+}

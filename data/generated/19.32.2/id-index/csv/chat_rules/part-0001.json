@@ -1,0 +1,28 @@
+{
+  "table": "csv/chat_rules",
+  "source_file": "csv/chat_rules.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 2,
+  "entries": [
+    [
+      "GlobalChatRules",
+      "Name",
+      3,
+      "GlobalChatRules",
+      null
+    ],
+    [
+      "ClanChatRules",
+      "Name",
+      7,
+      "ClanChatRules",
+      null
+    ]
+  ]
+}

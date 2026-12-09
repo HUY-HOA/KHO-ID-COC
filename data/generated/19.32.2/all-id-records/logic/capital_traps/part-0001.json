@@ -1,0 +1,404 @@
+{
+  "category": "traps",
+  "table": "logic/capital_traps",
+  "source_file": "logic/capital_traps.csv",
+  "record_count": 24,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Mine",
+      "text_id": "TID_ADVANCED_TRAP",
+      "identifier_fields": {
+        "Name": "Mine",
+        "TID": "TID_ADVANCED_TRAP",
+        "InfoTID": "TID_ADVANCED_TRAP_INFO",
+        "ExportName": "cc_Mine_lvl1",
+        "ExportNameAir": "cc_Mine_lvl1_air",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBuildAnimAir": "trap_1x1_upg",
+        "ExportNameBroken": "cc_Mine_lvl1_unarmed",
+        "ExportNameBrokenAir": "cc_Mine_lvl1_air_unarmed",
+        "ExportNameLocked": "ruin_trap1x1",
+        "EffectBroken": "Trap broken",
+        "Effect": "Bomb Exposion",
+        "DamageEffect": "Small AirTrap Explosion",
+        "BuildResource": "CapitalResource",
+        "ExportNameTriggered": "cc_Mine_lvl1_triggered",
+        "ExportNameTriggeredAir": "cc_Mine_lvl1_air_triggered",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing",
+        "AppearEffect": "Bomb Appear"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "cc_Mine_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Mine_lvl2",
+        "ExportNameAir": "cc_Mine_lvl2_air",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBuildAnimAir": "trap_1x1_upg",
+        "ExportNameBroken": "cc_Mine_lvl2_unarmed",
+        "ExportNameBrokenAir": "cc_Mine_lvl2_air_unarmed",
+        "ExportNameTriggered": "cc_Mine_lvl2_triggered",
+        "ExportNameTriggeredAir": "cc_Mine_lvl2_air_triggered"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "cc_Mine_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Mine_lvl3",
+        "ExportNameAir": "cc_Mine_lvl3_air",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBuildAnimAir": "trap_1x1_upg",
+        "ExportNameBroken": "cc_Mine_lvl3_unarmed",
+        "ExportNameBrokenAir": "cc_Mine_lvl3_air_unarmed",
+        "ExportNameTriggered": "cc_Mine_lvl3_triggered",
+        "ExportNameTriggeredAir": "cc_Mine_lvl3_air_triggered"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "cc_Mine_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Mine_lvl4",
+        "ExportNameAir": "cc_Mine_lvl4_air",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBuildAnimAir": "trap_1x1_upg",
+        "ExportNameBroken": "cc_Mine_lvl4_unarmed",
+        "ExportNameBrokenAir": "cc_Mine_lvl4_air_unarmed",
+        "ExportNameTriggered": "cc_Mine_lvl4_triggered",
+        "ExportNameTriggeredAir": "cc_Mine_lvl4_air_triggered"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "cc_Mine_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Mine_lvl5",
+        "ExportNameAir": "cc_Mine_lvl5_air",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBuildAnimAir": "trap_1x1_upg",
+        "ExportNameBroken": "cc_Mine_lvl5_unarmed",
+        "ExportNameBrokenAir": "cc_Mine_lvl5_air_unarmed",
+        "ExportNameTriggered": "cc_Mine_lvl5_triggered",
+        "ExportNameTriggeredAir": "cc_Mine_lvl5_air_triggered"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "Mega Mine",
+      "text_id": "TID_ADVANCED_MEGA_TRAP",
+      "identifier_fields": {
+        "Name": "Mega Mine",
+        "TID": "TID_ADVANCED_MEGA_TRAP",
+        "InfoTID": "TID_ADVANCED_MEGA_TRAP_INFO",
+        "ExportName": "cc_Mega_Mine_lvl1",
+        "ExportNameAir": "cc_Mega_Mine_lvl1_air",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBuildAnimAir": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Mega_Mine_lvl1_unarmed",
+        "ExportNameBrokenAir": "cc_Mega_Mine_lvl1_air_unarmed",
+        "ExportNameLocked": "ruin_trap2x2_2",
+        "EffectBroken": "Trap broken",
+        "Effect": "Super_Bomb",
+        "DamageEffect": "Small AirTrap Explosion",
+        "BuildResource": "CapitalResource",
+        "ExportNameTriggered": "cc_Mega_Mine_lvl1_triggered",
+        "ExportNameTriggeredAir": "cc_Mega_Mine_lvl1_air_triggered",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing",
+        "AppearEffect": "Bomb Appear"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "cc_Mega_Mine_lvl2",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Mega_Mine_lvl2",
+        "ExportNameAir": "cc_Mega_Mine_lvl2_air",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBuildAnimAir": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Mega_Mine_lvl2_unarmed",
+        "ExportNameBrokenAir": "cc_Mega_Mine_lvl2_air_unarmed",
+        "ExportNameTriggered": "cc_Mega_Mine_lvl2_triggered",
+        "ExportNameTriggeredAir": "cc_Mega_Mine_lvl2_air_triggered"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "cc_Mega_Mine_lvl3",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Mega_Mine_lvl3",
+        "ExportNameAir": "cc_Mega_Mine_lvl3_air",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBuildAnimAir": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Mega_Mine_lvl3_unarmed",
+        "ExportNameBrokenAir": "cc_Mega_Mine_lvl3_air_unarmed",
+        "ExportNameTriggered": "cc_Mega_Mine_lvl3_triggered",
+        "ExportNameTriggeredAir": "cc_Mega_Mine_lvl3_air_triggered"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "cc_Mega_Mine_lvl4",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Mega_Mine_lvl4",
+        "ExportNameAir": "cc_Mega_Mine_lvl4_air",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBuildAnimAir": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Mega_Mine_lvl4_unarmed",
+        "ExportNameBrokenAir": "cc_Mega_Mine_lvl4_air_unarmed",
+        "ExportNameTriggered": "cc_Mega_Mine_lvl4_triggered",
+        "ExportNameTriggeredAir": "cc_Mega_Mine_lvl4_air_triggered"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "cc_Mega_Mine_lvl5",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Mega_Mine_lvl5",
+        "ExportNameAir": "cc_Mega_Mine_lvl5_air",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBuildAnimAir": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Mega_Mine_lvl5_unarmed",
+        "ExportNameBrokenAir": "cc_Mega_Mine_lvl5_air_unarmed",
+        "ExportNameTriggered": "cc_Mega_Mine_lvl5_triggered",
+        "ExportNameTriggeredAir": "cc_Mega_Mine_lvl5_air_triggered"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "Log Trap",
+      "text_id": "TID_TRAP_LOGTRAP",
+      "identifier_fields": {
+        "Name": "Log Trap",
+        "TID": "TID_TRAP_LOGTRAP",
+        "InfoTID": "TID_TRAP_LOGTRAP_INFO",
+        "ExportName": "cc_log_trap_lvl1_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_log_trap_lvl1_unarmed",
+        "ExportNameLocked": "ruin_trap2x2_1",
+        "EffectBroken": "Trap broken",
+        "Effect": "Log Siege Attack",
+        "DamageEffect": "Generic Hit",
+        "BuildResource": "CapitalResource",
+        "ExportNameTriggered": "cc_log_trap_lvl1_trigger",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing",
+        "AppearEffect": "Bomb Appear",
+        "Projectile": "LogTrapLog1",
+        "PenetratingProjectile": "TRUE"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "cc_log_trap_lvl2_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_log_trap_lvl2_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_log_trap_lvl2_unarmed",
+        "ExportNameTriggered": "cc_log_trap_lvl2_trigger",
+        "Projectile": "LogTrapLog1"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "cc_log_trap_lvl3_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_log_trap_lvl3_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_log_trap_lvl2_unarmed",
+        "ExportNameTriggered": "cc_log_trap_lvl3_trigger",
+        "Projectile": "LogTrapLog3"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "cc_log_trap_lvl4_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_log_trap_lvl4_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_log_trap_lvl4_unarmed",
+        "ExportNameTriggered": "cc_log_trap_lvl4_trigger",
+        "Projectile": "LogTrapLog4"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "cc_log_trap_lvl5_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_log_trap_lvl5_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_log_trap_lvl5_unarmed",
+        "ExportNameTriggered": "cc_log_trap_lvl5_trigger",
+        "Projectile": "LogTrapLog5"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "Zap Trap",
+      "text_id": "TID_ZAP_TRAP",
+      "identifier_fields": {
+        "Name": "Zap Trap",
+        "TID": "TID_ZAP_TRAP",
+        "InfoTID": "TID_ZAP_TRAP_INFO",
+        "ExportName": "zap_trap_lvl01_idle",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBroken": "zap_trap_lvl01_unarmed",
+        "ExportNameLocked": "ruin_trap1x1",
+        "EffectBroken": "Trap broken",
+        "Effect": "ZapTrap Attack",
+        "DamageEffect": "Mega Tesla Hit",
+        "BuildResource": "CapitalResource",
+        "ExportNameTriggered": "zap_trap_lvl01_trigger",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing",
+        "AppearEffect": "Bomb Appear"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "zap_trap_lvl02_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "zap_trap_lvl02_idle",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBroken": "zap_trap_lvl02_unarmed",
+        "ExportNameTriggered": "zap_trap_lvl02_trigger"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "zap_trap_lvl03_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "zap_trap_lvl03_idle",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBroken": "zap_trap_lvl03_unarmed",
+        "ExportNameTriggered": "zap_trap_lvl03_trigger"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "zap_trap_lvl04_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "zap_trap_lvl04_idle",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBroken": "zap_trap_lvl04_unarmed",
+        "ExportNameTriggered": "zap_trap_lvl04_trigger"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "zap_trap_lvl05_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "zap_trap_lvl05_idle",
+        "ExportNameBuildAnim": "trap_1x1_upg",
+        "ExportNameBroken": "zap_trap_lvl05_unarmed",
+        "ExportNameTriggered": "zap_trap_lvl05_trigger"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "Spear Trap",
+      "text_id": "TID_ARROW_TRAP",
+      "identifier_fields": {
+        "Name": "Spear Trap",
+        "TID": "TID_ARROW_TRAP",
+        "InfoTID": "TID_ARROW_TRAP_INFO",
+        "ExportName": "cc_Spear_Trap_lvl1_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Spear_Trap_lvl1_unarmed",
+        "ExportNameLocked": "ruin_trap2x2_2",
+        "EffectBroken": "Trap broken",
+        "Effect": "Spear Trap Attack",
+        "DamageEffect": "Generic Hit",
+        "BuildResource": "CapitalResource",
+        "ExportNameTriggered": "cc_Spear_Trap_lvl1_trigger",
+        "PickUpEffect": "Generic Pick Up",
+        "PlacingEffect": "Generic Placing",
+        "Projectile": "SpearTrapProjectile",
+        "MaxProjectileCount": "4"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "cc_Spear_Trap_lvl2_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Spear_Trap_lvl2_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Spear_Trap_lvl2_unarmed",
+        "ExportNameTriggered": "cc_Spear_Trap_lvl2_trigger",
+        "Projectile": "SpearTrapProjectile",
+        "MaxProjectileCount": "5"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "cc_Spear_Trap_lvl3_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Spear_Trap_lvl3_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Spear_Trap_lvl3_unarmed",
+        "ExportNameTriggered": "cc_Spear_Trap_lvl3_trigger",
+        "Projectile": "SpearTrapProjectile",
+        "MaxProjectileCount": "6"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "cc_Spear_Trap_lvl4_idle",
+      "text_id": null,
+      "identifier_fields": {
+        "ExportName": "cc_Spear_Trap_lvl4_idle",
+        "ExportNameBuildAnim": "trap_2x2_upg",
+        "ExportNameBroken": "cc_Spear_Trap_lvl4_unarmed",
+        "ExportNameTriggered": "cc_Spear_Trap_lvl4_trigger",
+        "Projectile": "SpearTrapProjectile",
+        "MaxProjectileCount": "7"
+      }
+    }
+  ]
+}

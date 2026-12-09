@@ -1,0 +1,2688 @@
+{
+  "category": "other_game_data",
+  "table": "logic/regions",
+  "source_file": "logic/regions.csv",
+  "record_count": 268,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "_EU",
+      "text_id": "TID_REGION_EUROPE",
+      "identifier_fields": {
+        "Name": "_EU",
+        "TID": "TID_REGION_EUROPE"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "_NA",
+      "text_id": "TID_REGION_NORTH_AMERICA",
+      "identifier_fields": {
+        "Name": "_NA",
+        "TID": "TID_REGION_NORTH_AMERICA"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "_SA",
+      "text_id": "TID_REGION_SOUTH_AMERICA",
+      "identifier_fields": {
+        "Name": "_SA",
+        "TID": "TID_REGION_SOUTH_AMERICA"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "_AS",
+      "text_id": "TID_REGION_ASIA",
+      "identifier_fields": {
+        "Name": "_AS",
+        "TID": "TID_REGION_ASIA"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "_AU",
+      "text_id": "TID_REGION_AUSTRALIA",
+      "identifier_fields": {
+        "Name": "_AU",
+        "TID": "TID_REGION_AUSTRALIA"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "_AF",
+      "text_id": "TID_REGION_AFRICA",
+      "identifier_fields": {
+        "Name": "_AF",
+        "TID": "TID_REGION_AFRICA"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "_INT",
+      "text_id": "TID_REGION_INT",
+      "identifier_fields": {
+        "Name": "_INT",
+        "TID": "TID_REGION_INT"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "AF",
+      "text_id": "TID_REGION_AFGHANISTAN",
+      "identifier_fields": {
+        "Name": "AF",
+        "TID": "TID_REGION_AFGHANISTAN"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "AX",
+      "text_id": "TID_REGION_LAND_ISLANDS",
+      "identifier_fields": {
+        "Name": "AX",
+        "TID": "TID_REGION_LAND_ISLANDS"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "AL",
+      "text_id": "TID_REGION_ALBANIA",
+      "identifier_fields": {
+        "Name": "AL",
+        "TID": "TID_REGION_ALBANIA"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "DZ",
+      "text_id": "TID_REGION_ALGERIA",
+      "identifier_fields": {
+        "Name": "DZ",
+        "TID": "TID_REGION_ALGERIA"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "AS",
+      "text_id": "TID_REGION_AMERICAN_SAMOA",
+      "identifier_fields": {
+        "Name": "AS",
+        "TID": "TID_REGION_AMERICAN_SAMOA"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "AD",
+      "text_id": "TID_REGION_ANDORRA",
+      "identifier_fields": {
+        "Name": "AD",
+        "TID": "TID_REGION_ANDORRA"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "AO",
+      "text_id": "TID_REGION_ANGOLA",
+      "identifier_fields": {
+        "Name": "AO",
+        "TID": "TID_REGION_ANGOLA"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "AI",
+      "text_id": "TID_REGION_ANGUILLA",
+      "identifier_fields": {
+        "Name": "AI",
+        "TID": "TID_REGION_ANGUILLA"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "AQ",
+      "text_id": "TID_REGION_ANTARCTICA",
+      "identifier_fields": {
+        "Name": "AQ",
+        "TID": "TID_REGION_ANTARCTICA"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "AG",
+      "text_id": "TID_REGION_ANTIGUA_AND_BARBUDA",
+      "identifier_fields": {
+        "Name": "AG",
+        "TID": "TID_REGION_ANTIGUA_AND_BARBUDA"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "AR",
+      "text_id": "TID_REGION_ARGENTINA",
+      "identifier_fields": {
+        "Name": "AR",
+        "TID": "TID_REGION_ARGENTINA"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "AM",
+      "text_id": "TID_REGION_ARMENIA",
+      "identifier_fields": {
+        "Name": "AM",
+        "TID": "TID_REGION_ARMENIA"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "AW",
+      "text_id": "TID_REGION_ARUBA",
+      "identifier_fields": {
+        "Name": "AW",
+        "TID": "TID_REGION_ARUBA"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "AC",
+      "text_id": "TID_REGION_ASCENSION_ISLAND",
+      "identifier_fields": {
+        "Name": "AC",
+        "TID": "TID_REGION_ASCENSION_ISLAND"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "AU",
+      "text_id": "TID_REGION_AUSTRALIA",
+      "identifier_fields": {
+        "Name": "AU",
+        "TID": "TID_REGION_AUSTRALIA"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "AT",
+      "text_id": "TID_REGION_AUSTRIA",
+      "identifier_fields": {
+        "Name": "AT",
+        "TID": "TID_REGION_AUSTRIA"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "AZ",
+      "text_id": "TID_REGION_AZERBAIJAN",
+      "identifier_fields": {
+        "Name": "AZ",
+        "TID": "TID_REGION_AZERBAIJAN"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "BS",
+      "text_id": "TID_REGION_BAHAMAS",
+      "identifier_fields": {
+        "Name": "BS",
+        "TID": "TID_REGION_BAHAMAS"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "BH",
+      "text_id": "TID_REGION_BAHRAIN",
+      "identifier_fields": {
+        "Name": "BH",
+        "TID": "TID_REGION_BAHRAIN"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "BD",
+      "text_id": "TID_REGION_BANGLADESH",
+      "identifier_fields": {
+        "Name": "BD",
+        "TID": "TID_REGION_BANGLADESH"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "BB",
+      "text_id": "TID_REGION_BARBADOS",
+      "identifier_fields": {
+        "Name": "BB",
+        "TID": "TID_REGION_BARBADOS"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "BY",
+      "text_id": "TID_REGION_BELARUS",
+      "identifier_fields": {
+        "Name": "BY",
+        "TID": "TID_REGION_BELARUS"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "BE",
+      "text_id": "TID_REGION_BELGIUM",
+      "identifier_fields": {
+        "Name": "BE",
+        "TID": "TID_REGION_BELGIUM"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "BZ",
+      "text_id": "TID_REGION_BELIZE",
+      "identifier_fields": {
+        "Name": "BZ",
+        "TID": "TID_REGION_BELIZE"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "BJ",
+      "text_id": "TID_REGION_BENIN",
+      "identifier_fields": {
+        "Name": "BJ",
+        "TID": "TID_REGION_BENIN"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "BM",
+      "text_id": "TID_REGION_BERMUDA",
+      "identifier_fields": {
+        "Name": "BM",
+        "TID": "TID_REGION_BERMUDA"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "BT",
+      "text_id": "TID_REGION_BHUTAN",
+      "identifier_fields": {
+        "Name": "BT",
+        "TID": "TID_REGION_BHUTAN"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "BO",
+      "text_id": "TID_REGION_BOLIVIA",
+      "identifier_fields": {
+        "Name": "BO",
+        "TID": "TID_REGION_BOLIVIA"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "BA",
+      "text_id": "TID_REGION_BOSNIA_AND_HERZEGOVINA",
+      "identifier_fields": {
+        "Name": "BA",
+        "TID": "TID_REGION_BOSNIA_AND_HERZEGOVINA"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "BW",
+      "text_id": "TID_REGION_BOTSWANA",
+      "identifier_fields": {
+        "Name": "BW",
+        "TID": "TID_REGION_BOTSWANA"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "BV",
+      "text_id": "TID_REGION_BOUVET_ISLAND",
+      "identifier_fields": {
+        "Name": "BV",
+        "TID": "TID_REGION_BOUVET_ISLAND"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "BR",
+      "text_id": "TID_REGION_BRAZIL",
+      "identifier_fields": {
+        "Name": "BR",
+        "TID": "TID_REGION_BRAZIL"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "IO",
+      "text_id": "TID_REGION_BRITISH_INDIAN_OCEAN_TERRITORY",
+      "identifier_fields": {
+        "Name": "IO",
+        "TID": "TID_REGION_BRITISH_INDIAN_OCEAN_TERRITORY"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "VG",
+      "text_id": "TID_REGION_BRITISH_VIRGIN_ISLANDS",
+      "identifier_fields": {
+        "Name": "VG",
+        "TID": "TID_REGION_BRITISH_VIRGIN_ISLANDS"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "BN",
+      "text_id": "TID_REGION_BRUNEI",
+      "identifier_fields": {
+        "Name": "BN",
+        "TID": "TID_REGION_BRUNEI"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "BG",
+      "text_id": "TID_REGION_BULGARIA",
+      "identifier_fields": {
+        "Name": "BG",
+        "TID": "TID_REGION_BULGARIA"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "BF",
+      "text_id": "TID_REGION_BURKINA_FASO",
+      "identifier_fields": {
+        "Name": "BF",
+        "TID": "TID_REGION_BURKINA_FASO"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "BI",
+      "text_id": "TID_REGION_BURUNDI",
+      "identifier_fields": {
+        "Name": "BI",
+        "TID": "TID_REGION_BURUNDI"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "KH",
+      "text_id": "TID_REGION_CAMBODIA",
+      "identifier_fields": {
+        "Name": "KH",
+        "TID": "TID_REGION_CAMBODIA"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "CM",
+      "text_id": "TID_REGION_CAMEROON",
+      "identifier_fields": {
+        "Name": "CM",
+        "TID": "TID_REGION_CAMEROON"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "CA",
+      "text_id": "TID_REGION_CANADA",
+      "identifier_fields": {
+        "Name": "CA",
+        "TID": "TID_REGION_CANADA"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "IC",
+      "text_id": "TID_REGION_CANARY_ISLANDS",
+      "identifier_fields": {
+        "Name": "IC",
+        "TID": "TID_REGION_CANARY_ISLANDS"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "CV",
+      "text_id": "TID_REGION_CAPE_VERDE",
+      "identifier_fields": {
+        "Name": "CV",
+        "TID": "TID_REGION_CAPE_VERDE"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": "BQ",
+      "text_id": "TID_REGION_CARIBBEAN_NETHERLANDS",
+      "identifier_fields": {
+        "Name": "BQ",
+        "TID": "TID_REGION_CARIBBEAN_NETHERLANDS"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": "KY",
+      "text_id": "TID_REGION_CAYMAN_ISLANDS",
+      "identifier_fields": {
+        "Name": "KY",
+        "TID": "TID_REGION_CAYMAN_ISLANDS"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": "CF",
+      "text_id": "TID_REGION_CENTRAL_AFRICAN_REPUBLIC",
+      "identifier_fields": {
+        "Name": "CF",
+        "TID": "TID_REGION_CENTRAL_AFRICAN_REPUBLIC"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "EA",
+      "text_id": "TID_REGION_CEUTA_AND_MELILLA",
+      "identifier_fields": {
+        "Name": "EA",
+        "TID": "TID_REGION_CEUTA_AND_MELILLA"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": "TD",
+      "text_id": "TID_REGION_CHAD",
+      "identifier_fields": {
+        "Name": "TD",
+        "TID": "TID_REGION_CHAD"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": "CL",
+      "text_id": "TID_REGION_CHILE",
+      "identifier_fields": {
+        "Name": "CL",
+        "TID": "TID_REGION_CHILE"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": "CN",
+      "text_id": "TID_REGION_CHINA",
+      "identifier_fields": {
+        "Name": "CN",
+        "TID": "TID_REGION_CHINA"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": "CX",
+      "text_id": "TID_REGION_CHRISTMAS_ISLAND",
+      "identifier_fields": {
+        "Name": "CX",
+        "TID": "TID_REGION_CHRISTMAS_ISLAND"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": "CC",
+      "text_id": "TID_REGION_COCOS_KEELING_ISLANDS",
+      "identifier_fields": {
+        "Name": "CC",
+        "TID": "TID_REGION_COCOS_KEELING_ISLANDS"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": "CO",
+      "text_id": "TID_REGION_COLOMBIA",
+      "identifier_fields": {
+        "Name": "CO",
+        "TID": "TID_REGION_COLOMBIA"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": "KM",
+      "text_id": "TID_REGION_COMOROS",
+      "identifier_fields": {
+        "Name": "KM",
+        "TID": "TID_REGION_COMOROS"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "CG",
+      "text_id": "TID_REGION_CONGO_DRC",
+      "identifier_fields": {
+        "Name": "CG",
+        "TID": "TID_REGION_CONGO_DRC"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": "CD",
+      "text_id": "TID_REGION_CONGO_REPUBLIC",
+      "identifier_fields": {
+        "Name": "CD",
+        "TID": "TID_REGION_CONGO_REPUBLIC"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": "CK",
+      "text_id": "TID_REGION_COOK_ISLANDS",
+      "identifier_fields": {
+        "Name": "CK",
+        "TID": "TID_REGION_COOK_ISLANDS"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": "CR",
+      "text_id": "TID_REGION_COSTA_RICA",
+      "identifier_fields": {
+        "Name": "CR",
+        "TID": "TID_REGION_COSTA_RICA"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": "CI",
+      "text_id": "TID_REGION_C_TE_D_IVOIRE",
+      "identifier_fields": {
+        "Name": "CI",
+        "TID": "TID_REGION_C_TE_D_IVOIRE"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": "HR",
+      "text_id": "TID_REGION_CROATIA",
+      "identifier_fields": {
+        "Name": "HR",
+        "TID": "TID_REGION_CROATIA"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": "CU",
+      "text_id": "TID_REGION_CUBA",
+      "identifier_fields": {
+        "Name": "CU",
+        "TID": "TID_REGION_CUBA"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": "CW",
+      "text_id": "TID_REGION_CURA_AO",
+      "identifier_fields": {
+        "Name": "CW",
+        "TID": "TID_REGION_CURA_AO"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": "CY",
+      "text_id": "TID_REGION_CYPRUS",
+      "identifier_fields": {
+        "Name": "CY",
+        "TID": "TID_REGION_CYPRUS"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": "CZ",
+      "text_id": "TID_REGION_CZECH_REPUBLIC",
+      "identifier_fields": {
+        "Name": "CZ",
+        "TID": "TID_REGION_CZECH_REPUBLIC"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": "DK",
+      "text_id": "TID_REGION_DENMARK",
+      "identifier_fields": {
+        "Name": "DK",
+        "TID": "TID_REGION_DENMARK"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": "DG",
+      "text_id": "TID_REGION_DIEGO_GARCIA",
+      "identifier_fields": {
+        "Name": "DG",
+        "TID": "TID_REGION_DIEGO_GARCIA"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": "DJ",
+      "text_id": "TID_REGION_DJIBOUTI",
+      "identifier_fields": {
+        "Name": "DJ",
+        "TID": "TID_REGION_DJIBOUTI"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": "DM",
+      "text_id": "TID_REGION_DOMINICA",
+      "identifier_fields": {
+        "Name": "DM",
+        "TID": "TID_REGION_DOMINICA"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": "DO",
+      "text_id": "TID_REGION_DOMINICAN_REPUBLIC",
+      "identifier_fields": {
+        "Name": "DO",
+        "TID": "TID_REGION_DOMINICAN_REPUBLIC"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": "EC",
+      "text_id": "TID_REGION_ECUADOR",
+      "identifier_fields": {
+        "Name": "EC",
+        "TID": "TID_REGION_ECUADOR"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": "EG",
+      "text_id": "TID_REGION_EGYPT",
+      "identifier_fields": {
+        "Name": "EG",
+        "TID": "TID_REGION_EGYPT"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": "SV",
+      "text_id": "TID_REGION_EL_SALVADOR",
+      "identifier_fields": {
+        "Name": "SV",
+        "TID": "TID_REGION_EL_SALVADOR"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": "GQ",
+      "text_id": "TID_REGION_EQUATORIAL_GUINEA",
+      "identifier_fields": {
+        "Name": "GQ",
+        "TID": "TID_REGION_EQUATORIAL_GUINEA"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": "ER",
+      "text_id": "TID_REGION_ERITREA",
+      "identifier_fields": {
+        "Name": "ER",
+        "TID": "TID_REGION_ERITREA"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": "EE",
+      "text_id": "TID_REGION_ESTONIA",
+      "identifier_fields": {
+        "Name": "EE",
+        "TID": "TID_REGION_ESTONIA"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": "ET",
+      "text_id": "TID_REGION_ETHIOPIA",
+      "identifier_fields": {
+        "Name": "ET",
+        "TID": "TID_REGION_ETHIOPIA"
+      }
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": "FK",
+      "text_id": "TID_REGION_FALKLAND_ISLANDS",
+      "identifier_fields": {
+        "Name": "FK",
+        "TID": "TID_REGION_FALKLAND_ISLANDS"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": "FO",
+      "text_id": "TID_REGION_FAROE_ISLANDS",
+      "identifier_fields": {
+        "Name": "FO",
+        "TID": "TID_REGION_FAROE_ISLANDS"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": "FJ",
+      "text_id": "TID_REGION_FIJI",
+      "identifier_fields": {
+        "Name": "FJ",
+        "TID": "TID_REGION_FIJI"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": "FI",
+      "text_id": "TID_REGION_FINLAND",
+      "identifier_fields": {
+        "Name": "FI",
+        "TID": "TID_REGION_FINLAND"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": "FR",
+      "text_id": "TID_REGION_FRANCE",
+      "identifier_fields": {
+        "Name": "FR",
+        "TID": "TID_REGION_FRANCE"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": "GF",
+      "text_id": "TID_REGION_FRENCH_GUIANA",
+      "identifier_fields": {
+        "Name": "GF",
+        "TID": "TID_REGION_FRENCH_GUIANA"
+      }
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": "PF",
+      "text_id": "TID_REGION_FRENCH_POLYNESIA",
+      "identifier_fields": {
+        "Name": "PF",
+        "TID": "TID_REGION_FRENCH_POLYNESIA"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": "TF",
+      "text_id": "TID_REGION_FRENCH_SOUTHERN_TERRITORIES",
+      "identifier_fields": {
+        "Name": "TF",
+        "TID": "TID_REGION_FRENCH_SOUTHERN_TERRITORIES"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": "GA",
+      "text_id": "TID_REGION_GABON",
+      "identifier_fields": {
+        "Name": "GA",
+        "TID": "TID_REGION_GABON"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": "GM",
+      "text_id": "TID_REGION_GAMBIA",
+      "identifier_fields": {
+        "Name": "GM",
+        "TID": "TID_REGION_GAMBIA"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": "GE",
+      "text_id": "TID_REGION_GEORGIA",
+      "identifier_fields": {
+        "Name": "GE",
+        "TID": "TID_REGION_GEORGIA"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": "DE",
+      "text_id": "TID_REGION_GERMANY",
+      "identifier_fields": {
+        "Name": "DE",
+        "TID": "TID_REGION_GERMANY"
+      }
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": "GH",
+      "text_id": "TID_REGION_GHANA",
+      "identifier_fields": {
+        "Name": "GH",
+        "TID": "TID_REGION_GHANA"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": "GI",
+      "text_id": "TID_REGION_GIBRALTAR",
+      "identifier_fields": {
+        "Name": "GI",
+        "TID": "TID_REGION_GIBRALTAR"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": "GR",
+      "text_id": "TID_REGION_GREECE",
+      "identifier_fields": {
+        "Name": "GR",
+        "TID": "TID_REGION_GREECE"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": "GL",
+      "text_id": "TID_REGION_GREENLAND",
+      "identifier_fields": {
+        "Name": "GL",
+        "TID": "TID_REGION_GREENLAND"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": "GD",
+      "text_id": "TID_REGION_GRENADA",
+      "identifier_fields": {
+        "Name": "GD",
+        "TID": "TID_REGION_GRENADA"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": "GP",
+      "text_id": "TID_REGION_GUADELOUPE",
+      "identifier_fields": {
+        "Name": "GP",
+        "TID": "TID_REGION_GUADELOUPE"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": "GU",
+      "text_id": "TID_REGION_GUAM",
+      "identifier_fields": {
+        "Name": "GU",
+        "TID": "TID_REGION_GUAM"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": "GT",
+      "text_id": "TID_REGION_GUATEMALA",
+      "identifier_fields": {
+        "Name": "GT",
+        "TID": "TID_REGION_GUATEMALA"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": "GG",
+      "text_id": "TID_REGION_GUERNSEY",
+      "identifier_fields": {
+        "Name": "GG",
+        "TID": "TID_REGION_GUERNSEY"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": "GN",
+      "text_id": "TID_REGION_GUINEA",
+      "identifier_fields": {
+        "Name": "GN",
+        "TID": "TID_REGION_GUINEA"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": "GW",
+      "text_id": "TID_REGION_GUINEA_BISSAU",
+      "identifier_fields": {
+        "Name": "GW",
+        "TID": "TID_REGION_GUINEA_BISSAU"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": "GY",
+      "text_id": "TID_REGION_GUYANA",
+      "identifier_fields": {
+        "Name": "GY",
+        "TID": "TID_REGION_GUYANA"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": "HT",
+      "text_id": "TID_REGION_HAITI",
+      "identifier_fields": {
+        "Name": "HT",
+        "TID": "TID_REGION_HAITI"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": "HM",
+      "text_id": "TID_REGION_HEARD_MCDONALD_ISLANDS",
+      "identifier_fields": {
+        "Name": "HM",
+        "TID": "TID_REGION_HEARD_MCDONALD_ISLANDS"
+      }
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": "HN",
+      "text_id": "TID_REGION_HONDURAS",
+      "identifier_fields": {
+        "Name": "HN",
+        "TID": "TID_REGION_HONDURAS"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": "HK",
+      "text_id": "TID_REGION_HONG_KONG",
+      "identifier_fields": {
+        "Name": "HK",
+        "TID": "TID_REGION_HONG_KONG"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": "HU",
+      "text_id": "TID_REGION_HUNGARY",
+      "identifier_fields": {
+        "Name": "HU",
+        "TID": "TID_REGION_HUNGARY"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": "IS",
+      "text_id": "TID_REGION_ICELAND",
+      "identifier_fields": {
+        "Name": "IS",
+        "TID": "TID_REGION_ICELAND"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": "IN",
+      "text_id": "TID_REGION_INDIA",
+      "identifier_fields": {
+        "Name": "IN",
+        "TID": "TID_REGION_INDIA"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": "ID",
+      "text_id": "TID_REGION_INDONESIA",
+      "identifier_fields": {
+        "Name": "ID",
+        "TID": "TID_REGION_INDONESIA"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": "IR",
+      "text_id": "TID_REGION_IRAN",
+      "identifier_fields": {
+        "Name": "IR",
+        "TID": "TID_REGION_IRAN"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": "IQ",
+      "text_id": "TID_REGION_IRAQ",
+      "identifier_fields": {
+        "Name": "IQ",
+        "TID": "TID_REGION_IRAQ"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": "IE",
+      "text_id": "TID_REGION_IRELAND",
+      "identifier_fields": {
+        "Name": "IE",
+        "TID": "TID_REGION_IRELAND"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": "IM",
+      "text_id": "TID_REGION_ISLE_OF_MAN",
+      "identifier_fields": {
+        "Name": "IM",
+        "TID": "TID_REGION_ISLE_OF_MAN"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": "IL",
+      "text_id": "TID_REGION_ISRAEL",
+      "identifier_fields": {
+        "Name": "IL",
+        "TID": "TID_REGION_ISRAEL"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": "IT",
+      "text_id": "TID_REGION_ITALY",
+      "identifier_fields": {
+        "Name": "IT",
+        "TID": "TID_REGION_ITALY"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": "JM",
+      "text_id": "TID_REGION_JAMAICA",
+      "identifier_fields": {
+        "Name": "JM",
+        "TID": "TID_REGION_JAMAICA"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": "JP",
+      "text_id": "TID_REGION_JAPAN",
+      "identifier_fields": {
+        "Name": "JP",
+        "TID": "TID_REGION_JAPAN"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": "JE",
+      "text_id": "TID_REGION_JERSEY",
+      "identifier_fields": {
+        "Name": "JE",
+        "TID": "TID_REGION_JERSEY"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": "JO",
+      "text_id": "TID_REGION_JORDAN",
+      "identifier_fields": {
+        "Name": "JO",
+        "TID": "TID_REGION_JORDAN"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": "KZ",
+      "text_id": "TID_REGION_KAZAKHSTAN",
+      "identifier_fields": {
+        "Name": "KZ",
+        "TID": "TID_REGION_KAZAKHSTAN"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": "KE",
+      "text_id": "TID_REGION_KENYA",
+      "identifier_fields": {
+        "Name": "KE",
+        "TID": "TID_REGION_KENYA"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": "KI",
+      "text_id": "TID_REGION_KIRIBATI",
+      "identifier_fields": {
+        "Name": "KI",
+        "TID": "TID_REGION_KIRIBATI"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": "XK",
+      "text_id": "TID_REGION_KOSOVO",
+      "identifier_fields": {
+        "Name": "XK",
+        "TID": "TID_REGION_KOSOVO"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": "KW",
+      "text_id": "TID_REGION_KUWAIT",
+      "identifier_fields": {
+        "Name": "KW",
+        "TID": "TID_REGION_KUWAIT"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": "KG",
+      "text_id": "TID_REGION_KYRGYZSTAN",
+      "identifier_fields": {
+        "Name": "KG",
+        "TID": "TID_REGION_KYRGYZSTAN"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": "LA",
+      "text_id": "TID_REGION_LAOS",
+      "identifier_fields": {
+        "Name": "LA",
+        "TID": "TID_REGION_LAOS"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": "LV",
+      "text_id": "TID_REGION_LATVIA",
+      "identifier_fields": {
+        "Name": "LV",
+        "TID": "TID_REGION_LATVIA"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": "LB",
+      "text_id": "TID_REGION_LEBANON",
+      "identifier_fields": {
+        "Name": "LB",
+        "TID": "TID_REGION_LEBANON"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": "LS",
+      "text_id": "TID_REGION_LESOTHO",
+      "identifier_fields": {
+        "Name": "LS",
+        "TID": "TID_REGION_LESOTHO"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": "LR",
+      "text_id": "TID_REGION_LIBERIA",
+      "identifier_fields": {
+        "Name": "LR",
+        "TID": "TID_REGION_LIBERIA"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": "LY",
+      "text_id": "TID_REGION_LIBYA",
+      "identifier_fields": {
+        "Name": "LY",
+        "TID": "TID_REGION_LIBYA"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": "LI",
+      "text_id": "TID_REGION_LIECHTENSTEIN",
+      "identifier_fields": {
+        "Name": "LI",
+        "TID": "TID_REGION_LIECHTENSTEIN"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": "LT",
+      "text_id": "TID_REGION_LITHUANIA",
+      "identifier_fields": {
+        "Name": "LT",
+        "TID": "TID_REGION_LITHUANIA"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": "LU",
+      "text_id": "TID_REGION_LUXEMBOURG",
+      "identifier_fields": {
+        "Name": "LU",
+        "TID": "TID_REGION_LUXEMBOURG"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": "MO",
+      "text_id": "TID_REGION_MACAU",
+      "identifier_fields": {
+        "Name": "MO",
+        "TID": "TID_REGION_MACAU"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": "MK",
+      "text_id": "TID_REGION_NORTH_MACEDONIA",
+      "identifier_fields": {
+        "Name": "MK",
+        "TID": "TID_REGION_NORTH_MACEDONIA"
+      }
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": "MG",
+      "text_id": "TID_REGION_MADAGASCAR",
+      "identifier_fields": {
+        "Name": "MG",
+        "TID": "TID_REGION_MADAGASCAR"
+      }
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": "MW",
+      "text_id": "TID_REGION_MALAWI",
+      "identifier_fields": {
+        "Name": "MW",
+        "TID": "TID_REGION_MALAWI"
+      }
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": "MY",
+      "text_id": "TID_REGION_MALAYSIA",
+      "identifier_fields": {
+        "Name": "MY",
+        "TID": "TID_REGION_MALAYSIA"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": "MV",
+      "text_id": "TID_REGION_MALDIVES",
+      "identifier_fields": {
+        "Name": "MV",
+        "TID": "TID_REGION_MALDIVES"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": "ML",
+      "text_id": "TID_REGION_MALI",
+      "identifier_fields": {
+        "Name": "ML",
+        "TID": "TID_REGION_MALI"
+      }
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": "MT",
+      "text_id": "TID_REGION_MALTA",
+      "identifier_fields": {
+        "Name": "MT",
+        "TID": "TID_REGION_MALTA"
+      }
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": "MH",
+      "text_id": "TID_REGION_MARSHALL_ISLANDS",
+      "identifier_fields": {
+        "Name": "MH",
+        "TID": "TID_REGION_MARSHALL_ISLANDS"
+      }
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": "MQ",
+      "text_id": "TID_REGION_MARTINIQUE",
+      "identifier_fields": {
+        "Name": "MQ",
+        "TID": "TID_REGION_MARTINIQUE"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": "MR",
+      "text_id": "TID_REGION_MAURITANIA",
+      "identifier_fields": {
+        "Name": "MR",
+        "TID": "TID_REGION_MAURITANIA"
+      }
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": "MU",
+      "text_id": "TID_REGION_MAURITIUS",
+      "identifier_fields": {
+        "Name": "MU",
+        "TID": "TID_REGION_MAURITIUS"
+      }
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": "YT",
+      "text_id": "TID_REGION_MAYOTTE",
+      "identifier_fields": {
+        "Name": "YT",
+        "TID": "TID_REGION_MAYOTTE"
+      }
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": "MX",
+      "text_id": "TID_REGION_MEXICO",
+      "identifier_fields": {
+        "Name": "MX",
+        "TID": "TID_REGION_MEXICO"
+      }
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": "FM",
+      "text_id": "TID_REGION_MICRONESIA",
+      "identifier_fields": {
+        "Name": "FM",
+        "TID": "TID_REGION_MICRONESIA"
+      }
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": "MD",
+      "text_id": "TID_REGION_MOLDOVA",
+      "identifier_fields": {
+        "Name": "MD",
+        "TID": "TID_REGION_MOLDOVA"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": "MC",
+      "text_id": "TID_REGION_MONACO",
+      "identifier_fields": {
+        "Name": "MC",
+        "TID": "TID_REGION_MONACO"
+      }
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": "MN",
+      "text_id": "TID_REGION_MONGOLIA",
+      "identifier_fields": {
+        "Name": "MN",
+        "TID": "TID_REGION_MONGOLIA"
+      }
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": "ME",
+      "text_id": "TID_REGION_MONTENEGRO",
+      "identifier_fields": {
+        "Name": "ME",
+        "TID": "TID_REGION_MONTENEGRO"
+      }
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": "MS",
+      "text_id": "TID_REGION_MONTSERRAT",
+      "identifier_fields": {
+        "Name": "MS",
+        "TID": "TID_REGION_MONTSERRAT"
+      }
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": "MA",
+      "text_id": "TID_REGION_MOROCCO",
+      "identifier_fields": {
+        "Name": "MA",
+        "TID": "TID_REGION_MOROCCO"
+      }
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": "MZ",
+      "text_id": "TID_REGION_MOZAMBIQUE",
+      "identifier_fields": {
+        "Name": "MZ",
+        "TID": "TID_REGION_MOZAMBIQUE"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": "MM",
+      "text_id": "TID_REGION_MYANMAR_BURMA",
+      "identifier_fields": {
+        "Name": "MM",
+        "TID": "TID_REGION_MYANMAR_BURMA"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": "NA",
+      "text_id": "TID_REGION_NAMIBIA",
+      "identifier_fields": {
+        "Name": "NA",
+        "TID": "TID_REGION_NAMIBIA"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": "NR",
+      "text_id": "TID_REGION_NAURU",
+      "identifier_fields": {
+        "Name": "NR",
+        "TID": "TID_REGION_NAURU"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": "NP",
+      "text_id": "TID_REGION_NEPAL",
+      "identifier_fields": {
+        "Name": "NP",
+        "TID": "TID_REGION_NEPAL"
+      }
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": "NL",
+      "text_id": "TID_REGION_NETHERLANDS",
+      "identifier_fields": {
+        "Name": "NL",
+        "TID": "TID_REGION_NETHERLANDS"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": "NC",
+      "text_id": "TID_REGION_NEW_CALEDONIA",
+      "identifier_fields": {
+        "Name": "NC",
+        "TID": "TID_REGION_NEW_CALEDONIA"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": "NZ",
+      "text_id": "TID_REGION_NEW_ZEALAND",
+      "identifier_fields": {
+        "Name": "NZ",
+        "TID": "TID_REGION_NEW_ZEALAND"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": "NI",
+      "text_id": "TID_REGION_NICARAGUA",
+      "identifier_fields": {
+        "Name": "NI",
+        "TID": "TID_REGION_NICARAGUA"
+      }
+    },
+    {
+      "row_index": 173,
+      "primary_id": null,
+      "internal_name": "NE",
+      "text_id": "TID_REGION_NIGER",
+      "identifier_fields": {
+        "Name": "NE",
+        "TID": "TID_REGION_NIGER"
+      }
+    },
+    {
+      "row_index": 174,
+      "primary_id": null,
+      "internal_name": "NG",
+      "text_id": "TID_REGION_NIGERIA",
+      "identifier_fields": {
+        "Name": "NG",
+        "TID": "TID_REGION_NIGERIA"
+      }
+    },
+    {
+      "row_index": 175,
+      "primary_id": null,
+      "internal_name": "NU",
+      "text_id": "TID_REGION_NIUE",
+      "identifier_fields": {
+        "Name": "NU",
+        "TID": "TID_REGION_NIUE"
+      }
+    },
+    {
+      "row_index": 176,
+      "primary_id": null,
+      "internal_name": "NF",
+      "text_id": "TID_REGION_NORFOLK_ISLAND",
+      "identifier_fields": {
+        "Name": "NF",
+        "TID": "TID_REGION_NORFOLK_ISLAND"
+      }
+    },
+    {
+      "row_index": 177,
+      "primary_id": null,
+      "internal_name": "KP",
+      "text_id": "TID_REGION_NORTH_KOREA",
+      "identifier_fields": {
+        "Name": "KP",
+        "TID": "TID_REGION_NORTH_KOREA"
+      }
+    },
+    {
+      "row_index": 178,
+      "primary_id": null,
+      "internal_name": "MP",
+      "text_id": "TID_REGION_NORTHERN_MARIANA_ISLANDS",
+      "identifier_fields": {
+        "Name": "MP",
+        "TID": "TID_REGION_NORTHERN_MARIANA_ISLANDS"
+      }
+    },
+    {
+      "row_index": 179,
+      "primary_id": null,
+      "internal_name": "NO",
+      "text_id": "TID_REGION_NORWAY",
+      "identifier_fields": {
+        "Name": "NO",
+        "TID": "TID_REGION_NORWAY"
+      }
+    },
+    {
+      "row_index": 180,
+      "primary_id": null,
+      "internal_name": "OM",
+      "text_id": "TID_REGION_OMAN",
+      "identifier_fields": {
+        "Name": "OM",
+        "TID": "TID_REGION_OMAN"
+      }
+    },
+    {
+      "row_index": 181,
+      "primary_id": null,
+      "internal_name": "PK",
+      "text_id": "TID_REGION_PAKISTAN",
+      "identifier_fields": {
+        "Name": "PK",
+        "TID": "TID_REGION_PAKISTAN"
+      }
+    },
+    {
+      "row_index": 182,
+      "primary_id": null,
+      "internal_name": "PW",
+      "text_id": "TID_REGION_PALAU",
+      "identifier_fields": {
+        "Name": "PW",
+        "TID": "TID_REGION_PALAU"
+      }
+    },
+    {
+      "row_index": 183,
+      "primary_id": null,
+      "internal_name": "PS",
+      "text_id": "TID_REGION_PALESTINE",
+      "identifier_fields": {
+        "Name": "PS",
+        "TID": "TID_REGION_PALESTINE"
+      }
+    },
+    {
+      "row_index": 184,
+      "primary_id": null,
+      "internal_name": "PA",
+      "text_id": "TID_REGION_PANAMA",
+      "identifier_fields": {
+        "Name": "PA",
+        "TID": "TID_REGION_PANAMA"
+      }
+    },
+    {
+      "row_index": 185,
+      "primary_id": null,
+      "internal_name": "PG",
+      "text_id": "TID_REGION_PAPUA_NEW_GUINEA",
+      "identifier_fields": {
+        "Name": "PG",
+        "TID": "TID_REGION_PAPUA_NEW_GUINEA"
+      }
+    },
+    {
+      "row_index": 186,
+      "primary_id": null,
+      "internal_name": "PY",
+      "text_id": "TID_REGION_PARAGUAY",
+      "identifier_fields": {
+        "Name": "PY",
+        "TID": "TID_REGION_PARAGUAY"
+      }
+    },
+    {
+      "row_index": 187,
+      "primary_id": null,
+      "internal_name": "PE",
+      "text_id": "TID_REGION_PERU",
+      "identifier_fields": {
+        "Name": "PE",
+        "TID": "TID_REGION_PERU"
+      }
+    },
+    {
+      "row_index": 188,
+      "primary_id": null,
+      "internal_name": "PH",
+      "text_id": "TID_REGION_PHILIPPINES",
+      "identifier_fields": {
+        "Name": "PH",
+        "TID": "TID_REGION_PHILIPPINES"
+      }
+    },
+    {
+      "row_index": 189,
+      "primary_id": null,
+      "internal_name": "PN",
+      "text_id": "TID_REGION_PITCAIRN_ISLANDS",
+      "identifier_fields": {
+        "Name": "PN",
+        "TID": "TID_REGION_PITCAIRN_ISLANDS"
+      }
+    },
+    {
+      "row_index": 190,
+      "primary_id": null,
+      "internal_name": "PL",
+      "text_id": "TID_REGION_POLAND",
+      "identifier_fields": {
+        "Name": "PL",
+        "TID": "TID_REGION_POLAND"
+      }
+    },
+    {
+      "row_index": 191,
+      "primary_id": null,
+      "internal_name": "PT",
+      "text_id": "TID_REGION_PORTUGAL",
+      "identifier_fields": {
+        "Name": "PT",
+        "TID": "TID_REGION_PORTUGAL"
+      }
+    },
+    {
+      "row_index": 192,
+      "primary_id": null,
+      "internal_name": "PR",
+      "text_id": "TID_REGION_PUERTO_RICO",
+      "identifier_fields": {
+        "Name": "PR",
+        "TID": "TID_REGION_PUERTO_RICO"
+      }
+    },
+    {
+      "row_index": 193,
+      "primary_id": null,
+      "internal_name": "QA",
+      "text_id": "TID_REGION_QATAR",
+      "identifier_fields": {
+        "Name": "QA",
+        "TID": "TID_REGION_QATAR"
+      }
+    },
+    {
+      "row_index": 194,
+      "primary_id": null,
+      "internal_name": "RE",
+      "text_id": "TID_REGION_R_UNION",
+      "identifier_fields": {
+        "Name": "RE",
+        "TID": "TID_REGION_R_UNION"
+      }
+    },
+    {
+      "row_index": 195,
+      "primary_id": null,
+      "internal_name": "RO",
+      "text_id": "TID_REGION_ROMANIA",
+      "identifier_fields": {
+        "Name": "RO",
+        "TID": "TID_REGION_ROMANIA"
+      }
+    },
+    {
+      "row_index": 196,
+      "primary_id": null,
+      "internal_name": "RU",
+      "text_id": "TID_REGION_RUSSIA",
+      "identifier_fields": {
+        "Name": "RU",
+        "TID": "TID_REGION_RUSSIA"
+      }
+    },
+    {
+      "row_index": 197,
+      "primary_id": null,
+      "internal_name": "RW",
+      "text_id": "TID_REGION_RWANDA",
+      "identifier_fields": {
+        "Name": "RW",
+        "TID": "TID_REGION_RWANDA"
+      }
+    },
+    {
+      "row_index": 198,
+      "primary_id": null,
+      "internal_name": "BL",
+      "text_id": "TID_REGION_SAINT_BARTH_LEMY",
+      "identifier_fields": {
+        "Name": "BL",
+        "TID": "TID_REGION_SAINT_BARTH_LEMY"
+      }
+    },
+    {
+      "row_index": 199,
+      "primary_id": null,
+      "internal_name": "SH",
+      "text_id": "TID_REGION_SAINT_HELENA",
+      "identifier_fields": {
+        "Name": "SH",
+        "TID": "TID_REGION_SAINT_HELENA"
+      }
+    },
+    {
+      "row_index": 200,
+      "primary_id": null,
+      "internal_name": "KN",
+      "text_id": "TID_REGION_SAINT_KITTS_AND_NEVIS",
+      "identifier_fields": {
+        "Name": "KN",
+        "TID": "TID_REGION_SAINT_KITTS_AND_NEVIS"
+      }
+    },
+    {
+      "row_index": 201,
+      "primary_id": null,
+      "internal_name": "LC",
+      "text_id": "TID_REGION_SAINT_LUCIA",
+      "identifier_fields": {
+        "Name": "LC",
+        "TID": "TID_REGION_SAINT_LUCIA"
+      }
+    },
+    {
+      "row_index": 202,
+      "primary_id": null,
+      "internal_name": "MF",
+      "text_id": "TID_REGION_SAINT_MARTIN",
+      "identifier_fields": {
+        "Name": "MF",
+        "TID": "TID_REGION_SAINT_MARTIN"
+      }
+    },
+    {
+      "row_index": 203,
+      "primary_id": null,
+      "internal_name": "PM",
+      "text_id": "TID_REGION_SAINT_PIERRE_AND_MIQUELON",
+      "identifier_fields": {
+        "Name": "PM",
+        "TID": "TID_REGION_SAINT_PIERRE_AND_MIQUELON"
+      }
+    },
+    {
+      "row_index": 204,
+      "primary_id": null,
+      "internal_name": "WS",
+      "text_id": "TID_REGION_SAMOA",
+      "identifier_fields": {
+        "Name": "WS",
+        "TID": "TID_REGION_SAMOA"
+      }
+    },
+    {
+      "row_index": 205,
+      "primary_id": null,
+      "internal_name": "SM",
+      "text_id": "TID_REGION_SAN_MARINO",
+      "identifier_fields": {
+        "Name": "SM",
+        "TID": "TID_REGION_SAN_MARINO"
+      }
+    },
+    {
+      "row_index": 206,
+      "primary_id": null,
+      "internal_name": "ST",
+      "text_id": "TID_REGION_S_O_TOM_AND_PR_NCIPE",
+      "identifier_fields": {
+        "Name": "ST",
+        "TID": "TID_REGION_S_O_TOM_AND_PR_NCIPE"
+      }
+    },
+    {
+      "row_index": 207,
+      "primary_id": null,
+      "internal_name": "SA",
+      "text_id": "TID_REGION_SAUDI_ARABIA",
+      "identifier_fields": {
+        "Name": "SA",
+        "TID": "TID_REGION_SAUDI_ARABIA"
+      }
+    },
+    {
+      "row_index": 208,
+      "primary_id": null,
+      "internal_name": "SN",
+      "text_id": "TID_REGION_SENEGAL",
+      "identifier_fields": {
+        "Name": "SN",
+        "TID": "TID_REGION_SENEGAL"
+      }
+    },
+    {
+      "row_index": 209,
+      "primary_id": null,
+      "internal_name": "RS",
+      "text_id": "TID_REGION_SERBIA",
+      "identifier_fields": {
+        "Name": "RS",
+        "TID": "TID_REGION_SERBIA"
+      }
+    },
+    {
+      "row_index": 210,
+      "primary_id": null,
+      "internal_name": "SC",
+      "text_id": "TID_REGION_SEYCHELLES",
+      "identifier_fields": {
+        "Name": "SC",
+        "TID": "TID_REGION_SEYCHELLES"
+      }
+    },
+    {
+      "row_index": 211,
+      "primary_id": null,
+      "internal_name": "SL",
+      "text_id": "TID_REGION_SIERRA_LEONE",
+      "identifier_fields": {
+        "Name": "SL",
+        "TID": "TID_REGION_SIERRA_LEONE"
+      }
+    },
+    {
+      "row_index": 212,
+      "primary_id": null,
+      "internal_name": "SG",
+      "text_id": "TID_REGION_SINGAPORE",
+      "identifier_fields": {
+        "Name": "SG",
+        "TID": "TID_REGION_SINGAPORE"
+      }
+    },
+    {
+      "row_index": 213,
+      "primary_id": null,
+      "internal_name": "SX",
+      "text_id": "TID_REGION_SINT_MAARTEN",
+      "identifier_fields": {
+        "Name": "SX",
+        "TID": "TID_REGION_SINT_MAARTEN"
+      }
+    },
+    {
+      "row_index": 214,
+      "primary_id": null,
+      "internal_name": "SK",
+      "text_id": "TID_REGION_SLOVAKIA",
+      "identifier_fields": {
+        "Name": "SK",
+        "TID": "TID_REGION_SLOVAKIA"
+      }
+    },
+    {
+      "row_index": 215,
+      "primary_id": null,
+      "internal_name": "SI",
+      "text_id": "TID_REGION_SLOVENIA",
+      "identifier_fields": {
+        "Name": "SI",
+        "TID": "TID_REGION_SLOVENIA"
+      }
+    },
+    {
+      "row_index": 216,
+      "primary_id": null,
+      "internal_name": "SB",
+      "text_id": "TID_REGION_SOLOMON_ISLANDS",
+      "identifier_fields": {
+        "Name": "SB",
+        "TID": "TID_REGION_SOLOMON_ISLANDS"
+      }
+    },
+    {
+      "row_index": 217,
+      "primary_id": null,
+      "internal_name": "SO",
+      "text_id": "TID_REGION_SOMALIA",
+      "identifier_fields": {
+        "Name": "SO",
+        "TID": "TID_REGION_SOMALIA"
+      }
+    },
+    {
+      "row_index": 218,
+      "primary_id": null,
+      "internal_name": "ZA",
+      "text_id": "TID_REGION_SOUTH_AFRICA",
+      "identifier_fields": {
+        "Name": "ZA",
+        "TID": "TID_REGION_SOUTH_AFRICA"
+      }
+    },
+    {
+      "row_index": 219,
+      "primary_id": null,
+      "internal_name": "KR",
+      "text_id": "TID_REGION_SOUTH_KOREA",
+      "identifier_fields": {
+        "Name": "KR",
+        "TID": "TID_REGION_SOUTH_KOREA"
+      }
+    },
+    {
+      "row_index": 220,
+      "primary_id": null,
+      "internal_name": "SS",
+      "text_id": "TID_REGION_SOUTH_SUDAN",
+      "identifier_fields": {
+        "Name": "SS",
+        "TID": "TID_REGION_SOUTH_SUDAN"
+      }
+    },
+    {
+      "row_index": 221,
+      "primary_id": null,
+      "internal_name": "ES",
+      "text_id": "TID_REGION_SPAIN",
+      "identifier_fields": {
+        "Name": "ES",
+        "TID": "TID_REGION_SPAIN"
+      }
+    },
+    {
+      "row_index": 222,
+      "primary_id": null,
+      "internal_name": "LK",
+      "text_id": "TID_REGION_SRI_LANKA",
+      "identifier_fields": {
+        "Name": "LK",
+        "TID": "TID_REGION_SRI_LANKA"
+      }
+    },
+    {
+      "row_index": 223,
+      "primary_id": null,
+      "internal_name": "VC",
+      "text_id": "TID_REGION_ST_VINCENT_GRENADINES",
+      "identifier_fields": {
+        "Name": "VC",
+        "TID": "TID_REGION_ST_VINCENT_GRENADINES"
+      }
+    },
+    {
+      "row_index": 224,
+      "primary_id": null,
+      "internal_name": "SD",
+      "text_id": "TID_REGION_SUDAN",
+      "identifier_fields": {
+        "Name": "SD",
+        "TID": "TID_REGION_SUDAN"
+      }
+    },
+    {
+      "row_index": 225,
+      "primary_id": null,
+      "internal_name": "SR",
+      "text_id": "TID_REGION_SURINAME",
+      "identifier_fields": {
+        "Name": "SR",
+        "TID": "TID_REGION_SURINAME"
+      }
+    },
+    {
+      "row_index": 226,
+      "primary_id": null,
+      "internal_name": "SJ",
+      "text_id": "TID_REGION_SVALBARD_AND_JAN_MAYEN",
+      "identifier_fields": {
+        "Name": "SJ",
+        "TID": "TID_REGION_SVALBARD_AND_JAN_MAYEN"
+      }
+    },
+    {
+      "row_index": 227,
+      "primary_id": null,
+      "internal_name": "SZ",
+      "text_id": "TID_REGION_SWAZILAND",
+      "identifier_fields": {
+        "Name": "SZ",
+        "TID": "TID_REGION_SWAZILAND"
+      }
+    },
+    {
+      "row_index": 228,
+      "primary_id": null,
+      "internal_name": "SE",
+      "text_id": "TID_REGION_SWEDEN",
+      "identifier_fields": {
+        "Name": "SE",
+        "TID": "TID_REGION_SWEDEN"
+      }
+    },
+    {
+      "row_index": 229,
+      "primary_id": null,
+      "internal_name": "CH",
+      "text_id": "TID_REGION_SWITZERLAND",
+      "identifier_fields": {
+        "Name": "CH",
+        "TID": "TID_REGION_SWITZERLAND"
+      }
+    },
+    {
+      "row_index": 230,
+      "primary_id": null,
+      "internal_name": "SY",
+      "text_id": "TID_REGION_SYRIA",
+      "identifier_fields": {
+        "Name": "SY",
+        "TID": "TID_REGION_SYRIA"
+      }
+    },
+    {
+      "row_index": 231,
+      "primary_id": null,
+      "internal_name": "TW",
+      "text_id": "TID_REGION_TAIWAN",
+      "identifier_fields": {
+        "Name": "TW",
+        "TID": "TID_REGION_TAIWAN"
+      }
+    },
+    {
+      "row_index": 232,
+      "primary_id": null,
+      "internal_name": "TJ",
+      "text_id": "TID_REGION_TAJIKISTAN",
+      "identifier_fields": {
+        "Name": "TJ",
+        "TID": "TID_REGION_TAJIKISTAN"
+      }
+    },
+    {
+      "row_index": 233,
+      "primary_id": null,
+      "internal_name": "TZ",
+      "text_id": "TID_REGION_TANZANIA",
+      "identifier_fields": {
+        "Name": "TZ",
+        "TID": "TID_REGION_TANZANIA"
+      }
+    },
+    {
+      "row_index": 234,
+      "primary_id": null,
+      "internal_name": "TH",
+      "text_id": "TID_REGION_THAILAND",
+      "identifier_fields": {
+        "Name": "TH",
+        "TID": "TID_REGION_THAILAND"
+      }
+    },
+    {
+      "row_index": 235,
+      "primary_id": null,
+      "internal_name": "TL",
+      "text_id": "TID_REGION_TIMOR_LESTE",
+      "identifier_fields": {
+        "Name": "TL",
+        "TID": "TID_REGION_TIMOR_LESTE"
+      }
+    },
+    {
+      "row_index": 236,
+      "primary_id": null,
+      "internal_name": "TG",
+      "text_id": "TID_REGION_TOGO",
+      "identifier_fields": {
+        "Name": "TG",
+        "TID": "TID_REGION_TOGO"
+      }
+    },
+    {
+      "row_index": 237,
+      "primary_id": null,
+      "internal_name": "TK",
+      "text_id": "TID_REGION_TOKELAU",
+      "identifier_fields": {
+        "Name": "TK",
+        "TID": "TID_REGION_TOKELAU"
+      }
+    },
+    {
+      "row_index": 238,
+      "primary_id": null,
+      "internal_name": "TO",
+      "text_id": "TID_REGION_TONGA",
+      "identifier_fields": {
+        "Name": "TO",
+        "TID": "TID_REGION_TONGA"
+      }
+    },
+    {
+      "row_index": 239,
+      "primary_id": null,
+      "internal_name": "TT",
+      "text_id": "TID_REGION_TRINIDAD_AND_TOBAGO",
+      "identifier_fields": {
+        "Name": "TT",
+        "TID": "TID_REGION_TRINIDAD_AND_TOBAGO"
+      }
+    },
+    {
+      "row_index": 240,
+      "primary_id": null,
+      "internal_name": "TA",
+      "text_id": "TID_REGION_TRISTAN_DA_CUNHA",
+      "identifier_fields": {
+        "Name": "TA",
+        "TID": "TID_REGION_TRISTAN_DA_CUNHA"
+      }
+    },
+    {
+      "row_index": 241,
+      "primary_id": null,
+      "internal_name": "TN",
+      "text_id": "TID_REGION_TUNISIA",
+      "identifier_fields": {
+        "Name": "TN",
+        "TID": "TID_REGION_TUNISIA"
+      }
+    },
+    {
+      "row_index": 242,
+      "primary_id": null,
+      "internal_name": "TR",
+      "text_id": "TID_REGION_T_RKIYE",
+      "identifier_fields": {
+        "Name": "TR",
+        "TID": "TID_REGION_T_RKIYE"
+      }
+    },
+    {
+      "row_index": 243,
+      "primary_id": null,
+      "internal_name": "TM",
+      "text_id": "TID_REGION_TURKMENISTAN",
+      "identifier_fields": {
+        "Name": "TM",
+        "TID": "TID_REGION_TURKMENISTAN"
+      }
+    },
+    {
+      "row_index": 244,
+      "primary_id": null,
+      "internal_name": "TC",
+      "text_id": "TID_REGION_TURKS_AND_CAICOS_ISLANDS",
+      "identifier_fields": {
+        "Name": "TC",
+        "TID": "TID_REGION_TURKS_AND_CAICOS_ISLANDS"
+      }
+    },
+    {
+      "row_index": 245,
+      "primary_id": null,
+      "internal_name": "TV",
+      "text_id": "TID_REGION_TUVALU",
+      "identifier_fields": {
+        "Name": "TV",
+        "TID": "TID_REGION_TUVALU"
+      }
+    },
+    {
+      "row_index": 246,
+      "primary_id": null,
+      "internal_name": "UM",
+      "text_id": "TID_REGION_U_S_OUTLYING_ISLANDS",
+      "identifier_fields": {
+        "Name": "UM",
+        "TID": "TID_REGION_U_S_OUTLYING_ISLANDS"
+      }
+    },
+    {
+      "row_index": 247,
+      "primary_id": null,
+      "internal_name": "VI",
+      "text_id": "TID_REGION_U_S_VIRGIN_ISLANDS",
+      "identifier_fields": {
+        "Name": "VI",
+        "TID": "TID_REGION_U_S_VIRGIN_ISLANDS"
+      }
+    },
+    {
+      "row_index": 248,
+      "primary_id": null,
+      "internal_name": "UG",
+      "text_id": "TID_REGION_UGANDA",
+      "identifier_fields": {
+        "Name": "UG",
+        "TID": "TID_REGION_UGANDA"
+      }
+    },
+    {
+      "row_index": 249,
+      "primary_id": null,
+      "internal_name": "UA",
+      "text_id": "TID_REGION_UKRAINE",
+      "identifier_fields": {
+        "Name": "UA",
+        "TID": "TID_REGION_UKRAINE"
+      }
+    },
+    {
+      "row_index": 250,
+      "primary_id": null,
+      "internal_name": "AE",
+      "text_id": "TID_REGION_UNITED_ARAB_EMIRATES",
+      "identifier_fields": {
+        "Name": "AE",
+        "TID": "TID_REGION_UNITED_ARAB_EMIRATES"
+      }
+    },
+    {
+      "row_index": 251,
+      "primary_id": null,
+      "internal_name": "GB",
+      "text_id": "TID_REGION_UNITED_KINGDOM",
+      "identifier_fields": {
+        "Name": "GB",
+        "TID": "TID_REGION_UNITED_KINGDOM"
+      }
+    },
+    {
+      "row_index": 252,
+      "primary_id": null,
+      "internal_name": "US",
+      "text_id": "TID_REGION_UNITED_STATES",
+      "identifier_fields": {
+        "Name": "US",
+        "TID": "TID_REGION_UNITED_STATES"
+      }
+    },
+    {
+      "row_index": 253,
+      "primary_id": null,
+      "internal_name": "UY",
+      "text_id": "TID_REGION_URUGUAY",
+      "identifier_fields": {
+        "Name": "UY",
+        "TID": "TID_REGION_URUGUAY"
+      }
+    },
+    {
+      "row_index": 254,
+      "primary_id": null,
+      "internal_name": "UZ",
+      "text_id": "TID_REGION_UZBEKISTAN",
+      "identifier_fields": {
+        "Name": "UZ",
+        "TID": "TID_REGION_UZBEKISTAN"
+      }
+    },
+    {
+      "row_index": 255,
+      "primary_id": null,
+      "internal_name": "VU",
+      "text_id": "TID_REGION_VANUATU",
+      "identifier_fields": {
+        "Name": "VU",
+        "TID": "TID_REGION_VANUATU"
+      }
+    },
+    {
+      "row_index": 256,
+      "primary_id": null,
+      "internal_name": "VA",
+      "text_id": "TID_REGION_VATICAN_CITY",
+      "identifier_fields": {
+        "Name": "VA",
+        "TID": "TID_REGION_VATICAN_CITY"
+      }
+    },
+    {
+      "row_index": 257,
+      "primary_id": null,
+      "internal_name": "VE",
+      "text_id": "TID_REGION_VENEZUELA",
+      "identifier_fields": {
+        "Name": "VE",
+        "TID": "TID_REGION_VENEZUELA"
+      }
+    },
+    {
+      "row_index": 258,
+      "primary_id": null,
+      "internal_name": "VN",
+      "text_id": "TID_REGION_VIETNAM",
+      "identifier_fields": {
+        "Name": "VN",
+        "TID": "TID_REGION_VIETNAM"
+      }
+    },
+    {
+      "row_index": 259,
+      "primary_id": null,
+      "internal_name": "WF",
+      "text_id": "TID_REGION_WALLIS_AND_FUTUNA",
+      "identifier_fields": {
+        "Name": "WF",
+        "TID": "TID_REGION_WALLIS_AND_FUTUNA"
+      }
+    },
+    {
+      "row_index": 260,
+      "primary_id": null,
+      "internal_name": "EH",
+      "text_id": "TID_REGION_WESTERN_SAHARA",
+      "identifier_fields": {
+        "Name": "EH",
+        "TID": "TID_REGION_WESTERN_SAHARA"
+      }
+    },
+    {
+      "row_index": 261,
+      "primary_id": null,
+      "internal_name": "YE",
+      "text_id": "TID_REGION_YEMEN",
+      "identifier_fields": {
+        "Name": "YE",
+        "TID": "TID_REGION_YEMEN"
+      }
+    },
+    {
+      "row_index": 262,
+      "primary_id": null,
+      "internal_name": "ZM",
+      "text_id": "TID_REGION_ZAMBIA",
+      "identifier_fields": {
+        "Name": "ZM",
+        "TID": "TID_REGION_ZAMBIA"
+      }
+    },
+    {
+      "row_index": 263,
+      "primary_id": null,
+      "internal_name": "ZW",
+      "text_id": "TID_REGION_ZIMBABWE",
+      "identifier_fields": {
+        "Name": "ZW",
+        "TID": "TID_REGION_ZIMBABWE"
+      }
+    },
+    {
+      "row_index": 264,
+      "primary_id": null,
+      "internal_name": "CUSTOM1",
+      "text_id": "TID_REGION_CUSTOM1",
+      "identifier_fields": {
+        "Name": "CUSTOM1",
+        "TID": "TID_REGION_CUSTOM1"
+      }
+    },
+    {
+      "row_index": 265,
+      "primary_id": null,
+      "internal_name": "CUSTOM2",
+      "text_id": "TID_REGION_CUSTOM2",
+      "identifier_fields": {
+        "Name": "CUSTOM2",
+        "TID": "TID_REGION_CUSTOM2"
+      }
+    },
+    {
+      "row_index": 266,
+      "primary_id": null,
+      "internal_name": "CUSTOM3",
+      "text_id": "TID_REGION_CUSTOM3",
+      "identifier_fields": {
+        "Name": "CUSTOM3",
+        "TID": "TID_REGION_CUSTOM3"
+      }
+    },
+    {
+      "row_index": 267,
+      "primary_id": null,
+      "internal_name": "CUSTOM4",
+      "text_id": "TID_REGION_CUSTOM4",
+      "identifier_fields": {
+        "Name": "CUSTOM4",
+        "TID": "TID_REGION_CUSTOM4"
+      }
+    },
+    {
+      "row_index": 268,
+      "primary_id": null,
+      "internal_name": "CUSTOM5",
+      "text_id": "TID_REGION_CUSTOM5",
+      "identifier_fields": {
+        "Name": "CUSTOM5",
+        "TID": "TID_REGION_CUSTOM5"
+      }
+    },
+    {
+      "row_index": 269,
+      "primary_id": null,
+      "internal_name": "EU",
+      "text_id": "TID_REGION_EUROPE",
+      "identifier_fields": {
+        "Name": "EU",
+        "TID": "TID_REGION_EUROPE"
+      }
+    },
+    {
+      "row_index": 270,
+      "primary_id": null,
+      "internal_name": "AP",
+      "text_id": "TID_REGION_ASIA",
+      "identifier_fields": {
+        "Name": "AP",
+        "TID": "TID_REGION_ASIA"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3893 @@
+{
+  "category": "scenery",
+  "table": "logic/village_backgrounds",
+  "source_file": "logic/village_backgrounds.csv",
+  "record_count": 421,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "HomeDefault",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "HomeDefault",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "BBDefault",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "BBDefault",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_builderbase_stage01.sctx",
+        "VillageObjectLocator": "StageGateNext:gate_next_location"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "StageGatePrev:gate_prev_location"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Shipyard2:ship_location"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat2:boat_location"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BB_harbor:harbor_location"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "LootCartBB:loot_cart_bb_location"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "WarDefault",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "WarDefault",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_warbase_original.sctx"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "NPCDefault",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "NPCDefault",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "BuildingBasesSWF": "sc/background_npc_scenery_bases.sc",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "ClashyConstructs",
+      "text_id": "TID_SCENERY_CLASHY_CONSTRUCTS",
+      "identifier_fields": {
+        "Name": "ClashyConstructs",
+        "TID": "TID_SCENERY_CLASHY_CONSTRUCTS",
+        "Icon": "image/background_icons/scenery_clashy_constructs_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "Pirate",
+      "text_id": "TID_SCENERY_PIRATE",
+      "identifier_fields": {
+        "Name": "Pirate",
+        "TID": "TID_SCENERY_PIRATE",
+        "Icon": "image/background_icons/scenery_pirate_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "EpicWinter",
+      "text_id": "TID_SCENERY_EPIC_WINTER",
+      "identifier_fields": {
+        "Name": "EpicWinter",
+        "TID": "TID_SCENERY_EPIC_WINTER",
+        "Icon": "image/background_icons/scenery_epic_winter_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "Cny2021",
+      "text_id": "TID_SCENERY_HOG_MOUNTAIN",
+      "identifier_fields": {
+        "Name": "Cny2021",
+        "TID": "TID_SCENERY_HOG_MOUNTAIN",
+        "Icon": "image/background_icons/scenery_lunar_ny_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "Jungle",
+      "text_id": "TID_SCENERY_JUNGLE",
+      "identifier_fields": {
+        "Name": "Jungle",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_JUNGLE",
+        "Icon": "image/background_icons/scenery_basic_jungle.sctx"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "EpicJungle",
+      "text_id": "TID_SCENERY_EPIC_JUNGLE",
+      "identifier_fields": {
+        "Name": "EpicJungle",
+        "TID": "TID_SCENERY_EPIC_JUNGLE",
+        "Icon": "image/background_icons/scenery_epic_jungle_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "WarMake",
+      "text_id": "TID_INFERNO_TOWN_SCENERY",
+      "identifier_fields": {
+        "Name": "WarMake",
+        "TID": "TID_INFERNO_TOWN_SCENERY",
+        "Icon": "image/background_icons/scenery_warbase_make_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "Festival",
+      "text_id": "TID_9TH_CLASHIVERSARY_SCENERY",
+      "identifier_fields": {
+        "Name": "Festival",
+        "TID": "TID_9TH_CLASHIVERSARY_SCENERY",
+        "Icon": "image/background_icons/scenery_9th_anniversary_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "SpookyVillage",
+      "text_id": "TID_PUMPKIN_GRAVEYARD_SCENERY",
+      "identifier_fields": {
+        "Name": "SpookyVillage",
+        "TID": "TID_PUMPKIN_GRAVEYARD_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_spooky_dl_opt.sc",
+        "Icon": "image/background_icons/spooky_scenery_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "SnowDay",
+      "text_id": "TID_SNOWED_IN_SCENERY",
+      "identifier_fields": {
+        "Name": "SnowDay",
+        "TID": "TID_SNOWED_IN_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_snowedin_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_snowed_in_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "TigerMountain",
+      "text_id": "TID_TIGER_MOUNTAIN_SCENERY",
+      "identifier_fields": {
+        "Name": "TigerMountain",
+        "TID": "TID_TIGER_MOUNTAIN_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_cny2022_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_lunar_ny_22_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "Pixel",
+      "text_id": "TID_PIXEL_SCENERY",
+      "identifier_fields": {
+        "Name": "Pixel",
+        "TID": "TID_PIXEL_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_pixel_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_pixel_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "Primal",
+      "text_id": "TID_PRIMAL_SCENERY",
+      "identifier_fields": {
+        "Name": "Primal",
+        "TID": "TID_PRIMAL_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_primal_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_primal_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "Shadow",
+      "text_id": "TID_SHADOW_SCENERY",
+      "identifier_fields": {
+        "Name": "Shadow",
+        "TID": "TID_SHADOW_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_shadow_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_shadow_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "Royale",
+      "text_id": "TID_ROYALE_SCENERY",
+      "identifier_fields": {
+        "Name": "Royale",
+        "TID": "TID_ROYALE_SCENERY",
+        "Icon": "image/background_icons/scenery_royale_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "Summer",
+      "text_id": "TID_SUMMER_SCENERY",
+      "identifier_fields": {
+        "Name": "Summer",
+        "TID": "TID_SUMMER_SCENERY",
+        "Icon": "image/background_icons/scenery_summer_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "10thAnniversary",
+      "text_id": "TID_10TH_CLASHIVERSARY_SCENERY",
+      "identifier_fields": {
+        "Name": "10thAnniversary",
+        "TID": "TID_10TH_CLASHIVERSARY_SCENERY",
+        "Icon": "image/background_icons/scenery_10y_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "ClashFest",
+      "text_id": "TID_CLASHFEST_SCENERY",
+      "identifier_fields": {
+        "Name": "ClashFest",
+        "TID": "TID_CLASHFEST_SCENERY",
+        "Icon": "image/background_icons/scenery_clashfest_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "Magic",
+      "text_id": "TID_MAGIC_SCENERY",
+      "identifier_fields": {
+        "Name": "Magic",
+        "FreeBackground": "TRUE",
+        "TID": "TID_MAGIC_SCENERY",
+        "Icon": "image/background_icons/scenery_th15_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "EpicMagic",
+      "text_id": "TID_EPIC_MAGIC_SCENERY",
+      "identifier_fields": {
+        "Name": "EpicMagic",
+        "TID": "TID_EPIC_MAGIC_SCENERY",
+        "Icon": "image/background_icons/scenery_th15_epic_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "CapitalCore",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "CapitalCore",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2a",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2a",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2b",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2b",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2c",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2c",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": "CapitalCore_Raid",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "CapitalCore_Raid",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2d",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2d",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2a_Raid",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2a_Raid",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2b_Raid",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2b_Raid",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2c_Raid",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2c_Raid",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2d_Raid",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2d_Raid",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": "Spooky2022",
+      "text_id": "TID_SPOOKY2022_SCENERY",
+      "identifier_fields": {
+        "Name": "Spooky2022",
+        "TID": "TID_SPOOKY2022_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_spooky2022_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_spooky2022_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": "clashmas_2022",
+      "text_id": "TID_JOLLY_SCENERY",
+      "identifier_fields": {
+        "Name": "clashmas_2022",
+        "TID": "TID_JOLLY_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_clashmas_2022_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_jollyscenery_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": "Lny2023",
+      "text_id": "TID_MAGIC_THEATRE_SCENERY",
+      "identifier_fields": {
+        "Name": "Lny2023",
+        "TID": "TID_MAGIC_THEATRE_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_lny2023_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_lny2023_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": "Colorfest_2023",
+      "text_id": "TID_PAINTER_SCENERY",
+      "identifier_fields": {
+        "Name": "Colorfest_2023",
+        "TID": "TID_PAINTER_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_colorfest2023_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_color2023_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": "BB_Stage2",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "BB_Stage2",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "BuildingBasesSWF": "sc/bb_scenery_bases_cave.sc",
+        "Icon": "image/background_icons/scenery_builderbase_stage02.sctx",
+        "VillageObjectLocator": "StageGateNext:gate_next_location"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "StageGatePrev:gate_prev_location"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Shipyard2:ship_location"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat2:boat_location"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BB_harbor:harbor_location"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "LootCartBB:loot_cart_bb_location"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": "BBVillageBackground",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "BBVillageBackground"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": "DarkAges",
+      "text_id": "TID_DARK_AGES_SCENERY",
+      "identifier_fields": {
+        "Name": "DarkAges",
+        "TID": "TID_DARK_AGES_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_darkages2023_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_darkages2023_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": "BooksOfClash01",
+      "text_id": "TID_SCENERY_BOOKS_OF_CLASH",
+      "identifier_fields": {
+        "Name": "BooksOfClash01",
+        "TID": "TID_SCENERY_BOOKS_OF_CLASH",
+        "BuildingBasesSWF": "sc/scenery_bases_booksofclash01_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_books_of_clash_01_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": "League_23",
+      "text_id": "TID_CWL23_SCENERY",
+      "identifier_fields": {
+        "Name": "League_23",
+        "TID": "TID_CWL23_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_war_league23_bases_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_war_league23_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": "Goblin_Cave",
+      "text_id": "TID_SCENERY_GOBLIN_CAVES",
+      "identifier_fields": {
+        "Name": "Goblin_Cave",
+        "TID": "TID_SCENERY_GOBLIN_CAVES",
+        "BuildingBasesSWF": "sc/scenery_bases_goblincaves_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_goblin_cave_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2c_1",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2c_1",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": "Capital_layout_2c_1_Raid",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "Capital_layout_2c_1_Raid",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": "Chess",
+      "text_id": "TID_SCENERY_CHESS",
+      "identifier_fields": {
+        "Name": "Chess",
+        "TID": "TID_SCENERY_CHESS",
+        "BuildingBasesSWF": "sc/scenery_bases_chess_2023_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_chess2023_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": "BB_CrystalCaverns",
+      "text_id": "TID_SCENERY_CRYSTAL_CAVERNS",
+      "identifier_fields": {
+        "Name": "BB_CrystalCaverns",
+        "TID": "TID_SCENERY_CRYSTAL_CAVERNS",
+        "BuildingBasesSWF": "sc/bb_scenery_bases_cave.sc",
+        "Icon": "image/background_icons/scenery_bb_crystal_caverns_dl_opt.sctx",
+        "VillageObjectLocator": "StageGateNext:gate_next_location"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "StageGatePrev:gate_prev_location"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Shipyard2:ship_location"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat2:boat_location"
+      }
+    },
+    {
+      "row_index": 173,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BB_harbor:harbor_location"
+      }
+    },
+    {
+      "row_index": 174,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "LootCartBB:loot_cart_bb_location"
+      }
+    },
+    {
+      "row_index": 175,
+      "primary_id": null,
+      "internal_name": "Clashiversary_2023",
+      "text_id": "TID_SCENERY_FUTURE",
+      "identifier_fields": {
+        "Name": "Clashiversary_2023",
+        "TID": "TID_SCENERY_FUTURE",
+        "BuildingBasesSWF": "sc/scenery_bases_clashiversary2023_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_clashiversary_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 176,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 177,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 178,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 179,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 180,
+      "primary_id": null,
+      "internal_name": "Ghost2023",
+      "text_id": "TID_SCENERY_GHOST",
+      "identifier_fields": {
+        "Name": "Ghost2023",
+        "TID": "TID_SCENERY_GHOST",
+        "BuildingBasesSWF": "sc/scenery_bases_ghost2023_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_ghost23_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 181,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 182,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 183,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 184,
+      "primary_id": null,
+      "internal_name": "NPCDefault2",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "NPCDefault2",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "BuildingBasesSWF": "sc/background_npc_scenery_bases.sc",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 185,
+      "primary_id": null,
+      "internal_name": "NPCDefault3",
+      "text_id": "TID_SCENERY_CLASSIC",
+      "identifier_fields": {
+        "Name": "NPCDefault3",
+        "DefaultBackground": "TRUE",
+        "FreeBackground": "TRUE",
+        "TID": "TID_SCENERY_CLASSIC",
+        "BuildingBasesSWF": "sc/background_npc_scenery3_bases.sc",
+        "Icon": "image/background_icons/scenery_homevillage.sctx"
+      }
+    },
+    {
+      "row_index": 186,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 187,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 188,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 189,
+      "primary_id": null,
+      "internal_name": "Champion_2023",
+      "text_id": "TID_SCENERY_CHAMPION",
+      "identifier_fields": {
+        "Name": "Champion_2023",
+        "TID": "TID_SCENERY_CHAMPION",
+        "BuildingBasesSWF": "sc/scenery_war_bases_champion23_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_war_champion23_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 190,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 191,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 192,
+      "primary_id": null,
+      "internal_name": "Gingerbread",
+      "text_id": "TID_SCENERY_GINGERBREAD",
+      "identifier_fields": {
+        "Name": "Gingerbread",
+        "TID": "TID_SCENERY_GINGERBREAD",
+        "BuildingBasesSWF": "sc/scenery_bases_clashmas_2023_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_clashmas2023_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 193,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 194,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 195,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 196,
+      "primary_id": null,
+      "internal_name": "Ofthenorth",
+      "text_id": "TID_SCENERY_OFTHENORTH",
+      "identifier_fields": {
+        "Name": "Ofthenorth",
+        "TID": "TID_SCENERY_OFTHENORTH",
+        "BuildingBasesSWF": "sc/bb_scenery_bases_ofthenorth_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_builderbase_ofthenorth.sctx",
+        "VillageObjectLocator": "StageGateNext:gate_next_location"
+      }
+    },
+    {
+      "row_index": 197,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "StageGatePrev:gate_prev_location"
+      }
+    },
+    {
+      "row_index": 198,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Shipyard2:ship_location"
+      }
+    },
+    {
+      "row_index": 199,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat2:boat_location"
+      }
+    },
+    {
+      "row_index": 200,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BB_harbor:harbor_location"
+      }
+    },
+    {
+      "row_index": 201,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "LootCartBB:loot_cart_bb_location"
+      }
+    },
+    {
+      "row_index": 202,
+      "primary_id": null,
+      "internal_name": "Lny2024",
+      "text_id": "TID_DRAGON_PALACE_SCENERY",
+      "identifier_fields": {
+        "Name": "Lny2024",
+        "TID": "TID_DRAGON_PALACE_SCENERY",
+        "BuildingBasesSWF": "sc/scenery_bases_lny2024_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_lny2024_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 203,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 204,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 205,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 206,
+      "primary_id": null,
+      "internal_name": "space2024",
+      "text_id": "TID_SCENERY_SPACE",
+      "identifier_fields": {
+        "Name": "space2024",
+        "TID": "TID_SCENERY_SPACE",
+        "BuildingBasesSWF": "sc/scenery_bases_space_dl_opt.sc",
+        "Icon": "image/background_icons/space_scenery_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 207,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 208,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 209,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 210,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 211,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 212,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 213,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 214,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 215,
+      "primary_id": null,
+      "internal_name": "Egypt2024",
+      "text_id": "TID_SCENERY_EGYPT",
+      "identifier_fields": {
+        "Name": "Egypt2024",
+        "TID": "TID_SCENERY_EGYPT",
+        "BuildingBasesSWF": "sc/scenery_bases_egypt2024_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_egypt2024_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 216,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 217,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 218,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 219,
+      "primary_id": null,
+      "internal_name": "Clashball2024",
+      "text_id": "TID_SCENERY_CLASHBALL",
+      "identifier_fields": {
+        "Name": "Clashball2024",
+        "TID": "TID_SCENERY_CLASHBALL",
+        "Icon": "image/background_icons/scenery_clashball_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 220,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 221,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 222,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 223,
+      "primary_id": null,
+      "internal_name": "WildWest2024",
+      "text_id": "TID_SCENERY_WILDWEST",
+      "identifier_fields": {
+        "Name": "WildWest2024",
+        "TID": "TID_SCENERY_WILDWEST",
+        "BuildingBasesSWF": "sc/scenery_bases_wildwest_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_wildwest_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 224,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 225,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 226,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 227,
+      "primary_id": null,
+      "internal_name": "ClashGames",
+      "text_id": "TID_SCENERY_CLASHGAMES",
+      "identifier_fields": {
+        "Name": "ClashGames",
+        "TID": "TID_SCENERY_CLASHGAMES",
+        "Icon": "image/background_icons/scenery_clashgames_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 228,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 229,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 230,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 231,
+      "primary_id": null,
+      "internal_name": "Anime2024",
+      "text_id": "TID_SCENERY_ANIME",
+      "identifier_fields": {
+        "Name": "Anime2024",
+        "TID": "TID_SCENERY_ANIME",
+        "BuildingBasesSWF": "sc/scenery_bases_anime_2024_dl_opt.sc",
+        "Icon": "image/background_icons/sceney_anime2024_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 232,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 233,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 234,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 235,
+      "primary_id": null,
+      "internal_name": "Mashup",
+      "text_id": "TID_SCENERY_MASHUP",
+      "identifier_fields": {
+        "Name": "Mashup",
+        "TID": "TID_SCENERY_MASHUP",
+        "Icon": "image/background_icons/scenery_mashup_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 236,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 237,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 238,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 239,
+      "primary_id": null,
+      "internal_name": "TTRPG",
+      "text_id": "TID_SCENERY_TTRPG",
+      "identifier_fields": {
+        "Name": "TTRPG",
+        "TID": "TID_SCENERY_TTRPG",
+        "BuildingBasesSWF": "sc/scenery_bases_ttrpg_dl_opt.sc",
+        "IconAnimSWF": "sc/scenery_icon_ttrpg_dl_opt.sc",
+        "IconAnimExportName": "icon_anim",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "6000",
+        "EnterAnimExportName": "ttrpg_intro_anim",
+        "EnterAnimEffectName": "TTRPG_Transition"
+      }
+    },
+    {
+      "row_index": 240,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 241,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 242,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 243,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 244,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 245,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 246,
+      "primary_id": null,
+      "internal_name": "Clashoween2024",
+      "text_id": "TID_SCENERY_CLASHOWEEN2024",
+      "identifier_fields": {
+        "Name": "Clashoween2024",
+        "TID": "TID_SCENERY_CLASHOWEEN2024",
+        "BuildingBasesSWF": "sc/scenery_bases_clashoween24_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_clashoween24_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 247,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 248,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 249,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 250,
+      "primary_id": null,
+      "internal_name": "TH17Scenery",
+      "text_id": "TID_SCENERY_TH17",
+      "identifier_fields": {
+        "Name": "TH17Scenery",
+        "TID": "TID_SCENERY_TH17",
+        "BuildingBasesSWF": "sc/scenery_bases_th17_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_th17_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 251,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 252,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 253,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 254,
+      "primary_id": null,
+      "internal_name": "WarMachine",
+      "text_id": "TID_SCENERY_WAR_MACHINE",
+      "identifier_fields": {
+        "Name": "WarMachine",
+        "TID": "TID_SCENERY_WAR_MACHINE",
+        "BuildingBasesSWF": "sc/scenery_bases_war_machine_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_war_machine_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 255,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 256,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 257,
+      "primary_id": null,
+      "internal_name": "Clashmas2024",
+      "text_id": "TID_SCENERY_CLASHMAS2024",
+      "identifier_fields": {
+        "Name": "Clashmas2024",
+        "TID": "TID_SCENERY_CLASHMAS2024",
+        "BuildingBasesSWF": "sc/scenery_bases_chess_2023_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_clashmas24_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 258,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 259,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 260,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 261,
+      "primary_id": null,
+      "internal_name": "FireAndIce",
+      "text_id": "TID_SCENERY_FIRE_ICE",
+      "identifier_fields": {
+        "Name": "FireAndIce",
+        "TID": "TID_SCENERY_FIRE_ICE",
+        "BuildingBasesSWF": "sc/scenery_bases_fireandice_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_fireandice_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 262,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 263,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 264,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 265,
+      "primary_id": null,
+      "internal_name": "Default Clasharama",
+      "text_id": "TID_SCENERY_CLASHARAMA2025",
+      "identifier_fields": {
+        "Name": "Default Clasharama",
+        "TID": "TID_SCENERY_CLASHARAMA2025",
+        "BuildingBasesSWF": "sc/scenery_bases_default_clasharama_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_default_clasharama_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 266,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 267,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 268,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 269,
+      "primary_id": null,
+      "internal_name": "Lny2025",
+      "text_id": "TID_SCENERY_LNY2025",
+      "identifier_fields": {
+        "Name": "Lny2025",
+        "TID": "TID_SCENERY_LNY2025",
+        "BuildingBasesSWF": "sc/scenery_bases_lny2025_dl_opt.sc",
+        "IconAnimSWF": "sc/scenery_icon_lny2025_dl_opt.sc",
+        "IconAnimExportName": "icon_anim",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "6000",
+        "EnterAnimExportName": "LNY_intro_anim",
+        "EnterAnimEffectName": "LNY25_Transition"
+      }
+    },
+    {
+      "row_index": 270,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 271,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 272,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 273,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 274,
+      "primary_id": null,
+      "internal_name": "ActionHeroes",
+      "text_id": "TID_SCENERY_ACTION_HEROES",
+      "identifier_fields": {
+        "Name": "ActionHeroes",
+        "TID": "TID_SCENERY_ACTION_HEROES",
+        "BuildingBasesSWF": "sc/scenery_bases_action_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_action_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 275,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 276,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 277,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 278,
+      "primary_id": null,
+      "internal_name": "April2025",
+      "text_id": "TID_SCENERY_APRIL25",
+      "identifier_fields": {
+        "Name": "April2025",
+        "TID": "TID_SCENERY_APRIL25",
+        "BuildingBasesSWF": "sc/scenery_bases_april25_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_april25_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 279,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 280,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 281,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 282,
+      "primary_id": null,
+      "internal_name": "Japan2025",
+      "text_id": "TID_SCENERY_JAPAN25",
+      "identifier_fields": {
+        "Name": "Japan2025",
+        "TID": "TID_SCENERY_JAPAN25",
+        "BuildingBasesSWF": "sc/scenery_bases_japan25_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_japan25_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 283,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 284,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 285,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 286,
+      "primary_id": null,
+      "internal_name": "DarkDays",
+      "text_id": "TID_SCENERY_DARK_DAYS",
+      "identifier_fields": {
+        "Name": "DarkDays",
+        "TID": "TID_SCENERY_DARK_DAYS",
+        "BuildingBasesSWF": "sc/scenery_bases_darkdays_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_darkdays_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 287,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 288,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 289,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 290,
+      "primary_id": null,
+      "internal_name": "CyberClash",
+      "text_id": "TID_SCENERY_CYBERCLASH",
+      "identifier_fields": {
+        "Name": "CyberClash",
+        "TID": "TID_SCENERY_CYBERCLASH",
+        "BuildingBasesSWF": "sc/scenery_bases_cyberclash_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_cyberclash_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 291,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 292,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 293,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 294,
+      "primary_id": null,
+      "internal_name": "Clasharama2025",
+      "text_id": "TID_SCENERY_CLASHAVERSARY2025",
+      "identifier_fields": {
+        "Name": "Clasharama2025",
+        "TID": "TID_SCENERY_CLASHAVERSARY2025",
+        "BuildingBasesSWF": "sc/scenery_bases_clasharama_dl_opt.sc",
+        "IconAnimSWF": "sc/scenery_icon_clasharama_dl_opt.sc",
+        "IconAnimExportName": "icon_anim",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 295,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 296,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 297,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 298,
+      "primary_id": null,
+      "internal_name": "Masharama2025",
+      "text_id": "TID_SCENERY_MASHARAMA",
+      "identifier_fields": {
+        "Name": "Masharama2025",
+        "TID": "TID_SCENERY_MASHARAMA",
+        "BuildingBasesSWF": "sc/scenery_bases_masharama_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_masharama_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 299,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 300,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 301,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 302,
+      "primary_id": null,
+      "internal_name": "Cosmic Curse",
+      "text_id": "TID_SCENERY_COSMICCURSE",
+      "identifier_fields": {
+        "Name": "Cosmic Curse",
+        "TID": "TID_SCENERY_COSMICCURSE",
+        "BuildingBasesSWF": "sc/scenery_bases_cosmic-curse_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_cosmic-curse_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 303,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 304,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 305,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 306,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 307,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 308,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 309,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 310,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 311,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 312,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 313,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 314,
+      "primary_id": null,
+      "internal_name": "War Ruined",
+      "text_id": "TID_SCENERY_WAR_RUINED",
+      "identifier_fields": {
+        "Name": "War Ruined",
+        "TID": "TID_SCENERY_WAR_RUINED",
+        "BuildingBasesSWF": "sc/scenery_bases_war_ruined_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_war_ruined_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 315,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 316,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 317,
+      "primary_id": null,
+      "internal_name": "Wastelands Scenery",
+      "text_id": "TID_SCENERY_WASTELANDS",
+      "identifier_fields": {
+        "Name": "Wastelands Scenery",
+        "TID": "TID_SCENERY_WASTELANDS",
+        "BuildingBasesSWF": "sc/scenery_bases_wastelands_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_wastelands_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 318,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 319,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 320,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 321,
+      "primary_id": null,
+      "internal_name": "Frost Age Scenery",
+      "text_id": "TID_SCENERY_FROSTAGE",
+      "identifier_fields": {
+        "Name": "Frost Age Scenery",
+        "TID": "TID_SCENERY_FROSTAGE",
+        "BuildingBasesSWF": "sc/scenery_bases_frostage_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_frostage_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 322,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 323,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 324,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 325,
+      "primary_id": null,
+      "internal_name": "Classic Meteor Scenery",
+      "text_id": "TID_SCENERY_CLASSIC_METEOR",
+      "identifier_fields": {
+        "Name": "Classic Meteor Scenery",
+        "TID": "TID_SCENERY_CLASSIC_METEOR",
+        "BuildingBasesSWF": "sc/scenery_default_bases_wastelands_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_default_icon_wastelands_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 326,
+      "primary_id": null,
+      "internal_name": "Desert Nights Scenery",
+      "text_id": "TID_SCENERY_DESERT_NIGHTS",
+      "identifier_fields": {
+        "Name": "Desert Nights Scenery",
+        "TID": "TID_SCENERY_DESERT_NIGHTS",
+        "BuildingBasesSWF": "sc/scenery_bases_desert_nights_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_desert_nights_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 327,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 328,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 329,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 330,
+      "primary_id": null,
+      "internal_name": "LNY26",
+      "text_id": "TID_SCENERY_LNY26",
+      "identifier_fields": {
+        "Name": "LNY26",
+        "TID": "TID_SCENERY_LNY26",
+        "BuildingBasesSWF": "sc/scenery_bases_lny26_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_lny26_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 331,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 332,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 333,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 334,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 335,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 336,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 337,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 338,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 339,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 340,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 341,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 342,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 343,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 344,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 345,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 346,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 347,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 348,
+      "primary_id": null,
+      "internal_name": "Dragon Escape",
+      "text_id": "TID_SCENERY_DRAGON_ESCAPE",
+      "identifier_fields": {
+        "Name": "Dragon Escape",
+        "TID": "TID_SCENERY_DRAGON_ESCAPE",
+        "BuildingBasesSWF": "sc/scenery_bases_dragon_escape_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_dragon_escape_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 349,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 350,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 351,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 352,
+      "primary_id": null,
+      "internal_name": "Sound of Clash Scenery",
+      "text_id": "TID_SCENERY_SOUND_OF_CLASH",
+      "identifier_fields": {
+        "Name": "Sound of Clash Scenery",
+        "TID": "TID_SCENERY_SOUND_OF_CLASH",
+        "BuildingBasesSWF": "sc/scenery_bases_soundofclash_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_soundofclash_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 353,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 354,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 355,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 356,
+      "primary_id": null,
+      "internal_name": "Skeleton Kingdom Scenery",
+      "text_id": "TID_SCENERY_SKELETON_KINGDOM",
+      "identifier_fields": {
+        "Name": "Skeleton Kingdom Scenery",
+        "TID": "TID_SCENERY_SKELETON_KINGDOM",
+        "BuildingBasesSWF": "sc/scenery_bases_skeleton_kingdom_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_skeleton_kingdom_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 357,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 358,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 359,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 360,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 361,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 362,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 363,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 364,
+      "primary_id": null,
+      "internal_name": "Classic Skeleton Scenery",
+      "text_id": "TID_SCENERY_CLASSIC_SKELETON",
+      "identifier_fields": {
+        "Name": "Classic Skeleton Scenery",
+        "TID": "TID_SCENERY_CLASSIC_SKELETON",
+        "BuildingBasesSWF": "sc/scenery_default_bases_skeleton_kingdom_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_homevillage_sk26_dl_opt.sctx"
+      }
+    },
+    {
+      "row_index": 365,
+      "primary_id": null,
+      "internal_name": "K2_Worldcup_2024",
+      "text_id": "TID_SCENERY_WORLDCUP2024_K2",
+      "identifier_fields": {
+        "Name": "K2_Worldcup_2024",
+        "TID": "TID_SCENERY_WORLDCUP2024_K2",
+        "BuildingBasesSWF": "sc/scenery_enterani_worldcup_buding_bases_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_football2024_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 366,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 367,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 368,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 369,
+      "primary_id": null,
+      "internal_name": "AnimeFury",
+      "text_id": "TID_SCENERY_ANIME_FURY",
+      "identifier_fields": {
+        "Name": "AnimeFury",
+        "TID": "TID_SCENERY_ANIME_FURY",
+        "BuildingBasesSWF": "sc/scenery_bases_animefury_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_animefury_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 370,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 371,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 372,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 373,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 374,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 375,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 376,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 377,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 378,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 379,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 380,
+      "primary_id": null,
+      "internal_name": "VillageBackground076",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground076"
+      }
+    },
+    {
+      "row_index": 381,
+      "primary_id": null,
+      "internal_name": "Barbarian_Odyssey",
+      "text_id": "TID_SCENERY_BARBARIAN_ODYSSEY",
+      "identifier_fields": {
+        "Name": "Barbarian_Odyssey",
+        "TID": "TID_SCENERY_BARBARIAN_ODYSSEY",
+        "BuildingBasesSWF": "sc/scenery_bases_barbarian_odyssey_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_barbarianodyssey_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 382,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 383,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 384,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 385,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 386,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 387,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 388,
+      "primary_id": null,
+      "internal_name": "VillageBackground078",
+      "text_id": "TID_SCENERY_QUEST",
+      "identifier_fields": {
+        "Name": "VillageBackground078",
+        "TID": "TID_SCENERY_QUEST",
+        "BuildingBasesSWF": "sc/scenery_bases_quest_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_quest_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location",
+        "CameraHideGameObjectHudZoomLevel": "4000"
+      }
+    },
+    {
+      "row_index": 389,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 390,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 391,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 392,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 393,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 394,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 395,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 396,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 397,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 398,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 399,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 400,
+      "primary_id": null,
+      "internal_name": "VillageBackground079",
+      "text_id": "TID_SCENERY_WWE26",
+      "identifier_fields": {
+        "Name": "VillageBackground079",
+        "TID": "TID_SCENERY_WWE26",
+        "BuildingBasesSWF": "sc/scenery_bases_wwe26_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_wwe26_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 401,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 402,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 403,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 404,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 405,
+      "primary_id": null,
+      "internal_name": "War Fall of the Titans",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "War Fall of the Titans"
+      }
+    },
+    {
+      "row_index": 406,
+      "primary_id": null,
+      "internal_name": "VillageBackground081",
+      "text_id": "TID_SCENERY_COSMIC26",
+      "identifier_fields": {
+        "Name": "VillageBackground081",
+        "TID": "TID_SCENERY_COSMIC26",
+        "BuildingBasesSWF": "sc/scenery_bases_cosmic26_dl_opt.sc",
+        "Icon": "image/background_icons/scenery_icon_cosmic26_dl_opt.sctx",
+        "VillageObjectLocator": "Shipyard:ship_location"
+      }
+    },
+    {
+      "row_index": 407,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Rowboat:boat_location"
+      }
+    },
+    {
+      "row_index": 408,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "BalloonBus:air_ship_location"
+      }
+    },
+    {
+      "row_index": 409,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {
+        "VillageObjectLocator": "Forge:forge_location"
+      }
+    },
+    {
+      "row_index": 410,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 411,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 412,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 413,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 414,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 415,
+      "primary_id": null,
+      "internal_name": "VillageBackground082",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground082"
+      }
+    },
+    {
+      "row_index": 416,
+      "primary_id": null,
+      "internal_name": "VillageBackground083",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground083"
+      }
+    },
+    {
+      "row_index": 417,
+      "primary_id": null,
+      "internal_name": "VillageBackground084",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground084"
+      }
+    },
+    {
+      "row_index": 418,
+      "primary_id": null,
+      "internal_name": "VillageBackground085",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground085"
+      }
+    },
+    {
+      "row_index": 419,
+      "primary_id": null,
+      "internal_name": "VillageBackground086",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground086"
+      }
+    },
+    {
+      "row_index": 420,
+      "primary_id": null,
+      "internal_name": "VillageBackground087",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground087"
+      }
+    },
+    {
+      "row_index": 421,
+      "primary_id": null,
+      "internal_name": "VillageBackground088",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground088"
+      }
+    },
+    {
+      "row_index": 422,
+      "primary_id": null,
+      "internal_name": "VillageBackground089",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground089"
+      }
+    },
+    {
+      "row_index": 423,
+      "primary_id": null,
+      "internal_name": "VillageBackground090",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "VillageBackground090"
+      }
+    }
+  ]
+}

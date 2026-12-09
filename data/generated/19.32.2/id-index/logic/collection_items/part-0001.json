@@ -1,0 +1,5383 @@
+{
+  "table": "logic/collection_items",
+  "source_file": "logic/collection_items.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 767,
+  "entries": [
+    [
+      "Barbarian",
+      "Name",
+      3,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "TID_BARBARIAN",
+      "TID",
+      3,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_INFO_BARBARIAN",
+      "DescriptionTID",
+      3,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      3,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "icon_unit_barbarian",
+      "IconExportName",
+      3,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "sc/info_barbarian.sc",
+      "LargeIconSWF",
+      3,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "card_barbarian_big",
+      "LargeIconExportName",
+      3,
+      "Barbarian",
+      "TID_BARBARIAN"
+    ],
+    [
+      "Archer",
+      "Name",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "TID_ARCHER",
+      "TID",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "TID_CHARACTER_INFO_ARCHER",
+      "DescriptionTID",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "icon_unit_archer",
+      "IconExportName",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "sc/info_archer.sc",
+      "LargeIconSWF",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "card_archer_big",
+      "LargeIconExportName",
+      4,
+      "Archer",
+      "TID_ARCHER"
+    ],
+    [
+      "Giant",
+      "Name",
+      5,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "TID_GIANT",
+      "TID",
+      5,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "TID_CHARACTER_INFO_GIANT",
+      "DescriptionTID",
+      5,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      5,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "icon_unit_giant",
+      "IconExportName",
+      5,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "sc/info_giant.sc",
+      "LargeIconSWF",
+      5,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "card_giant_big",
+      "LargeIconExportName",
+      5,
+      "Giant",
+      "TID_GIANT"
+    ],
+    [
+      "Goblin",
+      "Name",
+      6,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "TID_GOBLIN",
+      "TID",
+      6,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOBLIN",
+      "DescriptionTID",
+      6,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      6,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "icon_unit_goblin",
+      "IconExportName",
+      6,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "sc/info_goblin.sc",
+      "LargeIconSWF",
+      6,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "card_goblin_big",
+      "LargeIconExportName",
+      6,
+      "Goblin",
+      "TID_GOBLIN"
+    ],
+    [
+      "Wall Breaker",
+      "Name",
+      7,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "TID_WALL_BREAKER",
+      "TID",
+      7,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "TID_CHARACTER_INFO_WALLBREAKER",
+      "DescriptionTID",
+      7,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      7,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "icon_unit_wallbreaker",
+      "IconExportName",
+      7,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "sc/info_wallbreaker.sc",
+      "LargeIconSWF",
+      7,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "card_skeleton_big",
+      "LargeIconExportName",
+      7,
+      "Wall Breaker",
+      "TID_WALL_BREAKER"
+    ],
+    [
+      "Balloon",
+      "Name",
+      8,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "TID_GOBLIN_BALLOON",
+      "TID",
+      8,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "TID_CHARACTER_INFO_BALLOON",
+      "DescriptionTID",
+      8,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      8,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "icon_unit_balloon",
+      "IconExportName",
+      8,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "sc/info_balloon.sc",
+      "LargeIconSWF",
+      8,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "card_balloon_big",
+      "LargeIconExportName",
+      8,
+      "Balloon",
+      "TID_GOBLIN_BALLOON"
+    ],
+    [
+      "Wizard",
+      "Name",
+      9,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "TID_WIZARD",
+      "TID",
+      9,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "TID_CHARACTER_INFO_WIZARD",
+      "DescriptionTID",
+      9,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      9,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "icon_unit_wizard",
+      "IconExportName",
+      9,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "sc/info_wizard.sc",
+      "LargeIconSWF",
+      9,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "card_wizard_big",
+      "LargeIconExportName",
+      9,
+      "Wizard",
+      "TID_WIZARD"
+    ],
+    [
+      "Healer",
+      "Name",
+      10,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "TID_HEALER",
+      "TID",
+      10,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "TID_CHARACTER_INFO_HEALER",
+      "DescriptionTID",
+      10,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      10,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "icon_unit_healer",
+      "IconExportName",
+      10,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "sc/info_healer.sc",
+      "LargeIconSWF",
+      10,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "card_healer_big",
+      "LargeIconExportName",
+      10,
+      "Healer",
+      "TID_HEALER"
+    ],
+    [
+      "Dragon",
+      "Name",
+      11,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "TID_DRAGON",
+      "TID",
+      11,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFO_DRAGON",
+      "DescriptionTID",
+      11,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      11,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "icon_unit_dragon",
+      "IconExportName",
+      11,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "sc/info_dragon.sc",
+      "LargeIconSWF",
+      11,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "card_dragon_big",
+      "LargeIconExportName",
+      11,
+      "Dragon",
+      "TID_DRAGON"
+    ],
+    [
+      "PEKKA",
+      "Name",
+      12,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "TID_PEKKA",
+      "TID",
+      12,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_INFO_PEKKA",
+      "DescriptionTID",
+      12,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      12,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "icon_unit_pekka",
+      "IconExportName",
+      12,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "sc/info_pekka.sc",
+      "LargeIconSWF",
+      12,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "card_pekka_big",
+      "LargeIconExportName",
+      12,
+      "PEKKA",
+      "TID_PEKKA"
+    ],
+    [
+      "Baby Dragon",
+      "Name",
+      13,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "TID_BABY_DRAGON",
+      "TID",
+      13,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "TID_BABY_DRAGON_INFO",
+      "DescriptionTID",
+      13,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      13,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "icon_unit_babydragon",
+      "IconExportName",
+      13,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "sc/info_babydragon.sc",
+      "LargeIconSWF",
+      13,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "unit_babydragon_big",
+      "LargeIconExportName",
+      13,
+      "Baby Dragon",
+      "TID_BABY_DRAGON"
+    ],
+    [
+      "Miner",
+      "Name",
+      14,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "TID_MINER",
+      "TID",
+      14,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "TID_MINER_INFO",
+      "DescriptionTID",
+      14,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      14,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "icon_unit_miner",
+      "IconExportName",
+      14,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "sc/info_miner.sc",
+      "LargeIconSWF",
+      14,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "card_miner_big",
+      "LargeIconExportName",
+      14,
+      "Miner",
+      "TID_MINER"
+    ],
+    [
+      "Electro Dragon",
+      "Name",
+      15,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "TID_LIGHTNINGDRAGON",
+      "TID",
+      15,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFO_LIGHTNINGDRAGON",
+      "DescriptionTID",
+      15,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      15,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "icon_unit_lightningDragon",
+      "IconExportName",
+      15,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "sc/info_electro_dragon.sc",
+      "LargeIconSWF",
+      15,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "card_electro_dragon_big",
+      "LargeIconExportName",
+      15,
+      "Electro Dragon",
+      "TID_LIGHTNINGDRAGON"
+    ],
+    [
+      "Yeti",
+      "Name",
+      16,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "TID_CHARACTER_YETI",
+      "TID",
+      16,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "TID_CHARACTER_INFO_YETI",
+      "DescriptionTID",
+      16,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      16,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "icon_unit_yeti",
+      "IconExportName",
+      16,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "sc/info_yeti.sc",
+      "LargeIconSWF",
+      16,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "card_yeti_big",
+      "LargeIconExportName",
+      16,
+      "Yeti",
+      "TID_CHARACTER_YETI"
+    ],
+    [
+      "Dragon Rider",
+      "Name",
+      17,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_MECHA_DRAGON",
+      "TID",
+      17,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_MECHA_DRAGON_INFO",
+      "DescriptionTID",
+      17,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      17,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "icon_unit_dragon_rider",
+      "IconExportName",
+      17,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "sc/info_dragon_rider.sc",
+      "LargeIconSWF",
+      17,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "card_dragon_rider_big",
+      "LargeIconExportName",
+      17,
+      "Dragon Rider",
+      "TID_CHARACTER_MECHA_DRAGON"
+    ],
+    [
+      "Electro Titan",
+      "Name",
+      18,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "TID_CHARACTER_ELECTRO_TITAN",
+      "TID",
+      18,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "TID_CHARACTER_ELECTRO_TITAN_INFO",
+      "DescriptionTID",
+      18,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      18,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "icon_unit_electrotitan",
+      "IconExportName",
+      18,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "sc/info_electro_titan.sc",
+      "LargeIconSWF",
+      18,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "card_electro_titan_big",
+      "LargeIconExportName",
+      18,
+      "Electro Titan",
+      "TID_CHARACTER_ELECTRO_TITAN"
+    ],
+    [
+      "Root Rider",
+      "Name",
+      19,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "TID_CHARACTER_TREANT",
+      "TID",
+      19,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "TID_CHARACTER_INFO_TREANT",
+      "DescriptionTID",
+      19,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      19,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "icon_unit_root_rider",
+      "IconExportName",
+      19,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "sc/info_root_rider.sc",
+      "LargeIconSWF",
+      19,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "card_root_rider_big",
+      "LargeIconExportName",
+      19,
+      "Root Rider",
+      "TID_CHARACTER_TREANT"
+    ],
+    [
+      "Thrower",
+      "Name",
+      20,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "TID_CHARACTER_THROWER",
+      "TID",
+      20,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "TID_CHARACTER_INFO_THROWER",
+      "DescriptionTID",
+      20,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      20,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "icon_unit_thrower",
+      "IconExportName",
+      20,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "sc/info_thrower.sc",
+      "LargeIconSWF",
+      20,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "card_thrower_big",
+      "LargeIconExportName",
+      20,
+      "Thrower",
+      "TID_CHARACTER_THROWER"
+    ],
+    [
+      "Meteor Golem",
+      "Name",
+      21,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "TID_METEOR_GOLEM",
+      "TID",
+      21,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "TID_METEOR_GOLEM_INFO",
+      "DescriptionTID",
+      21,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      21,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "icon_unit_splitgolem",
+      "IconExportName",
+      21,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "sc/info_meteor_golem.sc",
+      "LargeIconSWF",
+      21,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "card_meteorgolem_big",
+      "LargeIconExportName",
+      21,
+      "Meteor Golem",
+      "TID_METEOR_GOLEM"
+    ],
+    [
+      "Minion",
+      "Name",
+      22,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "TID_GARGOYLE",
+      "TID",
+      22,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "TID_CHARACTER_INFO_MINION",
+      "DescriptionTID",
+      22,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      22,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "icon_unit_gargoyle",
+      "IconExportName",
+      22,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "sc/info_minion.sc",
+      "LargeIconSWF",
+      22,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "unit_flyingF_big",
+      "LargeIconExportName",
+      22,
+      "Minion",
+      "TID_GARGOYLE"
+    ],
+    [
+      "Hog Rider",
+      "Name",
+      23,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "TID_BOARRIDER",
+      "TID",
+      23,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "TID_CHARACTER_INFO_RIDER",
+      "DescriptionTID",
+      23,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      23,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "icon_unit_boarRider",
+      "IconExportName",
+      23,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "sc/info_hogrider.sc",
+      "LargeIconSWF",
+      23,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "unit_boarRider_big",
+      "LargeIconExportName",
+      23,
+      "Hog Rider",
+      "TID_BOARRIDER"
+    ],
+    [
+      "Valkyrie",
+      "Name",
+      24,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "TID_WARRIORGIRL",
+      "TID",
+      24,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "TID_CHARACTER_INFO_VALKYRIE",
+      "DescriptionTID",
+      24,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      24,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "icon_unit_warriorGirl",
+      "IconExportName",
+      24,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "sc/info_valkyrie.sc",
+      "LargeIconSWF",
+      24,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "card_warriorGirl_big",
+      "LargeIconExportName",
+      24,
+      "Valkyrie",
+      "TID_WARRIORGIRL"
+    ],
+    [
+      "Golem",
+      "Name",
+      25,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_GOLEM",
+      "TID",
+      25,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_GOLEM",
+      "DescriptionTID",
+      25,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      25,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "icon_unit_golem",
+      "IconExportName",
+      25,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "sc/info_golem.sc",
+      "LargeIconSWF",
+      25,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "card_golem_big",
+      "LargeIconExportName",
+      25,
+      "Golem",
+      "TID_GOLEM"
+    ],
+    [
+      "Witch",
+      "Name",
+      26,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "TID_WARLOCK",
+      "TID",
+      26,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "TID_CHARACTER_INFO_WARLOCK",
+      "DescriptionTID",
+      26,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      26,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "icon_unit_witch",
+      "IconExportName",
+      26,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "sc/info_witch.sc",
+      "LargeIconSWF",
+      26,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "card_witch_big",
+      "LargeIconExportName",
+      26,
+      "Witch",
+      "TID_WARLOCK"
+    ],
+    [
+      "Lava Hound",
+      "Name",
+      27,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "TID_AD_SEEKER",
+      "TID",
+      27,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "TID_CHARACTER_INFO_AD_SEEKER_WITH_EXPLOSION",
+      "DescriptionTID",
+      27,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      27,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "icon_unit_tiny",
+      "IconExportName",
+      27,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "sc/info_tiny.sc",
+      "LargeIconSWF",
+      27,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "unit_tiny_big",
+      "LargeIconExportName",
+      27,
+      "Lava Hound",
+      "TID_AD_SEEKER"
+    ],
+    [
+      "Bowler",
+      "Name",
+      28,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "TID_BOWLER",
+      "TID",
+      28,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "TID_CHARACTER_INFO_BOWLER",
+      "DescriptionTID",
+      28,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      28,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "icon_unit_troll",
+      "IconExportName",
+      28,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "sc/info_troll.sc",
+      "LargeIconSWF",
+      28,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "card_troll_big",
+      "LargeIconExportName",
+      28,
+      "Bowler",
+      "TID_BOWLER"
+    ],
+    [
+      "Ice Golem",
+      "Name",
+      29,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "TID_ICEGOLEM",
+      "TID",
+      29,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "TID_CHARACTER_INFO_ICEGOLEM",
+      "DescriptionTID",
+      29,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      29,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "icon_unit_iceGolem",
+      "IconExportName",
+      29,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "sc/info_ice_golem.sc",
+      "LargeIconSWF",
+      29,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "card_ice_golem_big",
+      "LargeIconExportName",
+      29,
+      "Ice Golem",
+      "TID_ICEGOLEM"
+    ],
+    [
+      "Headhunter",
+      "Name",
+      30,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "TID_CHARACTER_HEADHUNTER",
+      "TID",
+      30,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "TID_CHARACTER_INFO_HEADHUNTER",
+      "DescriptionTID",
+      30,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      30,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "icon_unit_headhunter",
+      "IconExportName",
+      30,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "sc/info_headhunter.sc",
+      "LargeIconSWF",
+      30,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "card_head_hunter_big",
+      "LargeIconExportName",
+      30,
+      "Headhunter",
+      "TID_CHARACTER_HEADHUNTER"
+    ],
+    [
+      "Apprentice Warden",
+      "Name",
+      31,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "TID_CHARACTER_APPRENTICE_WARDEN",
+      "TID",
+      31,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "TID_CHARACTER_APPRENTICE_WARDEN_INFO",
+      "DescriptionTID",
+      31,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      31,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "icon_unit_apprentice",
+      "IconExportName",
+      31,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "sc/info_apprentice.sc",
+      "LargeIconSWF",
+      31,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "card_apprentice_big",
+      "LargeIconExportName",
+      31,
+      "Apprentice Warden",
+      "TID_CHARACTER_APPRENTICE_WARDEN"
+    ],
+    [
+      "Druid",
+      "Name",
+      32,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "TID_CHARACTER_SHAPESHIFTER_DRUID",
+      "TID",
+      32,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "TID_CHARACTER_SHAPESHIFTER_DRUID_INFO",
+      "DescriptionTID",
+      32,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      32,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "icon_unit_druid_bear",
+      "IconExportName",
+      32,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "sc/info_druid_bear.sc",
+      "LargeIconSWF",
+      32,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "card_druid_big",
+      "LargeIconExportName",
+      32,
+      "Druid",
+      "TID_CHARACTER_SHAPESHIFTER_DRUID"
+    ],
+    [
+      "Furnace",
+      "Name",
+      33,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "TID_CHARACTER_FURNACE",
+      "TID",
+      33,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "TID_CHARACTER_INFO_FURNACE",
+      "DescriptionTID",
+      33,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      33,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "icon_unit_furnace",
+      "IconExportName",
+      33,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "sc/info_furnace.sc",
+      "LargeIconSWF",
+      33,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "card_furnace_big",
+      "LargeIconExportName",
+      33,
+      "Furnace",
+      "TID_CHARACTER_FURNACE"
+    ],
+    [
+      "Rubble Witch",
+      "Name",
+      34,
+      "Rubble Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "TID_CHARACTER_RUIN_WITCH",
+      "TID",
+      34,
+      "Rubble Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "TID_CHARACTER_RUIN_WITCH_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      34,
+      "Rubble Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      34,
+      "Rubble Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "icon_unit_ruinwitch",
+      "IconExportName",
+      34,
+      "Rubble Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "sc/info_ruin_witch.sc",
+      "LargeIconSWF",
+      34,
+      "Rubble Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "card_ruin_witch_big",
+      "LargeIconExportName",
+      34,
+      "Rubble Witch",
+      "TID_CHARACTER_RUIN_WITCH"
+    ],
+    [
+      "Super Barbarian",
+      "Name",
+      35,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_ELITE_BARBARIAN",
+      "TID",
+      35,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_BARBARIAN",
+      "DescriptionTID",
+      35,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      35,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "icon_unit_elite_barbarian",
+      "IconExportName",
+      35,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "sc/info_elite_barbarian.sc",
+      "LargeIconSWF",
+      35,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "card_elite_barbarian_big",
+      "LargeIconExportName",
+      35,
+      "Super Barbarian",
+      "TID_CHARACTER_ELITE_BARBARIAN"
+    ],
+    [
+      "Super Archer",
+      "Name",
+      36,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "TID_CHARACTER_MAGIC_ARCHER",
+      "TID",
+      36,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "TID_CHARACTER_INFO_MAGIC_ARCHER",
+      "DescriptionTID",
+      36,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      36,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "icon_unit_elite_archer",
+      "IconExportName",
+      36,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "sc/info_elite_archer.sc",
+      "LargeIconSWF",
+      36,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "card_elite_archer_big",
+      "LargeIconExportName",
+      36,
+      "Super Archer",
+      "TID_CHARACTER_MAGIC_ARCHER"
+    ],
+    [
+      "Super Giant",
+      "Name",
+      37,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "TID_CHARACTER_ELITE_GIANT",
+      "TID",
+      37,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_GIANT",
+      "DescriptionTID",
+      37,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      37,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "icon_unit_elite_giant",
+      "IconExportName",
+      37,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "sc/info_giant_elite.sc",
+      "LargeIconSWF",
+      37,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "card_giant_elite_big",
+      "LargeIconExportName",
+      37,
+      "Super Giant",
+      "TID_CHARACTER_ELITE_GIANT"
+    ],
+    [
+      "Sneaky Goblin",
+      "Name",
+      38,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "TID_CHARACTER_ELITE_GOBLIN",
+      "TID",
+      38,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_GOBLIN",
+      "DescriptionTID",
+      38,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      38,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "icon_unit_elite_goblin",
+      "IconExportName",
+      38,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "sc/info_goblin_elite.sc",
+      "LargeIconSWF",
+      38,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "card_goblin_elite_big",
+      "LargeIconExportName",
+      38,
+      "Sneaky Goblin",
+      "TID_CHARACTER_ELITE_GOBLIN"
+    ],
+    [
+      "Super Wall Breaker",
+      "Name",
+      39,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "TID_CHARACTER_ELITE_WALLBREAKER",
+      "TID",
+      39,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "TID_CHARACTER_INFO_ELITE_WALLBREAKER",
+      "DescriptionTID",
+      39,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      39,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "icon_unit_elite_wallbreaker",
+      "IconExportName",
+      39,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "sc/info_wallbreaker_elite.sc",
+      "LargeIconSWF",
+      39,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "card_skeleton_elite_big",
+      "LargeIconExportName",
+      39,
+      "Super Wall Breaker",
+      "TID_CHARACTER_ELITE_WALLBREAKER"
+    ],
+    [
+      "Rocket Balloon",
+      "Name",
+      40,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "TID_CHARACTER_HASTY_BALLOON",
+      "TID",
+      40,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "TID_CHARACTER_INFO_HASTY_BALLOON",
+      "DescriptionTID",
+      40,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      40,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "icon_unit_elite_balloon",
+      "IconExportName",
+      40,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "sc/info_rocket_balloon.sc",
+      "LargeIconSWF",
+      40,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "card_rocketBalloon_big",
+      "LargeIconExportName",
+      40,
+      "Rocket Balloon",
+      "TID_CHARACTER_HASTY_BALLOON"
+    ],
+    [
+      "Super Wizard",
+      "Name",
+      41,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "TID_SUPER_WIZARD",
+      "TID",
+      41,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "TID_SUPER_WIZARD_INFO",
+      "DescriptionTID",
+      41,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      41,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "icon_unit_elite_wizard",
+      "IconExportName",
+      41,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "sc/info_elite_wizard.sc",
+      "LargeIconSWF",
+      41,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "card_elite_wizard_big",
+      "LargeIconExportName",
+      41,
+      "Super Wizard",
+      "TID_SUPER_WIZARD"
+    ],
+    [
+      "Super Dragon",
+      "Name",
+      42,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "TID_SUPER_DRAGON",
+      "TID",
+      42,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "TID_SUPER_DRAGON_INFO",
+      "DescriptionTID",
+      42,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      42,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "icon_unit_elite_dragon",
+      "IconExportName",
+      42,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "sc/info_super_dragon.sc",
+      "LargeIconSWF",
+      42,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "card_superdragon_big",
+      "LargeIconExportName",
+      42,
+      "Super Dragon",
+      "TID_SUPER_DRAGON"
+    ],
+    [
+      "Inferno Dragon",
+      "Name",
+      43,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFERNO_DRAGON",
+      "TID",
+      43,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "TID_CHARACTER_INFERNO_DRAGON_INFO",
+      "DescriptionTID",
+      43,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      43,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "icon_unit_elite_infernodragon",
+      "IconExportName",
+      43,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "sc/info_elite_infernodragon.sc",
+      "LargeIconSWF",
+      43,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "card_elite_infernodragon_big",
+      "LargeIconExportName",
+      43,
+      "Inferno Dragon",
+      "TID_CHARACTER_INFERNO_DRAGON"
+    ],
+    [
+      "Super Miner",
+      "Name",
+      44,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "TID_SUPER_MINER",
+      "TID",
+      44,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "TID_SUPER_MINER_INFO",
+      "DescriptionTID",
+      44,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      44,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "icon_unit_elite_miner",
+      "IconExportName",
+      44,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "sc/info_elite_miner.sc",
+      "LargeIconSWF",
+      44,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "card_elite_miner_big",
+      "LargeIconExportName",
+      44,
+      "Super Miner",
+      "TID_SUPER_MINER"
+    ],
+    [
+      "Super Yeti",
+      "Name",
+      45,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "TID_CHARACTER_SUPER_YETI",
+      "TID",
+      45,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_YETI",
+      "DescriptionTID",
+      45,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      45,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "icon_unit_elite_yeti",
+      "IconExportName",
+      45,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "sc/info_super_yeti.sc",
+      "LargeIconSWF",
+      45,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "card_super_yeti_big",
+      "LargeIconExportName",
+      45,
+      "Super Yeti",
+      "TID_CHARACTER_SUPER_YETI"
+    ],
+    [
+      "Super Minion",
+      "Name",
+      46,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "TID_SUPER_MINION",
+      "TID",
+      46,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_MINION",
+      "DescriptionTID",
+      46,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      46,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "icon_unit_elite_minion",
+      "IconExportName",
+      46,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "sc/info_elite_minion.sc",
+      "LargeIconSWF",
+      46,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "unit_elite_minion_big",
+      "LargeIconExportName",
+      46,
+      "Super Minion",
+      "TID_SUPER_MINION"
+    ],
+    [
+      "Super Hog Rider",
+      "Name",
+      47,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "TID_CHARACTER_SUPER_HOG_RIDER",
+      "TID",
+      47,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "TID_CHARACTER_SUPER_HOG_RIDER_INFO",
+      "DescriptionTID",
+      47,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      47,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "icon_unit_elite_hogrider",
+      "IconExportName",
+      47,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "sc/info_elite_hogrider.sc",
+      "LargeIconSWF",
+      47,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "card_elite_hogrider_big",
+      "LargeIconExportName",
+      47,
+      "Super Hog Rider",
+      "TID_CHARACTER_SUPER_HOG_RIDER"
+    ],
+    [
+      "Super Valkyrie",
+      "Name",
+      48,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "TID_CHARACTER_SUPER_VALKYRIE",
+      "TID",
+      48,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "TID_CHARACTER_SUPER_VALKYRIE_INFO",
+      "DescriptionTID",
+      48,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      48,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "icon_unit_elite_valkyrie",
+      "IconExportName",
+      48,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "sc/info_elite_valkyrie.sc",
+      "LargeIconSWF",
+      48,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "card_elite_valkyrie_big",
+      "LargeIconExportName",
+      48,
+      "Super Valkyrie",
+      "TID_CHARACTER_SUPER_VALKYRIE"
+    ],
+    [
+      "Super Witch",
+      "Name",
+      49,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "TID_CHARACTER_SUPER_WITCH",
+      "TID",
+      49,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "TID_CHARACTER_SUPER_WITCH_INFO",
+      "DescriptionTID",
+      49,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      49,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "icon_unit_elite_witch",
+      "IconExportName",
+      49,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "sc/info_elite_witch.sc",
+      "LargeIconSWF",
+      49,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "card_elite_witch_big",
+      "LargeIconExportName",
+      49,
+      "Super Witch",
+      "TID_CHARACTER_SUPER_WITCH"
+    ],
+    [
+      "Ice Hound",
+      "Name",
+      50,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "TID_ICE_HOUND",
+      "TID",
+      50,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "TID_ICE_HOUND_INFO",
+      "DescriptionTID",
+      50,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      50,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "icon_unit_elite_icehound",
+      "IconExportName",
+      50,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "sc/info_elite_icehound.sc",
+      "LargeIconSWF",
+      50,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "card_elite_icehound_big",
+      "LargeIconExportName",
+      50,
+      "Ice Hound",
+      "TID_ICE_HOUND"
+    ],
+    [
+      "Super Bowler",
+      "Name",
+      51,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "TID_SUPER_BOWLER",
+      "TID",
+      51,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "TID_SUPER_BOWLER_INFO",
+      "DescriptionTID",
+      51,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      51,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "icon_unit_elite_bowler",
+      "IconExportName",
+      51,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "sc/info_elite_bowler.sc",
+      "LargeIconSWF",
+      51,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "card_elite_bowler_big",
+      "LargeIconExportName",
+      51,
+      "Super Bowler",
+      "TID_SUPER_BOWLER"
+    ],
+    [
+      "Raged Barbarian",
+      "Name",
+      52,
+      "Raged Barbarian",
+      "TID_RAGED_BARBARIAN"
+    ],
+    [
+      "TID_RAGED_BARBARIAN",
+      "TID",
+      52,
+      "Raged Barbarian",
+      "TID_RAGED_BARBARIAN"
+    ],
+    [
+      "TID_CHARACTER_INFO_RAGED_BARBARIAN",
+      "DescriptionTID",
+      52,
+      "Raged Barbarian",
+      "TID_RAGED_BARBARIAN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      52,
+      "Raged Barbarian",
+      "TID_RAGED_BARBARIAN"
+    ],
+    [
+      "icon_unit_raged_barbarian",
+      "IconExportName",
+      52,
+      "Raged Barbarian",
+      "TID_RAGED_BARBARIAN"
+    ],
+    [
+      "sc/info_raged_barbarian.sc",
+      "LargeIconSWF",
+      52,
+      "Raged Barbarian",
+      "TID_RAGED_BARBARIAN"
+    ],
+    [
+      "card_raged_barbarian_big",
+      "LargeIconExportName",
+      52,
+      "Raged Barbarian",
+      "TID_RAGED_BARBARIAN"
+    ],
+    [
+      "Sneaky Archer",
+      "Name",
+      53,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "TID_SNEAKY_ARCHER",
+      "TID",
+      53,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "TID_CHARACTER_INFO_SNEAKY_ARCHER",
+      "DescriptionTID",
+      53,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      53,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "icon_unit_stealthy_archer",
+      "IconExportName",
+      53,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "sc/info_sneaky_archer.sc",
+      "LargeIconSWF",
+      53,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "card_sneaky_archer_big",
+      "LargeIconExportName",
+      53,
+      "Sneaky Archer",
+      "TID_SNEAKY_ARCHER"
+    ],
+    [
+      "Boxer Giant",
+      "Name",
+      54,
+      "Boxer Giant",
+      "TID_IRONFIST_GIANT"
+    ],
+    [
+      "TID_IRONFIST_GIANT",
+      "TID",
+      54,
+      "Boxer Giant",
+      "TID_IRONFIST_GIANT"
+    ],
+    [
+      "TID_CHARACTER_INFO_IRONFIST_GIANT",
+      "DescriptionTID",
+      54,
+      "Boxer Giant",
+      "TID_IRONFIST_GIANT"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      54,
+      "Boxer Giant",
+      "TID_IRONFIST_GIANT"
+    ],
+    [
+      "icon_unit_boxergiant",
+      "IconExportName",
+      54,
+      "Boxer Giant",
+      "TID_IRONFIST_GIANT"
+    ],
+    [
+      "sc/info_ironfist_giant.sc",
+      "LargeIconSWF",
+      54,
+      "Boxer Giant",
+      "TID_IRONFIST_GIANT"
+    ],
+    [
+      "card_boxer_giant_big",
+      "LargeIconExportName",
+      54,
+      "Boxer Giant",
+      "TID_IRONFIST_GIANT"
+    ],
+    [
+      "Beta Minion",
+      "Name",
+      55,
+      "Beta Minion",
+      "TID_TOXIC_MINION"
+    ],
+    [
+      "TID_TOXIC_MINION",
+      "TID",
+      55,
+      "Beta Minion",
+      "TID_TOXIC_MINION"
+    ],
+    [
+      "TID_CHARACTER_INFO_TOXIC_MINION",
+      "DescriptionTID",
+      55,
+      "Beta Minion",
+      "TID_TOXIC_MINION"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      55,
+      "Beta Minion",
+      "TID_TOXIC_MINION"
+    ],
+    [
+      "icon_unit_glowing_minion",
+      "IconExportName",
+      55,
+      "Beta Minion",
+      "TID_TOXIC_MINION"
+    ],
+    [
+      "sc/info_glowing_minion.sc",
+      "LargeIconSWF",
+      55,
+      "Beta Minion",
+      "TID_TOXIC_MINION"
+    ],
+    [
+      "unit_glow_minion_big",
+      "LargeIconExportName",
+      55,
+      "Beta Minion",
+      "TID_TOXIC_MINION"
+    ],
+    [
+      "Bomber",
+      "Name",
+      56,
+      "Bomber",
+      "TID_BOMBER"
+    ],
+    [
+      "TID_BOMBER",
+      "TID",
+      56,
+      "Bomber",
+      "TID_BOMBER"
+    ],
+    [
+      "TID_CHARACTER_INFO_BOMBER",
+      "DescriptionTID",
+      56,
+      "Bomber",
+      "TID_BOMBER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      56,
+      "Bomber",
+      "TID_BOMBER"
+    ],
+    [
+      "icon_unit_bomber",
+      "IconExportName",
+      56,
+      "Bomber",
+      "TID_BOMBER"
+    ],
+    [
+      "sc/info_bomber.sc",
+      "LargeIconSWF",
+      56,
+      "Bomber",
+      "TID_BOMBER"
+    ],
+    [
+      "card_bomber_big",
+      "LargeIconExportName",
+      56,
+      "Bomber",
+      "TID_BOMBER"
+    ],
+    [
+      "BB Baby Dragon",
+      "Name",
+      57,
+      "BB Baby Dragon",
+      "TID_BABY_DRAGON2"
+    ],
+    [
+      "TID_BABY_DRAGON2",
+      "TID",
+      57,
+      "BB Baby Dragon",
+      "TID_BABY_DRAGON2"
+    ],
+    [
+      "TID_CHARACTER_INFO_BABY_DRAGON2",
+      "DescriptionTID",
+      57,
+      "BB Baby Dragon",
+      "TID_BABY_DRAGON2"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      57,
+      "BB Baby Dragon",
+      "TID_BABY_DRAGON2"
+    ],
+    [
+      "icon_unit_babydragon",
+      "IconExportName",
+      57,
+      "BB Baby Dragon",
+      "TID_BABY_DRAGON2"
+    ],
+    [
+      "sc/info_babydragon.sc",
+      "LargeIconSWF",
+      57,
+      "BB Baby Dragon",
+      "TID_BABY_DRAGON2"
+    ],
+    [
+      "unit_babydragon_big",
+      "LargeIconExportName",
+      57,
+      "BB Baby Dragon",
+      "TID_BABY_DRAGON2"
+    ],
+    [
+      "Cannon Cart",
+      "Name",
+      58,
+      "Cannon Cart",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "TID_MOVING_CANNON",
+      "TID",
+      58,
+      "Cannon Cart",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "TID_CHARACTER_INFO_MOVING_CANNON",
+      "DescriptionTID",
+      58,
+      "Cannon Cart",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      58,
+      "Cannon Cart",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "icon_unit_moving_cannon_mortar_a",
+      "IconExportName",
+      58,
+      "Cannon Cart",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "sc/info_moving_cannon.sc",
+      "LargeIconSWF",
+      58,
+      "Cannon Cart",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "card_movingCannon_big",
+      "LargeIconExportName",
+      58,
+      "Cannon Cart",
+      "TID_MOVING_CANNON"
+    ],
+    [
+      "Night Witch",
+      "Name",
+      59,
+      "Night Witch",
+      "TID_DARK_WITCH"
+    ],
+    [
+      "TID_DARK_WITCH",
+      "TID",
+      59,
+      "Night Witch",
+      "TID_DARK_WITCH"
+    ],
+    [
+      "TID_CHARACTER_INFO_DARK_WITCH",
+      "DescriptionTID",
+      59,
+      "Night Witch",
+      "TID_DARK_WITCH"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      59,
+      "Night Witch",
+      "TID_DARK_WITCH"
+    ],
+    [
+      "icon_unit_nightwitch",
+      "IconExportName",
+      59,
+      "Night Witch",
+      "TID_DARK_WITCH"
+    ],
+    [
+      "sc/info_nightwitch.sc",
+      "LargeIconSWF",
+      59,
+      "Night Witch",
+      "TID_DARK_WITCH"
+    ],
+    [
+      "card_nightwitch_big",
+      "LargeIconExportName",
+      59,
+      "Night Witch",
+      "TID_DARK_WITCH"
+    ],
+    [
+      "Drop Ship",
+      "Name",
+      60,
+      "Drop Ship",
+      "TID_BALLOON_CARRIER"
+    ],
+    [
+      "TID_BALLOON_CARRIER",
+      "TID",
+      60,
+      "Drop Ship",
+      "TID_BALLOON_CARRIER"
+    ],
+    [
+      "TID_INFO_BALLOON_CARRIER",
+      "DescriptionTID",
+      60,
+      "Drop Ship",
+      "TID_BALLOON_CARRIER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      60,
+      "Drop Ship",
+      "TID_BALLOON_CARRIER"
+    ],
+    [
+      "icon_unit_skeletonBalloon",
+      "IconExportName",
+      60,
+      "Drop Ship",
+      "TID_BALLOON_CARRIER"
+    ],
+    [
+      "sc/info_witch.sc",
+      "LargeIconSWF",
+      60,
+      "Drop Ship",
+      "TID_BALLOON_CARRIER"
+    ],
+    [
+      "card_skeletonCarrier_big",
+      "LargeIconExportName",
+      60,
+      "Drop Ship",
+      "TID_BALLOON_CARRIER"
+    ],
+    [
+      "Power PEKKA",
+      "Name",
+      61,
+      "Power PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "TID_SUPER_CHARGED_PEKKA",
+      "TID",
+      61,
+      "Power PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "TID_CHARACTER_INFO_SUPER_CHARGED_PEKKA",
+      "DescriptionTID",
+      61,
+      "Power PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      61,
+      "Power PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "icon_unit_electric_pekka",
+      "IconExportName",
+      61,
+      "Power PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "sc/info_super_charged_pekka.sc",
+      "LargeIconSWF",
+      61,
+      "Power PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "card_charged_pekka_big",
+      "LargeIconExportName",
+      61,
+      "Power PEKKA",
+      "TID_SUPER_CHARGED_PEKKA"
+    ],
+    [
+      "Hog Glider",
+      "Name",
+      62,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "TID_HOG_GLIDER",
+      "TID",
+      62,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "TID_CHARACTER_INFO_HOG_GLIDER",
+      "DescriptionTID",
+      62,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      62,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "icon_unit_hog_glider",
+      "IconExportName",
+      62,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "sc/info_hog_glider.sc",
+      "LargeIconSWF",
+      62,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "unit_hog_glider_big",
+      "LargeIconExportName",
+      62,
+      "Hog Glider",
+      "TID_HOG_GLIDER"
+    ],
+    [
+      "Barbarian Puppet",
+      "Name",
+      63,
+      "Barbarian Puppet",
+      "TID_GEAR_TITLE_BARBARIAN_CROWN"
+    ],
+    [
+      "TID_GEAR_TITLE_BARBARIAN_CROWN",
+      "TID",
+      63,
+      "Barbarian Puppet",
+      "TID_GEAR_TITLE_BARBARIAN_CROWN"
+    ],
+    [
+      "TID_GEAR_INFO_BARBARIAN_CROWN_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      63,
+      "Barbarian Puppet",
+      "TID_GEAR_TITLE_BARBARIAN_CROWN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      63,
+      "Barbarian Puppet",
+      "TID_GEAR_TITLE_BARBARIAN_CROWN"
+    ],
+    [
+      "icon_gear_BK_BarbDoll",
+      "IconExportName",
+      63,
+      "Barbarian Puppet",
+      "TID_GEAR_TITLE_BARBARIAN_CROWN"
+    ],
+    [
+      "Rage Vial",
+      "Name",
+      64,
+      "Rage Vial",
+      "TID_GEAR_TITLE_IRON_FIST"
+    ],
+    [
+      "TID_GEAR_TITLE_IRON_FIST",
+      "TID",
+      64,
+      "Rage Vial",
+      "TID_GEAR_TITLE_IRON_FIST"
+    ],
+    [
+      "TID_GEAR_INFO_IRON_FIST_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      64,
+      "Rage Vial",
+      "TID_GEAR_TITLE_IRON_FIST"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      64,
+      "Rage Vial",
+      "TID_GEAR_TITLE_IRON_FIST"
+    ],
+    [
+      "icon_gear_BK_RageVial",
+      "IconExportName",
+      64,
+      "Rage Vial",
+      "TID_GEAR_TITLE_IRON_FIST"
+    ],
+    [
+      "Earthquake Boots",
+      "Name",
+      65,
+      "Earthquake Boots",
+      "TID_GEAR_EARTHQUAKE_BOOTS"
+    ],
+    [
+      "TID_GEAR_EARTHQUAKE_BOOTS",
+      "TID",
+      65,
+      "Earthquake Boots",
+      "TID_GEAR_EARTHQUAKE_BOOTS"
+    ],
+    [
+      "TID_GEAR_INFO_EARTHQUAKE_BOOTS_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      65,
+      "Earthquake Boots",
+      "TID_GEAR_EARTHQUAKE_BOOTS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      65,
+      "Earthquake Boots",
+      "TID_GEAR_EARTHQUAKE_BOOTS"
+    ],
+    [
+      "icon_gear_BK_StompBoots",
+      "IconExportName",
+      65,
+      "Earthquake Boots",
+      "TID_GEAR_EARTHQUAKE_BOOTS"
+    ],
+    [
+      "Vampstache",
+      "Name",
+      66,
+      "Vampstache",
+      "TID_GEAR_VAMPSTACHE"
+    ],
+    [
+      "TID_GEAR_VAMPSTACHE",
+      "TID",
+      66,
+      "Vampstache",
+      "TID_GEAR_VAMPSTACHE"
+    ],
+    [
+      "TID_GEAR_INFO_VAMPSTACHE_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      66,
+      "Vampstache",
+      "TID_GEAR_VAMPSTACHE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      66,
+      "Vampstache",
+      "TID_GEAR_VAMPSTACHE"
+    ],
+    [
+      "icon_gear_BK_VampStache",
+      "IconExportName",
+      66,
+      "Vampstache",
+      "TID_GEAR_VAMPSTACHE"
+    ],
+    [
+      "Archer Puppet",
+      "Name",
+      67,
+      "Archer Puppet",
+      "TID_GEAR_TITLE_ARCHER_CROWN"
+    ],
+    [
+      "TID_GEAR_TITLE_ARCHER_CROWN",
+      "TID",
+      67,
+      "Archer Puppet",
+      "TID_GEAR_TITLE_ARCHER_CROWN"
+    ],
+    [
+      "TID_GEAR_INFO_ARCHER_CROWN_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      67,
+      "Archer Puppet",
+      "TID_GEAR_TITLE_ARCHER_CROWN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      67,
+      "Archer Puppet",
+      "TID_GEAR_TITLE_ARCHER_CROWN"
+    ],
+    [
+      "icon_gear_AQ_ArcherDoll",
+      "IconExportName",
+      67,
+      "Archer Puppet",
+      "TID_GEAR_TITLE_ARCHER_CROWN"
+    ],
+    [
+      "Invisibility Vial",
+      "Name",
+      68,
+      "Invisibility Vial",
+      "TID_GEAR_TITLE_ROYAL_CLOAK"
+    ],
+    [
+      "TID_GEAR_TITLE_ROYAL_CLOAK",
+      "TID",
+      68,
+      "Invisibility Vial",
+      "TID_GEAR_TITLE_ROYAL_CLOAK"
+    ],
+    [
+      "TID_GEAR_INFO_ROYAL_CLOAK_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      68,
+      "Invisibility Vial",
+      "TID_GEAR_TITLE_ROYAL_CLOAK"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      68,
+      "Invisibility Vial",
+      "TID_GEAR_TITLE_ROYAL_CLOAK"
+    ],
+    [
+      "icon_gear_AQ_InvisVial",
+      "IconExportName",
+      68,
+      "Invisibility Vial",
+      "TID_GEAR_TITLE_ROYAL_CLOAK"
+    ],
+    [
+      "Giant Arrow",
+      "Name",
+      69,
+      "Giant Arrow",
+      "TID_GEAR_GIANT_ARROW"
+    ],
+    [
+      "TID_GEAR_GIANT_ARROW",
+      "TID",
+      69,
+      "Giant Arrow",
+      "TID_GEAR_GIANT_ARROW"
+    ],
+    [
+      "TID_GEAR_INFO_GIANT_ARROW_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      69,
+      "Giant Arrow",
+      "TID_GEAR_GIANT_ARROW"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      69,
+      "Giant Arrow",
+      "TID_GEAR_GIANT_ARROW"
+    ],
+    [
+      "icon_gear_AQ_MagicArrow",
+      "IconExportName",
+      69,
+      "Giant Arrow",
+      "TID_GEAR_GIANT_ARROW"
+    ],
+    [
+      "Healer Puppet",
+      "Name",
+      70,
+      "Healer Puppet",
+      "TID_GEAR_HEALER_JAR"
+    ],
+    [
+      "TID_GEAR_HEALER_JAR",
+      "TID",
+      70,
+      "Healer Puppet",
+      "TID_GEAR_HEALER_JAR"
+    ],
+    [
+      "TID_GEAR_INFO_HEALER_JAR_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      70,
+      "Healer Puppet",
+      "TID_GEAR_HEALER_JAR"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      70,
+      "Healer Puppet",
+      "TID_GEAR_HEALER_JAR"
+    ],
+    [
+      "icon_gear_AQ_HealerDoll",
+      "IconExportName",
+      70,
+      "Healer Puppet",
+      "TID_GEAR_HEALER_JAR"
+    ],
+    [
+      "Henchmen Puppet",
+      "Name",
+      71,
+      "Henchmen Puppet",
+      "TID_GEAR_TITLE_MINION_BODYGUARDS"
+    ],
+    [
+      "TID_GEAR_TITLE_MINION_BODYGUARDS",
+      "TID",
+      71,
+      "Henchmen Puppet",
+      "TID_GEAR_TITLE_MINION_BODYGUARDS"
+    ],
+    [
+      "TID_GEAR_INFO_MINION_BODYGUARDS_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      71,
+      "Henchmen Puppet",
+      "TID_GEAR_TITLE_MINION_BODYGUARDS"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      71,
+      "Henchmen Puppet",
+      "TID_GEAR_TITLE_MINION_BODYGUARDS"
+    ],
+    [
+      "icon_gear_MP_BouncerKeychain",
+      "IconExportName",
+      71,
+      "Henchmen Puppet",
+      "TID_GEAR_TITLE_MINION_BODYGUARDS"
+    ],
+    [
+      "Dark Orb",
+      "Name",
+      72,
+      "Dark Orb",
+      "TID_GEAR_TITLE_DARK_ORB"
+    ],
+    [
+      "TID_GEAR_TITLE_DARK_ORB",
+      "TID",
+      72,
+      "Dark Orb",
+      "TID_GEAR_TITLE_DARK_ORB"
+    ],
+    [
+      "TID_GEAR_INFO_DARK_ORB_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      72,
+      "Dark Orb",
+      "TID_GEAR_TITLE_DARK_ORB"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      72,
+      "Dark Orb",
+      "TID_GEAR_TITLE_DARK_ORB"
+    ],
+    [
+      "icon_gear_MP_DarkOrb",
+      "IconExportName",
+      72,
+      "Dark Orb",
+      "TID_GEAR_TITLE_DARK_ORB"
+    ],
+    [
+      "Metal Pants",
+      "Name",
+      73,
+      "Metal Pants",
+      "TID_GEAR_TITLE_STONE_AMULET"
+    ],
+    [
+      "TID_GEAR_TITLE_STONE_AMULET",
+      "TID",
+      73,
+      "Metal Pants",
+      "TID_GEAR_TITLE_STONE_AMULET"
+    ],
+    [
+      "TID_GEAR_INFO_STONE_AMULET_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      73,
+      "Metal Pants",
+      "TID_GEAR_TITLE_STONE_AMULET"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      73,
+      "Metal Pants",
+      "TID_GEAR_TITLE_STONE_AMULET"
+    ],
+    [
+      "icon_gear_MP_MetalPants",
+      "IconExportName",
+      73,
+      "Metal Pants",
+      "TID_GEAR_TITLE_STONE_AMULET"
+    ],
+    [
+      "Noble Iron",
+      "Name",
+      74,
+      "Noble Iron",
+      "TID_GEAR_TITLE_TURBO_START"
+    ],
+    [
+      "TID_GEAR_TITLE_TURBO_START",
+      "TID",
+      74,
+      "Noble Iron",
+      "TID_GEAR_TITLE_TURBO_START"
+    ],
+    [
+      "TID_GEAR_INFO_TURBO_START_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      74,
+      "Noble Iron",
+      "TID_GEAR_TITLE_TURBO_START"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      74,
+      "Noble Iron",
+      "TID_GEAR_TITLE_TURBO_START"
+    ],
+    [
+      "icon_gear_MP_PowerPump",
+      "IconExportName",
+      74,
+      "Noble Iron",
+      "TID_GEAR_TITLE_TURBO_START"
+    ],
+    [
+      "Eternal Tome",
+      "Name",
+      75,
+      "Eternal Tome",
+      "TID_GEAR_TITLE_ETERNAL_TOME"
+    ],
+    [
+      "TID_GEAR_TITLE_ETERNAL_TOME",
+      "TID",
+      75,
+      "Eternal Tome",
+      "TID_GEAR_TITLE_ETERNAL_TOME"
+    ],
+    [
+      "TID_GEAR_INFO_ETERNAL_TOME_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      75,
+      "Eternal Tome",
+      "TID_GEAR_TITLE_ETERNAL_TOME"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      75,
+      "Eternal Tome",
+      "TID_GEAR_TITLE_ETERNAL_TOME"
+    ],
+    [
+      "icon_gear_GW_EternalTome",
+      "IconExportName",
+      75,
+      "Eternal Tome",
+      "TID_GEAR_TITLE_ETERNAL_TOME"
+    ],
+    [
+      "Life Gem",
+      "Name",
+      76,
+      "Life Gem",
+      "TID_GEAR_TITLE_LIFE_GEM"
+    ],
+    [
+      "TID_GEAR_TITLE_LIFE_GEM",
+      "TID",
+      76,
+      "Life Gem",
+      "TID_GEAR_TITLE_LIFE_GEM"
+    ],
+    [
+      "TID_GEAR_INFO_LIFE_GEM_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      76,
+      "Life Gem",
+      "TID_GEAR_TITLE_LIFE_GEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      76,
+      "Life Gem",
+      "TID_GEAR_TITLE_LIFE_GEM"
+    ],
+    [
+      "icon_gear_GW_HealGem",
+      "IconExportName",
+      76,
+      "Life Gem",
+      "TID_GEAR_TITLE_LIFE_GEM"
+    ],
+    [
+      "Rage Gem",
+      "Name",
+      77,
+      "Rage Gem",
+      "TID_GEAR_ANGRY_TOME"
+    ],
+    [
+      "TID_GEAR_ANGRY_TOME",
+      "TID",
+      77,
+      "Rage Gem",
+      "TID_GEAR_ANGRY_TOME"
+    ],
+    [
+      "TID_GEAR_INFO_RAGE_GEM_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      77,
+      "Rage Gem",
+      "TID_GEAR_ANGRY_TOME"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      77,
+      "Rage Gem",
+      "TID_GEAR_ANGRY_TOME"
+    ],
+    [
+      "icon_gear_GW_RageGem",
+      "IconExportName",
+      77,
+      "Rage Gem",
+      "TID_GEAR_ANGRY_TOME"
+    ],
+    [
+      "Healing Tome",
+      "Name",
+      78,
+      "Healing Tome",
+      "TID_GEAR_HEALING_TOME"
+    ],
+    [
+      "TID_GEAR_HEALING_TOME",
+      "TID",
+      78,
+      "Healing Tome",
+      "TID_GEAR_HEALING_TOME"
+    ],
+    [
+      "TID_GEAR_INFO_HEALING_TOME_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      78,
+      "Healing Tome",
+      "TID_GEAR_HEALING_TOME"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      78,
+      "Healing Tome",
+      "TID_GEAR_HEALING_TOME"
+    ],
+    [
+      "icon_gear_GW_HeartTome",
+      "IconExportName",
+      78,
+      "Healing Tome",
+      "TID_GEAR_HEALING_TOME"
+    ],
+    [
+      "Seeking Shield",
+      "Name",
+      79,
+      "Seeking Shield",
+      "TID_GEAR_TITLE_SEEKING_SHIELD"
+    ],
+    [
+      "TID_GEAR_TITLE_SEEKING_SHIELD",
+      "TID",
+      79,
+      "Seeking Shield",
+      "TID_GEAR_TITLE_SEEKING_SHIELD"
+    ],
+    [
+      "TID_GEAR_INFO_SEEKING_SHIELD_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      79,
+      "Seeking Shield",
+      "TID_GEAR_TITLE_SEEKING_SHIELD"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      79,
+      "Seeking Shield",
+      "TID_GEAR_TITLE_SEEKING_SHIELD"
+    ],
+    [
+      "icon_gear_RC_SeekingShield",
+      "IconExportName",
+      79,
+      "Seeking Shield",
+      "TID_GEAR_TITLE_SEEKING_SHIELD"
+    ],
+    [
+      "Royal Gem",
+      "Name",
+      80,
+      "Royal Gem",
+      "TID_GEAR_PROTECTIVE_CLOAK"
+    ],
+    [
+      "TID_GEAR_PROTECTIVE_CLOAK",
+      "TID",
+      80,
+      "Royal Gem",
+      "TID_GEAR_PROTECTIVE_CLOAK"
+    ],
+    [
+      "TID_GEAR_INFO_ROYAL_GEM_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      80,
+      "Royal Gem",
+      "TID_GEAR_PROTECTIVE_CLOAK"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      80,
+      "Royal Gem",
+      "TID_GEAR_PROTECTIVE_CLOAK"
+    ],
+    [
+      "icon_gear_RC_LifeGem",
+      "IconExportName",
+      80,
+      "Royal Gem",
+      "TID_GEAR_PROTECTIVE_CLOAK"
+    ],
+    [
+      "Hog Rider Puppet",
+      "Name",
+      81,
+      "Hog Rider Puppet",
+      "TID_GEAR_HOG_TOTEM"
+    ],
+    [
+      "TID_GEAR_HOG_TOTEM",
+      "TID",
+      81,
+      "Hog Rider Puppet",
+      "TID_GEAR_HOG_TOTEM"
+    ],
+    [
+      "TID_GEAR_INFO_HOG_RIDER_PUPPET_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      81,
+      "Hog Rider Puppet",
+      "TID_GEAR_HOG_TOTEM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      81,
+      "Hog Rider Puppet",
+      "TID_GEAR_HOG_TOTEM"
+    ],
+    [
+      "icon_gear_RC_HogRiderDoll",
+      "IconExportName",
+      81,
+      "Hog Rider Puppet",
+      "TID_GEAR_HOG_TOTEM"
+    ],
+    [
+      "Haste Vial",
+      "Name",
+      82,
+      "Haste Vial",
+      "TID_GEAR_TITLE_HASTE_VIAL"
+    ],
+    [
+      "TID_GEAR_TITLE_HASTE_VIAL",
+      "TID",
+      82,
+      "Haste Vial",
+      "TID_GEAR_TITLE_HASTE_VIAL"
+    ],
+    [
+      "TID_GEAR_INFO_HASTE_VIAL_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      82,
+      "Haste Vial",
+      "TID_GEAR_TITLE_HASTE_VIAL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      82,
+      "Haste Vial",
+      "TID_GEAR_TITLE_HASTE_VIAL"
+    ],
+    [
+      "icon_gear_RC_HasteVial",
+      "IconExportName",
+      82,
+      "Haste Vial",
+      "TID_GEAR_TITLE_HASTE_VIAL"
+    ],
+    [
+      "Fire Heart",
+      "Name",
+      83,
+      "Fire Heart",
+      "TID_GEAR_TITLE_FIRE_HEART"
+    ],
+    [
+      "TID_GEAR_TITLE_FIRE_HEART",
+      "TID",
+      83,
+      "Fire Heart",
+      "TID_GEAR_TITLE_FIRE_HEART"
+    ],
+    [
+      "TID_GEAR_INFO_FIRE_HEART_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      83,
+      "Fire Heart",
+      "TID_GEAR_TITLE_FIRE_HEART"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      83,
+      "Fire Heart",
+      "TID_GEAR_TITLE_FIRE_HEART"
+    ],
+    [
+      "icon_gear_DD_FireHeart",
+      "IconExportName",
+      83,
+      "Fire Heart",
+      "TID_GEAR_TITLE_FIRE_HEART"
+    ],
+    [
+      "Stun Blaster",
+      "Name",
+      84,
+      "Stun Blaster",
+      "TID_GEAR_TITLE_STUN_BLAST"
+    ],
+    [
+      "TID_GEAR_TITLE_STUN_BLAST",
+      "TID",
+      84,
+      "Stun Blaster",
+      "TID_GEAR_TITLE_STUN_BLAST"
+    ],
+    [
+      "TID_GEAR_INFO_STUN_BLASTER_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      84,
+      "Stun Blaster",
+      "TID_GEAR_TITLE_STUN_BLAST"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      84,
+      "Stun Blaster",
+      "TID_GEAR_TITLE_STUN_BLAST"
+    ],
+    [
+      "icon_gear_DD_StunBlast",
+      "IconExportName",
+      84,
+      "Stun Blaster",
+      "TID_GEAR_TITLE_STUN_BLAST"
+    ],
+    [
+      "Flame Blower",
+      "Name",
+      85,
+      "Flame Blower",
+      "TID_GEAR_TITLE_FLAME_BREATH"
+    ],
+    [
+      "TID_GEAR_TITLE_FLAME_BREATH",
+      "TID",
+      85,
+      "Flame Blower",
+      "TID_GEAR_TITLE_FLAME_BREATH"
+    ],
+    [
+      "TID_GEAR_INFO_FLAME_BLOWER_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      85,
+      "Flame Blower",
+      "TID_GEAR_TITLE_FLAME_BREATH"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      85,
+      "Flame Blower",
+      "TID_GEAR_TITLE_FLAME_BREATH"
+    ],
+    [
+      "icon_gear_DD_FlameBreath",
+      "IconExportName",
+      85,
+      "Flame Blower",
+      "TID_GEAR_TITLE_FLAME_BREATH"
+    ],
+    [
+      "Electro Fangs",
+      "Name",
+      86,
+      "Electro Fangs",
+      "TID_GEAR_TITLE_ELECTRO_ATTACK"
+    ],
+    [
+      "TID_GEAR_TITLE_ELECTRO_ATTACK",
+      "TID",
+      86,
+      "Electro Fangs",
+      "TID_GEAR_TITLE_ELECTRO_ATTACK"
+    ],
+    [
+      "TID_GEAR_INFO_ELECTRO_ATTACK_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      86,
+      "Electro Fangs",
+      "TID_GEAR_TITLE_ELECTRO_ATTACK"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      86,
+      "Electro Fangs",
+      "TID_GEAR_TITLE_ELECTRO_ATTACK"
+    ],
+    [
+      "icon_gear_DD_ElectroDentures",
+      "IconExportName",
+      86,
+      "Electro Fangs",
+      "TID_GEAR_TITLE_ELECTRO_ATTACK"
+    ],
+    [
+      "Giant Gauntlet",
+      "Name",
+      87,
+      "Giant Gauntlet",
+      "TID_GEAR_GIANT_GAUNTLET"
+    ],
+    [
+      "TID_GEAR_GIANT_GAUNTLET",
+      "TID",
+      87,
+      "Giant Gauntlet",
+      "TID_GEAR_GIANT_GAUNTLET"
+    ],
+    [
+      "TID_GEAR_INFO_GIANT_GAUNTLET_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      87,
+      "Giant Gauntlet",
+      "TID_GEAR_GIANT_GAUNTLET"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      87,
+      "Giant Gauntlet",
+      "TID_GEAR_GIANT_GAUNTLET"
+    ],
+    [
+      "icon_gear_BK_GiantGauntlet",
+      "IconExportName",
+      87,
+      "Giant Gauntlet",
+      "TID_GEAR_GIANT_GAUNTLET"
+    ],
+    [
+      "Spiky Ball",
+      "Name",
+      88,
+      "Spiky Ball",
+      "TID_GEAR_TITLE_FOOTBALL"
+    ],
+    [
+      "TID_GEAR_TITLE_FOOTBALL",
+      "TID",
+      88,
+      "Spiky Ball",
+      "TID_GEAR_TITLE_FOOTBALL"
+    ],
+    [
+      "TID_GEAR_INFO_SPKIY_BALL_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      88,
+      "Spiky Ball",
+      "TID_GEAR_TITLE_FOOTBALL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      88,
+      "Spiky Ball",
+      "TID_GEAR_TITLE_FOOTBALL"
+    ],
+    [
+      "icon_gear_BK_Football",
+      "IconExportName",
+      88,
+      "Spiky Ball",
+      "TID_GEAR_TITLE_FOOTBALL"
+    ],
+    [
+      "Snake Bracelet",
+      "Name",
+      89,
+      "Snake Bracelet",
+      "TID_GEAR_TITLE_SNAKE_ARMOR"
+    ],
+    [
+      "TID_GEAR_TITLE_SNAKE_ARMOR",
+      "TID",
+      89,
+      "Snake Bracelet",
+      "TID_GEAR_TITLE_SNAKE_ARMOR"
+    ],
+    [
+      "TID_GEAR_INFO_SNAKE_BRACELET_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      89,
+      "Snake Bracelet",
+      "TID_GEAR_TITLE_SNAKE_ARMOR"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      89,
+      "Snake Bracelet",
+      "TID_GEAR_TITLE_SNAKE_ARMOR"
+    ],
+    [
+      "icon_gear_BK_SnakeBracelet",
+      "IconExportName",
+      89,
+      "Snake Bracelet",
+      "TID_GEAR_TITLE_SNAKE_ARMOR"
+    ],
+    [
+      "Stick Horse",
+      "Name",
+      90,
+      "Stick Horse",
+      "TID_GEAR_TITLE_STICK_HORSE"
+    ],
+    [
+      "TID_GEAR_TITLE_STICK_HORSE",
+      "TID",
+      90,
+      "Stick Horse",
+      "TID_GEAR_TITLE_STICK_HORSE"
+    ],
+    [
+      "TID_GEAR_INFO_STICK_HORSE_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      90,
+      "Stick Horse",
+      "TID_GEAR_TITLE_STICK_HORSE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      90,
+      "Stick Horse",
+      "TID_GEAR_TITLE_STICK_HORSE"
+    ],
+    [
+      "icon_gear_BK_StickFireHorse",
+      "IconExportName",
+      90,
+      "Stick Horse",
+      "TID_GEAR_TITLE_STICK_HORSE"
+    ],
+    [
+      "Frozen Arrow",
+      "Name",
+      91,
+      "Frozen Arrow",
+      "TID_GEAR_FROZEN_ARROW"
+    ],
+    [
+      "TID_GEAR_FROZEN_ARROW",
+      "TID",
+      91,
+      "Frozen Arrow",
+      "TID_GEAR_FROZEN_ARROW"
+    ],
+    [
+      "TID_GEAR_INFO_FROZEN_ARROW_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      91,
+      "Frozen Arrow",
+      "TID_GEAR_FROZEN_ARROW"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      91,
+      "Frozen Arrow",
+      "TID_GEAR_FROZEN_ARROW"
+    ],
+    [
+      "icon_gear_AQ_FreezeArrow",
+      "IconExportName",
+      91,
+      "Frozen Arrow",
+      "TID_GEAR_FROZEN_ARROW"
+    ],
+    [
+      "Magic Mirror",
+      "Name",
+      92,
+      "Magic Mirror",
+      "TID_GEAR_TITLE_CLONING_CLOAK"
+    ],
+    [
+      "TID_GEAR_TITLE_CLONING_CLOAK",
+      "TID",
+      92,
+      "Magic Mirror",
+      "TID_GEAR_TITLE_CLONING_CLOAK"
+    ],
+    [
+      "TID_GEAR_INFO_MAGIC_MIRROR_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      92,
+      "Magic Mirror",
+      "TID_GEAR_TITLE_CLONING_CLOAK"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      92,
+      "Magic Mirror",
+      "TID_GEAR_TITLE_CLONING_CLOAK"
+    ],
+    [
+      "icon_gear_AQ_Mirror",
+      "IconExportName",
+      92,
+      "Magic Mirror",
+      "TID_GEAR_TITLE_CLONING_CLOAK"
+    ],
+    [
+      "Action Figure",
+      "Name",
+      93,
+      "Action Figure",
+      "TID_GEAR_ACTION_FIGURE"
+    ],
+    [
+      "TID_GEAR_ACTION_FIGURE",
+      "TID",
+      93,
+      "Action Figure",
+      "TID_GEAR_ACTION_FIGURE"
+    ],
+    [
+      "TID_GEAR_INFO_ACTION_FIGURE_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      93,
+      "Action Figure",
+      "TID_GEAR_ACTION_FIGURE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      93,
+      "Action Figure",
+      "TID_GEAR_ACTION_FIGURE"
+    ],
+    [
+      "icon_gear_AQ_WWEGiantSummon",
+      "IconExportName",
+      93,
+      "Action Figure",
+      "TID_GEAR_ACTION_FIGURE"
+    ],
+    [
+      "Monolith Arrow",
+      "Name",
+      94,
+      "Monolith Arrow",
+      "TID_GEAR_MONOLITH_ARROW"
+    ],
+    [
+      "TID_GEAR_MONOLITH_ARROW",
+      "TID",
+      94,
+      "Monolith Arrow",
+      "TID_GEAR_MONOLITH_ARROW"
+    ],
+    [
+      "TID_GEAR_INFO_MONOLITH_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      94,
+      "Monolith Arrow",
+      "TID_GEAR_MONOLITH_ARROW"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      94,
+      "Monolith Arrow",
+      "TID_GEAR_MONOLITH_ARROW"
+    ],
+    [
+      "icon_gear_AQ_MonolithArrow",
+      "IconExportName",
+      94,
+      "Monolith Arrow",
+      "TID_GEAR_MONOLITH_ARROW"
+    ],
+    [
+      "Dark Crown",
+      "Name",
+      95,
+      "Dark Crown",
+      "TID_GEAR_DARK_CROWN"
+    ],
+    [
+      "TID_GEAR_DARK_CROWN",
+      "TID",
+      95,
+      "Dark Crown",
+      "TID_GEAR_DARK_CROWN"
+    ],
+    [
+      "TID_GEAR_INFO_DARK_CROWN_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      95,
+      "Dark Crown",
+      "TID_GEAR_DARK_CROWN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      95,
+      "Dark Crown",
+      "TID_GEAR_DARK_CROWN"
+    ],
+    [
+      "icon_gear_MP_DarkCrown",
+      "IconExportName",
+      95,
+      "Dark Crown",
+      "TID_GEAR_DARK_CROWN"
+    ],
+    [
+      "Meteor Staff",
+      "Name",
+      96,
+      "Meteor Staff",
+      "TID_GEAR_METEOR_WAND"
+    ],
+    [
+      "TID_GEAR_METEOR_WAND",
+      "TID",
+      96,
+      "Meteor Staff",
+      "TID_GEAR_METEOR_WAND"
+    ],
+    [
+      "TID_GEAR_INFO_METEOR_STAFF_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      96,
+      "Meteor Staff",
+      "TID_GEAR_METEOR_WAND"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      96,
+      "Meteor Staff",
+      "TID_GEAR_METEOR_WAND"
+    ],
+    [
+      "icon_gear_MP_Meteor",
+      "IconExportName",
+      96,
+      "Meteor Staff",
+      "TID_GEAR_METEOR_WAND"
+    ],
+    [
+      "Portal Pendant",
+      "Name",
+      97,
+      "Portal Pendant",
+      "TID_GEAR_TITLE_COSMIC_PORTAL"
+    ],
+    [
+      "TID_GEAR_TITLE_COSMIC_PORTAL",
+      "TID",
+      97,
+      "Portal Pendant",
+      "TID_GEAR_TITLE_COSMIC_PORTAL"
+    ],
+    [
+      "TID_GEAR_INFO_COSMIC_PORTAL_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      97,
+      "Portal Pendant",
+      "TID_GEAR_TITLE_COSMIC_PORTAL"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      97,
+      "Portal Pendant",
+      "TID_GEAR_TITLE_COSMIC_PORTAL"
+    ],
+    [
+      "icon_gear_MP_CosmicPortal",
+      "IconExportName",
+      97,
+      "Portal Pendant",
+      "TID_GEAR_TITLE_COSMIC_PORTAL"
+    ],
+    [
+      "Fireball",
+      "Name",
+      98,
+      "Fireball",
+      "TID_GEAR_FIRE_IN_A_CAN"
+    ],
+    [
+      "TID_GEAR_FIRE_IN_A_CAN",
+      "TID",
+      98,
+      "Fireball",
+      "TID_GEAR_FIRE_IN_A_CAN"
+    ],
+    [
+      "TID_GEAR_INFO_FIRE_IN_A_CAN_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      98,
+      "Fireball",
+      "TID_GEAR_FIRE_IN_A_CAN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      98,
+      "Fireball",
+      "TID_GEAR_FIRE_IN_A_CAN"
+    ],
+    [
+      "icon_gear_GW_FireSack",
+      "IconExportName",
+      98,
+      "Fireball",
+      "TID_GEAR_FIRE_IN_A_CAN"
+    ],
+    [
+      "Lavaloon Puppet",
+      "Name",
+      99,
+      "Lavaloon Puppet",
+      "TID_GEAR_LAVALOON_PUPPET"
+    ],
+    [
+      "TID_GEAR_LAVALOON_PUPPET",
+      "TID",
+      99,
+      "Lavaloon Puppet",
+      "TID_GEAR_LAVALOON_PUPPET"
+    ],
+    [
+      "TID_GEAR_INFO_LAVALOON_PUPPET_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      99,
+      "Lavaloon Puppet",
+      "TID_GEAR_LAVALOON_PUPPET"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      99,
+      "Lavaloon Puppet",
+      "TID_GEAR_LAVALOON_PUPPET"
+    ],
+    [
+      "icon_gear_GW_LavaloonPuppet",
+      "IconExportName",
+      99,
+      "Lavaloon Puppet",
+      "TID_GEAR_LAVALOON_PUPPET"
+    ],
+    [
+      "Heroic Torch",
+      "Name",
+      100,
+      "Heroic Torch",
+      "TID_GEAR_TITLE_HEROIC_TORCH"
+    ],
+    [
+      "TID_GEAR_TITLE_HEROIC_TORCH",
+      "TID",
+      100,
+      "Heroic Torch",
+      "TID_GEAR_TITLE_HEROIC_TORCH"
+    ],
+    [
+      "TID_GEAR_INFO_HEROIC_TORCH_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      100,
+      "Heroic Torch",
+      "TID_GEAR_TITLE_HEROIC_TORCH"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      100,
+      "Heroic Torch",
+      "TID_GEAR_TITLE_HEROIC_TORCH"
+    ],
+    [
+      "icon_gear_BK_Torch",
+      "IconExportName",
+      100,
+      "Heroic Torch",
+      "TID_GEAR_TITLE_HEROIC_TORCH"
+    ],
+    [
+      "Rocket Spear",
+      "Name",
+      101,
+      "Rocket Spear",
+      "TID_GEAR_ROCKET_SPEAR"
+    ],
+    [
+      "TID_GEAR_ROCKET_SPEAR",
+      "TID",
+      101,
+      "Rocket Spear",
+      "TID_GEAR_ROCKET_SPEAR"
+    ],
+    [
+      "TID_GEAR_INFO_ROCKET_SPEAR_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      101,
+      "Rocket Spear",
+      "TID_GEAR_ROCKET_SPEAR"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      101,
+      "Rocket Spear",
+      "TID_GEAR_ROCKET_SPEAR"
+    ],
+    [
+      "icon_gear_RC_RocketSpear",
+      "IconExportName",
+      101,
+      "Rocket Spear",
+      "TID_GEAR_ROCKET_SPEAR"
+    ],
+    [
+      "Electro Boots",
+      "Name",
+      102,
+      "Electro Boots",
+      "TID_GEAR_ELECTRO_SHIELD"
+    ],
+    [
+      "TID_GEAR_ELECTRO_SHIELD",
+      "TID",
+      102,
+      "Electro Boots",
+      "TID_GEAR_ELECTRO_SHIELD"
+    ],
+    [
+      "TID_GEAR_INFO_ELECTRO_SHIELD_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      102,
+      "Electro Boots",
+      "TID_GEAR_ELECTRO_SHIELD"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      102,
+      "Electro Boots",
+      "TID_GEAR_ELECTRO_SHIELD"
+    ],
+    [
+      "icon_gear_RC_ElectroBoots",
+      "IconExportName",
+      102,
+      "Electro Boots",
+      "TID_GEAR_ELECTRO_SHIELD"
+    ],
+    [
+      "Frost Flake",
+      "Name",
+      103,
+      "Frost Flake",
+      "TID_GEAR_FROST_CHARM"
+    ],
+    [
+      "TID_GEAR_FROST_CHARM",
+      "TID",
+      103,
+      "Frost Flake",
+      "TID_GEAR_FROST_CHARM"
+    ],
+    [
+      "TID_GEAR_INFO_FROST_CHARM_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      103,
+      "Frost Flake",
+      "TID_GEAR_FROST_CHARM"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      103,
+      "Frost Flake",
+      "TID_GEAR_FROST_CHARM"
+    ],
+    [
+      "icon_gear_RC_FrostShuriken",
+      "IconExportName",
+      103,
+      "Frost Flake",
+      "TID_GEAR_FROST_CHARM"
+    ],
+    [
+      "Rocket Backpack",
+      "Name",
+      104,
+      "Rocket Backpack",
+      "TID_GEAR_TITLE_DEADLY_DASH"
+    ],
+    [
+      "TID_GEAR_TITLE_DEADLY_DASH",
+      "TID",
+      104,
+      "Rocket Backpack",
+      "TID_GEAR_TITLE_DEADLY_DASH"
+    ],
+    [
+      "TID_GEAR_INFO_DEADLY_DASH_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      104,
+      "Rocket Backpack",
+      "TID_GEAR_TITLE_DEADLY_DASH"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      104,
+      "Rocket Backpack",
+      "TID_GEAR_TITLE_DEADLY_DASH"
+    ],
+    [
+      "icon_gear_DD_DeadlyDash",
+      "IconExportName",
+      104,
+      "Rocket Backpack",
+      "TID_GEAR_TITLE_DEADLY_DASH"
+    ],
+    [
+      "Revenge Deck",
+      "Name",
+      105,
+      "Revenge Deck",
+      "TID_GEAR_DRAGON_REFLECTOR"
+    ],
+    [
+      "TID_GEAR_DRAGON_REFLECTOR",
+      "TID",
+      105,
+      "Revenge Deck",
+      "TID_GEAR_DRAGON_REFLECTOR"
+    ],
+    [
+      "TID_GEAR_INFO_DRAGON_REFLECTOR_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      105,
+      "Revenge Deck",
+      "TID_GEAR_DRAGON_REFLECTOR"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      105,
+      "Revenge Deck",
+      "TID_GEAR_DRAGON_REFLECTOR"
+    ],
+    [
+      "icon_gear_DD_DraconicCounter",
+      "IconExportName",
+      105,
+      "Revenge Deck",
+      "TID_GEAR_DRAGON_REFLECTOR"
+    ],
+    [
+      "LASSI",
+      "Name",
+      106,
+      "LASSI",
+      "TID_PET_MELEEJUMPER"
+    ],
+    [
+      "TID_PET_MELEEJUMPER",
+      "TID",
+      106,
+      "LASSI",
+      "TID_PET_MELEEJUMPER"
+    ],
+    [
+      "TID_PET_MELEEJUMPER_INFO",
+      "DescriptionTID",
+      106,
+      "LASSI",
+      "TID_PET_MELEEJUMPER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      106,
+      "LASSI",
+      "TID_PET_MELEEJUMPER"
+    ],
+    [
+      "icon_unit_pet_barksy",
+      "IconExportName",
+      106,
+      "LASSI",
+      "TID_PET_MELEEJUMPER"
+    ],
+    [
+      "sc/info_pet_lassi.sc",
+      "LargeIconSWF",
+      106,
+      "LASSI",
+      "TID_PET_MELEEJUMPER"
+    ],
+    [
+      "card_pet_lassi_big",
+      "LargeIconExportName",
+      106,
+      "LASSI",
+      "TID_PET_MELEEJUMPER"
+    ],
+    [
+      "Mighty Yak",
+      "Name",
+      107,
+      "Mighty Yak",
+      "TID_PET_WALLBUSTER"
+    ],
+    [
+      "TID_PET_WALLBUSTER",
+      "TID",
+      107,
+      "Mighty Yak",
+      "TID_PET_WALLBUSTER"
+    ],
+    [
+      "TID_PET_WALLBUSTER_INFO",
+      "DescriptionTID",
+      107,
+      "Mighty Yak",
+      "TID_PET_WALLBUSTER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      107,
+      "Mighty Yak",
+      "TID_PET_WALLBUSTER"
+    ],
+    [
+      "icon_unit_pet_bulldozer",
+      "IconExportName",
+      107,
+      "Mighty Yak",
+      "TID_PET_WALLBUSTER"
+    ],
+    [
+      "sc/info_pet_mightyyak.sc",
+      "LargeIconSWF",
+      107,
+      "Mighty Yak",
+      "TID_PET_WALLBUSTER"
+    ],
+    [
+      "card_pet_mightyyak_big",
+      "LargeIconExportName",
+      107,
+      "Mighty Yak",
+      "TID_PET_WALLBUSTER"
+    ],
+    [
+      "Electro Owl",
+      "Name",
+      108,
+      "Electro Owl",
+      "TID_PET_RANGEDATTACKER"
+    ],
+    [
+      "TID_PET_RANGEDATTACKER",
+      "TID",
+      108,
+      "Electro Owl",
+      "TID_PET_RANGEDATTACKER"
+    ],
+    [
+      "TID_PET_RANGEDATTACKER_INFO",
+      "DescriptionTID",
+      108,
+      "Electro Owl",
+      "TID_PET_RANGEDATTACKER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      108,
+      "Electro Owl",
+      "TID_PET_RANGEDATTACKER"
+    ],
+    [
+      "icon_unit_pet_electrowl",
+      "IconExportName",
+      108,
+      "Electro Owl",
+      "TID_PET_RANGEDATTACKER"
+    ],
+    [
+      "sc/info_pet_electro_owl.sc",
+      "LargeIconSWF",
+      108,
+      "Electro Owl",
+      "TID_PET_RANGEDATTACKER"
+    ],
+    [
+      "card_pet_electro_owl_big",
+      "LargeIconExportName",
+      108,
+      "Electro Owl",
+      "TID_PET_RANGEDATTACKER"
+    ],
+    [
+      "Unicorn",
+      "Name",
+      109,
+      "Unicorn",
+      "TID_PET_HEALER"
+    ],
+    [
+      "TID_PET_HEALER",
+      "TID",
+      109,
+      "Unicorn",
+      "TID_PET_HEALER"
+    ],
+    [
+      "TID_PET_HEALER_INFO",
+      "DescriptionTID",
+      109,
+      "Unicorn",
+      "TID_PET_HEALER"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      109,
+      "Unicorn",
+      "TID_PET_HEALER"
+    ],
+    [
+      "icon_unit_pet_unipony",
+      "IconExportName",
+      109,
+      "Unicorn",
+      "TID_PET_HEALER"
+    ],
+    [
+      "sc/info_pet_unicorn.sc",
+      "LargeIconSWF",
+      109,
+      "Unicorn",
+      "TID_PET_HEALER"
+    ],
+    [
+      "card_pet_unicorn_big",
+      "LargeIconExportName",
+      109,
+      "Unicorn",
+      "TID_PET_HEALER"
+    ],
+    [
+      "Frosty",
+      "Name",
+      110,
+      "Frosty",
+      "TID_PET_FROSTY"
+    ],
+    [
+      "TID_PET_FROSTY",
+      "TID",
+      110,
+      "Frosty",
+      "TID_PET_FROSTY"
+    ],
+    [
+      "TID_PET_FROSTY_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      110,
+      "Frosty",
+      "TID_PET_FROSTY"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      110,
+      "Frosty",
+      "TID_PET_FROSTY"
+    ],
+    [
+      "icon_unit_pet_frosty",
+      "IconExportName",
+      110,
+      "Frosty",
+      "TID_PET_FROSTY"
+    ],
+    [
+      "sc/info_pet_frosty.sc",
+      "LargeIconSWF",
+      110,
+      "Frosty",
+      "TID_PET_FROSTY"
+    ],
+    [
+      "card_pet_frosty_big",
+      "LargeIconExportName",
+      110,
+      "Frosty",
+      "TID_PET_FROSTY"
+    ],
+    [
+      "Diggy",
+      "Name",
+      111,
+      "Diggy",
+      "TID_PET_DIGGY"
+    ],
+    [
+      "TID_PET_DIGGY",
+      "TID",
+      111,
+      "Diggy",
+      "TID_PET_DIGGY"
+    ],
+    [
+      "TID_PET_DIGGY_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      111,
+      "Diggy",
+      "TID_PET_DIGGY"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      111,
+      "Diggy",
+      "TID_PET_DIGGY"
+    ],
+    [
+      "icon_unit_pet_diggy",
+      "IconExportName",
+      111,
+      "Diggy",
+      "TID_PET_DIGGY"
+    ],
+    [
+      "sc/info_pet_diggy.sc",
+      "LargeIconSWF",
+      111,
+      "Diggy",
+      "TID_PET_DIGGY"
+    ],
+    [
+      "card_pet_diggy_big",
+      "LargeIconExportName",
+      111,
+      "Diggy",
+      "TID_PET_DIGGY"
+    ],
+    [
+      "Poison Lizard",
+      "Name",
+      112,
+      "Poison Lizard",
+      "TID_PET_POISON_LIZARD"
+    ],
+    [
+      "TID_PET_POISON_LIZARD",
+      "TID",
+      112,
+      "Poison Lizard",
+      "TID_PET_POISON_LIZARD"
+    ],
+    [
+      "TID_PET_POISON_LIZARD_INFO",
+      "DescriptionTID",
+      112,
+      "Poison Lizard",
+      "TID_PET_POISON_LIZARD"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      112,
+      "Poison Lizard",
+      "TID_PET_POISON_LIZARD"
+    ],
+    [
+      "icon_unit_pet_poison_lizard",
+      "IconExportName",
+      112,
+      "Poison Lizard",
+      "TID_PET_POISON_LIZARD"
+    ],
+    [
+      "sc/info_pet_poison_lizard.sc",
+      "LargeIconSWF",
+      112,
+      "Poison Lizard",
+      "TID_PET_POISON_LIZARD"
+    ],
+    [
+      "card_pet_poison_lizard_big",
+      "LargeIconExportName",
+      112,
+      "Poison Lizard",
+      "TID_PET_POISON_LIZARD"
+    ],
+    [
+      "Phoenix",
+      "Name",
+      113,
+      "Phoenix",
+      "TID_PET_PHOENIX"
+    ],
+    [
+      "TID_PET_PHOENIX",
+      "TID",
+      113,
+      "Phoenix",
+      "TID_PET_PHOENIX"
+    ],
+    [
+      "TID_PET_PHOENIX_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      113,
+      "Phoenix",
+      "TID_PET_PHOENIX"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      113,
+      "Phoenix",
+      "TID_PET_PHOENIX"
+    ],
+    [
+      "icon_unit_pet_phoenix",
+      "IconExportName",
+      113,
+      "Phoenix",
+      "TID_PET_PHOENIX"
+    ],
+    [
+      "sc/info_pet_phoenix.sc",
+      "LargeIconSWF",
+      113,
+      "Phoenix",
+      "TID_PET_PHOENIX"
+    ],
+    [
+      "card_pet_phoenix_big",
+      "LargeIconExportName",
+      113,
+      "Phoenix",
+      "TID_PET_PHOENIX"
+    ],
+    [
+      "Spirit Fox",
+      "Name",
+      114,
+      "Spirit Fox",
+      "TID_PET_SPIRIT_FOX"
+    ],
+    [
+      "TID_PET_SPIRIT_FOX",
+      "TID",
+      114,
+      "Spirit Fox",
+      "TID_PET_SPIRIT_FOX"
+    ],
+    [
+      "TID_PET_SPIRIT_FOX_INFO_INFO_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      114,
+      "Spirit Fox",
+      "TID_PET_SPIRIT_FOX"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      114,
+      "Spirit Fox",
+      "TID_PET_SPIRIT_FOX"
+    ],
+    [
+      "icon_unit_pet_phasefennec",
+      "IconExportName",
+      114,
+      "Spirit Fox",
+      "TID_PET_SPIRIT_FOX"
+    ],
+    [
+      "sc/info_pet_phasefennec.sc",
+      "LargeIconSWF",
+      114,
+      "Spirit Fox",
+      "TID_PET_SPIRIT_FOX"
+    ],
+    [
+      "card_pet_phasefennec_big",
+      "LargeIconExportName",
+      114,
+      "Spirit Fox",
+      "TID_PET_SPIRIT_FOX"
+    ],
+    [
+      "Angry Jelly",
+      "Name",
+      115,
+      "Angry Jelly",
+      "TID_PET_ANGRY_JELLY"
+    ],
+    [
+      "TID_PET_ANGRY_JELLY",
+      "TID",
+      115,
+      "Angry Jelly",
+      "TID_PET_ANGRY_JELLY"
+    ],
+    [
+      "TID_PET_ANGRY_JELLY_INFO",
+      "DescriptionTID",
+      115,
+      "Angry Jelly",
+      "TID_PET_ANGRY_JELLY"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      115,
+      "Angry Jelly",
+      "TID_PET_ANGRY_JELLY"
+    ],
+    [
+      "icon_unit_pet_rage_jelly",
+      "IconExportName",
+      115,
+      "Angry Jelly",
+      "TID_PET_ANGRY_JELLY"
+    ],
+    [
+      "sc/info_pet_rage_jelly.sc",
+      "LargeIconSWF",
+      115,
+      "Angry Jelly",
+      "TID_PET_ANGRY_JELLY"
+    ],
+    [
+      "card_pet_rage_jelly_big",
+      "LargeIconExportName",
+      115,
+      "Angry Jelly",
+      "TID_PET_ANGRY_JELLY"
+    ],
+    [
+      "Sneezy",
+      "Name",
+      116,
+      "Sneezy",
+      "TID_PET_SNEEZY"
+    ],
+    [
+      "TID_PET_SNEEZY",
+      "TID",
+      116,
+      "Sneezy",
+      "TID_PET_SNEEZY"
+    ],
+    [
+      "TID_PET_SNEEZY_INFO_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      116,
+      "Sneezy",
+      "TID_PET_SNEEZY"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      116,
+      "Sneezy",
+      "TID_PET_SNEEZY"
+    ],
+    [
+      "icon_unit_pet_sneezy",
+      "IconExportName",
+      116,
+      "Sneezy",
+      "TID_PET_SNEEZY"
+    ],
+    [
+      "sc/info_pet_sneezy.sc",
+      "LargeIconSWF",
+      116,
+      "Sneezy",
+      "TID_PET_SNEEZY"
+    ],
+    [
+      "card_pet_sneezy_big",
+      "LargeIconExportName",
+      116,
+      "Sneezy",
+      "TID_PET_SNEEZY"
+    ],
+    [
+      "Greedy Raven",
+      "Name",
+      117,
+      "Greedy Raven",
+      "TID_PET_RAVEN"
+    ],
+    [
+      "TID_PET_RAVEN",
+      "TID",
+      117,
+      "Greedy Raven",
+      "TID_PET_RAVEN"
+    ],
+    [
+      "TID_PET_RAVEN_INFO",
+      "DescriptionTID",
+      117,
+      "Greedy Raven",
+      "TID_PET_RAVEN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      117,
+      "Greedy Raven",
+      "TID_PET_RAVEN"
+    ],
+    [
+      "icon_unit_pet_raven",
+      "IconExportName",
+      117,
+      "Greedy Raven",
+      "TID_PET_RAVEN"
+    ],
+    [
+      "sc/info_pet_raven.sc",
+      "LargeIconSWF",
+      117,
+      "Greedy Raven",
+      "TID_PET_RAVEN"
+    ],
+    [
+      "card_pet_raven_big",
+      "LargeIconExportName",
+      117,
+      "Greedy Raven",
+      "TID_PET_RAVEN"
+    ],
+    [
+      "Barbarian King",
+      "Name",
+      118,
+      "Barbarian King",
+      "TID_BARBARIAN_KING"
+    ],
+    [
+      "TID_BARBARIAN_KING",
+      "TID",
+      118,
+      "Barbarian King",
+      "TID_BARBARIAN_KING"
+    ],
+    [
+      "TID_HERO_INSTRUCTIONS_BARBARIAN_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      118,
+      "Barbarian King",
+      "TID_BARBARIAN_KING"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      118,
+      "Barbarian King",
+      "TID_BARBARIAN_KING"
+    ],
+    [
+      "icon_hero_barbarianKing",
+      "IconExportName",
+      118,
+      "Barbarian King",
+      "TID_BARBARIAN_KING"
+    ],
+    [
+      "sc/info_barbarian.sc",
+      "LargeIconSWF",
+      118,
+      "Barbarian King",
+      "TID_BARBARIAN_KING"
+    ],
+    [
+      "card_barbarian_king_big",
+      "LargeIconExportName",
+      118,
+      "Barbarian King",
+      "TID_BARBARIAN_KING"
+    ],
+    [
+      "barbarianking",
+      "CardVariantLabel",
+      118,
+      "Barbarian King",
+      "TID_BARBARIAN_KING"
+    ],
+    [
+      "Archer Queen",
+      "Name",
+      119,
+      "Archer Queen",
+      "TID_ARCHER_QUEEN"
+    ],
+    [
+      "TID_ARCHER_QUEEN",
+      "TID",
+      119,
+      "Archer Queen",
+      "TID_ARCHER_QUEEN"
+    ],
+    [
+      "TID_HERO_INSTRUCTIONS_QUEEN_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      119,
+      "Archer Queen",
+      "TID_ARCHER_QUEEN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      119,
+      "Archer Queen",
+      "TID_ARCHER_QUEEN"
+    ],
+    [
+      "icon_hero_archerQueen",
+      "IconExportName",
+      119,
+      "Archer Queen",
+      "TID_ARCHER_QUEEN"
+    ],
+    [
+      "sc/info_archer.sc",
+      "LargeIconSWF",
+      119,
+      "Archer Queen",
+      "TID_ARCHER_QUEEN"
+    ],
+    [
+      "card_archer_queen_big",
+      "LargeIconExportName",
+      119,
+      "Archer Queen",
+      "TID_ARCHER_QUEEN"
+    ],
+    [
+      "archerqueen",
+      "CardVariantLabel",
+      119,
+      "Archer Queen",
+      "TID_ARCHER_QUEEN"
+    ],
+    [
+      "Minion Prince",
+      "Name",
+      120,
+      "Minion Prince",
+      "TID_MINION_HERO"
+    ],
+    [
+      "TID_MINION_HERO",
+      "TID",
+      120,
+      "Minion Prince",
+      "TID_MINION_HERO"
+    ],
+    [
+      "TID_HERO_INSTRUCTIONS_MINION_HERO_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      120,
+      "Minion Prince",
+      "TID_MINION_HERO"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      120,
+      "Minion Prince",
+      "TID_MINION_HERO"
+    ],
+    [
+      "icon_hero_minionprince",
+      "IconExportName",
+      120,
+      "Minion Prince",
+      "TID_MINION_HERO"
+    ],
+    [
+      "sc/info_minion_prince.sc",
+      "LargeIconSWF",
+      120,
+      "Minion Prince",
+      "TID_MINION_HERO"
+    ],
+    [
+      "card_minion_prince_big",
+      "LargeIconExportName",
+      120,
+      "Minion Prince",
+      "TID_MINION_HERO"
+    ],
+    [
+      "minionprince",
+      "CardVariantLabel",
+      120,
+      "Minion Prince",
+      "TID_MINION_HERO"
+    ],
+    [
+      "Grand Warden",
+      "Name",
+      121,
+      "Grand Warden",
+      "TID_GRAND_WARDEN"
+    ],
+    [
+      "TID_GRAND_WARDEN",
+      "TID",
+      121,
+      "Grand Warden",
+      "TID_GRAND_WARDEN"
+    ],
+    [
+      "TID_HERO_INSTRUCTIONS_WARDEN_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      121,
+      "Grand Warden",
+      "TID_GRAND_WARDEN"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      121,
+      "Grand Warden",
+      "TID_GRAND_WARDEN"
+    ],
+    [
+      "card_icon_hero_grandwarden",
+      "IconExportName",
+      121,
+      "Grand Warden",
+      "TID_GRAND_WARDEN"
+    ],
+    [
+      "sc/info_wizard.sc",
+      "LargeIconSWF",
+      121,
+      "Grand Warden",
+      "TID_GRAND_WARDEN"
+    ],
+    [
+      "card_grand_warden_big",
+      "LargeIconExportName",
+      121,
+      "Grand Warden",
+      "TID_GRAND_WARDEN"
+    ],
+    [
+      "grandwarden",
+      "CardVariantLabel",
+      121,
+      "Grand Warden",
+      "TID_GRAND_WARDEN"
+    ],
+    [
+      "Royal Champion",
+      "Name",
+      122,
+      "Royal Champion",
+      "TID_HERO_ROYAL_CHAMPION"
+    ],
+    [
+      "TID_HERO_ROYAL_CHAMPION",
+      "TID",
+      122,
+      "Royal Champion",
+      "TID_HERO_ROYAL_CHAMPION"
+    ],
+    [
+      "TID_HERO_INSTRUCTIONS_ROYAL_CHAMPION_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      122,
+      "Royal Champion",
+      "TID_HERO_ROYAL_CHAMPION"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      122,
+      "Royal Champion",
+      "TID_HERO_ROYAL_CHAMPION"
+    ],
+    [
+      "icon_hero_warriorPrincess",
+      "IconExportName",
+      122,
+      "Royal Champion",
+      "TID_HERO_ROYAL_CHAMPION"
+    ],
+    [
+      "sc/info_royal_champion.sc",
+      "LargeIconSWF",
+      122,
+      "Royal Champion",
+      "TID_HERO_ROYAL_CHAMPION"
+    ],
+    [
+      "card_royal_champion_big",
+      "LargeIconExportName",
+      122,
+      "Royal Champion",
+      "TID_HERO_ROYAL_CHAMPION"
+    ],
+    [
+      "royalchampion",
+      "CardVariantLabel",
+      122,
+      "Royal Champion",
+      "TID_HERO_ROYAL_CHAMPION"
+    ],
+    [
+      "Dragon Duke",
+      "Name",
+      123,
+      "Dragon Duke",
+      "TID_DRAGON_DUKE"
+    ],
+    [
+      "TID_DRAGON_DUKE",
+      "TID",
+      123,
+      "Dragon Duke",
+      "TID_DRAGON_DUKE"
+    ],
+    [
+      "TID_HERO_INFO_DRAGON_DUKE_CARD_COLLECTION_INFO",
+      "DescriptionTID",
+      123,
+      "Dragon Duke",
+      "TID_DRAGON_DUKE"
+    ],
+    [
+      "sc/ui.sc",
+      "IconSWF",
+      123,
+      "Dragon Duke",
+      "TID_DRAGON_DUKE"
+    ],
+    [
+      "icon_hero_dragonDuke",
+      "IconExportName",
+      123,
+      "Dragon Duke",
+      "TID_DRAGON_DUKE"
+    ],
+    [
+      "sc/info_dragon.sc",
+      "LargeIconSWF",
+      123,
+      "Dragon Duke",
+      "TID_DRAGON_DUKE"
+    ],
+    [
+      "card_dragon_duke_big",
+      "LargeIconExportName",
+      123,
+      "Dragon Duke",
+      "TID_DRAGON_DUKE"
+    ],
+    [
+      "dragonduke",
+      "CardVariantLabel",
+      123,
+      "Dragon Duke",
+      "TID_DRAGON_DUKE"
+    ]
+  ]
+}

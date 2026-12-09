@@ -1,0 +1,1250 @@
+{
+  "category": "obstacles",
+  "table": "logic/capital_obstacles",
+  "source_file": "logic/capital_obstacles.csv",
+  "record_count": 82,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": "65000000",
+      "internal_name": "TombStone_CC",
+      "text_id": "TID_OBSTACLE_TOMBSTONE",
+      "identifier_fields": {
+        "Name": "TombStone_CC",
+        "TID": "TID_OBSTACLE_TOMBSTONE",
+        "InfoTID": "TID_OBSTACLE_TOMBSTONE",
+        "ExportName": "tombstone_cc",
+        "ClearResource": "Gold",
+        "LootResource": "Elixir",
+        "ClearEffect": "Clear Tombstone",
+        "PickUpEffect": "Stone Pickup",
+        "GlobalID": "65000000"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": "65000001",
+      "internal_name": "Water Tile",
+      "text_id": "TID_WATER",
+      "identifier_fields": {
+        "Name": "Water Tile",
+        "TID": "TID_WATER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_water",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000001"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": "65000002",
+      "internal_name": "Water Tile 2",
+      "text_id": "TID_WATER_2",
+      "identifier_fields": {
+        "Name": "Water Tile 2",
+        "TID": "TID_WATER_2",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_water_2x2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000002"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": "65000003",
+      "internal_name": "Water Tile 3",
+      "text_id": "TID_WATER_3",
+      "identifier_fields": {
+        "Name": "Water Tile 3",
+        "TID": "TID_WATER_3",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_water_3x3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000003"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": "65000004",
+      "internal_name": "River Bridge 1",
+      "text_id": "TID_RIVER_BRIDGE",
+      "identifier_fields": {
+        "Name": "River Bridge 1",
+        "TID": "TID_RIVER_BRIDGE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_1_bridge",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000004"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": "65000005",
+      "internal_name": "River Bridge 2",
+      "text_id": "TID_RIVER_BRIDGE",
+      "identifier_fields": {
+        "Name": "River Bridge 2",
+        "TID": "TID_RIVER_BRIDGE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_2_bridge",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000005"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": "65000006",
+      "internal_name": "River Bridge 1 Bottom",
+      "text_id": "TID_RIVER_BRIDGE",
+      "identifier_fields": {
+        "Name": "River Bridge 1 Bottom",
+        "TID": "TID_RIVER_BRIDGE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_1_bridge_bottom",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000006"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": "65000007",
+      "internal_name": "River Bridge 1 Middle",
+      "text_id": "TID_RIVER_BRIDGE",
+      "identifier_fields": {
+        "Name": "River Bridge 1 Middle",
+        "TID": "TID_RIVER_BRIDGE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_1_bridge_middle",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000007"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": "65000008",
+      "internal_name": "River Bridge 1 Top",
+      "text_id": "TID_RIVER_BRIDGE",
+      "identifier_fields": {
+        "Name": "River Bridge 1 Top",
+        "TID": "TID_RIVER_BRIDGE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_1_bridge_double",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000008"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": "65000009",
+      "internal_name": "River Bridge 2 Bottom",
+      "text_id": "TID_RIVER_BRIDGE",
+      "identifier_fields": {
+        "Name": "River Bridge 2 Bottom",
+        "TID": "TID_RIVER_BRIDGE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_2_bridge_bottom",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000009"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": "65000010",
+      "internal_name": "River Bridge 2 Middle",
+      "text_id": "TID_RIVER_BRIDGE",
+      "identifier_fields": {
+        "Name": "River Bridge 2 Middle",
+        "TID": "TID_RIVER_BRIDGE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_2_bridge_middle",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000010"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": "65000011",
+      "internal_name": "River Bridge 2 Top",
+      "text_id": "TID_RIVER_BRIDGE",
+      "identifier_fields": {
+        "Name": "River Bridge 2 Top",
+        "TID": "TID_RIVER_BRIDGE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_2_bridge_double",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000011"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": "65000012",
+      "internal_name": "Lake Straight 1",
+      "text_id": "TID_LAKE_STRAIGHT1",
+      "identifier_fields": {
+        "Name": "Lake Straight 1",
+        "TID": "TID_LAKE_STRAIGHT1",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_straight1_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000012"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": "65000013",
+      "internal_name": "Lake Straight 2",
+      "text_id": "TID_LAKE_STRAIGHT1",
+      "identifier_fields": {
+        "Name": "Lake Straight 2",
+        "TID": "TID_LAKE_STRAIGHT1",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_straight1_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000013"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": "65000014",
+      "internal_name": "Lake Straight 3",
+      "text_id": "TID_LAKE_STRAIGHT1",
+      "identifier_fields": {
+        "Name": "Lake Straight 3",
+        "TID": "TID_LAKE_STRAIGHT1",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_straight1_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000014"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": "65000015",
+      "internal_name": "Lake Straight 4",
+      "text_id": "TID_LAKE_STRAIGHT1",
+      "identifier_fields": {
+        "Name": "Lake Straight 4",
+        "TID": "TID_LAKE_STRAIGHT1",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_straight1_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000015"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": "65000016",
+      "internal_name": "Lake Curve 1",
+      "text_id": "TID_LAKE_CURVE",
+      "identifier_fields": {
+        "Name": "Lake Curve 1",
+        "TID": "TID_LAKE_CURVE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_curve1_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000016"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": "65000017",
+      "internal_name": "Lake Curve 2",
+      "text_id": "TID_LAKE_CURVE",
+      "identifier_fields": {
+        "Name": "Lake Curve 2",
+        "TID": "TID_LAKE_CURVE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_curve1_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000017"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": "65000018",
+      "internal_name": "Lake Curve 3",
+      "text_id": "TID_LAKE_CURVE",
+      "identifier_fields": {
+        "Name": "Lake Curve 3",
+        "TID": "TID_LAKE_CURVE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_curve1_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000018"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": "65000019",
+      "internal_name": "Lake Curve 4",
+      "text_id": "TID_LAKE_CURVE",
+      "identifier_fields": {
+        "Name": "Lake Curve 4",
+        "TID": "TID_LAKE_CURVE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_curve1_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000019"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": "65000020",
+      "internal_name": "Lake Corner 1",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Corner 1",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_corner1_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000020"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": "65000021",
+      "internal_name": "Lake Corner 2",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Corner 2",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_corner1_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000021"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": "65000022",
+      "internal_name": "Lake Corner 3",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Corner 3",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_corner1_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000022"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": "65000023",
+      "internal_name": "Lake Corner 4",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Corner 4",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_corner1_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000023"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": "65000024",
+      "internal_name": "River Diagonal 1",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Diagonal 1",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_diagonal_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000024"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": "65000025",
+      "internal_name": "River Diagonal 2",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Diagonal 2",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_diagonal_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000025"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": "65000026",
+      "internal_name": "Lake Transition 1",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Transition 1",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000026"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": "65000027",
+      "internal_name": "Lake Transition 2",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Transition 2",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000027"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": "65000028",
+      "internal_name": "Lake Transition 3",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Transition 3",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000028"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": "65000029",
+      "internal_name": "Lake Transition 4",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Transition 4",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000029"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": "65000030",
+      "internal_name": "Lake Half Transition 1",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Half Transition 1",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_wall_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000030"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": "65000031",
+      "internal_name": "Lake Half Transition 2",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Half Transition 2",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_wall_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000031"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": "65000032",
+      "internal_name": "Lake Half Transition 3",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Half Transition 3",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_wall_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000032"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": "65000033",
+      "internal_name": "Lake Half Transition 4",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Half Transition 4",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_wall_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000033"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": "65000034",
+      "internal_name": "Lake Half Transition 5",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Half Transition 5",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_wall_5",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000034"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": "65000035",
+      "internal_name": "Lake Half Transition 6",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Half Transition 6",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_wall_6",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000035"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": "65000036",
+      "internal_name": "Lake Half Transition 7",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Half Transition 7",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_wall_7",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000036"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": "65000037",
+      "internal_name": "Lake Half Transition 8",
+      "text_id": "TID_LAKE_CORNER",
+      "identifier_fields": {
+        "Name": "Lake Half Transition 8",
+        "TID": "TID_LAKE_CORNER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_lake_transition_wall_8",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000037"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": "65000038",
+      "internal_name": "River Double 1",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Double 1",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_double_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000038"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": "65000039",
+      "internal_name": "River Double 2",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Double 2",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_double_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000039"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": "65000040",
+      "internal_name": "River Double 3",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Double 3",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_double_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000040"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": "65000041",
+      "internal_name": "River Double 4",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Double 4",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_double_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000041"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": "65000042",
+      "internal_name": "River Straight 1",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Straight 1",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000042"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": "65000043",
+      "internal_name": "River Straight 2",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Straight 2",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_straight1_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000043"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": "65000044",
+      "internal_name": "River Curve 1",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Curve 1",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_curve1_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000044"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": "65000045",
+      "internal_name": "River Curve 2",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Curve 2",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_curve1_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000045"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": "65000046",
+      "internal_name": "River Curve 3",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Curve 3",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_curve1_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000046"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": "65000047",
+      "internal_name": "River Curve 4",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Curve 4",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_curve1_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000047"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": "65000048",
+      "internal_name": "River Junction",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Junction",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_tj1_0",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000048"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": "65000049",
+      "internal_name": "River Junction 1",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Junction 1",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_tj1_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000049"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": "65000050",
+      "internal_name": "River Junction 2",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Junction 2",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_tj1_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000050"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": "65000051",
+      "internal_name": "River Junction 3",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Junction 3",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_tj1_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000051"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": "65000052",
+      "internal_name": "River Junction 4",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River Junction 4",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_tj1_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000052"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": "65000053",
+      "internal_name": "River End 1",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River End 1",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_end1_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000053"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": "65000054",
+      "internal_name": "River End 2",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River End 2",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_end1_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000054"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": "65000055",
+      "internal_name": "River End 3",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River End 3",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_end1_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000055"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": "65000056",
+      "internal_name": "River End 4",
+      "text_id": "TID_RIVER",
+      "identifier_fields": {
+        "Name": "River End 4",
+        "TID": "TID_RIVER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_end1_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000056"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": "65000057",
+      "internal_name": "River Cave 1",
+      "text_id": "TID_RIVER_CAVE",
+      "identifier_fields": {
+        "Name": "River Cave 1",
+        "TID": "TID_RIVER_CAVE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_cave1_1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000057"
+      }
+    },
+    {
+      "row_index": 61,
+      "primary_id": "65000058",
+      "internal_name": "River Cave 2",
+      "text_id": "TID_RIVER_CAVE",
+      "identifier_fields": {
+        "Name": "River Cave 2",
+        "TID": "TID_RIVER_CAVE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_cave1_2",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000058"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": "65000059",
+      "internal_name": "River Cave 3",
+      "text_id": "TID_RIVER_CAVE",
+      "identifier_fields": {
+        "Name": "River Cave 3",
+        "TID": "TID_RIVER_CAVE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_cave1_3",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000059"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": "65000060",
+      "internal_name": "River Cave 4",
+      "text_id": "TID_RIVER_CAVE",
+      "identifier_fields": {
+        "Name": "River Cave 4",
+        "TID": "TID_RIVER_CAVE",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_river_cave1_4",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000060"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": "65000061",
+      "internal_name": "Quarry 5x5",
+      "text_id": "TID_DECO_QUARRY_5",
+      "identifier_fields": {
+        "Name": "Quarry 5x5",
+        "TID": "TID_DECO_QUARRY_5",
+        "InfoTID": "TID_DECO_QUARRY_5",
+        "ExportName": "cc_quarry_5x5",
+        "ExportNameBase": "cc_deco_base_quarry",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000061"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": "65000062",
+      "internal_name": "mountain 2x2 1",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 2x2 1",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_2x2_01",
+        "ExportNameBase": "cc_mountain_2x2_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000062"
+      }
+    },
+    {
+      "row_index": 66,
+      "primary_id": "65000063",
+      "internal_name": "mountain 2x2 2",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 2x2 2",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_2x2_02",
+        "ExportNameBase": "cc_mountain_2x2_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000063"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": "65000064",
+      "internal_name": "mountain 3x3 1",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 3x3 1",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_3x3_01",
+        "ExportNameBase": "cc_mountain_3x3_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000064"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": "65000065",
+      "internal_name": "mountain 3x3 2",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 3x3 2",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_3x3_02",
+        "ExportNameBase": "cc_mountain_3x3_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000065"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": "65000066",
+      "internal_name": "mountain 4x4 1",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 4x4 1",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_4x4_01",
+        "ExportNameBase": "cc_mountain_4x4_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000066"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": "65000067",
+      "internal_name": "mountain 4x4 2",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 4x4 2",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_4x4_02",
+        "ExportNameBase": "cc_mountain_4x4_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000067"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": "65000068",
+      "internal_name": "mountain 5x5 1",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 5x5 1",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_5x5_01",
+        "ExportNameBase": "cc_mountain_5x5_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000068"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": "65000069",
+      "internal_name": "mountain 5x5 2",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "mountain 5x5 2",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_5x5_02",
+        "ExportNameBase": "cc_mountain_5x5_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000069"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": "65000070",
+      "internal_name": "Fence",
+      "text_id": "TID_WATER",
+      "identifier_fields": {
+        "Name": "Fence",
+        "TID": "TID_WATER",
+        "InfoTID": "TID_RIVER",
+        "ExportName": "cc_impassable_01",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000070"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": "65000071",
+      "internal_name": "Rail 1",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail 1",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_horizon_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000071"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": "65000072",
+      "internal_name": "Rail 2",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail 2",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_vertical_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000072"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": "65000073",
+      "internal_name": "Rail Corner Top",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail Corner Top",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_corner_a_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000073"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": "65000074",
+      "internal_name": "Rail Corner Right",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail Corner Right",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_corner_b_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000074"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": "65000075",
+      "internal_name": "Rail Corner Left",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail Corner Left",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_corner_c_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000075"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": "65000076",
+      "internal_name": "Rail Corner Bottom",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail Corner Bottom",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_corner_d_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000076"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": "65000077",
+      "internal_name": "Mountain 4x4 Gold Mine",
+      "text_id": "TID_DECO_HILL_3",
+      "identifier_fields": {
+        "Name": "Mountain 4x4 Gold Mine",
+        "TID": "TID_DECO_HILL_3",
+        "InfoTID": "TID_DECO_HILL_3",
+        "ExportName": "cc_bighill_4x4_02_mine",
+        "ExportNameBase": "cc_mountain_4x4_1_base",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000077"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": "65000078",
+      "internal_name": "Rail T 2",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail T 2",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_T_b_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000078"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": "65000079",
+      "internal_name": "Rail T 1",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail T 1",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_T_a_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000079"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": "65000080",
+      "internal_name": "Rail T 3",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail T 3",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_T_c_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000080"
+      }
+    },
+    {
+      "row_index": 84,
+      "primary_id": "65000081",
+      "internal_name": "Rail T 4",
+      "text_id": "TID_RAIL",
+      "identifier_fields": {
+        "Name": "Rail T 4",
+        "TID": "TID_RAIL",
+        "InfoTID": "TID_RAIL",
+        "ExportName": "obstacles_goblin_rail_T_d_1x1",
+        "ClearResource": "Elixir",
+        "LootResource": "Diamonds",
+        "GlobalID": "65000081"
+      }
+    }
+  ]
+}

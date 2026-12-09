@@ -1,0 +1,3211 @@
+{
+  "category": "other_game_data",
+  "table": "csv/deploy_steps",
+  "source_file": "csv/deploy_steps.csv",
+  "record_count": 333,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Test",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Test",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000127"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "Test2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Test2",
+        "ObjectGID": "504000002"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Test3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Test3",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000127"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "delay4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "delay4"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "delay4_no_deploy",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "delay4_no_deploy"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "test_g",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "test_g"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "test_w",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "test_w"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "test_bowler",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "test_bowler"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "test_eq",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "test_eq"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "Challenge02_Step1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Challenge02_Step1"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "Challenge02_Step3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Challenge02_Step3"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "Challenge02_Step4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Challenge02_Step4"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "Challenge02_Step5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Challenge02_Step5"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "Wait_500ms",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Wait_500ms"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "Wait_1000ms",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Wait_1000ms"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "Wait_2500ms",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Wait_2500ms"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "Wait_5000ms",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Wait_5000ms"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "Wait_7500ms",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Wait_7500ms"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_Giant1",
+      "text_id": "TID_NPC_CHALLENGE_TH6_GIWIWA_GIANT",
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_Giant1",
+        "TID": "TID_NPC_CHALLENGE_TH6_GIWIWA_GIANT"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_WallBreakers1",
+      "text_id": "TID_NPC_CHALLENGE_TH6_GIWIWA_WALL_BREAKERS1",
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_WallBreakers1",
+        "TID": "TID_NPC_CHALLENGE_TH6_GIWIWA_WALL_BREAKERS1"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_Giant2",
+      "text_id": "TID_NPC_CHALLENGE_TH6_GIWIWA_GIANTS",
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_Giant2",
+        "TID": "TID_NPC_CHALLENGE_TH6_GIWIWA_GIANTS"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_WallBreakers2",
+      "text_id": "TID_NPC_CHALLENGE_TH6_GIWIWA_WALL_BREAKERS2",
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_WallBreakers2",
+        "TID": "TID_NPC_CHALLENGE_TH6_GIWIWA_WALL_BREAKERS2"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_Wizards1",
+      "text_id": "TID_NPC_CHALLENGE_TH6_GIWIWA_WIZARDS1",
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_Wizards1",
+        "TID": "TID_NPC_CHALLENGE_TH6_GIWIWA_WIZARDS1"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_Wizards2",
+      "text_id": "TID_NPC_CHALLENGE_TH6_GIWIWA_WIZARDS2",
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_Wizards2",
+        "TID": "TID_NPC_CHALLENGE_TH6_GIWIWA_WIZARDS2"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_Heal1",
+      "text_id": "TID_NPC_CHALLENGE_TH6_GIWIWA_HEAL1",
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_Heal1",
+        "TID": "TID_NPC_CHALLENGE_TH6_GIWIWA_HEAL1"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_Wait_For_Heal",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_Wait_For_Heal",
+        "ObjectGID": "500000132"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "TH6_Giwiwa_Heal2",
+      "text_id": "TID_NPC_CHALLENGE_TH6_GIWIWA_HEAL2",
+      "identifier_fields": {
+        "Name": "TH6_Giwiwa_Heal2",
+        "TID": "TID_NPC_CHALLENGE_TH6_GIWIWA_HEAL2"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "TH5_Loon_Loons1",
+      "text_id": "TID_NPC_CHALLENGE_LOON_1",
+      "identifier_fields": {
+        "Name": "TH5_Loon_Loons1",
+        "TID": "TID_NPC_CHALLENGE_LOON_1"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "TH5_Loon_Loons2",
+      "text_id": "TID_NPC_CHALLENGE_LOON_2",
+      "identifier_fields": {
+        "Name": "TH5_Loon_Loons2",
+        "TID": "TID_NPC_CHALLENGE_LOON_2"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "TH5_Loon_Loons3",
+      "text_id": "TID_NPC_CHALLENGE_LOON_3",
+      "identifier_fields": {
+        "Name": "TH5_Loon_Loons3",
+        "TID": "TID_NPC_CHALLENGE_LOON_3"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "TH5_Loon_Loons4",
+      "text_id": "TID_NPC_CHALLENGE_LOON_4",
+      "identifier_fields": {
+        "Name": "TH5_Loon_Loons4",
+        "TID": "TID_NPC_CHALLENGE_LOON_4"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "TH7_Dragon_Info_AirSweeper",
+      "text_id": "TID_NPC_CHALLENGE_INFO_AIR_SWEEPER",
+      "identifier_fields": {
+        "Name": "TH7_Dragon_Info_AirSweeper",
+        "TID": "TID_NPC_CHALLENGE_INFO_AIR_SWEEPER",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000230"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "TH7_Dragon_Lightning",
+      "text_id": "TID_NPC_CHALLENGE_TH7_DRAGON_LIGHTNING",
+      "identifier_fields": {
+        "Name": "TH7_Dragon_Lightning",
+        "TID": "TID_NPC_CHALLENGE_TH7_DRAGON_LIGHTNING"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "TH7_Dragon_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_TH7_DRAGON_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH7_Dragon_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_TH7_DRAGON_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "TH7_Dragon_Dragons1",
+      "text_id": "TID_NPC_CHALLENGE_TH7_DRAGON_DRAGONS1",
+      "identifier_fields": {
+        "Name": "TH7_Dragon_Dragons1",
+        "TID": "TID_NPC_CHALLENGE_TH7_DRAGON_DRAGONS1"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "TH7_Dragon_Dragons2",
+      "text_id": "TID_NPC_CHALLENGE_TH7_DRAGON_DRAGONS2",
+      "identifier_fields": {
+        "Name": "TH7_Dragon_Dragons2",
+        "TID": "TID_NPC_CHALLENGE_TH7_DRAGON_DRAGONS2"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "TH7_Dragon_Dragons3",
+      "text_id": "TID_NPC_CHALLENGE_TH7_DRAGON_DRAGONS3",
+      "identifier_fields": {
+        "Name": "TH7_Dragon_Dragons3",
+        "TID": "TID_NPC_CHALLENGE_TH7_DRAGON_DRAGONS3"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Healers_TextOnly",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_HEALERS",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Healers_TextOnly",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_HEALERS"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Healers",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_HEALERS",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Healers",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_HEALERS"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_ARCHERQUEEN",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_ARCHERQUEEN"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Balloon1",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_BALLOON1",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Balloon1",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_BALLOON1"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Rage1",
+      "text_id": "TID_NPC_CHALLENGE_RAGE_THE_HEALERS",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Rage1",
+        "TID": "TID_NPC_CHALLENGE_RAGE_THE_HEALERS"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Giants",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_GIANTS",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Giants",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_GIANTS"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_WallWrecker",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_WALLWRECKER",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_WallWrecker",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_WALLWRECKER"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_WALLWRECKER",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_WALLWRECKER"
+      }
+    },
+    {
+      "row_index": 57,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_GrandWarden",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_WALLWRECKER",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_GrandWarden",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_WALLWRECKER"
+      }
+    },
+    {
+      "row_index": 58,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Witches",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_WITCHES",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Witches",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_WITCHES"
+      }
+    },
+    {
+      "row_index": 59,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Bowlers",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_BOWLERS",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Bowlers",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_BOWLERS"
+      }
+    },
+    {
+      "row_index": 60,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 61,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Freeze1",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_FREEZE1",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Freeze1",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_FREEZE1"
+      }
+    },
+    {
+      "row_index": 62,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Freeze2",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_FREEZE2",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Freeze2",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_FREEZE2"
+      }
+    },
+    {
+      "row_index": 63,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_WallBreakers",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_WALLBREAKERS",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_WallBreakers",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_WALLBREAKERS"
+      }
+    },
+    {
+      "row_index": 64,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Rage2",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_RAGE2",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Rage2",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_RAGE2"
+      }
+    },
+    {
+      "row_index": 65,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 66,
+      "primary_id": null,
+      "internal_name": "WardenAbility",
+      "text_id": "TID_NPC_CHALLENGE_WARDENABILITY",
+      "identifier_fields": {
+        "Name": "WardenAbility",
+        "TID": "TID_NPC_CHALLENGE_WARDENABILITY"
+      }
+    },
+    {
+      "row_index": 67,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_Jump",
+      "text_id": "TID_NPC_CHALLENGE_JUMP_TO_CLOSED_COMPARTMENTS",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_Jump",
+        "TID": "TID_NPC_CHALLENGE_JUMP_TO_CLOSED_COMPARTMENTS"
+      }
+    },
+    {
+      "row_index": 68,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_KingAbility",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_KINGABILITY",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_KingAbility",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_KINGABILITY"
+      }
+    },
+    {
+      "row_index": 69,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_WaitForWarden",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_WaitForWarden",
+        "ObjectGID": "500000000"
+      }
+    },
+    {
+      "row_index": 70,
+      "primary_id": null,
+      "internal_name": "TH12_Bowigi_CleanUp",
+      "text_id": "TID_NPC_CHALLENGE_BOWIGI_CLEANUP",
+      "identifier_fields": {
+        "Name": "TH12_Bowigi_CleanUp",
+        "TID": "TID_NPC_CHALLENGE_BOWIGI_CLEANUP"
+      }
+    },
+    {
+      "row_index": 71,
+      "primary_id": null,
+      "internal_name": "TH4_Giant_Giants1",
+      "text_id": "TID_NPC_CHALLENGE_TH4_GIANT_GIANTS1",
+      "identifier_fields": {
+        "Name": "TH4_Giant_Giants1",
+        "TID": "TID_NPC_CHALLENGE_TH4_GIANT_GIANTS1"
+      }
+    },
+    {
+      "row_index": 72,
+      "primary_id": null,
+      "internal_name": "TH4_Giant_WallBreakers",
+      "text_id": "TID_NPC_CHALLENGE_TH4_GIANT_WALL_BREAKERS",
+      "identifier_fields": {
+        "Name": "TH4_Giant_WallBreakers",
+        "TID": "TID_NPC_CHALLENGE_TH4_GIANT_WALL_BREAKERS"
+      }
+    },
+    {
+      "row_index": 73,
+      "primary_id": null,
+      "internal_name": "TH4_Giant_Giants2",
+      "text_id": "TID_NPC_CHALLENGE_TH4_GIANT_GIANTS2",
+      "identifier_fields": {
+        "Name": "TH4_Giant_Giants2",
+        "TID": "TID_NPC_CHALLENGE_TH4_GIANT_GIANTS2"
+      }
+    },
+    {
+      "row_index": 74,
+      "primary_id": null,
+      "internal_name": "TH4_Giant_Goblins",
+      "text_id": "TID_NPC_CHALLENGE_TH4_GIANT_GOBLINS",
+      "identifier_fields": {
+        "Name": "TH4_Giant_Goblins",
+        "TID": "TID_NPC_CHALLENGE_TH4_GIANT_GOBLINS"
+      }
+    },
+    {
+      "row_index": 75,
+      "primary_id": null,
+      "internal_name": "TH7_Hog_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_TH7_HOG_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH7_Hog_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_TH7_HOG_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 76,
+      "primary_id": null,
+      "internal_name": "TH7_Hog_Wizards",
+      "text_id": "TID_NPC_CHALLENGE_TH7_HOG_WIZARDS",
+      "identifier_fields": {
+        "Name": "TH7_Hog_Wizards",
+        "TID": "TID_NPC_CHALLENGE_TH7_HOG_WIZARDS"
+      }
+    },
+    {
+      "row_index": 77,
+      "primary_id": null,
+      "internal_name": "TH7_Hog_Hogs",
+      "text_id": "TID_NPC_CHALLENGE_TH7_HOG_HOGS",
+      "identifier_fields": {
+        "Name": "TH7_Hog_Hogs",
+        "TID": "TID_NPC_CHALLENGE_TH7_HOG_HOGS"
+      }
+    },
+    {
+      "row_index": 78,
+      "primary_id": null,
+      "internal_name": "TH7_Hog_Wait_For_Heal",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH7_Hog_Wait_For_Heal",
+        "ObjectGID": "500000200"
+      }
+    },
+    {
+      "row_index": 79,
+      "primary_id": null,
+      "internal_name": "TH7_Hog_Heal1",
+      "text_id": "TID_NPC_CHALLENGE_TH7_HOG_HEAL1",
+      "identifier_fields": {
+        "Name": "TH7_Hog_Heal1",
+        "TID": "TID_NPC_CHALLENGE_TH7_HOG_HEAL1"
+      }
+    },
+    {
+      "row_index": 80,
+      "primary_id": null,
+      "internal_name": "TH7_Hog_Heal2",
+      "text_id": "TID_NPC_CHALLENGE_TH7_HOG_HEAL2",
+      "identifier_fields": {
+        "Name": "TH7_Hog_Heal2",
+        "TID": "TID_NPC_CHALLENGE_TH7_HOG_HEAL2"
+      }
+    },
+    {
+      "row_index": 81,
+      "primary_id": null,
+      "internal_name": "TH7_Minion_Info_AirSweeper",
+      "text_id": "TID_NPC_CHALLENGE_INFO_AIR_SWEEPER",
+      "identifier_fields": {
+        "Name": "TH7_Minion_Info_AirSweeper",
+        "TID": "TID_NPC_CHALLENGE_INFO_AIR_SWEEPER",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000230"
+      }
+    },
+    {
+      "row_index": 82,
+      "primary_id": null,
+      "internal_name": "TH7_Minion_Balloons",
+      "text_id": "TID_NPC_CHALLENGE_TH7_MINION_BALLOONS",
+      "identifier_fields": {
+        "Name": "TH7_Minion_Balloons",
+        "TID": "TID_NPC_CHALLENGE_TH7_MINION_BALLOONS"
+      }
+    },
+    {
+      "row_index": 83,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 84,
+      "primary_id": null,
+      "internal_name": "TH7_Minion_Rage1",
+      "text_id": "TID_NPC_CHALLENGE_TH7_MINION_RAGE1",
+      "identifier_fields": {
+        "Name": "TH7_Minion_Rage1",
+        "TID": "TID_NPC_CHALLENGE_TH7_MINION_RAGE1"
+      }
+    },
+    {
+      "row_index": 85,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 86,
+      "primary_id": null,
+      "internal_name": "TH7_Minion_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_TH7_MINION_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH7_Minion_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_TH7_MINION_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 87,
+      "primary_id": null,
+      "internal_name": "TH7_Minion_Minions",
+      "text_id": "TID_NPC_CHALLENGE_TH7_MINION_MINIONS",
+      "identifier_fields": {
+        "Name": "TH7_Minion_Minions",
+        "TID": "TID_NPC_CHALLENGE_TH7_MINION_MINIONS"
+      }
+    },
+    {
+      "row_index": 88,
+      "primary_id": null,
+      "internal_name": "TH7_Minion_Rage2",
+      "text_id": "TID_NPC_CHALLENGE_TH7_MINION_RAGE2",
+      "identifier_fields": {
+        "Name": "TH7_Minion_Rage2",
+        "TID": "TID_NPC_CHALLENGE_TH7_MINION_RAGE2"
+      }
+    },
+    {
+      "row_index": 89,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Earthquake",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_EARTHQUAKE",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Earthquake",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_EARTHQUAKE"
+      }
+    },
+    {
+      "row_index": 90,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Funnel_Pekkas",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_FUNNEL_PEKKAS",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Funnel_Pekkas",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_FUNNEL_PEKKAS"
+      }
+    },
+    {
+      "row_index": 91,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 92,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Golem",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_GOLEM",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Golem",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_GOLEM"
+      }
+    },
+    {
+      "row_index": 93,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_WallBreakers",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_WALL_BREAKERS",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_WallBreakers",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_WALL_BREAKERS"
+      }
+    },
+    {
+      "row_index": 94,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Support_Pekkas",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_SUPPORT_PEKKAS",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Support_Pekkas",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_SUPPORT_PEKKAS"
+      }
+    },
+    {
+      "row_index": 95,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 96,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Wizards1",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_WIZARDS1",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Wizards1",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_WIZARDS1"
+      }
+    },
+    {
+      "row_index": 97,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 98,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Wizards2",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_WIZARDS2",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Wizards2",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_WIZARDS2"
+      }
+    },
+    {
+      "row_index": 99,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Heal1",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_HEAL1",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Heal1",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_HEAL1"
+      }
+    },
+    {
+      "row_index": 100,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Rage",
+      "text_id": "TID_NPC_CHALLENGE_RAGE_ON_ENTRANCE",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Rage",
+        "TID": "TID_NPC_CHALLENGE_RAGE_ON_ENTRANCE"
+      }
+    },
+    {
+      "row_index": 101,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Heal2",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_HEAL2",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Heal2",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_HEAL2"
+      }
+    },
+    {
+      "row_index": 102,
+      "primary_id": null,
+      "internal_name": "TH8_Gowipe_Clean_Up",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_CLEAN_UP",
+      "identifier_fields": {
+        "Name": "TH8_Gowipe_Clean_Up",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_CLEAN_UP"
+      }
+    },
+    {
+      "row_index": 103,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_Earthquake",
+      "text_id": "TID_NPC_CHALLENGE_FOUR_EARTHQUAKES",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_Earthquake",
+        "TID": "TID_NPC_CHALLENGE_FOUR_EARTHQUAKES"
+      }
+    },
+    {
+      "row_index": 104,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_HogRider",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIVA_HOG_RIDER",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_HogRider",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIVA_HOG_RIDER"
+      }
+    },
+    {
+      "row_index": 105,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_Archer",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIVA_ARCHER",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_Archer",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIVA_ARCHER"
+      }
+    },
+    {
+      "row_index": 106,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_Poison",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIVA_POISON",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_Poison",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIVA_POISON"
+      }
+    },
+    {
+      "row_index": 107,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_Golem",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIVA_GOLEM",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_Golem",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIVA_GOLEM"
+      }
+    },
+    {
+      "row_index": 108,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_Wizards",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIVA_WIZARDS",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_Wizards",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIVA_WIZARDS"
+      }
+    },
+    {
+      "row_index": 109,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 110,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_Valkyries",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIVA_VALKYRIES",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_Valkyries",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIVA_VALKYRIES"
+      }
+    },
+    {
+      "row_index": 111,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 112,
+      "primary_id": null,
+      "internal_name": "TH8_Gowiva_Heal",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIVA_HEAL",
+      "identifier_fields": {
+        "Name": "TH8_Gowiva_Heal",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIVA_HEAL"
+      }
+    },
+    {
+      "row_index": 113,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_BarbarianKing_1",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_BARBARIAN_KING_1",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_BarbarianKing_1",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_BARBARIAN_KING_1",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000264"
+      }
+    },
+    {
+      "row_index": 114,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_BarbarianKing_2",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_BARBARIAN_KING_2",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_BarbarianKing_2",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_BARBARIAN_KING_2"
+      }
+    },
+    {
+      "row_index": 115,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_BarbarianKing_3",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_BARBARIAN_KING_2",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_BarbarianKing_3",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_BARBARIAN_KING_2"
+      }
+    },
+    {
+      "row_index": 116,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_KingAbility",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_KING_ABILITY",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_KingAbility",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_KING_ABILITY"
+      }
+    },
+    {
+      "row_index": 117,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 118,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_Wait_For_Hounds",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_Wait_For_Hounds",
+        "ObjectGID": "500000193"
+      }
+    },
+    {
+      "row_index": 119,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_Haste1",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_HASTE1",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_Haste1",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_HASTE1"
+      }
+    },
+    {
+      "row_index": 120,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 121,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_Hounds",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_HOUNDS",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_Hounds",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_HOUNDS"
+      }
+    },
+    {
+      "row_index": 122,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 123,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_Balloons",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_BALLOONS",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_Balloons",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_BALLOONS"
+      }
+    },
+    {
+      "row_index": 124,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 125,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_Freeze",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_FREEZE",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_Freeze",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_FREEZE"
+      }
+    },
+    {
+      "row_index": 126,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_Rage1",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_RAGE1",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_Rage1",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_RAGE1"
+      }
+    },
+    {
+      "row_index": 127,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_Rage2",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_RAGE2",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_Rage2",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_RAGE2"
+      }
+    },
+    {
+      "row_index": 128,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_Haste2",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_HASTE2",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_Haste2",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_HASTE2"
+      }
+    },
+    {
+      "row_index": 129,
+      "primary_id": null,
+      "internal_name": "TH9_Lavaloon_CleanUp",
+      "text_id": "TID_NPC_CHALLENGE_TH9_LAVALOON_CLEAN_UP",
+      "identifier_fields": {
+        "Name": "TH9_Lavaloon_CleanUp",
+        "TID": "TID_NPC_CHALLENGE_TH9_LAVALOON_CLEAN_UP"
+      }
+    },
+    {
+      "row_index": 130,
+      "primary_id": null,
+      "internal_name": "KingHealthLow",
+      "text_id": "TID_NPC_KING_HEALTH_LOW",
+      "identifier_fields": {
+        "Name": "KingHealthLow",
+        "TID": "TID_NPC_KING_HEALTH_LOW"
+      }
+    },
+    {
+      "row_index": 131,
+      "primary_id": null,
+      "internal_name": "QueenHealthLow",
+      "text_id": "TID_NPC_QUEEN_HEALTH_LOW",
+      "identifier_fields": {
+        "Name": "QueenHealthLow",
+        "TID": "TID_NPC_QUEEN_HEALTH_LOW"
+      }
+    },
+    {
+      "row_index": 132,
+      "primary_id": null,
+      "internal_name": "WardenHealthLow",
+      "text_id": "TID_NPC_WARDEN_HEALTH_LOW",
+      "identifier_fields": {
+        "Name": "WardenHealthLow",
+        "TID": "TID_NPC_WARDEN_HEALTH_LOW"
+      }
+    },
+    {
+      "row_index": 133,
+      "primary_id": null,
+      "internal_name": "ChampionHealthLow",
+      "text_id": "TID_NPC_CHAMPION_HEALTH_LOW",
+      "identifier_fields": {
+        "Name": "ChampionHealthLow",
+        "TID": "TID_NPC_CHAMPION_HEALTH_LOW"
+      }
+    },
+    {
+      "row_index": 134,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Info_Eagle",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_INFO_EAGLE",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Info_Eagle",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_INFO_EAGLE",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000043"
+      }
+    },
+    {
+      "row_index": 135,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Info_Queen",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_INFO_QUEEN",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Info_Queen",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_INFO_QUEEN",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000368"
+      }
+    },
+    {
+      "row_index": 136,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Jump",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_JUMP",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Jump",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_JUMP"
+      }
+    },
+    {
+      "row_index": 137,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_IceGolem",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_ICE_GOLEM",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_IceGolem",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_ICE_GOLEM"
+      }
+    },
+    {
+      "row_index": 138,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 139,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 140,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Wait_For_KingAbility",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Wait_For_KingAbility",
+        "ObjectGID": "500000024"
+      }
+    },
+    {
+      "row_index": 141,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_KingAbility",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_KING_ABILITY",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_KingAbility",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_KING_ABILITY"
+      }
+    },
+    {
+      "row_index": 142,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Poison",
+      "text_id": "TID_NPC_CHALLENGE_POISON_TO_SLOW_DOWN_QUEEN",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Poison",
+        "TID": "TID_NPC_CHALLENGE_POISON_TO_SLOW_DOWN_QUEEN"
+      }
+    },
+    {
+      "row_index": 143,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Balloons1",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_BALLOONS1",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Balloons1",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_BALLOONS1"
+      }
+    },
+    {
+      "row_index": 144,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 145,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Hounds1",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_HOUNDS1",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Hounds1",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_HOUNDS1"
+      }
+    },
+    {
+      "row_index": 146,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 147,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_GrandWarden",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_AIR_GRAND_WARDEN",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_GrandWarden",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_AIR_GRAND_WARDEN"
+      }
+    },
+    {
+      "row_index": 148,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Haste1",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_HASTE1",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Haste1",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_HASTE1"
+      }
+    },
+    {
+      "row_index": 149,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 150,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 151,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_StoneSlammer",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_STONE_SLAMMER",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_StoneSlammer",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_STONE_SLAMMER"
+      }
+    },
+    {
+      "row_index": 152,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Balloons2",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_BALLOONS2",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Balloons2",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_BALLOONS2"
+      }
+    },
+    {
+      "row_index": 153,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Hounds2",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_HOUNDS2",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Hounds2",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_HOUNDS2"
+      }
+    },
+    {
+      "row_index": 154,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Balloons3",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_BALLOONS3",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Balloons3",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_BALLOONS3"
+      }
+    },
+    {
+      "row_index": 155,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 156,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Rage",
+      "text_id": "TID_NPC_CHALLENGE_RAGE_TOUGH_TARGETS",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Rage",
+        "TID": "TID_NPC_CHALLENGE_RAGE_TOUGH_TARGETS"
+      }
+    },
+    {
+      "row_index": 157,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 158,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Haste2",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_HASTE2",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Haste2",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_HASTE2"
+      }
+    },
+    {
+      "row_index": 159,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_Minions",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_MINIONS",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_Minions",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_MINIONS"
+      }
+    },
+    {
+      "row_index": 160,
+      "primary_id": null,
+      "internal_name": "TH11_Lavaloon_WardenAbility",
+      "text_id": "TID_NPC_CHALLENGE_TH11_LAVALOON_WARDEN_ABILITY",
+      "identifier_fields": {
+        "Name": "TH11_Lavaloon_WardenAbility",
+        "TID": "TID_NPC_CHALLENGE_TH11_LAVALOON_WARDEN_ABILITY"
+      }
+    },
+    {
+      "row_index": 161,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 162,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Healers",
+      "text_id": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Healers",
+        "TID": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN"
+      }
+    },
+    {
+      "row_index": 163,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Wait_For_WallBreakers",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Wait_For_WallBreakers",
+        "ObjectGID": "500000193"
+      }
+    },
+    {
+      "row_index": 164,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_WallBreakers",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_WALL_BREAKERS",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_WallBreakers",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_WALL_BREAKERS"
+      }
+    },
+    {
+      "row_index": 165,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Wait_For_Poison",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Wait_For_Poison",
+        "ObjectGID": "500000326"
+      }
+    },
+    {
+      "row_index": 166,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Info_Wait",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_INFO_WAIT",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Info_Wait",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_INFO_WAIT",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000326"
+      }
+    },
+    {
+      "row_index": 167,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Poison",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_POISON",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Poison",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_POISON"
+      }
+    },
+    {
+      "row_index": 168,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Rage",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_RAGE",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Rage",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_RAGE"
+      }
+    },
+    {
+      "row_index": 169,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Wait_For_King",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Wait_For_King",
+        "ObjectGID": "500000248"
+      }
+    },
+    {
+      "row_index": 170,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 171,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Wait_For_Jump",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Wait_For_Jump",
+        "ObjectGID": "500000257"
+      }
+    },
+    {
+      "row_index": 172,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Jump",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_JUMP",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Jump",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_JUMP"
+      }
+    },
+    {
+      "row_index": 173,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Wait_For_BabyDragons",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Wait_For_BabyDragons",
+        "ObjectGID": "500000253"
+      }
+    },
+    {
+      "row_index": 174,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_BabyDragons",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_BABY_DRAGONS",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_BabyDragons",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_BABY_DRAGONS"
+      }
+    },
+    {
+      "row_index": 175,
+      "primary_id": null,
+      "internal_name": "TH9_BabydQW_Spells",
+      "text_id": "TID_NPC_CHALLENGE_TH9_BABYDQW_SPELLS",
+      "identifier_fields": {
+        "Name": "TH9_BabydQW_Spells",
+        "TID": "TID_NPC_CHALLENGE_TH9_BABYDQW_SPELLS"
+      }
+    },
+    {
+      "row_index": 176,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH10_Miner_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 177,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Healers",
+      "text_id": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN",
+      "identifier_fields": {
+        "Name": "TH10_Miner_Healers",
+        "TID": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN"
+      }
+    },
+    {
+      "row_index": 178,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Wait_For_Wall_Breakers",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH10_Miner_Wait_For_Wall_Breakers",
+        "ObjectGID": "500000227"
+      }
+    },
+    {
+      "row_index": 179,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_TestWallBreaker",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_TEST_WALL_BREAKER",
+      "identifier_fields": {
+        "Name": "TH10_Miner_TestWallBreaker",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_TEST_WALL_BREAKER"
+      }
+    },
+    {
+      "row_index": 180,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_WallBreakers",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_WALL_BREAKERS",
+      "identifier_fields": {
+        "Name": "TH10_Miner_WallBreakers",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_WALL_BREAKERS"
+      }
+    },
+    {
+      "row_index": 181,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Wait_For_Rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH10_Miner_Wait_For_Rage",
+        "ObjectGID": "500000234"
+      }
+    },
+    {
+      "row_index": 182,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Wizards1",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_WIZARDS1",
+      "identifier_fields": {
+        "Name": "TH10_Miner_Wizards1",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_WIZARDS1"
+      }
+    },
+    {
+      "row_index": 183,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 184,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Poison",
+      "text_id": "TID_NPC_CHALLENGE_POISON_TO_SLOW_DOWN_QUEEN",
+      "identifier_fields": {
+        "Name": "TH10_Miner_Poison",
+        "TID": "TID_NPC_CHALLENGE_POISON_TO_SLOW_DOWN_QUEEN"
+      }
+    },
+    {
+      "row_index": 185,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Rage",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_RAGE",
+      "identifier_fields": {
+        "Name": "TH10_Miner_Rage",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_RAGE"
+      }
+    },
+    {
+      "row_index": 186,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Wait_For_Miners",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH10_Miner_Wait_For_Miners",
+        "ObjectGID": "500000000"
+      }
+    },
+    {
+      "row_index": 187,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Miners",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_MINERS",
+      "identifier_fields": {
+        "Name": "TH10_Miner_Miners",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_MINERS"
+      }
+    },
+    {
+      "row_index": 188,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Wizards2",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_WIZARDS2",
+      "identifier_fields": {
+        "Name": "TH10_Miner_Wizards2",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_WIZARDS2"
+      }
+    },
+    {
+      "row_index": 189,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 190,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH10_Miner_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 191,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Wizards3",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_WIZARDS3",
+      "identifier_fields": {
+        "Name": "TH10_Miner_Wizards3",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_WIZARDS3"
+      }
+    },
+    {
+      "row_index": 192,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 193,
+      "primary_id": null,
+      "internal_name": "TH10_Miner_Heals",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_HEALS",
+      "identifier_fields": {
+        "Name": "TH10_Miner_Heals",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_HEALS"
+      }
+    },
+    {
+      "row_index": 194,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_FunnelWizard",
+      "text_id": "TID_NPC_CHALLENGE_TH9_WITCH_FUNNEL_WIZARD",
+      "identifier_fields": {
+        "Name": "TH9_Witch_FunnelWizard",
+        "TID": "TID_NPC_CHALLENGE_TH9_WITCH_FUNNEL_WIZARD"
+      }
+    },
+    {
+      "row_index": 195,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_TH9_WITCH_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH9_Witch_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_TH9_WITCH_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 196,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Healers",
+      "text_id": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Healers",
+        "TID": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN"
+      }
+    },
+    {
+      "row_index": 197,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Wait_For_Earthquake",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_Witch_Wait_For_Earthquake",
+        "ObjectGID": "500000118"
+      }
+    },
+    {
+      "row_index": 198,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Earthquake",
+      "text_id": "TID_NPC_CHALLENGE_FOUR_EARTHQUAKES",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Earthquake",
+        "TID": "TID_NPC_CHALLENGE_FOUR_EARTHQUAKES"
+      }
+    },
+    {
+      "row_index": 199,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Wait_For_Deploy",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_Witch_Wait_For_Deploy",
+        "ObjectGID": "500000027"
+      }
+    },
+    {
+      "row_index": 200,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Golems",
+      "text_id": "TID_NPC_CHALLENGE_TH9_WITCH_GOLEMS",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Golems",
+        "TID": "TID_NPC_CHALLENGE_TH9_WITCH_GOLEMS"
+      }
+    },
+    {
+      "row_index": 201,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 202,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Witches1",
+      "text_id": "TID_NPC_CHALLENGE_TH9_WITCH_WITCHES1",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Witches1",
+        "TID": "TID_NPC_CHALLENGE_TH9_WITCH_WITCHES1"
+      }
+    },
+    {
+      "row_index": 203,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Witches2",
+      "text_id": "TID_NPC_CHALLENGE_TH9_WITCH_WITCHES2",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Witches2",
+        "TID": "TID_NPC_CHALLENGE_TH9_WITCH_WITCHES2"
+      }
+    },
+    {
+      "row_index": 204,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 205,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH9_Witch_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 206,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Rage",
+      "text_id": "TID_NPC_CHALLENGE_RAGE_ON_ENTRANCE",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Rage",
+        "TID": "TID_NPC_CHALLENGE_RAGE_ON_ENTRANCE"
+      }
+    },
+    {
+      "row_index": 207,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Poison",
+      "text_id": "TID_NPC_CHALLENGE_POISON_TO_SLOW_DOWN_QUEEN",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Poison",
+        "TID": "TID_NPC_CHALLENGE_POISON_TO_SLOW_DOWN_QUEEN"
+      }
+    },
+    {
+      "row_index": 208,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Wait_For_Jump",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH9_Witch_Wait_For_Jump",
+        "ObjectGID": "500000254"
+      }
+    },
+    {
+      "row_index": 209,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Jump",
+      "text_id": "TID_NPC_CHALLENGE_JUMP_TO_CLOSED_COMPARTMENTS",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Jump",
+        "TID": "TID_NPC_CHALLENGE_JUMP_TO_CLOSED_COMPARTMENTS"
+      }
+    },
+    {
+      "row_index": 210,
+      "primary_id": null,
+      "internal_name": "TH9_Witch_Wizard",
+      "text_id": "TID_NPC_CHALLENGE_TH9_WITCH_WIZARD",
+      "identifier_fields": {
+        "Name": "TH9_Witch_Wizard",
+        "TID": "TID_NPC_CHALLENGE_TH9_WITCH_WIZARD"
+      }
+    },
+    {
+      "row_index": 211,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_FunnelEdrag1",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_FUNNEL_EDRAG1",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_FunnelEdrag1",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_FUNNEL_EDRAG1"
+      }
+    },
+    {
+      "row_index": 212,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Wait_For_Queen",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Wait_For_Queen",
+        "ObjectGID": "500000231"
+      }
+    },
+    {
+      "row_index": 213,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 214,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Wait_For_Blimp",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Wait_For_Blimp",
+        "ObjectGID": "500000232"
+      }
+    },
+    {
+      "row_index": 215,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_BattleBlimp",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_BATTLE_BLIMP",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_BattleBlimp",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_BATTLE_BLIMP"
+      }
+    },
+    {
+      "row_index": 216,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Rage1",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_RAGE1",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Rage1",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_RAGE1"
+      }
+    },
+    {
+      "row_index": 217,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Clones",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_CLONES",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Clones",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_CLONES"
+      }
+    },
+    {
+      "row_index": 218,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Deploy_Blimp",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_DEPLOY_BLIMP",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Deploy_Blimp",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_DEPLOY_BLIMP"
+      }
+    },
+    {
+      "row_index": 219,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_FunnelEdrag2",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_FUNNEL_EDRAG2",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_FunnelEdrag2",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_FUNNEL_EDRAG2"
+      }
+    },
+    {
+      "row_index": 220,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Edrags",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_EDRAGS",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Edrags",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_EDRAGS"
+      }
+    },
+    {
+      "row_index": 221,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 222,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 223,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 224,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 225,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 226,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_GrandWarden",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_GRAND_WARDEN",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_GrandWarden",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_GRAND_WARDEN"
+      }
+    },
+    {
+      "row_index": 227,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Balloons",
+      "text_id": "TID_NPC_CHALLENGE_TH11_EDRAG_BALLOONS",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Balloons",
+        "TID": "TID_NPC_CHALLENGE_TH11_EDRAG_BALLOONS"
+      }
+    },
+    {
+      "row_index": 228,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Rage2",
+      "text_id": "TID_NPC_CHALLENGE_RAGE_TOUGH_TARGETS",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Rage2",
+        "TID": "TID_NPC_CHALLENGE_RAGE_TOUGH_TARGETS"
+      }
+    },
+    {
+      "row_index": 229,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 230,
+      "primary_id": null,
+      "internal_name": "TH11_Edrag_Clean_Up",
+      "text_id": "TID_NPC_CHALLENGE_SPELLS_TO_CLEAN_UP",
+      "identifier_fields": {
+        "Name": "TH11_Edrag_Clean_Up",
+        "TID": "TID_NPC_CHALLENGE_SPELLS_TO_CLEAN_UP"
+      }
+    },
+    {
+      "row_index": 231,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 232,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_Healers",
+      "text_id": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_Healers",
+        "TID": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN"
+      }
+    },
+    {
+      "row_index": 233,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_Wait_For_Rage",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH10_Bobat_Wait_For_Rage",
+        "ObjectGID": "500000074"
+      }
+    },
+    {
+      "row_index": 234,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_Rage1",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_RAGE",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_Rage1",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_RAGE"
+      }
+    },
+    {
+      "row_index": 235,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_WallBreakers",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_WALL_BREAKERS",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_WallBreakers",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_WALL_BREAKERS"
+      }
+    },
+    {
+      "row_index": 236,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_WallWrecker",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_WALL_WRECKER",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_WallWrecker",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_WALL_WRECKER"
+      }
+    },
+    {
+      "row_index": 237,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 238,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_PEKKAs",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_PEKKAS",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_PEKKAs",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_PEKKAS"
+      }
+    },
+    {
+      "row_index": 239,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 240,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_Bowlers",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_BOWLERS",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_Bowlers",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_BOWLERS"
+      }
+    },
+    {
+      "row_index": 241,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 242,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_Rage2",
+      "text_id": "TID_NPC_CHALLENGE_RAGE_ON_ENTRANCE",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_Rage2",
+        "TID": "TID_NPC_CHALLENGE_RAGE_ON_ENTRANCE"
+      }
+    },
+    {
+      "row_index": 243,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_Batwave",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_BATWAVE",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_Batwave",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_BATWAVE"
+      }
+    },
+    {
+      "row_index": 244,
+      "primary_id": null,
+      "internal_name": "TH10_Bobat_Freezes",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_FREEZES",
+      "identifier_fields": {
+        "Name": "TH10_Bobat_Freezes",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_FREEZES"
+      }
+    },
+    {
+      "row_index": 245,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 246,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 247,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Balloons1",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SNIPE_ARCHER_TOWER",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Balloons1",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SNIPE_ARCHER_TOWER"
+      }
+    },
+    {
+      "row_index": 248,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_SpawnBats1",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SPAWN_BATS1",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_SpawnBats1",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SPAWN_BATS1"
+      }
+    },
+    {
+      "row_index": 249,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Wait_For_IceGolems",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Wait_For_IceGolems",
+        "ObjectGID": "500000103"
+      }
+    },
+    {
+      "row_index": 250,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_IceGolems",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_ICE_GOLEMS",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_IceGolems",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_ICE_GOLEMS"
+      }
+    },
+    {
+      "row_index": 251,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Wait_For_Dragons",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Wait_For_Dragons",
+        "ObjectGID": "500000077"
+      }
+    },
+    {
+      "row_index": 252,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Balloons2",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SNIPE_ARCHER_TOWER",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Balloons2",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SNIPE_ARCHER_TOWER"
+      }
+    },
+    {
+      "row_index": 253,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Balloons3",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SNIPE_ARCHER_TOWER",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Balloons3",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SNIPE_ARCHER_TOWER"
+      }
+    },
+    {
+      "row_index": 254,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Balloons4",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SNIPE_ARCHER_TOWER",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Balloons4",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SNIPE_ARCHER_TOWER"
+      }
+    },
+    {
+      "row_index": 255,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_StoneSlammer",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_STONE_SLAMMER",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_StoneSlammer",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_STONE_SLAMMER"
+      }
+    },
+    {
+      "row_index": 256,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Dragons",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_DRAGONS",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Dragons",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_DRAGONS"
+      }
+    },
+    {
+      "row_index": 257,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 258,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 259,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 260,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 261,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Balloons5",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_BALLOONS",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Balloons5",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_BALLOONS"
+      }
+    },
+    {
+      "row_index": 262,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_GrandWarden",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_AIR_GRAND_WARDEN",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_GrandWarden",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_AIR_GRAND_WARDEN"
+      }
+    },
+    {
+      "row_index": 263,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Rage",
+      "text_id": "TID_NPC_CHALLENGE_RAGE_TOUGH_TARGETS",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Rage",
+        "TID": "TID_NPC_CHALLENGE_RAGE_TOUGH_TARGETS"
+      }
+    },
+    {
+      "row_index": 264,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Wait_For_Bats",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Wait_For_Bats",
+        "ObjectGID": "500000395"
+      }
+    },
+    {
+      "row_index": 265,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_SpawnBats2",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SPAWN_BATS2",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_SpawnBats2",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_SPAWN_BATS2"
+      }
+    },
+    {
+      "row_index": 266,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Freeze1",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_FREEZE1",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Freeze1",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_FREEZE1"
+      }
+    },
+    {
+      "row_index": 267,
+      "primary_id": null,
+      "internal_name": "TH12_Dragbat_Freeze2",
+      "text_id": "TID_NPC_CHALLENGE_TH12_DRAGBAT_FREEZE2",
+      "identifier_fields": {
+        "Name": "TH12_Dragbat_Freeze2",
+        "TID": "TID_NPC_CHALLENGE_TH12_DRAGBAT_FREEZE2"
+      }
+    },
+    {
+      "row_index": 268,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_GrandWarden",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_GRAND_WARDEN",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_GrandWarden",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_GRAND_WARDEN"
+      }
+    },
+    {
+      "row_index": 269,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Healers",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_HEALERS",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Healers",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_HEALERS"
+      }
+    },
+    {
+      "row_index": 270,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Info_Warden_Walk",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_INFO_WARDEN_WALK",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Info_Warden_Walk",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_INFO_WARDEN_WALK",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000395"
+      }
+    },
+    {
+      "row_index": 271,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Funnel_PEKKAs",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_FUNNEL_PEKKAS",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Funnel_PEKKAs",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_FUNNEL_PEKKAS"
+      }
+    },
+    {
+      "row_index": 272,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Funnel_Wizards",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_FUNNEL_WIZARDS",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Funnel_Wizards",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_FUNNEL_WIZARDS"
+      }
+    },
+    {
+      "row_index": 273,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 274,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 275,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Jump",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_JUMP",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Jump",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_JUMP"
+      }
+    },
+    {
+      "row_index": 276,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Wait_For_Warden",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Wait_For_Warden",
+        "ObjectGID": "500000231"
+      }
+    },
+    {
+      "row_index": 277,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Yetis",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_YETIS",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Yetis",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_YETIS"
+      }
+    },
+    {
+      "row_index": 278,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_PEKKAs",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_PEKKAS",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_PEKKAs",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_PEKKAS"
+      }
+    },
+    {
+      "row_index": 279,
+      "primary_id": null,
+      "internal_name": null,
+      "text_id": null,
+      "identifier_fields": {}
+    },
+    {
+      "row_index": 280,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 281,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 282,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Rage1",
+      "text_id": "TID_NPC_CHALLENGE_RAGE_ON_ENTRANCE",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Rage1",
+        "TID": "TID_NPC_CHALLENGE_RAGE_ON_ENTRANCE"
+      }
+    },
+    {
+      "row_index": 283,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Poison",
+      "text_id": "TID_NPC_CHALLENGE_GET_RID_OF_CC_WITH_POISON",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Poison",
+        "TID": "TID_NPC_CHALLENGE_GET_RID_OF_CC_WITH_POISON"
+      }
+    },
+    {
+      "row_index": 284,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_StoneSlammer",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_STONE_SLAMMER",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_StoneSlammer",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_STONE_SLAMMER"
+      }
+    },
+    {
+      "row_index": 285,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Earthquakes",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_EARTHQUAKES",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Earthquakes",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_EARTHQUAKES"
+      }
+    },
+    {
+      "row_index": 286,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_Rage2",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_RAGE2",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_Rage2",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_RAGE2"
+      }
+    },
+    {
+      "row_index": 287,
+      "primary_id": null,
+      "internal_name": "TH12_Yeti_CleanUp",
+      "text_id": "TID_NPC_CHALLENGE_TH12_YETI_CLEANUP",
+      "identifier_fields": {
+        "Name": "TH12_Yeti_CleanUp",
+        "TID": "TID_NPC_CHALLENGE_TH12_YETI_CLEANUP"
+      }
+    },
+    {
+      "row_index": 288,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Valkyries",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_VALKYRIES",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Valkyries",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_VALKYRIES"
+      }
+    },
+    {
+      "row_index": 289,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_ArcherQueen",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_ARCHER_QUEEN",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_ArcherQueen",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_ARCHER_QUEEN"
+      }
+    },
+    {
+      "row_index": 290,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Healers",
+      "text_id": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Healers",
+        "TID": "TID_NPC_CHALLENGE_HEALERS_TO_SUPPORT_QUEEN"
+      }
+    },
+    {
+      "row_index": 291,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_BabyDragon",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_BABY_DRAGON",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_BabyDragon",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_BABY_DRAGON"
+      }
+    },
+    {
+      "row_index": 292,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Poison",
+      "text_id": "TID_NPC_CHALLENGE_GET_RID_OF_CC_WITH_POISON",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Poison",
+        "TID": "TID_NPC_CHALLENGE_GET_RID_OF_CC_WITH_POISON"
+      }
+    },
+    {
+      "row_index": 293,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_ElectroDragon",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_ELECTRO_DRAGON",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_ElectroDragon",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_ELECTRO_DRAGON"
+      }
+    },
+    {
+      "row_index": 294,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Golem",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_GOLEM",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Golem",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_GOLEM"
+      }
+    },
+    {
+      "row_index": 295,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_SiegeBarracks",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_SIEGE_BARRACKS",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_SiegeBarracks",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_SIEGE_BARRACKS"
+      }
+    },
+    {
+      "row_index": 296,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_BarbarianKing",
+      "text_id": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_BarbarianKing",
+        "TID": "TID_NPC_CHALLENGE_DEPLOY_BARBARIAN_KING"
+      }
+    },
+    {
+      "row_index": 297,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Rage1",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_RAGE1",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Rage1",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_RAGE1"
+      }
+    },
+    {
+      "row_index": 298,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_WallBreaker",
+      "text_id": "TID_NPC_CHALLENGE_TH8_GOWIPE_WALL_BREAKERS",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_WallBreaker",
+        "TID": "TID_NPC_CHALLENGE_TH8_GOWIPE_WALL_BREAKERS"
+      }
+    },
+    {
+      "row_index": 299,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_RoyalChampion",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_ROYAL_CHAMPION",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_RoyalChampion",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_ROYAL_CHAMPION"
+      }
+    },
+    {
+      "row_index": 300,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Wait_For_Queen",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Wait_For_Queen",
+        "ObjectGID": "500000108"
+      }
+    },
+    {
+      "row_index": 301,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_WallBreakers2",
+      "text_id": "TID_NPC_CHALLENGE_TH10_MINER_WALL_BREAKERS",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_WallBreakers2",
+        "TID": "TID_NPC_CHALLENGE_TH10_MINER_WALL_BREAKERS"
+      }
+    },
+    {
+      "row_index": 302,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Rage2",
+      "text_id": "TID_NPC_CHALLENGE_TH10_BOBAT_RAGE",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Rage2",
+        "TID": "TID_NPC_CHALLENGE_TH10_BOBAT_RAGE"
+      }
+    },
+    {
+      "row_index": 303,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Miners",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_MINERS",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Miners",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_MINERS"
+      }
+    },
+    {
+      "row_index": 304,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_GrandWarden",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_GRAND_WARDEN",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_GrandWarden",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_GRAND_WARDEN"
+      }
+    },
+    {
+      "row_index": 305,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Hogs",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_HOGS",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Hogs",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_HOGS"
+      }
+    },
+    {
+      "row_index": 306,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_Heal",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_HEAL",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_Heal",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_HEAL"
+      }
+    },
+    {
+      "row_index": 307,
+      "primary_id": null,
+      "internal_name": "TH13_Hybrid_CleanUp",
+      "text_id": "TID_NPC_CHALLENGE_TH13_HYBRID_CLEAN_UP",
+      "identifier_fields": {
+        "Name": "TH13_Hybrid_CleanUp",
+        "TID": "TID_NPC_CHALLENGE_TH13_HYBRID_CLEAN_UP"
+      }
+    },
+    {
+      "row_index": 308,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Welcome",
+      "text_id": "TID_CAPITAL_PLAYGROUND_INTRO",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Welcome",
+        "TID": "TID_CAPITAL_PLAYGROUND_INTRO"
+      }
+    },
+    {
+      "row_index": 309,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Welcome2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_INTRO_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Welcome2",
+        "TID": "TID_CAPITAL_PLAYGROUND_INTRO_2"
+      }
+    },
+    {
+      "row_index": 310,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_SpellExplanation",
+      "text_id": "TID_CAPITAL_PLAYGROUND_SPELL_EXPLANATION",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_SpellExplanation",
+        "TID": "TID_CAPITAL_PLAYGROUND_SPELL_EXPLANATION"
+      }
+    },
+    {
+      "row_index": 311,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_SpellExplanation2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_SPELL_EXPLANATION_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_SpellExplanation2",
+        "TID": "TID_CAPITAL_PLAYGROUND_SPELL_EXPLANATION_2"
+      }
+    },
+    {
+      "row_index": 312,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_DeployAreaExplanation",
+      "text_id": "TID_CAPITAL_PLAYGROUND_DEPLOY_AREA_EXPLANATION",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_DeployAreaExplanation",
+        "TID": "TID_CAPITAL_PLAYGROUND_DEPLOY_AREA_EXPLANATION"
+      }
+    },
+    {
+      "row_index": 313,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_DeployAreaExplanation2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_DEPLOY_AREA_EXPLANATION_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_DeployAreaExplanation2",
+        "TID": "TID_CAPITAL_PLAYGROUND_DEPLOY_AREA_EXPLANATION_2"
+      }
+    },
+    {
+      "row_index": 314,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_DeployAreaExplanation3",
+      "text_id": "TID_CAPITAL_PLAYGROUND_DEPLOY_AREA_EXPLANATION_3",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_DeployAreaExplanation3",
+        "TID": "TID_CAPITAL_PLAYGROUND_DEPLOY_AREA_EXPLANATION_3"
+      }
+    },
+    {
+      "row_index": 315,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_SuperBarbarians",
+      "text_id": "TID_CAPITAL_PLAYGROUND_SUPER_BARBARIANS",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_SuperBarbarians",
+        "TID": "TID_CAPITAL_PLAYGROUND_SUPER_BARBARIANS"
+      }
+    },
+    {
+      "row_index": 316,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_DeployAreaExplanation4",
+      "text_id": "TID_CAPITAL_PLAYGROUND_DEPLOY_AREA_EXPLANATION_4",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_DeployAreaExplanation4",
+        "TID": "TID_CAPITAL_PLAYGROUND_DEPLOY_AREA_EXPLANATION_4"
+      }
+    },
+    {
+      "row_index": 317,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_WallExplanation",
+      "text_id": "TID_CAPITAL_PLAYGROUND_WALL_EXPLANATION",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_WallExplanation",
+        "TID": "TID_CAPITAL_PLAYGROUND_WALL_EXPLANATION"
+      }
+    },
+    {
+      "row_index": 318,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_WallExplanation2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_WALL_EXPLANATION_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_WallExplanation2",
+        "TID": "TID_CAPITAL_PLAYGROUND_WALL_EXPLANATION_2"
+      }
+    },
+    {
+      "row_index": 319,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Jump",
+      "text_id": "TID_CAPITAL_PLAYGROUND_JUMP",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Jump",
+        "TID": "TID_CAPITAL_PLAYGROUND_JUMP"
+      }
+    },
+    {
+      "row_index": 320,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Jump2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_JUMP_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Jump2",
+        "TID": "TID_CAPITAL_PLAYGROUND_JUMP_2"
+      }
+    },
+    {
+      "row_index": 321,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Jump3",
+      "text_id": "TID_CAPITAL_PLAYGROUND_JUMP_3",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Jump3",
+        "TID": "TID_CAPITAL_PLAYGROUND_JUMP_3"
+      }
+    },
+    {
+      "row_index": 322,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_SneakyArchers",
+      "text_id": "TID_CAPITAL_PLAYGROUND_SNEAKY_ARCHERS",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_SneakyArchers",
+        "TID": "TID_CAPITAL_PLAYGROUND_SNEAKY_ARCHERS"
+      }
+    },
+    {
+      "row_index": 323,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_WaitForSuperGiants",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalPlayground_WaitForSuperGiants",
+        "ObjectGID": "500000036"
+      }
+    },
+    {
+      "row_index": 324,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_SuperGiants",
+      "text_id": "TID_CAPITAL_PLAYGROUND_SUPER_GIANTS",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_SuperGiants",
+        "TID": "TID_CAPITAL_PLAYGROUND_SUPER_GIANTS"
+      }
+    },
+    {
+      "row_index": 325,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_SuperWizards",
+      "text_id": "TID_CAPITAL_PLAYGROUND_SUPER_WIZARDS",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_SuperWizards",
+        "TID": "TID_CAPITAL_PLAYGROUND_SUPER_WIZARDS"
+      }
+    },
+    {
+      "row_index": 326,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_SuperWizards2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_SUPER_WIZARDS_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_SuperWizards2",
+        "TID": "TID_CAPITAL_PLAYGROUND_SUPER_WIZARDS_2"
+      }
+    },
+    {
+      "row_index": 327,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Gates",
+      "text_id": "TID_CAPITAL_PLAYGROUND_GATES",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Gates",
+        "TID": "TID_CAPITAL_PLAYGROUND_GATES",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000052"
+      }
+    },
+    {
+      "row_index": 328,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Gates2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_GATES_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Gates2",
+        "TID": "TID_CAPITAL_PLAYGROUND_GATES_2"
+      }
+    },
+    {
+      "row_index": 329,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_SuperGiants2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_SUPER_GIANTS_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_SuperGiants2",
+        "TID": "TID_CAPITAL_PLAYGROUND_SUPER_GIANTS_2"
+      }
+    },
+    {
+      "row_index": 330,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_WaitForGates3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalPlayground_WaitForGates3",
+        "ObjectGID": "500000066"
+      }
+    },
+    {
+      "row_index": 331,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Gates3",
+      "text_id": "TID_CAPITAL_PLAYGROUND_GATES_3",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Gates3",
+        "TID": "TID_CAPITAL_PLAYGROUND_GATES_3",
+        "ShowObject": "TRUE",
+        "ObjectGID": "500000085"
+      }
+    },
+    {
+      "row_index": 332,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Gates4",
+      "text_id": "TID_CAPITAL_PLAYGROUND_GATES_4",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Gates4",
+        "TID": "TID_CAPITAL_PLAYGROUND_GATES_4"
+      }
+    },
+    {
+      "row_index": 333,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Frost",
+      "text_id": "TID_CAPITAL_PLAYGROUND_FROST",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Frost",
+        "TID": "TID_CAPITAL_PLAYGROUND_FROST"
+      }
+    },
+    {
+      "row_index": 334,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_Frost2",
+      "text_id": "TID_CAPITAL_PLAYGROUND_FROST_2",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_Frost2",
+        "TID": "TID_CAPITAL_PLAYGROUND_FROST_2"
+      }
+    },
+    {
+      "row_index": 335,
+      "primary_id": null,
+      "internal_name": "CapitalPlayground_CleanUp",
+      "text_id": "TID_CAPITAL_PLAYGROUND_CLEAN_UP",
+      "identifier_fields": {
+        "Name": "CapitalPlayground_CleanUp",
+        "TID": "TID_CAPITAL_PLAYGROUND_CLEAN_UP"
+      }
+    }
+  ]
+}

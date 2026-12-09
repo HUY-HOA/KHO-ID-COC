@@ -1,0 +1,4116 @@
+{
+  "table": "logic/capital_obstacles",
+  "source_file": "logic/capital_obstacles.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 586,
+  "entries": [
+    [
+      "TombStone_CC",
+      "Name",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "TID_OBSTACLE_TOMBSTONE",
+      "TID",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "TID_OBSTACLE_TOMBSTONE",
+      "InfoTID",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "tombstone_cc",
+      "ExportName",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "Gold",
+      "ClearResource",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "Elixir",
+      "LootResource",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "Clear Tombstone",
+      "ClearEffect",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "Stone Pickup",
+      "PickUpEffect",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "65000000",
+      "GlobalID",
+      3,
+      "TombStone_CC",
+      "TID_OBSTACLE_TOMBSTONE"
+    ],
+    [
+      "Water Tile",
+      "Name",
+      4,
+      "Water Tile",
+      "TID_WATER"
+    ],
+    [
+      "TID_WATER",
+      "TID",
+      4,
+      "Water Tile",
+      "TID_WATER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      4,
+      "Water Tile",
+      "TID_WATER"
+    ],
+    [
+      "cc_water",
+      "ExportName",
+      4,
+      "Water Tile",
+      "TID_WATER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      4,
+      "Water Tile",
+      "TID_WATER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      4,
+      "Water Tile",
+      "TID_WATER"
+    ],
+    [
+      "65000001",
+      "GlobalID",
+      4,
+      "Water Tile",
+      "TID_WATER"
+    ],
+    [
+      "Water Tile 2",
+      "Name",
+      5,
+      "Water Tile 2",
+      "TID_WATER_2"
+    ],
+    [
+      "TID_WATER_2",
+      "TID",
+      5,
+      "Water Tile 2",
+      "TID_WATER_2"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      5,
+      "Water Tile 2",
+      "TID_WATER_2"
+    ],
+    [
+      "cc_water_2x2",
+      "ExportName",
+      5,
+      "Water Tile 2",
+      "TID_WATER_2"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      5,
+      "Water Tile 2",
+      "TID_WATER_2"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      5,
+      "Water Tile 2",
+      "TID_WATER_2"
+    ],
+    [
+      "65000002",
+      "GlobalID",
+      5,
+      "Water Tile 2",
+      "TID_WATER_2"
+    ],
+    [
+      "Water Tile 3",
+      "Name",
+      6,
+      "Water Tile 3",
+      "TID_WATER_3"
+    ],
+    [
+      "TID_WATER_3",
+      "TID",
+      6,
+      "Water Tile 3",
+      "TID_WATER_3"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      6,
+      "Water Tile 3",
+      "TID_WATER_3"
+    ],
+    [
+      "cc_water_3x3",
+      "ExportName",
+      6,
+      "Water Tile 3",
+      "TID_WATER_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      6,
+      "Water Tile 3",
+      "TID_WATER_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      6,
+      "Water Tile 3",
+      "TID_WATER_3"
+    ],
+    [
+      "65000003",
+      "GlobalID",
+      6,
+      "Water Tile 3",
+      "TID_WATER_3"
+    ],
+    [
+      "River Bridge 1",
+      "Name",
+      7,
+      "River Bridge 1",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER_BRIDGE",
+      "TID",
+      7,
+      "River Bridge 1",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      7,
+      "River Bridge 1",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "cc_river_straight1_1_bridge",
+      "ExportName",
+      7,
+      "River Bridge 1",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      7,
+      "River Bridge 1",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      7,
+      "River Bridge 1",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "65000004",
+      "GlobalID",
+      7,
+      "River Bridge 1",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "River Bridge 2",
+      "Name",
+      8,
+      "River Bridge 2",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER_BRIDGE",
+      "TID",
+      8,
+      "River Bridge 2",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      8,
+      "River Bridge 2",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "cc_river_straight1_2_bridge",
+      "ExportName",
+      8,
+      "River Bridge 2",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      8,
+      "River Bridge 2",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      8,
+      "River Bridge 2",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "65000005",
+      "GlobalID",
+      8,
+      "River Bridge 2",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "River Bridge 1 Bottom",
+      "Name",
+      9,
+      "River Bridge 1 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER_BRIDGE",
+      "TID",
+      9,
+      "River Bridge 1 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      9,
+      "River Bridge 1 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "cc_river_straight1_1_bridge_bottom",
+      "ExportName",
+      9,
+      "River Bridge 1 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      9,
+      "River Bridge 1 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      9,
+      "River Bridge 1 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "65000006",
+      "GlobalID",
+      9,
+      "River Bridge 1 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "River Bridge 1 Middle",
+      "Name",
+      10,
+      "River Bridge 1 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER_BRIDGE",
+      "TID",
+      10,
+      "River Bridge 1 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      10,
+      "River Bridge 1 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "cc_river_straight1_1_bridge_middle",
+      "ExportName",
+      10,
+      "River Bridge 1 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      10,
+      "River Bridge 1 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      10,
+      "River Bridge 1 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "65000007",
+      "GlobalID",
+      10,
+      "River Bridge 1 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "River Bridge 1 Top",
+      "Name",
+      11,
+      "River Bridge 1 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER_BRIDGE",
+      "TID",
+      11,
+      "River Bridge 1 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      11,
+      "River Bridge 1 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "cc_river_straight1_1_bridge_double",
+      "ExportName",
+      11,
+      "River Bridge 1 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      11,
+      "River Bridge 1 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      11,
+      "River Bridge 1 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "65000008",
+      "GlobalID",
+      11,
+      "River Bridge 1 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "River Bridge 2 Bottom",
+      "Name",
+      12,
+      "River Bridge 2 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER_BRIDGE",
+      "TID",
+      12,
+      "River Bridge 2 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      12,
+      "River Bridge 2 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "cc_river_straight1_2_bridge_bottom",
+      "ExportName",
+      12,
+      "River Bridge 2 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      12,
+      "River Bridge 2 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      12,
+      "River Bridge 2 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "65000009",
+      "GlobalID",
+      12,
+      "River Bridge 2 Bottom",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "River Bridge 2 Middle",
+      "Name",
+      13,
+      "River Bridge 2 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER_BRIDGE",
+      "TID",
+      13,
+      "River Bridge 2 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      13,
+      "River Bridge 2 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "cc_river_straight1_2_bridge_middle",
+      "ExportName",
+      13,
+      "River Bridge 2 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      13,
+      "River Bridge 2 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      13,
+      "River Bridge 2 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "65000010",
+      "GlobalID",
+      13,
+      "River Bridge 2 Middle",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "River Bridge 2 Top",
+      "Name",
+      14,
+      "River Bridge 2 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER_BRIDGE",
+      "TID",
+      14,
+      "River Bridge 2 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      14,
+      "River Bridge 2 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "cc_river_straight1_2_bridge_double",
+      "ExportName",
+      14,
+      "River Bridge 2 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      14,
+      "River Bridge 2 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      14,
+      "River Bridge 2 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "65000011",
+      "GlobalID",
+      14,
+      "River Bridge 2 Top",
+      "TID_RIVER_BRIDGE"
+    ],
+    [
+      "Lake Straight 1",
+      "Name",
+      15,
+      "Lake Straight 1",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "TID_LAKE_STRAIGHT1",
+      "TID",
+      15,
+      "Lake Straight 1",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      15,
+      "Lake Straight 1",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "cc_lake_straight1_1",
+      "ExportName",
+      15,
+      "Lake Straight 1",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      15,
+      "Lake Straight 1",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      15,
+      "Lake Straight 1",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "65000012",
+      "GlobalID",
+      15,
+      "Lake Straight 1",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Lake Straight 2",
+      "Name",
+      16,
+      "Lake Straight 2",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "TID_LAKE_STRAIGHT1",
+      "TID",
+      16,
+      "Lake Straight 2",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      16,
+      "Lake Straight 2",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "cc_lake_straight1_2",
+      "ExportName",
+      16,
+      "Lake Straight 2",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      16,
+      "Lake Straight 2",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      16,
+      "Lake Straight 2",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "65000013",
+      "GlobalID",
+      16,
+      "Lake Straight 2",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Lake Straight 3",
+      "Name",
+      17,
+      "Lake Straight 3",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "TID_LAKE_STRAIGHT1",
+      "TID",
+      17,
+      "Lake Straight 3",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      17,
+      "Lake Straight 3",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "cc_lake_straight1_3",
+      "ExportName",
+      17,
+      "Lake Straight 3",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      17,
+      "Lake Straight 3",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      17,
+      "Lake Straight 3",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "65000014",
+      "GlobalID",
+      17,
+      "Lake Straight 3",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Lake Straight 4",
+      "Name",
+      18,
+      "Lake Straight 4",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "TID_LAKE_STRAIGHT1",
+      "TID",
+      18,
+      "Lake Straight 4",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      18,
+      "Lake Straight 4",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "cc_lake_straight1_4",
+      "ExportName",
+      18,
+      "Lake Straight 4",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      18,
+      "Lake Straight 4",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      18,
+      "Lake Straight 4",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "65000015",
+      "GlobalID",
+      18,
+      "Lake Straight 4",
+      "TID_LAKE_STRAIGHT1"
+    ],
+    [
+      "Lake Curve 1",
+      "Name",
+      19,
+      "Lake Curve 1",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "TID_LAKE_CURVE",
+      "TID",
+      19,
+      "Lake Curve 1",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      19,
+      "Lake Curve 1",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "cc_lake_curve1_1",
+      "ExportName",
+      19,
+      "Lake Curve 1",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      19,
+      "Lake Curve 1",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      19,
+      "Lake Curve 1",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "65000016",
+      "GlobalID",
+      19,
+      "Lake Curve 1",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Lake Curve 2",
+      "Name",
+      20,
+      "Lake Curve 2",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "TID_LAKE_CURVE",
+      "TID",
+      20,
+      "Lake Curve 2",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      20,
+      "Lake Curve 2",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "cc_lake_curve1_2",
+      "ExportName",
+      20,
+      "Lake Curve 2",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      20,
+      "Lake Curve 2",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      20,
+      "Lake Curve 2",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "65000017",
+      "GlobalID",
+      20,
+      "Lake Curve 2",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Lake Curve 3",
+      "Name",
+      21,
+      "Lake Curve 3",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "TID_LAKE_CURVE",
+      "TID",
+      21,
+      "Lake Curve 3",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      21,
+      "Lake Curve 3",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "cc_lake_curve1_3",
+      "ExportName",
+      21,
+      "Lake Curve 3",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      21,
+      "Lake Curve 3",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      21,
+      "Lake Curve 3",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "65000018",
+      "GlobalID",
+      21,
+      "Lake Curve 3",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Lake Curve 4",
+      "Name",
+      22,
+      "Lake Curve 4",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "TID_LAKE_CURVE",
+      "TID",
+      22,
+      "Lake Curve 4",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      22,
+      "Lake Curve 4",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "cc_lake_curve1_4",
+      "ExportName",
+      22,
+      "Lake Curve 4",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      22,
+      "Lake Curve 4",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      22,
+      "Lake Curve 4",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "65000019",
+      "GlobalID",
+      22,
+      "Lake Curve 4",
+      "TID_LAKE_CURVE"
+    ],
+    [
+      "Lake Corner 1",
+      "Name",
+      23,
+      "Lake Corner 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      23,
+      "Lake Corner 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      23,
+      "Lake Corner 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_corner1_1",
+      "ExportName",
+      23,
+      "Lake Corner 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      23,
+      "Lake Corner 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      23,
+      "Lake Corner 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000020",
+      "GlobalID",
+      23,
+      "Lake Corner 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Corner 2",
+      "Name",
+      24,
+      "Lake Corner 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      24,
+      "Lake Corner 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      24,
+      "Lake Corner 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_corner1_2",
+      "ExportName",
+      24,
+      "Lake Corner 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      24,
+      "Lake Corner 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      24,
+      "Lake Corner 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000021",
+      "GlobalID",
+      24,
+      "Lake Corner 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Corner 3",
+      "Name",
+      25,
+      "Lake Corner 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      25,
+      "Lake Corner 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      25,
+      "Lake Corner 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_corner1_3",
+      "ExportName",
+      25,
+      "Lake Corner 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      25,
+      "Lake Corner 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      25,
+      "Lake Corner 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000022",
+      "GlobalID",
+      25,
+      "Lake Corner 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Corner 4",
+      "Name",
+      26,
+      "Lake Corner 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      26,
+      "Lake Corner 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      26,
+      "Lake Corner 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_corner1_4",
+      "ExportName",
+      26,
+      "Lake Corner 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      26,
+      "Lake Corner 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      26,
+      "Lake Corner 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000023",
+      "GlobalID",
+      26,
+      "Lake Corner 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "River Diagonal 1",
+      "Name",
+      27,
+      "River Diagonal 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      27,
+      "River Diagonal 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      27,
+      "River Diagonal 1",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_diagonal_1",
+      "ExportName",
+      27,
+      "River Diagonal 1",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      27,
+      "River Diagonal 1",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      27,
+      "River Diagonal 1",
+      "TID_RIVER"
+    ],
+    [
+      "65000024",
+      "GlobalID",
+      27,
+      "River Diagonal 1",
+      "TID_RIVER"
+    ],
+    [
+      "River Diagonal 2",
+      "Name",
+      28,
+      "River Diagonal 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      28,
+      "River Diagonal 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      28,
+      "River Diagonal 2",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_diagonal_2",
+      "ExportName",
+      28,
+      "River Diagonal 2",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      28,
+      "River Diagonal 2",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      28,
+      "River Diagonal 2",
+      "TID_RIVER"
+    ],
+    [
+      "65000025",
+      "GlobalID",
+      28,
+      "River Diagonal 2",
+      "TID_RIVER"
+    ],
+    [
+      "Lake Transition 1",
+      "Name",
+      29,
+      "Lake Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      29,
+      "Lake Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      29,
+      "Lake Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_1",
+      "ExportName",
+      29,
+      "Lake Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      29,
+      "Lake Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      29,
+      "Lake Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000026",
+      "GlobalID",
+      29,
+      "Lake Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Transition 2",
+      "Name",
+      30,
+      "Lake Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      30,
+      "Lake Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      30,
+      "Lake Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_2",
+      "ExportName",
+      30,
+      "Lake Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      30,
+      "Lake Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      30,
+      "Lake Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000027",
+      "GlobalID",
+      30,
+      "Lake Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Transition 3",
+      "Name",
+      31,
+      "Lake Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      31,
+      "Lake Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      31,
+      "Lake Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_3",
+      "ExportName",
+      31,
+      "Lake Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      31,
+      "Lake Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      31,
+      "Lake Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000028",
+      "GlobalID",
+      31,
+      "Lake Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Transition 4",
+      "Name",
+      32,
+      "Lake Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      32,
+      "Lake Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      32,
+      "Lake Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_4",
+      "ExportName",
+      32,
+      "Lake Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      32,
+      "Lake Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      32,
+      "Lake Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000029",
+      "GlobalID",
+      32,
+      "Lake Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Half Transition 1",
+      "Name",
+      33,
+      "Lake Half Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      33,
+      "Lake Half Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      33,
+      "Lake Half Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_wall_1",
+      "ExportName",
+      33,
+      "Lake Half Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      33,
+      "Lake Half Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      33,
+      "Lake Half Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000030",
+      "GlobalID",
+      33,
+      "Lake Half Transition 1",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Half Transition 2",
+      "Name",
+      34,
+      "Lake Half Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      34,
+      "Lake Half Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      34,
+      "Lake Half Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_wall_2",
+      "ExportName",
+      34,
+      "Lake Half Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      34,
+      "Lake Half Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      34,
+      "Lake Half Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000031",
+      "GlobalID",
+      34,
+      "Lake Half Transition 2",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Half Transition 3",
+      "Name",
+      35,
+      "Lake Half Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      35,
+      "Lake Half Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      35,
+      "Lake Half Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_wall_3",
+      "ExportName",
+      35,
+      "Lake Half Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      35,
+      "Lake Half Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      35,
+      "Lake Half Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000032",
+      "GlobalID",
+      35,
+      "Lake Half Transition 3",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Half Transition 4",
+      "Name",
+      36,
+      "Lake Half Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      36,
+      "Lake Half Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      36,
+      "Lake Half Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_wall_4",
+      "ExportName",
+      36,
+      "Lake Half Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      36,
+      "Lake Half Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      36,
+      "Lake Half Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000033",
+      "GlobalID",
+      36,
+      "Lake Half Transition 4",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Half Transition 5",
+      "Name",
+      37,
+      "Lake Half Transition 5",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      37,
+      "Lake Half Transition 5",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      37,
+      "Lake Half Transition 5",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_wall_5",
+      "ExportName",
+      37,
+      "Lake Half Transition 5",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      37,
+      "Lake Half Transition 5",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      37,
+      "Lake Half Transition 5",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000034",
+      "GlobalID",
+      37,
+      "Lake Half Transition 5",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Half Transition 6",
+      "Name",
+      38,
+      "Lake Half Transition 6",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      38,
+      "Lake Half Transition 6",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      38,
+      "Lake Half Transition 6",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_wall_6",
+      "ExportName",
+      38,
+      "Lake Half Transition 6",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      38,
+      "Lake Half Transition 6",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      38,
+      "Lake Half Transition 6",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000035",
+      "GlobalID",
+      38,
+      "Lake Half Transition 6",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Half Transition 7",
+      "Name",
+      39,
+      "Lake Half Transition 7",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      39,
+      "Lake Half Transition 7",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      39,
+      "Lake Half Transition 7",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_wall_7",
+      "ExportName",
+      39,
+      "Lake Half Transition 7",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      39,
+      "Lake Half Transition 7",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      39,
+      "Lake Half Transition 7",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000036",
+      "GlobalID",
+      39,
+      "Lake Half Transition 7",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Lake Half Transition 8",
+      "Name",
+      40,
+      "Lake Half Transition 8",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_LAKE_CORNER",
+      "TID",
+      40,
+      "Lake Half Transition 8",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      40,
+      "Lake Half Transition 8",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "cc_lake_transition_wall_8",
+      "ExportName",
+      40,
+      "Lake Half Transition 8",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      40,
+      "Lake Half Transition 8",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      40,
+      "Lake Half Transition 8",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "65000037",
+      "GlobalID",
+      40,
+      "Lake Half Transition 8",
+      "TID_LAKE_CORNER"
+    ],
+    [
+      "River Double 1",
+      "Name",
+      41,
+      "River Double 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      41,
+      "River Double 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      41,
+      "River Double 1",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_double_1",
+      "ExportName",
+      41,
+      "River Double 1",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      41,
+      "River Double 1",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      41,
+      "River Double 1",
+      "TID_RIVER"
+    ],
+    [
+      "65000038",
+      "GlobalID",
+      41,
+      "River Double 1",
+      "TID_RIVER"
+    ],
+    [
+      "River Double 2",
+      "Name",
+      42,
+      "River Double 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      42,
+      "River Double 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      42,
+      "River Double 2",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_double_2",
+      "ExportName",
+      42,
+      "River Double 2",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      42,
+      "River Double 2",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      42,
+      "River Double 2",
+      "TID_RIVER"
+    ],
+    [
+      "65000039",
+      "GlobalID",
+      42,
+      "River Double 2",
+      "TID_RIVER"
+    ],
+    [
+      "River Double 3",
+      "Name",
+      43,
+      "River Double 3",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      43,
+      "River Double 3",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      43,
+      "River Double 3",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_double_3",
+      "ExportName",
+      43,
+      "River Double 3",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      43,
+      "River Double 3",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      43,
+      "River Double 3",
+      "TID_RIVER"
+    ],
+    [
+      "65000040",
+      "GlobalID",
+      43,
+      "River Double 3",
+      "TID_RIVER"
+    ],
+    [
+      "River Double 4",
+      "Name",
+      44,
+      "River Double 4",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      44,
+      "River Double 4",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      44,
+      "River Double 4",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_double_4",
+      "ExportName",
+      44,
+      "River Double 4",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      44,
+      "River Double 4",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      44,
+      "River Double 4",
+      "TID_RIVER"
+    ],
+    [
+      "65000041",
+      "GlobalID",
+      44,
+      "River Double 4",
+      "TID_RIVER"
+    ],
+    [
+      "River Straight 1",
+      "Name",
+      45,
+      "River Straight 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      45,
+      "River Straight 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      45,
+      "River Straight 1",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_straight1_1",
+      "ExportName",
+      45,
+      "River Straight 1",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      45,
+      "River Straight 1",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      45,
+      "River Straight 1",
+      "TID_RIVER"
+    ],
+    [
+      "65000042",
+      "GlobalID",
+      45,
+      "River Straight 1",
+      "TID_RIVER"
+    ],
+    [
+      "River Straight 2",
+      "Name",
+      46,
+      "River Straight 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      46,
+      "River Straight 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      46,
+      "River Straight 2",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_straight1_2",
+      "ExportName",
+      46,
+      "River Straight 2",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      46,
+      "River Straight 2",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      46,
+      "River Straight 2",
+      "TID_RIVER"
+    ],
+    [
+      "65000043",
+      "GlobalID",
+      46,
+      "River Straight 2",
+      "TID_RIVER"
+    ],
+    [
+      "River Curve 1",
+      "Name",
+      47,
+      "River Curve 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      47,
+      "River Curve 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      47,
+      "River Curve 1",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_curve1_1",
+      "ExportName",
+      47,
+      "River Curve 1",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      47,
+      "River Curve 1",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      47,
+      "River Curve 1",
+      "TID_RIVER"
+    ],
+    [
+      "65000044",
+      "GlobalID",
+      47,
+      "River Curve 1",
+      "TID_RIVER"
+    ],
+    [
+      "River Curve 2",
+      "Name",
+      48,
+      "River Curve 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      48,
+      "River Curve 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      48,
+      "River Curve 2",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_curve1_2",
+      "ExportName",
+      48,
+      "River Curve 2",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      48,
+      "River Curve 2",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      48,
+      "River Curve 2",
+      "TID_RIVER"
+    ],
+    [
+      "65000045",
+      "GlobalID",
+      48,
+      "River Curve 2",
+      "TID_RIVER"
+    ],
+    [
+      "River Curve 3",
+      "Name",
+      49,
+      "River Curve 3",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      49,
+      "River Curve 3",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      49,
+      "River Curve 3",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_curve1_3",
+      "ExportName",
+      49,
+      "River Curve 3",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      49,
+      "River Curve 3",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      49,
+      "River Curve 3",
+      "TID_RIVER"
+    ],
+    [
+      "65000046",
+      "GlobalID",
+      49,
+      "River Curve 3",
+      "TID_RIVER"
+    ],
+    [
+      "River Curve 4",
+      "Name",
+      50,
+      "River Curve 4",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      50,
+      "River Curve 4",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      50,
+      "River Curve 4",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_curve1_4",
+      "ExportName",
+      50,
+      "River Curve 4",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      50,
+      "River Curve 4",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      50,
+      "River Curve 4",
+      "TID_RIVER"
+    ],
+    [
+      "65000047",
+      "GlobalID",
+      50,
+      "River Curve 4",
+      "TID_RIVER"
+    ],
+    [
+      "River Junction",
+      "Name",
+      51,
+      "River Junction",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      51,
+      "River Junction",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      51,
+      "River Junction",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_tj1_0",
+      "ExportName",
+      51,
+      "River Junction",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      51,
+      "River Junction",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      51,
+      "River Junction",
+      "TID_RIVER"
+    ],
+    [
+      "65000048",
+      "GlobalID",
+      51,
+      "River Junction",
+      "TID_RIVER"
+    ],
+    [
+      "River Junction 1",
+      "Name",
+      52,
+      "River Junction 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      52,
+      "River Junction 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      52,
+      "River Junction 1",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_tj1_1",
+      "ExportName",
+      52,
+      "River Junction 1",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      52,
+      "River Junction 1",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      52,
+      "River Junction 1",
+      "TID_RIVER"
+    ],
+    [
+      "65000049",
+      "GlobalID",
+      52,
+      "River Junction 1",
+      "TID_RIVER"
+    ],
+    [
+      "River Junction 2",
+      "Name",
+      53,
+      "River Junction 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      53,
+      "River Junction 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      53,
+      "River Junction 2",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_tj1_2",
+      "ExportName",
+      53,
+      "River Junction 2",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      53,
+      "River Junction 2",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      53,
+      "River Junction 2",
+      "TID_RIVER"
+    ],
+    [
+      "65000050",
+      "GlobalID",
+      53,
+      "River Junction 2",
+      "TID_RIVER"
+    ],
+    [
+      "River Junction 3",
+      "Name",
+      54,
+      "River Junction 3",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      54,
+      "River Junction 3",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      54,
+      "River Junction 3",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_tj1_3",
+      "ExportName",
+      54,
+      "River Junction 3",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      54,
+      "River Junction 3",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      54,
+      "River Junction 3",
+      "TID_RIVER"
+    ],
+    [
+      "65000051",
+      "GlobalID",
+      54,
+      "River Junction 3",
+      "TID_RIVER"
+    ],
+    [
+      "River Junction 4",
+      "Name",
+      55,
+      "River Junction 4",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      55,
+      "River Junction 4",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      55,
+      "River Junction 4",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_tj1_4",
+      "ExportName",
+      55,
+      "River Junction 4",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      55,
+      "River Junction 4",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      55,
+      "River Junction 4",
+      "TID_RIVER"
+    ],
+    [
+      "65000052",
+      "GlobalID",
+      55,
+      "River Junction 4",
+      "TID_RIVER"
+    ],
+    [
+      "River End 1",
+      "Name",
+      56,
+      "River End 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      56,
+      "River End 1",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      56,
+      "River End 1",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_end1_1",
+      "ExportName",
+      56,
+      "River End 1",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      56,
+      "River End 1",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      56,
+      "River End 1",
+      "TID_RIVER"
+    ],
+    [
+      "65000053",
+      "GlobalID",
+      56,
+      "River End 1",
+      "TID_RIVER"
+    ],
+    [
+      "River End 2",
+      "Name",
+      57,
+      "River End 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      57,
+      "River End 2",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      57,
+      "River End 2",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_end1_2",
+      "ExportName",
+      57,
+      "River End 2",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      57,
+      "River End 2",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      57,
+      "River End 2",
+      "TID_RIVER"
+    ],
+    [
+      "65000054",
+      "GlobalID",
+      57,
+      "River End 2",
+      "TID_RIVER"
+    ],
+    [
+      "River End 3",
+      "Name",
+      58,
+      "River End 3",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      58,
+      "River End 3",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      58,
+      "River End 3",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_end1_3",
+      "ExportName",
+      58,
+      "River End 3",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      58,
+      "River End 3",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      58,
+      "River End 3",
+      "TID_RIVER"
+    ],
+    [
+      "65000055",
+      "GlobalID",
+      58,
+      "River End 3",
+      "TID_RIVER"
+    ],
+    [
+      "River End 4",
+      "Name",
+      59,
+      "River End 4",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "TID",
+      59,
+      "River End 4",
+      "TID_RIVER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      59,
+      "River End 4",
+      "TID_RIVER"
+    ],
+    [
+      "cc_river_end1_4",
+      "ExportName",
+      59,
+      "River End 4",
+      "TID_RIVER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      59,
+      "River End 4",
+      "TID_RIVER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      59,
+      "River End 4",
+      "TID_RIVER"
+    ],
+    [
+      "65000056",
+      "GlobalID",
+      59,
+      "River End 4",
+      "TID_RIVER"
+    ],
+    [
+      "River Cave 1",
+      "Name",
+      60,
+      "River Cave 1",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "TID_RIVER_CAVE",
+      "TID",
+      60,
+      "River Cave 1",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      60,
+      "River Cave 1",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "cc_river_cave1_1",
+      "ExportName",
+      60,
+      "River Cave 1",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      60,
+      "River Cave 1",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      60,
+      "River Cave 1",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "65000057",
+      "GlobalID",
+      60,
+      "River Cave 1",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "River Cave 2",
+      "Name",
+      61,
+      "River Cave 2",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "TID_RIVER_CAVE",
+      "TID",
+      61,
+      "River Cave 2",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      61,
+      "River Cave 2",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "cc_river_cave1_2",
+      "ExportName",
+      61,
+      "River Cave 2",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      61,
+      "River Cave 2",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      61,
+      "River Cave 2",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "65000058",
+      "GlobalID",
+      61,
+      "River Cave 2",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "River Cave 3",
+      "Name",
+      62,
+      "River Cave 3",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "TID_RIVER_CAVE",
+      "TID",
+      62,
+      "River Cave 3",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      62,
+      "River Cave 3",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "cc_river_cave1_3",
+      "ExportName",
+      62,
+      "River Cave 3",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      62,
+      "River Cave 3",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      62,
+      "River Cave 3",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "65000059",
+      "GlobalID",
+      62,
+      "River Cave 3",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "River Cave 4",
+      "Name",
+      63,
+      "River Cave 4",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "TID_RIVER_CAVE",
+      "TID",
+      63,
+      "River Cave 4",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      63,
+      "River Cave 4",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "cc_river_cave1_4",
+      "ExportName",
+      63,
+      "River Cave 4",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      63,
+      "River Cave 4",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      63,
+      "River Cave 4",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "65000060",
+      "GlobalID",
+      63,
+      "River Cave 4",
+      "TID_RIVER_CAVE"
+    ],
+    [
+      "Quarry 5x5",
+      "Name",
+      64,
+      "Quarry 5x5",
+      "TID_DECO_QUARRY_5"
+    ],
+    [
+      "TID_DECO_QUARRY_5",
+      "TID",
+      64,
+      "Quarry 5x5",
+      "TID_DECO_QUARRY_5"
+    ],
+    [
+      "TID_DECO_QUARRY_5",
+      "InfoTID",
+      64,
+      "Quarry 5x5",
+      "TID_DECO_QUARRY_5"
+    ],
+    [
+      "cc_quarry_5x5",
+      "ExportName",
+      64,
+      "Quarry 5x5",
+      "TID_DECO_QUARRY_5"
+    ],
+    [
+      "cc_deco_base_quarry",
+      "ExportNameBase",
+      64,
+      "Quarry 5x5",
+      "TID_DECO_QUARRY_5"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      64,
+      "Quarry 5x5",
+      "TID_DECO_QUARRY_5"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      64,
+      "Quarry 5x5",
+      "TID_DECO_QUARRY_5"
+    ],
+    [
+      "65000061",
+      "GlobalID",
+      64,
+      "Quarry 5x5",
+      "TID_DECO_QUARRY_5"
+    ],
+    [
+      "mountain 2x2 1",
+      "Name",
+      65,
+      "mountain 2x2 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      65,
+      "mountain 2x2 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      65,
+      "mountain 2x2 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_2x2_01",
+      "ExportName",
+      65,
+      "mountain 2x2 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_2x2_1_base",
+      "ExportNameBase",
+      65,
+      "mountain 2x2 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      65,
+      "mountain 2x2 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      65,
+      "mountain 2x2 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000062",
+      "GlobalID",
+      65,
+      "mountain 2x2 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "mountain 2x2 2",
+      "Name",
+      66,
+      "mountain 2x2 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      66,
+      "mountain 2x2 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      66,
+      "mountain 2x2 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_2x2_02",
+      "ExportName",
+      66,
+      "mountain 2x2 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_2x2_1_base",
+      "ExportNameBase",
+      66,
+      "mountain 2x2 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      66,
+      "mountain 2x2 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      66,
+      "mountain 2x2 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000063",
+      "GlobalID",
+      66,
+      "mountain 2x2 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "mountain 3x3 1",
+      "Name",
+      67,
+      "mountain 3x3 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      67,
+      "mountain 3x3 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      67,
+      "mountain 3x3 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_3x3_01",
+      "ExportName",
+      67,
+      "mountain 3x3 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_3x3_1_base",
+      "ExportNameBase",
+      67,
+      "mountain 3x3 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      67,
+      "mountain 3x3 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      67,
+      "mountain 3x3 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000064",
+      "GlobalID",
+      67,
+      "mountain 3x3 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "mountain 3x3 2",
+      "Name",
+      68,
+      "mountain 3x3 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      68,
+      "mountain 3x3 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      68,
+      "mountain 3x3 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_3x3_02",
+      "ExportName",
+      68,
+      "mountain 3x3 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_3x3_1_base",
+      "ExportNameBase",
+      68,
+      "mountain 3x3 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      68,
+      "mountain 3x3 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      68,
+      "mountain 3x3 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000065",
+      "GlobalID",
+      68,
+      "mountain 3x3 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "mountain 4x4 1",
+      "Name",
+      69,
+      "mountain 4x4 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      69,
+      "mountain 4x4 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      69,
+      "mountain 4x4 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_4x4_01",
+      "ExportName",
+      69,
+      "mountain 4x4 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_4x4_1_base",
+      "ExportNameBase",
+      69,
+      "mountain 4x4 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      69,
+      "mountain 4x4 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      69,
+      "mountain 4x4 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000066",
+      "GlobalID",
+      69,
+      "mountain 4x4 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "mountain 4x4 2",
+      "Name",
+      70,
+      "mountain 4x4 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      70,
+      "mountain 4x4 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      70,
+      "mountain 4x4 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_4x4_02",
+      "ExportName",
+      70,
+      "mountain 4x4 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_4x4_1_base",
+      "ExportNameBase",
+      70,
+      "mountain 4x4 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      70,
+      "mountain 4x4 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      70,
+      "mountain 4x4 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000067",
+      "GlobalID",
+      70,
+      "mountain 4x4 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "mountain 5x5 1",
+      "Name",
+      71,
+      "mountain 5x5 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      71,
+      "mountain 5x5 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      71,
+      "mountain 5x5 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_5x5_01",
+      "ExportName",
+      71,
+      "mountain 5x5 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_5x5_1_base",
+      "ExportNameBase",
+      71,
+      "mountain 5x5 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      71,
+      "mountain 5x5 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      71,
+      "mountain 5x5 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000068",
+      "GlobalID",
+      71,
+      "mountain 5x5 1",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "mountain 5x5 2",
+      "Name",
+      72,
+      "mountain 5x5 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      72,
+      "mountain 5x5 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      72,
+      "mountain 5x5 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_5x5_02",
+      "ExportName",
+      72,
+      "mountain 5x5 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_5x5_1_base",
+      "ExportNameBase",
+      72,
+      "mountain 5x5 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      72,
+      "mountain 5x5 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      72,
+      "mountain 5x5 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000069",
+      "GlobalID",
+      72,
+      "mountain 5x5 2",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Fence",
+      "Name",
+      73,
+      "Fence",
+      "TID_WATER"
+    ],
+    [
+      "TID_WATER",
+      "TID",
+      73,
+      "Fence",
+      "TID_WATER"
+    ],
+    [
+      "TID_RIVER",
+      "InfoTID",
+      73,
+      "Fence",
+      "TID_WATER"
+    ],
+    [
+      "cc_impassable_01",
+      "ExportName",
+      73,
+      "Fence",
+      "TID_WATER"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      73,
+      "Fence",
+      "TID_WATER"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      73,
+      "Fence",
+      "TID_WATER"
+    ],
+    [
+      "65000070",
+      "GlobalID",
+      73,
+      "Fence",
+      "TID_WATER"
+    ],
+    [
+      "Rail 1",
+      "Name",
+      74,
+      "Rail 1",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      74,
+      "Rail 1",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      74,
+      "Rail 1",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_horizon_1x1",
+      "ExportName",
+      74,
+      "Rail 1",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      74,
+      "Rail 1",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      74,
+      "Rail 1",
+      "TID_RAIL"
+    ],
+    [
+      "65000071",
+      "GlobalID",
+      74,
+      "Rail 1",
+      "TID_RAIL"
+    ],
+    [
+      "Rail 2",
+      "Name",
+      75,
+      "Rail 2",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      75,
+      "Rail 2",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      75,
+      "Rail 2",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_vertical_1x1",
+      "ExportName",
+      75,
+      "Rail 2",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      75,
+      "Rail 2",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      75,
+      "Rail 2",
+      "TID_RAIL"
+    ],
+    [
+      "65000072",
+      "GlobalID",
+      75,
+      "Rail 2",
+      "TID_RAIL"
+    ],
+    [
+      "Rail Corner Top",
+      "Name",
+      76,
+      "Rail Corner Top",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      76,
+      "Rail Corner Top",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      76,
+      "Rail Corner Top",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_corner_a_1x1",
+      "ExportName",
+      76,
+      "Rail Corner Top",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      76,
+      "Rail Corner Top",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      76,
+      "Rail Corner Top",
+      "TID_RAIL"
+    ],
+    [
+      "65000073",
+      "GlobalID",
+      76,
+      "Rail Corner Top",
+      "TID_RAIL"
+    ],
+    [
+      "Rail Corner Right",
+      "Name",
+      77,
+      "Rail Corner Right",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      77,
+      "Rail Corner Right",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      77,
+      "Rail Corner Right",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_corner_b_1x1",
+      "ExportName",
+      77,
+      "Rail Corner Right",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      77,
+      "Rail Corner Right",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      77,
+      "Rail Corner Right",
+      "TID_RAIL"
+    ],
+    [
+      "65000074",
+      "GlobalID",
+      77,
+      "Rail Corner Right",
+      "TID_RAIL"
+    ],
+    [
+      "Rail Corner Left",
+      "Name",
+      78,
+      "Rail Corner Left",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      78,
+      "Rail Corner Left",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      78,
+      "Rail Corner Left",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_corner_c_1x1",
+      "ExportName",
+      78,
+      "Rail Corner Left",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      78,
+      "Rail Corner Left",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      78,
+      "Rail Corner Left",
+      "TID_RAIL"
+    ],
+    [
+      "65000075",
+      "GlobalID",
+      78,
+      "Rail Corner Left",
+      "TID_RAIL"
+    ],
+    [
+      "Rail Corner Bottom",
+      "Name",
+      79,
+      "Rail Corner Bottom",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      79,
+      "Rail Corner Bottom",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      79,
+      "Rail Corner Bottom",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_corner_d_1x1",
+      "ExportName",
+      79,
+      "Rail Corner Bottom",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      79,
+      "Rail Corner Bottom",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      79,
+      "Rail Corner Bottom",
+      "TID_RAIL"
+    ],
+    [
+      "65000076",
+      "GlobalID",
+      79,
+      "Rail Corner Bottom",
+      "TID_RAIL"
+    ],
+    [
+      "Mountain 4x4 Gold Mine",
+      "Name",
+      80,
+      "Mountain 4x4 Gold Mine",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "TID",
+      80,
+      "Mountain 4x4 Gold Mine",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "TID_DECO_HILL_3",
+      "InfoTID",
+      80,
+      "Mountain 4x4 Gold Mine",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_bighill_4x4_02_mine",
+      "ExportName",
+      80,
+      "Mountain 4x4 Gold Mine",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "cc_mountain_4x4_1_base",
+      "ExportNameBase",
+      80,
+      "Mountain 4x4 Gold Mine",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      80,
+      "Mountain 4x4 Gold Mine",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      80,
+      "Mountain 4x4 Gold Mine",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "65000077",
+      "GlobalID",
+      80,
+      "Mountain 4x4 Gold Mine",
+      "TID_DECO_HILL_3"
+    ],
+    [
+      "Rail T 2",
+      "Name",
+      81,
+      "Rail T 2",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      81,
+      "Rail T 2",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      81,
+      "Rail T 2",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_T_b_1x1",
+      "ExportName",
+      81,
+      "Rail T 2",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      81,
+      "Rail T 2",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      81,
+      "Rail T 2",
+      "TID_RAIL"
+    ],
+    [
+      "65000078",
+      "GlobalID",
+      81,
+      "Rail T 2",
+      "TID_RAIL"
+    ],
+    [
+      "Rail T 1",
+      "Name",
+      82,
+      "Rail T 1",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      82,
+      "Rail T 1",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      82,
+      "Rail T 1",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_T_a_1x1",
+      "ExportName",
+      82,
+      "Rail T 1",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      82,
+      "Rail T 1",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      82,
+      "Rail T 1",
+      "TID_RAIL"
+    ],
+    [
+      "65000079",
+      "GlobalID",
+      82,
+      "Rail T 1",
+      "TID_RAIL"
+    ],
+    [
+      "Rail T 3",
+      "Name",
+      83,
+      "Rail T 3",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      83,
+      "Rail T 3",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      83,
+      "Rail T 3",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_T_c_1x1",
+      "ExportName",
+      83,
+      "Rail T 3",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      83,
+      "Rail T 3",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      83,
+      "Rail T 3",
+      "TID_RAIL"
+    ],
+    [
+      "65000080",
+      "GlobalID",
+      83,
+      "Rail T 3",
+      "TID_RAIL"
+    ],
+    [
+      "Rail T 4",
+      "Name",
+      84,
+      "Rail T 4",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "TID",
+      84,
+      "Rail T 4",
+      "TID_RAIL"
+    ],
+    [
+      "TID_RAIL",
+      "InfoTID",
+      84,
+      "Rail T 4",
+      "TID_RAIL"
+    ],
+    [
+      "obstacles_goblin_rail_T_d_1x1",
+      "ExportName",
+      84,
+      "Rail T 4",
+      "TID_RAIL"
+    ],
+    [
+      "Elixir",
+      "ClearResource",
+      84,
+      "Rail T 4",
+      "TID_RAIL"
+    ],
+    [
+      "Diamonds",
+      "LootResource",
+      84,
+      "Rail T 4",
+      "TID_RAIL"
+    ],
+    [
+      "65000081",
+      "GlobalID",
+      84,
+      "Rail T 4",
+      "TID_RAIL"
+    ]
+  ]
+}

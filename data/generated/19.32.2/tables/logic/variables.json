@@ -1,0 +1,2135 @@
+{
+  "source_file": "logic/variables.csv",
+  "table": "logic/variables",
+  "source_headers": [
+    "Name",
+    "DefaultValue",
+    "AllowSnapshotUpdate",
+    "TID",
+    "InfoTID",
+    "IconSWF",
+    "IconExportName"
+  ],
+  "headers": [
+    "Name",
+    "DefaultValue",
+    "AllowSnapshotUpdate",
+    "TID",
+    "InfoTID",
+    "IconSWF",
+    "IconExportName"
+  ],
+  "source_types_row": [
+    "String",
+    "int",
+    "boolean",
+    "String",
+    "String",
+    "String",
+    "String"
+  ],
+  "row_count": 210,
+  "rows_excluded_3d": 0,
+  "rows": [
+    {
+      "_row_index": 3,
+      "Name": "StarBonusCounter",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 4,
+      "Name": "StarBonusCooldown",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 5,
+      "Name": "StarBonusTimerEndSubTick",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 6,
+      "Name": "StarBonusTimerEndTimestep",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 7,
+      "Name": "StarBonusTimesCollected",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 8,
+      "Name": "ChallengeStarted",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 9,
+      "Name": "ChallengeLayoutIsWar",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 10,
+      "Name": "FriendListLastOpened",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 11,
+      "Name": "BeenInArrangedWar",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 12,
+      "Name": "UNUSED_WITH_OLD_VALUE",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 13,
+      "Name": "AccountBound",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 14,
+      "Name": "EventUseTroop",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 15,
+      "Name": "VillageToGoTo",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 16,
+      "Name": "LootLimitWinCount",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 17,
+      "Name": "LootLimitTimerEndSubTick",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 18,
+      "Name": "LootLimitTimerEndTimestamp",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 19,
+      "Name": "LootLimitCooldown",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 20,
+      "Name": "Village2BarrackLevel",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 21,
+      "Name": "LootLimitFreeSpeedUp",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 22,
+      "Name": "BooleanFlags",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 23,
+      "Name": "MaxArmyTimerEndSubTick",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 24,
+      "Name": "MaxArmyTimerEndTimeStamp",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 25,
+      "Name": "MaxArmyTimerPausedTicksLeft",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 26,
+      "Name": "AllianceUnitDeploymentMethod",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 27,
+      "Name": "ShowOnlyRelevantTroopRequests",
+      "DefaultValue": "1",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 28,
+      "Name": "HeroPotionTimerEndSubTick",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 29,
+      "Name": "HeroPotionTimerEndTimeStamp",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 30,
+      "Name": "HeroPotionTimerPausedTicksLeft",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 31,
+      "Name": "TaskEventProgress1",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 32,
+      "Name": "TaskEventProgress2",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 33,
+      "Name": "TaskEventProgress3",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 34,
+      "Name": "ClanChatRulesVersion",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 35,
+      "Name": "ClanChatRulesVersionTimestamp",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 36,
+      "Name": "CurrentBattlePassSeason",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 37,
+      "Name": "PassPerkTroopTrainingBoost",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_TRAINING_BOOST",
+      "InfoTID": "TID_BP_PERK_TRAINING_BOOST_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Troop_Training_Time"
+    },
+    {
+      "_row_index": 38,
+      "Name": "TriggerHeroAbilityOnDeath",
+      "DefaultValue": "255",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 39,
+      "Name": "RejectClanInviteCounter",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 40,
+      "Name": "PassPerkBuildingBoost",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_BUILDING_BOOST",
+      "InfoTID": "TID_BP_PERK_BUILDING_BOOST_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Building_Time"
+    },
+    {
+      "_row_index": 41,
+      "Name": "ReengagementProgress",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 42,
+      "Name": "PassPerkSavingsPayout",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_SAVINGS_PAYOUT",
+      "InfoTID": "TID_BP_PERK_SAVINGS_PAYOUT_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Piggy_Bank"
+    },
+    {
+      "_row_index": 43,
+      "Name": "PassPerkGemDonationCost",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_GEM_DONATION_COST",
+      "InfoTID": "TID_BP_PERK_GEM_DONATION_COST_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Troop_Gem_Donation_Cost"
+    },
+    {
+      "_row_index": 44,
+      "Name": "DailyPassTaskProgress1",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 45,
+      "Name": "DailyPassTaskProgress2",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 46,
+      "Name": "DailyPassTaskProgress3",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 47,
+      "Name": "SeasonalPassTaskProgress1",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 48,
+      "Name": "SeasonalPassTaskProgress2",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 49,
+      "Name": "SeasonalPassTaskProgress3",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 50,
+      "Name": "SeasonalPassTaskProgress4",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 51,
+      "Name": "SeasonalPassTaskProgress5",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 52,
+      "Name": "SeasonalPassTaskProgress6",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 53,
+      "Name": "SeasonalPassTaskProgress7",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 54,
+      "Name": "SeasonalPassTaskProgress8",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 55,
+      "Name": "SeasonalPassTaskProgress9",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 56,
+      "Name": "SeasonalPassTaskProgress10",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 57,
+      "Name": "SeasonalPassTaskProgress11",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 58,
+      "Name": "SeasonalPassTaskProgress12",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 59,
+      "Name": "SeasonalPassTaskProgress13",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 60,
+      "Name": "SeasonalPassTaskProgress14",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 61,
+      "Name": "SeasonalPassTaskProgress15",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 62,
+      "Name": "SeasonalPassTaskProgress16",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 63,
+      "Name": "SeasonalPassTaskProgress17",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 64,
+      "Name": "SeasonalPassTaskProgress18",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 65,
+      "Name": "SeasonalPassTaskProgress19",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 66,
+      "Name": "SeasonalPassTaskProgress20",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 67,
+      "Name": "SeasonalPassTaskProgress21",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 68,
+      "Name": "SeasonalPassTaskProgress22",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 69,
+      "Name": "SeasonalPassTaskProgress23",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 70,
+      "Name": "SeasonalPassTaskProgress24",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 71,
+      "Name": "SeasonalPassTaskProgress25",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 72,
+      "Name": "SeasonalPassTaskProgress26",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 73,
+      "Name": "SeasonalPassTaskProgress27",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 74,
+      "Name": "SeasonalPassTaskProgress28",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 75,
+      "Name": "SeasonalPassTaskProgress29",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 76,
+      "Name": "SeasonalPassTaskProgress30",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 77,
+      "Name": "PassPerkResearchBoost",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_RESEARCH_BOOST",
+      "InfoTID": "TID_BP_PERK_RESEARCH_BOOST_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Lab_Research_Time"
+    },
+    {
+      "_row_index": 78,
+      "Name": "SeasonalPassTaskProgress31",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 79,
+      "Name": "SeasonalPassTaskProgress32",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 80,
+      "Name": "SeasonalPassTaskProgress33",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 81,
+      "Name": "SeasonalPassTaskProgress34",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 82,
+      "Name": "SeasonalPassTaskProgress35",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 83,
+      "Name": "SeasonalPassTaskProgress36",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 84,
+      "Name": "SeasonalPassTaskProgress37",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 85,
+      "Name": "SeasonalPassTaskProgress38",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 86,
+      "Name": "SeasonalPassTaskProgress39",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 87,
+      "Name": "SeasonalPassTaskProgress40",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 88,
+      "Name": "SeasonalPassTaskProgress41",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 89,
+      "Name": "SeasonalPassTaskProgress42",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 90,
+      "Name": "SeasonalPassTaskProgress43",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 91,
+      "Name": "SeasonalPassTaskProgress44",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 92,
+      "Name": "SeasonalPassTaskProgress45",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 93,
+      "Name": "SeasonalPassTaskProgress46",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 94,
+      "Name": "SeasonalPassTaskProgress47",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 95,
+      "Name": "SeasonalPassTaskProgress48",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 96,
+      "Name": "SeasonalPassTaskProgress49",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 97,
+      "Name": "SeasonalPassTaskProgress50",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 98,
+      "Name": "DeployStepState",
+      "DefaultValue": "1",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 99,
+      "Name": "MaxLayoutShareRequestsPerHour",
+      "DefaultValue": "20",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 100,
+      "Name": "StarBonusMultiplierTimerEndSubTick",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 101,
+      "Name": "StarBonusMultiplierTimerEndTimestamp",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 102,
+      "Name": "PVPReducedDifficultyAttacksLeft",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 103,
+      "Name": "PVPReducedDifficultyAttacksSource",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 104,
+      "Name": "LastReengaged",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 105,
+      "Name": "SeasonalPassTaskProgress51",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 106,
+      "Name": "SeasonalPassTaskProgress52",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 107,
+      "Name": "SeasonalPassTaskProgress53",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 108,
+      "Name": "SeasonalPassTaskProgress54",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 109,
+      "Name": "SeasonalPassTaskProgress55",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 110,
+      "Name": "SeasonalPassTaskProgress56",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 111,
+      "Name": "SeasonalPassTaskProgress57",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 112,
+      "Name": "SeasonalPassTaskProgress58",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 113,
+      "Name": "SeasonalPassTaskProgress59",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 114,
+      "Name": "SeasonalPassTaskProgress60",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 115,
+      "Name": "CapitalRaidCalendarEventId",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 116,
+      "Name": "CapitalRaidAllianceIdHigh",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 117,
+      "Name": "CapitalRaidAllianceIdLow",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 118,
+      "Name": "ShowLastRaidSeasonResultsScreen",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 119,
+      "Name": "CapitalRaidSeenIdHigh",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 120,
+      "Name": "CapitalRaidSeenIdLow",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 121,
+      "Name": "ChiefsJourneySeenNewTownHall",
+      "DefaultValue": "1",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 122,
+      "Name": "BuilderBaseDefenseRewardCollectedIdHigh",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 123,
+      "Name": "BuilderBaseDefenseRewardCollectedIdLow",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 124,
+      "Name": "ChiefsJourneySeenNewBuilderHall",
+      "DefaultValue": "1",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 125,
+      "Name": "PassPerkSavingsPayoutBB",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_SAVINGS_PAYOUT_BB",
+      "InfoTID": "TID_BP_PERK_SAVINGS_PAYOUT_BB_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Piggy_Bank_BB"
+    },
+    {
+      "_row_index": 126,
+      "Name": "PassPerkAutoForge",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_AUTO_FORGE",
+      "InfoTID": "TID_BP_PERK_AUTO_FORGE_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Forge_Boost"
+    },
+    {
+      "_row_index": 127,
+      "Name": "PassPerkSavingsMultiplier",
+      "DefaultValue": "1",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_SAVINGS_MULTIPLIER",
+      "InfoTID": "TID_BP_PERK_SAVINGS_MULTIPLIER_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Piggy_Bank_multiply"
+    },
+    {
+      "_row_index": 128,
+      "Name": "PassPerkSavingsBBMultiplier",
+      "DefaultValue": "1",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_SAVINGS_MULTIPLIER_BB",
+      "InfoTID": "TID_BP_PERK_SAVINGS_MULTIPLIER_BB_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_Piggy_Bank_BB_multipy"
+    },
+    {
+      "_row_index": 129,
+      "Name": "CurrentProgressTrackEventId",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 130,
+      "Name": "ProgressTrackEventTroopTrainingBoost",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_PTE_PERK_TRAINING_BOOST",
+      "InfoTID": "TID_PTE_PERK_TRAINING_BOOST_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "Perk_Troop_Training_Time"
+    },
+    {
+      "_row_index": 131,
+      "Name": "ProgressTrackEventBuildingBoost",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_PTE_PERK_BUILDING_BOOST",
+      "InfoTID": "TID_PTE_PERK_BUILDING_BOOST_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "Perk_Building_Time"
+    },
+    {
+      "_row_index": 132,
+      "Name": "ProgressTrackEventResearchBoost",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_PTE_PERK_RESEARCH_BOOST",
+      "InfoTID": "TID_PTE_PERK_RESEARCH_BOOST_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "Perk_Lab_Research_Time"
+    },
+    {
+      "_row_index": 133,
+      "Name": "CurrentProgressTrackEventFinished",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 134,
+      "Name": "StreakEventTroopTrainingBoost",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 135,
+      "Name": "StreakEventBuildingBoost",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 136,
+      "Name": "StreakEventResearchBoost",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 137,
+      "Name": "StreakEventLeagueBonus",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 138,
+      "Name": "ActiveStreakEventId",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 139,
+      "Name": "StreakEventBankGold",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 140,
+      "Name": "StreakEventBankElixir",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 141,
+      "Name": "StreakEventBankDarkElixir",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 142,
+      "Name": "StreakEventBankMultiplier",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 143,
+      "Name": "ProgressTrackEventBoostedTroop1",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 144,
+      "Name": "DiscountBubbleSeenTimestamp",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 145,
+      "Name": "GoldPassInfoScreenTeaserSeenTimestamp",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 146,
+      "Name": "SelectedSiegeMachineIndex",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 147,
+      "Name": "StreakTaskRequirement",
+      "DefaultValue": "-1",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 148,
+      "Name": "PendingRewardBoxCommon",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 149,
+      "Name": "PendingRewardBoxRare",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 150,
+      "Name": "PendingRewardBoxEpic",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 151,
+      "Name": "LastSCIDShopCampaignId",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 152,
+      "Name": "LastSCIDUICampaignId",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 153,
+      "Name": "HiddenTreasureRemaining",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 154,
+      "Name": "HiddenTreasureNextRefreshTime",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 155,
+      "Name": "ConsumablesAttackCount",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 156,
+      "Name": "HardModeSelectedFC",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 157,
+      "Name": "AcceptedTosID",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 158,
+      "Name": "UnusedPlaceholder2",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 159,
+      "Name": "UnusedPlaceholder3",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 160,
+      "Name": "UnusedPlaceholder4",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 161,
+      "Name": "DonateWithGems",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 162,
+      "Name": "UnusedPlaceholder6",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 163,
+      "Name": "PassPerkClanCastleRequestCooldown",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_BP_PERK_CLAN_CASTLE_REQUEST_COOLDOWN",
+      "InfoTID": "TID_BP_PERK_CLAN_CASTLE_REQUEST_COOLDOWN_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "PassPerk_CC_Duration"
+    },
+    {
+      "_row_index": 164,
+      "Name": "BattleCooldownPVPTimestampSeconds",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 165,
+      "Name": "BattleCooldownBBTimestampSeconds",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 166,
+      "Name": "BattleCooldownCapitalraidTimestampSeconds",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 167,
+      "Name": "ActiveArmyLoadoutType",
+      "DefaultValue": "1",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 168,
+      "Name": "FriendlyArmyLoadoutType",
+      "DefaultValue": "2",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 169,
+      "Name": "LastSurveyCompleted",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 170,
+      "Name": "ProspectorAppprenticeLevel",
+      "DefaultValue": "-1",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_PROSPECTOR_LEVEL",
+      "InfoTID": "TID_PROSPECTOR_LEVEL_DESC",
+      "IconSWF": "sc/ui.sc",
+      "IconExportName": "icon_select_prospector"
+    },
+    {
+      "_row_index": 171,
+      "Name": "SeasonPassTaskWinBattle",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 172,
+      "Name": "SeasonPassTaskDestroyTH",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 173,
+      "Name": "SeasonPassTaskStarBonus",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 174,
+      "Name": "SeasonPassBankPayoutMultiplier",
+      "DefaultValue": "1",
+      "AllowSnapshotUpdate": "",
+      "TID": "TID_SEASON_PASS_BANK_PAYOUT_MUL",
+      "InfoTID": "TID_SEASON_PASS_BANK_PAYOUT_MUL_DESC",
+      "IconSWF": "ui/sc/goldpass_ui.sc",
+      "IconExportName": "bank_icon_gold"
+    },
+    {
+      "_row_index": 175,
+      "Name": "BattleCooldownRankedLeagueTimestampSeconds",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 176,
+      "Name": "ArcherQueenProjectileVisuals",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 177,
+      "Name": "LootBattleCountSinceReengaged",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "TRUE",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 178,
+      "Name": "TaskEventProgress4",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 179,
+      "Name": "TaskEventProgress5",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 180,
+      "Name": "TaskEventProgress6",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 181,
+      "Name": "TaskEventProgress7",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 182,
+      "Name": "TaskEventProgress8",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 183,
+      "Name": "TaskEventProgress9",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 184,
+      "Name": "TaskEventProgress10",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 185,
+      "Name": "TaskEventProgress11",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 186,
+      "Name": "TaskEventProgress12",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 187,
+      "Name": "TaskEventProgress13",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 188,
+      "Name": "TaskEventProgress14",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 189,
+      "Name": "TaskEventProgress15",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 190,
+      "Name": "TaskEventProgress16",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 191,
+      "Name": "TaskEventProgress17",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 192,
+      "Name": "TaskEventProgress18",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 193,
+      "Name": "TaskEventProgress19",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 194,
+      "Name": "TaskEventProgress20",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 195,
+      "Name": "TaskEventProgress21",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 196,
+      "Name": "TaskEventProgress22",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 197,
+      "Name": "TaskEventProgress23",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 198,
+      "Name": "TaskEventProgress24",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 199,
+      "Name": "TaskEventProgress25",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 200,
+      "Name": "TaskEventProgress26",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 201,
+      "Name": "TaskEventProgress27",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 202,
+      "Name": "TaskEventProgress28",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 203,
+      "Name": "TaskEventProgress29",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 204,
+      "Name": "TaskEventProgress30",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 205,
+      "Name": "BattleOptionsMenuSeenCount",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 206,
+      "Name": "BattleOptionsSeenCountEventId",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 207,
+      "Name": "ConsumablesDefenseCount",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 208,
+      "Name": "ConsumablesClanCastleUnitsDeployed",
+      "DefaultValue": "",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 209,
+      "Name": "ConsumablesWarAttackCount",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 210,
+      "Name": "CraftingRareResourceMissCount",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 211,
+      "Name": "CraftingRareResourcePityEventId",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    },
+    {
+      "_row_index": 212,
+      "Name": "RankedPrestigeEarnedTotal",
+      "DefaultValue": "0",
+      "AllowSnapshotUpdate": "",
+      "TID": "",
+      "InfoTID": "",
+      "IconSWF": "",
+      "IconExportName": ""
+    }
+  ]
+}

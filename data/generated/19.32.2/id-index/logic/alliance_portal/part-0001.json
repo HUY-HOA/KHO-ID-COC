@@ -1,0 +1,84 @@
+{
+  "table": "logic/alliance_portal",
+  "source_file": "logic/alliance_portal.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 10,
+  "entries": [
+    [
+      "Portal",
+      "Name",
+      3,
+      "Portal",
+      "TID_BUILDING_ALLIANCE_MARKER"
+    ],
+    [
+      "TID_BUILDING_ALLIANCE_MARKER",
+      "TID",
+      3,
+      "Portal",
+      "TID_BUILDING_ALLIANCE_MARKER"
+    ],
+    [
+      "alliance_marker_0",
+      "ExportName",
+      3,
+      "Portal",
+      "TID_BUILDING_ALLIANCE_MARKER"
+    ],
+    [
+      "alliance_marker_1",
+      "ExportName",
+      4,
+      "alliance_marker_1",
+      null
+    ],
+    [
+      "alliance_marker_2",
+      "ExportName",
+      5,
+      "alliance_marker_2",
+      null
+    ],
+    [
+      "alliance_marker_3",
+      "ExportName",
+      6,
+      "alliance_marker_3",
+      null
+    ],
+    [
+      "alliance_marker_4",
+      "ExportName",
+      7,
+      "alliance_marker_4",
+      null
+    ],
+    [
+      "alliance_marker_5",
+      "ExportName",
+      8,
+      "alliance_marker_5",
+      null
+    ],
+    [
+      "alliance_marker_6",
+      "ExportName",
+      9,
+      "alliance_marker_6",
+      null
+    ],
+    [
+      "alliance_marker_7",
+      "ExportName",
+      10,
+      "alliance_marker_7",
+      null
+    ]
+  ]
+}

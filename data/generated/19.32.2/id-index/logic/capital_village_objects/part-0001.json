@@ -1,0 +1,56 @@
+{
+  "table": "logic/capital_village_objects",
+  "source_file": "logic/capital_village_objects.csv",
+  "columns": [
+    "value",
+    "field",
+    "row_index",
+    "internal_name",
+    "text_id"
+  ],
+  "entry_count": 6,
+  "entries": [
+    [
+      "BalloonBus",
+      "Name",
+      3,
+      "BalloonBus",
+      "TID_BALLOON_BUS"
+    ],
+    [
+      "TID_BALLOON_BUS",
+      "TID",
+      3,
+      "BalloonBus",
+      "TID_BALLOON_BUS"
+    ],
+    [
+      "TID_BALLOON_BUS",
+      "InfoTID",
+      3,
+      "BalloonBus",
+      "TID_BALLOON_BUS"
+    ],
+    [
+      "balloon_bus1_broken",
+      "ExportName",
+      3,
+      "BalloonBus",
+      "TID_BALLOON_BUS"
+    ],
+    [
+      "Tap Ship",
+      "PickUpEffect",
+      3,
+      "BalloonBus",
+      "TID_BALLOON_BUS"
+    ],
+    [
+      "balloon_bus1",
+      "ExportName",
+      4,
+      "balloon_bus1",
+      null
+    ]
+  ]
+}

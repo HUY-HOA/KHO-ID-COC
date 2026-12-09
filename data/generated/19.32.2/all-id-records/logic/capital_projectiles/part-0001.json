@@ -1,0 +1,899 @@
+{
+  "category": "clan_capital",
+  "table": "logic/capital_projectiles",
+  "source_file": "logic/capital_projectiles.csv",
+  "record_count": 54,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": null,
+      "internal_name": "Rocket Artillery Ammo1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Rocket Artillery Ammo1",
+        "ExportName": "capital_mortar_lvl1_projectile",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": null,
+      "internal_name": "Rocket Artillery Ammo2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Rocket Artillery Ammo2",
+        "ExportName": "capital_mortar_lvl1_projectile",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": null,
+      "internal_name": "Giant Cannon Projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Giant Cannon Projectile",
+        "ExportName": "basic_turret_ammo",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "shadow_trollBoulder",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "trollBoulder_destroyed",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": null,
+      "internal_name": "Cannonball",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Cannonball",
+        "ExportName": "basic_turret_ammo",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": null,
+      "internal_name": "Cannonball2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Cannonball2",
+        "ExportName": "basic_turret_ammo2",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": null,
+      "internal_name": "Cannonball4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Cannonball4",
+        "ExportName": "basic_turret_ammo4",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 9,
+      "primary_id": null,
+      "internal_name": "SuperDragonProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SuperDragonProjectile",
+        "ExportName": "Flamer_projectile_1",
+        "ParticleEmitter": "Flamer_trail7-8",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 10,
+      "primary_id": null,
+      "internal_name": "ArcherArrow",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ArcherArrow",
+        "ExportName": "arrow_ammo_small",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 11,
+      "primary_id": null,
+      "internal_name": "Moving Cannon Cannonball",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Moving Cannon Cannonball",
+        "ExportName": "basic_turret_ammo",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 12,
+      "primary_id": null,
+      "internal_name": "Fireworks1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Fireworks1",
+        "ExportName": "capital_firecracker_ammo_01",
+        "ParticleEmitter": "dragon_rider_projectile_fire_trail",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 13,
+      "primary_id": null,
+      "internal_name": "Fireworks2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Fireworks2",
+        "ExportName": "capital_firecracker_ammo_01",
+        "ParticleEmitter": "dragon_rider_projectile_fire_trail",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 14,
+      "primary_id": null,
+      "internal_name": "Fireworks3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Fireworks3",
+        "ExportName": "capital_firecracker_ammo_03",
+        "ParticleEmitter": "dragon_rider_projectile_fire_trail_02",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 15,
+      "primary_id": null,
+      "internal_name": "Fireworks4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Fireworks4",
+        "ExportName": "capital_firecracker_ammo_04",
+        "ParticleEmitter": "dragon_rider_projectile_fire_trail_03",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 16,
+      "primary_id": null,
+      "internal_name": "Fireworks5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Fireworks5",
+        "ExportName": "capital_firecracker_ammo_05",
+        "ParticleEmitter": "dragon_rider_projectile_fire_trail_03",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 17,
+      "primary_id": null,
+      "internal_name": "Bomb Tower Ammo1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Bomb Tower Ammo1",
+        "ExportName": "bomb_projectile_lvl1",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 18,
+      "primary_id": null,
+      "internal_name": "Bomb Tower Ammo2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Bomb Tower Ammo2",
+        "ExportName": "bomb_projectile_lvl3",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 19,
+      "primary_id": null,
+      "internal_name": "Air Bomb Projectile1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Air Bomb Projectile1",
+        "ExportName": "cc_air_barrel_projectile_1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 20,
+      "primary_id": null,
+      "internal_name": "Air Bomb Projectile2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Air Bomb Projectile2",
+        "ExportName": "cc_air_barrel_projectile_2",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 21,
+      "primary_id": null,
+      "internal_name": "Air Bomb Projectile3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Air Bomb Projectile3",
+        "ExportName": "cc_air_barrel_projectile_3",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 22,
+      "primary_id": null,
+      "internal_name": "FlyingFortressProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "FlyingFortressProjectile",
+        "ExportName": "bomb_projectile_lvl1",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 23,
+      "primary_id": null,
+      "internal_name": "Blast Bow Projectile1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Blast Bow Projectile1",
+        "ExportName": "queen_tower_projectile",
+        "ParticleEmitter": "mortar_trail",
+        "Effect": "Blast Bow Trail 1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 24,
+      "primary_id": null,
+      "internal_name": "Blast Bow Projectile2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Blast Bow Projectile2",
+        "ExportName": "queen_tower_projectile",
+        "ParticleEmitter": "mortar_trail",
+        "Effect": "Blast Bow Trail 1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 25,
+      "primary_id": null,
+      "internal_name": "Blast Bow Projectile3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Blast Bow Projectile3",
+        "ExportName": "queen_tower_projectile2",
+        "ParticleEmitter": "mortar_trail",
+        "Effect": "Blast Bow Trail 1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 26,
+      "primary_id": null,
+      "internal_name": "Blast Bow Projectile4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Blast Bow Projectile4",
+        "ExportName": "queen_tower_projectile2",
+        "ParticleEmitter": "mortar_trail",
+        "Effect": "Blast Bow Trail 1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 27,
+      "primary_id": null,
+      "internal_name": "Blast Bow Projectile5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Blast Bow Projectile5",
+        "ExportName": "queen_tower_projectile2",
+        "ParticleEmitter": "mortar_trail",
+        "Effect": "Blast Bow Trail 1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 28,
+      "primary_id": null,
+      "internal_name": "Capital Hall Ammo1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Capital Hall Ammo1",
+        "ExportName": "doom_ammo_big_asset_lvl1",
+        "Effect": "Artillery Trail",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 29,
+      "primary_id": null,
+      "internal_name": "Capital Hall Ammo2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Capital Hall Ammo2",
+        "ExportName": "doom_ammo_big_asset_lvl1",
+        "Effect": "Artillery Trail",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 30,
+      "primary_id": null,
+      "internal_name": "Capital Hall Ammo3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Capital Hall Ammo3",
+        "ExportName": "doom_ammo_big_asset_lvl2",
+        "Effect": "Artillery Trail",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 31,
+      "primary_id": null,
+      "internal_name": "GolemExplosion",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "GolemExplosion",
+        "ExportName": "trollBoulder_lvl6",
+        "ParticleEmitter": "trollBoulder_dust_emitter_lvl2",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "trollBoulder_destroyed",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 32,
+      "primary_id": null,
+      "internal_name": "RapidRocketProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "RapidRocketProjectile",
+        "ExportName": "rapid_rocket_projectile_01",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 33,
+      "primary_id": null,
+      "internal_name": "MultiCannonball1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MultiCannonball1",
+        "ExportName": "basic_turret_ammo",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 34,
+      "primary_id": null,
+      "internal_name": "MinionProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MinionProjectile",
+        "ExportName": "slimeball_projectile",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 35,
+      "primary_id": null,
+      "internal_name": "Spear_01",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Spear_01",
+        "ExportName": "cc_spear_01",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 36,
+      "primary_id": null,
+      "internal_name": "CapitalMortar Ammo1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalMortar Ammo1",
+        "ExportName": "mortar_ammo1",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 37,
+      "primary_id": null,
+      "internal_name": "CapitalMortar Ammo2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalMortar Ammo2",
+        "ExportName": "mortar_ammo2",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 38,
+      "primary_id": null,
+      "internal_name": "CapitalMortar Ammo3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalMortar Ammo3",
+        "ExportName": "mortar_ammo3",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 39,
+      "primary_id": null,
+      "internal_name": "CapitalMortar Ammo4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "CapitalMortar Ammo4",
+        "ExportName": "mortar_ammo3",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "bolt_projectile_shadow",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 40,
+      "primary_id": null,
+      "internal_name": "LogTrapLog1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LogTrapLog1",
+        "ExportName": "cc_log_01",
+        "ParticleEmitter": "trollBoulder_dust_emitter_lvl1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "shadow_trollBoulder",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "Log Die",
+        "MaxHitBuildings": "4",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 41,
+      "primary_id": null,
+      "internal_name": "LogTrapLog3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LogTrapLog3",
+        "ExportName": "cc_log_03",
+        "ParticleEmitter": "trollBoulder_dust_emitter_lvl1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "shadow_trollBoulder",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "Log Die",
+        "MaxHitBuildings": "4",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 42,
+      "primary_id": null,
+      "internal_name": "LogTrapLog4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LogTrapLog4",
+        "ExportName": "cc_log_04",
+        "ParticleEmitter": "trollBoulder_dust_emitter_lvl1",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "shadow_trollBoulder",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "Log Die",
+        "MaxHitBuildings": "4",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 43,
+      "primary_id": null,
+      "internal_name": "LogTrapLog5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "LogTrapLog5",
+        "ExportName": "cc_log_05",
+        "ParticleEmitter": "Flamer_trail4-6",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "shadow_trollBoulder",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "Log Die",
+        "MaxHitBuildings": "4",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 44,
+      "primary_id": null,
+      "internal_name": "Rocket Artillery Ammo5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Rocket Artillery Ammo5",
+        "ExportName": "capital_mortar_lvl1_projectile",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 45,
+      "primary_id": null,
+      "internal_name": "MiniMinionProjectile1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MiniMinionProjectile1",
+        "ExportName": "minion_spawn_projectile_01",
+        "ParticleEmitter": "minion_spawn_trail_glow_blue",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "minion_spawn_hit",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 46,
+      "primary_id": null,
+      "internal_name": "MiniMinionProjectile2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MiniMinionProjectile2",
+        "ExportName": "minion_spawn_projectile_01",
+        "ParticleEmitter": "minion_spawn_trail_glow_blue",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "minion_spawn_hit",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 47,
+      "primary_id": null,
+      "internal_name": "MiniMinionProjectile3",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MiniMinionProjectile3",
+        "ExportName": "minion_spawn_projectile_01",
+        "ParticleEmitter": "minion_spawn_trail_glow_blue",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "minion_spawn_hit",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 48,
+      "primary_id": null,
+      "internal_name": "MiniMinionProjectile4",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MiniMinionProjectile4",
+        "ExportName": "minion_spawn_projectile_02",
+        "ParticleEmitter": "minion_spawn_trail_glow_purple",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "minion_spawn_hit",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 49,
+      "primary_id": null,
+      "internal_name": "MiniMinionProjectile5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "MiniMinionProjectile5",
+        "ExportName": "minion_spawn_projectile_02",
+        "ParticleEmitter": "minion_spawn_trail_glow_purple",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "DestroyedEffect": "minion_spawn_hit",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 50,
+      "primary_id": null,
+      "internal_name": "ReflectorProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "ReflectorProjectile",
+        "ExportName": "reflector_shield_projectile",
+        "ParticleEmitter": "healer_projectile_trail",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 51,
+      "primary_id": null,
+      "internal_name": "Goblin Barrel",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Goblin Barrel",
+        "ExportName": "goblin_barrel_projectile",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 52,
+      "primary_id": null,
+      "internal_name": "Goblin Barrel2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Goblin Barrel2",
+        "ExportName": "goblin_barrel_projectile2",
+        "ParticleEmitter": "mortar_trail",
+        "RotateEffect": "FALSE",
+        "ShadowExportName": "simple_shadow_small",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 53,
+      "primary_id": null,
+      "internal_name": "Goblin Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Goblin Spear",
+        "ExportName": "cc_spear_01",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 54,
+      "primary_id": null,
+      "internal_name": "Spear Goblin Spear",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Spear Goblin Spear",
+        "ExportName": "cc_spear_goblin_spear",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 55,
+      "primary_id": null,
+      "internal_name": "sparky_lightning_projectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "sparky_lightning_projectile",
+        "ExportName": "sparky_attack_projectile",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    },
+    {
+      "row_index": 56,
+      "primary_id": null,
+      "internal_name": "SpearTrapProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "SpearTrapProjectile",
+        "ExportName": "Projectile_Spear",
+        "ParticleEmitter": "speartrap_projectile_trail",
+        "RotateEffect": "FALSE",
+        "RandomHitPositionOnCharacters": "FALSE",
+        "SmallRandomHitPositionOnBuildings": "FALSE",
+        "MaxHitBuildings": "0",
+        "ReturningProjectile": "FALSE"
+      }
+    }
+  ]
+}

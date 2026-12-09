@@ -1,0 +1,145 @@
+{
+  "source_file": "logic/seasonal_defense_archetypes.csv",
+  "table": "logic/seasonal_defense_archetypes",
+  "source_headers": [
+    "Name",
+    "SpecialAbility",
+    "Modules",
+    "TotalModuleLevelThresholds"
+  ],
+  "headers": [
+    "Name",
+    "SpecialAbility",
+    "Modules",
+    "TotalModuleLevelThresholds"
+  ],
+  "source_types_row": [
+    "String",
+    "String",
+    "String",
+    "String"
+  ],
+  "row_count": 17,
+  "rows_excluded_3d": 0,
+  "rows": [
+    {
+      "_row_index": 3,
+      "Name": "HookTower",
+      "SpecialAbility": "SeasonalDefenseHookTower",
+      "Modules": "HookTowerHPModule;HookTowerAttackModule;HookTowerEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 4,
+      "Name": "SunBeam",
+      "SpecialAbility": "SeasonalDefenseSunBeam",
+      "Modules": "SunBeamHPModule;SunBeamAttackModule;SunBeamEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 5,
+      "Name": "LogLobber",
+      "SpecialAbility": "SeasonalDefenseLogLobber",
+      "Modules": "LogLobberHPModule;LogLobberAttackModule;LogLobberEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 6,
+      "Name": "FlameSpinner",
+      "SpecialAbility": "SeasonalDefenseFlameSpinner",
+      "Modules": "FlameSpinnerHPModule;FlameSpinnerAttackModule;FlameSpinnerEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 7,
+      "Name": "CrusherMortar",
+      "SpecialAbility": "SeasonalDefenseCrusherMortar",
+      "Modules": "CrusherMortarHPModule;CrusherMortarAttackModule;CrusherMortarEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 8,
+      "Name": "LazyLaser",
+      "SpecialAbility": "SeasonalDefenseLazyLaser",
+      "Modules": "LazyLaserHPModule;LazyLaserAttackModule;LazyLaserEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 9,
+      "Name": "SlowdownTower",
+      "SpecialAbility": "SeasonalDefenseSlowdownTower",
+      "Modules": "SlowdownTowerHPModule;SlowdownTowerAttackModule;SlowdownTowerEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 10,
+      "Name": "HeroBooster",
+      "SpecialAbility": "SeasonalDefenseHeroBooster",
+      "Modules": "HeroBoosterHPModule;HeroBoosterAttackModule;HeroBoosterEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 11,
+      "Name": "SDRoaster",
+      "SpecialAbility": "SeasonalDefenseRoaster",
+      "Modules": "RoasterHPModule;RoasterAttackModule;RoasterEffectModule",
+      "TotalModuleLevelThresholds": "3;6;9;12;15;18;21;24;27"
+    },
+    {
+      "_row_index": 12,
+      "Name": "SDAirBombs",
+      "SpecialAbility": "SeasonalDefenseAirBombs",
+      "Modules": "AirBombsHPModule;AirBombsAttackModule;AirBombsEffectModule",
+      "TotalModuleLevelThresholds": "3;6;9;12;15;18;21;24;27"
+    },
+    {
+      "_row_index": 13,
+      "Name": "SDLavaLauncher",
+      "SpecialAbility": "SeasonalDefenseLavaLauncher",
+      "Modules": "LavaLauncherHPModule;LavaLauncherAttackModule;LavaLauncherEffectModule",
+      "TotalModuleLevelThresholds": "3;6;9;12;15;18;21;24;27"
+    },
+    {
+      "_row_index": 14,
+      "Name": "Inferno Candle",
+      "SpecialAbility": "SeasonalDefenseInfernoCandle",
+      "Modules": "InfernoCandleHPModule;InfernoCandleAttackModule;InfernoCandleEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 15,
+      "Name": "Headhunter Tower",
+      "SpecialAbility": "SeasonalDefenseHeadhunterTower",
+      "Modules": "HeadhunterTowerHPModule;HeadhunterTowerAttackModule;HeadhunterTowerEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 16,
+      "Name": "Cake Thrower",
+      "SpecialAbility": "SeasonalDefenseCakeThrower",
+      "Modules": "CakeThrowerHPModule;CakeThrowerAttackModule;CakeThrowerEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 17,
+      "Name": "Rocket Artillery Tower",
+      "SpecialAbility": "SeasonalDefenseRocketArtilleryTower",
+      "Modules": "RocketArtilleryTowerHPModule;RocketArtilleryTowerAttackModule;RocketArtilleryTowerEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 18,
+      "Name": "Minion Hive Launcher",
+      "SpecialAbility": "SeasonalDefenseMinionHiveLauncher",
+      "Modules": "MinionHiveLauncherHPModule;MinionHiveLauncherAttackModule;MinionHiveLauncherEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    },
+    {
+      "_row_index": 19,
+      "Name": "Goblin Thrower Tower",
+      "SpecialAbility": "SeasonalDefenseGoblinThrowerTower",
+      "Modules": "GoblinThrowerTowerHPModule;GoblinThrowerTowerAttackModule;GoblinThrowerTowerEffectModule",
+      "TotalModuleLevelThresholds": "9;18;27"
+    }
+  ]
+}
