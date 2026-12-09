@@ -17,6 +17,7 @@ on:
       - "scripts/extract-support-assets.py"
       - "scripts/extract-apk-resource-assets.py"
       - "scripts/decode-multitable-scindex.py"
+      - "scripts/build-assetdata-link-map.py"
       - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
 
@@ -251,6 +252,11 @@ jobs:
           python3 scripts/extract-support-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/extract-apk-resource-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/build-asset-map.py "$version_root"
+          if [ -f "$version_root/scindex-catalog/data__assetdata.multitable/manifest.json" ] \
+             && [ -f "$version_root/assets-scdb/tables-manifest.json" ] \
+             && [ -f "$version_root/asset-map/asset-key-index.json" ]; then
+            python3 scripts/build-assetdata-link-map.py "$version_root"
+          fi
           python3 scripts/validate-catalog.py "$version_root" --hash
           # Rebase conflicts are common when a long APK extraction overlaps README/docs commits
           # or another data publication. Keep the build output in .work, refresh main first,
