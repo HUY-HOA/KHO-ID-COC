@@ -79,7 +79,20 @@ jobs:
             if [ -d .work/scindex-input/scindex ] && find .work/scindex-input/scindex -type f -name '*.scindex' -print -quit | grep -q .; then
               git clone --filter=blob:none --no-checkout https://github.com/Enjoyop2/SC_INDEX_TOOL.git .work/scindex-tool
               git -C .work/scindex-tool checkout --detach 90718b8d8461d9617fc1e37dd0b6232bb9631f61
+              # One APK SCINDEX has inconsistent row-count metadata (header 31,679; payload 781).
+              # Permit reading the physical payload count, but keep the parser's trailing-byte check.
+              python3 - <<'PY'
+          from pathlib import Path
+          path = Path(".work/scindex-tool/scindex_tool/container.py")
+          source = path.read_text(encoding="utf-8")
+          old = '\t\tif cnt != n1:\n\t\t\traise SystemExit("row count (%d) does not match header (%d)" % (cnt, n1))'
+          new = '\t\tif cnt != n1:\n\t\t\tprint("warning: physical row count %d differs from header value %d; using payload count" % (cnt, n1))'
+          if source.count(old) != 1:
+              raise SystemExit("Pinned SCINDEX parser row-count guard did not match exactly once.")
+          path.write_text(source.replace(old, new), encoding="utf-8")
+          PY
               mkdir -p .work/scindex-input/csv .work/scindex-each
+              : > .work/scindex-decode.log
               decoded_count=0
               failed_count=0
               for index_file in .work/scindex-input/scindex/*.scindex; do
@@ -101,6 +114,7 @@ jobs:
                 python3 .work/scindex-tool/main.py decode "$one" --json --no-verify > "$one/decode.log" 2>&1
                 decode_status=$?
                 set -e
+                cat "$one/decode.log" >> .work/scindex-decode.log
                 output_count=0
                 if [ -d "$one/csv" ]; then
                   for decoded_file in "$one"/csv/*.json; do
