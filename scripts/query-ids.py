@@ -361,6 +361,9 @@ def main(argv: list[str] | None = None) -> int:
     translations = lookup_localizations(
         root, manifest, tids, args.language, args.all_languages
     )
+    preferred_tid = args.tid if args.tid is not None else args.info_tid
+    if preferred_tid is not None:
+        translations.sort(key=lambda item: 0 if item.get("tid") == preferred_tid else 1)
     query_type = (
         "global_id" if args.global_id is not None else
         "tid" if args.tid is not None else
