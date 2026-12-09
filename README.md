@@ -85,6 +85,15 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 
 Hiện kho cung cấp **catalog JSON tĩnh và file thô qua GitHub**; chưa triển khai REST API hoặc Cloudflare R2 public delivery. Hướng tích hợp riêng tư và phương án mở rộng được ghi trong INTEGRATION.md.
 
+Tra cứu trực tiếp trên bản catalog đã tải về:
+
+- `python3 scripts/query-assets.py --global-id 123456`
+- `python3 scripts/query-assets.py --short-id 123`
+- `python3 scripts/query-assets.py --uuid <asset-uuid>`
+- `python3 scripts/query-assets.py --path sc/example.sctx`
+
+Lệnh tự đọc data/latest.json; có thể chỉ định `--version-root data/generated/19.32.2` để truy vấn một phiên bản cũ.
+
 ## Chạy quy trình và kiểm tra
 
 Workflow APK chính tự động chạy khi các script liên quan thay đổi hoặc khi được kích hoạt thủ công trong GitHub Actions. Quy trình gồm:
