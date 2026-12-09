@@ -121,7 +121,7 @@ if asset_map:
     for section in asset_map.get("chunks", {}).values():
         for chunk in section if isinstance(section, list) else []:
             rel = chunk.get("path")
-            if rel and not safe_file(rel).is_file():
+            if rel and not safe_file(rel, ROOT / "asset-map").is_file():
                 errors.append("Asset-map chunk missing: " + rel)
     stored_records = 0
     for chunk_info in asset_map.get("chunks", {}).get("assets", []):
