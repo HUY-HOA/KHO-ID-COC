@@ -40,4 +40,4 @@ GitHub Actions tự tải gói nguồn, giải mã bảng CSV, lọc trường 3
 
 ## Trạng thái phiên bản đã nhập
 
-Phiên bản `19.32.2`: 141/141 CSV đã giải mã thành công; 287.404 dòng dữ liệu nguồn được xử lý. 18 binary index đã được giải nén và đang được diễn giải/đối chiếu ở bước SCINDEX. Chưa xác nhận đủ 100% toàn bộ ID/asset mapping cho đến khi báo cáo coverage xác nhận tất cả index và quan hệ 2D.
+Phiên bản `19.32.2`: 141/141 CSV đã giải mã thành công; 287.404 dòng được giữ lại sau khi loại riêng các trường tham chiếu 3D; 17/17 SCINDEX đã giải mã thành công với 11.749 bản ghi GlobalID. Tệp `assets.scdb` vẫn chưa được diễn giải. Báo cáo `coverage.json` và `global-id-index/manifest.json` ghi số GlobalID duy nhất, số tham chiếu, và mọi phần còn chưa xử lý. Chưa tuyên bố đủ 100% cho đến khi `assets.scdb` và quan hệ asset 2D còn lại được kiểm tra.
