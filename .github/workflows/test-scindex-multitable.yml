@@ -1,0 +1,43 @@
+name: Test multi-table SCINDEX decoder
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/decode-multitable-scindex.py"
+      - "tests/test-decode-multitable-scindex.py"
+      - ".github/workflows/test-scindex-multitable.yml"
+      - "data/generated/19.32.2/binary-indexes/data__assetdata.scindex.bin"
+  pull_request:
+    paths:
+      - "scripts/decode-multitable-scindex.py"
+      - "tests/test-decode-multitable-scindex.py"
+      - ".github/workflows/test-scindex-multitable.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-multitable-decoder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile decoder
+        run: python3 -m py_compile scripts/decode-multitable-scindex.py
+
+      - name: Run synthetic parser tests
+        run: python3 tests/test-decode-multitable-scindex.py -v
+
+      - name: Decode the preserved APK assetdata binary
+        run: |
+          python3 scripts/decode-multitable-scindex.py \
+            data/generated/19.32.2/binary-indexes/data__assetdata.scindex.bin \
+            data/generated/19.32.2
