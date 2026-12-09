@@ -1,0 +1,139 @@
+# YÊU CẦU GỐC VÀ QUY TẮC TIẾP TỤC — COC ID ARCHIVE
+
+**Đây là tài liệu chuẩn của chủ dự án.** Mỗi lần mở cuộc trò chuyện mới để tiếp tục kho ID, phải đọc tài liệu này và kiểm tra catalog đang hoạt động trước khi đề xuất hoặc sửa code. Không được chỉ dựa vào một đoạn chat gần nhất hoặc một ghi chú cũ.
+
+## 1. Mục tiêu chính
+
+Xây dựng một kho dữ liệu Clash of Clans độc lập, có thể dùng như thư viện tài nguyên cộng đồng và làm nguồn dữ liệu cho COC-LIO hoặc ứng dụng khác. Kho phải có:
+
+- Bộ ID lấy từ APK game do chủ dự án cung cấp, được phân loại theo đúng namespace.
+- Các bảng logic và metadata nguồn được giữ nguyên đủ để tra cứu, đối chiếu và mở rộng.
+- Tài nguyên 2D **và 3D**, được lưu thành tệp thực khi có thể, có checksum và ánh xạ chính xác tới ID/tham chiếu.
+- Chỉ mục và công cụ tra cứu nhanh; manifest, phiên bản, báo cáo coverage, kiểm tra toàn vẹn và hướng dẫn tích hợp.
+- Hợp đồng dữ liệu ổn định để app tải đúng phần cần dùng, không phải tải toàn bộ kho.
+
+Phát triển và kiểm chứng kho dữ liệu trước. Sau đó mới tích hợp vào COC-LIO. Không coi việc có script hoặc commit là hoàn thành; phải kiểm tra dữ liệu được tạo, file thực tồn tại, mapping hợp lệ và workflow chạy thành công.
+
+## 2. Quyết định cuối cùng về 2D và 3D
+
+**Phạm vi đích của kho là 2D + 3D. Không được loại 3D vĩnh viễn.**
+
+Trong các trao đổi trước, chủ dự án từng tạm gác 3D vì các file SC3D/mô hình quá lớn, rồi sau đó tiếp tục yêu cầu bổ sung mô hình 3D và những thành phần cần thiết để sử dụng/xem trong COC-LIO. Yêu cầu sau cùng này thay thế quyết định tạm thời chỉ dùng 2D.
+
+Quy tắc thực hiện:
+
+1. Giữ tài nguyên 2D: PNG và ảnh raster khác, SCTX/texture, SI, SC container, export trong SC, icon, sprite, UI/layout JSON và các phụ thuộc cần thiết.
+2. Bổ sung tài nguyên 3D: GLB/glTF hoặc định dạng mô hình tìm thấy trong APK, SC3D, texture SCTX, PNG đi kèm, material, animation, rig/skeleton và các dependency được nguồn game tham chiếu.
+3. Không xem một file GLB đơn lẻ là đủ nếu mô hình còn cần texture, material, rig hoặc animation bên ngoài. Manifest phải ghi các dependency có bằng chứng từ nguồn.
+4. Nếu file quá lớn để tải lên GitHub thông thường, không được âm thầm bỏ nó. Phải đánh giá Git LFS hoặc object storage như Cloudflare R2, chia gói hợp lý, hoặc lưu metadata/checksum và trạng thái chưa đồng bộ rõ ràng.
+5. Nếu chưa giải mã/render được định dạng độc quyền, giữ file nguồn hợp lệ khi được phép, ghi rõ `preserved_unparsed`, định dạng, checksum và decoder/renderer còn thiếu. Không giả vờ file đó đã xem được.
+6. Tài nguyên 2D/3D phải được ánh xạ tới đúng ID, đường dẫn, ShortID/UUID, container và export name khi có. Không ghép theo tên gần giống hoặc đoán.
+
+Việc từng tạm thời ưu tiên 2D chỉ là quyết định theo giai đoạn vì giới hạn dung lượng; không phải yêu cầu cuối cùng để loại SC3D/GLB khỏi kho.
+
+## 3. Nguồn dữ liệu và chính sách ID
+
+1. Nguồn chính duy nhất của catalog là APK Clash of Clans do chủ dự án cung cấp và dữ liệu trực tiếp giải nén/giải mã từ APK đó.
+2. **Không nhập hoặc trộn ID cộng đồng** từ Wiki, Fandom, kho GitHub của cộng đồng, private server, server giả lập hoặc dump của bên thứ ba vào catalog chính.
+3. Không thay ID APK bằng ID cộng đồng. Không dùng ví dụ từ decoder hoặc dữ liệu mẫu bên ngoài làm dữ liệu game.
+4. Công cụ/thư viện ngoài chỉ là decoder/parser. Phải ghim phiên bản hoặc commit, ghi license và giữ provenance nguồn APK.
+5. Mỗi bản ghi cần giữ tối đa thông tin truy vết có sẵn: APK build, game fingerprint, source path/file, source table, row/index, field, raw value và checksum.
+
+Phải giữ riêng các namespace, không đánh tráo:
+
+- **GlobalID:** định danh entity trong logic game.
+- **TID/Text ID:** khóa văn bản/localization.
+- **ShortID:** khóa số trong asset registry.
+- **UUID:** UUID của asset registry.
+- **Internal name / Name:** tên nội bộ entity hoặc bản ghi.
+- **ExportName:** tên export bên trong SC/container.
+- **Asset path / filename / resource key:** đường dẫn hoặc khóa tài nguyên, không tự gọi là GlobalID.
+- Các trường ID khác được phát hiện trong bảng nguồn phải được lập chỉ mục theo tên trường và nguồn gốc, không gộp tất cả thành một loại ID.
+
+## 4. Phạm vi dữ liệu ID cần thu thập
+
+Không chỉ lấy GlobalID. Phải lập inventory và chỉ mục các dữ liệu có trong APK, bao gồm:
+
+- Mọi CSV/bảng logic có thể giải mã; giữ header, kiểu dữ liệu, toàn bộ hàng và trường gốc.
+- GlobalID và các trường định danh entity; tên nội bộ, TID, InfoTID, các text key và quan hệ localization.
+- Asset registry: path, assetFilename, assetType, ShortID, UUID, parent, format, bundle flag và các trường khác.
+- SCINDEX: catalog, schema/column, entries, row metadata, index và trạng thái từng file; không bỏ qua index chỉ vì parser hiện tại chưa xử lý được.
+- Tham chiếu hình ảnh, icon, sprite, SC/SCTX, export, texture, animation, effect, projectile, skin, scenery, obstacle, building, troop, spell, hero, equipment, decoration, Clan Capital và các bảng/nhóm khác tồn tại trong APK.
+- JSON/XML, Flutter/Android resources, localization, font, shader, fingerprint và những tệp hỗ trợ thực sự cần cho việc hiểu dữ liệu, giải mã, render hoặc tích hợp.
+- Audio/video chỉ lưu trong namespace riêng khi cần cho phạm vi tài nguyên và có trong nguồn; không phân loại nhầm chúng thành ảnh hoặc mô hình.
+- Các tệp không cần cho kho (bí mật, token, cấu hình xác thực/dịch vụ riêng, telemetry/marketing không liên quan, thư viện nền tảng không cần thiết) phải được loại khỏi dữ liệu công khai và ghi rõ lý do loại.
+
+Không tự kết luận một bảng không có ID chỉ vì nó không có cột tên `GlobalID`. Cần giữ raw rows và index các trường định danh theo schema/kiểu dữ liệu thực tế.
+
+## 5. Ánh xạ ID ↔ tài nguyên
+
+Ánh xạ phải hai chiều và có thể truy vết:
+
+- GlobalID → entity/table/row → TID/name → tham chiếu 2D/3D → asset key → file thực hoặc container/export.
+- ShortID → asset record → UUID/path/filename → file thực.
+- UUID → asset record và dependency liên quan.
+- TID → localization key → văn bản theo ngôn ngữ và entity tham chiếu khi có.
+- Path/filename → asset record, loại tài nguyên, ID liên quan và trạng thái lưu trữ.
+- SC container → đúng ExportName; giữ cặp container reference + export name. Không coi export bên trong container là file riêng nếu chưa trích xuất hợp lệ.
+
+Mỗi tham chiếu phải có trạng thái rõ: `matched`, `unresolved`, `not_in_apk`, `metadata_only`, `stored_in_repository`, `decoded`, `preserved_unparsed` hoặc `failed` tùy ngữ cảnh. Không dùng một cờ boolean để đánh đồng các trạng thái này.
+
+Chỉ đánh dấu file đã lưu khi bytes thực tồn tại tại storage path và vượt qua kiểm tra kích thước/SHA-256. Không dùng fuzzy matching, substring matching hoặc phỏng đoán để lấp unresolved.
+
+## 6. Tổ chức repository và tích hợp
+
+- Dữ liệu phải phân vùng theo game-data fingerprint; giữ lịch sử phiên bản, không ghi đè bản cũ.
+- `data/latest.json` là con trỏ phiên bản đang hoạt động; app không hard-code fingerprint.
+- Tách raw source, decoded tables, ID indexes, asset registry, 2D assets, 3D assets, attachments, media, support resources, asset map và coverage report.
+- Có thể để repository public ban đầu theo mô hình thư viện cộng đồng, sau đó chuyển private để sử dụng cá nhân mà không phải thiết kế lại catalog.
+- Nếu chuyển private, không nhúng GitHub PAT/token bí mật vào APK. Dùng backend có xác thực, Cloudflare R2 + Worker với quyền truy cập phù hợp, hoặc cơ chế sync/import an toàn.
+- GitHub hiện là kho mã/metadata/file tĩnh; không được mô tả REST API hoặc R2 là đã triển khai nếu chưa có endpoint/bucket hoạt động.
+- COC-LIO và Bot COC-LIO là hai chương trình độc lập. Kho ID là nguồn dữ liệu dùng chung tùy tích hợp; không nhập chung source code, secret, token hoặc quy trình chạy của hai ứng dụng.
+
+## 7. Kiểm tra chất lượng bắt buộc
+
+Trước khi báo hoàn thành một đợt cập nhật:
+
+1. So sánh số file nguồn với số file trích xuất và giải thích mọi chênh lệch.
+2. Kiểm tra JSON/schema/chunk manifest, số lượng ID duy nhất và trùng lặp theo namespace.
+3. Xác minh các ID có nguồn bảng/dòng/trường; bảo đảm không gán nhầm TID/ShortID/UUID thành GlobalID.
+4. Xác minh mọi asset map trỏ đúng file hoặc đúng container/export; giữ unresolved để xử lý.
+5. Kiểm tra storage path, kích thước, SHA-256 và các dependency 2D/3D.
+6. Kiểm tra file lớn, cache, tải từng phần và khả năng dùng trên Android.
+7. Chạy validator và GitHub Actions; ghi trạng thái thành công/thất bại, không suy diễn từ việc code đã commit.
+
+Không tuyên bố “đủ 100% toàn bộ game” khi còn index chưa giải mã, tham chiếu unresolved, dữ liệu server-delivered hoặc resource không nằm trong APK.
+
+## 8. Tình trạng nền đã xác minh trong repository
+
+Snapshot sau đây là số liệu của catalog đang có trong repository khi tài liệu này được lập; khi cập nhật APK phải đọc lại manifest thay vì coi đây là số liệu vĩnh viễn:
+
+- APK nguồn: build **19.32.4**; embedded game-data fingerprint **19.32.2**.
+- CSV: **144/144** bảng đã decode.
+- SCINDEX: **20/21** index đã decode; `data/assetdata.scindex` còn lỗi, cần điều tra và xử lý, không được bỏ quên.
+- ID index hiện có **365.422** identifier-like entries; GlobalID index hợp nhất **14.014 GlobalID duy nhất** và **17.080 source references** từ CSV/SCINDEX.
+- assets.scdb: **6.515** metadata rows; **357 ShortID** duy nhất; **6.515 UUID**; manifest ghi nhận **4.962** rows có dấu hiệu asset 3D.
+- Asset map hiện có **10.295** asset records; **4.992** records được nối tới file lưu trong repository; **14.170** tham chiếu tài nguyên, **14.036 matched**, **134 unresolved**.
+- File trực tiếp: **317** file 2D/UI và **631** file trong nhóm 3D (gồm GLB/SCTX/PNG companion theo inventory).
+- Base attachments: **1.122** payload visual đã trích (341 SC và 781 SCTX); chúng phải tiếp tục được phân loại theo đường dẫn nguồn, không mặc định tất cả đều là 2D.
+- Những con số trên là snapshot kiểm kê/catalog, không phải cam kết coverage toàn bộ game. Một số bảng/index và mapping vẫn cần xử lý.
+
+## 9. Thứ tự công việc tiếp theo
+
+Ưu tiên theo thứ tự, không nhảy sang build APK ứng dụng khi kho chưa đạt yêu cầu:
+
+1. Đọc toàn bộ tài liệu này và kiểm tra HEAD, `data/latest.json`, coverage, source manifest, ID-index, GlobalID-index, SCINDEX và asset-map hiện hành.
+2. Rà soát chất lượng bộ ID: namespace, các trường chưa được index, TID/localization, tên nội bộ, ID từ SCINDEX và các bảng thiếu; xây chỉ mục truy vấn trực tiếp cho từng loại.
+3. Điều tra `data/assetdata.scindex` và những ID chưa được đưa vào catalog. Không tự tạo giá trị thay thế.
+4. Rà soát mapping asset 2D: PNG/SI, SC/SCTX, attachment, export/container và icon/entity.
+5. Hoàn thiện lưu trữ + ánh xạ tài nguyên 3D và dependencies; nếu quá lớn thì thiết kế delivery/storage phù hợp, không xóa khỏi scope.
+6. Bổ sung query API/CLI, chunk loading, cache, version resolution và ví dụ tích hợp Android.
+7. Viết báo cáo coverage, danh sách unresolved và các giới hạn thực tế; chỉ sau đó mới tích hợp kho vào COC-LIO.
+
+## 10. Quy trình bắt buộc khi mở chat mới
+
+- Trước khi sửa: đọc `PROJECT-REQUIREMENTS.md`, README, `docs/SOURCE-POLICY.md`, `docs/ID-SCHEMA.md`, `docs/ASSET-ARCHIVE.md`, `docs/INTEGRATION.md` và các manifest hiện hành có liên quan.
+- Dùng repository và lịch sử chat liên quan để tiếp tục từ trạng thái thật; không hỏi lại các quyết định đã được ghi ở đây.
+- Nêu chính xác việc đang làm, file đã sửa, kiểm tra đã chạy, commit/workflow status và phần còn thiếu.
+- Không nói đã ghi GitHub, đã build hoặc đã kiểm thử nếu thao tác tương ứng chưa thành công.
+- Khi có thay đổi scope mới của chủ dự án, cập nhật tài liệu này và các tài liệu liên quan trước khi triển khai để tránh mâu thuẫn giữa các chat.

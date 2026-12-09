@@ -2,6 +2,8 @@
 
 Kho dữ liệu độc lập dành cho việc tra cứu ID và tích hợp tài nguyên Clash of Clans vào COC-LIO hoặc ứng dụng khác. Kho được thiết kế theo kiểu thư viện cộng đồng: dữ liệu có phiên bản, tài nguyên được lưu thành tệp thật, có manifest, ánh xạ ID, công cụ kiểm tra và hướng dẫn sử dụng.
 
+> **Bắt buộc đọc trước khi tiếp tục dự án:** [PROJECT-REQUIREMENTS.md](PROJECT-REQUIREMENTS.md). Tài liệu này lưu các yêu cầu đã được chốt qua nhiều cuộc trò chuyện, bao gồm nguồn ID chỉ từ APK chủ dự án cung cấp, không trộn ID cộng đồng, và phạm vi đích gồm cả tài nguyên 2D + 3D cùng các dependency cần thiết. Một quyết định tạm gác 3D do dung lượng không có nghĩa là loại 3D khỏi phạm vi cuối cùng.
+
 **Nguồn catalog chính:** APK Clash of Clans do chủ dự án cung cấp. Không trộn ID từ Wiki, Fandom, kho cộng đồng hoặc private server vào catalog APK chính.
 
 > Đây là dự án độc lập, không phải sản phẩm, dịch vụ hoặc kho lưu trữ được Supercell chứng thực. Ảnh, mô hình, âm thanh và dữ liệu game có thể thuộc quyền sở hữu trí tuệ của Supercell. Việc kho đang để công khai không tự cấp quyền phân phối hoặc tái sử dụng các tài nguyên đó; chỉ công khai các tệp mà chủ kho có quyền chia sẻ.
@@ -10,10 +12,12 @@ Kho dữ liệu độc lập dành cho việc tra cứu ID và tích hợp tài 
 
 - **ID và dữ liệu logic:** GlobalID, TID, tên nội bộ, thuộc tính, bảng logic, tham chiếu hình ảnh, phép, quân, công trình, anh hùng, trang bị, skin, chướng ngại vật, vật trang trí, Clan Capital, projectile, effect và các bảng khác có trong APK.
 - **Tài nguyên 2D:** PNG, SCTX, SC, SI, JSON giao diện, ảnh và container/texture được đóng gói trong base-attachments.
-- **Tài nguyên 3D:** GLB, texture SCTX, PNG đồng hành, bảng 3D và các tham chiếu 3D.
+- **Tài nguyên 3D:** GLB, texture SCTX, PNG đồng hành, bảng 3D và các tham chiếu 3D; giữ cả các dependency cần thiết để mở/xem mô hình, không chỉ lưu file mô hình đơn lẻ.
 - **Âm thanh/video:** OGG, MP3 và các file video có trong APK hoặc base-attachments.
 - **Định danh asset:** ShortID, UUID, assetType, path, assetFilename, ExportName và các khóa tham chiếu. Những namespace này được lưu riêng, không đánh tráo với GlobalID.
 - **Ánh xạ:** liên kết entity GlobalID tới asset key, file thực, container và export name; giữ nguồn bảng/dòng để truy vết.
+
+## Nguồn và phiên bản đang xử lý
 
 ## Nguồn và phiên bản đang xử lý
 

@@ -15,11 +15,13 @@ The source APK hash, build, data fingerprint and extraction timestamp must be re
 
 Wiki, Fandom, community repositories, private servers and third-party ID dumps are not imported into the primary APK-derived catalog. They must never silently overwrite APK-derived values. A future comparison dataset, if needed, must be kept in a separate namespace with explicit provenance and must not be used as authoritative APK data.
 
-## Retain both 2D and 3D
+## 2D and 3D scope — final project requirement
 
-The archive is 2D + 3D. The main APK workflow sets COC_INCLUDE_3D=1; dedicated 3D tables, 3D-specific asset references, model payloads and related textures must remain in the versioned catalog. Do not run the primary workflow with the 3D filter disabled.
+The archive's final scope includes **both 2D and 3D assets**. A prior temporary decision to defer 3D because some files were too large to upload does not remove 3D from the final scope. Do not disable or delete 3D indexes, SC3D/GLB metadata, 3D references, models or companion resources as a permanent policy.
 
-Audio and video resources are stored in a separate media namespace and must not be mislabeled as images or models. SC/SCTX attachment payloads remain distinct from direct APK files.
+Include the 2D and 3D source assets needed for correct lookup and app use. For 3D, inspect model dependencies such as SCTX/PNG textures, materials, rigs/skeletons and animation resources. If a payload is too large for ordinary Git storage, evaluate Git LFS or object storage and preserve its version, source path, size and SHA-256. If its internal format cannot be decoded, retain an honest `preserved_unparsed` status where permitted; never claim it can already be rendered.
+
+Audio/video and UI/support resources remain separate namespaces. SC/SCTX attachment payloads remain distinct from direct APK files. Do not misclassify every SCTX or attachment as 2D; use the embedded source path and asset metadata.
 
 ## Decoder policy
 
@@ -35,6 +37,7 @@ Audio and video resources are stored in a separate media namespace and must not 
 - **UUID:** asset-registry UUID.
 - **TID:** localization/text identifier.
 - **ExportName:** named export inside a container such as an SC file.
+- Internal names, resource paths and filenames are separate lookup keys, not substitute GlobalIDs.
 
 These namespaces are not interchangeable. A path or an export name is not an ID unless the source schema explicitly defines it as one.
 
@@ -62,4 +65,4 @@ Never claim 100% coverage of all Clash of Clans assets or IDs. The catalog only 
 
 ## Intellectual property and sharing
 
-This is an independent community-style technical archive and is not endorsed by Supercell. Supercell and other rights holders retain rights in their game assets and related materials. A public GitHub repository does not grant permission to redistribute or commercially use copyrighted models, textures, audio, images or other game data. Confirm applicable rights and terms before public distribution. Where sharing rights are unclear, keep affected binary assets private and publish only non-infringing metadata or tooling.
+This is an independent technical archive and is not endorsed by Supercell. Supercell and other rights holders retain rights in their game assets and related materials. A public GitHub repository does not grant permission to redistribute or commercially use copyrighted models, textures, audio, images or other game data. Confirm applicable rights and terms before public distribution. Where sharing rights are unclear, keep affected binary assets private and publish only non-infringing metadata or tooling. Do not circumvent DRM, access controls or other technical protections; extraction and format handling must remain within applicable rights and terms.
