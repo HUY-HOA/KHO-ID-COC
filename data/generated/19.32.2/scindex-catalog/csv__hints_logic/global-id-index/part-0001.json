@@ -1,0 +1,1091 @@
+{
+  "source_file": "csv/hints_logic.scindex",
+  "entry_count": 155,
+  "entries": [
+    {
+      "global_id": "27000000",
+      "row_index": 0,
+      "source_index": 0,
+      "name": "welcome message",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000001",
+      "row_index": 1,
+      "source_index": 1,
+      "name": "Account security",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000002",
+      "row_index": 2,
+      "source_index": 2,
+      "name": "Account security2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000003",
+      "row_index": 3,
+      "source_index": 3,
+      "name": "upgrade cannons",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000004",
+      "row_index": 4,
+      "source_index": 4,
+      "name": "shield",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000005",
+      "row_index": 5,
+      "source_index": 5,
+      "name": "upgrade troops",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000006",
+      "row_index": 6,
+      "source_index": 6,
+      "name": "upgrade mines",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000007",
+      "row_index": 7,
+      "source_index": 7,
+      "name": "buy housing",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000008",
+      "row_index": 8,
+      "source_index": 8,
+      "name": "upgrade walls",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000009",
+      "row_index": 9,
+      "source_index": 9,
+      "name": "cannons do not work while upgrading",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000010",
+      "row_index": 10,
+      "source_index": 10,
+      "name": "Resource buildings do not work while upgrading",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000011",
+      "row_index": 11,
+      "source_index": 11,
+      "name": "Resource losses",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000012",
+      "row_index": 12,
+      "source_index": 12,
+      "name": "Defense and offence",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000013",
+      "row_index": 13,
+      "source_index": 13,
+      "name": "Barbarian",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000014",
+      "row_index": 14,
+      "source_index": 14,
+      "name": "Archer",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000015",
+      "row_index": 15,
+      "source_index": 15,
+      "name": "Goblin",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000016",
+      "row_index": 16,
+      "source_index": 16,
+      "name": "Goblin dmg",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000017",
+      "row_index": 17,
+      "source_index": 17,
+      "name": "Giant",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000018",
+      "row_index": 18,
+      "source_index": 18,
+      "name": "Giant Deploy",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000019",
+      "row_index": 19,
+      "source_index": 19,
+      "name": "Wall breaker",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000020",
+      "row_index": 20,
+      "source_index": 20,
+      "name": "Wall breaker dmg",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000021",
+      "row_index": 21,
+      "source_index": 21,
+      "name": "Balloon",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000022",
+      "row_index": 22,
+      "source_index": 22,
+      "name": "Balloon air",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000023",
+      "row_index": 23,
+      "source_index": 23,
+      "name": "Wizard",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000024",
+      "row_index": 24,
+      "source_index": 24,
+      "name": "Healer",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000025",
+      "row_index": 25,
+      "source_index": 25,
+      "name": "Healer air",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000026",
+      "row_index": 26,
+      "source_index": 26,
+      "name": "Dragon",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000027",
+      "row_index": 27,
+      "source_index": 27,
+      "name": "Pekka",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000028",
+      "row_index": 28,
+      "source_index": 28,
+      "name": "Pekka Trap",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000029",
+      "row_index": 29,
+      "source_index": 29,
+      "name": "Witch info 1",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000030",
+      "row_index": 30,
+      "source_index": 30,
+      "name": "Witch info 2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000031",
+      "row_index": 31,
+      "source_index": 31,
+      "name": "Cannon",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000032",
+      "row_index": 32,
+      "source_index": 32,
+      "name": "Mortar",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000033",
+      "row_index": 33,
+      "source_index": 33,
+      "name": "Mortar Damage",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000034",
+      "row_index": 34,
+      "source_index": 34,
+      "name": "Archer Tower",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000035",
+      "row_index": 35,
+      "source_index": 35,
+      "name": "Air Defense",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000036",
+      "row_index": 36,
+      "source_index": 36,
+      "name": "Wizard Tower Dmg",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000037",
+      "row_index": 37,
+      "source_index": 37,
+      "name": "Wizard Tower",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000038",
+      "row_index": 38,
+      "source_index": 38,
+      "name": "Tesla hidden",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000039",
+      "row_index": 39,
+      "source_index": 39,
+      "name": "Tesla Target",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000040",
+      "row_index": 40,
+      "source_index": 40,
+      "name": "Traps info",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000041",
+      "row_index": 41,
+      "source_index": 41,
+      "name": "Obstacles",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000042",
+      "row_index": 42,
+      "source_index": 42,
+      "name": "Battle Log",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000043",
+      "row_index": 43,
+      "source_index": 43,
+      "name": "Replay",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000044",
+      "row_index": 44,
+      "source_index": 44,
+      "name": "Enemy Town Hall",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000045",
+      "row_index": 45,
+      "source_index": 45,
+      "name": "Clan Castle",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000046",
+      "row_index": 46,
+      "source_index": 46,
+      "name": "Camp",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000047",
+      "row_index": 47,
+      "source_index": 47,
+      "name": "shield2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000048",
+      "row_index": 48,
+      "source_index": 48,
+      "name": "Shield Gain",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000049",
+      "row_index": 49,
+      "source_index": 49,
+      "name": "Shield Gain Time",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000050",
+      "row_index": 50,
+      "source_index": 50,
+      "name": "Shield Lose",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000051",
+      "row_index": 51,
+      "source_index": 51,
+      "name": "Shield Single Player",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000052",
+      "row_index": 52,
+      "source_index": 52,
+      "name": "Guard",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000053",
+      "row_index": 53,
+      "source_index": 53,
+      "name": "Guard Gain",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000054",
+      "row_index": 54,
+      "source_index": 54,
+      "name": "Guard Gain Time",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000055",
+      "row_index": 55,
+      "source_index": 55,
+      "name": "Guard Lose",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000056",
+      "row_index": 56,
+      "source_index": 56,
+      "name": "Single Player",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000057",
+      "row_index": 57,
+      "source_index": 57,
+      "name": "Trophy Count",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000058",
+      "row_index": 58,
+      "source_index": 58,
+      "name": "Achievements",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000059",
+      "row_index": 59,
+      "source_index": 59,
+      "name": "Town Hall Unlocks",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000060",
+      "row_index": 60,
+      "source_index": 60,
+      "name": "Rebuild clan castle",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000061",
+      "row_index": 61,
+      "source_index": 61,
+      "name": "Clan Requests",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000062",
+      "row_index": 62,
+      "source_index": 62,
+      "name": "Clan Defend",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000063",
+      "row_index": 63,
+      "source_index": 63,
+      "name": "Lightning Spell",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000064",
+      "row_index": 64,
+      "source_index": 64,
+      "name": "Healing Spell",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000065",
+      "row_index": 65,
+      "source_index": 65,
+      "name": "Rage Spell",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000066",
+      "row_index": 66,
+      "source_index": 66,
+      "name": "Jump spell",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000067",
+      "row_index": 67,
+      "source_index": 67,
+      "name": "Jump spell2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000068",
+      "row_index": 68,
+      "source_index": 68,
+      "name": "Jump spell Upgrade",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000069",
+      "row_index": 69,
+      "source_index": 69,
+      "name": "Freeze spell",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000070",
+      "row_index": 70,
+      "source_index": 70,
+      "name": "Freeze spell Upgrade",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000071",
+      "row_index": 71,
+      "source_index": 71,
+      "name": "Forums",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000072",
+      "row_index": 72,
+      "source_index": 72,
+      "name": "Laboratory",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000073",
+      "row_index": 73,
+      "source_index": 73,
+      "name": "DPS",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000074",
+      "row_index": 74,
+      "source_index": 74,
+      "name": "Cancel upgrades",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000075",
+      "row_index": 75,
+      "source_index": 75,
+      "name": "Usable While upgrading",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000076",
+      "row_index": 76,
+      "source_index": 76,
+      "name": "End Battle",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000077",
+      "row_index": 77,
+      "source_index": 77,
+      "name": "Report",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000078",
+      "row_index": 78,
+      "source_index": 78,
+      "name": "Report limit",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000079",
+      "row_index": 79,
+      "source_index": 79,
+      "name": "Revenge of revenge",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000080",
+      "row_index": 80,
+      "source_index": 80,
+      "name": "Battle end",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000081",
+      "row_index": 81,
+      "source_index": 81,
+      "name": "Ad for X-Bow",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000082",
+      "row_index": 82,
+      "source_index": 82,
+      "name": "X-Bow target",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000083",
+      "row_index": 83,
+      "source_index": 83,
+      "name": "X-Bow target2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000084",
+      "row_index": 84,
+      "source_index": 84,
+      "name": "Inferno target",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000085",
+      "row_index": 85,
+      "source_index": 85,
+      "name": "Inferno target2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000086",
+      "row_index": 86,
+      "source_index": 86,
+      "name": "Resource boost",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000087",
+      "row_index": 87,
+      "source_index": 87,
+      "name": "Spell boost",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000088",
+      "row_index": 88,
+      "source_index": 88,
+      "name": "Training boost",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000089",
+      "row_index": 89,
+      "source_index": 89,
+      "name": "Use spells",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000090",
+      "row_index": 90,
+      "source_index": 90,
+      "name": "Dark Elixir Usage",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000091",
+      "row_index": 91,
+      "source_index": 91,
+      "name": "Dark Elixir Buildings",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000092",
+      "row_index": 92,
+      "source_index": 92,
+      "name": "Dark Elixir Loot",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000093",
+      "row_index": 93,
+      "source_index": 93,
+      "name": "Use of heroes",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000094",
+      "row_index": 94,
+      "source_index": 94,
+      "name": "Heroes dont die",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000095",
+      "row_index": 95,
+      "source_index": 95,
+      "name": "Heroes regenerate",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000096",
+      "row_index": 96,
+      "source_index": 96,
+      "name": "Barbarian king hint",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000097",
+      "row_index": 97,
+      "source_index": 97,
+      "name": "Archer Queen hint",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000098",
+      "row_index": 98,
+      "source_index": 98,
+      "name": "Loot bonus",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000099",
+      "row_index": 99,
+      "source_index": 99,
+      "name": "League placement",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000100",
+      "row_index": 100,
+      "source_index": 100,
+      "name": "League promotion",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000101",
+      "row_index": 101,
+      "source_index": 101,
+      "name": "League demotion",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000102",
+      "row_index": 102,
+      "source_index": 102,
+      "name": "League shuffling",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000103",
+      "row_index": 103,
+      "source_index": 103,
+      "name": "Tournament",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000104",
+      "row_index": 104,
+      "source_index": 104,
+      "name": "Air Mine Minion",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000105",
+      "row_index": 105,
+      "source_index": 105,
+      "name": "Village Edit Mode",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000106",
+      "row_index": 106,
+      "source_index": 106,
+      "name": "Trap upgrading",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000107",
+      "row_index": 107,
+      "source_index": 107,
+      "name": "Safeguard progress",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000108",
+      "row_index": 108,
+      "source_index": 108,
+      "name": "Clan War",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000109",
+      "row_index": 109,
+      "source_index": 109,
+      "name": "Name change",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000110",
+      "row_index": 110,
+      "source_index": 110,
+      "name": "Storages are immune to damaging spells",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000111",
+      "row_index": 111,
+      "source_index": 111,
+      "name": "Clan chat profanity filter",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000112",
+      "row_index": 112,
+      "source_index": 112,
+      "name": "Haste Spell",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000113",
+      "row_index": 113,
+      "source_index": 113,
+      "name": "Earthquake Spell 1",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000114",
+      "row_index": 114,
+      "source_index": 114,
+      "name": "Earthquake Spell 2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000115",
+      "row_index": 115,
+      "source_index": 115,
+      "name": "Toxic Spell 1",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000116",
+      "row_index": 116,
+      "source_index": 116,
+      "name": "Toxic Spell 2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000117",
+      "row_index": 117,
+      "source_index": 117,
+      "name": "Dark Spells",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000118",
+      "row_index": 118,
+      "source_index": 118,
+      "name": "Artillery",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000119",
+      "row_index": 119,
+      "source_index": 119,
+      "name": "Artillery2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000120",
+      "row_index": 120,
+      "source_index": 120,
+      "name": "Artillery3",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000121",
+      "row_index": 121,
+      "source_index": 121,
+      "name": "Grand Warden Hint",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000122",
+      "row_index": 122,
+      "source_index": 122,
+      "name": "Grand Warden Mode",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000123",
+      "row_index": 123,
+      "source_index": 123,
+      "name": "Artillery Target",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000124",
+      "row_index": 124,
+      "source_index": 124,
+      "name": "Artillery Target2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000125",
+      "row_index": 125,
+      "source_index": 125,
+      "name": "Artillery Target3",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000126",
+      "row_index": 126,
+      "source_index": 126,
+      "name": "Treasury",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000127",
+      "row_index": 127,
+      "source_index": 127,
+      "name": "Loot Cart",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000128",
+      "row_index": 128,
+      "source_index": 128,
+      "name": "Star Bonus",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000129",
+      "row_index": 129,
+      "source_index": 129,
+      "name": "Star Bonus League",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000130",
+      "row_index": 130,
+      "source_index": 130,
+      "name": "Rebuild boat",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000131",
+      "row_index": 131,
+      "source_index": 131,
+      "name": "Troop abilities",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000132",
+      "row_index": 132,
+      "source_index": 132,
+      "name": "Resources are safe",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000133",
+      "row_index": 133,
+      "source_index": 133,
+      "name": "Archer Tower2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000134",
+      "row_index": 134,
+      "source_index": 134,
+      "name": "Swap Troops",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000135",
+      "row_index": 135,
+      "source_index": 135,
+      "name": "Gem Mine",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000136",
+      "row_index": 136,
+      "source_index": 136,
+      "name": "Airground Mines",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000137",
+      "row_index": 137,
+      "source_index": 137,
+      "name": "Push Trap",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000138",
+      "row_index": 138,
+      "source_index": 138,
+      "name": "Crusher",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000139",
+      "row_index": 139,
+      "source_index": 139,
+      "name": "Clock Tower",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000140",
+      "row_index": 140,
+      "source_index": 140,
+      "name": "Toxic Minion",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000141",
+      "row_index": 141,
+      "source_index": 141,
+      "name": "Warmachine1",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000142",
+      "row_index": 142,
+      "source_index": 142,
+      "name": "Warmachine2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000143",
+      "row_index": 143,
+      "source_index": 143,
+      "name": "Gear Up",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000144",
+      "row_index": 144,
+      "source_index": 144,
+      "name": "VS Battle2",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000145",
+      "row_index": 145,
+      "source_index": 145,
+      "name": "Clan Games",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000146",
+      "row_index": 146,
+      "source_index": 146,
+      "name": "Trader",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000147",
+      "row_index": 147,
+      "source_index": 147,
+      "name": "TH12 Weapon",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000148",
+      "row_index": 148,
+      "source_index": 148,
+      "name": "TH12 Max Weapon",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000149",
+      "row_index": 149,
+      "source_index": 149,
+      "name": "Clan War Leagues",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000150",
+      "row_index": 150,
+      "source_index": 150,
+      "name": "League Shop",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000151",
+      "row_index": 151,
+      "source_index": 151,
+      "name": "Scattershot",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000152",
+      "row_index": 152,
+      "source_index": 152,
+      "name": "Royal Champion Hint",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000153",
+      "row_index": 153,
+      "source_index": 153,
+      "name": "Yeti",
+      "source_file": "csv/hints_logic.scindex"
+    },
+    {
+      "global_id": "27000154",
+      "row_index": 154,
+      "source_index": 154,
+      "name": "Siege Barracks",
+      "source_file": "csv/hints_logic.scindex"
+    }
+  ]
+}
