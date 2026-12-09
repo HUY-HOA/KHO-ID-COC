@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a path/size index of all APK assets and extract structured game tables for decoding."""
 import collections
+import hashlib
 import json
 import os
 import re
@@ -56,6 +57,9 @@ extension_counts = collections.Counter()
 top_level_counts = collections.Counter()
 totals = collections.Counter()
 selected = []
+raw_3d_assets = []
+raw_3d_bytes = 0
+raw_3d_extension_counts = collections.Counter()
 apk_entries = 0
 asset_entries = 0
 selected_bytes = 0
@@ -101,7 +105,7 @@ with zipfile.ZipFile(apk_path, "r") as zf:
         low = asset_path.lower()
         base = Path(low).name
         is_data = low.endswith((".csv", ".scindex")) or base in {"assets.scdb", "fingerprint.json"}
-        # Extract only data/index sources, not the large media payloads.
+        # Extract structured tables for ID decoding.
         if is_data:
             dest = extract_root / asset_path
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -117,6 +121,32 @@ with zipfile.ZipFile(apk_path, "r") as zf:
                 "size_bytes": info.file_size
             })
             selected_bytes += info.file_size
+
+        # Store the actual model and companion texture/material files from assets/sc3d.
+        if archive_path.startswith("assets/sc3d/"):
+            raw_root = out_root.parent / "raw-3d"
+            stored_path = Path("sc3d") / Path(asset_path).relative_to("sc3d")
+            dest = raw_root / stored_path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            digest = hashlib.sha256()
+            with zf.open(info, "r") as src, dest.open("wb") as dst:
+                while True:
+                    block = src.read(1024 * 1024)
+                    if not block:
+                        break
+                    dst.write(block)
+                    digest.update(block)
+            raw_3d_assets.append({
+                "archive_path": archive_path,
+                "asset_path": asset_path,
+                "stored_path": str(stored_path).replace("\\\\", "/"),
+                "extension": ext,
+                "size_bytes": info.file_size,
+                "sha256": digest.hexdigest(),
+                "crc32": format(info.CRC, "08x")
+            })
+            raw_3d_bytes += info.file_size
+            raw_3d_extension_counts[ext] += 1
 
 def write_chunks(category, records):
     paths = []
@@ -162,9 +192,16 @@ manifest = {
     "selected_structured_source_count": len(selected),
     "selected_structured_source_bytes": selected_bytes,
     "selected_sources": selected,
+    "raw_3d_assets": {
+        "asset_count": len(raw_3d_assets),
+        "total_bytes": raw_3d_bytes,
+        "stored_directory": "3d-assets/sc3d",
+        "extensions": dict(sorted(raw_3d_extension_counts.items())),
+        "assets": raw_3d_assets
+    },
     "extension_counts": dict(sorted(extension_counts.items())),
     "top_level_directory_counts": dict(sorted(top_level_counts.items())),
-    "classification_note": "3D counts include every file under an explicit sc3d/3d path and recognized model/mesh names or extensions. Asset path records are indexes, not extracted model binaries. Actual models remain in the source APK.",
+    "classification_note": "3D counts include every file under an explicit sc3d/3d path and recognized model/mesh names or extensions. Raw files under assets/sc3d/ are extracted with SHA-256 checksums and published in data/generated/<game-data-version>/3d-assets/sc3d/."
     "index_layout": {
         "2d": "2D/UI image and texture paths",
         "3d": "3D model, mesh, material/texture, and other files under 3D asset paths",
