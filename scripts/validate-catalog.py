@@ -104,6 +104,11 @@ if support_manifest.is_file():
     results["support_assets"] = verify_records(
         support_manifest, "files", lambda item, stored: safe_file(stored), "Support asset"
     )
+resource_manifest = ROOT / "apk-resource-assets" / "manifest.json"
+if resource_manifest.is_file():
+    results["apk_resource_assets"] = verify_records(
+        resource_manifest, "files", lambda item, stored: safe_file(stored), "APK resource asset"
+    )
 fingerprint_summary = load_json(ROOT / "support-assets" / "fingerprint-summary.json")
 if fingerprint_summary:
     apk_fingerprint = load_json(ROOT / "support-assets" / "files" / "fingerprint.json", required=True)
