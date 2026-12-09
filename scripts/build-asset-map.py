@@ -339,23 +339,37 @@ all_references = []
 for table_path in files_under(ROOT / "tables" / "logic"):
     table = read_json(table_path)
     table_name = table.get("table") or table_path.stem
-    current = {"global_id": None, "name": None, "tid": None, "info_tid": None}
+    current = {"global_id": None, "name": None, "tid": None, "info_tid": None, "containers": {}}
     for row in table.get("rows", []):
         row_gid = str(row.get("GlobalID") or "").strip()
         row_name = str(row.get("Name") or "").strip()
         row_tid = str(row.get("TID") or "").strip()
         row_info_tid = str(row.get("InfoTID") or "").strip()
-        if row_gid:
-            current["global_id"] = row_gid
-        if row_name:
-            current["name"] = row_name
-            # New named row without a GlobalID starts a separate non-ID row.
-            if not row_gid:
-                current["global_id"] = None
+
+        # Logic CSVs often store one named entity followed by many level rows.
+        # The continuation rows omit Name and SWF while retaining only the
+        # export symbol. Reset container context only at a new entity boundary.
+        if row_gid or row_name:
+            current = {
+                "global_id": row_gid or None,
+                "name": row_name or None,
+                "tid": None,
+                "info_tid": None,
+                "containers": {},
+            }
         if row_tid:
             current["tid"] = row_tid
         if row_info_tid:
             current["info_tid"] = row_info_tid
+
+        # Preserve exact file/container references (SWF, BigPictureSWF, etc.)
+        # across continuation rows; never inherit export names themselves.
+        for field, value in row.items():
+            if str(field).casefold().endswith(("swf", "file", "path")) and str(value or "").strip():
+                current["containers"][str(field)] = value
+
+        effective_row = dict(current["containers"])
+        effective_row.update(row)
 
         refs = []
         for field, value in row.items():
@@ -363,7 +377,7 @@ for table_path in files_under(ROOT / "tables" / "logic"):
                 continue
             if not REFERENCE_FIELD_RE.search(str(field)) and not PATH_FIELD_RE.search(str(field)):
                 continue
-            ref = maybe_asset_reference(row, str(field), value)
+            ref = maybe_asset_reference(effective_row, str(field), value)
             if ref:
                 ref.update({
                     "table": table_name,
@@ -452,7 +466,7 @@ write_json(OUT / "mapping-rules.json", {
     },
     "matching_policy": [
         "Exact normalized assetFilename/path matches.",
-        "Exact paired export references (for example IconExportName paired with IconSWF).",
+        "Exact paired export references (for example IconExportName paired with IconSWF). Container file references inherit across continuation level rows until the next named entity or GlobalID boundary in the same source table.",
         "Exact basename matches for export names and visual reference fields.",
         "No substring, fuzzy, community, or guessed ID matching is used.",
     ],
