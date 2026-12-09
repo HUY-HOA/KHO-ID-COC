@@ -56,6 +56,7 @@ for manifest_path, category in [
     (ROOT / "media-assets" / "manifest.json", "media"),
     (ROOT / "media-assets" / "attachments-manifest.json", "media"),
     (ROOT / "support-assets" / "manifest.json", "support"),
+    (ROOT / "apk-resource-assets" / "manifest.json", "apk-resource"),
 ]:
     if not manifest_path.is_file():
         continue
@@ -554,6 +555,7 @@ write_json(OUT / "manifest.json", {
         "Audio/video attachments and direct media are indexed separately from visual assets.",
         "asset-key-index.json locates each exact asset_key in its chunk without downloading all asset chunks.",
         "Font, shader and exact fingerprint support files are preserved in support-assets/files with source APK paths and checksums.",
+        "Useful Flutter, Android, game-logic, CSV and localization resources are preserved under apk-resource-assets/files; authentication config and telemetry bridge files are excluded.",
         "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
         "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
         "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package."
