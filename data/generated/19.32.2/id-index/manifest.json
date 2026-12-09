@@ -1,9 +1,35 @@
 {
   "game_version": "19.32.2",
   "note": "Each entry is [value, field, row_index, internal_name, text_id]. Parent table and source path are in each chunk header.",
-  "entry_count": 351926,
+  "entry_count": 365422,
   "chunk_size": 5000,
   "tables": [
+    {
+      "table": "csv/3d",
+      "source_file": "csv/3d.csv",
+      "category": "other_game_data",
+      "record_count": 22,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "id-index/csv/3d/part-0001.json",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "table": "csv/3d_environment",
+      "source_file": "csv/3d_environment.csv",
+      "category": "other_game_data",
+      "record_count": 96,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "id-index/csv/3d_environment/part-0001.json",
+          "count": 96
+        }
+      ]
+    },
     {
       "table": "csv/animation_expressions",
       "source_file": "csv/animation_expressions.csv",
@@ -133,12 +159,12 @@
       "table": "csv/client_globals",
       "source_file": "csv/client_globals.csv",
       "category": "other_game_data",
-      "record_count": 402,
+      "record_count": 416,
       "chunk_count": 1,
       "chunks": [
         {
           "path": "id-index/csv/client_globals/part-0001.json",
-          "count": 402
+          "count": 416
         }
       ]
     },
@@ -243,6 +269,27 @@
         {
           "path": "id-index/csv/hud_infos/part-0001.json",
           "count": 24
+        }
+      ]
+    },
+    {
+      "table": "csv/particle_effects_3d",
+      "source_file": "csv/particle_effects_3d.csv",
+      "category": "other_game_data",
+      "record_count": 13013,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "id-index/csv/particle_effects_3d/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "id-index/csv/particle_effects_3d/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "id-index/csv/particle_effects_3d/part-0003.json",
+          "count": 3013
         }
       ]
     },
@@ -813,12 +860,12 @@
       "table": "logic/alliance_badge_layers",
       "source_file": "logic/alliance_badge_layers.csv",
       "category": "other_game_data",
-      "record_count": 223,
+      "record_count": 224,
       "chunk_count": 1,
       "chunks": [
         {
           "path": "id-index/logic/alliance_badge_layers/part-0001.json",
-          "count": 223
+          "count": 224
         }
       ]
     },
@@ -1791,7 +1838,7 @@
       "table": "logic/skins",
       "source_file": "logic/skins.csv",
       "category": "skins_and_equipment",
-      "record_count": 6604,
+      "record_count": 6954,
       "chunk_count": 2,
       "chunks": [
         {
@@ -1800,7 +1847,7 @@
         },
         {
           "path": "id-index/logic/skins/part-0002.json",
-          "count": 1604
+          "count": 1954
         }
       ]
     },

@@ -50646,14 +50646,14 @@
   "fingerprint_parse_error": null,
   "source": {
     "repository": "https://github.com/HUY-HOA/COC-LIO",
-    "path": "Dữ liệu game.zip",
-    "git_blob_sha": "7f863377ff910f70fc3f6bd9b56ceca992700662",
-    "zip_sha256": "7831184799ad18cce01e35a20236695c068f43bdb008c7b6219ce7aad0b77e45",
-    "zip_bytes": 7212883,
-    "known_zip_entry_count": 172,
-    "extracted_file_count": 167
+    "path": "com.supercell.clashofclans_19.32.4.apk",
+    "release_url": "https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets",
+    "apk_sha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+    "apk_bytes": 1077437731,
+    "extracted_asset_file_count": 167,
+    "catalog_policy": "2D and 3D rows, fields, paths and SCINDEX references retained; raw model payloads remain in the source APK."
   },
-  "generated_at_utc": "2026-12-09T17:18:48.657Z",
+  "generated_at_utc": "2026-12-09T17:53:01.815Z",
   "decoder": {
     "package": "sc-compression",
     "version": "2.1.0"
@@ -50662,6 +50662,6 @@
     "excluded_3d_path_pattern": "(^|[\\/_.-])3d([\\/_.-]|$)|particle_effects_3d",
     "stripped_3d_field_pattern": "(?:^|[^a-z0-9])3d(?:$|[^a-z0-9])|geometry|normalmap|materialmap|emissionmap|particleeffect3d|abilityeffect3d",
     "stripped_3d_asset_value_pattern": "(?:^|[\\\\/])sc3d(?:[\\\\/]|$)|(?:^|[\\\\/])3d(?:[\\\\/]|$)|(?:^|[_/.-])3d(?:$|[_/.-])|_3d(?:_|\\.|$)|\\.(?:glb|gltf|fbx|obj)(?:$|[?#])",
-    "policy": "Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified."
+    "policy": "Full APK catalog: dedicated 3D tables, 3D-only fields, 3D paths and SCINDEX records are retained alongside 2D data. Raw model payloads remain in the source APK; this repository stores IDs, mappings and provenance."
   }
 }

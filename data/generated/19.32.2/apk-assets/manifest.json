@@ -1,0 +1,974 @@
+{
+  "game_version": "19.32.2",
+  "source": {
+    "repository": "https://github.com/HUY-HOA/COC-LIO",
+    "release": "coc-apk-assets",
+    "release_url": "https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets",
+    "apk_name": "clash-of-clans-19.32.4.apk",
+    "apk_sha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+    "apk_size_bytes": 1077437731
+  },
+  "status": "apk_scanned",
+  "apk_file_entry_count": 6136,
+  "asset_entry_count": 5014,
+  "asset_categories": {
+    "2d": {
+      "entry_count": 317,
+      "total_bytes": 2652822,
+      "chunks": [
+        {
+          "path": "2d/part-0001.json",
+          "entry_count": 317
+        }
+      ]
+    },
+    "3d": {
+      "entry_count": 636,
+      "total_bytes": 92126954,
+      "chunks": [
+        {
+          "path": "3d/part-0001.json",
+          "entry_count": 636
+        }
+      ]
+    },
+    "other": {
+      "entry_count": 4061,
+      "total_bytes": 651063531,
+      "chunks": [
+        {
+          "path": "other/part-0001.json",
+          "entry_count": 3000
+        },
+        {
+          "path": "other/part-0002.json",
+          "entry_count": 1061
+        }
+      ]
+    }
+  },
+  "two_d_asset_bytes": 2652822,
+  "three_d_asset_bytes": 92126954,
+  "selected_structured_source_count": 167,
+  "selected_structured_source_bytes": 19659541,
+  "selected_sources": [
+    {
+      "archive_path": "assets/assets.scdb",
+      "extracted_path": ".work/apk-source/assets.scdb",
+      "size_bytes": 1466368
+    },
+    {
+      "archive_path": "assets/csv/3d.csv",
+      "extracted_path": ".work/apk-source/csv/3d.csv",
+      "size_bytes": 437
+    },
+    {
+      "archive_path": "assets/csv/3d_environment.csv",
+      "extracted_path": ".work/apk-source/csv/3d_environment.csv",
+      "size_bytes": 671
+    },
+    {
+      "archive_path": "assets/csv/3d_environment_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/3d_environment_logic.scindex",
+      "size_bytes": 8764
+    },
+    {
+      "archive_path": "assets/csv/3d_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/3d_logic.scindex",
+      "size_bytes": 2236
+    },
+    {
+      "archive_path": "assets/csv/animation_expressions.csv",
+      "extracted_path": ".work/apk-source/csv/animation_expressions.csv",
+      "size_bytes": 125
+    },
+    {
+      "archive_path": "assets/csv/animation_expressions_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/animation_expressions_logic.scindex",
+      "size_bytes": 264
+    },
+    {
+      "archive_path": "assets/csv/animation_transitions.csv",
+      "extracted_path": ".work/apk-source/csv/animation_transitions.csv",
+      "size_bytes": 485
+    },
+    {
+      "archive_path": "assets/csv/animation_transitions_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/animation_transitions_logic.scindex",
+      "size_bytes": 3140
+    },
+    {
+      "archive_path": "assets/csv/animations.csv",
+      "extracted_path": ".work/apk-source/csv/animations.csv",
+      "size_bytes": 68094
+    },
+    {
+      "archive_path": "assets/csv/animations_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/animations_logic.scindex",
+      "size_bytes": 3273372
+    },
+    {
+      "archive_path": "assets/csv/assets.csv",
+      "extracted_path": ".work/apk-source/csv/assets.csv",
+      "size_bytes": 734
+    },
+    {
+      "archive_path": "assets/csv/assets_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/assets_logic.scindex",
+      "size_bytes": 7672
+    },
+    {
+      "archive_path": "assets/csv/billing_packages.csv",
+      "extracted_path": ".work/apk-source/csv/billing_packages.csv",
+      "size_bytes": 4564
+    },
+    {
+      "archive_path": "assets/csv/boombox.csv",
+      "extracted_path": ".work/apk-source/csv/boombox.csv",
+      "size_bytes": 455
+    },
+    {
+      "archive_path": "assets/csv/boombox_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/boombox_logic.scindex",
+      "size_bytes": 1328
+    },
+    {
+      "archive_path": "assets/csv/builder_menu.csv",
+      "extracted_path": ".work/apk-source/csv/builder_menu.csv",
+      "size_bytes": 99
+    },
+    {
+      "archive_path": "assets/csv/button_tags.csv",
+      "extracted_path": ".work/apk-source/csv/button_tags.csv",
+      "size_bytes": 272
+    },
+    {
+      "archive_path": "assets/csv/chat_rules.csv",
+      "extracted_path": ".work/apk-source/csv/chat_rules.csv",
+      "size_bytes": 125
+    },
+    {
+      "archive_path": "assets/csv/chiefs_journey_features.csv",
+      "extracted_path": ".work/apk-source/csv/chiefs_journey_features.csv",
+      "size_bytes": 945
+    },
+    {
+      "archive_path": "assets/csv/client_globals.csv",
+      "extracted_path": ".work/apk-source/csv/client_globals.csv",
+      "size_bytes": 6236
+    },
+    {
+      "archive_path": "assets/csv/credits.csv",
+      "extracted_path": ".work/apk-source/csv/credits.csv",
+      "size_bytes": 1882
+    },
+    {
+      "archive_path": "assets/csv/deeplinks.csv",
+      "extracted_path": ".work/apk-source/csv/deeplinks.csv",
+      "size_bytes": 1920
+    },
+    {
+      "archive_path": "assets/csv/deploy_steps.csv",
+      "extracted_path": ".work/apk-source/csv/deploy_steps.csv",
+      "size_bytes": 4955
+    },
+    {
+      "archive_path": "assets/csv/event_entries.csv",
+      "extracted_path": ".work/apk-source/csv/event_entries.csv",
+      "size_bytes": 1098
+    },
+    {
+      "archive_path": "assets/csv/event_themes.csv",
+      "extracted_path": ".work/apk-source/csv/event_themes.csv",
+      "size_bytes": 439
+    },
+    {
+      "archive_path": "assets/csv/helpshift.csv",
+      "extracted_path": ".work/apk-source/csv/helpshift.csv",
+      "size_bytes": 131
+    },
+    {
+      "archive_path": "assets/csv/hints.csv",
+      "extracted_path": ".work/apk-source/csv/hints.csv",
+      "size_bytes": 2736
+    },
+    {
+      "archive_path": "assets/csv/hints_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/hints_logic.scindex",
+      "size_bytes": 24320
+    },
+    {
+      "archive_path": "assets/csv/hud_infos.csv",
+      "extracted_path": ".work/apk-source/csv/hud_infos.csv",
+      "size_bytes": 242
+    },
+    {
+      "archive_path": "assets/csv/particle_effects_3d.csv",
+      "extracted_path": ".work/apk-source/csv/particle_effects_3d.csv",
+      "size_bytes": 78019
+    },
+    {
+      "archive_path": "assets/csv/particle_effects_3d_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/particle_effects_3d_logic.scindex",
+      "size_bytes": 1159196
+    },
+    {
+      "archive_path": "assets/csv/particle_emitters_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/particle_emitters_logic.scindex",
+      "size_bytes": 1345280
+    },
+    {
+      "archive_path": "assets/csv/preview_scenarios.csv",
+      "extracted_path": ".work/apk-source/csv/preview_scenarios.csv",
+      "size_bytes": 16185
+    },
+    {
+      "archive_path": "assets/csv/resource_packs.csv",
+      "extracted_path": ".work/apk-source/csv/resource_packs.csv",
+      "size_bytes": 362
+    },
+    {
+      "archive_path": "assets/csv/skin_cameras.csv",
+      "extracted_path": ".work/apk-source/csv/skin_cameras.csv",
+      "size_bytes": 1096
+    },
+    {
+      "archive_path": "assets/csv/skin_cameras_logic.scindex",
+      "extracted_path": ".work/apk-source/csv/skin_cameras_logic.scindex",
+      "size_bytes": 8840
+    },
+    {
+      "archive_path": "assets/csv/skin_projectile_vis.csv",
+      "extracted_path": ".work/apk-source/csv/skin_projectile_vis.csv",
+      "size_bytes": 5179
+    },
+    {
+      "archive_path": "assets/data/assetdata.scindex",
+      "extracted_path": ".work/apk-source/data/assetdata.scindex",
+      "size_bytes": 3587272
+    },
+    {
+      "archive_path": "assets/fingerprint.json",
+      "extracted_path": ".work/apk-source/fingerprint.json",
+      "size_bytes": 1315877
+    },
+    {
+      "archive_path": "assets/localization/ar.csv",
+      "extracted_path": ".work/apk-source/localization/ar.csv",
+      "size_bytes": 215452
+    },
+    {
+      "archive_path": "assets/localization/cn.csv",
+      "extracted_path": ".work/apk-source/localization/cn.csv",
+      "size_bytes": 202769
+    },
+    {
+      "archive_path": "assets/localization/cnt.csv",
+      "extracted_path": ".work/apk-source/localization/cnt.csv",
+      "size_bytes": 204295
+    },
+    {
+      "archive_path": "assets/localization/de.csv",
+      "extracted_path": ".work/apk-source/localization/de.csv",
+      "size_bytes": 218155
+    },
+    {
+      "archive_path": "assets/localization/es.csv",
+      "extracted_path": ".work/apk-source/localization/es.csv",
+      "size_bytes": 210128
+    },
+    {
+      "archive_path": "assets/localization/fa.csv",
+      "extracted_path": ".work/apk-source/localization/fa.csv",
+      "size_bytes": 224074
+    },
+    {
+      "archive_path": "assets/localization/fi.csv",
+      "extracted_path": ".work/apk-source/localization/fi.csv",
+      "size_bytes": 212087
+    },
+    {
+      "archive_path": "assets/localization/fr.csv",
+      "extracted_path": ".work/apk-source/localization/fr.csv",
+      "size_bytes": 210613
+    },
+    {
+      "archive_path": "assets/localization/id.csv",
+      "extracted_path": ".work/apk-source/localization/id.csv",
+      "size_bytes": 195592
+    },
+    {
+      "archive_path": "assets/localization/it.csv",
+      "extracted_path": ".work/apk-source/localization/it.csv",
+      "size_bytes": 213952
+    },
+    {
+      "archive_path": "assets/localization/jp.csv",
+      "extracted_path": ".work/apk-source/localization/jp.csv",
+      "size_bytes": 215323
+    },
+    {
+      "archive_path": "assets/localization/kr.csv",
+      "extracted_path": ".work/apk-source/localization/kr.csv",
+      "size_bytes": 205732
+    },
+    {
+      "archive_path": "assets/localization/ms.csv",
+      "extracted_path": ".work/apk-source/localization/ms.csv",
+      "size_bytes": 195216
+    },
+    {
+      "archive_path": "assets/localization/nl.csv",
+      "extracted_path": ".work/apk-source/localization/nl.csv",
+      "size_bytes": 207845
+    },
+    {
+      "archive_path": "assets/localization/no.csv",
+      "extracted_path": ".work/apk-source/localization/no.csv",
+      "size_bytes": 204371
+    },
+    {
+      "archive_path": "assets/localization/pl.csv",
+      "extracted_path": ".work/apk-source/localization/pl.csv",
+      "size_bytes": 214393
+    },
+    {
+      "archive_path": "assets/localization/pt.csv",
+      "extracted_path": ".work/apk-source/localization/pt.csv",
+      "size_bytes": 205108
+    },
+    {
+      "archive_path": "assets/localization/ru.csv",
+      "extracted_path": ".work/apk-source/localization/ru.csv",
+      "size_bytes": 233963
+    },
+    {
+      "archive_path": "assets/localization/texts.csv",
+      "extracted_path": ".work/apk-source/localization/texts.csv",
+      "size_bytes": 200735
+    },
+    {
+      "archive_path": "assets/localization/texts_patch.csv",
+      "extracted_path": ".work/apk-source/localization/texts_patch.csv",
+      "size_bytes": 3513
+    },
+    {
+      "archive_path": "assets/localization/th.csv",
+      "extracted_path": ".work/apk-source/localization/th.csv",
+      "size_bytes": 231495
+    },
+    {
+      "archive_path": "assets/localization/tr.csv",
+      "extracted_path": ".work/apk-source/localization/tr.csv",
+      "size_bytes": 206178
+    },
+    {
+      "archive_path": "assets/localization/vi.csv",
+      "extracted_path": ".work/apk-source/localization/vi.csv",
+      "size_bytes": 215608
+    },
+    {
+      "archive_path": "assets/logic/achievements.csv",
+      "extracted_path": ".work/apk-source/logic/achievements.csv",
+      "size_bytes": 3818
+    },
+    {
+      "archive_path": "assets/logic/alliance_badge_layers.csv",
+      "extracted_path": ".work/apk-source/logic/alliance_badge_layers.csv",
+      "size_bytes": 635
+    },
+    {
+      "archive_path": "assets/logic/alliance_badges.csv",
+      "extracted_path": ".work/apk-source/logic/alliance_badges.csv",
+      "size_bytes": 416
+    },
+    {
+      "archive_path": "assets/logic/alliance_levels.csv",
+      "extracted_path": ".work/apk-source/logic/alliance_levels.csv",
+      "size_bytes": 541
+    },
+    {
+      "archive_path": "assets/logic/alliance_portal.csv",
+      "extracted_path": ".work/apk-source/logic/alliance_portal.csv",
+      "size_bytes": 244
+    },
+    {
+      "archive_path": "assets/logic/battle_modifiers.csv",
+      "extracted_path": ".work/apk-source/logic/battle_modifiers.csv",
+      "size_bytes": 421
+    },
+    {
+      "archive_path": "assets/logic/bb_stages.csv",
+      "extracted_path": ".work/apk-source/logic/bb_stages.csv",
+      "size_bytes": 276
+    },
+    {
+      "archive_path": "assets/logic/bb_trophies.csv",
+      "extracted_path": ".work/apk-source/logic/bb_trophies.csv",
+      "size_bytes": 262
+    },
+    {
+      "archive_path": "assets/logic/bb_unit_slots.csv",
+      "extracted_path": ".work/apk-source/logic/bb_unit_slots.csv",
+      "size_bytes": 158
+    },
+    {
+      "archive_path": "assets/logic/boosters.csv",
+      "extracted_path": ".work/apk-source/logic/boosters.csv",
+      "size_bytes": 1340
+    },
+    {
+      "archive_path": "assets/logic/building_classes.csv",
+      "extracted_path": ".work/apk-source/logic/building_classes.csv",
+      "size_bytes": 376
+    },
+    {
+      "archive_path": "assets/logic/building_parts.csv",
+      "extracted_path": ".work/apk-source/logic/building_parts.csv",
+      "size_bytes": 2098
+    },
+    {
+      "archive_path": "assets/logic/building_parts_layout.csv",
+      "extracted_path": ".work/apk-source/logic/building_parts_layout.csv",
+      "size_bytes": 392
+    },
+    {
+      "archive_path": "assets/logic/building_variants.csv",
+      "extracted_path": ".work/apk-source/logic/building_variants.csv",
+      "size_bytes": 480
+    },
+    {
+      "archive_path": "assets/logic/buildings.csv",
+      "extracted_path": ".work/apk-source/logic/buildings.csv",
+      "size_bytes": 26629
+    },
+    {
+      "archive_path": "assets/logic/calendar_event_functions.csv",
+      "extracted_path": ".work/apk-source/logic/calendar_event_functions.csv",
+      "size_bytes": 2376
+    },
+    {
+      "archive_path": "assets/logic/capital_buildings.csv",
+      "extracted_path": ".work/apk-source/logic/capital_buildings.csv",
+      "size_bytes": 8334
+    },
+    {
+      "archive_path": "assets/logic/capital_characters.csv",
+      "extracted_path": ".work/apk-source/logic/capital_characters.csv",
+      "size_bytes": 5401
+    },
+    {
+      "archive_path": "assets/logic/capital_decos_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/capital_decos_logic.scindex",
+      "size_bytes": 14108
+    },
+    {
+      "archive_path": "assets/logic/capital_districts.csv",
+      "extracted_path": ".work/apk-source/logic/capital_districts.csv",
+      "size_bytes": 903
+    },
+    {
+      "archive_path": "assets/logic/capital_districts_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/capital_districts_logic.scindex",
+      "size_bytes": 3460
+    },
+    {
+      "archive_path": "assets/logic/capital_leagues.csv",
+      "extracted_path": ".work/apk-source/logic/capital_leagues.csv",
+      "size_bytes": 759
+    },
+    {
+      "archive_path": "assets/logic/capital_missions.csv",
+      "extracted_path": ".work/apk-source/logic/capital_missions.csv",
+      "size_bytes": 1562
+    },
+    {
+      "archive_path": "assets/logic/capital_obstacles.csv",
+      "extracted_path": ".work/apk-source/logic/capital_obstacles.csv",
+      "size_bytes": 1704
+    },
+    {
+      "archive_path": "assets/logic/capital_obstacles_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/capital_obstacles_logic.scindex",
+      "size_bytes": 31188
+    },
+    {
+      "archive_path": "assets/logic/capital_projectiles.csv",
+      "extracted_path": ".work/apk-source/logic/capital_projectiles.csv",
+      "size_bytes": 1932
+    },
+    {
+      "archive_path": "assets/logic/capital_reputation.csv",
+      "extracted_path": ".work/apk-source/logic/capital_reputation.csv",
+      "size_bytes": 760
+    },
+    {
+      "archive_path": "assets/logic/capital_ruins.csv",
+      "extracted_path": ".work/apk-source/logic/capital_ruins.csv",
+      "size_bytes": 8126
+    },
+    {
+      "archive_path": "assets/logic/capital_spells.csv",
+      "extracted_path": ".work/apk-source/logic/capital_spells.csv",
+      "size_bytes": 2005
+    },
+    {
+      "archive_path": "assets/logic/capital_squads.csv",
+      "extracted_path": ".work/apk-source/logic/capital_squads.csv",
+      "size_bytes": 416
+    },
+    {
+      "archive_path": "assets/logic/capital_traps.csv",
+      "extracted_path": ".work/apk-source/logic/capital_traps.csv",
+      "size_bytes": 1674
+    },
+    {
+      "archive_path": "assets/logic/capital_village_objects.csv",
+      "extracted_path": ".work/apk-source/logic/capital_village_objects.csv",
+      "size_bytes": 432
+    },
+    {
+      "archive_path": "assets/logic/character_items.csv",
+      "extracted_path": ".work/apk-source/logic/character_items.csv",
+      "size_bytes": 10363
+    },
+    {
+      "archive_path": "assets/logic/characters.csv",
+      "extracted_path": ".work/apk-source/logic/characters.csv",
+      "size_bytes": 39475
+    },
+    {
+      "archive_path": "assets/logic/chat_locales.csv",
+      "extracted_path": ".work/apk-source/logic/chat_locales.csv",
+      "size_bytes": 488
+    },
+    {
+      "archive_path": "assets/logic/clan_tags.csv",
+      "extracted_path": ".work/apk-source/logic/clan_tags.csv",
+      "size_bytes": 552
+    },
+    {
+      "archive_path": "assets/logic/collection_item_seasons.csv",
+      "extracted_path": ".work/apk-source/logic/collection_item_seasons.csv",
+      "size_bytes": 1083
+    },
+    {
+      "archive_path": "assets/logic/collection_items.csv",
+      "extracted_path": ".work/apk-source/logic/collection_items.csv",
+      "size_bytes": 4330
+    },
+    {
+      "archive_path": "assets/logic/collection_rarities.csv",
+      "extracted_path": ".work/apk-source/logic/collection_rarities.csv",
+      "size_bytes": 480
+    },
+    {
+      "archive_path": "assets/logic/consumables.csv",
+      "extracted_path": ".work/apk-source/logic/consumables.csv",
+      "size_bytes": 954
+    },
+    {
+      "archive_path": "assets/logic/cookbook_armies.csv",
+      "extracted_path": ".work/apk-source/logic/cookbook_armies.csv",
+      "size_bytes": 1712
+    },
+    {
+      "archive_path": "assets/logic/decos_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/decos_logic.scindex",
+      "size_bytes": 147400
+    },
+    {
+      "archive_path": "assets/logic/effects_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/effects_logic.scindex",
+      "size_bytes": 1498808
+    },
+    {
+      "archive_path": "assets/logic/emotes.csv",
+      "extracted_path": ".work/apk-source/logic/emotes.csv",
+      "size_bytes": 1183
+    },
+    {
+      "archive_path": "assets/logic/emotes_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/emotes_logic.scindex",
+      "size_bytes": 7076
+    },
+    {
+      "archive_path": "assets/logic/expendable_combat_items.csv",
+      "extracted_path": ".work/apk-source/logic/expendable_combat_items.csv",
+      "size_bytes": 2506
+    },
+    {
+      "archive_path": "assets/logic/experience_levels.csv",
+      "extracted_path": ".work/apk-source/logic/experience_levels.csv",
+      "size_bytes": 1328
+    },
+    {
+      "archive_path": "assets/logic/experience_levels_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/experience_levels_logic.scindex",
+      "size_bytes": 40564
+    },
+    {
+      "archive_path": "assets/logic/forge.csv",
+      "extracted_path": ".work/apk-source/logic/forge.csv",
+      "size_bytes": 377
+    },
+    {
+      "archive_path": "assets/logic/gem_bundles.csv",
+      "extracted_path": ".work/apk-source/logic/gem_bundles.csv",
+      "size_bytes": 5326
+    },
+    {
+      "archive_path": "assets/logic/globals.csv",
+      "extracted_path": ".work/apk-source/logic/globals.csv",
+      "size_bytes": 6040
+    },
+    {
+      "archive_path": "assets/logic/guardians.csv",
+      "extracted_path": ".work/apk-source/logic/guardians.csv",
+      "size_bytes": 869
+    },
+    {
+      "archive_path": "assets/logic/hero_flags.csv",
+      "extracted_path": ".work/apk-source/logic/hero_flags.csv",
+      "size_bytes": 369
+    },
+    {
+      "archive_path": "assets/logic/heroes.csv",
+      "extracted_path": ".work/apk-source/logic/heroes.csv",
+      "size_bytes": 10522
+    },
+    {
+      "archive_path": "assets/logic/league_tier_migrations.csv",
+      "extracted_path": ".work/apk-source/logic/league_tier_migrations.csv",
+      "size_bytes": 298
+    },
+    {
+      "archive_path": "assets/logic/league_tiers.csv",
+      "extracted_path": ".work/apk-source/logic/league_tiers.csv",
+      "size_bytes": 3015
+    },
+    {
+      "archive_path": "assets/logic/leagues.csv",
+      "extracted_path": ".work/apk-source/logic/leagues.csv",
+      "size_bytes": 1508
+    },
+    {
+      "archive_path": "assets/logic/leagues2.csv",
+      "extracted_path": ".work/apk-source/logic/leagues2.csv",
+      "size_bytes": 1540
+    },
+    {
+      "archive_path": "assets/logic/legend_prestige_rewards.csv",
+      "extracted_path": ".work/apk-source/logic/legend_prestige_rewards.csv",
+      "size_bytes": 192
+    },
+    {
+      "archive_path": "assets/logic/locales.csv",
+      "extracted_path": ".work/apk-source/logic/locales.csv",
+      "size_bytes": 1864
+    },
+    {
+      "archive_path": "assets/logic/mini_levels.csv",
+      "extracted_path": ".work/apk-source/logic/mini_levels.csv",
+      "size_bytes": 937
+    },
+    {
+      "archive_path": "assets/logic/missions.csv",
+      "extracted_path": ".work/apk-source/logic/missions.csv",
+      "size_bytes": 10126
+    },
+    {
+      "archive_path": "assets/logic/npcs.csv",
+      "extracted_path": ".work/apk-source/logic/npcs.csv",
+      "size_bytes": 9254
+    },
+    {
+      "archive_path": "assets/logic/obstacles.csv",
+      "extracted_path": ".work/apk-source/logic/obstacles.csv",
+      "size_bytes": 4443
+    },
+    {
+      "archive_path": "assets/logic/obstacles_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/obstacles_logic.scindex",
+      "size_bytes": 55052
+    },
+    {
+      "archive_path": "assets/logic/offer_settings.csv",
+      "extracted_path": ".work/apk-source/logic/offer_settings.csv",
+      "size_bytes": 449
+    },
+    {
+      "archive_path": "assets/logic/pass_tasks.csv",
+      "extracted_path": ".work/apk-source/logic/pass_tasks.csv",
+      "size_bytes": 10008
+    },
+    {
+      "archive_path": "assets/logic/pets.csv",
+      "extracted_path": ".work/apk-source/logic/pets.csv",
+      "size_bytes": 5749
+    },
+    {
+      "archive_path": "assets/logic/player_tags.csv",
+      "extracted_path": ".work/apk-source/logic/player_tags.csv",
+      "size_bytes": 610
+    },
+    {
+      "archive_path": "assets/logic/price_points.csv",
+      "extracted_path": ".work/apk-source/logic/price_points.csv",
+      "size_bytes": 2986
+    },
+    {
+      "archive_path": "assets/logic/projectiles.csv",
+      "extracted_path": ".work/apk-source/logic/projectiles.csv",
+      "size_bytes": 10127
+    },
+    {
+      "archive_path": "assets/logic/random_reward_boxes.csv",
+      "extracted_path": ".work/apk-source/logic/random_reward_boxes.csv",
+      "size_bytes": 3977
+    },
+    {
+      "archive_path": "assets/logic/random_reward_pools.csv",
+      "extracted_path": ".work/apk-source/logic/random_reward_pools.csv",
+      "size_bytes": 511
+    },
+    {
+      "archive_path": "assets/logic/random_rewards.csv",
+      "extracted_path": ".work/apk-source/logic/random_rewards.csv",
+      "size_bytes": 6008
+    },
+    {
+      "archive_path": "assets/logic/reengagement_pass_tasks.csv",
+      "extracted_path": ".work/apk-source/logic/reengagement_pass_tasks.csv",
+      "size_bytes": 1222
+    },
+    {
+      "archive_path": "assets/logic/regions.csv",
+      "extracted_path": ".work/apk-source/logic/regions.csv",
+      "size_bytes": 3787
+    },
+    {
+      "archive_path": "assets/logic/resources.csv",
+      "extracted_path": ".work/apk-source/logic/resources.csv",
+      "size_bytes": 1563
+    },
+    {
+      "archive_path": "assets/logic/scenery_clickable_locations.csv",
+      "extracted_path": ".work/apk-source/logic/scenery_clickable_locations.csv",
+      "size_bytes": 385
+    },
+    {
+      "archive_path": "assets/logic/scenery_clickables.csv",
+      "extracted_path": ".work/apk-source/logic/scenery_clickables.csv",
+      "size_bytes": 841
+    },
+    {
+      "archive_path": "assets/logic/seasonal_defense.csv",
+      "extracted_path": ".work/apk-source/logic/seasonal_defense.csv",
+      "size_bytes": 372
+    },
+    {
+      "archive_path": "assets/logic/seasonal_defense_archetypes.csv",
+      "extracted_path": ".work/apk-source/logic/seasonal_defense_archetypes.csv",
+      "size_bytes": 590
+    },
+    {
+      "archive_path": "assets/logic/seasonal_defense_modules.csv",
+      "extracted_path": ".work/apk-source/logic/seasonal_defense_modules.csv",
+      "size_bytes": 2181
+    },
+    {
+      "archive_path": "assets/logic/shields.csv",
+      "extracted_path": ".work/apk-source/logic/shields.csv",
+      "size_bytes": 468
+    },
+    {
+      "archive_path": "assets/logic/skins.csv",
+      "extracted_path": ".work/apk-source/logic/skins.csv",
+      "size_bytes": 25936
+    },
+    {
+      "archive_path": "assets/logic/skins_logic.scindex",
+      "extracted_path": ".work/apk-source/logic/skins_logic.scindex",
+      "size_bytes": 459992
+    },
+    {
+      "archive_path": "assets/logic/special_abilities.csv",
+      "extracted_path": ".work/apk-source/logic/special_abilities.csv",
+      "size_bytes": 27373
+    },
+    {
+      "archive_path": "assets/logic/spells.csv",
+      "extracted_path": ".work/apk-source/logic/spells.csv",
+      "size_bytes": 14417
+    },
+    {
+      "archive_path": "assets/logic/squads.csv",
+      "extracted_path": ".work/apk-source/logic/squads.csv",
+      "size_bytes": 1015
+    },
+    {
+      "archive_path": "assets/logic/star_bonus.csv",
+      "extracted_path": ".work/apk-source/logic/star_bonus.csv",
+      "size_bytes": 441
+    },
+    {
+      "archive_path": "assets/logic/starter_pass.csv",
+      "extracted_path": ".work/apk-source/logic/starter_pass.csv",
+      "size_bytes": 169
+    },
+    {
+      "archive_path": "assets/logic/starter_pass_tasks.csv",
+      "extracted_path": ".work/apk-source/logic/starter_pass_tasks.csv",
+      "size_bytes": 2291
+    },
+    {
+      "archive_path": "assets/logic/super_licences.csv",
+      "extracted_path": ".work/apk-source/logic/super_licences.csv",
+      "size_bytes": 638
+    },
+    {
+      "archive_path": "assets/logic/tasks.csv",
+      "extracted_path": ".work/apk-source/logic/tasks.csv",
+      "size_bytes": 13416
+    },
+    {
+      "archive_path": "assets/logic/townhall_levels.csv",
+      "extracted_path": ".work/apk-source/logic/townhall_levels.csv",
+      "size_bytes": 2386
+    },
+    {
+      "archive_path": "assets/logic/traps.csv",
+      "extracted_path": ".work/apk-source/logic/traps.csv",
+      "size_bytes": 4292
+    },
+    {
+      "archive_path": "assets/logic/upgrade_data.csv",
+      "extracted_path": ".work/apk-source/logic/upgrade_data.csv",
+      "size_bytes": 362
+    },
+    {
+      "archive_path": "assets/logic/upgrade_tasks.csv",
+      "extracted_path": ".work/apk-source/logic/upgrade_tasks.csv",
+      "size_bytes": 432
+    },
+    {
+      "archive_path": "assets/logic/variables.csv",
+      "extracted_path": ".work/apk-source/logic/variables.csv",
+      "size_bytes": 2017
+    },
+    {
+      "archive_path": "assets/logic/village_backgrounds.csv",
+      "extracted_path": ".work/apk-source/logic/village_backgrounds.csv",
+      "size_bytes": 6014
+    },
+    {
+      "archive_path": "assets/logic/village_objects.csv",
+      "extracted_path": ".work/apk-source/logic/village_objects.csv",
+      "size_bytes": 1649
+    },
+    {
+      "archive_path": "assets/logic/villager_apprentices.csv",
+      "extracted_path": ".work/apk-source/logic/villager_apprentices.csv",
+      "size_bytes": 764
+    },
+    {
+      "archive_path": "assets/logic/war.csv",
+      "extracted_path": ".work/apk-source/logic/war.csv",
+      "size_bytes": 294
+    },
+    {
+      "archive_path": "assets/logic/war_leagues.csv",
+      "extracted_path": ".work/apk-source/logic/war_leagues.csv",
+      "size_bytes": 1191
+    },
+    {
+      "archive_path": "assets/logic/weapons.csv",
+      "extracted_path": ".work/apk-source/logic/weapons.csv",
+      "size_bytes": 1346
+    }
+  ],
+  "extension_counts": {
+    ".bin": 1,
+    ".binarypb": 1,
+    ".css": 1,
+    ".csv": 144,
+    ".dat": 1,
+    ".flat": 1,
+    ".fnt": 2,
+    ".frag": 2,
+    ".glb": 422,
+    ".html": 1,
+    ".js": 4,
+    ".json": 803,
+    ".mp3": 14,
+    ".mp4": 2,
+    ".ogg": 17,
+    ".otf": 1,
+    ".pem": 2,
+    ".png": 83,
+    ".prof": 1,
+    ".profm": 1,
+    ".properties": 1,
+    ".sc": 1,
+    ".scattachment": 2803,
+    ".scdb": 1,
+    ".scindex": 21,
+    ".sctx": 164,
+    ".shader": 92,
+    ".si": 112,
+    ".spe": 2,
+    ".spg": 2,
+    ".strings": 1,
+    ".tag": 1,
+    ".ttf": 21,
+    ".txt": 3,
+    ".xml": 278,
+    ".z": 1,
+    ".zflex": 1,
+    "[no extension]": 5
+  },
+  "top_level_directory_counts": {
+    "assets.scdb": 1,
+    "base-attachments": 2803,
+    "boombox": 1,
+    "braze-html-bridge.js": 1,
+    "braze-html-in-app-message-bridge.js": 1,
+    "build.tag": 1,
+    "com": 4,
+    "csv": 37,
+    "data": 3,
+    "dexopt": 2,
+    "fingerprint.json": 1,
+    "flutter_assets": 757,
+    "font": 11,
+    "fontawesome-webfont.ttf": 1,
+    "gfxconfig": 1,
+    "globals.json": 1,
+    "globals_definition.json": 1,
+    "helpshift": 2,
+    "image": 36,
+    "khbieklakjmh.dat": 1,
+    "localization": 23,
+    "logic": 104,
+    "music": 31,
+    "res": 283,
+    "sc": 1,
+    "sc3d": 631,
+    "sentry-debug-meta.properties": 1,
+    "sentry-external-modules.txt": 1,
+    "shaders": 92,
+    "sirius": 4,
+    "supercell_id_config.json": 1,
+    "titan": 8,
+    "ui": 166,
+    "video": 2
+  },
+  "classification_note": "3D counts include every file under an explicit sc3d/3d path and recognized model/mesh names or extensions. Asset path records are indexes, not extracted model binaries. Actual models remain in the source APK.",
+  "index_layout": {
+    "2d": "2D/UI image and texture paths",
+    "3d": "3D model, mesh, material/texture, and other files under 3D asset paths",
+    "other": "Other or unclassified APK asset paths"
+  },
+  "apk_build_version": "19.32.4"
+}

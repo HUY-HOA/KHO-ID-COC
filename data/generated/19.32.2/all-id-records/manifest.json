@@ -1,9 +1,35 @@
 {
   "game_version": "19.32.2",
   "note": "Split by source table and chunk. Complete table rows are stored under tables/. ID records keep only key and identifier-like columns.",
-  "record_count": 287404,
+  "record_count": 297727,
   "chunk_size": 5000,
   "tables": [
+    {
+      "table": "csv/3d",
+      "source_file": "csv/3d.csv",
+      "category": "other_game_data",
+      "record_count": 6,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/3d/part-0001.json",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "table": "csv/3d_environment",
+      "source_file": "csv/3d_environment.csv",
+      "category": "other_game_data",
+      "record_count": 48,
+      "chunk_count": 1,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/3d_environment/part-0001.json",
+          "count": 48
+        }
+      ]
+    },
     {
       "table": "csv/animation_expressions",
       "source_file": "csv/animation_expressions.csv",
@@ -256,6 +282,27 @@
         {
           "path": "all-id-records/csv/hud_infos/part-0001.json",
           "count": 6
+        }
+      ]
+    },
+    {
+      "table": "csv/particle_effects_3d",
+      "source_file": "csv/particle_effects_3d.csv",
+      "category": "other_game_data",
+      "record_count": 10269,
+      "chunk_count": 3,
+      "chunks": [
+        {
+          "path": "all-id-records/csv/particle_effects_3d/part-0001.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/csv/particle_effects_3d/part-0002.json",
+          "count": 5000
+        },
+        {
+          "path": "all-id-records/csv/particle_effects_3d/part-0003.json",
+          "count": 269
         }
       ]
     },

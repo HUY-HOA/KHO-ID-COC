@@ -6,16 +6,34 @@
     "license": "AGPL-3.0",
     "role": "decoder only; no community sample ID data is imported"
   },
-  "source_binary_indexes": 17,
-  "prepared_inputs": 17,
-  "decoded_indexes": 17,
-  "failed_indexes": 0,
-  "parsed_row_count": 11749,
-  "global_id_entry_count": 11749,
-  "distinct_global_id_count": 11749,
+  "source_binary_indexes": 21,
+  "prepared_inputs": 21,
+  "decoded_indexes": 5,
+  "failed_indexes": 16,
+  "parsed_row_count": 1204,
+  "global_id_entry_count": 1204,
+  "distinct_global_id_count": 1204,
   "rows_without_global_id": 0,
   "chunk_size": 1000,
   "outcomes": [
+    {
+      "source_file": "csv/3d_environment_logic.scindex",
+      "status": "decoded",
+      "output_key": "csv__3d_environment_logic",
+      "row_count": 48,
+      "global_id_count": 48,
+      "rows_without_global_id": 0,
+      "reference_csv": "csv/3d_environment.csv"
+    },
+    {
+      "source_file": "csv/3d_logic.scindex",
+      "status": "decoded",
+      "output_key": "csv__3d_logic",
+      "row_count": 6,
+      "global_id_count": 6,
+      "rows_without_global_id": 0,
+      "reference_csv": "csv/3d.csv"
+    },
     {
       "source_file": "csv/animation_expressions_logic.scindex",
       "status": "decoded",
@@ -45,130 +63,100 @@
     },
     {
       "source_file": "csv/assets_logic.scindex",
-      "status": "decoded",
-      "output_key": "csv__assets_logic",
-      "row_count": 57,
-      "global_id_count": 57,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/assets.json'",
       "reference_csv": "csv/assets.csv"
     },
     {
       "source_file": "csv/boombox_logic.scindex",
-      "status": "decoded",
-      "output_key": "csv__boombox_logic",
-      "row_count": 1,
-      "global_id_count": 1,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/boombox.json'",
       "reference_csv": "csv/boombox.csv"
     },
     {
       "source_file": "csv/hints_logic.scindex",
-      "status": "decoded",
-      "output_key": "csv__hints_logic",
-      "row_count": 155,
-      "global_id_count": 155,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/hints.json'",
       "reference_csv": "csv/hints.csv"
     },
     {
+      "source_file": "csv/particle_effects_3d_logic.scindex",
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/particle_effects_3d.json'",
+      "reference_csv": "csv/particle_effects_3d.csv"
+    },
+    {
       "source_file": "csv/particle_emitters_logic.scindex",
-      "status": "decoded",
-      "output_key": "csv__particle_emitters_logic",
-      "row_count": 4854,
-      "global_id_count": 4854,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/particle_emitters.json'",
       "reference_csv": null
     },
     {
       "source_file": "csv/skin_cameras_logic.scindex",
-      "status": "decoded",
-      "output_key": "csv__skin_cameras_logic",
-      "row_count": 17,
-      "global_id_count": 17,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/skin_cameras.json'",
       "reference_csv": "csv/skin_cameras.csv"
     },
     {
+      "source_file": "data/assetdata.scindex",
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/assetdata.json'",
+      "reference_csv": null
+    },
+    {
       "source_file": "logic/capital_decos_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__capital_decos_logic",
-      "row_count": 29,
-      "global_id_count": 29,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/capital_decos.json'",
       "reference_csv": null
     },
     {
       "source_file": "logic/capital_districts_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__capital_districts_logic",
-      "row_count": 9,
-      "global_id_count": 9,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/capital_districts.json'",
       "reference_csv": "logic/capital_districts.csv"
     },
     {
       "source_file": "logic/capital_obstacles_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__capital_obstacles_logic",
-      "row_count": 82,
-      "global_id_count": 82,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/capital_obstacles.json'",
       "reference_csv": "logic/capital_obstacles.csv"
     },
     {
       "source_file": "logic/decos_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__decos_logic",
-      "row_count": 257,
-      "global_id_count": 257,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/decos.json'",
       "reference_csv": null
     },
     {
       "source_file": "logic/effects_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__effects_logic",
-      "row_count": 4027,
-      "global_id_count": 4027,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/effects.json'",
       "reference_csv": null
     },
     {
       "source_file": "logic/emotes_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__emotes_logic",
-      "row_count": 20,
-      "global_id_count": 20,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/emotes.json'",
       "reference_csv": "logic/emotes.csv"
     },
     {
       "source_file": "logic/experience_levels_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__experience_levels_logic",
-      "row_count": 500,
-      "global_id_count": 500,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/experience_levels.json'",
       "reference_csv": "logic/experience_levels.csv"
     },
     {
       "source_file": "logic/obstacles_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__obstacles_logic",
-      "row_count": 142,
-      "global_id_count": 142,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/obstacles.json'",
       "reference_csv": "logic/obstacles.csv"
     },
     {
       "source_file": "logic/skins_logic.scindex",
-      "status": "decoded",
-      "output_key": "logic__skins_logic",
-      "row_count": 449,
-      "global_id_count": 449,
-      "rows_without_global_id": 0,
+      "status": "failed",
+      "error": "ENOENT: no such file or directory, open '.work/scindex-input/csv/skins.json'",
       "reference_csv": "logic/skins.csv"
     }
   ],
-  "parser_log_tail": "decode  animation_expressions_logic.scindex  -> animation_expressions.json       1 rows, 0 raw  (0.2s)\ndecode  animation_transitions_logic.scindex  -> animation_transitions.json       9 rows, 0 raw  (0.0s)\ndecode  animations_logic.scindex             -> animations.json               1140 rows, 410 raw  (6.0s)\ndecode  assets_logic.scindex                 -> assets.json                     57 rows, 0 raw  (0.0s)\ndecode  boombox_logic.scindex                -> boombox.json                     1 rows, 0 raw  (0.0s)\ndecode  capital_decos_logic.scindex          -> capital_decos.json              29 rows, 0 raw  (0.0s)\ndecode  capital_districts_logic.scindex      -> capital_districts.json           9 rows, 0 raw  (0.0s)\ndecode  capital_obstacles_logic.scindex      -> capital_obstacles.json          82 rows, 0 raw  (0.0s)\ndecode  decos_logic.scindex                  -> decos.json                     257 rows, 0 raw  (0.0s)\ndecode  effects_logic.scindex                -> effects.json                  4027 rows, 0 raw  (1.2s)\ndecode  emotes_logic.scindex                 -> emotes.json                     20 rows, 0 raw  (0.0s)\ndecode  experience_levels_logic.scindex      -> experience_levels.json         500 rows, 0 raw  (0.0s)\ndecode  hints_logic.scindex                  -> hints.json                     155 rows, 0 raw  (0.0s)\ndecode  obstacles_logic.scindex              -> obstacles.json                 142 rows, 0 raw  (0.0s)\ndecode  particle_emitters_logic.scindex      -> particle_emitters.json        4854 rows, 0 raw  (0.9s)\ndecode  skin_cameras_logic.scindex           -> skin_cameras.json               17 rows, 0 raw  (0.0s)\ndecode  skins_logic.scindex                  -> skins.json                     449 rows, 0 raw  (0.0s)\ndone: 17 ok, 0 failed\n"
+  "parser_log_tail": "decode  3d_environment_logic.scindex         -> 3d_environment.json             48 rows, 0 raw  (0.0s)\ndecode  3d_logic.scindex                     -> 3d.json                          6 rows, 0 raw  (0.0s)\ndecode  animation_expressions_logic.scindex  -> animation_expressions.json       1 rows, 0 raw  (0.0s)\ndecode  animation_transitions_logic.scindex  -> animation_transitions.json       9 rows, 0 raw  (0.0s)\ndecode  animations_logic.scindex             -> animations.json               1140 rows, 410 raw  (7.9s)\nrow count (781) does not match header (31679)\n"
 }

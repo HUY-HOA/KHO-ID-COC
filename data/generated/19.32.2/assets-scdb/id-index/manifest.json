@@ -1,6 +1,6 @@
 {
   "game_version": "19.32.2",
-  "entry_count": 16493,
+  "entry_count": 26417,
   "global_id_entry_count": 0,
   "distinct_global_id_count": 0,
   "chunk_size": 5000,
@@ -8,7 +8,7 @@
     {
       "table": "meta",
       "source_file": "assets.scdb",
-      "entry_count": 16493,
+      "entry_count": 26417,
       "global_id_entry_count": 0,
       "chunks": [
         {
@@ -25,7 +25,15 @@
         },
         {
           "path": "assets-scdb/id-index/meta/part-0004.json",
-          "entry_count": 1493
+          "entry_count": 5000
+        },
+        {
+          "path": "assets-scdb/id-index/meta/part-0005.json",
+          "entry_count": 5000
+        },
+        {
+          "path": "assets-scdb/id-index/meta/part-0006.json",
+          "entry_count": 1417
         }
       ],
       "shortid_entry_count": 357,

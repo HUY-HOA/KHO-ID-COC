@@ -1,0 +1,631 @@
+{
+  "source_file": "csv/3d_environment_logic.scindex",
+  "first_row_index": 0,
+  "row_count": 48,
+  "rows": [
+    {
+      "Name": "Default",
+      "GlobalID": 74000000,
+      "f0": "sc3d/irradiance_game.png",
+      "f1": 2,
+      "f2": "sc3d/env_game.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000000",
+        "idx": 0,
+        "hash8": "88303f3d9f787398"
+      }
+    },
+    {
+      "Name": "DefaultMenu",
+      "GlobalID": 74000001,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000001",
+        "idx": 1,
+        "hash8": "a6d0266c138a116b"
+      }
+    },
+    {
+      "Name": "DefaultWardrobe",
+      "GlobalID": 74000002,
+      "f0": "sc3d/irradiance_wardrobe.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000002",
+        "idx": 2,
+        "hash8": "fee9a090fda20e10"
+      }
+    },
+    {
+      "Name": "BB",
+      "GlobalID": 74000003,
+      "f0": "sc3d/irradiance_game_bb.png",
+      "f1": 2,
+      "f2": "sc3d/env_game_bb.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000003",
+        "idx": 3,
+        "hash8": "c23da52a3d4a7290"
+      }
+    },
+    {
+      "Name": "BBMenu",
+      "GlobalID": 74000004,
+      "f0": "sc3d/irradiance_menu_bb.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_bb.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000004",
+        "idx": 4,
+        "hash8": "f7760db59aad354c"
+      }
+    },
+    {
+      "Name": "BBWardrobe",
+      "GlobalID": 74000005,
+      "f0": "sc3d/irradiance_wardrobe.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000005",
+        "idx": 5,
+        "hash8": "503810536e597f1c"
+      }
+    },
+    {
+      "Name": "Anime",
+      "GlobalID": 74000006,
+      "f0": "sc3d/irradiance_game_toon.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_toon.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000006",
+        "idx": 6,
+        "hash8": "ab34b4a7689d79d6"
+      }
+    },
+    {
+      "Name": "AnimeMenu",
+      "GlobalID": 74000007,
+      "f0": "sc3d/irradiance_menu_toon.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_toon.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000007",
+        "idx": 7,
+        "hash8": "5df38f50d4ee7708"
+      }
+    },
+    {
+      "Name": "AnimeWardrobe",
+      "GlobalID": 74000008,
+      "f0": "sc3d/irradiance_wardrobe_toon.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_toon.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000008",
+        "idx": 8,
+        "hash8": "6a797e441f7e442a"
+      }
+    },
+    {
+      "Name": "Clasharama",
+      "GlobalID": 74000009,
+      "f0": "sc3d/irradiance_game_clasharama.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_clasharama.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000009",
+        "idx": 9,
+        "hash8": "f0207ccc4b475896"
+      }
+    },
+    {
+      "Name": "ClasharamaMenu",
+      "GlobalID": 74000010,
+      "f0": "sc3d/irradiance_menu_clasharama.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_clasharama.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000010",
+        "idx": 10,
+        "hash8": "3ff6c8d1a46ebe41"
+      }
+    },
+    {
+      "Name": "ClasharamaWardrobe",
+      "GlobalID": 74000011,
+      "f0": "sc3d/irradiance_wardrobe_clasharama.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_clasharama.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000011",
+        "idx": 11,
+        "hash8": "0d1b8e2c91b11771"
+      }
+    },
+    {
+      "Name": "NecroWardrobe",
+      "GlobalID": 74000012,
+      "f0": "sc3d/irradiance_necrowardrobe.png",
+      "f1": 2,
+      "f2": "sc3d/env_necro_wardrobe.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000012",
+        "idx": 12,
+        "hash8": "db72370898ed8f09"
+      }
+    },
+    {
+      "Name": "NecroGame",
+      "GlobalID": 74000013,
+      "f0": "sc3d/irradiance_necrogame.png",
+      "f1": 2,
+      "f2": "sc3d/env_necrogame.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000013",
+        "idx": 13,
+        "hash8": "f584f67c673e773f"
+      }
+    },
+    {
+      "Name": "NecroMenu",
+      "GlobalID": 74000014,
+      "f0": "sc3d/irradiance_necrowardrobe.png",
+      "f1": 2,
+      "f2": "sc3d/env_necro_wardrobe.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000014",
+        "idx": 14,
+        "hash8": "02610c44b433e60b"
+      }
+    },
+    {
+      "Name": "Anime26",
+      "GlobalID": 74000015,
+      "f0": "sc3d/irradiance_menu_anime26.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000015",
+        "idx": 15,
+        "hash8": "971fd10e203eed07"
+      }
+    },
+    {
+      "Name": "Anime26Menu",
+      "GlobalID": 74000016,
+      "f0": "sc3d/irradiance_menu_anime26.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000016",
+        "idx": 16,
+        "hash8": "06b41da732d23db0"
+      }
+    },
+    {
+      "Name": "Anime26Wardrobe",
+      "GlobalID": 74000017,
+      "f0": "sc3d/irradiance_menu_anime26.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000017",
+        "idx": 17,
+        "hash8": "141d159918343efb"
+      }
+    },
+    {
+      "Name": "Anime26WardrobeAQ",
+      "GlobalID": 74000018,
+      "f0": "sc3d/irradiance_menu_anime26_aq.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26_aq.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000018",
+        "idx": 18,
+        "hash8": "ef242931cbcc6f17"
+      }
+    },
+    {
+      "Name": "Anime26WardrobeBK",
+      "GlobalID": 74000019,
+      "f0": "sc3d/irradiance_menu_anime26.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000019",
+        "idx": 19,
+        "hash8": "2d7dbf3ece91044c"
+      }
+    },
+    {
+      "Name": "Anime26WardrobeDD",
+      "GlobalID": 74000020,
+      "f0": "sc3d/irradiance_menu_anime26_dd.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26_dd.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000020",
+        "idx": 20,
+        "hash8": "e0f09de3168c703c"
+      }
+    },
+    {
+      "Name": "Anime26WardrobeGW",
+      "GlobalID": 74000021,
+      "f0": "sc3d/irradiance_menu_anime26_gw.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26_gw.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000021",
+        "idx": 21,
+        "hash8": "b36e0a14dd59267a"
+      }
+    },
+    {
+      "Name": "Anime26WardrobeMP",
+      "GlobalID": 74000022,
+      "f0": "sc3d/irradiance_menu_anime26_mp.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26_mp.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000022",
+        "idx": 22,
+        "hash8": "92da6cf35b15a9a9"
+      }
+    },
+    {
+      "Name": "Anime26WardrobeRC",
+      "GlobalID": 74000023,
+      "f0": "sc3d/irradiance_menu_anime26_rc.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_anime26_rc.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000023",
+        "idx": 23,
+        "hash8": "693eef079c4f2cce"
+      }
+    },
+    {
+      "Name": "GoldSamuraiWardobe",
+      "GlobalID": 74000024,
+      "f0": "sc3d/irradiance_wardrobe_goldsam_bk.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe_goldsam_bk.png",
+      "f3": 16,
+      "_x": {
+        "key": "74000024",
+        "idx": 24,
+        "hash8": "d04be264d331965d"
+      }
+    },
+    {
+      "Name": "Manga26WardrobeAQ",
+      "GlobalID": 74000025,
+      "f0": "sc3d/irradiance_menu_manga_aq.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_manga_aq.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000025",
+        "idx": 25,
+        "hash8": "e85e494e56cddb60"
+      }
+    },
+    {
+      "Name": "Manga26WardrobeBK",
+      "GlobalID": 74000026,
+      "f0": "sc3d/irradiance_menu_manga_bk.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_manga_bk.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000026",
+        "idx": 26,
+        "hash8": "7c2aeaab35910f5b"
+      }
+    },
+    {
+      "Name": "Manga26WardrobeDD",
+      "GlobalID": 74000027,
+      "f0": "sc3d/irradiance_menu_manga_dd.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_manga_dd.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000027",
+        "idx": 27,
+        "hash8": "78e875bfad76fc64"
+      }
+    },
+    {
+      "Name": "Manga26WardrobeGW",
+      "GlobalID": 74000028,
+      "f0": "sc3d/irradiance_menu_manga_gw.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_manga_gw.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000028",
+        "idx": 28,
+        "hash8": "05d32c2359d044f5"
+      }
+    },
+    {
+      "Name": "Manga26WardrobeMP",
+      "GlobalID": 74000029,
+      "f0": "sc3d/irradiance_menu_manga_mp.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_manga_mp.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000029",
+        "idx": 29,
+        "hash8": "d9c214fb286d77ea"
+      }
+    },
+    {
+      "Name": "Manga26WardrobeRC",
+      "GlobalID": 74000030,
+      "f0": "sc3d/irradiance_menu_manga_rc.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_manga_rc.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000030",
+        "idx": 30,
+        "hash8": "0dda0e1b4e62e8e7"
+      }
+    },
+    {
+      "Name": "TCG26GameAQ",
+      "GlobalID": 74000031,
+      "f0": "sc3d/irradiance_menu_tcg26_aq.png",
+      "f1": 2,
+      "f2": "sc3d/env_game_tcg26_aq.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000031",
+        "idx": 31,
+        "hash8": "2cfe34062b33495b"
+      }
+    },
+    {
+      "Name": "TCG26GameRC",
+      "GlobalID": 74000032,
+      "f0": "sc3d/irradiance_game_tcg26_rc.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_tcg26_rc.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000032",
+        "idx": 32,
+        "hash8": "75ea700b1f0a56b4"
+      }
+    },
+    {
+      "Name": "TCG26WardrobeAQ",
+      "GlobalID": 74000033,
+      "f0": "sc3d/irradiance_menu_tcg26_aq.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_tcg26_aq.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000033",
+        "idx": 33,
+        "hash8": "9b7312def6839521"
+      }
+    },
+    {
+      "Name": "TCG26WardrobeBk",
+      "GlobalID": 74000034,
+      "f0": "sc3d/irradiance_menu_tcg26_bk.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_tcg26_bk.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000034",
+        "idx": 34,
+        "hash8": "ec5bdac123a6c7b9"
+      }
+    },
+    {
+      "Name": "TCG26WardrobeDD",
+      "GlobalID": 74000035,
+      "f0": "sc3d/irradiance_menu_tcg26_dd.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_tcg26_dd.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000035",
+        "idx": 35,
+        "hash8": "229cff08e4efc865"
+      }
+    },
+    {
+      "Name": "TCG26WardrobeGW",
+      "GlobalID": 74000036,
+      "f0": "sc3d/irradiance_menu_tcg26_gw.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_tcg26_gw.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000036",
+        "idx": 36,
+        "hash8": "4aabb36cd362924b"
+      }
+    },
+    {
+      "Name": "TCG26WardrobeRC",
+      "GlobalID": 74000037,
+      "f0": "sc3d/irradiance_menu_tcg26_rc.png",
+      "f1": 2,
+      "f2": "sc3d/env_menu_tcg26_rc.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000037",
+        "idx": 37,
+        "hash8": "238b416f3942341e"
+      }
+    },
+    {
+      "Name": "TCG26GameGW",
+      "GlobalID": 74000038,
+      "f0": "sc3d/irradiance_game_tcg26_gw.png",
+      "f1": 2,
+      "f2": "sc3d/env_game_tcg26_gw.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000038",
+        "idx": 38,
+        "hash8": "eebbc8dfba7a7353"
+      }
+    },
+    {
+      "Name": "Th19wardrobe_aq",
+      "GlobalID": 74000039,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe_aqth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000039",
+        "idx": 39,
+        "hash8": "370d6e5f783c6f9b"
+      }
+    },
+    {
+      "Name": "Th19wardrobe_bk",
+      "GlobalID": 74000040,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe_bkth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000040",
+        "idx": 40,
+        "hash8": "4b1cb61cb0dce3b2"
+      }
+    },
+    {
+      "Name": "Th19wardrobe_dd",
+      "GlobalID": 74000041,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe_ddth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000041",
+        "idx": 41,
+        "hash8": "0b994350e43908fa"
+      }
+    },
+    {
+      "Name": "Th19wardrobe_gw",
+      "GlobalID": 74000042,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe_gwth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000042",
+        "idx": 42,
+        "hash8": "f176651faab102c2"
+      }
+    },
+    {
+      "Name": "Th19wardrobe_mp",
+      "GlobalID": 74000043,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe_mpth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000043",
+        "idx": 43,
+        "hash8": "760def9179914fd9"
+      }
+    },
+    {
+      "Name": "Th19wardrobe_rc",
+      "GlobalID": 74000044,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_wardrobe_rcth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000044",
+        "idx": 44,
+        "hash8": "f9f1c31cce657033"
+      }
+    },
+    {
+      "Name": "Th19game_aq",
+      "GlobalID": 74000045,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_game_aqth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000045",
+        "idx": 45,
+        "hash8": "09dcdc3ef2be93c1"
+      }
+    },
+    {
+      "Name": "Th19game_dd",
+      "GlobalID": 74000046,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_game_ddth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000046",
+        "idx": 46,
+        "hash8": "b6640282faa7dc3f"
+      }
+    },
+    {
+      "Name": "Th19game_rc",
+      "GlobalID": 74000047,
+      "f0": "sc3d/irradiance_menu.png",
+      "f1": 2,
+      "f2": "sc3d/env_game_rcth19.png",
+      "f3": 1,
+      "_x": {
+        "key": "74000047",
+        "idx": 47,
+        "hash8": "e8195f8829ca7134"
+      }
+    }
+  ]
+}

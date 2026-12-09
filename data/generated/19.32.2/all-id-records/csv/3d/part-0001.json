@@ -1,0 +1,78 @@
+{
+  "category": "other_game_data",
+  "table": "csv/3d",
+  "source_file": "csv/3d.csv",
+  "record_count": 6,
+  "records": [
+    {
+      "row_index": 3,
+      "primary_id": "69000000",
+      "internal_name": "Mortar Rocket",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Mortar Rocket",
+        "GlobalID": "69000000",
+        "Texture": "sc3d/mortar_rocket_01_tex.sctx",
+        "ParticleEffect3D": "rocket_trail_01"
+      }
+    },
+    {
+      "row_index": 4,
+      "primary_id": "69000001",
+      "internal_name": "Mortar Rocket 2",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Mortar Rocket 2",
+        "GlobalID": "69000001",
+        "Texture": "sc3d/mortar_rocket_02_tex.sctx",
+        "ParticleEffect3D": "rocket_trail_01"
+      }
+    },
+    {
+      "row_index": 5,
+      "primary_id": "69000002",
+      "internal_name": "Mortar Rocket 5",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Mortar Rocket 5",
+        "GlobalID": "69000002",
+        "Texture": "sc3d/mortar_rocket_05_tex.sctx",
+        "ParticleEffect3D": "rocket_trail_01"
+      }
+    },
+    {
+      "row_index": 6,
+      "primary_id": "69000003",
+      "internal_name": "April25_RRAltProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "April25_RRAltProjectile",
+        "GlobalID": "69000003",
+        "Texture": "sc3d/april25_rrlb_a.sctx"
+      }
+    },
+    {
+      "row_index": 7,
+      "primary_id": "69000004",
+      "internal_name": "April25_RRProjectile",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "April25_RRProjectile",
+        "GlobalID": "69000004",
+        "Texture": "sc3d/april25_rrlb_a.sctx"
+      }
+    },
+    {
+      "row_index": 8,
+      "primary_id": "69000005",
+      "internal_name": "Firecracker Tower Projectile lvl1",
+      "text_id": null,
+      "identifier_fields": {
+        "Name": "Firecracker Tower Projectile lvl1",
+        "GlobalID": "69000005",
+        "Texture": "sc3d/merged_archer_scattershot_projectile_lvl1_tex.sctx",
+        "ParticleEffect3D": "ps_projectile_firecrackertower_trail"
+      }
+    }
+  ]
+}

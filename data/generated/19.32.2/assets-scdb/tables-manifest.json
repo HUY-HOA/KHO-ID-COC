@@ -30,8 +30,8 @@
       "shortid_entries": 357,
       "distinct_shortids": 357,
       "three_d_asset_rows": 4962,
-      "identifier_entries": 16493,
-      "fields_stripped_3d_asset_refs": 14886,
+      "identifier_entries": 26417,
+      "fields_stripped_3d_asset_refs": 4962,
       "row_chunks": [
         {
           "path": "assets-scdb/tables/meta/part-0001.json",
@@ -77,7 +77,15 @@
         },
         {
           "path": "assets-scdb/id-index/meta/part-0004.json",
-          "entry_count": 1493
+          "entry_count": 5000
+        },
+        {
+          "path": "assets-scdb/id-index/meta/part-0005.json",
+          "entry_count": 5000
+        },
+        {
+          "path": "assets-scdb/id-index/meta/part-0006.json",
+          "entry_count": 1417
         }
       ]
     }
