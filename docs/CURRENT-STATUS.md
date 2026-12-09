@@ -135,3 +135,20 @@ Kết quả catalog đã xuất bản:
 - Binary gốc còn tại `binary-indexes/data__assetdata.scindex.bin`, SHA-256 `bd5e29bd26e5d1d356f686c7aaf958012660f49f695e14abc8e214f1d280ff9d`.
 
 Đã thêm `scripts/query-scindex-assets.py` để tra table/key/path/ExportName. `scripts/query-ids.py` và `scripts/query-assets.py` vẫn giữ độc lập. Các bài CI parser đã đạt; workflow query smoke test đang được bổ sung.
+
+
+## 11. Exact assetdata crosswalk — published snapshot
+
+Published at `data/generated/19.32.2/assetdata-links/` and built by `scripts/build-assetdata-link-map.py`; lookup via `scripts/query-assetdata-links.py`. The manifest covers 31,679 records:
+| Table | Source rows | Exact link | Stored binary / remaining |
+|---|---:|---:|---:|
+| `swf` | 803 | 803 to SCDB UUID + asset-map | 341 stored; 462 not present in supplied APK |
+| `movie-clip` | 26,675 | 26,675 to exact SWF path/bundle | 17,872 point to stored SWF; 8,803 depend on missing bundle binary |
+| `sound` | 3,420 | 1,681 exact APK path keys | 1,681 stored; 1,739 not in asset-map |
+| `swf-texture` | 781 | no exact path/UUID mapping | opaque key + raw binary payload references retained |
+
+All SWF path matches use exact `assetdata path == assets.scdb.assetFilename`, and the UUID must resolve to an asset-map row with the same source row/file. Sound uses exact `apk-path:<path>`. No fuzzy matching was used.
+
+Example verified join: `april25_event_building` → `sc/april25.sc` → UUID `4b18244b-d09a-61d0-30ce-2e6cf4f180b2` → `attachment-assets/files/sc/april25.sc`. This is a low-level container/export link, not yet entity GlobalID or artwork level/Base verification.
+
+Follow-up gaps: inspect the 462 SWF bundles absent from APK via allowed official sources; investigate the 781 SWF-texture opaque keys and their payload structure; inspect the 1,739 sound paths absent from asset-map. Keep them referenced and unresolved until exact source/binary evidence is found. Overall coverage remains `partial`.
