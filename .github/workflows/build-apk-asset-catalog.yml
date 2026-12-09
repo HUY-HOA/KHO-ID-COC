@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Check out ID archive
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -234,5 +236,7 @@ jobs:
             echo "No APK catalog changes."
           else
             git commit -m "Add APK 19.32.4 2D and 3D asset ID catalog"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
