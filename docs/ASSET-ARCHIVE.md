@@ -147,3 +147,17 @@ For fingerprint 19.32.2:
 - 781 SWF-texture records remain opaque payload references with no exact asset UUID/path mapping.
 
 A successful container/export link does not by itself mean a rendered image/model is available, nor does it prove an entity GlobalID, Base, role or level. The artwork resolver must continue to enforce its independent verification rules.
+
+
+## Logic table integration: entity fields, SWF exports and direct 2D/3D paths
+
+The additional `logic-asset-links/` layer scans all 93 populated logic tables. It preserves direct references such as `SWF`, `IconSWF`, `BigPictureSWF`, `Geometry`, `Texture`, icon paths and other file-valued fields. Direct path references are joined using exact `assets.scdb.meta.assetFilename` + UUID + asset-map key validation. SWF export references are joined only by the exact tuple `(SWF path, ExportName)` against `assetdata.scindex/movie-clip`.
+
+Fingerprint 19.32.2 result:
+- 22,068 source rows, 7,668 direct explicit path references.
+- 7,469 direct path mappings exact; 199 direct paths unresolved.
+- 4,903 exact SWF ExportName matches; 4,872 link to stored SWF bundle binaries, 31 link to metadata-only records.
+- 143 export references are unresolved against exact movie-clip tuples.
+- 788 additional level-row references use a path from the active contiguous entity group as a candidate; each was confirmed by an exact movie-clip tuple. These are not direct row GlobalIDs.
+
+The registry intentionally separates binary availability from mapping evidence. An exact ExportName-to-SWF match does not prove the export has already been rendered, that its role is correct, or that it is an entity's canonical level artwork. Base/role/level artwork verification and SC/SCTX rendering remain separate tasks.
