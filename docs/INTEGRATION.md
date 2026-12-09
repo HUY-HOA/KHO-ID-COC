@@ -13,6 +13,7 @@ The file points to:
 - active_catalog.paths.3d_manifest
 - attachment, media, registry and support-assets manifests
 - the original game fingerprint and fingerprint summary
+- the selected APK resource bundle at apk-resource-assets/manifest.json
 - summary counts and coverage status
 
 Build the version root as:
@@ -154,6 +155,7 @@ Currently available in the repository:
 - direct 2D and 3D file directories;
 - attachment and media extraction scripts;
 - font, shader and game fingerprint extraction;
+- 1,093 selected Flutter, Android, game-logic, CSV and localization resources;
 - a GlobalID/ShortID/UUID mapping generator;
 - validation and latest-pointer generators.
 
