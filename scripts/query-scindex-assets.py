@@ -103,7 +103,8 @@ def row_matches(row: dict[str, Any], args: argparse.Namespace) -> bool:
 def main() -> int:
     args = parse_args()
     root = version_root(args.version_root)
-    manifest_path = root / CATALOG_RELATIVE / "manifest.json"
+    catalog_root = safe_path(root, CATALOG_RELATIVE.as_posix())
+    manifest_path = catalog_root / "manifest.json"
     manifest = read_json(manifest_path)
 
     if args.table_list:
@@ -141,7 +142,7 @@ def main() -> int:
         if args.table is not None and table.get("table_name", "").casefold() != args.table.casefold():
             continue
         for chunk in table.get("chunks", []):
-            chunk_path = safe_path(root, str(chunk.get("path", "")))
+            chunk_path = safe_path(catalog_root, str(chunk.get("path", "")))
             payload = read_json(chunk_path)
             for row in payload.get("rows", []):
                 if not row_matches(row, args):
