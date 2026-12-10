@@ -124,7 +124,7 @@ python3 scripts/audit-unresolved-asset-refs.py --version-root data/generated/19.
 python3 scripts/validate-artwork-registry.py --registry data/generated/19.32.2/artwork-registry/registry.json --catalog-root data/generated/19.32.2 --check-files
 ```
 
-Artwork schema/validator hiện mới là hợp đồng và bộ kiểm tra. Canonical registry chưa được populate; chưa có mapping nào được đánh dấu VERIFIED bởi việc thêm schema/validator.
+Canonical artwork registry hiện đã được populate với 1.826 item identities và 1.904 binary candidates; toàn bộ binary vẫn `NEEDS_REVIEW` và canonical `mappings` hiện có 0 quan hệ. `artwork-registry/mapping-candidates.json` là lớp liên kết exact để ưu tiên review; nó không tự gán Base/role/level và không thay thế mapping đã được phê duyệt. Không có mapping nào được đánh dấu `VERIFIED` chỉ vì schema, parser hoặc preview đã chạy.
 
 
 Lệnh tự đọc data/latest.json; có thể chỉ định `--version-root data/generated/19.32.2` để truy vấn một phiên bản cũ.
