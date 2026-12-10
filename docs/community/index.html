@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Tra cứu GlobalID và tài nguyên APK-derived của Clash of Clans.">
+  <title>Clash of Clans — Community ID Archive</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">COC</div>
+      <div>
+        <p class="eyebrow">INDEPENDENT COMMUNITY DATA ARCHIVE</p>
+        <h1>Clash of Clans ID Archive</h1>
+      </div>
+    </div>
+    <a class="source-link" href="https://github.com/HUY-HOA/Clash-of-Clans-ID" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">APK-DERIVED · VERSIONED · TRACEABLE</p>
+      <h2>Tra cứu ID và tài nguyên từ một nơi</h2>
+      <p class="intro-copy">Tìm GlobalID, tên nội bộ, TID, bảng nguồn và những file asset có liên kết chính xác trong catalog đang hoạt động.</p>
+      <form id="search-form" class="search-form">
+        <label class="sr-only" for="search-input">Tìm GlobalID, tên, TID hoặc bảng nguồn</label>
+        <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Nhập GlobalID, Town Hall, TID_BUILDING...">
+        <button type="submit">Tra cứu</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Đang tải catalog…</p>
+      <div id="stats" class="stats" aria-label="Thông tin catalog"></div>
+    </section>
+
+    <div class="workspace">
+      <section class="results-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SEARCH RESULTS</p>
+            <h2>Kết quả</h2>
+          </div>
+          <span id="result-count" class="count">0</span>
+        </div>
+        <div id="results" class="results-list">
+          <p class="empty-state">Catalog sẽ xuất hiện sau khi tải xong.</p>
+        </div>
+      </section>
+
+      <section id="detail-panel" class="detail-panel panel" hidden aria-live="polite">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SOURCE PROVENANCE</p>
+            <h2 id="detail-title">Chi tiết ID</h2>
+          </div>
+          <span id="detail-version" class="version-label"></span>
+        </div>
+        <div id="detail-summary"></div>
+        <div class="detail-section">
+          <h3>Tham chiếu nguồn</h3>
+          <div id="source-references"></div>
+        </div>
+        <div class="detail-section">
+          <h3>Asset liên kết chính xác</h3>
+          <p class="muted">Liên kết asset không đồng nghĩa artwork đã được duyệt đúng Base, vai trò hoặc cấp độ.</p>
+          <div id="asset-results"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Kho dữ liệu độc lập, không được Supercell chứng thực. ID/game data trong catalog chính có nguồn từ APK được ghi trong manifest.</p>
+    <p><a href="../INTEGRATION.md">Tài liệu tích hợp</a> · <a href="../CURRENT-STATUS.md">Trạng thái kỹ thuật</a></p>
+  </footer>
+</body>
+</html>
