@@ -50,7 +50,8 @@ class ScExportPreviewTests(unittest.TestCase):
             if "--extract" in command:
                 out=Path(command[command.index("-o")+1])
                 out.mkdir(parents=True,exist_ok=True)
-                (out/"icon_cannon.png").write_bytes(b"png")
+                from PIL import Image
+                Image.new("RGBA",(4,4),(255,0,0,255)).save(out/"icon_cannon.png",format="PNG")
                 return SimpleNamespace(returncode=0,stdout="Extracted",stderr="")
             raise AssertionError(command)
         return run
