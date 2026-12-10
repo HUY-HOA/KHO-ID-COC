@@ -169,3 +169,16 @@ Hoàn tất khi:
 - Android lazy loading/cache/offline không làm crash hoặc hiện ảnh sai.
 
 Không đặt mục tiêu 100% bằng mọi giá. NOT_AVAILABLE/UNRESOLVED là kết quả hợp lệ khi nguồn không có hoặc chưa đủ bằng chứng.
+
+
+## 14. Schema và validator đã được bổ sung
+
+Repository đã có:
+- `schemas/artwork-registry.schema.json`: JSON Schema cho item, binary asset, mapping, evidence và ngoại lệ dùng chung asset.
+- `scripts/validate-artwork-registry.py`: validator độc lập, không tự tạo mapping hoặc nâng candidate thành VERIFIED.
+- `tests/test-validate-artwork-registry.py`: regression tests cho Base, role, level/progression, trạng thái binary, hash, aliasGroup, shared asset exception và field không hợp lệ.
+- `.github/workflows/test-artwork-registry.yml`: CI kiểm tra schema JSON, compile validator và test.
+
+Quy tắc validator gồm: item Base phải khớp mapping Base; asset verifiedBase phải khớp mapping Base; GLOBAL asset dùng cho HOME/BUILDER cần sharedAssetException được duyệt; LEVEL_ARTWORK bắt buộc level + NORMAL; SUPERCHARGE_ARTWORK bắt buộc level + SUPERCHARGE; ENTITY_ICON không được gắn level/form; TRANSFORMED_FORM cần form; mapping VERIFIED đòi hỏi binary VERIFIED, file lưu, SHA-256, evidence, reviewer và timestamp. Asset dùng chung nhiều cấp phải có aliasGroup và evidence; asset dùng qua nhiều item/Base phải có ngoại lệ được duyệt. Có thể chạy `--check-files` để xác minh file thật, kích thước và SHA-256.
+
+**Giới hạn hiện tại:** mới bổ sung schema/validator/CI; canonical registry theo APK fingerprint chưa được populate, chưa có item/artwork mapping nào được tự động tuyên bố VERIFIED. Không được coi việc validator test fixture đạt là artwork catalog đã hoàn thành. Khi populate, phải tạo entry cho từng item kể cả khi chưa có artwork và chỉ dùng bằng chứng APK/nguồn Supercell chính thức theo các mục trên.
