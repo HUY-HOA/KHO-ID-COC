@@ -172,13 +172,19 @@ def make_link(
             "assetKey": asset_key,
         }
     else:
-        candidate_status, physical_asset = exact_stored_asset(
-            catalog_root, asset_record, artwork_assets_by_storage
-        )
+        resolution = source_ref.get("asset_path_resolution") or {}
+        resolved_status = str(resolution.get("mapping_status") or "not_found_exact")
+        if asset_record is None and resolved_status not in {"matched_exact", "metadata_only"}:
+            candidate_status, physical_asset = "UNRESOLVED_DIRECT_REFERENCE", None
+        else:
+            candidate_status, physical_asset = exact_stored_asset(
+                catalog_root, asset_record, artwork_assets_by_storage
+            )
         if candidate_status == "EXACT_STORED_ARTWORK_BINARY_CANDIDATE":
             candidate_status = "EXACT_DIRECT_ARTWORK_BINARY_CANDIDATE"
         relation = {
             "type": "DIRECT_ASSET_PATH",
+            "resolutionStatus": resolved_status,
             "assetKey": (asset_record or {}).get("asset_key"),
             "assetType": (asset_record or {}).get("asset_type"),
             "assetFilename": (asset_record or {}).get("asset_filename"),
