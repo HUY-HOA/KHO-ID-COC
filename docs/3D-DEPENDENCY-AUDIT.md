@@ -44,14 +44,20 @@ The initial structural audit records the GLB v2 envelope and per-chunk hashes. A
 SCTX companions and Supercell-specific attachments require their own format/dependency decoder. Model-to-GlobalID/Base/level mappings require exact source evidence and must be added to the canonical artwork registry only after review.
 
 
-## Current APK format finding
+## Current APK format finding and decoder status
 
-The first APK-derived model inspected has a GLB v2 outer header but its first chunk is \`FLA2\`, followed by \`BIN\`; it does not use the standard first \`JSON\` chunk expected by ordinary glTF readers. This is a Supercell Odin-style container, not evidence that the model file is corrupt.
+The APK-derived GLB v2 files use a Supercell Odin layout: a first \`FLA2\` FlatBuffer chunk followed by \`BIN\`, rather than the ordinary glTF JSON chunk. The files are not corrupt because they do not contain JSON.
 
-The audit preserves this distinction:
-- Container/hash validation can pass while the model payload remains \`preserved_unparsed\`.
-- The report must not claim mesh/material/animation counts or dependency resolution for FLA2 until a compatible decoder has actually decoded those fields.
-- A public optional Blender decoder reference is [Daniil-SV/gltf-Supercell-IO](https://github.com/Daniil-SV/gltf-Supercell-IO). Its repository declares GPL-3.0 and Blender 5.2+ requirements. It is not vendored into this archive or treated as a COC-LIO runtime dependency. Any future integration needs an explicit license/architecture review.
+The initial structural audit validates the outer container, chunk boundaries, manifest size and SHA-256. A separate metadata workflow subsequently decoded all 422 Odin FLA2 chunks using a pinned transient checkout of [Daniil-SV/gltf-Supercell-IO](https://github.com/Daniil-SV/gltf-Supercell-IO). That upstream project declares GPL-3.0 and Blender 5.2+ requirements. Its decoder is not vendored into this archive or included in COC-LIO.
+
+Current report: \`data/generated/19.32.2/3d-assets/odin-model-decode-report.json\`.
+- 422/422 files passed integrity and metadata decoding.
+- 1,129 mesh/primitive records, 69,220 nodes, 115 skins.
+- 136 meshDataInfo records, 272 vertex descriptors, 789 vertex attributes.
+- 139 Odin material records and animation metadata in 290 models.
+- All 1,129 primitive-to-meshDataInfo references are valid; zero buffer-layout or Odin validation failures.
+
+This is a decoded metadata/layout report, not a complete render pipeline. The report does not prove that SCTX companions are associated with the correct model/material, that shaders are supported on Android, or that any model has been rendered in COC-LIO. Exact model-to-GlobalID/Base/level mappings remain separate registry work.
 
 
 ## Decoded Odin metadata snapshot — 10/12/2026
