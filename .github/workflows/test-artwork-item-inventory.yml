@@ -6,6 +6,11 @@ on:
     paths:
       - "scripts/build-artwork-item-inventory.py"
       - "tests/test-build-artwork-item-inventory.py"
+      - "scripts/build-artwork-registry.py"
+      - "tests/test-build-artwork-registry.py"
+      - "schemas/artwork-registry.schema.json"
+      - "scripts/validate-artwork-registry.py"
+      - "tests/test-validate-artwork-registry.py"
       - ".github/workflows/test-artwork-item-inventory.yml"
       - "data/generated/19.32.2/global-id-index/**"
       - "data/generated/19.32.2/tables/logic/**"
@@ -33,11 +38,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile inventory builder
-        run: python3 -m py_compile scripts/build-artwork-item-inventory.py
+      - name: Validate registry schema and compile tools
+        run: |
+          python3 -m json.tool schemas/artwork-registry.schema.json > /dev/null
+          python3 -m py_compile scripts/build-artwork-item-inventory.py
+          python3 -m py_compile scripts/build-artwork-registry.py
+          python3 -m py_compile scripts/validate-artwork-registry.py
 
-      - name: Run inventory builder tests
-        run: python3 tests/test-build-artwork-item-inventory.py -v
+      - name: Run inventory and registry builder tests
+        run: |
+          python3 tests/test-build-artwork-item-inventory.py -v
+          python3 tests/test-build-artwork-registry.py -v
+          python3 tests/test-validate-artwork-registry.py -v
 
       - name: Build inventory from direct APK CSV GlobalID rows
         run: |
@@ -61,18 +73,42 @@ jobs:
           print("Direct CSV GlobalID artwork item candidate inventory passed.")
           PY
 
-      - name: Upload candidate inventory report
+      - name: Seed and validate canonical artwork registry
+        run: |
+          python3 scripts/build-artwork-registry.py \
+            --catalog-root data/generated/19.32.2 \
+            --candidates data/generated/19.32.2/artwork-registry/item-inventory.candidates.json \
+            --output data/generated/19.32.2/artwork-registry/registry.json
+          python3 scripts/validate-artwork-registry.py \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --catalog-root data/generated/19.32.2
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          registry = json.loads(Path("data/generated/19.32.2/artwork-registry/registry.json").read_text(encoding="utf-8"))
+          assert len(registry["items"]) == 1826, len(registry["items"])
+          assert registry["assets"] == []
+          assert registry["mappings"] == []
+          assert all(item["base"] == "UNKNOWN" for item in registry["items"])
+          assert all(item["coverageStatus"] == "UNKNOWN" for item in registry["items"])
+          assert all(item["sourceReferences"] for item in registry["items"])
+          print("Canonical item identity registry passed: 1826 items; no unverified assets/mappings.")
+          PY
+
+      - name: Upload item inventory and canonical registry
         uses: actions/upload-artifact@v4
         with:
-          name: apk-artwork-item-inventory-candidates
-          path: data/generated/19.32.2/artwork-registry/item-inventory.candidates.json
+          name: apk-artwork-item-inventory-and-registry
+          path: |
+            data/generated/19.32.2/artwork-registry/item-inventory.candidates.json
+            data/generated/19.32.2/artwork-registry/registry.json
           if-no-files-found: error
 
       - name: Commit versioned candidate inventory
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/generated/19.32.2/artwork-registry/item-inventory.candidates.json
+          git add data/generated/19.32.2/artwork-registry/item-inventory.candidates.json data/generated/19.32.2/artwork-registry/registry.json
           if git diff --cached --quiet; then
             echo "Candidate inventory is unchanged."
           else
