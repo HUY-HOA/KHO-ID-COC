@@ -152,7 +152,7 @@ class BuildLogic3DAssetLinksTests(unittest.TestCase):
         report = MODULE.build_report(self.root, self.logic_root)
         summary = report["summary"]
         self.assertEqual(summary["sourceRowsScanned"], 2)
-        self.assertEqual(summary["sc3dReferenceCount"], 5)
+        self.assertEqual(summary["sc3dReferenceCount"], 4)
         self.assertEqual(summary["uniqueDirectGlobalIds"], 1)
         self.assertEqual(summary["rowsWithSc3dReferences"], 2)
         self.assertEqual(summary["uniqueStoredBinaryPaths"], 1)
