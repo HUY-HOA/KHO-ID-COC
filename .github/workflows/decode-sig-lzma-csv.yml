@@ -9,9 +9,7 @@ on:
       - ".github/workflows/decode-sig-lzma-csv.yml"
       - "data/latest.json"
       - "data/generated/19.32.2/apk-resource-assets/manifest.json"
-      - "data/generated/19.32.2/apk-resource-assets/files/csv/client_globals.csv"
-      - "data/generated/19.32.2/apk-resource-assets/files/logic/globals.csv"
-      - "data/generated/19.32.2/apk-resource-assets/files/logic/village_backgrounds.csv"
+      - "data/generated/19.32.2/apk-resource-assets/files/**/*.csv"
   pull_request:
     paths:
       - "scripts/decode-sig-lzma-csv.py"
@@ -49,8 +47,10 @@ jobs:
           from pathlib import Path
           root = Path("data/generated/19.32.2/sig-csv-decoded")
           report = json.loads((root / "report.json").read_text(encoding="utf-8"))
-          assert report["summary"]["resourceCount"] == 3, report["summary"]
-          assert report["summary"]["decodedResourceCount"] == 3, report["summary"]
+          assert report["summary"]["csvManifestEntryCount"] >= 3, report["summary"]
+          assert report["summary"]["compressedCandidateCount"] >= 3, report["summary"]
+          assert report["summary"]["failedCandidateCount"] == 0, report["failedCandidates"]
+          assert report["summary"]["decodedResourceCount"] == report["summary"]["compressedCandidateCount"], report["summary"]
           for item in report["resources"]:
               path = root / item["decodedOutputPath"]
               assert path.is_file() and path.stat().st_size == item["decodedSizeBytes"]
