@@ -4,7 +4,9 @@ const APP_SHELL = [
   "/community/styles.css",
   "/community/app.js",
   "/community/manifest.webmanifest",
-  "/community/icon.svg"
+  "/community/icon.svg",
+  "/community/icon-192.png",
+  "/community/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
