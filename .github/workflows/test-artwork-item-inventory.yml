@@ -18,6 +18,11 @@ on:
     paths:
       - "scripts/build-artwork-item-inventory.py"
       - "tests/test-build-artwork-item-inventory.py"
+      - "scripts/build-artwork-registry.py"
+      - "tests/test-build-artwork-registry.py"
+      - "schemas/artwork-registry.schema.json"
+      - "scripts/validate-artwork-registry.py"
+      - "tests/test-validate-artwork-registry.py"
       - ".github/workflows/test-artwork-item-inventory.yml"
       - "data/generated/19.32.2/global-id-index/**"
       - "data/generated/19.32.2/tables/logic/**"
