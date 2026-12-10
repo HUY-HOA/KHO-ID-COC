@@ -70,3 +70,10 @@ The preview builder is intentionally separate from source extraction:
 - The preview tool is an offline CI aid, not the Android runtime renderer.
 
 CI pins `texture2ddecoder==1.0.6` for ASTC block decoding. The PyPI project documents the BGRA output contract and identifies the wrapper/codecs as MIT-licensed: [texture2ddecoder on PyPI](https://pypi.org/project/texture2ddecoder/). The dependency is used only in the preview workflow; it is not copied into the game APK or runtime application.
+## SC container header and version-specific inspection
+
+The archive includes `scripts/audit-sc-container-versions.py`. It rechecks every canonical SC candidate against its stored byte length and SHA-256, then classifies the header using the exact `SC` magic, little-endian version and descriptor byte range. A version-5 header is only a `SC_V5_CANDIDATE`; it is not automatically treated as a successfully parsed file.
+
+For version-5 candidates only, `scripts/audit-sc5-parser-compatibility.py` invokes the pinned upstream `sc5-parser` tool in read-only `--info` mode. Non-v5 or invalid headers are skipped. The parser is pinned at commit `9108080256a0df6cd772d81afdbc26047d79d78d` and declared MIT by upstream. No parser source is vendored into this archive.
+
+Full license and dependency provenance is recorded in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). A successful `--info` result is a format-inspection result only; it does not prove that every export has all dependencies, that an image matches an item/Base/level, or that an Android renderer is available.
