@@ -131,12 +131,14 @@ def decode_catalog_resources(
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError) as error:
         raise SystemExit(f"Invalid APK resource manifest: {error}") from error
-    if manifest.get("game_data_version") != GAME_DATA_VERSION:
-        raise SystemExit("APK resource manifest fingerprint mismatch")
-    if manifest.get("source_apk_build_version") != SOURCE_APK_BUILD:
-        raise SystemExit("APK resource manifest build mismatch")
-    if manifest.get("source_apk_sha256") != SOURCE_APK_SHA256:
-        raise SystemExit("APK resource manifest source hash mismatch")
+    latest = json.loads((root / "data" / "latest.json").read_text(encoding="utf-8"))
+    active = latest.get("active_catalog") or {}
+    if active.get("game_data_version") != GAME_DATA_VERSION:
+        raise SystemExit("data/latest.json fingerprint mismatch")
+    if active.get("source_apk_build_version") != SOURCE_APK_BUILD:
+        raise SystemExit("data/latest.json APK build mismatch")
+    if active.get("source_apk_sha256") != SOURCE_APK_SHA256:
+        raise SystemExit("data/latest.json source APK hash mismatch")
 
     listed = {str(item.get("stored_path")): item for item in manifest.get("files", [])}
     reports: list[dict[str, Any]] = []
