@@ -174,7 +174,7 @@ def decompress_zstd(payload: bytes, max_output_size: int) -> bytes:
     return decoder.decompress(payload, max_output_size=max_output_size)
 
 
-def parse_sctx(
+def _parse_sctx_legacy(
     data: bytes,
     zstd_decompressor: Callable[[bytes, int], bytes] = decompress_zstd,
 ) -> dict[str, Any]:
@@ -329,6 +329,380 @@ def parse_sctx(
             "error": error,
         },
     }
+
+
+
+
+def fb_table(
+    data: bytes,
+    identifier: bytes | None = None,
+) -> tuple[int, int, int]:
+    """Return (table position, vtable position, object length) for one FlatBuffer root."""
+    if len(data) < 8:
+        raise ValueError("FlatBuffer is shorter than its root offset and identifier")
+    if identifier is not None and data[4:8] != identifier:
+        raise ValueError(
+            f"FlatBuffer identifier mismatch: expected {identifier!r}, got {data[4:8]!r}"
+        )
+    table_pos = u32(data, 0)
+    if table_pos < 4 or table_pos + 4 > len(data):
+        raise ValueError("FlatBuffer root table offset is outside the chunk")
+    vtable_distance = struct.unpack_from("<i", data, table_pos)[0]
+    vtable_pos = table_pos - vtable_distance
+    if vtable_pos < 0 or vtable_pos + 4 > len(data):
+        raise ValueError("FlatBuffer vtable offset is outside the chunk")
+    vtable_length = u16(data, vtable_pos)
+    object_length = u16(data, vtable_pos + 2)
+    if vtable_length < 4 or vtable_length % 2:
+        raise ValueError("Invalid FlatBuffer vtable length")
+    if vtable_pos + vtable_length > len(data):
+        raise ValueError("FlatBuffer vtable exceeds chunk bounds")
+    if table_pos + object_length > len(data):
+        raise ValueError("FlatBuffer table object exceeds chunk bounds")
+    return table_pos, vtable_pos, object_length
+
+
+def fb_field_pos(
+    data: bytes,
+    table_info: tuple[int, int, int],
+    field_index: int,
+) -> int | None:
+    table_pos, vtable_pos, object_length = table_info
+    vtable_length = u16(data, vtable_pos)
+    entry = vtable_pos + 4 + field_index * 2
+    if entry + 2 > vtable_pos + vtable_length:
+        return None
+    relative = u16(data, entry)
+    if relative == 0:
+        return None
+    if relative >= object_length:
+        raise ValueError(f"FlatBuffer field {field_index} points outside table object")
+    return table_pos + relative
+
+
+def fb_scalar(
+    data: bytes,
+    table_info: tuple[int, int, int],
+    field_index: int,
+    fmt: str,
+    default: int = 0,
+) -> int:
+    position = fb_field_pos(data, table_info, field_index)
+    if position is None:
+        return default
+    size = struct.calcsize(fmt)
+    if position + size > len(data):
+        raise ValueError(f"FlatBuffer scalar field {field_index} exceeds chunk bounds")
+    return int(struct.unpack_from(fmt, data, position)[0])
+
+
+def fb_target(
+    data: bytes,
+    table_info: tuple[int, int, int],
+    field_index: int,
+) -> int | None:
+    position = fb_field_pos(data, table_info, field_index)
+    if position is None:
+        return None
+    if position + 4 > len(data):
+        raise ValueError(f"FlatBuffer offset field {field_index} exceeds chunk bounds")
+    relative = u32(data, position)
+    target = position + relative
+    if target < 0 or target + 4 > len(data):
+        raise ValueError(f"FlatBuffer target for field {field_index} is outside chunk")
+    return target
+
+
+def fb_vector_bytes(
+    data: bytes,
+    table_info: tuple[int, int, int],
+    field_index: int,
+) -> bytes:
+    vector_pos = fb_target(data, table_info, field_index)
+    if vector_pos is None:
+        return b""
+    count = u32(data, vector_pos)
+    start = vector_pos + 4
+    end = start + count
+    if end > len(data):
+        raise ValueError(f"FlatBuffer byte vector field {field_index} exceeds chunk")
+    return data[start:end]
+
+
+def fnv1a_64(data: bytes) -> int:
+    value = 0xCBF29CE484222325
+    for byte in data:
+        value ^= byte
+        value = (value * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return value
+
+
+def parse_mipmap_chunks(data: bytes, level_count: int) -> list[dict[str, Any]]:
+    mipmaps: list[dict[str, Any]] = []
+    cursor = 0
+    for level in range(level_count):
+        if cursor + 4 > len(data):
+            raise ValueError(f"Missing nested MipMapData chunk for level {level}")
+        chunk_length = u32(data, cursor)
+        chunk_start = cursor + 4
+        chunk_end = chunk_start + chunk_length
+        if chunk_length < 8 or chunk_end > len(data):
+            raise ValueError(f"Invalid MipMapData chunk length for level {level}")
+        chunk = data[chunk_start:chunk_end]
+        info = fb_table(chunk)
+        hash_bytes = fb_vector_bytes(chunk, info, 3)
+        mipmaps.append({
+            "level": level,
+            "width": fb_scalar(chunk, info, 0, "<H"),
+            "height": fb_scalar(chunk, info, 1, "<H"),
+            "offset": fb_scalar(chunk, info, 2, "<i"),
+            "hashBytes": hash_bytes.hex(),
+            "hashAlgorithm": "FNV1A64" if hash_bytes else None,
+        })
+        cursor = chunk_end
+    if cursor != len(data):
+        raise ValueError(
+            f"Mipmap descriptor chunk has {len(data) - cursor} trailing bytes after {level_count} levels"
+        )
+    return mipmaps
+
+
+def parse_sctx_flatbuffer(
+    data: bytes,
+    zstd_decompressor: Callable[[bytes, int], bytes],
+) -> dict[str, Any]:
+    if len(data) < 16:
+        raise ValueError("SCTX file is shorter than minimum FlatBuffer container")
+    texture_chunk_length = u32(data, 0)
+    texture_chunk_start = 4
+    texture_chunk_end = texture_chunk_start + texture_chunk_length
+    if texture_chunk_length < 8 or texture_chunk_end > len(data):
+        raise ValueError("SCTX FlatBuffer texture chunk length is outside file bounds")
+    texture_chunk = data[texture_chunk_start:texture_chunk_end]
+    texture_info = fb_table(texture_chunk, b"SCTX")
+
+    pixel_format = fb_scalar(texture_chunk, texture_info, 1, "<i")
+    width = fb_scalar(texture_chunk, texture_info, 2, "<H")
+    height = fb_scalar(texture_chunk, texture_info, 3, "<H")
+    level_count = fb_scalar(texture_chunk, texture_info, 4, "<B", 1)
+    flags = fb_scalar(texture_chunk, texture_info, 6, "<I")
+    declared_data_length = fb_scalar(texture_chunk, texture_info, 7, "<I")
+    variant_target = fb_target(texture_chunk, texture_info, 10)
+    variant_summary: dict[str, Any] = {
+        "present": variant_target is not None,
+        "streamingIdCount": 0,
+        "streamingTextureCount": 0,
+        "streamingTextures": [],
+    }
+    if variant_target is not None:
+        variant_info = fb_table(
+            texture_chunk[variant_target - u32(texture_chunk, variant_target):],
+        )
+        # The schema's variant arrays are optional. Count them only when present.
+        id_vector = fb_target(
+            texture_chunk[variant_target - u32(texture_chunk, variant_target):],
+            variant_info,
+            0,
+        )
+        texture_chunk_view = texture_chunk[
+            variant_target - u32(texture_chunk, variant_target):
+        ]
+        if id_vector is not None:
+            variant_summary["streamingIdCount"] = u32(texture_chunk_view, id_vector)
+        texture_vector = fb_target(texture_chunk_view, variant_info, 1)
+        if texture_vector is not None:
+            count = u32(texture_chunk_view, texture_vector)
+            variant_summary["streamingTextureCount"] = count
+            # Preserve descriptors as counts only; their pixel payloads are not
+            # assumed to be external files or item mappings.
+            variant_summary["streamingTextures"] = [
+                {"index": i, "status": "present_in_flatbuffer"}
+                for i in range(count)
+            ]
+
+    if level_count < 1 or level_count > 64:
+        raise ValueError(f"Unexpected SCTX mipmap level count: {level_count}")
+    if texture_chunk_end + 4 > len(data):
+        raise ValueError("SCTX file has no mipmap descriptor chunk")
+    mipmap_chunk_length = u32(data, texture_chunk_end)
+    mipmap_chunk_start = texture_chunk_end + 4
+    mipmap_chunk_end = mipmap_chunk_start + mipmap_chunk_length
+    if mipmap_chunk_end > len(data):
+        raise ValueError("SCTX mipmap descriptor chunk exceeds file bounds")
+    mipmaps = parse_mipmap_chunks(
+        data[mipmap_chunk_start:mipmap_chunk_end],
+        level_count,
+    )
+
+    payload_offset = mipmap_chunk_end
+    padding_length = 0
+    if flags & 0x8:
+        aligned_offset = (payload_offset + 15) & ~15
+        padding_length = aligned_offset - payload_offset
+        if aligned_offset > len(data):
+            raise ValueError("SCTX alignment padding exceeds file bounds")
+        payload_offset = aligned_offset
+
+    stored_payload = data[payload_offset:]
+    compressed = bool(flags & 0x1)
+    decoded_payload: bytes | None = None
+    decompression_error = None
+    if compressed:
+        try:
+            limit = max(declared_data_length, 1)
+            decoded_payload = zstd_decompressor(
+                stored_payload,
+                min(max(limit * 4, limit), 512 * 1024 * 1024),
+            )
+        except Exception as error:
+            decompression_error = f"{type(error).__name__}: {error}"
+    else:
+        decoded_payload = stored_payload
+
+    mipmap_results: list[dict[str, Any]] = []
+    mipmap_errors = 0
+    if decoded_payload is not None:
+        for index, mipmap in enumerate(mipmaps):
+            offset = int(mipmap["offset"])
+            next_offset = (
+                int(mipmaps[index + 1]["offset"])
+                if index + 1 < len(mipmaps)
+                else len(decoded_payload)
+            )
+            result = dict(mipmap)
+            if offset < 0 or next_offset < offset or next_offset > len(decoded_payload):
+                result["payloadStatus"] = "INVALID_OFFSET_RANGE"
+                result["storedLength"] = None
+                mipmap_errors += 1
+                mipmap_results.append(result)
+                continue
+            level_data = decoded_payload[offset:next_offset]
+            expected_length = expected_texture_size(
+                pixel_format,
+                int(mipmap["width"]),
+                int(mipmap["height"]),
+            )
+            result["storedLength"] = len(level_data)
+            result["expectedLength"] = expected_length
+            result["sizeStatus"] = (
+                "MATCH" if expected_length is not None and len(level_data) == expected_length
+                else "MISMATCH" if expected_length is not None
+                else "UNKNOWN_FORMAT"
+            )
+            result["computedFnv1a64"] = f"{fnv1a_64(level_data):016x}"
+            expected_hash = bytes.fromhex(str(mipmap.get("hashBytes") or ""))
+            if expected_hash:
+                if len(expected_hash) != 8:
+                    result["hashStatus"] = "UNSUPPORTED_HASH_LENGTH"
+                else:
+                    expected_hash_value = int.from_bytes(expected_hash, "little")
+                    result["hashStatus"] = (
+                        "MATCH"
+                        if expected_hash_value == fnv1a_64(level_data)
+                        else "MISMATCH"
+                    )
+            else:
+                result["hashStatus"] = "NOT_PRESENT"
+            result["payloadStatus"] = (
+                "VALID"
+                if result["sizeStatus"] in {"MATCH", "UNKNOWN_FORMAT"}
+                and result["hashStatus"] in {"MATCH", "NOT_PRESENT"}
+                else "MISMATCH"
+            )
+            if result["payloadStatus"] != "VALID":
+                mipmap_errors += 1
+            mipmap_results.append(result)
+
+    decoded_length = len(decoded_payload) if decoded_payload is not None else None
+    declared_match = (
+        decoded_length == declared_data_length
+        if decoded_length is not None and declared_data_length > 0
+        else None
+    )
+    all_mipmaps_valid = (
+        decoded_payload is not None
+        and mipmap_errors == 0
+        and all(item["payloadStatus"] == "VALID" for item in mipmap_results)
+    )
+    if decoded_payload is None:
+        payload_status = "ZSTD_DECOMPRESSION_FAILED"
+    elif declared_match is False:
+        payload_status = (
+            "ZSTD_DECOMPRESSED_SIZE_MISMATCH" if compressed else "RAW_SIZE_MISMATCH"
+        )
+    elif all_mipmaps_valid:
+        payload_status = (
+            "ZSTD_DECOMPRESSED_SIZE_MATCH" if compressed else "RAW_SIZE_MATCH"
+        )
+    else:
+        payload_status = "MIPMAP_PAYLOAD_MISMATCH"
+
+    format_name = (
+        ASTC_FORMATS[pixel_format][0]
+        if pixel_format in ASTC_FORMATS
+        else PIXEL_FORMAT_NAMES.get(pixel_format, f"UNKNOWN_{pixel_format}")
+    )
+    return {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": len(data),
+        "streamingSection": {
+            "offset": texture_chunk_start,
+            "length": texture_chunk_length,
+            "flatbufferIdentifier": "SCTX",
+            "flatbufferRootOffset": u32(texture_chunk, 0),
+            "tableFieldCount": 11,
+        },
+        "texture": {
+            "pixelFormatId": pixel_format,
+            "pixelFormatName": format_name,
+            "width": width,
+            "height": height,
+            "mipmapLevelCount": level_count,
+            "flags": flags,
+            "isCompressed": compressed,
+            "usesPadding": bool(flags & 0x8),
+            "declaredDataLength": declared_data_length,
+            "declaredSizeStatus": (
+                "MATCH" if declared_match is True
+                else "MISMATCH" if declared_match is False
+                else "UNKNOWN"
+            ),
+            "variants": variant_summary,
+        },
+        "mainMetadata": {
+            "offset": mipmap_chunk_start,
+            "length": mipmap_chunk_length,
+            "mipmapCount": len(mipmap_results),
+            "mipmaps": mipmap_results,
+        },
+        "texturePayload": {
+            "offset": payload_offset,
+            "alignmentPaddingBytes": padding_length,
+            "storedLength": len(stored_payload),
+            "compression": "ZSTD" if compressed else "RAW",
+            "status": payload_status,
+            "decodedLength": decoded_length,
+            "decodedSha256": (
+                sha256_bytes(decoded_payload) if decoded_payload is not None else None
+            ),
+            "declaredDataLengthMatches": declared_match,
+            "mipmapErrors": mipmap_errors,
+            "error": decompression_error,
+            "storedSha256": sha256_bytes(stored_payload),
+        },
+    }
+
+
+def parse_sctx(
+    data: bytes,
+    zstd_decompressor: Callable[[bytes, int], bytes] = decompress_zstd,
+) -> dict[str, Any]:
+    """Parse FlatBuffers SCTX; retain a compatibility fallback for older fixtures."""
+    try:
+        return parse_sctx_flatbuffer(data, zstd_decompressor)
+    except (ValueError, struct.error, IndexError):
+        return _parse_sctx_legacy(data, zstd_decompressor)
 
 
 def build_report(
