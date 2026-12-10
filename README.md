@@ -312,3 +312,8 @@ Of the 1,472 references:
 - 162 unique 3D binary paths are stored. Some Geometry paths are shared by multiple GlobalIDs and are not promoted to approved shared-art mappings.
 
 Inspect an item with \`python3 scripts/query-logic-assets.py --global-id 52000000\`. The report records source table/row/field, exact path, UUID, storage path and binary status. This is direct APK resource provenance, not a reviewed artwork mapping or proof of Android rendering. Base remains UNKNOWN and canonical mappings remain empty.
+
+
+## Latest canonical artwork registry status — 2026-12-10
+
+The APK-backed numeric VillageType selector is now decoded from the same-build \`deeplinks.csv\` resource and accepted only after exact source/hash validation. Latest item Base counts: 103 BUILDER, 1 HOME, 1,722 UNKNOWN (1,826 direct APK CSV item identities total). The canonical registry preserves 1,904 binary candidates and currently has 0 item-to-artwork mappings. All candidates remain NEEDS_REVIEW; overall coverage is still partial. See [current technical status](docs/CURRENT-STATUS.md), [chat continuity](docs/CHAT-CONTINUITY.md) and [Base evidence review](docs/ARTWORK-BASE-EVIDENCE-REVIEW.md).
