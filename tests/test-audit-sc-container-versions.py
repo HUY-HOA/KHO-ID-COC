@@ -25,6 +25,15 @@ class ScHeaderTests(unittest.TestCase):
         self.assertEqual(result["descriptorSizeBytes"],4)
         self.assertEqual(result["descriptorSha256"],hashlib.sha256(b"FBS1").hexdigest())
 
+    def test_sc_v6_header_uses_flags_then_descriptor_size(self):
+        data=b"SC"+struct.pack("<I",6)+b"\\x01\\x02"+struct.pack("<I",4)+b"FBS1"+b"\\x28\\xb5\\x2f\\xfd"
+        result=MODULE.parse_sc_header(data)
+        self.assertEqual(result["formatStatus"],"SC_V6_CANDIDATE")
+        self.assertEqual(result["version"],6)
+        self.assertEqual(result["v6FlagsHex"],"0102")
+        self.assertEqual(result["descriptorRange"],[12,16])
+        self.assertEqual(result["descriptorSizeBytes"],4)
+
     def test_unknown_version_is_identified_without_guessing(self):
         data=b"SC"+struct.pack("<II",4,4)+b"DATA"
         result=MODULE.parse_sc_header(data)
