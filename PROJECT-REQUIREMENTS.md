@@ -106,17 +106,20 @@ Không tuyên bố “đủ 100% toàn bộ game” khi còn index chưa giải 
 
 ## 8. Tình trạng nền đã xác minh trong repository
 
-Snapshot sau đây là số liệu của catalog đang có trong repository khi tài liệu này được lập; khi cập nhật APK phải đọc lại manifest thay vì coi đây là số liệu vĩnh viễn:
+**Snapshot dữ liệu hiện hành:** APK build **19.32.4**, game-data fingerprint **19.32.2**, APK SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`. Các số bên dưới được đọc từ `data/latest.json` và manifest của fingerprint 19.32.2; đây là snapshot có phiên bản, không phải cam kết coverage toàn bộ game. Xem [docs/CURRENT-STATUS.md](docs/CURRENT-STATUS.md) để biết trạng thái, phân loại thiếu và lịch sử CI mới nhất.
 
-- APK nguồn: build **19.32.4**; embedded game-data fingerprint **19.32.2**.
-- CSV: **144/144** bảng đã decode.
-- SCINDEX: **20/21** index đã decode; `data/assetdata.scindex` còn lỗi vì parser đang tìm `csv/assetdata.json` nhưng file đầu vào không có (ENOENT). Cần điều tra dependency/input và không được bỏ quên.
-- ID index hiện có **365.422** identifier-like entries; GlobalID index hợp nhất **14.014 GlobalID duy nhất** và **17.080 source references** từ CSV/SCINDEX.
-- assets.scdb: **6.515** metadata rows; **357 ShortID** duy nhất; **6.515 UUID**; manifest ghi nhận **4.962** rows có dấu hiệu asset 3D.
-- Asset map hiện có **10.295** asset records; **4.992** records được nối tới file lưu trong repository; **14.170** tham chiếu tài nguyên, **14.036 matched**, **134 unresolved**.
-- File trực tiếp: **317** file 2D/UI và **631** file trong nhóm 3D (gồm GLB/SCTX/PNG companion theo inventory).
-- Base attachments: **1.122** payload visual đã trích (341 SC và 781 SCTX); chúng phải tiếp tục được phân loại theo đường dẫn nguồn, không mặc định tất cả đều là 2D.
-- Những con số trên là snapshot kiểm kê/catalog, không phải cam kết coverage toàn bộ game. Một số bảng/index và mapping vẫn cần xử lý.
+- CSV: **144/144** đã decode; tổng **297.727** dòng được giữ.
+- Identifier-like entries: **365.422**; GlobalID duy nhất hợp nhất CSV + SCINDEX: **14.014**; GlobalID source references: **17.080**.
+- SCINDEX: **21/21** source indexes prepared và decoded; **0 failed** ở catalog hiện tại; **45.069 parsed rows** tổng hợp. Trong đó multi-table `data/assetdata.scindex` có **31.679 rows** thuộc `swf-texture` (781), `swf` (803), `movie-clip` (26.675), `sound` (3.420). Binary gốc được giữ nguyên và lịch sử lỗi decoder cũ được lưu trong manifest.
+- assets.scdb: **6.515** metadata rows; **357 ShortID** duy nhất; **6.515 UUID** duy nhất.
+- Asset map: **10.295** records; **4.992** records có file thật lưu trong repository; **14.170** asset references, **14.036 matched**, **134 unresolved**.
+- File trực tiếp: **317** file 2D/UI; **631** file 3D (422 GLB, 138 SCTX, 71 PNG companions).
+- Visual attachments: **1.122** payload (341 SC, 781 SCTX); cần phân tích dependency/format, không mặc định tất cả là ảnh 2D.
+- Validator snapshot của catalog build đã xác minh **4.999/4.999 payload files** về size/SHA-256. Đây là số payload files được kiểm tra, không phải số asset records có binary.
+- Audio attachments: **1.681**; direct video: **2 MP4**; support assets: **117**; APK resource assets: **1.093**.
+- Overall coverage vẫn là **partial**. 134 unresolved references đã được nhóm theo source table/field/relation trong báo cáo kỹ thuật. Phần lớn là ExportName thiếu exact container context; tuyệt đối không tự đoán container hoặc đánh dấu `not_in_apk` nếu chưa có bằng chứng.
+
+**Lưu ý lịch sử:** Các tài liệu hoặc ghi chú cũ có thể còn chứa trạng thái 20/21 SCINDEX và lỗi ENOENT của decoder đơn bảng. Những thông tin này mô tả parser cũ, không phải trạng thái catalog hiện hành. Decoder multi-table mới đã giải quyết việc giải mã assetdata; manifest hiện tại là nguồn thẩm quyền cho trạng thái thực tế.
 
 ## 9. Thứ tự công việc tiếp theo
 
