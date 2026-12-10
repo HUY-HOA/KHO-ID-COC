@@ -221,20 +221,23 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 - Storage/API and COC-LIO integration remain incomplete.
 
 
-## 12. Kiểm tra cấu trúc 3D GLB — cập nhật 10/12/2026
+## 12. GLB Odin: kiểm tra container và giải mã metadata — 10/12/2026
 
-Đã bổ sung công cụ scripts/audit-gltf-dependencies.py, bộ kiểm thử và workflow .github/workflows/audit-gltf-dependencies.yml. GitHub Actions run 48505350538 đã chạy thành công; 8/8 kiểm thử hồi quy đạt.
+Đợt audit structural ban đầu dùng \`scripts/audit-gltf-dependencies.py\` và workflow \`audit-gltf-dependencies.yml\`. Run 48505350538 đạt 8/8 kiểm thử; 422/422 GLB có đúng kích thước, SHA-256 và ranh giới chunk GLB v2. Cả 422 file đều dùng chunk \`FLA2\` + \`BIN\`, không dùng JSON glTF tiêu chuẩn.
 
-Báo cáo được lưu tại data/generated/19.32.2/3d-assets/gltf-dependency-audit.json:
-- 422/422 GLB có file thực, đúng kích thước và SHA-256 so với manifest.
-- 422/422 container có header GLB v2 và ranh giới chunk hợp lệ.
-- Cả 422 file đều dùng chunk đầu FLA2 và chunk nhị phân BIN; không có JSON glTF chuẩn.
-- Cả 422 được phân loại PRESERVED_UNPARSED. Đây là container được kiểm chứng nhưng payload Odin FlatBuffer chưa giải mã; không được hiểu là model đã render được.
-- Không có lỗi integrity hoặc lỗi cấu trúc container. Dependency bên trong FLA2 chưa thể kiểm kê bằng parser JSON.
+**Trạng thái hiện hành đã tiến thêm:** workflow 48509797912 chạy \`scripts/decode-supercell-odin-glb-metadata.py\` trên đủ 422 file bằng decoder bên ngoài được ghim commit trong checkout tạm. Báo cáo \`data/generated/19.32.2/3d-assets/odin-model-decode-report.json\` xác nhận:
+- 422/422 metadata decode thành công; 0 lỗi integrity, decode, buffer layout hoặc Odin validation.
+- 1.129 mesh/primitive, 69.220 node, 115 skin.
+- 136 meshDataInfo, 272 vertex descriptor, 789 vertex attribute; 1.129/1.129 primitive reference hợp lệ.
+- 139 Odin material record: 136 character và 3 uber.
+- 290 model có animation metadata riêng; 20.222 keyframe và 25.958 packed track-node.
+- Không có external URI được ghi trong report.
 
-Công cụ giữ nguyên binary gốc, ghi offset, độ dài và SHA-256 của từng chunk. Xem docs/3D-DEPENDENCY-AUDIT.md.
+Decoder GPL chỉ được checkout tạm trong CI; không vendor source vào kho và không đưa decoder Blender vào APK/runtime. Kết quả là **metadata/layout decoded**, không phải kiểm tra render Android. Chưa chứng minh texture/material/shader đã được ghép đúng hoặc model đã render được.
 
-Ảnh hưởng tới coverage: không nâng coverage tổng thể lên complete. 134 asset references vẫn unresolved; canonical artwork registry vẫn có 0 assets và 0 mappings; Base chưa được xác minh đầy đủ; SC/SCTX và renderer 3D vẫn còn việc cần làm.
+Báo cáo structural đầu tiên vẫn được giữ tại \`data/generated/19.32.2/3d-assets/gltf-dependency-audit.json\` để kiểm tra outer container, chunk offset/length và hash. Xem \`docs/3D-DEPENDENCY-AUDIT.md\`.
+
+Coverage tổng thể vẫn \`partial\`: artwork registry còn 0 assets/0 mappings, Base chưa xác minh đầy đủ và chưa có Android renderer test.
 
 
 ## 13. Item-level Base evidence review — cập nhật 10/12/2026
@@ -263,8 +266,24 @@ Báo cáo data/generated/19.32.2/3d-assets/odin-model-decode-report.json xác nh
 
 Đây là giải mã metadata/cấu trúc, không phải renderer test. Registry vẫn có 0 asset mapping; chưa nối model/texture companion vào đúng GlobalID/Base/level. Không kết luận 422 model đều xem được trong COC-LIO.
 
-## 15. Kiểm toán SCTX payload — attachment namespace
+## 15. Kiểm toán SCTX — attachment, 2D trực tiếp và 3D companion
 
-Workflow 48509926522 thành công. Report data/generated/19.32.2/attachment-assets/sctx-audit-report.json xác minh 781/781 tệp SCTX về file size, SHA-256, header/section structure và payload length/hash sau giải nén. Có 596 ZSTD, 185 RAW_OR_UNKNOWN; pixel format gồm ASTC_RGBA8_6x6 768, ASTC_RGBA8_4x4 12 và ASTC_RGBA8_8x8 1; 677 kích thước khác nhau. Không có lỗi parse, integrity hoặc payload size mismatch.
+Workflow 48524610681 chạy \`scripts/audit-sctx-assets.py\` trên cả ba manifest; toàn bộ ba job audit, upload artifact và commit report đều thành công. Kết quả report hiện hành:
+- Attachment SCTX: **781/781** integrity, cấu trúc, decompressed payload length và hash đạt.
+- Direct 2D/UI SCTX: **26/26** đạt.
+- Direct 3D companion SCTX: **138/138** đạt.
+- Tổng: **945/945** SCTX đã kiểm tra; 0 parse failure, 0 integrity failure, 0 payload size mismatch.
 
-Kiểm tra này không xuất PNG và không xác minh hình ảnh trực quan hoặc mapping item. Audit bổ sung các manifest direct 2D/3D đang được chạy riêng; cập nhật kết quả sau khi workflow hoàn thành.
+Chi tiết theo namespace:
+- Attachment: 596 ZSTD, 72 RAW và 113 RAW_OR_UNKNOWN; 768 ASTC_RGBA8_6x6, 12 ASTC_RGBA8_4x4, 1 ASTC_RGBA8_8x8; 677 kích thước khác nhau.
+- Direct 2D: 26 ZSTD, đều ASTC_RGBA8_6x6.
+- Direct 3D: 138 ZSTD; 40 ASTC_RGBA8_6x6, 41 ASTC_RGBA8_8x8, 57 ASTC_SRGBA8_8x8.
+
+Parser đọc FlatBuffers bằng vtable field offsets, mipmap descriptor và FNV-1a 64-bit hash; kiểm tra size/hash của từng mipmap. Đây là xác minh container và payload bytes, **không phải** PNG conversion, visual review, texture-to-model mapping hoặc runtime render test.
+
+Báo cáo:
+- \`data/generated/19.32.2/attachment-assets/sctx-audit-report.json\`
+- \`data/generated/19.32.2/2d-assets/sctx-audit-report.json\`
+- \`data/generated/19.32.2/3d-assets/sctx-audit-report.json\`
+
+Những bước còn lại: xuất/preview ảnh ASTC nếu cần, kiểm tra trực quan, nối đúng 138 SCTX companion với model/material/texture reference có bằng chứng, rồi thử renderer thực tế. Không gán texture theo tên gần giống.
