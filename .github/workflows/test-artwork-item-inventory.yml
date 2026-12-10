@@ -1,0 +1,67 @@
+name: Test APK artwork item candidate inventory
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build-artwork-item-inventory.py"
+      - "tests/test-build-artwork-item-inventory.py"
+      - ".github/workflows/test-artwork-item-inventory.yml"
+      - "data/generated/19.32.2/logic-asset-links/manifest.json"
+      - "data/generated/19.32.2/logic-asset-links/tables/**"
+  pull_request:
+    paths:
+      - "scripts/build-artwork-item-inventory.py"
+      - "tests/test-build-artwork-item-inventory.py"
+      - ".github/workflows/test-artwork-item-inventory.yml"
+      - "data/generated/19.32.2/logic-asset-links/manifest.json"
+      - "data/generated/19.32.2/logic-asset-links/tables/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile inventory builder
+        run: python3 -m py_compile scripts/build-artwork-item-inventory.py
+
+      - name: Run inventory builder tests
+        run: python3 tests/test-build-artwork-item-inventory.py -v
+
+      - name: Build inventory from direct APK GlobalID rows
+        run: |
+          python3 scripts/build-artwork-item-inventory.py \
+            --version-root data/generated/19.32.2 \
+            --output /tmp/item-inventory.candidates.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          inventory = json.loads(Path("/tmp/item-inventory.candidates.json").read_text(encoding="utf-8"))
+          counts = inventory["counts"]
+          assert counts["logicRowsScanned"] > 0, counts
+          assert counts["directGlobalIdRows"] >= counts["uniqueDirectGlobalIds"], counts
+          assert counts["continuationRowsExcluded"] > 0, counts
+          assert counts["uniqueDirectGlobalIds"] > 100, counts
+          assert all(item["coverageStatus"] == "UNKNOWN" for item in inventory["items"])
+          assert all(item["reviewStatus"] in {"NOT_REVIEWED", "IN_REVIEW"} for item in inventory["items"])
+          print(json.dumps({"counts": counts, "tableCounts": inventory["tableCounts"]}, indent=2))
+          print("Direct GlobalID artwork item candidate inventory passed.")
+          PY
+
+      - name: Upload candidate inventory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-artwork-item-inventory-candidates
+          path: /tmp/item-inventory.candidates.json
+          if-no-files-found: error
