@@ -395,3 +395,10 @@ The GitHub archive now contains:
 - An offline SCTX ASTC mipmap-0 preview builder. It validates source size/SHA, SCTX container layout, decoded payload size and mipmap hash before creating contact sheets.
 
 These are archive/preview tools, not runtime renderers and not artwork approval. Original SCTX/SC binaries remain unchanged, and no GlobalID/Base/level mapping is inferred. The CI report must be inspected before calling the parser or preview pipeline successful. Licenses and dependency pins are documented in `THIRD-PARTY-NOTICES.md`.
+## 27. SC2 v6 reader and approximate export preview — 11/12/2026
+
+The APK's 342 `.sc` candidates are version 6, so the v5-only parser is not used on them. The SC header audit was corrected to account for v6 flag bytes and the descriptor-size field at the v6 offset; a regression test asserts this layout.
+
+Added `scripts/build-sc6-export-contact-sheets.py` and its tests. It opens only exact SC v6 candidates with the pinned `rawnullbyte/SC-Studio` reader at commit `be656dcd12ac88d1ca7986c8985dacb812bf9506`. The reader builds a read-only document model, verifies exact external texture path/size/SHA against the registry, uses the archive's SCTX ASTC mip-zero preview decoder for SCTX sidecars and builds contact sheets from named resources.
+
+The preview renderer is approximate, not Titan Engine. Animated resources are sampled (up to first/middle/last frames) by default; any missing/unverified sidecar blocks preview, and per-resource render errors remain visible in the report. No SC/SCTX source files, canonical IDs, approval statuses or artwork mappings are modified. SC-Studio is GPL-3.0-or-later and transient CI-only; its provenance is recorded in `THIRD-PARTY-NOTICES.md`.
