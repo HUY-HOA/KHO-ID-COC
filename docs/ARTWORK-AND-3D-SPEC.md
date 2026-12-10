@@ -188,3 +188,8 @@ Repository hiện có:
 Quy tắc validator gồm: item Base phải khớp mapping Base; asset verifiedBase phải khớp mapping Base; GLOBAL asset dùng cho HOME/BUILDER cần sharedAssetException được duyệt; LEVEL_ARTWORK bắt buộc level + NORMAL; SUPERCHARGE_ARTWORK bắt buộc level + SUPERCHARGE; ENTITY_ICON không được gắn level/form; TRANSFORMED_FORM cần form; mapping VERIFIED đòi hỏi binary VERIFIED, file lưu, SHA-256, evidence, reviewer và timestamp. Asset dùng chung nhiều cấp phải có aliasGroup và evidence; asset dùng qua nhiều item/Base phải có ngoại lệ được duyệt. Validator kiểm tra source row GlobalID/Name/TID/InfoTID và sourceInventory hash. Có thể chạy `--check-files` để xác minh file thật, kích thước và SHA-256.
 
 CI generation + full raw-source validation + versioned registry commit đã passed: [workflow run 48452354447](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48452354447).
+
+
+## 15. Item-level Base evidence review
+
+Repository có scripts/build-artwork-base-evidence-review.py và report data/generated/19.32.2/artwork-registry/base-evidence-review.json. Snapshot hiện tại kiểm tra đúng source row cho 1.826/1.826 item identities; 104 có numeric VillageType cần enum definition, 91 chỉ có name/table hints và 1.631 chưa có Base evidence. Không mục nào được auto-assign Base từ numeric enum hoặc name. Canonical Base vẫn UNKNOWN cho tới khi có định nghĩa enum hoặc literal APK evidence. Xem [ARTWORK-BASE-EVIDENCE-REVIEW.md](ARTWORK-BASE-EVIDENCE-REVIEW.md).
