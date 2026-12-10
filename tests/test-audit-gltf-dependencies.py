@@ -83,7 +83,7 @@ class GltfDependencyAuditTests(unittest.TestCase):
         model = report["models"][0]
         self.assertEqual(report["summary"]["status"], "STRUCTURAL_AUDIT_PASSED")
         self.assertEqual(report["summary"]["integrityVerifiedCount"], 1)
-        self.assertEqual(report["summary"]["parsedCount"], 1)
+        self.assertEqual(report["summary"]["standardGltfJsonParsedCount"], 1)
         self.assertEqual(model["structure"]["meshes"], 1)
         self.assertEqual(model["structure"]["animations"], 1)
         self.assertEqual(model["dependencies"][0]["status"], "embedded_glb_bin_chunk")
