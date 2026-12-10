@@ -25,6 +25,23 @@ UPSTREAM_REPOSITORY = "https://github.com/Daniil-SV/gltf-Supercell-IO"
 UPSTREAM_COMMIT = "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4"
 UPSTREAM_LICENSE = "GPL-3.0"
 
+ODIN_ATTRIBUTE_FORMAT_NAMES = {
+    1: "UByte2", 2: "UByte3", 3: "UByte4",
+    4: "Byte2", 5: "Byte3", 6: "Byte4",
+    7: "UByte2Norm", 8: "UByte3Norm", 9: "UByte4Norm",
+    10: "Byte2Norm", 11: "Byte3Norm", 12: "Byte4Norm",
+    13: "UShort2", 14: "UShort3", 15: "UShort4",
+    16: "Short2", 17: "Short3", 18: "Short4",
+    19: "UShort2Norm", 20: "UShort3Norm", 21: "UShort4Norm",
+    22: "Short2Norm", 23: "Short3Norm", 24: "Short4Norm",
+    25: "Half2", 26: "Half3", 27: "Half4",
+    28: "Float", 29: "Float2", 30: "Float3", 31: "Float4",
+    32: "Int", 33: "Int2", 34: "Int3", 35: "Int4",
+    36: "UInt", 37: "UInt2", 38: "UInt3", 39: "UInt4",
+    40: "Int1010102Norm", 41: "UInt1010102Norm",
+    100: "Float2x2", 101: "Float3x3", 102: "Float4x4",
+}
+
 
 def read_json(path: Path) -> dict[str, Any]:
     try:
@@ -353,6 +370,7 @@ def collect_model_metadata(
                 attribute_records.append({
                     "name": attribute.get("name"),
                     "format": attribute.get("format"),
+                    "formatName": ODIN_ATTRIBUTE_FORMAT_NAMES.get(attribute.get("format")),
                     "index": attribute.get("index"),
                     "offset": attribute_offset,
                 })
@@ -593,15 +611,29 @@ def collect_model_metadata(
                     "name": material.get("name"),
                     "shader": material.get("shader"),
                     "blendMode": material.get("blendMode"),
-                    "constantKeys": sorted(str(key) for key in (material.get("constants") or {}).keys())
+                    "constantsType": type(material.get("constants")).__name__,
+                    "constantCount": (
+                        len(material.get("constants"))
+                        if isinstance(material.get("constants"), (dict, list, tuple)) else 0
+                    ),
+                    "constantKeys": sorted(str(key) for key in material.get("constants", {}).keys())
                     if isinstance(material.get("constants"), dict) else [],
+                    "constantNames": [
+                        str(value.get("name"))
+                        for value in (material.get("constants") or [])
+                        if isinstance(value, dict) and value.get("name") is not None
+                    ] if isinstance(material.get("constants"), list) else [],
+                    "variablesType": type(material.get("variables")).__name__,
                     "variableCount": len(material.get("variables") or [])
-                    if isinstance(material.get("variables"), list) else 0,
-                    "variableNames": [
-                        str(variable.get("name"))
-                        for variable in (material.get("variables") or [])
-                        if isinstance(variable, dict) and variable.get("name") is not None
-                    ],
+                    if isinstance(material.get("variables"), (list, dict)) else 0,
+                    "variableNames": (
+                        [str(variable.get("name")) for variable in material.get("variables", [])
+                         if isinstance(variable, dict) and variable.get("name") is not None]
+                        if isinstance(material.get("variables"), list)
+                        else sorted(str(key) for key in material.get("variables", {}).keys())
+                        if isinstance(material.get("variables"), dict)
+                        else []
+                    ),
                 }
                 for index, material in enumerate(odin_materials)
                 if isinstance(material, dict)
@@ -618,6 +650,23 @@ def collect_model_metadata(
                     "frameRate": odin_animation.get("frameRate"),
                     "keyframeCount": odin_animation.get("keyframeCount"),
                     "packedValueType": type(odin_animation.get("packed")).__name__,
+                    "packedKeys": sorted(str(key) for key in odin_animation.get("packed", {}).keys())
+                    if isinstance(odin_animation.get("packed"), dict) else [],
+                    "packedStride": odin_animation.get("packed", {}).get("stride")
+                    if isinstance(odin_animation.get("packed"), dict) else None,
+                    "packedNodeCount": len(odin_animation.get("packed", {}).get("nodes") or [])
+                    if isinstance(odin_animation.get("packed"), dict)
+                    and isinstance(odin_animation.get("packed", {}).get("nodes"), list) else 0,
+                    "packedNodeSamples": [
+                        {
+                            "dataSize": node.get("dataSize"),
+                            "flags": node.get("flags"),
+                            "frameCount": node.get("frameCount"),
+                            "nodeIndex": node.get("nodeIndex"),
+                        }
+                        for node in (odin_animation.get("packed", {}).get("nodes") or [])[:5]
+                        if isinstance(node, dict)
+                    ] if isinstance(odin_animation.get("packed"), dict) else [],
                     "packedItemCount": (
                         len(odin_animation.get("packed"))
                         if isinstance(odin_animation.get("packed"), (list, tuple, bytes, bytearray))
@@ -692,6 +741,11 @@ def build_report(
         )
     }
     odin_validation_failure_count = 0
+    odin_vertex_format_counts: dict[str, int] = {}
+    odin_vertex_attribute_type_counts: dict[str, int] = {}
+    odin_shader_counts: dict[str, int] = {}
+    odin_animation_keyframe_total = 0
+    odin_animation_node_total = 0
 
     for entry in glb_entries:
         stored_value = str(entry.get("stored_path") or "")
@@ -771,6 +825,20 @@ def build_report(
             totals["odinInvalidPrimitiveReferences"] += int(odin["invalidPrimitiveMeshDataInfoReferenceCount"])
             if odin["status"] != "VALID":
                 odin_validation_failure_count += 1
+            for info in odin["meshDataInfos"]:
+                for descriptor in info["vertexDescriptors"]:
+                    for attribute in descriptor["attributes"]:
+                        format_name = attribute.get("formatName") or f"UNKNOWN_{attribute.get('format')}"
+                        attribute_name = str(attribute.get("name") or "UNKNOWN")
+                        odin_vertex_format_counts[format_name] = odin_vertex_format_counts.get(format_name, 0) + 1
+                        odin_vertex_attribute_type_counts[attribute_name] = odin_vertex_attribute_type_counts.get(attribute_name, 0) + 1
+            for material in odin["materials"]:
+                shader = str(material.get("shader") or "UNKNOWN")
+                odin_shader_counts[shader] = odin_shader_counts.get(shader, 0) + 1
+            animation_summary = odin.get("animationSummary")
+            if isinstance(animation_summary, dict):
+                odin_animation_keyframe_total += int(animation_summary.get("keyframeCount") or 0)
+                odin_animation_node_total += int(animation_summary.get("packedNodeCount") or 0)
             for dependency in metadata["uriDependencies"]:
                 external_uri_count += 1
                 if dependency["status"] not in {
@@ -818,6 +886,11 @@ def build_report(
             "odinValidationFailureCount": odin_validation_failure_count,
             "externalUriCount": external_uri_count,
             "unresolvedOrRemoteUriCount": unresolved_uri_count,
+            "odinVertexFormatCounts": dict(sorted(odin_vertex_format_counts.items())),
+            "odinVertexAttributeTypeCounts": dict(sorted(odin_vertex_attribute_type_counts.items())),
+            "odinShaderCounts": dict(sorted(odin_shader_counts.items())),
+            "odinAnimationKeyframeTotal": odin_animation_keyframe_total,
+            "odinAnimationPackedNodeTotal": odin_animation_node_total,
             "totals": totals,
             "status": (
                 "DECODED_METADATA"
