@@ -86,6 +86,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("/v1/search/global-ids:", spec)
         self.assertIn("/v1/lookup/global-id:", spec)
         self.assertIn("SHA-256", spec)
+        self.assertIn("one-call", spec)
         self.assertIn("stored_in_repository=true", spec)
 
     def test_wrangler_config_reuses_existing_cloudflare_bindings(self):
