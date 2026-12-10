@@ -426,3 +426,18 @@ The archive adds two read-only SC inspection utilities:
 CI installs the parser from fixed commit `9108080256a0df6cd772d81afdbc26047d79d78d`. This stage does not extract or approve artwork; it determines which source files can be examined by the v5 parser. The current run is pending, so no actual SC v5 count or parser success count is claimed yet.
 
 The SCTX preview pipeline separately decodes mipmap 0 to contact sheets after size/hash/mipmap validation. It does not change source files or canonical artwork approval. Third-party versions, licenses and usage are listed in `THIRD-PARTY-NOTICES.md`.
+## 24. SC2 v6 header correction and read-only export preview path
+
+The active SC candidates were identified as version 6 from the version field. The SC header auditor was corrected to parse the v6-specific two-byte flags before reading the descriptor length; regression tests cover both v5 and v6 header layouts.
+
+The earlier header inventory counted 342 canonical SC files, all with version field 6. The v5-only parser is therefore skipped for this catalog. A separate transient SC2 v5/v6 reader/renderer, pinned at `rawnullbyte/SC-Studio` commit `be656dcd12ac88d1ca7986c8985dacb812bf9506`, has been added for a read-only v6 preview probe.
+
+`scripts/build-sc6-export-contact-sheets.py` now:
+- verifies each `.sc` byte length and SHA-256 against the canonical registry;
+- opens only valid SC v6 candidates;
+- checks external SCTX/KTX references against exact canonical paths, size and SHA-256;
+- uses the archive's SCTX ASTC mip-zero decoder for SCTX texture sidecars;
+- renders named movieclip/shape/textfield resources to preview images and contact sheets, sampling up to three frames for animated resources;
+- records parser failures, dependency gaps and resource-level render failures without changing source bytes or artwork approval.
+
+The upstream renderer documents its output as approximate, not Titan Engine rendering. This is a preview/inspection stage, not a production Android renderer or artwork mapping approval. The integrated CI run for this new v6 path must pass before its counts are accepted as current.
