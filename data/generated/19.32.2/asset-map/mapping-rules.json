@@ -8,8 +8,22 @@
     "Exact normalized assetFilename/path matches.",
     "Exact paired export references (for example IconExportName paired with IconSWF). Container file references inherit across continuation level rows until the next named entity or GlobalID boundary in the same source table.",
     "Exact basename matches for export names and visual reference fields.",
-    "No substring, fuzzy, community, or guessed ID matching is used."
+    "No substring, fuzzy, community, or guessed ID matching is used.",
+    "Exact, case-sensitive assetdata.scindex/movie-clip export_name resolution is allowed only when exactly one movie-clip row and one SWF path exist, the value-index and FlatBuffer paths agree, the SWF path exactly matches one assets.scdb/asset-map record, and the stored binary has size/SHA-256 provenance. Multiple containers, missing paths, or unstored binaries remain unresolved."
   ],
   "availability_policy": "present_in_apk is true for exact APK paths or a decoded base-attachment header path; stored_in_repository reports whether the extracted binary is committed in 2d-assets/files, 3d-assets, registry-assets, or attachment-assets.",
-  "unresolved_policy": "References that look visual but do not resolve are retained with status=unresolved for audit; no replacement target is invented."
+  "unresolved_policy": "References that look visual but do not resolve are retained with status=unresolved for audit; no replacement target is invented.",
+  "resolution_methods": [
+    {
+      "method": "exact_unique_export_name_from_assetdata_scindex",
+      "source": "data/assetdata.scindex/movie-clip",
+      "case_sensitive": true,
+      "requires_unique_movie_clip_row": true,
+      "requires_unique_swf_path": true,
+      "requires_value_index_and_flatbuffer_path_match": true,
+      "requires_exact_assets_scdb_assetFilename_and_asset_map_uuid": true,
+      "requires_stored_binary_and_sha256": true,
+      "ambiguous_policy": "remain_unresolved"
+    }
+  ]
 }

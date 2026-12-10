@@ -4206,34 +4206,86 @@
         {
           "field": "ShopItemExportName",
           "value": "offer_item_battlepass",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 233,
           "global_id": null,
           "entity_name": "PremiumPass",
-          "text_id": "TID_PREMIUM_PASS_PACKAGE"
+          "text_id": "TID_PREMIUM_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22069,
+            "source_key_index": 23355,
+            "source_key_hex": "1becef2146aa4ee4a71e8bdd03b6aa93",
+            "payload_sha256": "065a721f6a4f2dca1c73eae5d0718e9e9244c675e5a894774670f5b8e1125e04",
+            "payload_offset": 2762928,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         },
         {
           "field": "ShopInfoItemExportName",
           "value": "offer_item_battlepass_info",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass_info",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 233,
           "global_id": null,
           "entity_name": "PremiumPass",
-          "text_id": "TID_PREMIUM_PASS_PACKAGE"
+          "text_id": "TID_PREMIUM_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22070,
+            "source_key_index": 23356,
+            "source_key_hex": "dce134950ab94291b4e01fadc8c23507",
+            "payload_sha256": "c881525b599aed13c64d1b8c7a7f966d3713fa033546343db1df15bf89666c04",
+            "payload_offset": 2763012,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         }
       ]
     },
@@ -4250,34 +4302,86 @@
         {
           "field": "ShopItemExportName",
           "value": "offer_item_battlepass",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 241,
           "global_id": null,
           "entity_name": "PremiumPassSCID",
-          "text_id": "TID_PREMIUM_PASS_PACKAGE"
+          "text_id": "TID_PREMIUM_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22069,
+            "source_key_index": 23355,
+            "source_key_hex": "1becef2146aa4ee4a71e8bdd03b6aa93",
+            "payload_sha256": "065a721f6a4f2dca1c73eae5d0718e9e9244c675e5a894774670f5b8e1125e04",
+            "payload_offset": 2762928,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         },
         {
           "field": "ShopInfoItemExportName",
           "value": "offer_item_battlepass_info",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass_info",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 241,
           "global_id": null,
           "entity_name": "PremiumPassSCID",
-          "text_id": "TID_PREMIUM_PASS_PACKAGE"
+          "text_id": "TID_PREMIUM_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22070,
+            "source_key_index": 23356,
+            "source_key_hex": "dce134950ab94291b4e01fadc8c23507",
+            "payload_sha256": "c881525b599aed13c64d1b8c7a7f966d3713fa033546343db1df15bf89666c04",
+            "payload_offset": 2763012,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         }
       ]
     },
@@ -4294,34 +4398,86 @@
         {
           "field": "ShopItemExportName",
           "value": "offer_item_battlepass",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 448,
           "global_id": null,
           "entity_name": "EventPass",
-          "text_id": "TID_EVENT_PASS_PACKAGE"
+          "text_id": "TID_EVENT_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22069,
+            "source_key_index": 23355,
+            "source_key_hex": "1becef2146aa4ee4a71e8bdd03b6aa93",
+            "payload_sha256": "065a721f6a4f2dca1c73eae5d0718e9e9244c675e5a894774670f5b8e1125e04",
+            "payload_offset": 2762928,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         },
         {
           "field": "ShopInfoItemExportName",
           "value": "offer_item_battlepass_info",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass_info",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 448,
           "global_id": null,
           "entity_name": "EventPass",
-          "text_id": "TID_EVENT_PASS_PACKAGE"
+          "text_id": "TID_EVENT_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22070,
+            "source_key_index": 23356,
+            "source_key_hex": "dce134950ab94291b4e01fadc8c23507",
+            "payload_sha256": "c881525b599aed13c64d1b8c7a7f966d3713fa033546343db1df15bf89666c04",
+            "payload_offset": 2763012,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         }
       ]
     },
@@ -4338,34 +4494,86 @@
         {
           "field": "ShopItemExportName",
           "value": "offer_item_battlepass",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 505,
           "global_id": null,
           "entity_name": "EventPassMini",
-          "text_id": "TID_EVENT_PASS_PACKAGE"
+          "text_id": "TID_EVENT_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22069,
+            "source_key_index": 23355,
+            "source_key_hex": "1becef2146aa4ee4a71e8bdd03b6aa93",
+            "payload_sha256": "065a721f6a4f2dca1c73eae5d0718e9e9244c675e5a894774670f5b8e1125e04",
+            "payload_offset": 2762928,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         },
         {
           "field": "ShopInfoItemExportName",
           "value": "offer_item_battlepass_info",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass_info",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 505,
           "global_id": null,
           "entity_name": "EventPassMini",
-          "text_id": "TID_EVENT_PASS_PACKAGE"
+          "text_id": "TID_EVENT_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22070,
+            "source_key_index": 23356,
+            "source_key_hex": "dce134950ab94291b4e01fadc8c23507",
+            "payload_sha256": "c881525b599aed13c64d1b8c7a7f966d3713fa033546343db1df15bf89666c04",
+            "payload_offset": 2763012,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         }
       ]
     },
@@ -4382,34 +4590,86 @@
         {
           "field": "ShopItemExportName",
           "value": "offer_item_battlepass",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 507,
           "global_id": null,
           "entity_name": "StarterPassSCID",
-          "text_id": "TID_PREMIUM_PASS_PACKAGE"
+          "text_id": "TID_PREMIUM_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22069,
+            "source_key_index": 23355,
+            "source_key_hex": "1becef2146aa4ee4a71e8bdd03b6aa93",
+            "payload_sha256": "065a721f6a4f2dca1c73eae5d0718e9e9244c675e5a894774670f5b8e1125e04",
+            "payload_offset": 2762928,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         },
         {
           "field": "ShopInfoItemExportName",
           "value": "offer_item_battlepass_info",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass_info",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 507,
           "global_id": null,
           "entity_name": "StarterPassSCID",
-          "text_id": "TID_PREMIUM_PASS_PACKAGE"
+          "text_id": "TID_PREMIUM_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22070,
+            "source_key_index": 23356,
+            "source_key_hex": "dce134950ab94291b4e01fadc8c23507",
+            "payload_sha256": "c881525b599aed13c64d1b8c7a7f966d3713fa033546343db1df15bf89666c04",
+            "payload_offset": 2763012,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         }
       ]
     },
@@ -4426,34 +4686,86 @@
         {
           "field": "ShopItemExportName",
           "value": "offer_item_battlepass",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 508,
           "global_id": null,
           "entity_name": "CraftingEventPass",
-          "text_id": "TID_CRAFTING_PASS_PACKAGE"
+          "text_id": "TID_CRAFTING_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22069,
+            "source_key_index": 23355,
+            "source_key_hex": "1becef2146aa4ee4a71e8bdd03b6aa93",
+            "payload_sha256": "065a721f6a4f2dca1c73eae5d0718e9e9244c675e5a894774670f5b8e1125e04",
+            "payload_offset": 2762928,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         },
         {
           "field": "ShopInfoItemExportName",
           "value": "offer_item_battlepass_info",
-          "relation": "asset_export_or_file_stem",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd"
+          ],
+          "matched_asset_filenames": [
+            "sc/shop.sc"
+          ],
           "export_name": "offer_item_battlepass_info",
-          "status": "unresolved",
+          "status": "matched",
           "table": "logic/gem_bundles",
           "source_file": "logic/gem_bundles.csv",
           "source_row_index": 508,
           "global_id": null,
           "entity_name": "CraftingEventPass",
-          "text_id": "TID_CRAFTING_PASS_PACKAGE"
+          "text_id": "TID_CRAFTING_PASS_PACKAGE",
+          "container_reference": "sc/shop.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22070,
+            "source_key_index": 23356,
+            "source_key_hex": "dce134950ab94291b4e01fadc8c23507",
+            "payload_sha256": "c881525b599aed13c64d1b8c7a7f966d3713fa033546343db1df15bf89666c04",
+            "payload_offset": 2763012,
+            "payload_size": 68,
+            "path_evidence": {
+              "value_index_path": "sc/shop.sc",
+              "flatbuffer_swf_path": "sc/shop.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_uuid": "4b18244b-a09b-ffdd-20ef-4161194dcdcd",
+            "asset_type": "SWF",
+            "asset_filename": "sc/shop.sc",
+            "storage_path": "attachment-assets/files/sc/shop.sc",
+            "asset_sha256": "e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852"
+          }
         }
       ]
     },
