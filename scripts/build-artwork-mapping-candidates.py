@@ -174,7 +174,9 @@ def make_link(
     else:
         resolution = source_ref.get("asset_path_resolution") or {}
         resolved_status = str(resolution.get("mapping_status") or "not_found_exact")
-        if asset_record is None and resolved_status not in {"matched_exact", "metadata_only"}:
+        if resolved_status == "metadata_only":
+            candidate_status, physical_asset = "EXACT_METADATA_ONLY", None
+        elif resolved_status != "matched_exact":
             candidate_status, physical_asset = "UNRESOLVED_DIRECT_REFERENCE", None
         else:
             candidate_status, physical_asset = exact_stored_asset(
