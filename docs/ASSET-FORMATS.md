@@ -88,3 +88,6 @@ External `.sctx` sidecars are not passed to an unsupported generic texture decod
 The SC-Studio output is an **approximate preview**, not a match for Titan Engine/game rendering. By default, animated exports are sampled at up to three frames (first, middle and last), not every frame. A preview is not approval of item, Base, role or level mapping. Original SC/SCTX bytes and canonical approval states are never changed.
 
 The upstream parser is GPL-3.0-or-later and is installed transiently at a pinned commit during CI; it is not copied into this repository or an application package. Full dependency and schema licenses are listed in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
+### SC v6 review scope — direct item exports only
+
+The SC v6 preview workflow derives its export allowlist from `logic-asset-links/manifest.json`. It passes an export to the renderer only when the source row has a direct GlobalID and `assetdata.scindex/movie-clip` provides an exact `(SWF path, ExportName)` tuple linked to the same stored SC bundle. Continuation-row exports and other context-only references are deliberately excluded from direct item previews. This bounds preview work to item-backed resources and prevents a level continuation from being rendered as a separate identity.
