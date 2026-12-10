@@ -1,4 +1,5 @@
 import { handleAssetLookup } from "./lookup.js";
+import { handleIdentifierLookup } from "./identifier-lookup.js";
 
 const GITHUB_ARCHIVE_BASE = "https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main";
 
@@ -172,6 +173,10 @@ export default {
         r2: "disabled",
         generated_at: new Date().toISOString(),
       });
+    }
+
+    if (pathname === "/v1/lookup/id") {
+      return handleIdentifierLookup(url, request, env, executionContext);
     }
 
     if (pathname === "/v1/lookup/asset") {
