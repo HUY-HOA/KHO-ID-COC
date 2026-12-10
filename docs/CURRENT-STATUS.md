@@ -319,3 +319,25 @@ Kết quả:
 - Có đường dẫn Geometry dùng chung giữa nhiều GlobalID; ví dụ các path được chia sẻ bởi 2–4 ID. Vì vậy không tự tạo mapping VERIFIED/shared-asset exception.
 
 Report là liên kết nguồn logic → model/texture, không phải mapping artwork đã được review. Base vẫn UNKNOWN; các texture/model chưa được kiểm tra trực quan hoặc render trên Android. Mappings trong canonical artwork registry vẫn 0.
+
+
+## 19. APK-proven Base enum and registry reseed — 10/12/2026
+
+The previous item-level Base review in Section 13 is superseded for items carrying numeric \`VillageType\` values. The owner-provided APK contains the decoded \`assets/csv/deeplinks.csv\` resource. Both independent actions, \`OpenShop\` and \`OpenLayoutEditor\`, declare an integer parameter named \`village\` and explicitly describe \`0==Home\` and \`1==BuilderBase\`. The decoder report and decoded resource SHA-256 are checked before the numeric values are interpreted.
+
+Current candidate inventory and canonical registry were regenerated from the same APK source:
+- Direct APK CSV logic item identities: **1,826**, each still checked against its exact raw GlobalID/Name/source row.
+- Base classifications: **103 BUILDER, 1 HOME, 0 GLOBAL, 1,722 UNKNOWN**.
+- The 104 classifications are backed by exact numeric \`VillageType\` values and the APK deeplink evidence; other numeric values and items without sufficient source evidence remain UNKNOWN.
+- No Base was assigned from a name prefix, table hint, ID range or guess.
+- The canonical registry still contains **1,826 items, 1,904 binary asset candidates and 0 item-to-artwork mappings**.
+- All 1,904 binary candidates remain \`NEEDS_REVIEW\`; declared/verified Base and artwork role remain UNKNOWN. Binary hash verification is not visual or mapping approval.
+- Existing assets and mappings are preserved by the registry seeder; this update adds no mapping and removes no data.
+
+The previous \`base-evidence-review.json\` and its 104 \`numericEnumRequiresDefinition\` count are a historical report from before the Deeplinks evidence was added. Use the refreshed \`item-inventory.candidates.json\`, \`registry.json\` and the validator result as the current state until that auxiliary report is regenerated.
+
+CI evidence:
+- Candidate inventory generation + full canonical registry validation passed: [run 48532688266](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688266).
+- Schema/validator regression suite passed: [run 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
+
+This resolves Base only for 104 of 1,826 items. It does not complete artwork roles, level/progression classification, binary visual review, item-to-asset mapping, 3D/texture rendering or COC-LIO integration. Overall coverage remains \`partial\`.
