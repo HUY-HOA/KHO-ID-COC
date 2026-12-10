@@ -15,6 +15,8 @@ class ValidateArtworkRegistryTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.registry_path = self.root / "artwork-registry" / "registry.json"
         self.registry_path.parent.mkdir(parents=True)
+        self.candidate_path = self.root / "artwork-registry" / "item-inventory.candidates.json"
+        self.candidate_path.write_text(json.dumps({"schemaVersion": 1, "items": []}), encoding="utf-8")
         self.binary_path = self.root / "artwork" / "cannon-level-1.png"
         self.binary_path.parent.mkdir(parents=True)
         self.binary = b"test-png-binary"
@@ -34,6 +36,10 @@ class ValidateArtworkRegistryTests(unittest.TestCase):
         }), encoding="utf-8")
         self.registry = {
             "schemaVersion": 1,
+            "sourceInventory": {
+                "path": "artwork-registry/item-inventory.candidates.json",
+                "sha256": hashlib.sha256(self.candidate_path.read_bytes()).hexdigest(),
+            },
             "catalog": {
                 "gameDataVersion": "19.32.2",
                 "sourceApkBuildVersion": "19.32.4",
@@ -123,6 +129,12 @@ class ValidateArtworkRegistryTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertTrue(report["valid"], report["errors"])
         self.assertEqual(report["mappings"], 1)
+
+    def test_rejects_candidate_inventory_hash_mismatch(self):
+        self.candidate_path.write_text(json.dumps({"schemaVersion": 1, "items": ["changed"]}), encoding="utf-8")
+        result = self.run_cli()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("candidate inventory hash mismatch", result.stdout)
 
     def test_rejects_inherited_global_id_source_row(self):
         self.registry["items"][0]["sourceReferences"][0]["identityStatus"] = "continuation_row_candidate"
