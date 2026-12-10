@@ -214,12 +214,16 @@ def build_report(root: Path) -> dict[str, Any]:
                     f"Unresolved source value mismatch at {table}#{row_index}.{field}"
                 )
             indexed_global_id = ref.get("global_id")
-            if indexed_global_id not in (None, "") and str(source.get("GlobalID") or "").strip() != str(indexed_global_id):
+            raw_global_id = str(source.get("GlobalID") or "").strip()
+            if indexed_global_id not in (None, "") and raw_global_id and raw_global_id != str(indexed_global_id):
                 raise SystemExit(
                     f"Unresolved GlobalID/source row mismatch at {table}#{row_index}"
                 )
             indexed_name = ref.get("entity_name")
-            if indexed_name not in (None, "") and str(source.get("Name") or "").strip() != str(indexed_name):
+            raw_name = str(source.get("Name") or "").strip()
+            # Continuation level rows intentionally leave Name/GlobalID blank;
+            # the asset-map entity context may carry the previous named anchor.
+            if indexed_name not in (None, "") and raw_name and raw_name != str(indexed_name):
                 raise SystemExit(
                     f"Unresolved Name/source row mismatch at {table}#{row_index}"
                 )
