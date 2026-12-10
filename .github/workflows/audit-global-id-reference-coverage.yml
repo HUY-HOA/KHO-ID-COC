@@ -56,6 +56,10 @@ jobs:
           assert counts["directLogicCsvReferences"] == 1826, counts
           assert counts["uniqueIdsWithDirectLogicCsv"] == 1826, counts
           assert counts["otherCsvReferences"] == 1864, counts
+          assert counts["csvReferencesVerifiedAgainstRawRows"] == 3690, counts
+          assert counts["logicCsvReferencesVerified"] == 1826, counts
+          assert counts["nonLogicCsvReferencesVerified"] == 1864, counts
+          assert counts["csvSourceTablesValidated"] == 20, counts
           assert counts["nonLogicCsvReferencesListed"] == 1864, counts
           assert counts["scindexReferences"] == 13390, counts
           assert counts["uniqueIdsWithScindex"] == 13390, counts
