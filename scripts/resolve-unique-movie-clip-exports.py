@@ -80,6 +80,37 @@ def source_row(
     return row
 
 
+def effective_source_containers(
+    root: Path,
+    table: str,
+    row_index: int,
+    cache: dict[str, dict[int, set[str]]],
+) -> set[str]:
+    """Mirror build-asset-map container inheritance for continuation rows."""
+    if table not in cache:
+        payload = read_json(safe_path(root, f"tables/{table}.json"))
+        rows = payload.get("rows")
+        if not isinstance(rows, list):
+            raise SystemExit(f"Source table {table} has no rows array")
+        current: dict[str, str] = {}
+        by_row: dict[int, set[str]] = {}
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("_row_index"), int):
+                raise SystemExit(f"Invalid source row in {table}")
+            gid = str(row.get("GlobalID") or "").strip()
+            name = str(row.get("Name") or "").strip()
+            if gid or name:
+                current = {}
+            for field, value in row.items():
+                if str(field).casefold().endswith(("swf", "file", "path")):
+                    raw = str(value or "").strip()
+                    if raw:
+                        current[str(field)] = raw
+            by_row[row["_row_index"]] = set(current.values())
+        cache[table] = by_row
+    return cache[table].get(row_index, set())
+
+
 def validate_source_reference(
     root: Path,
     reference: dict[str, Any],
@@ -193,12 +224,17 @@ def resolve_candidate(
     reference: dict[str, Any],
     movie_index: dict[str, list[dict[str, Any]]],
     row_cache: dict[str, dict[int, dict[str, Any]]],
+    container_cache: dict[str, dict[int, set[str]]],
 ) -> tuple[dict[str, Any] | None, str]:
     field = str(reference.get("field") or "")
     value = str(reference.get("value") or "").strip()
     if not (EXPORT_FIELD_RE.search(field) or field == "BannerSWF"):
         return None, "not_an_export_reference"
     validate_source_reference(root, reference, row_cache)
+    source_containers = effective_source_containers(
+        root, str(reference.get("table") or ""), int(reference["source_row_index"]),
+        container_cache,
+    )
 
     candidates = distinct_asset_candidates(movie_index.get(value, []))
     paths = {str(item.get("swf_path") or "") for item in candidates}
@@ -209,6 +245,11 @@ def resolve_candidate(
     if len(paths) != 1 or len(pairs) != 1:
         return None, "ambiguous_or_missing_movie_clip_export"
     candidate = candidates[0]
+    candidate_path = str(candidate.get("swf_path") or "")
+    if len(source_containers) > 1:
+        return None, "ambiguous_source_container_context"
+    if source_containers and candidate_path not in source_containers:
+        return None, "source_container_conflict"
     asset_key = str(candidate.get("asset_key") or "")
     asset_filename = str(candidate.get("asset_filename") or "")
     container = str(candidate.get("swf_path") or "")
@@ -338,6 +379,7 @@ def build_report(
         "method": METHOD,
         "movieClipRecordsScanned": movie_clip_count,
         "counts": {
+            "exportReferencesConsidered": report.get("exportReferencesConsidered", 0),
             "referencesResolved": len(updates),
             "ambiguousOrMissingLeftUnresolved": len(ambiguous),
             "otherExportCandidatesLeftUnresolved": len(no_candidate),
@@ -369,6 +411,7 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
         raise SystemExit("Missing assetdata-links/manifest.json")
     movie_index, movie_clip_count = build_movie_clip_index(root)
     row_cache: dict[str, dict[int, dict[str, Any]]] = {}
+    container_cache: dict[str, dict[int, set[str]]] = {}
     reference_chunks = load_chunk_records(
         root, asset_map_root, manifest.get("chunks", {}).get("references", []), "references"
     )
@@ -378,6 +421,7 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
     no_candidate: list[dict[str, Any]] = []
     total_refs = 0
     existing_matched = 0
+    export_refs_considered = 0
     previous_matched = int(manifest.get("game_asset_reference_matched_count", -1))
     previous_unresolved = int(manifest.get("game_asset_reference_unresolved_count", -1))
     declared_total = int(manifest.get("game_asset_reference_count", -1))
@@ -396,7 +440,10 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
             field = str(reference.get("field") or "")
             if not (EXPORT_FIELD_RE.search(field) or field == "BannerSWF"):
                 continue
-            candidate, status = resolve_candidate(root, reference, movie_index, row_cache)
+            export_refs_considered += 1
+            candidate, status = resolve_candidate(
+                root, reference, movie_index, row_cache, container_cache
+            )
             key = reference_key(reference)
             if candidate:
                 updates[key] = candidate
@@ -479,12 +526,20 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
     }
     write_json(rules_path, rules)
 
+    if entity_updates != resolved_count:
+        raise SystemExit(
+            f"game-entity copy count mismatch: expected {resolved_count}, updated {entity_updates}"
+        )
     copy_stats = {
         "game_entities": entity_updates,
         "by_global_id": gid_updates,
     }
     report = build_report(
         root, manifest, updates, ambiguous, no_candidate, movie_clip_count, copy_stats
+    )
+    report["counts"]["exportReferencesConsidered"] = export_refs_considered
+    report["counts"]["nonExportUnresolvedReferences"] = (
+        previous_unresolved - export_refs_considered
     )
     write_json(asset_map_root / "movie-clip-export-resolution.json", report)
     write_json(manifest_path, manifest)
