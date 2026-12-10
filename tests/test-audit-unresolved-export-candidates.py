@@ -22,7 +22,7 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
         self.source_rows = [
             {"_row_index": 1, "Name": "Exact", "OverrideSWF": "sc/buildings.sc",
              "OverrideExportName": "exact_export"},
-            {"_row_index": 2, "Name": "Unique", "OverrideSWF": "",
+            {"_row_index": 2, "Name": "", "OverrideSWF": "",
              "OverrideExportName": "unique_export"},
             {"_row_index": 3, "Name": "Ambiguous", "OverrideSWF": "",
              "OverrideExportName": "ambiguous_export"},
@@ -39,7 +39,7 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
              "relation": "asset_export_or_file_stem", "status": "unresolved",
              "table": "logic/special_abilities", "source_file": "logic/special_abilities.csv",
              "source_row_index": row["_row_index"], "global_id": None,
-             "entity_name": row["Name"]}
+             "entity_name": row["Name"] or ("Unique" if row["_row_index"] == 2 else None)}
             for row in self.source_rows
         ]
         (asset_root / "manifest.json").write_text(json.dumps({
