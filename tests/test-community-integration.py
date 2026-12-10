@@ -19,6 +19,16 @@ class CommunityIntegrationTests(unittest.TestCase):
         ):
             self.assertIn('id="' + element_id + '"', html)
 
+    def test_pwa_app_shell_files_exist(self):
+        manifest = (COMMUNITY / "manifest.webmanifest").read_text(encoding="utf-8")
+        worker = (COMMUNITY / "service-worker.js").read_text(encoding="utf-8")
+        icon = (COMMUNITY / "icon.svg").read_text(encoding="utf-8")
+        app = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        self.assertIn('"start_url": "/community/"', manifest)
+        self.assertIn("serviceWorker", app)
+        self.assertIn("addEventListener", worker)
+        self.assertIn("<svg", icon)
+
     def test_browser_uses_active_pointer_and_exact_indexes(self):
         source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         for token in (
@@ -57,6 +67,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("Dispatchers.IO", readme)
         self.assertIn("android.permission.INTERNET", readme)
         self.assertIn("SHA-256", readme)
+        self.assertIn("coc-id-lio-api.coc-id-lio.workers.dev", readme)
 
 
 if __name__ == "__main__":
