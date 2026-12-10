@@ -161,3 +161,10 @@ Fingerprint 19.32.2 result:
 - 788 additional level-row references use a path from the active contiguous entity group as a candidate; each was confirmed by an exact movie-clip tuple. These are not direct row GlobalIDs.
 
 The registry intentionally separates binary availability from mapping evidence. An exact ExportName-to-SWF match does not prove the export has already been rendered, that its role is correct, or that it is an entity's canonical level artwork. Base/role/level artwork verification and SC/SCTX rendering remain separate tasks.
+
+
+## GLB / Supercell Odin structural audit
+
+Run \`python3 scripts/audit-gltf-dependencies.py --catalog-root data/generated/19.32.2 --strict\` to verify every GLB against its manifest size/SHA-256 and check the GLB v2 chunk envelope. Standard JSON glTF files also receive structure and exact relative URI dependency checks.
+
+The APK's Odin models may use a custom \`FLA2\` FlatBuffer first chunk followed by \`BIN\`, rather than a standard JSON chunk. Those files are recorded as \`PRESERVED_UNPARSED\` with chunk offsets, lengths and SHA-256; this is not a corrupt-file status and it is not a render-ready status. See [3D dependency audit](3D-DEPENDENCY-AUDIT.md).
