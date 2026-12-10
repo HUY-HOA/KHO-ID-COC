@@ -108,7 +108,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 
 Ứng dụng nên đọc data/latest.json, sau đó đọc asset-map/manifest.json của phiên bản đang hoạt động. Đừng hard-code phiên bản hoặc giả định mọi metadata đều có file nhị phân. Tệp asset-key-index.json trong asset-map cho phép tải chính xác các chunk chứa asset được truy vấn, không cần tải toàn bộ catalog.
 
-Hiện kho cung cấp **catalog JSON tĩnh và file thô qua GitHub**; chưa triển khai REST API hoặc Cloudflare R2 public delivery. Hướng tích hợp riêng tư và phương án mở rộng được ghi trong INTEGRATION.md.
+Hiện GitHub là nguồn dữ liệu gốc; kho đã có **API Worker chỉ đọc + KV cache + D1 lịch sử phiên bản** cùng trang cộng đồng/PWA trên Cloudflare Workers. R2 chưa bật; binary vẫn lấy từ các file đã lưu trong GitHub. Xem URL hoạt động trong INTEGRATION.md.
 
 Tra cứu trực tiếp trên bản catalog đã tải về:
 
@@ -330,3 +330,11 @@ The APK-backed numeric VillageType selector is now decoded from the same-build \
 - Current exact asset references on the working catalog branch: **14,167 matched / 3 unresolved** out of 14,170. The three Town Hall base exports remain unresolved until their exact container is proven.
 
 The browser can be published with GitHub Pages using the repository `/docs` folder. The Android client uses public raw GitHub files; do not embed a personal token in an APK. Cloudflare delivery remains a later private/high-volume option, not a fictitious active API.
+
+
+## Live community browser and API
+
+- Community browser/PWA: https://coc-id-lio-community.coc-id-lio.workers.dev/community/
+- Read-only API health: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/health
+- Latest catalog: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/catalog/latest
+- Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
