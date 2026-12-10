@@ -10,6 +10,8 @@
 
 Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.036 matched và 134 unresolved; overall coverage vẫn partial. Chi tiết và phân loại 134 unresolved nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork registry có 1.826 direct CSV GlobalID identities và 1.904 APK-derived binary asset candidates; mỗi item/asset giữ source provenance. Tất cả asset candidate vẫn NEEDS_REVIEW, Base/role UNKNOWN và mappings còn 0. Odin workflow 48509797912 đã decode metadata cho 422/422 GLB; 945 SCTX cũng đã qua integrity/mipmap audit. Báo cáo logic 3D links 48526887849 ghi nhận 1.472 sc3d refs từ 339 GlobalID với exact path/UUID joins; 215 binary refs stored/hash verified, 1.257 metadata-only. Đây chưa phải Android renderer test. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
 
+**Kết quả draft PR #1 (chưa publish lên main):** workflow 48588139894 đã tạo asset-map snapshot 14.167 matched / 3 unresolved bằng exact unique movie-clip export join. 131 per-row references và 4 bản sao có GlobalID được cập nhật; 3 export names trong special_abilities vẫn mơ hồ giữa hai container và không bị đoán. Validator size/SHA-256 thành công. Xem [MOVIE-CLIP-EXPORT-RESOLUTION.md](MOVIE-CLIP-EXPORT-RESOLUTION.md). Bản catalog trên main vẫn là 14.036/134 cho đến khi draft PR được chấp nhận và build được publish.
+
 **Quy tắc đọc tài liệu:** `docs/CURRENT-STATUS.md` và manifest đang hoạt động là nguồn trạng thái kỹ thuật có thẩm quyền. Những đoạn trong sổ này và trong lịch sử yêu cầu nhắc 20/21 SCINDEX, decoder assetdata failed/ENOENT, hoặc nói chưa có CLI truy vấn TID/InfoTID phải được xem là snapshot lịch sử đã superseded. Không dùng các số lịch sử đó để mô tả trạng thái hiện tại; vẫn giữ chúng để truy vết quyết định và quá trình sửa lỗi.
 
 Tài liệu này gom những yêu cầu có thể khôi phục từ các trao đổi liên quan, các đặc tả đã lưu trong Library và trạng thái thực tế của repository. Dùng làm điểm bắt đầu cho mọi chat mới để không lặp lại câu hỏi hoặc làm sai scope.
@@ -363,3 +365,20 @@ Current registry snapshot:
 The old Section 18 Base-evidence report counts predate the deeplink enum proof and are historical. The latest authoritative state is the refreshed candidate inventory and canonical registry. CI: [candidate registry run 48532688266](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688266), [validator tests 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
 
 No asset or mapping was deleted or cleared. The seeder now preserves all existing binary candidates and mappings when refreshing item identities. Do not begin COC-LIO integration yet: artwork mapping and runtime renderer verification remain incomplete.
+
+## 24. GitHub draft PR: full GlobalID audit and exact movie-clip export resolver — 10/12/2026
+
+Draft PR [#1](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/1) adds the following non-APK-application build work:
+- Full GlobalID reference audit: 14,014 indexed values / 17,080 source references; all 3,690 CSV references (1,826 logic + 1,864 other CSV) match their exact raw source rows across 20 tables. SCINDEX references are kept in their own namespace.
+- Unresolved export candidate audit: all 134 references compared to the complete 26,675-row movie-clip crosswalk; 131 export names are unique and 3 names are ambiguous across containers.
+- Exact resolver: 131 unique names now join to one stored SWF container and asset key. The reference chunks and their `game-entities` / `by-global-id` copies are synchronized.
+- Updated asset-map artifact: 14,167 matched / 3 unresolved. The unresolved entries are `townhall_base` and `townhall_lvl10_base` in `logic/special_abilities` rows 1964, 1966 and 1968; both `sc/building_bases.sc` and `sc/buildings.sc` contain those exports, so source evidence is insufficient to choose either.
+- The resolver is integrated in `.github/workflows/build-apk-asset-catalog.yml` after the assetdata crosswalk builder. `scripts/validate-catalog.py --hash` verifies the updated asset-map counts and the exact container/asset-key/storage relationship.
+
+Passing workflows:
+- GlobalID audit: [48588139949](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48588139949).
+- Unresolved export audit: [48588139798](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48588139798).
+- Resolver + full catalog hash validation: [48588139894](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48588139894).
+
+The asset-map snapshot exists as a GitHub Actions artifact, not yet as files published on `main`. No PR merge, Cloudflare change or Android application APK build has been performed.
+
