@@ -1,0 +1,1367 @@
+{
+  "schemaVersion": 1,
+  "gameDataVersion": "19.32.2",
+  "sourceApkBuildVersion": "19.32.4",
+  "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+  "counts": {
+    "items": 1826,
+    "sourceReferencesScanned": 1826,
+    "sourceReferencesVerifiedAgainstRawRows": 1826,
+    "sourceTablesLoaded": 12,
+    "baseLikeTableFieldPairs": 24
+  },
+  "interpretationPolicy": "Raw source values only. Numeric enum values are not assigned to HOME, BUILDER or GLOBAL. Fields such as ExportNameBase are not interpreted as the item Base. Base assignment requires explicit APK enum/schema evidence or an explicit literal source value.",
+  "fields": [
+    {
+      "table": "logic/buildings",
+      "field": "AreEdgesUnpassableByVillagers",
+      "itemRowCount": 109,
+      "nonEmptyCount": 3,
+      "values": {
+        "FALSE": 1,
+        "TRUE": 2
+      },
+      "samples": [
+        {
+          "dataId": "1000001",
+          "name": "Town Hall",
+          "row": 3,
+          "value": "FALSE"
+        },
+        {
+          "dataId": "1000102",
+          "name": "Super Wizard Tower",
+          "row": 495,
+          "value": "TRUE"
+        },
+        {
+          "dataId": "1000105",
+          "name": "Guardian Building",
+          "row": 792,
+          "value": "TRUE"
+        }
+      ],
+      "emptyCount": 106,
+      "distinctValues": 2,
+      "valueCounts": {
+        "FALSE": 1,
+        "TRUE": 2
+      }
+    },
+    {
+      "table": "logic/buildings",
+      "field": "BaseGfx",
+      "itemRowCount": 109,
+      "nonEmptyCount": 2,
+      "values": {
+        "-1": 2
+      },
+      "samples": [
+        {
+          "dataId": "1000019",
+          "name": "Hidden Tesla",
+          "row": 389,
+          "value": "-1"
+        },
+        {
+          "dataId": "1000043",
+          "name": "BB Hidden Tesla",
+          "row": 706,
+          "value": "-1"
+        }
+      ],
+      "emptyCount": 107,
+      "distinctValues": 1,
+      "valueCounts": {
+        "-1": 2
+      }
+    },
+    {
+      "table": "logic/buildings",
+      "field": "CapitalHallLevel",
+      "itemRowCount": 109,
+      "nonEmptyCount": 90,
+      "values": {
+        "0": 1,
+        "1": 27,
+        "2": 6,
+        "3": 9,
+        "4": 5,
+        "5": 5,
+        "6": 4,
+        "7": 6,
+        "8": 5,
+        "9": 4,
+        "10": 2,
+        "11": 2,
+        "12": 1,
+        "13": 2,
+        "14": 1,
+        "15": 2,
+        "16": 2,
+        "17": 2,
+        "18": 2,
+        "19": 2
+      },
+      "samples": [
+        {
+          "dataId": "1000000",
+          "name": "Army Camp",
+          "row": 139,
+          "value": "1"
+        },
+        {
+          "dataId": "1000002",
+          "name": "Elixir Collector",
+          "row": 109,
+          "value": "1"
+        },
+        {
+          "dataId": "1000003",
+          "name": "Elixir Storage",
+          "row": 57,
+          "value": "1"
+        },
+        {
+          "dataId": "1000004",
+          "name": "Gold Mine",
+          "row": 91,
+          "value": "1"
+        },
+        {
+          "dataId": "1000005",
+          "name": "Gold Storage",
+          "row": 37,
+          "value": "1"
+        },
+        {
+          "dataId": "1000006",
+          "name": "Barracks",
+          "row": 170,
+          "value": "1"
+        },
+        {
+          "dataId": "1000007",
+          "name": "Laboratory",
+          "row": 153,
+          "value": "3"
+        },
+        {
+          "dataId": "1000008",
+          "name": "Cannon",
+          "row": 295,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 19,
+      "distinctValues": 20,
+      "valueCounts": {
+        "0": 1,
+        "1": 27,
+        "2": 6,
+        "3": 9,
+        "4": 5,
+        "5": 5,
+        "6": 4,
+        "7": 6,
+        "8": 5,
+        "9": 4,
+        "10": 2,
+        "11": 2,
+        "12": 1,
+        "13": 2,
+        "14": 1,
+        "15": 2,
+        "16": 2,
+        "17": 2,
+        "18": 2,
+        "19": 2
+      }
+    },
+    {
+      "table": "logic/buildings",
+      "field": "ExportNameBase",
+      "itemRowCount": 109,
+      "nonEmptyCount": 105,
+      "values": {
+        "fireplace_lvl1_base": 8,
+        "townhall_base": 6,
+        "elixir_pump_base": 3,
+        "elixir_storage_lvl1_base": 2,
+        "goldmine_base": 4,
+        "gold_storage_lvl1_base": 2,
+        "barracks_base": 5,
+        "laboratory_base": 2,
+        "basic_cannon_lvl1_base": 14,
+        "defense_tower_turret_base": 5,
+        "wizard_tower_base": 1,
+        "airdefence_tower_base": 1,
+        "mortar_base": 3,
+        "alliance_castle_base": 4,
+        "worker_building_base": 4,
+        "comm_mast_base": 1,
+        "goblin_townhall_base": 2,
+        "goblin_hut_base": 1,
+        "rapidfire_base": 5,
+        "heroaltar_base": 6,
+        "dark_elixir_pump_base": 1,
+        "dark_elixir_storage_lvl1_base": 1,
+        "dark_tower_base": 3,
+        "windmachine_base": 1,
+        "mini_spell_distillery_base": 1,
+        "eagle_artillery_base": 1,
+        "newVillage_clockTower_lvl1": 1,
+        "basic_cannon2_lvl1_base": 1,
+        "adv_fireplace_lvl1_base": 2,
+        "newVillage_multi_mortar_lvl1": 1,
+        "newVillage_lab_lvl1": 1,
+        "airdefence_box_base_lvl1": 1,
+        "newVillage_guard_post_lvl1": 1,
+        "airDefence_factory_lvl1": 1,
+        "shadow_flamer_lvl1": 1,
+        "basic_cannon_lvl9_base": 1,
+        "siege_workshop_base": 1,
+        "pet_house_lvl1_base": 1,
+        "gold_storage_lvl8_base": 2,
+        "basic_cannon_lvl11_base": 1,
+        "season_def_base_3x3": 1,
+        "merged_wizard_tower_lvl1_base": 1
+      },
+      "samples": [
+        {
+          "dataId": "1000000",
+          "name": "Army Camp",
+          "row": 139,
+          "value": "fireplace_lvl1_base"
+        },
+        {
+          "dataId": "1000001",
+          "name": "Town Hall",
+          "row": 3,
+          "value": "townhall_base"
+        },
+        {
+          "dataId": "1000002",
+          "name": "Elixir Collector",
+          "row": 109,
+          "value": "elixir_pump_base"
+        },
+        {
+          "dataId": "1000003",
+          "name": "Elixir Storage",
+          "row": 57,
+          "value": "elixir_storage_lvl1_base"
+        },
+        {
+          "dataId": "1000004",
+          "name": "Gold Mine",
+          "row": 91,
+          "value": "goldmine_base"
+        },
+        {
+          "dataId": "1000005",
+          "name": "Gold Storage",
+          "row": 37,
+          "value": "gold_storage_lvl1_base"
+        },
+        {
+          "dataId": "1000006",
+          "name": "Barracks",
+          "row": 170,
+          "value": "barracks_base"
+        },
+        {
+          "dataId": "1000007",
+          "name": "Laboratory",
+          "row": 153,
+          "value": "laboratory_base"
+        }
+      ],
+      "emptyCount": 4,
+      "distinctValues": 42,
+      "valueCounts": {
+        "adv_fireplace_lvl1_base": 2,
+        "airdefence_box_base_lvl1": 1,
+        "airDefence_factory_lvl1": 1,
+        "airdefence_tower_base": 1,
+        "alliance_castle_base": 4,
+        "barracks_base": 5,
+        "basic_cannon_lvl1_base": 14,
+        "basic_cannon_lvl11_base": 1,
+        "basic_cannon_lvl9_base": 1,
+        "basic_cannon2_lvl1_base": 1,
+        "comm_mast_base": 1,
+        "dark_elixir_pump_base": 1,
+        "dark_elixir_storage_lvl1_base": 1,
+        "dark_tower_base": 3,
+        "defense_tower_turret_base": 5,
+        "eagle_artillery_base": 1,
+        "elixir_pump_base": 3,
+        "elixir_storage_lvl1_base": 2,
+        "fireplace_lvl1_base": 8,
+        "goblin_hut_base": 1,
+        "goblin_townhall_base": 2,
+        "gold_storage_lvl1_base": 2,
+        "gold_storage_lvl8_base": 2,
+        "goldmine_base": 4,
+        "heroaltar_base": 6,
+        "laboratory_base": 2,
+        "merged_wizard_tower_lvl1_base": 1,
+        "mini_spell_distillery_base": 1,
+        "mortar_base": 3,
+        "newVillage_clockTower_lvl1": 1,
+        "newVillage_guard_post_lvl1": 1,
+        "newVillage_lab_lvl1": 1,
+        "newVillage_multi_mortar_lvl1": 1,
+        "pet_house_lvl1_base": 1,
+        "rapidfire_base": 5,
+        "season_def_base_3x3": 1,
+        "shadow_flamer_lvl1": 1,
+        "siege_workshop_base": 1,
+        "townhall_base": 6,
+        "windmachine_base": 1,
+        "wizard_tower_base": 1,
+        "worker_building_base": 4
+      }
+    },
+    {
+      "table": "logic/buildings",
+      "field": "ExportNameBaseUpgrading",
+      "itemRowCount": 109,
+      "nonEmptyCount": 0,
+      "values": {},
+      "samples": [],
+      "emptyCount": 109,
+      "distinctValues": 0,
+      "valueCounts": {}
+    },
+    {
+      "table": "logic/buildings",
+      "field": "Stage",
+      "itemRowCount": 109,
+      "nonEmptyCount": 11,
+      "values": {
+        "1": 6,
+        "2": 5
+      },
+      "samples": [
+        {
+          "dataId": "1000034",
+          "name": "BB Builder Hall",
+          "row": 529,
+          "value": "1"
+        },
+        {
+          "dataId": "1000039",
+          "name": "BB Clock Tower",
+          "row": 634,
+          "value": "1"
+        },
+        {
+          "dataId": "1000040",
+          "name": "BB Barracks",
+          "row": 591,
+          "value": "1"
+        },
+        {
+          "dataId": "1000046",
+          "name": "BB Star Laboratory",
+          "row": 581,
+          "value": "1"
+        },
+        {
+          "dataId": "1000049",
+          "name": "BB Reinforcement Camp",
+          "row": 580,
+          "value": "2"
+        },
+        {
+          "dataId": "1000053",
+          "name": "BB Battle Machine Altar",
+          "row": 644,
+          "value": "1"
+        },
+        {
+          "dataId": "1000058",
+          "name": "BB Gem Mine",
+          "row": 624,
+          "value": "1"
+        },
+        {
+          "dataId": "1000065",
+          "name": "BB BOB Control",
+          "row": 619,
+          "value": "2"
+        }
+      ],
+      "emptyCount": 98,
+      "distinctValues": 2,
+      "valueCounts": {
+        "1": 6,
+        "2": 5
+      }
+    },
+    {
+      "table": "logic/buildings",
+      "field": "StartingHomeCount",
+      "itemRowCount": 109,
+      "nonEmptyCount": 17,
+      "values": {
+        "1": 16,
+        "10": 1
+      },
+      "samples": [
+        {
+          "dataId": "1000000",
+          "name": "Army Camp",
+          "row": 139,
+          "value": "1"
+        },
+        {
+          "dataId": "1000001",
+          "name": "Town Hall",
+          "row": 3,
+          "value": "1"
+        },
+        {
+          "dataId": "1000004",
+          "name": "Gold Mine",
+          "row": 91,
+          "value": "1"
+        },
+        {
+          "dataId": "1000014",
+          "name": "Clan Castle",
+          "row": 22,
+          "value": "1"
+        },
+        {
+          "dataId": "1000015",
+          "name": "Builders Hut",
+          "row": 264,
+          "value": "1"
+        },
+        {
+          "dataId": "1000033",
+          "name": "BB Wall",
+          "row": 646,
+          "value": "10"
+        },
+        {
+          "dataId": "1000034",
+          "name": "BB Builder Hall",
+          "row": 529,
+          "value": "1"
+        },
+        {
+          "dataId": "1000035",
+          "name": "BB Elixir Collector",
+          "row": 569,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 92,
+      "distinctValues": 2,
+      "valueCounts": {
+        "1": 16,
+        "10": 1
+      }
+    },
+    {
+      "table": "logic/buildings",
+      "field": "VillageType",
+      "itemRowCount": 109,
+      "nonEmptyCount": 32,
+      "values": {
+        "1": 32
+      },
+      "samples": [
+        {
+          "dataId": "1000033",
+          "name": "BB Wall",
+          "row": 646,
+          "value": "1"
+        },
+        {
+          "dataId": "1000034",
+          "name": "BB Builder Hall",
+          "row": 529,
+          "value": "1"
+        },
+        {
+          "dataId": "1000035",
+          "name": "BB Elixir Collector",
+          "row": 569,
+          "value": "1"
+        },
+        {
+          "dataId": "1000036",
+          "name": "BB Elixir Storage",
+          "row": 549,
+          "value": "1"
+        },
+        {
+          "dataId": "1000037",
+          "name": "BB Gold Mine",
+          "row": 559,
+          "value": "1"
+        },
+        {
+          "dataId": "1000038",
+          "name": "BB Gold Storage",
+          "row": 539,
+          "value": "1"
+        },
+        {
+          "dataId": "1000039",
+          "name": "BB Clock Tower",
+          "row": 634,
+          "value": "1"
+        },
+        {
+          "dataId": "1000040",
+          "name": "BB Barracks",
+          "row": 591,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 77,
+      "distinctValues": 1,
+      "valueCounts": {
+        "1": 32
+      }
+    },
+    {
+      "table": "logic/capital_districts",
+      "field": "RaidVillageBackground",
+      "itemRowCount": 9,
+      "nonEmptyCount": 9,
+      "values": {
+        "CapitalCore_Raid": 1,
+        "Capital_layout_2c_1_Raid": 1,
+        "Capital_layout_2a_Raid": 4,
+        "Capital_layout_2d_Raid": 2,
+        "Capital_layout_2b_Raid": 1
+      },
+      "samples": [
+        {
+          "dataId": "70000000",
+          "name": "CapitalPeakDistrict",
+          "row": 3,
+          "value": "CapitalCore_Raid"
+        },
+        {
+          "dataId": "70000001",
+          "name": "BarbarianCampDistrict",
+          "row": 7,
+          "value": "Capital_layout_2c_1_Raid"
+        },
+        {
+          "dataId": "70000002",
+          "name": "WizardValleyDistrict",
+          "row": 12,
+          "value": "Capital_layout_2a_Raid"
+        },
+        {
+          "dataId": "70000003",
+          "name": "BalloonLagoonDistrict",
+          "row": 17,
+          "value": "Capital_layout_2a_Raid"
+        },
+        {
+          "dataId": "70000004",
+          "name": "BuilderWorkshopDistrict",
+          "row": 22,
+          "value": "Capital_layout_2a_Raid"
+        },
+        {
+          "dataId": "70000005",
+          "name": "DragonCliffDistrict",
+          "row": 27,
+          "value": "Capital_layout_2d_Raid"
+        },
+        {
+          "dataId": "70000006",
+          "name": "GolemQuarryDistrict",
+          "row": 32,
+          "value": "Capital_layout_2b_Raid"
+        },
+        {
+          "dataId": "70000007",
+          "name": "SkeletonParkDistrict",
+          "row": 37,
+          "value": "Capital_layout_2a_Raid"
+        }
+      ],
+      "emptyCount": 0,
+      "distinctValues": 5,
+      "valueCounts": {
+        "Capital_layout_2a_Raid": 4,
+        "Capital_layout_2b_Raid": 1,
+        "Capital_layout_2c_1_Raid": 1,
+        "Capital_layout_2d_Raid": 2,
+        "CapitalCore_Raid": 1
+      }
+    },
+    {
+      "table": "logic/capital_districts",
+      "field": "RequiredCapitalHallLevels",
+      "itemRowCount": 9,
+      "nonEmptyCount": 8,
+      "values": {
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+      },
+      "samples": [
+        {
+          "dataId": "70000001",
+          "name": "BarbarianCampDistrict",
+          "row": 7,
+          "value": "2"
+        },
+        {
+          "dataId": "70000002",
+          "name": "WizardValleyDistrict",
+          "row": 12,
+          "value": "3"
+        },
+        {
+          "dataId": "70000003",
+          "name": "BalloonLagoonDistrict",
+          "row": 17,
+          "value": "4"
+        },
+        {
+          "dataId": "70000004",
+          "name": "BuilderWorkshopDistrict",
+          "row": 22,
+          "value": "5"
+        },
+        {
+          "dataId": "70000005",
+          "name": "DragonCliffDistrict",
+          "row": 27,
+          "value": "6"
+        },
+        {
+          "dataId": "70000006",
+          "name": "GolemQuarryDistrict",
+          "row": 32,
+          "value": "7"
+        },
+        {
+          "dataId": "70000007",
+          "name": "SkeletonParkDistrict",
+          "row": 37,
+          "value": "8"
+        },
+        {
+          "dataId": "70000008",
+          "name": "GoblinMinesDistrict",
+          "row": 42,
+          "value": "9"
+        }
+      ],
+      "emptyCount": 1,
+      "distinctValues": 8,
+      "valueCounts": {
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+      }
+    },
+    {
+      "table": "logic/capital_districts",
+      "field": "VillageBackground",
+      "itemRowCount": 9,
+      "nonEmptyCount": 9,
+      "values": {
+        "CapitalCore": 1,
+        "Capital_layout_2c_1": 1,
+        "Capital_layout_2a": 4,
+        "Capital_layout_2d": 2,
+        "Capital_layout_2b": 1
+      },
+      "samples": [
+        {
+          "dataId": "70000000",
+          "name": "CapitalPeakDistrict",
+          "row": 3,
+          "value": "CapitalCore"
+        },
+        {
+          "dataId": "70000001",
+          "name": "BarbarianCampDistrict",
+          "row": 7,
+          "value": "Capital_layout_2c_1"
+        },
+        {
+          "dataId": "70000002",
+          "name": "WizardValleyDistrict",
+          "row": 12,
+          "value": "Capital_layout_2a"
+        },
+        {
+          "dataId": "70000003",
+          "name": "BalloonLagoonDistrict",
+          "row": 17,
+          "value": "Capital_layout_2a"
+        },
+        {
+          "dataId": "70000004",
+          "name": "BuilderWorkshopDistrict",
+          "row": 22,
+          "value": "Capital_layout_2a"
+        },
+        {
+          "dataId": "70000005",
+          "name": "DragonCliffDistrict",
+          "row": 27,
+          "value": "Capital_layout_2d"
+        },
+        {
+          "dataId": "70000006",
+          "name": "GolemQuarryDistrict",
+          "row": 32,
+          "value": "Capital_layout_2b"
+        },
+        {
+          "dataId": "70000007",
+          "name": "SkeletonParkDistrict",
+          "row": 37,
+          "value": "Capital_layout_2a"
+        }
+      ],
+      "emptyCount": 0,
+      "distinctValues": 5,
+      "valueCounts": {
+        "Capital_layout_2a": 4,
+        "Capital_layout_2b": 1,
+        "Capital_layout_2c_1": 1,
+        "Capital_layout_2d": 2,
+        "CapitalCore": 1
+      }
+    },
+    {
+      "table": "logic/capital_obstacles",
+      "field": "ExportNameBase",
+      "itemRowCount": 82,
+      "nonEmptyCount": 10,
+      "values": {
+        "cc_deco_base_quarry": 1,
+        "cc_mountain_2x2_1_base": 2,
+        "cc_mountain_3x3_1_base": 2,
+        "cc_mountain_4x4_1_base": 3,
+        "cc_mountain_5x5_1_base": 2
+      },
+      "samples": [
+        {
+          "dataId": "65000061",
+          "name": "Quarry 5x5",
+          "row": 64,
+          "value": "cc_deco_base_quarry"
+        },
+        {
+          "dataId": "65000062",
+          "name": "mountain 2x2 1",
+          "row": 65,
+          "value": "cc_mountain_2x2_1_base"
+        },
+        {
+          "dataId": "65000063",
+          "name": "mountain 2x2 2",
+          "row": 66,
+          "value": "cc_mountain_2x2_1_base"
+        },
+        {
+          "dataId": "65000064",
+          "name": "mountain 3x3 1",
+          "row": 67,
+          "value": "cc_mountain_3x3_1_base"
+        },
+        {
+          "dataId": "65000065",
+          "name": "mountain 3x3 2",
+          "row": 68,
+          "value": "cc_mountain_3x3_1_base"
+        },
+        {
+          "dataId": "65000066",
+          "name": "mountain 4x4 1",
+          "row": 69,
+          "value": "cc_mountain_4x4_1_base"
+        },
+        {
+          "dataId": "65000067",
+          "name": "mountain 4x4 2",
+          "row": 70,
+          "value": "cc_mountain_4x4_1_base"
+        },
+        {
+          "dataId": "65000068",
+          "name": "mountain 5x5 1",
+          "row": 71,
+          "value": "cc_mountain_5x5_1_base"
+        }
+      ],
+      "emptyCount": 72,
+      "distinctValues": 5,
+      "valueCounts": {
+        "cc_deco_base_quarry": 1,
+        "cc_mountain_2x2_1_base": 2,
+        "cc_mountain_3x3_1_base": 2,
+        "cc_mountain_4x4_1_base": 3,
+        "cc_mountain_5x5_1_base": 2
+      }
+    },
+    {
+      "table": "logic/capital_obstacles",
+      "field": "Village2RespawnCount",
+      "itemRowCount": 82,
+      "nonEmptyCount": 0,
+      "values": {},
+      "samples": [],
+      "emptyCount": 82,
+      "distinctValues": 0,
+      "valueCounts": {}
+    },
+    {
+      "table": "logic/capital_obstacles",
+      "field": "VillageType",
+      "itemRowCount": 82,
+      "nonEmptyCount": 0,
+      "values": {},
+      "samples": [],
+      "emptyCount": 82,
+      "distinctValues": 0,
+      "valueCounts": {}
+    },
+    {
+      "table": "logic/characters",
+      "field": "CarryOverToNextStage",
+      "itemRowCount": 213,
+      "nonEmptyCount": 1,
+      "values": {
+        "TRUE": 1
+      },
+      "samples": [
+        {
+          "dataId": "4000071",
+          "name": "BB Hog Rider",
+          "row": 1512,
+          "value": "TRUE"
+        }
+      ],
+      "emptyCount": 212,
+      "distinctValues": 1,
+      "valueCounts": {
+        "TRUE": 1
+      }
+    },
+    {
+      "table": "logic/characters",
+      "field": "VillageType",
+      "itemRowCount": 213,
+      "nonEmptyCount": 19,
+      "values": {
+        "0": 1,
+        "1": 18
+      },
+      "samples": [
+        {
+          "dataId": "4000031",
+          "name": "BB Raged Barbarian",
+          "row": 1351,
+          "value": "1"
+        },
+        {
+          "dataId": "4000032",
+          "name": "BB Sneaky Archer",
+          "row": 1371,
+          "value": "1"
+        },
+        {
+          "dataId": "4000033",
+          "name": "BB Beta Minion",
+          "row": 1409,
+          "value": "1"
+        },
+        {
+          "dataId": "4000034",
+          "name": "BB Boxer Giant",
+          "row": 1391,
+          "value": "1"
+        },
+        {
+          "dataId": "4000035",
+          "name": "BB Bomber",
+          "row": 1427,
+          "value": "1"
+        },
+        {
+          "dataId": "4000036",
+          "name": "BB Power PEKKA",
+          "row": 1498,
+          "value": "1"
+        },
+        {
+          "dataId": "4000037",
+          "name": "BB Cannon Cart",
+          "row": 1459,
+          "value": "1"
+        },
+        {
+          "dataId": "4000038",
+          "name": "BB Drop Ship",
+          "row": 1487,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 194,
+      "distinctValues": 2,
+      "valueCounts": {
+        "0": 1,
+        "1": 18
+      }
+    },
+    {
+      "table": "logic/obstacles",
+      "field": "ExportNameBase",
+      "itemRowCount": 142,
+      "nonEmptyCount": 81,
+      "values": {
+        "pine_tree2_base": 19,
+        "large_stone2_base": 2,
+        "small_stone_a_base": 7,
+        "square_bush_a_base": 3,
+        "square_tree_a_base": 4,
+        "tree_trunk_a_base": 2,
+        "mushrooms_base": 5,
+        "fallen_tree2_base": 2,
+        "small_stone_c_base": 8,
+        "large_stone_b_base": 4,
+        "env_sharpstone_1_base": 1,
+        "env_sharpstone_2_base": 7,
+        "env_sharpstone_3_base": 1,
+        "env_sharpstone_4_base": 1,
+        "env_sharpstone_5_base": 1,
+        "npc_small_stone_a_base": 1,
+        "bonus_gembox_base": 2,
+        "football_shadow": 1,
+        "cc_mountain_2x2_1_base": 2,
+        "cc_mountain_3x3_1_base": 2,
+        "cc_mountain_4x4_1_base": 3,
+        "tree_trunk_b_base": 1,
+        "npc_env_plant2_2_base": 2
+      },
+      "samples": [
+        {
+          "dataId": "8000000",
+          "name": "Pine Tree",
+          "row": 3,
+          "value": "pine_tree2_base"
+        },
+        {
+          "dataId": "8000001",
+          "name": "Large Stone",
+          "row": 4,
+          "value": "large_stone2_base"
+        },
+        {
+          "dataId": "8000002",
+          "name": "Small Stone 1",
+          "row": 5,
+          "value": "small_stone_a_base"
+        },
+        {
+          "dataId": "8000003",
+          "name": "Small Stone 2",
+          "row": 6,
+          "value": "small_stone_a_base"
+        },
+        {
+          "dataId": "8000004",
+          "name": "Square Bush",
+          "row": 7,
+          "value": "square_bush_a_base"
+        },
+        {
+          "dataId": "8000005",
+          "name": "Square Tree",
+          "row": 8,
+          "value": "square_tree_a_base"
+        },
+        {
+          "dataId": "8000006",
+          "name": "Tree Trunk 1",
+          "row": 9,
+          "value": "tree_trunk_a_base"
+        },
+        {
+          "dataId": "8000007",
+          "name": "Tree Trunk 2",
+          "row": 10,
+          "value": "tree_trunk_a_base"
+        }
+      ],
+      "emptyCount": 61,
+      "distinctValues": 23,
+      "valueCounts": {
+        "bonus_gembox_base": 2,
+        "cc_mountain_2x2_1_base": 2,
+        "cc_mountain_3x3_1_base": 2,
+        "cc_mountain_4x4_1_base": 3,
+        "env_sharpstone_1_base": 1,
+        "env_sharpstone_2_base": 7,
+        "env_sharpstone_3_base": 1,
+        "env_sharpstone_4_base": 1,
+        "env_sharpstone_5_base": 1,
+        "fallen_tree2_base": 2,
+        "football_shadow": 1,
+        "large_stone_b_base": 4,
+        "large_stone2_base": 2,
+        "mushrooms_base": 5,
+        "npc_env_plant2_2_base": 2,
+        "npc_small_stone_a_base": 1,
+        "pine_tree2_base": 19,
+        "small_stone_a_base": 7,
+        "small_stone_c_base": 8,
+        "square_bush_a_base": 3,
+        "square_tree_a_base": 4,
+        "tree_trunk_a_base": 2,
+        "tree_trunk_b_base": 1
+      }
+    },
+    {
+      "table": "logic/obstacles",
+      "field": "RespawnStage",
+      "itemRowCount": 142,
+      "nonEmptyCount": 17,
+      "values": {
+        "1": 17
+      },
+      "samples": [
+        {
+          "dataId": "8000091",
+          "name": "BB2_Root_1",
+          "row": 94,
+          "value": "1"
+        },
+        {
+          "dataId": "8000092",
+          "name": "BB2_Root_Large",
+          "row": 95,
+          "value": "1"
+        },
+        {
+          "dataId": "8000093",
+          "name": "BB2_Stone_1",
+          "row": 96,
+          "value": "1"
+        },
+        {
+          "dataId": "8000094",
+          "name": "BB2_Stone_2",
+          "row": 97,
+          "value": "1"
+        },
+        {
+          "dataId": "8000095",
+          "name": "BB2_Stone_3",
+          "row": 98,
+          "value": "1"
+        },
+        {
+          "dataId": "8000096",
+          "name": "BB2_Stone_4",
+          "row": 99,
+          "value": "1"
+        },
+        {
+          "dataId": "8000097",
+          "name": "BB2_Root_Small_1",
+          "row": 100,
+          "value": "1"
+        },
+        {
+          "dataId": "8000098",
+          "name": "BB2_Root_Small_2",
+          "row": 101,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 125,
+      "distinctValues": 1,
+      "valueCounts": {
+        "1": 17
+      }
+    },
+    {
+      "table": "logic/obstacles",
+      "field": "Village2RespawnCount",
+      "itemRowCount": 142,
+      "nonEmptyCount": 28,
+      "values": {
+        "1": 16,
+        "2": 7,
+        "3": 2,
+        "4": 2,
+        "7": 1
+      },
+      "samples": [
+        {
+          "dataId": "8000041",
+          "name": "Pine Tree_village2",
+          "row": 44,
+          "value": "3"
+        },
+        {
+          "dataId": "8000042",
+          "name": "Large Stone_village2",
+          "row": 45,
+          "value": "1"
+        },
+        {
+          "dataId": "8000043",
+          "name": "Small Stone 1_village2",
+          "row": 46,
+          "value": "1"
+        },
+        {
+          "dataId": "8000044",
+          "name": "Small Stone 2_village2",
+          "row": 47,
+          "value": "1"
+        },
+        {
+          "dataId": "8000049",
+          "name": "Fallen Tree_village2",
+          "row": 52,
+          "value": "1"
+        },
+        {
+          "dataId": "8000050",
+          "name": "Small Stone 3_village2",
+          "row": 53,
+          "value": "1"
+        },
+        {
+          "dataId": "8000051",
+          "name": "Small Stone 4_village2",
+          "row": 54,
+          "value": "2"
+        },
+        {
+          "dataId": "8000053",
+          "name": "Stone Pillar 1_village2",
+          "row": 56,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 114,
+      "distinctValues": 5,
+      "valueCounts": {
+        "1": 16,
+        "2": 7,
+        "3": 2,
+        "4": 2,
+        "7": 1
+      }
+    },
+    {
+      "table": "logic/obstacles",
+      "field": "VillageType",
+      "itemRowCount": 142,
+      "nonEmptyCount": 42,
+      "values": {
+        "1": 42
+      },
+      "samples": [
+        {
+          "dataId": "8000041",
+          "name": "Pine Tree_village2",
+          "row": 44,
+          "value": "1"
+        },
+        {
+          "dataId": "8000042",
+          "name": "Large Stone_village2",
+          "row": 45,
+          "value": "1"
+        },
+        {
+          "dataId": "8000043",
+          "name": "Small Stone 1_village2",
+          "row": 46,
+          "value": "1"
+        },
+        {
+          "dataId": "8000044",
+          "name": "Small Stone 2_village2",
+          "row": 47,
+          "value": "1"
+        },
+        {
+          "dataId": "8000045",
+          "name": "Square Bush_village2",
+          "row": 48,
+          "value": "1"
+        },
+        {
+          "dataId": "8000046",
+          "name": "Square Tree_village2",
+          "row": 49,
+          "value": "1"
+        },
+        {
+          "dataId": "8000047",
+          "name": "Mushrooms_village2",
+          "row": 50,
+          "value": "1"
+        },
+        {
+          "dataId": "8000048",
+          "name": "TombStone_village2",
+          "row": 51,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 100,
+      "distinctValues": 1,
+      "valueCounts": {
+        "1": 42
+      }
+    },
+    {
+      "table": "logic/spells",
+      "field": "CapitalAttackCount",
+      "itemRowCount": 155,
+      "nonEmptyCount": 0,
+      "values": {},
+      "samples": [],
+      "emptyCount": 155,
+      "distinctValues": 0,
+      "valueCounts": {}
+    },
+    {
+      "table": "logic/spells",
+      "field": "VillageType",
+      "itemRowCount": 155,
+      "nonEmptyCount": 6,
+      "values": {
+        "1": 6
+      },
+      "samples": [
+        {
+          "dataId": "26000019",
+          "name": "Lava Launcher Hit Spell",
+          "row": 189,
+          "value": "1"
+        },
+        {
+          "dataId": "26000059",
+          "name": "Baby Dragon Flaming Sneeze",
+          "row": 346,
+          "value": "1"
+        },
+        {
+          "dataId": "26000060",
+          "name": "Power PEKKA Overcharge",
+          "row": 351,
+          "value": "1"
+        },
+        {
+          "dataId": "26000061",
+          "name": "Drop Ship Skeleton Bomb",
+          "row": 356,
+          "value": "1"
+        },
+        {
+          "dataId": "26000062",
+          "name": "Night Witch Bat Swarm",
+          "row": 360,
+          "value": "1"
+        },
+        {
+          "dataId": "26000063",
+          "name": "Cannon Cart Mortar Mode Splash",
+          "row": 365,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 149,
+      "distinctValues": 1,
+      "valueCounts": {
+        "1": 6
+      }
+    },
+    {
+      "table": "logic/traps",
+      "field": "CapitalHallLevel",
+      "itemRowCount": 21,
+      "nonEmptyCount": 0,
+      "values": {},
+      "samples": [],
+      "emptyCount": 21,
+      "distinctValues": 0,
+      "valueCounts": {}
+    },
+    {
+      "table": "logic/traps",
+      "field": "VillageType",
+      "itemRowCount": 21,
+      "nonEmptyCount": 5,
+      "values": {
+        "1": 5
+      },
+      "samples": [
+        {
+          "dataId": "12000010",
+          "name": "BB Spring Trap",
+          "row": 107,
+          "value": "1"
+        },
+        {
+          "dataId": "12000011",
+          "name": "BB Push Trap",
+          "row": 87,
+          "value": "1"
+        },
+        {
+          "dataId": "12000012",
+          "name": "AirTrap2",
+          "row": 82,
+          "value": "1"
+        },
+        {
+          "dataId": "12000013",
+          "name": "BB Mine",
+          "row": 97,
+          "value": "1"
+        },
+        {
+          "dataId": "12000014",
+          "name": "BB Mega Mine",
+          "row": 112,
+          "value": "1"
+        }
+      ],
+      "emptyCount": 16,
+      "distinctValues": 1,
+      "valueCounts": {
+        "1": 5
+      }
+    }
+  ]
+}
