@@ -1,0 +1,41 @@
+name: Test canonical artwork registry validator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "schemas/artwork-registry.schema.json"
+      - "scripts/validate-artwork-registry.py"
+      - "tests/test-validate-artwork-registry.py"
+      - ".github/workflows/test-artwork-registry.yml"
+  pull_request:
+    paths:
+      - "schemas/artwork-registry.schema.json"
+      - "scripts/validate-artwork-registry.py"
+      - "tests/test-validate-artwork-registry.py"
+      - ".github/workflows/test-artwork-registry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-artwork-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate schema JSON
+        run: python3 -m json.tool schemas/artwork-registry.schema.json > /dev/null
+
+      - name: Compile validator
+        run: python3 -m py_compile scripts/validate-artwork-registry.py
+
+      - name: Run artwork registry validator tests
+        run: python3 tests/test-validate-artwork-registry.py -v
