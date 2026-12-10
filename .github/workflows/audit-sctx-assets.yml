@@ -54,7 +54,7 @@ jobs:
           python3 scripts/audit-sctx-assets.py \
             --catalog-root data/generated/19.32.2 \
             --manifest data/generated/19.32.2/2d-assets/manifest.json \
-            --storage-root data/generated/19.32.2/2d-assets \
+            --storage-root data/generated/19.32.2/2d-assets/files \
             --output data/generated/19.32.2/2d-assets/sctx-audit-report.json \
             --strict
 
