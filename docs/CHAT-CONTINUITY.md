@@ -199,7 +199,7 @@ Chức năng tra cứu hiện có:
 2. Mở rộng query/index cho TID, InfoTID, internal Name, localization và field tùy ý; không gộp namespace.
 3. Điều tra `data/assetdata.scindex` và cảnh báo parser SCINDEX; giữ nguyên binary nguồn và báo cáo lỗi.
 4. Bổ sung công cụ audit/validator trùng ID, missing fields, ID namespace, duplicates và provenance.
-5. Rà soát asset-map theo logic row continuation, export/container, ShortID/UUID/path; xử lý 134 unresolved bằng exact source evidence, không fuzzy.
+5. Rà soát asset-map theo logic row continuation, export/container, ShortID/UUID/path; 131 unresolved đã được xử lý bằng exact source evidence, còn 3 ambiguous phải giữ unresolved cho tới khi có nguồn phân định container.
 6. Hoàn thiện mapping 2D: PNG/SI/SC/SCTX, attachment, SC export, entity icon và level artwork.
 7. Hoàn thiện 3D: GLB/SC3D, textures, materials, skeleton/rig, animation, particle/effects, dependency graph, storage cho file lớn và preview/render tests.
 8. Hoàn thiện canonical artwork registry và resolver strict Base/role/level; đưa 246-ID baseline cũ thành regression input nếu catalog hiện tại còn tương thích, nếu không thì tính baseline mới.
