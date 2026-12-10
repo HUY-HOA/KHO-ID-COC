@@ -232,7 +232,7 @@ paths:
         Construct the path from the lookup response:
         /data/generated/{catalog.game_data_version}/{asset.storage_path}.
         Only use records with stored_in_repository=true and verify the downloaded
-        bytes against asset.sha256. Do not use guessed paths.
+        bytes against the SHA-256 checksum in asset.sha256. Do not use guessed paths.
       parameters:
         - name: path
           in: path
