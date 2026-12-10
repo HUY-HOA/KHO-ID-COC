@@ -106,7 +106,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 4. [Schema ID và metadata](docs/ID-SCHEMA.md)
 5. [Chính sách nguồn và độ tin cậy](docs/SOURCE-POLICY.md)
 
-Ứng dụng nên đọc data/latest.json, sau đó đọc asset-map/manifest.json của phiên bản đang hoạt động. Đừng hard-code phiên bản hoặc giả định mọi metadata đều có file nhị phân. Tệp asset-key-index.json trong asset-map cho phép tải chính xác các chunk chứa asset được truy vấn, không cần tải toàn bộ catalog.
+**Đường tích hợp ưu tiên cho app:** gọi API `GET /v1/search/global-ids?q=...` để tìm, sau đó `GET /v1/lookup/global-id?value=...` để lấy chi tiết ID và asset liên quan trong một request. Tải binary qua `/data/generated/<version>/<storage_path>` và xác minh SHA-256. App không cần tự đọc manifest, dò chunk hoặc giữ GitHub token. Chỉ khi cần chạy offline/custom parser mới nên đọc trực tiếp `data/latest.json` và `asset-map/`.
 
 Hiện GitHub là nguồn dữ liệu gốc; kho đã có **API Worker chỉ đọc + KV cache + D1 lịch sử phiên bản** cùng trang cộng đồng/PWA trên Cloudflare Workers. R2 chưa bật; binary vẫn lấy từ các file đã lưu trong GitHub. Xem URL hoạt động trong INTEGRATION.md.
 
@@ -324,12 +324,12 @@ The APK-backed numeric VillageType selector is now decoded from the same-build \
 
 ## Community browser and Android copy-in client
 
-- Static community browser: [docs/community](docs/community/) — search the complete 14,014-value GlobalID index with source-row provenance and exact stored asset links.
-- Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file, no archive-specific library dependency, version-aware lookup and SHA-256-verified downloads.
+- Static community browser/PWA: [docs/community](docs/community/) — uses the same app-facing search/lookup API and loads detail only when a result is opened.
+- Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file with `searchGlobalIds()`, `lookupGlobalId()` and version-pinned, SHA-256-verified `downloadAsset()`.
 - Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
 - Current exact asset references on the working catalog branch: **14,167 matched / 3 unresolved** out of 14,170. The three Town Hall base exports remain unresolved until their exact container is proven.
 
-The browser can be published with GitHub Pages using the repository `/docs` folder. The Android client uses public raw GitHub files; do not embed a personal token in an APK. Cloudflare delivery remains a later private/high-volume option, not a fictitious active API.
+The community browser/PWA is already served by Cloudflare Workers. The read-only API Worker exposes centralized search and lookup; KV caches results and D1 stores catalog version history. R2 is not enabled and is not required for this public delivery path. Do not embed a personal token in an APK.
 
 
 ## Live community browser and API
@@ -337,4 +337,7 @@ The browser can be published with GitHub Pages using the repository `/docs` fold
 - Community browser/PWA: https://coc-id-lio-community.coc-id-lio.workers.dev/community/
 - Read-only API health: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/health
 - Latest catalog: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/catalog/latest
+- GlobalID search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/global-ids?q=Town%20Hall&limit=30`
+- One-call GlobalID detail: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/global-id?value=1000001`
+- OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
 - Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
