@@ -102,17 +102,16 @@ jobs:
           QT_QPA_PLATFORM=offscreen python3 -c "from sc_studio.document import Document; from sc_studio.rendering import Renderer; print('SC-Studio v6 runtime imports OK')"
       - name: Compile audit and artwork preview utilities
         run: |
-          python3 -m py_compile \
-            scripts/audit-catalog-consistency.py \
-            scripts/audit-unresolved-export-candidates.py \
-            scripts/apply-unique-export-name-resolutions.py \
-            scripts/build-artwork-contact-sheets.py \
-            scripts/build-sctx-contact-sheets.py \
-            scripts/audit-sc-container-versions.py \
-            scripts/audit-sc5-parser-compatibility.py \
-            scripts/build-sc-export-contact-sheets.py \
-            scripts/build-sc6-export-contact-sheets.py \
-            scripts/build-artwork-mapping-candidates.py
+          python3 -m py_compile scripts/audit-catalog-consistency.py
+          python3 -m py_compile scripts/audit-unresolved-export-candidates.py
+          python3 -m py_compile scripts/apply-unique-export-name-resolutions.py
+          python3 -m py_compile scripts/build-artwork-contact-sheets.py
+          python3 -m py_compile scripts/build-sctx-contact-sheets.py
+          python3 -m py_compile scripts/audit-sc-container-versions.py
+          python3 -m py_compile scripts/audit-sc5-parser-compatibility.py
+          python3 -m py_compile scripts/build-sc-export-contact-sheets.py
+          python3 -m py_compile scripts/build-sc6-export-contact-sheets.py
+          python3 -m py_compile scripts/build-artwork-mapping-candidates.py
       - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
