@@ -120,8 +120,8 @@ def validate_registry(
     if not isinstance(payload, dict):
         return ["Registry root must be a JSON object"]
 
-    reject_unknown_fields(payload, {"schemaVersion", "catalog", "items", "assets", "mappings"}, "registry", errors)
-    require_fields(payload, {"schemaVersion", "catalog", "items", "assets", "mappings"}, "registry", errors)
+    reject_unknown_fields(payload, {"schemaVersion", "catalog", "sourceInventory", "items", "assets", "mappings"}, "registry", errors)
+    require_fields(payload, {"schemaVersion", "catalog", "sourceInventory", "items", "assets", "mappings"}, "registry", errors)
     if payload.get("schemaVersion") != 1:
         errors.append("registry: schemaVersion must be 1")
 
@@ -137,6 +137,23 @@ def validate_registry(
         errors.append("registry.catalog.sourceApkBuildVersion: required non-empty string")
     if not isinstance(catalog.get("sourceApkSha256"), str) or not SHA256_RE.fullmatch(catalog.get("sourceApkSha256", "")):
         errors.append("registry.catalog.sourceApkSha256: expected 64-character SHA-256")
+
+    source_inventory = payload.get("sourceInventory")
+    if not isinstance(source_inventory, dict):
+        errors.append("registry.sourceInventory: expected object")
+    else:
+        reject_unknown_fields(source_inventory, {"path", "sha256"}, "registry.sourceInventory", errors)
+        require_fields(source_inventory, {"path", "sha256"}, "registry.sourceInventory", errors)
+        inventory_path = safe_relative_path(catalog_root, source_inventory.get("path"))
+        expected_inventory_sha = source_inventory.get("sha256")
+        if not isinstance(expected_inventory_sha, str) or not SHA256_RE.fullmatch(expected_inventory_sha):
+            errors.append("registry.sourceInventory.sha256: expected 64-character SHA-256")
+        elif inventory_path is None or not inventory_path.is_file():
+            errors.append("registry.sourceInventory.path: candidate inventory file is missing or unsafe")
+        else:
+            actual_inventory_sha = hashlib.sha256(inventory_path.read_bytes()).hexdigest()
+            if actual_inventory_sha.casefold() != expected_inventory_sha.casefold():
+                errors.append("registry.sourceInventory.sha256: candidate inventory hash mismatch")
 
     arrays: dict[str, list[Any]] = {}
     for name in ("items", "assets", "mappings"):
