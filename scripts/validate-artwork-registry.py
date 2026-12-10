@@ -11,6 +11,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 BASES = {"HOME", "BUILDER", "GLOBAL", "UNKNOWN"}
 ROLES = {
@@ -67,6 +68,11 @@ def require_fields(record: dict[str, Any], fields: set[str], label: str, errors:
         errors.append(f"{label}: missing required field '{field}'")
 
 
+def reject_unknown_fields(record: dict[str, Any], allowed: set[str], label: str, errors: list[str]) -> None:
+    for field in sorted(set(record) - allowed):
+        errors.append(f"{label}: unsupported field '{field}'")
+
+
 def validate_evidence(evidence: Any, label: str, errors: list[str]) -> None:
     if not isinstance(evidence, list) or not evidence:
         errors.append(f"{label}: evidence must be a non-empty array")
@@ -81,6 +87,7 @@ def validate_evidence(evidence: Any, label: str, errors: list[str]) -> None:
         if not isinstance(item, dict):
             errors.append(f"{item_label}: expected object")
             continue
+        reject_unknown_fields(item, {"type", "reference", "details"}, item_label, errors)
         if item.get("type") not in allowed_types:
             errors.append(f"{item_label}: unsupported evidence type")
         if not is_nonempty_string(item.get("reference")):
@@ -91,6 +98,7 @@ def validate_shared_exception(value: Any, label: str, errors: list[str]) -> bool
     if not isinstance(value, dict):
         errors.append(f"{label}: sharedAssetException must be an object")
         return False
+    reject_unknown_fields(value, {"reason", "approvedBy", "reviewedAt", "evidence"}, label, errors)
     require_fields(value, {"reason", "approvedBy", "reviewedAt", "evidence"}, label, errors)
     valid = (
         is_nonempty_string(value.get("reason"))
@@ -112,6 +120,7 @@ def validate_registry(
     if not isinstance(payload, dict):
         return ["Registry root must be a JSON object"]
 
+    reject_unknown_fields(payload, {"schemaVersion", "catalog", "items", "assets", "mappings"}, "registry", errors)
     require_fields(payload, {"schemaVersion", "catalog", "items", "assets", "mappings"}, "registry", errors)
     if payload.get("schemaVersion") != 1:
         errors.append("registry: schemaVersion must be 1")
@@ -120,6 +129,7 @@ def validate_registry(
     if not isinstance(catalog, dict):
         errors.append("registry.catalog: expected object")
         catalog = {}
+    reject_unknown_fields(catalog, {"gameDataVersion", "sourceApkBuildVersion", "sourceApkSha256"}, "registry.catalog", errors)
     require_fields(catalog, {"gameDataVersion", "sourceApkBuildVersion", "sourceApkSha256"}, "registry.catalog", errors)
     if not is_nonempty_string(catalog.get("gameDataVersion")):
         errors.append("registry.catalog.gameDataVersion: required non-empty string")
@@ -143,6 +153,12 @@ def validate_registry(
         if not isinstance(item, dict):
             errors.append(f"{label}: expected object")
             continue
+        reject_unknown_fields(
+            item,
+            {"dataId", "name", "base", "category", "catalogFingerprint", "coverageStatus", "reviewStatus", "reviewNotes"},
+            label,
+            errors,
+        )
         require_fields(
             item,
             {"dataId", "name", "base", "category", "catalogFingerprint", "coverageStatus", "reviewStatus"},
@@ -173,6 +189,15 @@ def validate_registry(
         if not isinstance(asset, dict):
             errors.append(f"{label}: expected object")
             continue
+        reject_unknown_fields(
+            asset,
+            {"assetId", "sourceProvider", "sourcePage", "sourceUrl", "sourceApkPath", "sourceApkSha256",
+             "assetTitle", "declaredBase", "verifiedBase", "assetRole", "mimeType", "width", "height",
+             "sizeBytes", "sha256", "storagePath", "assetVerificationStatus", "verificationMethod",
+             "reviewedAt", "notes", "sharedAssetException"},
+            label,
+            errors,
+        )
         require_fields(
             asset,
             {"assetId", "sourceProvider", "assetTitle", "declaredBase", "verifiedBase",
@@ -201,8 +226,14 @@ def validate_registry(
         source_url = asset.get("sourceUrl")
         if not is_nonempty_string(source_apk_path) and not is_nonempty_string(source_url):
             errors.append(f"{label}: sourceApkPath or sourceUrl is required")
-        if is_nonempty_string(source_url) and not source_url.startswith("https://"):
-            errors.append(f"{label}.sourceUrl: only HTTPS sources are allowed")
+        if is_nonempty_string(source_url):
+            parsed_url = urlsplit(source_url)
+            if parsed_url.scheme != "https" or not parsed_url.netloc:
+                errors.append(f"{label}.sourceUrl: a valid HTTPS URL is required")
+        if is_nonempty_string(source_apk_path):
+            source_path = Path(source_apk_path)
+            if source_path.is_absolute() or ".." in source_path.parts:
+                errors.append(f"{label}.sourceApkPath: expected a safe APK-relative path")
         if is_nonempty_string(asset.get("sourceApkSha256")) and not SHA256_RE.fullmatch(asset["sourceApkSha256"]):
             errors.append(f"{label}.sourceApkSha256: expected 64-character SHA-256")
 
@@ -269,6 +300,13 @@ def validate_registry(
         if not isinstance(mapping, dict):
             errors.append(f"{label}: expected object")
             continue
+        reject_unknown_fields(
+            mapping,
+            {"mappingId", "dataId", "base", "category", "assetId", "role", "level", "progressionType",
+             "form", "mappingStatus", "evidence", "reviewNotes", "reviewedAt", "approvedBy", "aliasGroup"},
+            label,
+            errors,
+        )
         require_fields(
             mapping,
             {"mappingId", "dataId", "base", "category", "role", "progressionType", "mappingStatus", "evidence"},
