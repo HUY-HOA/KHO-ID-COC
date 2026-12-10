@@ -274,24 +274,38 @@ def build_report(
         anchor = identity.get("anchor") or {}
         raw = record.get("raw_entity_fields") or {}
         global_id = str(raw.get("GlobalID") or "").strip()
-        if not global_id and identity_status == "direct_global_id":
-            global_id = str(anchor.get("global_id") or "").strip()
         if identity_status == "direct_global_id":
+            source_name = str(raw.get("Name") or "").strip()
+            anchor_global_id = str(anchor.get("global_id") or "").strip()
+            anchor_name = str(anchor.get("name") or "").strip()
             if not global_id or global_id not in items_by_id:
-                continue
+                raise CandidateBuildError(
+                    f"{record.get('source_table')} row {record.get('source_row_index')}: "
+                    "direct identity row is missing its own raw GlobalID or is outside the canonical item inventory"
+                )
+            if anchor_global_id and anchor_global_id != global_id:
+                raise CandidateBuildError(
+                    f"{record.get('source_table')} row {record.get('source_row_index')}: "
+                    f"anchor GlobalID {anchor_global_id} differs from raw source GlobalID {global_id}"
+                )
+            if anchor_name and source_name and anchor_name != source_name:
+                raise CandidateBuildError(
+                    f"{record.get('source_table')} row {record.get('source_row_index')}: "
+                    f"anchor Name {anchor_name!r} differs from raw source Name {source_name!r}"
+                )
             item = items_by_id[global_id]
             item_source_refs = item.get("sourceReferences") or []
-            source_match = any(
+            source_match = bool(source_name) and any(
                 ref.get("table") == record.get("source_table")
                 and ref.get("sourceRowIndex") == record.get("source_row_index")
                 and ref.get("globalIdValue") == global_id
-                and ref.get("nameValue") == (anchor.get("name") or raw.get("Name"))
+                and ref.get("nameValue") == source_name
                 for ref in item_source_refs if isinstance(ref, dict)
             )
             if not source_match:
                 raise CandidateBuildError(
                     f"{record.get('source_table')} row {record.get('source_row_index')}: "
-                    f"direct source identity {global_id} does not match canonical item source row"
+                    f"direct raw GlobalID/Name {global_id}/{source_name!r} does not match canonical item source row"
                 )
         elif identity_status == "continuation_row_candidate":
             global_id = str(anchor.get("global_id") or "").strip()
