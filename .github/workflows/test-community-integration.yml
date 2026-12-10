@@ -42,4 +42,4 @@ jobs:
       - name: Check community service worker syntax
         run: node --check docs/community/service-worker.js
       - name: Run archive integration contract tests
-        run: python3 -m unittest tests/test-community-integration.py -v
+        run: python3 tests/test-community-integration.py -v
