@@ -1,0 +1,103 @@
+name: Populate APK artwork binary candidate inventory
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/populate-artwork-asset-inventory.py"
+      - "tests/test-populate-artwork-asset-inventory.py"
+      - ".github/workflows/populate-artwork-asset-inventory.yml"
+      - "schemas/artwork-registry.schema.json"
+      - "scripts/validate-artwork-registry.py"
+      - "data/generated/19.32.2/artwork-registry/registry.json"
+      - "data/generated/19.32.2/2d-assets/manifest.json"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+      - "data/generated/19.32.2/attachment-assets/manifest.json"
+  pull_request:
+    paths:
+      - "scripts/populate-artwork-asset-inventory.py"
+      - "tests/test-populate-artwork-asset-inventory.py"
+      - ".github/workflows/populate-artwork-asset-inventory.yml"
+      - "schemas/artwork-registry.schema.json"
+      - "scripts/validate-artwork-registry.py"
+      - "data/generated/19.32.2/artwork-registry/registry.json"
+      - "data/generated/19.32.2/2d-assets/manifest.json"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+      - "data/generated/19.32.2/attachment-assets/manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  populate-candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile generator and validator
+        run: |
+          python3 -m py_compile scripts/populate-artwork-asset-inventory.py
+          python3 -m py_compile scripts/validate-artwork-registry.py
+          python3 -m json.tool schemas/artwork-registry.schema.json > /dev/null
+
+      - name: Run asset inventory regression tests
+        run: python3 tests/test-populate-artwork-asset-inventory.py -v
+
+      - name: Populate APK visual asset candidates and verify source binaries
+        run: |
+          python3 scripts/populate-artwork-asset-inventory.py \
+            --catalog-root data/generated/19.32.2
+          python3 scripts/validate-artwork-registry.py \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --catalog-root data/generated/19.32.2 \
+            --check-files
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          registry = json.loads(Path("data/generated/19.32.2/artwork-registry/registry.json").read_text(encoding="utf-8"))
+          assets = registry["assets"]
+          assert len(registry["items"]) == 1826, len(registry["items"])
+          assert len(assets) == 1904, len(assets)
+          assert len(registry["mappings"]) == 0
+          assert all(a["assetVerificationStatus"] == "NEEDS_REVIEW" for a in assets)
+          assert all(a["declaredBase"] == "UNKNOWN" and a["verifiedBase"] == "UNKNOWN" for a in assets)
+          assert all(a["assetRole"] == "UNKNOWN" for a in assets)
+          assert sum(a["storagePath"].startswith("2d-assets/files/") for a in assets) == 151
+          assert sum(a["storagePath"].startswith("3d-assets/") for a in assets) == 631
+          assert sum(a["storagePath"].startswith("attachment-assets/files/") for a in assets) == 1122
+          print("APK visual candidate inventory passed: 1,904 binaries; 1,826 item identities; zero mappings; all candidates NEEDS_REVIEW.")
+          PY
+
+      - name: Upload canonical artwork registry
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-artwork-binary-candidate-registry
+          path: data/generated/19.32.2/artwork-registry/registry.json
+          if-no-files-found: error
+
+      - name: Commit additive artwork binary inventory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add data/generated/19.32.2/artwork-registry/registry.json
+          if git diff --cached --quiet; then
+            echo "Artwork binary candidate inventory is unchanged."
+          else
+            git commit -m "data: index APK visual binaries as artwork candidates"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main update; retrying ($attempt/3)."
+            done
+            exit 1
+          fi
