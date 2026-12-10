@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coc-id-lio-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "kv_namespaces": [
+    {
+      "binding": "COC_ID_CACHE",
+      "id": "1e616cc7a95646a1a96f19eb24695e02"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "coc_id_lio_catalog",
+      "database_id": "4f7958b6-7d49-4acb-9fdc-4ccebc19ef6f"
+    }
+  ]
+}
