@@ -16,7 +16,7 @@ The main `global-id-index/` contains 14,014 distinct values from more than one s
 | `mixed_source_identifier` | Same value appears across logic/non-logic CSV and/or SCINDEX namespaces | Review every provenance before promoting or linking it |
 | `other_source_identifier` | Reference source type is neither CSV nor SCINDEX | Preserve the source type for separate investigation |
 
-The audit does not create artwork mappings, resolve unknown Base values, or perform fuzzy matching. It does not change the underlying GlobalID index or canonical artwork registry.
+The audit does not create artwork mappings, resolve unknown Base values, or perform fuzzy matching. Raw-row verification establishes the source provenance of each CSV GlobalID reference; it does not by itself establish that the referenced record is an artwork item. It does not change the underlying GlobalID index or canonical artwork registry.
 
 ## Run
 
