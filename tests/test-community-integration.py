@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMMUNITY = ROOT / "docs" / "community"
 ANDROID = ROOT / "integrations" / "android"
 API_WORKER = ROOT / "cloudflare" / "workers" / "coc-id-lio-api" / "src" / "index.js"
+COMMUNITY_WORKER = ROOT / "cloudflare" / "workers" / "coc-id-lio-community" / "src" / "index.js"
 
 
 class CommunityIntegrationTests(unittest.TestCase):
@@ -65,6 +66,27 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertNotIn("asset_key_index_path", app_source)
         self.assertNotIn("api.github.com", app_source)
         self.assertNotIn("github_pat_", app_source.lower())
+
+    def test_community_worker_routes_and_pwa_cache_policy(self):
+        source = COMMUNITY_WORKER.read_text(encoding="utf-8")
+        for token in (
+            "coc-id-lio-api.coc-id-lio.workers.dev",
+            'path.startsWith("/v1/")',
+            'path.startsWith("/data/")',
+            "new URL(\"/\", window.location.href).toString()",
+            '"no-cache"',
+            "Access-Control-Allow-Origin",
+            "Only GET, HEAD and OPTIONS are allowed.",
+        ):
+            self.assertIn(token, source)
+
+    def test_openapi_contract_lists_app_facing_endpoints(self):
+        spec = (ROOT / "integrations" / "openapi.yaml").read_text(encoding="utf-8")
+        self.assertIn("openapi: 3.1.0", spec)
+        self.assertIn("/v1/search/global-ids:", spec)
+        self.assertIn("/v1/lookup/global-id:", spec)
+        self.assertIn("SHA-256", spec)
+        self.assertIn("stored_in_repository=true", spec)
 
     def test_wrangler_config_reuses_existing_cloudflare_bindings(self):
         config = (ROOT / "cloudflare" / "workers" / "coc-id-lio-api" / "wrangler.toml").read_text(encoding="utf-8")
