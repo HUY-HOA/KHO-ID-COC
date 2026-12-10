@@ -34,6 +34,21 @@ The Cloudflare API confirms the Worker deployment and its resource bindings. A d
 | GET, HEAD | /data/... | Proxies allowed JSON files or files under data/generated/. This includes binary asset payloads in the generated version tree. |
 | OPTIONS | any path | CORS preflight. |
 
+## Feature branch: exact asset lookup (not deployed)
+
+The source mirror on feat/versioned-cloudflare-api-source now contains a read-only exact lookup route:
+
+```text
+GET /v1/lookup/asset?type=global_id&value=1000008
+GET /v1/lookup/asset?type=short_id&value=3788967
+GET /v1/lookup/asset?type=uuid&value=<asset-uuid>
+GET /v1/lookup/asset?type=path&value=sc/buildings.sc
+```
+
+An optional version=19.32.2 selects a fixed catalog version; otherwise the route resolves data/latest.json. The resolver reads only the relevant asset-map namespace chunks, follows asset-key-index.json, and verifies each located record against the exact asset_key. It returns source references, match status, asset metadata, storage path and SHA-256. GlobalID lookup keeps unresolved references in the response and only resolves asset keys on references whose status is exactly matched.
+
+The lookup is exact-only: GlobalID, ShortID, UUID and path are separate namespaces; there is no fuzzy matching. The route has bounds for index-chunk count, JSON size, asset-key count and asset-chunk count. This implementation is present only in the feature branch and has not been deployed to the Cloudflare Worker. The public deployed Worker still has only the routes in the table above.
+
 Write methods return HTTP 405. Path traversal and unsupported paths under /data are rejected. CORS currently permits all origins because the API only returns public archive content.
 
 ## Storage behavior
@@ -46,7 +61,7 @@ Write methods return HTTP 405. Path traversal and unsupported paths under /data 
 
 ## API limitations and next development work
 
-The current Worker is a delivery proxy, not yet a complete query API. It does not currently implement direct endpoints such as /v1/lookup/global-id, /v1/lookup/uuid, /v1/lookup/short-id, /v1/search or /v1/artwork. Clients must read the published indexes/chunks or use the repository's existing Python CLI tools.
+The currently deployed Worker is still a delivery proxy, not yet a complete query API. The feature branch adds an exact /v1/lookup/asset route for GlobalID, ShortID, UUID and path, but that route is not live until a separately authorized deployment. TID/InfoTID/localization text, Name/InternalName/ExportName arbitrary lookup and full-text search are not implemented in the Worker. Clients can continue reading the published indexes/chunks or use the repository's Python CLI tools.
 
 The next safe stages are:
 1. Keep the deployed source mirrored in GitHub and run repeatable contract tests.
@@ -65,6 +80,6 @@ No formal GitHub-to-Cloudflare account integration is currently required: the de
 
 ## Source control and deployment safety
 
-The source mirror lives in cloudflare/coc-id-lio-api/ in the feature branch feat/versioned-cloudflare-api-source. The Wrangler config references the existing KV and D1 resource IDs and does not provision or alter them.
+The source mirror lives in cloudflare/coc-id-lio-api/ in the feature branch feat/versioned-cloudflare-api-source. It includes the exact asset lookup module and contract tests. The Wrangler config references the existing KV and D1 resource IDs and does not provision or alter them. No source change is deployed automatically.
 
 A local or GitHub Actions test pass validates the source contract with mocked bindings; it does not prove that the live public endpoint is reachable and does not deploy code. Production deployment remains a separate operation and must not be run as part of ordinary archive work.
