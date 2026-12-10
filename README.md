@@ -299,3 +299,16 @@ Reports are stored under \`data/generated/19.32.2/{attachment-assets,2d-assets,3
 ## APK visual binary inventory
 
 Workflow [48526141775](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48526141775) added 1,904 APK-derived binary candidates to the canonical artwork registry and validated every storage path with \`--check-files\`. Counts: 83 PNG, 945 SCTX, 342 SC, 112 SI and 422 GLB. All records stay \`NEEDS_REVIEW\` / Base \`UNKNOWN\` / role \`UNKNOWN\`; mappings remain empty until reviewed evidence ties the binary to an exact item, Base, role and level.
+
+
+## Exact APK logic → 3D model and texture links
+
+The published \`data/generated/19.32.2/3d-assets/logic-3d-asset-links.json\` links explicit \`sc3d/\` fields in APK logic rows to exact \`assets.scdb\` and asset-map records. Workflow [48526887849](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48526887849) scanned 5,284 source rows containing asset references and found 1,472 exact 3D references across 339 direct GlobalIDs in \`logic/skins\`.
+
+Of the 1,472 references:
+- 215 point to stored binary files whose manifest size/SHA-256 were verified.
+- 1,257 are exact asset-registry metadata links but have no binary stored in the supplied APK snapshot.
+- Fields: Geometry 339, Texture 336, NormalMap 310, MaterialMap 322, EmissionMap 165.
+- 162 unique 3D binary paths are stored. Some Geometry paths are shared by multiple GlobalIDs and are not promoted to approved shared-art mappings.
+
+Inspect an item with \`python3 scripts/query-logic-assets.py --global-id 52000000\`. The report records source table/row/field, exact path, UUID, storage path and binary status. This is direct APK resource provenance, not a reviewed artwork mapping or proof of Android rendering. Base remains UNKNOWN and canonical mappings remain empty.
