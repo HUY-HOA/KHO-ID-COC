@@ -14,6 +14,8 @@ on:
       - ".github/workflows/test-artwork-item-inventory.yml"
       - "data/generated/19.32.2/global-id-index/**"
       - "data/generated/19.32.2/tables/logic/**"
+      - "data/generated/19.32.2/sig-csv-decoded/csv/deeplinks.csv"
+      - "data/generated/19.32.2/sig-csv-decoded/report.json"
   pull_request:
     paths:
       - "scripts/build-artwork-item-inventory.py"
@@ -71,6 +73,9 @@ jobs:
           assert counts["directCsvLogicGlobalIdReferences"] == 1826, counts
           assert counts["scindexGlobalIdReferencesExcluded"] == 13390, counts
           assert counts["itemsWithKnownBaseFromLiteralSourceValue"] == 0, counts
+          assert counts["itemsWithKnownBaseFromExactVillageTypeEnum"] == 104, counts
+          assert counts["itemsWithKnownBaseFromExactSourceEvidence"] == 104, counts
+          assert counts["itemsWithUnknownBase"] == 1722, counts
           assert counts["itemsWithNameConflict"] == 0, counts
           assert all(item["coverageStatus"] == "UNKNOWN" for item in inventory["items"])
           assert all(item["reviewStatus"] in {"NOT_REVIEWED", "IN_REVIEW"} for item in inventory["items"])
@@ -92,12 +97,14 @@ jobs:
           from pathlib import Path
           registry = json.loads(Path("data/generated/19.32.2/artwork-registry/registry.json").read_text(encoding="utf-8"))
           assert len(registry["items"]) == 1826, len(registry["items"])
-          assert registry["assets"] == []
+          assert len(registry["assets"]) == 1904, len(registry["assets"])
           assert registry["mappings"] == []
-          assert all(item["base"] == "UNKNOWN" for item in registry["items"])
+          base_counts = {base: sum(item["base"] == base for item in registry["items"]) for base in ("HOME", "BUILDER", "GLOBAL", "UNKNOWN")}
+          assert base_counts == {"HOME": 1, "BUILDER": 103, "GLOBAL": 0, "UNKNOWN": 1722}, base_counts
           assert all(item["coverageStatus"] == "UNKNOWN" for item in registry["items"])
           assert all(item["sourceReferences"] for item in registry["items"])
-          print("Canonical item identity registry passed: 1826 items; no unverified assets/mappings.")
+          assert all(asset["assetVerificationStatus"] == "NEEDS_REVIEW" for asset in registry["assets"])
+          print("Canonical registry passed: 1826 item identities, 104 APK-enum Base classifications, 1904 preserved binary candidates, zero mappings.")
           PY
 
       - name: Upload item inventory and canonical registry
