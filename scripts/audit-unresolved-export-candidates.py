@@ -102,15 +102,31 @@ def load_movie_clip_index(root: Path) -> tuple[dict[str, list[dict[str, Any]]], 
             path = str(row.get("swf_path") or "").strip()
             if not name or not path:
                 continue
-            asset = (row.get("swf_asset") or {}).get("asset_map") or {}
+            swf_asset = row.get("swf_asset") or {}
+            asset = swf_asset.get("asset_map") or {}
+            path_evidence = row.get("path_evidence") or {}
             index[name].append({
                 "swfPath": path,
                 "movieClipSourceRowIndex": row.get("source_row_index"),
+                "sourceKeyIndex": row.get("source_key_index"),
                 "sourceKeyHex": row.get("source_key_hex"),
-                "bundleMappingStatus": (row.get("swf_asset") or {}).get("mapping_status"),
+                "bundleMappingStatus": swf_asset.get("mapping_status"),
+                "pathEvidence": {
+                    "valueIndexPath": path_evidence.get("value_index_path"),
+                    "flatbufferSwfPath": path_evidence.get("flatbuffer_swf_path"),
+                    "pathsMatch": path_evidence.get("paths_match"),
+                },
+                "assetKey": asset.get("asset_key"),
+                "assetFilename": asset.get("asset_filename"),
+                "assetUuid": asset.get("uuid"),
+                "assetShortId": asset.get("short_id"),
+                "assetType": asset.get("asset_type"),
                 "binaryStored": bool(asset.get("stored_in_repository")),
                 "storagePath": asset.get("storage_path"),
                 "sha256": asset.get("sha256"),
+                "payloadSha256": (row.get("payload_reference") or {}).get("payload_sha256"),
+                "payloadOffset": (row.get("payload_reference") or {}).get("payload_offset"),
+                "payloadSize": (row.get("payload_reference") or {}).get("payload_size"),
             })
     require(total == table.get("record_count"),
             "movie-clip chunk total differs from assetdata-links manifest")
@@ -147,10 +163,25 @@ def build_candidate_report(root: Path) -> dict[str, Any]:
                 "swfPath": path,
                 "movieClipRows": len(rows),
                 "sourceRows": [x["movieClipSourceRowIndex"] for x in rows],
+                "sourceKeyIndexes": sorted({x["sourceKeyIndex"] for x in rows if x["sourceKeyIndex"] is not None}),
+                "sourceKeyHexes": sorted({str(x["sourceKeyHex"]) for x in rows if x["sourceKeyHex"]}),
+                "pathEvidenceVerified": all(
+                    x["pathEvidence"]["pathsMatch"] is True
+                    and x["pathEvidence"]["valueIndexPath"] == path
+                    and x["pathEvidence"]["flatbufferSwfPath"] == path
+                    for x in rows
+                ),
+                "assetKeys": sorted({str(x["assetKey"]) for x in rows if x["assetKey"]}),
+                "assetFilenames": sorted({str(x["assetFilename"]) for x in rows if x["assetFilename"]}),
+                "assetUuids": sorted({str(x["assetUuid"]) for x in rows if x["assetUuid"]}),
+                "assetTypes": sorted({str(x["assetType"]) for x in rows if x["assetType"]}),
                 "binaryStored": all(x["binaryStored"] for x in rows),
                 "bundleMappingStatuses": sorted({str(x["bundleMappingStatus"]) for x in rows}),
                 "storagePaths": sorted({str(x["storagePath"]) for x in rows if x["storagePath"]}),
                 "sha256Values": sorted({str(x["sha256"]) for x in rows if x["sha256"]}),
+                "payloadSha256Values": sorted({str(x["payloadSha256"]) for x in rows if x["payloadSha256"]}),
+                "payloadOffsets": sorted({x["payloadOffset"] for x in rows if x["payloadOffset"] is not None}),
+                "payloadSizes": sorted({x["payloadSize"] for x in rows if x["payloadSize"] is not None}),
             })
 
         results.append({
