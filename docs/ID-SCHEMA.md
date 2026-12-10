@@ -75,7 +75,7 @@ Availability fields are distinct:
 Snapshot checked on 2026-12-10 for APK build 19.32.4 / embedded game-data fingerprint 19.32.2:
 
 - 144/144 CSV tables decoded.
-- 20/21 SCINDEX sources decoded. `data/assetdata.scindex` currently fails because the parser expects `csv/assetdata.json`, which is absent (ENOENT). Do not describe this as already solved or as merely a row-count mismatch.
+- 21/21 SCINDEX sources prepared and decoded. `data/assetdata.scindex` uses a multi-table layout and is decoded by `scripts/decode-multitable-scindex.py`; its four tables contain 31,679 rows total. Earlier ENOENT/trailing-byte parser messages are historical and do not describe the current catalog.
 - 365,422 identifier-like entries are indexed; the unified GlobalID index has 14,014 distinct GlobalIDs and 17,080 source references.
 - assets.scdb has 6,515 rows, 357 distinct ShortIDs and 6,515 UUIDs.
 - The current asset map has 10,295 asset records; 4,992 are stored in the repository; 14,170 game asset references, 14,036 matched and 134 unresolved.
@@ -83,7 +83,7 @@ Snapshot checked on 2026-12-10 for APK build 19.32.4 / embedded game-data finger
 
 These are APK archive statistics, not a promise of complete coverage of all historical, server-delivered or runtime resources. The overall catalog state remains partial. See [CURRENT-STATUS.md](CURRENT-STATUS.md) for the latest snapshot and known gaps.
 
-TID, InfoTID and internal-name values are present among identifier-like fields, but the current query CLI only exposes GlobalID, ShortID, UUID and path. A dedicated TID/name/localization query interface remains to be implemented.
+TID, InfoTID, Name/InternalName, arbitrary fields and localization are searchable through `scripts/query-ids.py`. Asset lookup remains available through `scripts/query-assets.py`; multi-table SCINDEX resource lookup is available through `scripts/query-scindex-assets.py` and `scripts/query-assetdata-links.py`.
 
 
 ## Tra cứu ID theo namespace
@@ -141,3 +141,8 @@ The current fingerprint 19.32.2 snapshot covers 93 logic tables and 22,068 sourc
 Rows with a blank GlobalID but a blank Name and a level field may be continuation rows inside a prior entity group. For 788 such rows, a blank SWF path was carried as a **candidate** from that group’s anchor row, then accepted only where the exact movie-clip SWF path + ExportName pair existed. The result records `continuation_row_path_candidate` and the anchor source row; it does not copy the anchor GlobalID into the continuation row's raw fields or mark it as a direct GlobalID. Runtime consumers should opt into these candidates explicitly.
 
 Use `scripts/query-logic-assets.py` to filter by GlobalID, Name, TID, InfoTID, path, ExportName, UUID, storage path, source field, mapping status, source table or level. Querying by GlobalID excludes continuation candidates by default; use `--include-continuation-candidates` to request them.
+
+
+## Current 3D container audit
+
+Workflow 48505350538 verified all 422 APK-derived GLB files against manifest size/SHA-256 and validated their GLB v2 chunk boundaries. All 422 use Supercell Odin FLA2 + BIN chunks and are marked PRESERVED_UNPARSED; their FlatBuffer payloads and runtime renderability have not yet been verified. See [3D-DEPENDENCY-AUDIT.md](3D-DEPENDENCY-AUDIT.md).
