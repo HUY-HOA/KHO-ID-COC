@@ -88,6 +88,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 | support-assets/files/ | Font, shader và fingerprint.json gốc để xác định phiên bản dữ liệu |
 | apk-resource-assets/files/ | JSON/XML/CSV, Flutter/Android resources, logic, localization và cấu hình hỗ trợ |
 | asset-map/ | Ánh xạ GlobalID, ShortID, UUID, path và asset thực |
+| artwork-registry/mapping-candidates.json | Candidate liên kết GlobalID → source field → binary/container/export theo exact APK evidence; không phải mapping đã duyệt |
 | apk-assets/ | Kiểm kê đường dẫn APK, bao gồm tệp chưa giải nén |
 
 Ở cấp gốc repo:
