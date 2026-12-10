@@ -1,0 +1,84 @@
+name: Audit full GlobalID reference coverage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-global-id-reference-coverage.py"
+      - "tests/test-audit-global-id-reference-coverage.py"
+      - ".github/workflows/audit-global-id-reference-coverage.yml"
+      - "data/generated/19.32.2/global-id-index/**"
+      - "data/generated/19.32.2/tables/logic/**"
+  pull_request:
+    paths:
+      - "scripts/audit-global-id-reference-coverage.py"
+      - "tests/test-audit-global-id-reference-coverage.py"
+      - ".github/workflows/audit-global-id-reference-coverage.yml"
+      - "data/generated/19.32.2/global-id-index/**"
+      - "data/generated/19.32.2/tables/logic/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit-global-id-references:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile audit tool and run regression tests
+        run: |
+          python3 -m py_compile scripts/audit-global-id-reference-coverage.py
+          python3 tests/test-audit-global-id-reference-coverage.py -v
+
+      - name: Audit every ID and verify exact logic source rows
+        run: |
+          python3 scripts/audit-global-id-reference-coverage.py \
+            --version-root data/generated/19.32.2 \
+            --output data/generated/19.32.2/global-id-index/reference-coverage-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path(
+              "data/generated/19.32.2/global-id-index/reference-coverage-audit.json"
+          ).read_text(encoding="utf-8"))
+          counts = report["counts"]
+          assert counts["uniqueGlobalIds"] == 14014, counts
+          assert counts["references"] == 17080, counts
+          assert counts["sourceTypeReferences"] == {"csv": 3690, "scindex": 13390}, counts
+          assert counts["directLogicCsvReferences"] == 1826, counts
+          assert counts["uniqueIdsWithDirectLogicCsv"] == 1826, counts
+          assert counts["otherCsvReferences"] == 1864, counts
+          assert counts["nonLogicCsvReferencesListed"] == 1864, counts
+          assert counts["scindexReferences"] == 13390, counts
+          assert counts["uniqueIdsWithScindex"] == 13390, counts
+          print(json.dumps(counts, ensure_ascii=False, indent=2))
+          print("Full GlobalID namespace audit passed; logic rows verified exactly.")
+          PY
+
+      - name: Upload complete GlobalID reference coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-global-id-reference-coverage-audit
+          path: data/generated/19.32.2/global-id-index/reference-coverage-audit.json
+          if-no-files-found: error
+
+      - name: Publish reproducible audit report on main
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add data/generated/19.32.2/global-id-index/reference-coverage-audit.json
+          if git diff --cached --quiet; then
+            echo "GlobalID reference coverage report is unchanged."
+          else
+            git commit -m "data: publish full GlobalID reference coverage audit"
+            git push
+          fi
