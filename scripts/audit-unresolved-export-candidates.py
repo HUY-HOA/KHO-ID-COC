@@ -275,7 +275,7 @@ def build_report(root: Path) -> dict[str, Any]:
 
             # These fields explicitly name an export inside an SWF file. BannerSWF
             # is included because the exact values are also indexed as movie clips.
-            is_export = field.casefold().endswith("exportname") or field == "BannerSWF"
+            is_export = "exportname" in field.casefold() or field == "BannerSWF"
             if not is_export:
                 continue
             export_name = raw_source_value
