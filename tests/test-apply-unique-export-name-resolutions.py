@@ -104,9 +104,16 @@ class UniqueExportResolutionTests(unittest.TestCase):
         root=self.fixture()
         first=apply_resolutions(root,write=True)
         self.assertEqual(first["resolvedCount"],1)
+        manifest_before=(root/"asset-map/manifest.json").read_text()
+        rules_before=(root/"asset-map/mapping-rules.json").read_text()
         second=apply_resolutions(root,write=True)
         self.assertEqual(second["resolvedCount"],0)
         self.assertEqual(second["unresolvedReferencesAfter"],1)
+        self.assertTrue(second["noOp"])
+        self.assertFalse(second["writeApplied"])
+        self.assertEqual(second["changedFilePaths"],[])
+        self.assertEqual((root/"asset-map/manifest.json").read_text(),manifest_before)
+        self.assertEqual((root/"asset-map/mapping-rules.json").read_text(),rules_before)
 
     def test_dry_run_does_not_change_catalog(self):
         root=self.fixture()
