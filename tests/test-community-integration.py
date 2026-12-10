@@ -66,6 +66,15 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertNotIn("api.github.com", app_source)
         self.assertNotIn("github_pat_", app_source.lower())
 
+    def test_wrangler_config_reuses_existing_cloudflare_bindings(self):
+        config = (ROOT / "cloudflare" / "workers" / "coc-id-lio-api" / "wrangler.toml").read_text(encoding="utf-8")
+        self.assertIn('name = "coc-id-lio-api"', config)
+        self.assertIn('binding = "COC_ID_CACHE"', config)
+        self.assertIn('id = "1e616cc7a95646a1a96f19eb24695e02"', config)
+        self.assertIn('binding = "DB"', config)
+        self.assertIn('database_name = "coc_id_lio_catalog"', config)
+        self.assertIn('database_id = "4f7958b6-7d49-4acb-9fdc-4ccebc19ef6f"', config)
+
     def test_api_worker_exposes_read_only_search_and_lookup(self):
         source = API_WORKER.read_text(encoding="utf-8")
         for token in (
