@@ -289,3 +289,12 @@ CI `48399239151` passed parser, lookup, link-builder and real-catalog smoke chec
 - Cả 422 model có chunk đầu FLA2 và chunk sau BIN; không có JSON glTF chuẩn. Tất cả được ghi PRESERVED_UNPARSED, không phải FAILED và cũng không phải render-ready.
 - Báo cáo đã commit tại data/generated/19.32.2/3d-assets/gltf-dependency-audit.json. Mỗi chunk giữ offset, length và SHA-256. Không sửa binary model gốc.
 - Còn phải giải mã Odin FLA2 FlatBuffer, xác định mesh/texture/material/rig/animation, giải mã SCTX companion, xây dependency graph và kiểm thử renderer tương thích. Không nhúng công cụ GPL vào kho nếu chưa có review license/kiến trúc riêng.
+
+
+## 18. Item-level Base evidence review — 10/12/2026
+
+- Added the exact raw-source review builder, regression tests and CI workflow.
+- Workflow 48506241597 passed. 1,826/1,826 item identities were matched back to their exact raw GlobalID, Name, table and row index.
+- Review report counts: 104 numeric VillageType items requiring enum definition; 91 items with name/table hints only; 1,631 without Base evidence in their item source row; zero literal Base candidates in this inventory snapshot.
+- No numeric enum or name hint was auto-decoded to HOME/BUILDER/GLOBAL. Canonical registry remains unchanged and item Base remains UNKNOWN pending APK enum/schema evidence.
+- Report path: data/generated/19.32.2/artwork-registry/base-evidence-review.json. See docs/ARTWORK-BASE-EVIDENCE-REVIEW.md.
