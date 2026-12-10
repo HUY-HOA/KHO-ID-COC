@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -32,9 +34,78 @@ def safe_path(root: Path, relative: str) -> Path:
     return candidate
 
 
-def explicit_base(table: str, raw: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
-    """Only interpret literal Base values; do not decode numeric enums by guessing."""
-    evidence: list[dict[str, str]] = []
+def load_village_type_enum(root: Path) -> dict[str, Any] | None:
+    """Read an APK-authored numeric village selector from two independent deeplink rows."""
+    relative = "sig-csv-decoded/csv/deeplinks.csv"
+    csv_path = safe_path(root, relative)
+    report_path = safe_path(root, "sig-csv-decoded/report.json")
+    if not csv_path.is_file() or not report_path.is_file():
+        return None
+
+    report = read_json(report_path)
+    resource = next(
+        (
+            item for item in report.get("resources", [])
+            if item.get("decodedOutputPath") == "csv/deeplinks.csv"
+        ),
+        None,
+    )
+    if not isinstance(resource, dict):
+        return None
+    decoded_bytes = csv_path.read_bytes()
+    decoded_sha = hashlib.sha256(decoded_bytes).hexdigest()
+    if decoded_sha != resource.get("decodedSha256"):
+        raise SystemExit("Decoded deeplinks.csv SHA-256 differs from its APK decode report")
+
+    try:
+        text = decoded_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError as error:
+        raise SystemExit(f"Decoded deeplinks.csv is not UTF-8: {error}") from error
+
+    reader = csv.DictReader(text.splitlines())
+    required: dict[str, dict[str, Any]] = {}
+    for row in reader:
+        action = str(row.get("Name") or "").strip()
+        if action not in {"OpenShop", "OpenLayoutEditor"}:
+            continue
+        parameter_type = str(row.get("ParameterType") or "").strip()
+        parameter_name = str(row.get("ParameterName") or "").strip()
+        description = str(row.get("Description") or "")
+        if parameter_type != "int" or parameter_name != "village":
+            continue
+        has_home = re.search(r"\b0\s*==\s*Home\b", description, re.IGNORECASE)
+        has_builder = re.search(r"\b1\s*==\s*BuilderBase\b", description, re.IGNORECASE)
+        if not (has_home and has_builder):
+            continue
+        required[action] = {
+            "action": action,
+            "parameterType": parameter_type,
+            "parameterName": parameter_name,
+            "description": description,
+            "sourceLine": reader.line_num,
+        }
+
+    if set(required) != {"OpenShop", "OpenLayoutEditor"}:
+        return None
+
+    source_file = str(resource.get("sourceApkPath") or "assets/csv/deeplinks.csv")
+    return {
+        "values": {"0": "HOME", "1": "BUILDER"},
+        "sourceFile": relative,
+        "sourceApkPath": source_file,
+        "sourceApkSha256": report.get("catalog", {}).get("sourceApkSha256"),
+        "decodedSha256": decoded_sha,
+        "sourceActions": [required["OpenShop"], required["OpenLayoutEditor"]],
+    }
+
+
+def explicit_base(
+    table: str,
+    raw: dict[str, Any],
+    village_type_enum: dict[str, Any] | None,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Interpret literal Base values and only APK-verified numeric VillageType codes."""
+    evidence: list[dict[str, Any]] = []
     candidates: set[str] = set()
     for field in ("Base", "BaseType", "VillageType", "HomeType", "VillageBase"):
         value = raw.get(field)
@@ -44,10 +115,41 @@ def explicit_base(table: str, raw: dict[str, Any]) -> tuple[str, list[dict[str, 
         normalized = source_value.upper()
         if normalized in {"HOME", "BUILDER", "GLOBAL"}:
             candidates.add(normalized)
-            evidence.append({"field": field, "sourceValue": source_value})
-        elif field == "HomeType" and table == "logic/village_backgrounds" and normalized == "BB":
+            evidence.append({
+                "field": field,
+                "sourceValue": source_value,
+                "evidenceType": "literal_base_value",
+            })
+        elif (
+            field == "HomeType"
+            and table == "logic/village_backgrounds"
+            and normalized == "BB"
+        ):
             candidates.add("BUILDER")
-            evidence.append({"field": field, "sourceValue": source_value})
+            evidence.append({
+                "field": field,
+                "sourceValue": source_value,
+                "evidenceType": "literal_home_type_value",
+                "interpretedBase": "BUILDER",
+            })
+        elif (
+            field == "VillageType"
+            and village_type_enum is not None
+            and source_value in village_type_enum["values"]
+        ):
+            mapped_base = village_type_enum["values"][source_value]
+            candidates.add(mapped_base)
+            evidence.append({
+                "field": field,
+                "sourceValue": source_value,
+                "interpretedBase": mapped_base,
+                "evidenceType": "apk_deeplink_numeric_village_selector",
+                "enumSourceFile": village_type_enum["sourceFile"],
+                "enumSourceApkPath": village_type_enum["sourceApkPath"],
+                "enumSourceApkSha256": village_type_enum["sourceApkSha256"],
+                "enumSourceDecodedSha256": village_type_enum["decodedSha256"],
+                "enumSourceActions": village_type_enum["sourceActions"],
+            })
     if len(candidates) == 1:
         return next(iter(candidates)), evidence
     return "UNKNOWN", evidence
@@ -58,6 +160,7 @@ def build_inventory(root: Path) -> dict[str, Any]:
     manifest_path = index_root / "manifest.json"
     manifest = read_json(manifest_path)
     manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    village_type_enum = load_village_type_enum(root)
 
     source_tables: dict[str, dict[int, dict[str, Any]]] = {}
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -146,7 +249,7 @@ def build_inventory(root: Path) -> dict[str, Any]:
 
                 tid = str(raw.get("TID") or "").strip()
                 info_tid = str(raw.get("InfoTID") or "").strip()
-                base, base_evidence = explicit_base(table, raw)
+                base, base_evidence = explicit_base(table, raw, village_type_enum)
                 source_ref = {
                     "sourceType": "csv",
                     "sourceFile": source_file,
@@ -176,6 +279,8 @@ def build_inventory(root: Path) -> dict[str, Any]:
     name_conflicts = 0
     base_conflicts = 0
     known_base_count = 0
+    village_type_enum_base_count = 0
+    literal_base_count = 0
 
     for global_id in sorted(grouped, key=lambda value: (len(value), value)):
         source_rows = sorted(
@@ -192,6 +297,18 @@ def build_inventory(root: Path) -> dict[str, Any]:
         base = bases[0] if len(bases) == 1 else "UNKNOWN"
         if base != "UNKNOWN":
             known_base_count += 1
+            if any(
+                evidence.get("evidenceType") == "apk_deeplink_numeric_village_selector"
+                for item in source_rows
+                for evidence in item["reference"]["baseEvidence"]
+            ):
+                village_type_enum_base_count += 1
+            elif any(
+                evidence.get("evidenceType") in {"literal_base_value", "literal_home_type_value"}
+                for item in source_rows
+                for evidence in item["reference"]["baseEvidence"]
+            ):
+                literal_base_count += 1
 
         tids = sorted({item["tid"] for item in source_rows if item["tid"]})
         info_tids = sorted({item["infoTid"] for item in source_rows if item["infoTid"]})
@@ -249,9 +366,12 @@ def build_inventory(root: Path) -> dict[str, Any]:
                 "SCINDEX references are not treated as entity/item rows."
             ),
             "baseRule": (
-                "Only literal HOME/BUILDER/GLOBAL source values are interpreted. Numeric VillageType "
-                "codes and blank values remain UNKNOWN."
+                "Literal HOME/BUILDER/GLOBAL values are interpreted directly. Numeric VillageType "
+                "0/1 are interpreted only when sig-csv-decoded/csv/deeplinks.csv contains matching "
+                "int village descriptions in both OpenShop and OpenLayoutEditor (0=HOME, 1=BUILDER). "
+                "Other numeric values and missing enum evidence remain UNKNOWN."
             ),
+            "villageTypeEnumEvidence": village_type_enum,
         },
         "counts": {
             "globalIdIndexIds": index_id_count,
@@ -259,7 +379,9 @@ def build_inventory(root: Path) -> dict[str, Any]:
             "otherCsvGlobalIdReferencesExcluded": non_logic_csv_reference_count,
             "scindexGlobalIdReferencesExcluded": scindex_reference_count,
             "uniqueDirectCsvLogicGlobalIds": len(items),
-            "itemsWithKnownBaseFromLiteralSourceValue": known_base_count,
+            "itemsWithKnownBaseFromLiteralSourceValue": literal_base_count,
+            "itemsWithKnownBaseFromExactVillageTypeEnum": village_type_enum_base_count,
+            "itemsWithKnownBaseFromExactSourceEvidence": known_base_count,
             "itemsWithUnknownBase": len(items) - known_base_count,
             "itemsWithNameConflict": name_conflicts,
             "itemsWithBaseConflict": base_conflicts,
