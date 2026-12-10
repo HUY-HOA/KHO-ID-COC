@@ -309,23 +309,60 @@ def collect_model_metadata(
             if not isinstance(attributes, list):
                 attributes = []
             vertex_attribute_count += len(attributes)
+            descriptor_status = "NOT_BOUNDS_CHECKED"
+            root_view = (
+                buffer_views[root_buffer_view_index]
+                if isinstance(root_buffer_view_index, int)
+                and 0 <= root_buffer_view_index < len(buffer_views)
+                else None
+            )
+            root_view_length = (
+                int(root_view.get("byteLength", 0) or 0)
+                if isinstance(root_view, dict) else None
+            )
             if stride <= 0 and attributes:
                 odin_validation_errors.append(
                     f"meshDataInfos[{info_index}].vertexDescriptors[{descriptor_index}] has non-positive stride"
                 )
+                descriptor_status = "INVALID_STRIDE"
+            elif descriptor_offset < 0:
+                odin_validation_errors.append(
+                    f"meshDataInfos[{info_index}].vertexDescriptors[{descriptor_index}] has negative offset"
+                )
+                descriptor_status = "INVALID_OFFSET"
+            elif root_view_length is not None:
+                if descriptor_offset + stride > root_view_length:
+                    odin_validation_errors.append(
+                        f"meshDataInfos[{info_index}].vertexDescriptors[{descriptor_index}] first vertex range exceeds root bufferView"
+                    )
+                    descriptor_status = "OUT_OF_BUFFER_VIEW"
+                else:
+                    descriptor_status = "FIRST_VERTEX_WITHIN_BUFFER_VIEW"
+            attribute_records = []
+            for attribute_index, attribute in enumerate(attributes):
+                if not isinstance(attribute, dict):
+                    odin_validation_errors.append(
+                        f"meshDataInfos[{info_index}].vertexDescriptors[{descriptor_index}].attributes[{attribute_index}] is not an object"
+                    )
+                    continue
+                attribute_offset = int(attribute.get("offset", 0) or 0)
+                if attribute_offset < 0 or (stride > 0 and attribute_offset >= stride):
+                    odin_validation_errors.append(
+                        f"meshDataInfos[{info_index}].vertexDescriptors[{descriptor_index}].attributes[{attribute_index}] offset is outside stride"
+                    )
+                attribute_records.append({
+                    "name": attribute.get("name"),
+                    "format": attribute.get("format"),
+                    "index": attribute.get("index"),
+                    "offset": attribute_offset,
+                })
             descriptor_records.append({
                 "descriptorIndex": descriptor_index,
                 "offset": descriptor_offset,
                 "stride": stride,
-                "attributes": [
-                    {
-                        "name": attribute.get("name"),
-                        "format": attribute.get("format"),
-                        "index": attribute.get("index"),
-                        "offset": attribute.get("offset", 0),
-                    }
-                    for attribute in attributes if isinstance(attribute, dict)
-                ],
+                "firstVertexRangeStatus": descriptor_status,
+                "rootBufferViewLength": root_view_length,
+                "attributes": attribute_records,
             })
         odin_mesh_data_info_records.append({
             "index": info_index,
@@ -338,6 +375,8 @@ def collect_model_metadata(
             odin_validation_errors.append(
                 f"root Odin bufferView index {root_buffer_view_index!r} is out of range"
             )
+    elif mesh_data_infos:
+        odin_validation_errors.append("meshDataInfos exists but root Odin bufferView is missing")
 
     primitive_records: list[dict[str, Any]] = []
     primitive_count = 0
@@ -534,11 +573,51 @@ def collect_model_metadata(
             "primitiveMeshDataInfoReferenceCount": odin_primitive_reference_count,
             "invalidPrimitiveMeshDataInfoReferenceCount": odin_primitive_reference_errors,
             "materialCount": len(odin_materials),
+            "materials": [
+                {
+                    "index": index,
+                    "name": material.get("name"),
+                    "shader": material.get("shader"),
+                    "blendMode": material.get("blendMode"),
+                    "constantKeys": sorted(str(key) for key in (material.get("constants") or {}).keys())
+                    if isinstance(material.get("constants"), dict) else [],
+                    "variableCount": len(material.get("variables") or [])
+                    if isinstance(material.get("variables"), list) else 0,
+                    "variableNames": [
+                        str(variable.get("name"))
+                        for variable in (material.get("variables") or [])
+                        if isinstance(variable, dict) and variable.get("name") is not None
+                    ],
+                }
+                for index, material in enumerate(odin_materials)
+                if isinstance(material, dict)
+            ],
             "materialKeys": sorted(str(key) for key in odin_materials[0].keys())
             if odin_materials and isinstance(odin_materials[0], dict) else [],
             "animationPresent": odin_animation is not None,
             "animationKeys": sorted(str(key) for key in odin_animation.keys())
             if isinstance(odin_animation, dict) else [],
+            "animationSummary": (
+                {
+                    "firstFrame": odin_animation.get("firstFrame"),
+                    "lastFrame": odin_animation.get("lastFrame"),
+                    "frameRate": odin_animation.get("frameRate"),
+                    "keyframeCount": odin_animation.get("keyframeCount"),
+                    "packedValueType": type(odin_animation.get("packed")).__name__,
+                    "packedItemCount": (
+                        len(odin_animation.get("packed"))
+                        if isinstance(odin_animation.get("packed"), (list, tuple, bytes, bytearray))
+                        else None
+                    ),
+                    "packedSha256": (
+                        sha256_bytes(bytes(odin_animation.get("packed")))
+                        if isinstance(odin_animation.get("packed"), (list, tuple, bytes, bytearray))
+                        and all(isinstance(value, int) and 0 <= value <= 255 for value in odin_animation.get("packed"))
+                        else None
+                    ),
+                }
+                if isinstance(odin_animation, dict) else None
+            ),
             "validationErrors": odin_validation_errors,
             "status": "VALID" if not odin_validation_errors else "INVALID",
         },
@@ -592,9 +671,13 @@ def build_report(
         key: 0 for key in (
             "accessors", "animations", "buffers", "bufferViews", "cameras",
             "images", "materials", "meshes", "primitives", "nodes",
-            "samplers", "scenes", "skins", "textures"
+            "samplers", "scenes", "skins", "textures",
+            "odinMeshDataInfos", "odinVertexDescriptors", "odinVertexAttributes",
+            "odinMaterialRecords", "odinModelsWithAnimation",
+            "odinPrimitiveMeshDataInfoReferences", "odinInvalidPrimitiveReferences",
         )
     }
+    odin_validation_failure_count = 0
 
     for entry in glb_entries:
         stored_value = str(entry.get("stored_path") or "")
@@ -664,6 +747,16 @@ def build_report(
                 buffer_layout_failure_count += 1
             for key, value in metadata["counts"].items():
                 totals[key] = totals.get(key, 0) + int(value)
+            odin = metadata["odin"]
+            totals["odinMeshDataInfos"] += int(odin["meshDataInfoCount"])
+            totals["odinVertexDescriptors"] += int(odin["vertexDescriptorCount"])
+            totals["odinVertexAttributes"] += int(odin["vertexAttributeCount"])
+            totals["odinMaterialRecords"] += int(odin["materialCount"])
+            totals["odinModelsWithAnimation"] += int(bool(odin["animationPresent"]))
+            totals["odinPrimitiveMeshDataInfoReferences"] += int(odin["primitiveMeshDataInfoReferenceCount"])
+            totals["odinInvalidPrimitiveReferences"] += int(odin["invalidPrimitiveMeshDataInfoReferenceCount"])
+            if odin["status"] != "VALID":
+                odin_validation_failure_count += 1
             for dependency in metadata["uriDependencies"]:
                 external_uri_count += 1
                 if dependency["status"] not in {
@@ -708,6 +801,7 @@ def build_report(
             ),
             "integrityFailureCount": integrity_failure_count,
             "bufferLayoutFailureCount": buffer_layout_failure_count,
+            "odinValidationFailureCount": odin_validation_failure_count,
             "externalUriCount": external_uri_count,
             "unresolvedOrRemoteUriCount": unresolved_uri_count,
             "totals": totals,
