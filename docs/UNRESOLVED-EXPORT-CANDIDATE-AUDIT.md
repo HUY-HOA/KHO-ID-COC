@@ -24,6 +24,16 @@ The audit is deliberately conservative:
 
 A candidate is not an approved artwork mapping. A unique name without a source container remains a review item until the source relationship is accepted under the repository's mapping policy.
 
+## Result and follow-on resolver
+
+For APK build 19.32.4 / fingerprint 19.32.2, GitHub Actions run [48588139798](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48588139798) passed:
+- 14,170 asset references scanned.
+- 134 unresolved export references validated against their exact raw source rows.
+- 131 exact export names occurred in one container with a stored asset key.
+- 3 references remained ambiguous because `townhall_base` and `townhall_lvl10_base` each occur in both `sc/building_bases.sc` and `sc/buildings.sc`.
+
+The separate [movie-clip export resolver](MOVIE-CLIP-EXPORT-RESOLUTION.md) then applied only the 131 unique joins and retained the three ambiguous references as unresolved. This candidate audit remains a read-only diagnostic; the resolver is a separate build step with additional integrity checks.
+
 ## Run
 
 ```bash
