@@ -22,6 +22,20 @@ class AuditGlobalIdReferenceCoverageTests(unittest.TestCase):
                 {"_row_index": 1, "Name": "Cannon", "GlobalID": "1001"},
             ],
         }), encoding="utf-8")
+        csv_root = self.root / "tables" / "csv"
+        csv_root.mkdir(parents=True)
+        (csv_root / "deeplinks.json").write_text(json.dumps({
+            "headers": ["Name", "GlobalID"],
+            "rows": [
+                {"_row_index": 4, "Name": "OpenShop", "GlobalID": "1002"},
+            ],
+        }), encoding="utf-8")
+        (csv_root / "particle_effects_3d.json").write_text(json.dumps({
+            "headers": ["Name", "GlobalID"],
+            "rows": [
+                {"_row_index": 9, "Name": "particle_spark", "GlobalID": "1004"},
+            ],
+        }), encoding="utf-8")
 
         self.ids = [
             {"global_id": "1001", "references": [
@@ -101,11 +115,21 @@ class AuditGlobalIdReferenceCoverageTests(unittest.TestCase):
         self.assertEqual(len(report["scindexSources"]), 1)
         self.assertEqual(report["scindexSources"][0]["references"], 2)
         self.assertEqual(report["scindexSources"][0]["uniqueGlobalIds"], 2)
+        self.assertTrue(all(row["sourceRowVerified"] for row in report["nonLogicCsvReferences"]))
 
     def test_fails_when_logic_raw_row_does_not_match_global_id(self):
         path = self.root / "tables" / "logic" / "buildings.json"
         path.write_text(json.dumps({
             "rows": [{"_row_index": 1, "Name": "Cannon", "GlobalID": "WRONG"}]
+        }), encoding="utf-8")
+        result = self.run_cli("--summary-only")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("raw source row mismatch", result.stderr)
+
+    def test_fails_when_non_logic_csv_raw_row_does_not_match_global_id(self):
+        path = self.root / "tables" / "csv" / "particle_effects_3d.json"
+        path.write_text(json.dumps({
+            "rows": [{"_row_index": 9, "Name": "particle_spark", "GlobalID": "WRONG"}]
         }), encoding="utf-8")
         result = self.run_cli("--summary-only")
         self.assertNotEqual(result.returncode, 0)
