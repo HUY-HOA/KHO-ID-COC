@@ -7,9 +7,11 @@ on:
       - "scripts/audit-catalog-consistency.py"
       - "scripts/audit-unresolved-export-candidates.py"
       - "scripts/apply-unique-export-name-resolutions.py"
+      - "scripts/build-artwork-contact-sheets.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
+      - "tests/test-build-artwork-contact-sheets.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -24,9 +26,11 @@ on:
       - "scripts/audit-catalog-consistency.py"
       - "scripts/audit-unresolved-export-candidates.py"
       - "scripts/apply-unique-export-name-resolutions.py"
+      - "scripts/build-artwork-contact-sheets.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
+      - "tests/test-build-artwork-contact-sheets.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -54,17 +58,21 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile audit and resolution utilities
+      - name: Install preview dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow
+      - name: Compile audit and artwork preview utilities
         run: |
           python3 -m py_compile \
             scripts/audit-catalog-consistency.py \
             scripts/audit-unresolved-export-candidates.py \
-            scripts/apply-unique-export-name-resolutions.py
+            scripts/apply-unique-export-name-resolutions.py \
+            scripts/build-artwork-contact-sheets.py
       - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
           python3 tests/test-audit-unresolved-export-candidates.py
           python3 tests/test-apply-unique-export-name-resolutions.py
+          python3 tests/test-build-artwork-contact-sheets.py
       - name: Resolve active catalog fingerprint
         run: |
           ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
@@ -100,6 +108,13 @@ jobs:
           python3 scripts/audit-unresolved-export-candidates.py \
             --version-root "data/generated/$ACTIVE_VERSION" \
             --output /tmp/unresolved-export-candidates.json
+      - name: Build integrity-checked PNG artwork contact sheets
+        run: |
+          python3 scripts/build-artwork-contact-sheets.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output-dir /tmp/artwork-contact-sheets \
+            --report /tmp/artwork-contact-sheet-report.json
       - name: Upload consistency and resolution reports
         uses: actions/upload-artifact@v4
         with:
@@ -109,6 +124,8 @@ jobs:
             /tmp/unresolved-reference-report.json
             /tmp/unresolved-export-candidates.json
             /tmp/unique-export-resolution-report.json
+            /tmp/artwork-contact-sheet-report.json
+            /tmp/artwork-contact-sheets/
           if-no-files-found: error
       - name: Commit exact reference resolutions to the PR branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
