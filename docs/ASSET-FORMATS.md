@@ -77,3 +77,14 @@ The archive includes `scripts/audit-sc-container-versions.py`. It rechecks every
 For version-5 candidates only, `scripts/audit-sc5-parser-compatibility.py` invokes the pinned upstream `sc5-parser` tool in read-only `--info` mode. Non-v5 or invalid headers are skipped. The parser is pinned at commit `9108080256a0df6cd772d81afdbc26047d79d78d` and declared MIT by upstream. No parser source is vendored into this archive.
 
 Full license and dependency provenance is recorded in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). A successful `--info` result is a format-inspection result only; it does not prove that every export has all dependencies, that an image matches an item/Base/level, or that an Android renderer is available.
+## SC2 v6 containers and export previews
+
+The APK-derived SC header audit identified the active catalog's SC files as version 6. SC v6 has a different header layout from v5: two flag bytes follow the version, then the descriptor length and FlatBuffer header. `scripts/audit-sc-container-versions.py` parses that layout separately and verifies each file against the canonical registry size/SHA-256.
+
+For v6 containers, CI uses the pinned upstream [SC-Studio](https://github.com/rawnullbyte/SC-Studio) reader at commit `be656dcd12ac88d1ca7986c8985dacb812bf9506`. `scripts/build-sc6-export-contact-sheets.py` reads canonical files with its `Document.load` API, checks each external texture reference against the exact stored path, byte length and SHA-256, then renders named resources with the upstream offline `Renderer` and assembles contact sheets.
+
+External `.sctx` sidecars are not passed to an unsupported generic texture decoder. The workflow uses the archive's SCTX parser and ASTC mip-zero decoder, after container and payload integrity checks. If a sidecar is missing, not in the canonical asset inventory, has a hash mismatch or uses an unsupported external format, the container is recorded as dependency-blocked and is not previewed.
+
+The SC-Studio output is an **approximate preview**, not a match for Titan Engine/game rendering. By default, animated exports are sampled at up to three frames (first, middle and last), not every frame. A preview is not approval of item, Base, role or level mapping. Original SC/SCTX bytes and canonical approval states are never changed.
+
+The upstream parser is GPL-3.0-or-later and is installed transiently at a pinned commit during CI; it is not copied into this repository or an application package. Full dependency and schema licenses are listed in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
