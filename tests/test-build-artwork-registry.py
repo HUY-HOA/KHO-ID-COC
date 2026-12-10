@@ -82,6 +82,35 @@ class BuildArtworkRegistryTests(unittest.TestCase):
             hashlib.sha256(self.candidate_path.read_bytes()).hexdigest(),
         )
 
+    def test_preserves_existing_asset_candidates_and_mappings(self):
+        registry_path = self.registry_dir / "registry.json"
+        assets = [{
+            "assetId": "apk:19.32.2:2d-assets/files/icon.png",
+            "assetVerificationStatus": "NEEDS_REVIEW",
+            "storagePath": "2d-assets/files/icon.png",
+            "sha256": "b" * 64,
+        }]
+        mappings = [{
+            "dataId": "1000001",
+            "assetId": assets[0]["assetId"],
+            "mappingStatus": "NEEDS_REVIEW",
+        }]
+        registry_path.write_text(json.dumps({
+            "schemaVersion": 1,
+            "catalog": self.candidate["catalog"],
+            "sourceInventory": {},
+            "items": [],
+            "assets": assets,
+            "mappings": mappings,
+        }), encoding="utf-8")
+
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        self.assertEqual(registry["assets"], assets)
+        self.assertEqual(registry["mappings"], mappings)
+        self.assertEqual(len(registry["items"]), 1)
+
     def test_rejects_inherited_or_scindex_item_rows(self):
         self.candidate["items"][0]["sourceReferences"][0]["identityStatus"] = "continuation_row_candidate"
         self.write_candidate()
