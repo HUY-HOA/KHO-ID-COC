@@ -402,3 +402,10 @@ The APK's 342 `.sc` candidates are version 6, so the v5-only parser is not used 
 Added `scripts/build-sc6-export-contact-sheets.py` and its tests. It opens only exact SC v6 candidates with the pinned `rawnullbyte/SC-Studio` reader at commit `be656dcd12ac88d1ca7986c8985dacb812bf9506`. The reader builds a read-only document model, verifies exact external texture path/size/SHA against the registry, uses the archive's SCTX ASTC mip-zero preview decoder for SCTX sidecars and builds contact sheets from named resources.
 
 The preview renderer is approximate, not Titan Engine. Animated resources are sampled (up to first/middle/last frames) by default; any missing/unverified sidecar blocks preview, and per-resource render errors remain visible in the report. No SC/SCTX source files, canonical IDs, approval statuses or artwork mappings are modified. SC-Studio is GPL-3.0-or-later and transient CI-only; its provenance is recorded in `THIRD-PARTY-NOTICES.md`.
+## 28. Exact GlobalID-to-artwork candidate index — 11/12/2026
+
+The repository now has `scripts/build-artwork-mapping-candidates.py` and `tests/test-build-artwork-mapping-candidates.py`. The catalog-consistency workflow builds `data/generated/<fingerprint>/artwork-registry/mapping-candidates.json` from direct logic-asset links and the canonical artwork inventory.
+
+The generator rechecks each direct GlobalID source reference against the canonical item's table/row/GlobalID/Name evidence, then records exact direct path and SC ExportName relations with matching asset-map/storage SHA-256 when stored. Level continuation rows are included only as separate context-only candidates and do not inherit a direct item identity.
+
+The generated file is only a review index. It does not create or update canonical `registry.json` mappings, infer Base/role/level/form, or approve any candidate. `mappings` remains the sole canonical runtime mapping layer and must continue to require explicit evidence and review.
