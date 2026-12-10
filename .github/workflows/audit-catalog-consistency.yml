@@ -13,6 +13,7 @@ on:
       - "scripts/audit-sc5-parser-compatibility.py"
       - "scripts/build-sc-export-contact-sheets.py"
       - "scripts/build-sc6-export-contact-sheets.py"
+      - "scripts/build-artwork-mapping-candidates.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
@@ -22,6 +23,7 @@ on:
       - "tests/test-audit-sc5-parser-compatibility.py"
       - "tests/test-build-sc-export-contact-sheets.py"
       - "tests/test-build-sc6-export-contact-sheets.py"
+      - "tests/test-build-artwork-mapping-candidates.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -42,6 +44,7 @@ on:
       - "scripts/audit-sc5-parser-compatibility.py"
       - "scripts/build-sc-export-contact-sheets.py"
       - "scripts/build-sc6-export-contact-sheets.py"
+      - "scripts/build-artwork-mapping-candidates.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
@@ -51,6 +54,7 @@ on:
       - "tests/test-audit-sc5-parser-compatibility.py"
       - "tests/test-build-sc-export-contact-sheets.py"
       - "tests/test-build-sc6-export-contact-sheets.py"
+      - "tests/test-build-artwork-mapping-candidates.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -108,6 +112,7 @@ jobs:
             scripts/audit-sc5-parser-compatibility.py \
             scripts/build-sc-export-contact-sheets.py \
             scripts/build-sc6-export-contact-sheets.py
+            scripts/build-artwork-mapping-candidates.py
       - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
@@ -119,6 +124,7 @@ jobs:
           python3 tests/test-audit-sc5-parser-compatibility.py
           python3 tests/test-build-sc-export-contact-sheets.py
           python3 tests/test-build-sc6-export-contact-sheets.py
+          python3 tests/test-build-artwork-mapping-candidates.py
       - name: Resolve active catalog fingerprint
         run: |
           ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
@@ -143,6 +149,12 @@ jobs:
             --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
             --catalog-root "data/generated/$ACTIVE_VERSION" \
             --check-files
+      - name: Build exact GlobalID-to-artwork mapping candidate index
+        run: |
+          python3 scripts/build-artwork-mapping-candidates.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --output "data/generated/$ACTIVE_VERSION/artwork-registry/mapping-candidates.json"
+
       - name: Audit remaining unresolved asset references
         run: |
           python3 scripts/audit-unresolved-asset-refs.py \
@@ -219,6 +231,7 @@ jobs:
             /tmp/sc5-parser-compatibility-report.json
             /tmp/sc-export-preview-report.json
             /tmp/sc6-export-preview-report.json
+            data/generated/${{ env.ACTIVE_VERSION }}/artwork-registry/mapping-candidates.json
             /tmp/artwork-contact-sheets/
             /tmp/sctx-contact-sheets/
             /tmp/sc-export-previews/
@@ -228,6 +241,7 @@ jobs:
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
           git add "data/generated/$ACTIVE_VERSION/asset-map"
+          git add "data/generated/$ACTIVE_VERSION/artwork-registry/mapping-candidates.json"
           if git diff --cached --quiet; then
             echo "No new exact export resolutions to commit."
             exit 0
