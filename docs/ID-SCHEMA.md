@@ -78,8 +78,10 @@ Snapshot checked on 2026-12-10 for APK build 19.32.4 / embedded game-data finger
 - 21/21 SCINDEX sources prepared and decoded. `data/assetdata.scindex` uses a multi-table layout and is decoded by `scripts/decode-multitable-scindex.py`; its four tables contain 31,679 rows total. Earlier ENOENT/trailing-byte parser messages are historical and do not describe the current catalog.
 - 365,422 identifier-like entries are indexed; the unified GlobalID index has 14,014 distinct GlobalIDs and 17,080 source references.
 - assets.scdb has 6,515 rows, 357 distinct ShortIDs and 6,515 UUIDs.
-- The current asset map has 10,295 asset records; 4,992 are stored in the repository; 14,170 game asset references, 14,036 matched and 134 unresolved.
+- The current asset map has 10,295 asset records; 4,992 are stored in the repository; 14,170 game asset references, 14,167 matched and 3 unresolved after exact unique export-name resolution.
 - 317 direct 2D/UI files, 631 direct 3D files, and 1,122 visual SC/SCTX attachment payloads were inventoried/extracted.
+
+The 131 additional exact matches use `exact_unique_export_name_from_assetdata_scindex`; each retains the exact movie-clip row/key, dual SWF path evidence, assets.scdb UUID and stored-binary SHA-256. Three Town Hall base exports remain ambiguous between two SC container paths and are intentionally unresolved.
 
 These are APK archive statistics, not a promise of complete coverage of all historical, server-delivered or runtime resources. The overall catalog state remains partial. See [CURRENT-STATUS.md](CURRENT-STATUS.md) for the latest snapshot and known gaps.
 
