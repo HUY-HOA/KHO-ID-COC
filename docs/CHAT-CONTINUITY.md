@@ -387,3 +387,11 @@ The audit script, tests, workflow and report guide are:
 The workflow watches both `tables/logic/**` and `tables/csv/**`, validates the exact source rows, and uploads a complete report. CI had passed on the source branch before this audit was brought into the archive-consistency work branch; the integrated branch must run its own checks before acceptance.
 
 This audit does not change artwork item identity or mapping status. Keep the current asset-map result at 14,167 matched / 3 unresolved. The remaining three Town Hall base exports are genuinely ambiguous between containers and must not be guessed. The overall catalog remains partial because artwork mapping/review, unavailable APK binaries, dependency mapping and runtime renderer validation remain incomplete.
+## 26. SC container audit and texture preview tooling — 11/12/2026
+
+The GitHub archive now contains:
+- A size/SHA-verified SC container header classifier that distinguishes exact header versions and only flags v5 candidates when the `SC` magic, version field and descriptor range are structurally valid.
+- A compatibility probe that calls upstream `sc5-parser --info` only for SC v5 candidates. The upstream parser is installed transiently at fixed commit `9108080256a0df6cd772d81afdbc26047d79d78d`; it is not vendored.
+- An offline SCTX ASTC mipmap-0 preview builder. It validates source size/SHA, SCTX container layout, decoded payload size and mipmap hash before creating contact sheets.
+
+These are archive/preview tools, not runtime renderers and not artwork approval. Original SCTX/SC binaries remain unchanged, and no GlobalID/Base/level mapping is inferred. The CI report must be inspected before calling the parser or preview pipeline successful. Licenses and dependency pins are documented in `THIRD-PARTY-NOTICES.md`.
