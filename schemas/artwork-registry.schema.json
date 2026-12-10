@@ -1,0 +1,603 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HUY-HOA/Clash-of-Clans-ID/blob/main/schemas/artwork-registry.schema.json",
+  "title": "COC Canonical Artwork Registry",
+  "description": "Strict schema for item identities, asset binaries and item-to-artwork mappings. Asset verification and mapping verification are separate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "catalog",
+    "items",
+    "assets",
+    "mappings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalog": {
+      "$ref": "#/$defs/catalog"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mapping"
+      }
+    }
+  },
+  "$defs": {
+    "base": {
+      "type": "string",
+      "enum": [
+        "HOME",
+        "BUILDER",
+        "GLOBAL",
+        "UNKNOWN"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "ENTITY_ICON",
+        "LEVEL_ARTWORK",
+        "SUPERCHARGE_ARTWORK",
+        "TRANSFORMED_FORM",
+        "SKIN",
+        "ANIMATION",
+        "MARKETING",
+        "RESOURCE_ICON",
+        "CLAN_BADGE",
+        "LEAGUE_BADGE",
+        "CLAN_LABEL",
+        "UNKNOWN"
+      ]
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gameDataVersion",
+        "sourceApkBuildVersion",
+        "sourceApkSha256"
+      ],
+      "properties": {
+        "gameDataVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "sourceApkBuildVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "sourceApkSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataId",
+        "name",
+        "base",
+        "category",
+        "catalogFingerprint",
+        "coverageStatus",
+        "reviewStatus"
+      ],
+      "properties": {
+        "dataId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base": {
+          "$ref": "#/$defs/base"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalogFingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverageStatus": {
+          "type": "string",
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "PORTRAIT_ONLY",
+            "NOT_AVAILABLE",
+            "UNRESOLVED",
+            "UNKNOWN"
+          ]
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": [
+            "NOT_REVIEWED",
+            "IN_REVIEW",
+            "APPROVED",
+            "REJECTED"
+          ]
+        },
+        "reviewNotes": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "reference"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "apk_logic_reference",
+            "apk_container_export",
+            "apk_asset_registry",
+            "official_supercell_page",
+            "official_supercell_api",
+            "manual_visual_review",
+            "client_comparison",
+            "other"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "string"
+        }
+      }
+    },
+    "sharedAssetException": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "approvedBy",
+        "reviewedAt",
+        "evidence"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewedAt": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetId",
+        "sourceProvider",
+        "assetTitle",
+        "declaredBase",
+        "verifiedBase",
+        "assetRole",
+        "mimeType",
+        "sizeBytes",
+        "sha256",
+        "storagePath",
+        "assetVerificationStatus",
+        "verificationMethod",
+        "reviewedAt"
+      ],
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceProvider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePage": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceApkPath": {
+          "type": "string"
+        },
+        "sourceApkSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "assetTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declaredBase": {
+          "$ref": "#/$defs/base"
+        },
+        "verifiedBase": {
+          "$ref": "#/$defs/base"
+        },
+        "assetRole": {
+          "$ref": "#/$defs/role"
+        },
+        "mimeType": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9.+-]+/[a-zA-Z0-9.+-]+$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetVerificationStatus": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "NEEDS_REVIEW",
+            "UNRESOLVED",
+            "REJECTED"
+          ]
+        },
+        "verificationMethod": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewedAt": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "sharedAssetException": {
+          "$ref": "#/$defs/sharedAssetException"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "sourceUrl"
+          ]
+        },
+        {
+          "required": [
+            "sourceApkPath"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mimeType": {
+                "pattern": "^image/"
+              }
+            },
+            "required": [
+              "mimeType"
+            ]
+          },
+          "then": {
+            "required": [
+              "width",
+              "height"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assetVerificationStatus": {
+                "const": "VERIFIED"
+              }
+            },
+            "required": [
+              "assetVerificationStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "sha256",
+              "sizeBytes",
+              "storagePath",
+              "verificationMethod",
+              "reviewedAt"
+            ]
+          }
+        }
+      ]
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mappingId",
+        "dataId",
+        "base",
+        "category",
+        "role",
+        "progressionType",
+        "mappingStatus",
+        "evidence"
+      ],
+      "properties": {
+        "mappingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base": {
+          "$ref": "#/$defs/base"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "$ref": "#/$defs/role"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "progressionType": {
+          "type": "string",
+          "enum": [
+            "NORMAL",
+            "SUPERCHARGE",
+            "NONE"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mappingStatus": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "NEEDS_REVIEW",
+            "UNRESOLVED",
+            "NOT_AVAILABLE",
+            "REJECTED"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "reviewNotes": {
+          "type": "string"
+        },
+        "reviewedAt": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "approvedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliasGroup": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "LEVEL_ARTWORK"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "required": [
+              "level"
+            ],
+            "properties": {
+              "progressionType": {
+                "const": "NORMAL"
+              }
+            },
+            "not": {
+              "required": [
+                "form"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "SUPERCHARGE_ARTWORK"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "required": [
+              "level"
+            ],
+            "properties": {
+              "progressionType": {
+                "const": "SUPERCHARGE"
+              }
+            },
+            "not": {
+              "required": [
+                "form"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "ENTITY_ICON"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "progressionType": {
+                "const": "NONE"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "level"
+                  ]
+                },
+                {
+                  "required": [
+                    "form"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "TRANSFORMED_FORM"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "required": [
+              "form"
+            ],
+            "properties": {
+              "progressionType": {
+                "const": "NONE"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mappingStatus": {
+                "const": "VERIFIED"
+              }
+            },
+            "required": [
+              "mappingStatus"
+            ]
+          },
+          "then": {
+            "required": [
+              "assetId",
+              "reviewedAt",
+              "approvedBy"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mappingStatus": {
+                "const": "NOT_AVAILABLE"
+              }
+            },
+            "required": [
+              "mappingStatus"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "assetId"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
