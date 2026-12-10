@@ -370,3 +370,20 @@ No asset or mapping was deleted or cleared. The seeder now preserves all existin
 Kho đã có rule và công cụ để giải quyết export references chỉ khi bằng chứng APK đủ duy nhất. Workflow [48599268387](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268387) tự chạy resolver trên nhánh PR, cập nhật đồng bộ ba mirror của asset-map và commit dữ liệu vào branch. 131/134 unresolved được matched chính xác; 3 `OverrideExportNameBase` của Archer/Barbarian/Wizard Town Hall vẫn ambiguous giữa `sc/building_bases.sc` và `sc/buildings.sc`. ID lookup workflow [48599268659](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268659) cũng passed.
 
 State hiện tại: 14.167/14.170 asset references matched, 3 unresolved; 1.826 canonical artwork items vẫn chưa có artwork mappings, 1.904 binary candidates vẫn NEEDS_REVIEW, Base UNKNOWN ở 1.722 item. Đây là tiến triển trong asset-container crosswalk, chưa phải artwork approval, renderer validation hoặc 100% game coverage. PR #2 vẫn Draft, chưa merge vào main.
+
+## 25. Full GlobalID source-namespace audit — 11/12/2026
+
+The repository now includes a full audit of the 14,014 distinct values in `global-id-index/` and all 17,080 source references. The audit verifies all 3,690 CSV references against exact raw rows and explicitly separates:
+- 1,826 direct `logic/` CSV references (entity candidates, not automatically artwork-approved items);
+- 1,864 non-logic CSV references (source-specific identifiers, not presumed game items);
+- 13,390 SCINDEX references (resource/index namespace, not promoted to entity identities).
+
+The audit script, tests, workflow and report guide are:
+- `scripts/audit-global-id-reference-coverage.py`
+- `tests/test-audit-global-id-reference-coverage.py`
+- `.github/workflows/audit-global-id-reference-coverage.yml`
+- `docs/GLOBAL-ID-REFERENCE-AUDIT.md`
+
+The workflow watches both `tables/logic/**` and `tables/csv/**`, validates the exact source rows, and uploads a complete report. CI had passed on the source branch before this audit was brought into the archive-consistency work branch; the integrated branch must run its own checks before acceptance.
+
+This audit does not change artwork item identity or mapping status. Keep the current asset-map result at 14,167 matched / 3 unresolved. The remaining three Town Hall base exports are genuinely ambiguous between containers and must not be guessed. The overall catalog remains partial because artwork mapping/review, unavailable APK binaries, dependency mapping and runtime renderer validation remain incomplete.
