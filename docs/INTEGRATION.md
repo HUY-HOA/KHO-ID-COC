@@ -1,6 +1,6 @@
 # Android and COC-LIO integration guide
 
-This document describes the static JSON and file contract for consuming the archive from COC-LIO or another Android application.
+This document describes the static JSON and file contract for consuming the archive from COC-LIO or another Android application. Current Cloudflare proxy details are documented in docs/CLOUDFLARE-API.md.
 
 ## 1. Resolve the active version
 
@@ -104,7 +104,7 @@ The application should:
 
 The current catalog publishes asset-key-index.json with one location entry per asset record, so mobile clients do not need to scan all 10 asset chunks to resolve a short list of references.
 
-The archive is currently a static JSON/file repository, not a deployed REST API. Do not assume that an API endpoint or Cloudflare R2 bucket already exists.
+GitHub remains the canonical static JSON/file origin. A minimal read-only Cloudflare Worker proxy is now deployed; see docs/CLOUDFLARE-API.md for exact routes and limitations. It is not yet a direct ID lookup/search API, does not store binaries in R2, and has not been switched into the COC-LIO Android client. Do not infer that a passing source test proves the public endpoint is reachable.
 
 ## 5. Private repository delivery
 
@@ -115,7 +115,7 @@ For private use, choose one of:
 - Cloudflare R2 with a Worker that issues short-lived, access-controlled downloads;
 - a manual import/sync path that copies the archive to the user's device.
 
-The current repository has not deployed the R2 bucket or Worker. Those require account-side configuration and secrets; the app should not be wired to fictitious endpoints.
+A public read-only Worker proxy exists, but it only fetches the public raw GitHub origin and has no private GitHub credential. R2 is disabled. If the repository becomes private, the current Worker will lose access to the origin; an authenticated backend or approved private storage design must be implemented before changing repository visibility. Never expose a long-lived token in an APK or public variable.
 
 ## 6. Android format handlers
 
@@ -159,11 +159,13 @@ Currently available in the repository:
 - a GlobalID/ShortID/UUID mapping generator;
 - validation and latest-pointer generators.
 
-Not yet deployed:
-- REST API;
-- Cloudflare R2 bucket/public or private delivery;
-- thumbnails/preview web app;
-- an Android renderer for proprietary SC/SCTX/SI formats.
+Current delivery/API state:
+- A minimal read-only Cloudflare Worker proxy is deployed, but direct GlobalID/UUID/ShortID/TID/path/ExportName lookup and search routes are not implemented.
+- Cloudflare R2 is disabled; binaries stream from the public GitHub origin through the Worker when requested.
+- The Worker is not yet configured as COC-LIO's API base URL.
+- Thumbnails/preview web app and an Android renderer for proprietary SC/SCTX/SI formats remain incomplete.
+
+See docs/CLOUDFLARE-API.md for the live deployment record, tests and limitations.
 
 These are separate implementation tasks; the presence of a binary file does not mean Android can render it without the appropriate decoder.
 
