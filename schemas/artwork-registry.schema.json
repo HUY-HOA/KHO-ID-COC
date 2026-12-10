@@ -222,10 +222,6 @@
         "declaredBase",
         "verifiedBase",
         "assetRole",
-        "mimeType",
-        "sizeBytes",
-        "sha256",
-        "storagePath",
         "assetVerificationStatus",
         "verificationMethod",
         "reviewedAt"
@@ -355,8 +351,9 @@
           },
           "then": {
             "required": [
-              "sha256",
+              "mimeType",
               "sizeBytes",
+              "sha256",
               "storagePath",
               "verificationMethod",
               "reviewedAt"
