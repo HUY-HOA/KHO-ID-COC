@@ -455,3 +455,15 @@ The candidate index is a separate review artifact. It does not modify canonical 
 ### SC v6 preview scope refinement
 
 The SC v6 renderer now reads its allowlist from exact movie-clip links on direct GlobalID logic rows. A bundle is previewed only for a verified `(SWF path, ExportName)` pair associated with the same SC storage asset. Continuation-row context is not promoted to item identity and is excluded from direct-item preview generation. This reduces unnecessary rendering while preserving the full raw SC binary and complete source link index.
+
+## 26. Community browser and Android copy-in integration — 2026-12-11
+
+Added a dependency-free static browser under `docs/community/`. It loads `data/latest.json`, all three active GlobalID chunks and the two direct GlobalID asset-map chunks. Search supports GlobalID, source name, TID, source table and source file. Selected records show source provenance and resolve matched asset keys through `asset-key-index.json` to only the required asset chunks. Only binaries marked `stored_in_repository=true` are linked; asset references are explicitly not presented as canonical artwork approval.
+
+Added `integrations/android/ClashArchiveClient.kt` and its copy-in README. The client resolves the active version pointer, searches the full GlobalID index, returns source and unresolved references, resolves exact asset-key locations, downloads stored binaries into app cache and verifies SHA-256 before returning them. Network calls are blocking and must run off the Android main thread. The client does not render SC/SCTX/SI or GLB formats.
+
+Added `tests/test-community-integration.py` and `.github/workflows/test-community-integration.yml` for browser syntax and static integration-contract checks. These tests must pass in GitHub Actions before the integration is marked CI-verified.
+
+Also synchronized `data/latest.json` to the current exact asset-map counts: 14,170 total references, 14,167 matched and 3 unresolved. The three remaining Town Hall `OverrideExportNameBase` records remain deliberately unresolved because both `sc/building_bases.sc` and `sc/buildings.sc` are exact candidates; no container is guessed.
+
+GitHub Pages is not enabled by this code change. To publish the browser, choose Settings → Pages → Deploy from a branch → `main` → `/docs` after the archive PR is accepted. Cloudflare is not configured or deployed by this phase.
