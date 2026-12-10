@@ -16,6 +16,9 @@
     selectedId: null
   };
 
+  let deferredInstallPrompt = null;
+  const installButton = document.getElementById("install-app");
+
   const ui = {
     form: document.getElementById("search-form"),
     input: document.getElementById("search-input"),
@@ -303,6 +306,32 @@
       setStatus(results.length ? "Tìm thấy " + results.length + " kết quả (tối đa 80)." : "Không có kết quả phù hợp.", false);
     }
   });
+
+
+  if (installButton) {
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.hidden = false;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      setStatus(choice.outcome === "accepted"
+        ? "Đã chấp nhận cài kho cộng đồng."
+        : "Bạn có thể cài ứng dụng từ menu trình duyệt sau.", false);
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+      setStatus("Kho cộng đồng đã được cài trên thiết bị.", false);
+    });
+  }
 
   if ("serviceWorker" in navigator && window.location.protocol === "https:") {
     navigator.serviceWorker.register("/community/service-worker.js", { scope: "/community/" }).catch(() => {});
