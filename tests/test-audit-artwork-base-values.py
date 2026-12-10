@@ -54,7 +54,7 @@ class AuditArtworkBaseValuesTests(unittest.TestCase):
         self.assertEqual(village["valueCounts"], {"1": 1})
         export_base = fields[("logic/buildings", "ExportNameBase")]
         self.assertEqual(export_base["valueCounts"]["townhall_base"], 1)
-        self.assertIn("not translated into Base labels", report["interpretationPolicy"])
+        self.assertIn("not assigned to HOME, BUILDER or GLOBAL", report["interpretationPolicy"])
 
     def test_rejects_wrong_source_global_id(self):
         table = self.root / "tables" / "logic" / "buildings.json"
