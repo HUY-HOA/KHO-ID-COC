@@ -152,13 +152,15 @@ Công cụ đã có:
 - `scripts/audit-unresolved-asset-refs.py`: đọc reference chunks, kiểm tra count với asset-map manifest, nhóm unresolved theo table/field/relation/status và xuất JSON/Markdown; không tự đoán path/container hoặc đổi status.
 - `schemas/artwork-registry.schema.json` + `scripts/validate-artwork-registry.py`: schema và validator strict cho canonical artwork registry; tách binary verification khỏi mapping verification, kiểm Base/role/level/form, aliasGroup, sharedAssetException, source rows và hash file.
 - `scripts/decode-multitable-scindex.py`: decode multi-table SCINDEX assetdata.
+- `scripts/audit-catalog-consistency.py`: đối chiếu fingerprint, CSV, GlobalID, ID-index, SCINDEX, asset-map và canonical artwork registry; kiểm source-inventory SHA-256, số lượng chunk và trạng thái current-vs-historical. Báo cáo tách internal consistency khỏi các gap coverage đã biết.
 
 Các lần chạy thành công đã xác minh:
 - Build APK-derived catalog: [run 48398997163](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48398997163).
-- Test ID lookup tools: [run 48399195302](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399195302).
-- Test multi-table SCINDEX decoder: [run 48399239151](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399239151).
+- Test ID lookup tools (current PR head): [run 48595132488](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48595132488).
+- Multi-table SCINDEX decoder test: [run 48399239151](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399239151).
+- Archive-wide manifest/artwork consistency audit: [run 48595132448](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48595132448), success; canonical artwork validator `--check-files` and unresolved-reference audit also passed in that run.
 
-Các run trên xác minh công cụ và parser ở các mốc trước. Đợt phát triển 10/12/2026 mới nhất có CI riêng cho audit, inventory và canonical registry; xem Section 11.
+Audit workflow artifact: `active-catalog-consistency-audit`. A successful `internalConsistency=PASS` means manifest and index totals reconcile; it does **not** mean 100% game-data or artwork coverage. The latest audit still reports 134 unresolved asset references, 1,826 artwork items without mappings, 1,904 binary candidates awaiting review and overall catalog coverage `partial`.
 
 ## 8. Các phần chưa hoàn thành
 
@@ -341,3 +343,21 @@ CI evidence:
 - Schema/validator regression suite passed: [run 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
 
 This resolves Base only for 104 of 1,826 items. It does not complete artwork roles, level/progression classification, binary visual review, item-to-asset mapping, 3D/texture rendering or COC-LIO integration. Overall coverage remains \`partial\`.
+
+
+## 20. Archive-wide consistency gate — 10/12/2026
+
+Đã bổ sung `scripts/audit-catalog-consistency.py`, `tests/test-audit-catalog-consistency.py` và workflow `.github/workflows/audit-catalog-consistency.yml`. Audit kiểm tra sự nhất quán giữa `data/latest.json`, coverage, GlobalID index, ID index, SCINDEX manifest, asset-map manifest, canonical artwork registry và SHA-256 của candidate inventory.
+
+Workflow chạy compile, 4 regression tests, audit fingerprint/counts trên catalog đang hoạt động, strict artwork registry validation với `--check-files`, audit 134 unresolved references và upload JSON reports. CI thành công: [run 48595132448](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48595132448). Bộ test ID lookup cũng thành công trên cùng PR head: [run 48595132488](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48595132488).
+
+Kết quả hiện hành:
+- Internal consistency: **PASS**.
+- 144/144 CSV và 21/21 SCINDEX decoded; 45.069 SCINDEX rows.
+- 365.422 ID-index entries; 14.014 unique GlobalIDs; 17.080 source references.
+- 10.295 asset records; 4.992 stored; 14.036/14.170 references matched; 134 unresolved.
+- 1.826 artwork item identities, 1.904 binary candidates, **1.826 items without mappings**. Base: 1 HOME, 103 BUILDER, 1.722 UNKNOWN. All 1.904 binary candidates remain `NEEDS_REVIEW`.
+
+Audit `PASS` chỉ xác nhận các manifest/index totals và source hashes nhất quán. Nó không làm giảm các gap unresolved, không tự gắn artwork, không chứng minh binary absent trong APK là không tồn tại ở nguồn server-side, và không nâng catalog coverage khỏi `partial`. Historical parser ENOENT của single-table decoder được giữ trong `parser_history`; current multi-table decoder status vẫn 21/21.
+
+Code và tài liệu đang nằm trên draft PR [#2](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/2), chưa merge vào `main`.
