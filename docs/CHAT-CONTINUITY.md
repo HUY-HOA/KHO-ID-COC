@@ -8,7 +8,7 @@
 
 ## Snapshot hiện hành và ưu tiên tài liệu
 
-Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.036 matched và 134 unresolved; overall coverage vẫn partial. Chi tiết và phân loại 134 unresolved nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork registry có 1.826 direct CSV GlobalID identities và 1.904 APK-derived binary asset candidates; mỗi item/asset giữ source provenance. Tất cả asset candidate vẫn NEEDS_REVIEW, Base/role UNKNOWN và mappings còn 0. Odin workflow 48509797912 đã decode metadata cho 422/422 GLB; 945 SCTX cũng đã qua integrity/mipmap audit. Báo cáo logic 3D links 48526887849 ghi nhận 1.472 sc3d refs từ 339 GlobalID với exact path/UUID joins; 215 binary refs stored/hash verified, 1.257 metadata-only. Đây chưa phải Android renderer test. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
+Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.167 matched và 3 unresolved sau exact-export crosswalk; overall coverage vẫn partial. 131 reference được giải quyết bằng exact unique export-name + container/path + stored-binary evidence; 3 Town Hall base exports còn ambiguous. Chi tiết nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork registry có 1.826 direct CSV GlobalID identities và 1.904 APK-derived binary asset candidates; mỗi item/asset giữ source provenance. Tất cả asset candidate vẫn NEEDS_REVIEW, Base/role UNKNOWN và mappings còn 0. Odin workflow 48509797912 đã decode metadata cho 422/422 GLB; 945 SCTX cũng đã qua integrity/mipmap audit. Báo cáo logic 3D links 48526887849 ghi nhận 1.472 sc3d refs từ 339 GlobalID với exact path/UUID joins; 215 binary refs stored/hash verified, 1.257 metadata-only. Đây chưa phải Android renderer test. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
 
 **Quy tắc đọc tài liệu:** `docs/CURRENT-STATUS.md` và manifest đang hoạt động là nguồn trạng thái kỹ thuật có thẩm quyền. Những đoạn trong sổ này và trong lịch sử yêu cầu nhắc 20/21 SCINDEX, decoder assetdata failed/ENOENT, hoặc nói chưa có CLI truy vấn TID/InfoTID phải được xem là snapshot lịch sử đã superseded. Không dùng các số lịch sử đó để mô tả trạng thái hiện tại; vẫn giữ chúng để truy vết quyết định và quá trình sửa lỗi.
 
@@ -180,7 +180,7 @@ Catalog:
 - ID index: 365.422 identifier-like entries.
 - GlobalID index: 14.014 GlobalID duy nhất, 17.080 source references; CSV có 3.690 GlobalID references, SCINDEX có 13.390 entries.
 - assets.scdb: 6.515 rows, 357 ShortID duy nhất, 6.515 UUID. Manifest ghi 4.962 hàng thuộc nhóm 3D; đây là metadata classification, không phải 4.962 mô hình đã render.
-- Asset map: 10.295 records, 4.992 records được lưu thành file; 14.170 asset references, 14.036 matched, 134 unresolved.
+- Asset map: 10.295 records, 4.992 records được lưu thành file; 14.170 asset references, 14.167 matched, 3 unresolved (131 resolved by exact unique movie-clip export evidence).
 - Direct APK files: 317 direct 2D/UI; 631 direct 3D (422 GLB, 138 SCTX, 71 PNG companion).
 - Visual base attachments: 1.122 payload (341 SC, 781 SCTX).
 - Validator snapshot: 4.999/4.999 physical payload file được xác minh size/hash ở lần workflow đã công bố.
@@ -363,3 +363,10 @@ Current registry snapshot:
 The old Section 18 Base-evidence report counts predate the deeplink enum proof and are historical. The latest authoritative state is the refreshed candidate inventory and canonical registry. CI: [candidate registry run 48532688266](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688266), [validator tests 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
 
 No asset or mapping was deleted or cleared. The seeder now preserves all existing binary candidates and mappings when refreshing item identities. Do not begin COC-LIO integration yet: artwork mapping and runtime renderer verification remain incomplete.
+
+
+## 24. Exact asset reference resolution — latest state 10/12/2026
+
+Kho đã có rule và công cụ để giải quyết export references chỉ khi bằng chứng APK đủ duy nhất. Workflow [48599268387](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268387) tự chạy resolver trên nhánh PR, cập nhật đồng bộ ba mirror của asset-map và commit dữ liệu vào branch. 131/134 unresolved được matched chính xác; 3 `OverrideExportNameBase` của Archer/Barbarian/Wizard Town Hall vẫn ambiguous giữa `sc/building_bases.sc` và `sc/buildings.sc`. ID lookup workflow [48599268659](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268659) cũng passed.
+
+State hiện tại: 14.167/14.170 asset references matched, 3 unresolved; 1.826 canonical artwork items vẫn chưa có artwork mappings, 1.904 binary candidates vẫn NEEDS_REVIEW, Base UNKNOWN ở 1.722 item. Đây là tiến triển trong asset-container crosswalk, chưa phải artwork approval, renderer validation hoặc 100% game coverage. PR #2 vẫn Draft, chưa merge vào main.
