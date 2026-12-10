@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
+import io
 import json
 import re
 import sys
@@ -46,6 +48,94 @@ def valid_datetime(value: Any) -> bool:
         return parsed.tzinfo is not None
     except ValueError:
         return False
+
+
+def load_village_type_enum(
+    catalog_root: Path,
+    expected_apk_sha256: Any,
+    errors: list[str],
+) -> dict[str, Any] | None:
+    """Load the numeric VillageType meaning from exact APK-derived deeplink evidence."""
+    relative = "sig-csv-decoded/csv/deeplinks.csv"
+    csv_path = safe_relative_path(catalog_root, relative)
+    report_path = safe_relative_path(catalog_root, "sig-csv-decoded/report.json")
+    if csv_path is None or report_path is None:
+        return None
+    if not csv_path.is_file() or not report_path.is_file():
+        return None
+
+    try:
+        report = read_json(report_path)
+    except SystemExit:
+        errors.append("registry: Sig CSV decode report is invalid")
+        return None
+
+    if report.get("catalog", {}).get("sourceApkSha256") != expected_apk_sha256:
+        errors.append("registry: Sig CSV decode report belongs to a different source APK")
+        return None
+
+    resource = next(
+        (
+            item for item in report.get("resources", [])
+            if isinstance(item, dict)
+            and item.get("decodedOutputPath") == "csv/deeplinks.csv"
+        ),
+        None,
+    )
+    if not isinstance(resource, dict):
+        errors.append("registry: APK deeplink CSV resource is absent from decode report")
+        return None
+
+    decoded_bytes = csv_path.read_bytes()
+    decoded_sha = hashlib.sha256(decoded_bytes).hexdigest()
+    if decoded_sha.casefold() != str(resource.get("decodedSha256") or "").casefold():
+        errors.append("registry: decoded deeplinks.csv SHA-256 differs from its APK decode report")
+        return None
+
+    try:
+        decoded_text = decoded_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        errors.append("registry: decoded deeplinks.csv is not UTF-8")
+        return None
+
+    required_actions: dict[str, dict[str, Any]] = {}
+    reader = csv.DictReader(io.StringIO(decoded_text))
+    for row in reader:
+        action = str(row.get("Name") or "").strip()
+        if action not in {"OpenShop", "OpenLayoutEditor"}:
+            continue
+        parameter_type = str(row.get("ParameterType") or "").strip()
+        parameter_name = str(row.get("ParameterName") or "").strip()
+        description = str(row.get("Description") or "")
+        has_home = re.search(r"\b0\s*==\s*Home\b", description, re.IGNORECASE)
+        has_builder = re.search(r"\b1\s*==\s*BuilderBase\b", description, re.IGNORECASE)
+        if parameter_type != "int" or parameter_name != "village":
+            continue
+        if not (has_home and has_builder):
+            continue
+        required_actions[action] = {
+            "action": action,
+            "parameterType": parameter_type,
+            "parameterName": parameter_name,
+            "description": description,
+            "sourceLine": reader.line_num,
+        }
+
+    if set(required_actions) != {"OpenShop", "OpenLayoutEditor"}:
+        errors.append("registry: APK deeplink CSV does not prove both VillageType selector values")
+        return None
+
+    return {
+        "values": {"0": "HOME", "1": "BUILDER"},
+        "sourceFile": relative,
+        "sourceApkPath": str(resource.get("sourceApkPath") or ""),
+        "sourceApkSha256": expected_apk_sha256,
+        "decodedSha256": decoded_sha,
+        "sourceActions": [
+            required_actions["OpenShop"],
+            required_actions["OpenLayoutEditor"],
+        ],
+    }
 
 
 def safe_relative_path(root: Path, value: Any) -> Path | None:
@@ -137,6 +227,12 @@ def validate_registry(
         errors.append("registry.catalog.sourceApkBuildVersion: required non-empty string")
     if not isinstance(catalog.get("sourceApkSha256"), str) or not SHA256_RE.fullmatch(catalog.get("sourceApkSha256", "")):
         errors.append("registry.catalog.sourceApkSha256: expected 64-character SHA-256")
+
+    village_type_enum = load_village_type_enum(
+        catalog_root,
+        catalog.get("sourceApkSha256"),
+        errors,
+    )
 
     source_inventory = payload.get("sourceInventory")
     if not isinstance(source_inventory, dict):
@@ -331,17 +427,67 @@ def validate_registry(
                 if not isinstance(evidence, dict):
                     errors.append(f"{evidence_label}: expected object")
                     continue
-                reject_unknown_fields(evidence, {"field", "sourceValue"}, evidence_label, errors)
+                reject_unknown_fields(
+                    evidence,
+                    {
+                        "field", "sourceValue", "evidenceType", "interpretedBase",
+                        "enumSourceFile", "enumSourceApkPath", "enumSourceApkSha256",
+                        "enumSourceDecodedSha256", "enumSourceActions",
+                    },
+                    evidence_label,
+                    errors,
+                )
                 field_name = evidence.get("field")
                 source_value = evidence.get("sourceValue")
                 if not is_nonempty_string(field_name) or str(raw.get(field_name) or "").strip() != str(source_value or ""):
                     errors.append(f"{evidence_label}: base evidence does not match raw source field")
                     continue
+
+                evidence_type = evidence.get("evidenceType")
                 normalized = str(source_value).strip().upper()
-                if normalized in {"HOME", "BUILDER", "GLOBAL"}:
-                    recognized_bases.add(normalized)
-                elif field_name == "HomeType" and table == "logic/village_backgrounds" and normalized == "BB":
-                    recognized_bases.add("BUILDER")
+                if evidence_type in (None, "literal_base_value"):
+                    if normalized in {"HOME", "BUILDER", "GLOBAL"}:
+                        if evidence_type == "literal_base_value" or evidence_type is None:
+                            recognized_bases.add(normalized)
+                    else:
+                        errors.append(f"{evidence_label}: literal Base evidence is not a canonical Base value")
+                elif evidence_type == "literal_home_type_value":
+                    if (
+                        field_name == "HomeType"
+                        and table == "logic/village_backgrounds"
+                        and normalized == "BB"
+                        and evidence.get("interpretedBase") == "BUILDER"
+                    ):
+                        recognized_bases.add("BUILDER")
+                    else:
+                        errors.append(f"{evidence_label}: HomeType evidence does not prove BUILDER")
+                elif evidence_type == "apk_deeplink_numeric_village_selector":
+                    source_key = str(source_value).strip()
+                    expected_base = (
+                        village_type_enum.get("values", {}).get(source_key)
+                        if village_type_enum is not None
+                        else None
+                    )
+                    expected_actions = village_type_enum.get("sourceActions") if village_type_enum else None
+                    expected_fields = {
+                        "field": "VillageType",
+                        "sourceValue": source_key,
+                        "evidenceType": "apk_deeplink_numeric_village_selector",
+                        "interpretedBase": expected_base,
+                        "enumSourceFile": village_type_enum.get("sourceFile") if village_type_enum else None,
+                        "enumSourceApkPath": village_type_enum.get("sourceApkPath") if village_type_enum else None,
+                        "enumSourceApkSha256": village_type_enum.get("sourceApkSha256") if village_type_enum else None,
+                        "enumSourceDecodedSha256": village_type_enum.get("decodedSha256") if village_type_enum else None,
+                        "enumSourceActions": expected_actions,
+                    }
+                    if field_name != "VillageType" or expected_base is None or any(
+                        evidence.get(key) != value for key, value in expected_fields.items()
+                    ):
+                        errors.append(f"{evidence_label}: numeric VillageType evidence is not backed by the exact APK deeplink enum")
+                    else:
+                        recognized_bases.add(expected_base)
+                else:
+                    errors.append(f"{evidence_label}: unsupported Base evidence type")
 
         if item.get("base") in {"HOME", "BUILDER", "GLOBAL"}:
             if recognized_bases != {item.get("base")}:
