@@ -177,6 +177,7 @@ def build_report(root: Path) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     ref_count = 0
     unresolved_count = 0
+    source_rows_checked: set[tuple[str, int]] = set()
 
     for chunk in chunks:
         relative = str(chunk.get("path") or "")
@@ -204,10 +205,25 @@ def build_report(root: Path) -> dict[str, Any]:
                 raise SystemExit(f"Unresolved reference has no source row: {table}.{field}")
             source = row_from_source(root, table, row_index, row_cache)
             raw_source_value = str(source.get(field) or "").strip()
+            if str(ref.get("source_file") or "") != f"{table}.csv":
+                raise SystemExit(
+                    f"Unresolved table/source_file mismatch at {table}#{row_index}"
+                )
             if raw_source_value != str(ref.get("value") or "").strip():
                 raise SystemExit(
                     f"Unresolved source value mismatch at {table}#{row_index}.{field}"
                 )
+            indexed_global_id = ref.get("global_id")
+            if indexed_global_id not in (None, "") and str(source.get("GlobalID") or "").strip() != str(indexed_global_id):
+                raise SystemExit(
+                    f"Unresolved GlobalID/source row mismatch at {table}#{row_index}"
+                )
+            indexed_name = ref.get("entity_name")
+            if indexed_name not in (None, "") and str(source.get("Name") or "").strip() != str(indexed_name):
+                raise SystemExit(
+                    f"Unresolved Name/source row mismatch at {table}#{row_index}"
+                )
+            source_rows_checked.add((table, row_index))
 
             # These fields explicitly name an export inside an SWF file. BannerSWF
             # is included because the exact values are also indexed as movie clips.
@@ -258,7 +274,7 @@ def build_report(root: Path) -> dict[str, Any]:
             "assetMapManifest": "asset-map/manifest.json",
             "assetdataManifest": "assetdata-links/manifest.json",
             "movieClipIndex": movie_meta,
-            "sourceRowsVerified": sum(len(rows) for rows in row_cache.values()),
+            "sourceRowsVerified": len(source_rows_checked),
         },
         "counts": {
             "assetReferencesScanned": ref_count,
