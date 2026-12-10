@@ -256,7 +256,7 @@ The item inventory contains **1,826 unique direct GlobalIDs** sourced from 12 `l
 
 Source APK: build `19.32.4`, game-data fingerprint `19.32.2`, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
 
-The current canonical registry has **1,826 items, 0 assets and 0 mappings**. All items are currently `Base=UNKNOWN` and `coverageStatus=UNKNOWN`; no artwork is auto-assigned. Populate Base/role/level and artwork only after exact APK/official-source evidence and review.
+The current canonical registry has **1,826 item identities, 1,904 binary asset candidates and 0 item-to-asset mappings**. The candidate inventory covers 151 direct 2D/UI assets, 631 direct 3D assets and 1,122 visual attachment payloads. Each candidate has an exact APK source path, storage path, byte length and SHA-256 verified by CI. All candidates remain `NEEDS_REVIEW` with `Base=UNKNOWN` and `assetRole=UNKNOWN`; item identities also remain `Base=UNKNOWN` until the APK enum/schema is proven. No mapping is auto-assigned. See [current status](docs/CURRENT-STATUS.md).
 
 Build and validate locally:
 ```bash
@@ -294,3 +294,8 @@ GitHub Actions run [48524610681](https://github.com/HUY-HOA/Clash-of-Clans-ID/ac
 - Total: 945/945 integrity, FlatBuffers container, decompressed payload length and mipmap FNV-1a hash checks passed.
 
 Reports are stored under \`data/generated/19.32.2/{attachment-assets,2d-assets,3d-assets}/sctx-audit-report.json\`. This validates the source payloads; it does not convert them to PNG, visually review them, prove the correct model/item association or demonstrate Android rendering.
+
+
+## APK visual binary inventory
+
+Workflow [48526141775](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48526141775) added 1,904 APK-derived binary candidates to the canonical artwork registry and validated every storage path with \`--check-files\`. Counts: 83 PNG, 945 SCTX, 342 SC, 112 SI and 422 GLB. All records stay \`NEEDS_REVIEW\` / Base \`UNKNOWN\` / role \`UNKNOWN\`; mappings remain empty until reviewed evidence ties the binary to an exact item, Base, role and level.
