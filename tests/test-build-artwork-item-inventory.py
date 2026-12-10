@@ -11,7 +11,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build-artwork-item-i
 class BuildArtworkItemInventoryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name) / "19.32.2"
+        self.root = Path(self.temp.name) / "data" / "generated" / "19.32.2"
         index_root = self.root / "global-id-index"
         index_root.mkdir(parents=True)
         table_root = self.root / "tables" / "logic"
@@ -58,6 +58,18 @@ class BuildArtworkItemInventoryTests(unittest.TestCase):
             "chunks": [{"path": "global-id-index/part-0001.json", "id_count": len(self.ids)}],
         }
         (index_root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        latest = {
+            "active_catalog": {
+                "game_data_version": "19.32.2",
+                "source_apk_build_version": "19.32.4",
+                "source_apk_sha256": "a" * 64,
+                "source_apk_name": "clash-of-clans-19.32.4.apk",
+                "source_apk_bytes": 123456,
+            }
+        }
+        (self.root.parent.parent / "latest.json").write_text(
+            json.dumps(latest), encoding="utf-8"
+        )
 
     def tearDown(self):
         self.temp.cleanup()
@@ -89,6 +101,15 @@ class BuildArtworkItemInventoryTests(unittest.TestCase):
         self.assertEqual(by_id["2000001"]["base"], "HOME")
         self.assertEqual(by_id["2000002"]["base"], "BUILDER")
         self.assertEqual(by_id["1000001"]["sourceReferences"][0]["sourceRowIndex"], 3)
+
+    def test_catalog_apk_provenance_is_read_from_active_catalog_pointer(self):
+        result = self.run_cli("--output", str(self.root / "candidates.json"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        inventory = json.loads((self.root / "candidates.json").read_text(encoding="utf-8"))
+        self.assertEqual(inventory["catalog"]["sourceApkBuildVersion"], "19.32.4")
+        self.assertEqual(inventory["catalog"]["sourceApkSha256"], "a" * 64)
+        self.assertEqual(inventory["catalog"]["sourceApkName"], "clash-of-clans-19.32.4.apk")
+        self.assertEqual(inventory["catalog"]["sourceApkBytes"], 123456)
 
     def test_fails_if_index_source_row_global_id_does_not_match(self):
         path = self.root / "tables" / "logic" / "buildings.json"
