@@ -235,3 +235,16 @@ Báo cáo được lưu tại data/generated/19.32.2/3d-assets/gltf-dependency-a
 Công cụ giữ nguyên binary gốc, ghi offset, độ dài và SHA-256 của từng chunk. Xem docs/3D-DEPENDENCY-AUDIT.md.
 
 Ảnh hưởng tới coverage: không nâng coverage tổng thể lên complete. 134 asset references vẫn unresolved; canonical artwork registry vẫn có 0 assets và 0 mappings; Base chưa được xác minh đầy đủ; SC/SCTX và renderer 3D vẫn còn việc cần làm.
+
+
+## 13. Item-level Base evidence review — cập nhật 10/12/2026
+
+Đã thêm scripts/build-artwork-base-evidence-review.py, tests/test-build-artwork-base-evidence-review.py và workflow build-artwork-base-evidence-review.yml. Workflow 48506241597 thành công; test và tạo báo cáo đều đạt.
+
+Báo cáo tại data/generated/19.32.2/artwork-registry/base-evidence-review.json:
+- 1.826/1.826 item identities được kiểm tra lại với đúng raw GlobalID, Name, table và row index.
+- 104 item có trường VillageType dạng số, cần enum definition để giải nghĩa; không chuyển 0/1 thành Base theo phỏng đoán.
+- 91 item chỉ có name/table hints; 1.631 item chưa có bằng chứng Base ở source row.
+- 0 item được tự gán literal Base trong inventory hiện tại.
+
+Báo cáo không thay đổi canonical registry. Toàn bộ 1.826 item vẫn giữ Base=UNKNOWN cho tới khi có enum/schema APK chính xác và được review. Xem docs/ARTWORK-BASE-EVIDENCE-REVIEW.md.
