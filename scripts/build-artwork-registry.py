@@ -41,7 +41,11 @@ def relative_to_catalog(path: Path, catalog_root: Path) -> str:
         raise SystemExit("Candidate inventory must be stored inside the versioned catalog") from error
 
 
-def build_registry(candidate_path: Path, catalog_root: Path) -> dict[str, Any]:
+def build_registry(
+    candidate_path: Path,
+    catalog_root: Path,
+    existing_registry_path: Path | None = None,
+) -> dict[str, Any]:
     candidate_path = candidate_path.resolve()
     catalog_root = catalog_root.resolve()
     if not candidate_path.is_file():
@@ -111,6 +115,35 @@ def build_registry(candidate_path: Path, catalog_root: Path) -> dict[str, Any]:
         items.append(canonical_item)
 
     items.sort(key=lambda item: (len(item["dataId"]), item["dataId"]))
+
+    # Preserve all existing reviewed/candidate assets and mappings. Seeding item
+    # identities must never reset the binary inventory to empty arrays.
+    prior_path = existing_registry_path or (
+        catalog_root / "artwork-registry" / "registry.json"
+    )
+    prior_assets: list[dict[str, Any]] = []
+    prior_mappings: list[dict[str, Any]] = []
+    if prior_path.is_file() and prior_path.resolve() != candidate_path.resolve():
+        prior = read_json(prior_path)
+        if prior.get("schemaVersion") != 1:
+            raise SystemExit("Existing artwork registry schemaVersion is unsupported")
+        prior_catalog = prior.get("catalog") or {}
+        for field, expected in (
+            ("gameDataVersion", game_version),
+            ("sourceApkBuildVersion", build_version),
+            ("sourceApkSha256", apk_sha256),
+        ):
+            if prior_catalog.get(field) != expected:
+                raise SystemExit(
+                    f"Existing artwork registry {field} differs from candidate inventory"
+                )
+        assets_value = prior.get("assets", [])
+        mappings_value = prior.get("mappings", [])
+        if not isinstance(assets_value, list) or not isinstance(mappings_value, list):
+            raise SystemExit("Existing artwork registry assets/mappings must be arrays")
+        prior_assets = assets_value
+        prior_mappings = mappings_value
+
     return {
         "schemaVersion": 1,
         "catalog": {
@@ -123,8 +156,8 @@ def build_registry(candidate_path: Path, catalog_root: Path) -> dict[str, Any]:
             "sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
         },
         "items": items,
-        "assets": [],
-        "mappings": [],
+        "assets": prior_assets,
+        "mappings": prior_mappings,
     }
 
 
@@ -169,6 +202,7 @@ def main() -> int:
         "items": len(registry["items"]),
         "assets": len(registry["assets"]),
         "mappings": len(registry["mappings"]),
+        "preservedExistingAssetsAndMappings": True,
         "baseCounts": {
             base: sum(1 for item in registry["items"] if item["base"] == base)
             for base in ("HOME", "BUILDER", "GLOBAL", "UNKNOWN")
