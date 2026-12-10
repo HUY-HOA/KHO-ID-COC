@@ -1,0 +1,1953 @@
+{
+  "schemaVersion": 1,
+  "catalog": {
+    "gameDataVersion": null,
+    "sourceApkName": null,
+    "sourceApkSha256": null
+  },
+  "storageRoot": "2d-assets/files",
+  "scope": "SCTX container/header/payload structure, manifest size/SHA-256 and exact raw or Zstandard decoded payload length/hash. No PNG output, no inferred item mapping and no claim of runtime renderability.",
+  "summary": {
+    "manifestSctxCount": 26,
+    "integrityVerifiedCount": 26,
+    "structureParsedCount": 26,
+    "parseFailureCount": 0,
+    "integrityFailureCount": 0,
+    "payloadSizeMismatchCount": 0,
+    "payloadLengthAndHashVerifiedCount": 26,
+    "pixelFormatCounts": {
+      "ASTC_RGBA8_6x6": 26
+    },
+    "compressionCounts": {
+      "ZSTD": 26
+    },
+    "uniqueDimensionCount": 5,
+    "status": "SCTX_STRUCTURAL_AUDIT_PASSED"
+  },
+  "models": [
+    {
+      "archivePath": "assets/image/background_icons/bb_stage1_bgr_image.sctx",
+      "storedPath": "image/background_icons/bb_stage1_bgr_image.sctx",
+      "manifestSizeBytes": 142818,
+      "manifestSha256": "048266e4f54329ee5e088c110f9779fe0e2288a96329789a775ea67462cff4c9",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 142818,
+      "actualSha256": "048266e4f54329ee5e088c110f9779fe0e2288a96329789a775ea67462cff4c9",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 142818,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 714,
+          "height": 490,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 156128,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 714,
+              "height": 490,
+              "offset": 0,
+              "hashBytes": "65c0bc917705dc7b",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 156128,
+              "expectedLength": 156128,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "7bdc057791bcc065",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 142718,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 156128,
+          "decodedSha256": "e1a241fbbbbdf5cd04b48aa86c2f8ebe79a26c76e0e31514abac991043f47d45",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "2741dce84db028243b8ba44147d8f9ae0ecf5f7a0b5044404bb87b8327c77844"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/bb_stage2_bgr_image.sctx",
+      "storedPath": "image/background_icons/bb_stage2_bgr_image.sctx",
+      "manifestSizeBytes": 137640,
+      "manifestSha256": "03a08687d9f51ebc35bb8b17df367bc8882525d4e1b572edd74b683ce1aef4ae",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 137640,
+      "actualSha256": "03a08687d9f51ebc35bb8b17df367bc8882525d4e1b572edd74b683ce1aef4ae",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 137640,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 714,
+          "height": 490,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 156128,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 714,
+              "height": 490,
+              "offset": 0,
+              "hashBytes": "122e98975a7d35f9",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 156128,
+              "expectedLength": 156128,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "f9357d5a97982e12",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 137540,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 156128,
+          "decodedSha256": "002203c10707e4db387541579c66cbbe2766bbb78cf9d7423c0044e17f84a5e2",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "696d1807fcab97d874e22bb577ef2ac95fa5e6d28a3c95ee8d94944b992cb9f7"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/book_of_clash_01_bgr_image.sctx",
+      "storedPath": "image/background_icons/book_of_clash_01_bgr_image.sctx",
+      "manifestSizeBytes": 137164,
+      "manifestSha256": "c5b8dd780bfdebabc0b199520d06794daf576e37f1c25972b240ed3e5fd13e9c",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 137164,
+      "actualSha256": "c5b8dd780bfdebabc0b199520d06794daf576e37f1c25972b240ed3e5fd13e9c",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 137164,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 714,
+          "height": 490,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 156128,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 714,
+              "height": 490,
+              "offset": 0,
+              "hashBytes": "3104b5507ca5260d",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 156128,
+              "expectedLength": 156128,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "0d26a57c50b50431",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 137064,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 156128,
+          "decodedSha256": "668720a7d799d4a2d738f99406d165ae4c1941cc164428ae38b8c5ab82906d66",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "abcab50b0070ae59cd2dcdf15292affa50ff6f0181a8bf055ee15f6d2ba60c6c"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/clan_capital_core_bgr_image.sctx",
+      "storedPath": "image/background_icons/clan_capital_core_bgr_image.sctx",
+      "manifestSizeBytes": 131700,
+      "manifestSha256": "f5026f51a1ec38aa6a402063d254513f49aaad99ddfec8e0301ab47b72f24704",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 131700,
+      "actualSha256": "f5026f51a1ec38aa6a402063d254513f49aaad99ddfec8e0301ab47b72f24704",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 131700,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 714,
+          "height": 490,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 156128,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 714,
+              "height": 490,
+              "offset": 0,
+              "hashBytes": "afe48cf8faf76b0a",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 156128,
+              "expectedLength": 156128,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "0a6bf7faf88ce4af",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 131600,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 156128,
+          "decodedSha256": "fd17c0c4bfaba0a3ec930360026d89fcc192bbf74d46d0cd2292b87fb5207f7a",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "6c771ae289bfac3c72072525dc1432cc7e2e403ea0cf2809a623f37cdfc86718"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/clan_capital_layout2_1_bgr_image.sctx",
+      "storedPath": "image/background_icons/clan_capital_layout2_1_bgr_image.sctx",
+      "manifestSizeBytes": 132241,
+      "manifestSha256": "35e13c5bb61f67a525ce6f72680e63cb74a4bda13722a672e584cdbbd5e6e844",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 132241,
+      "actualSha256": "35e13c5bb61f67a525ce6f72680e63cb74a4bda13722a672e584cdbbd5e6e844",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 132241,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 714,
+          "height": 490,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 156128,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 714,
+              "height": 490,
+              "offset": 0,
+              "hashBytes": "e8d25bf29d9a9bce",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 156128,
+              "expectedLength": 156128,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "ce9b9a9df25bd2e8",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 132141,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 156128,
+          "decodedSha256": "33667d953bdb466718043ecc509fd3ad2d464e1ef22ef2fecce27b51d58859e6",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "1dd5bf7681e7260592bbcc123e3268fd4252170f266916f300e517d1213d1c58"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/scenery_basic_jungle.sctx",
+      "storedPath": "image/background_icons/scenery_basic_jungle.sctx",
+      "manifestSizeBytes": 42827,
+      "manifestSha256": "3c437fac6478dbc68c795385b0b64b12d67bafb1dff121c02aa35057222283ab",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 42827,
+      "actualSha256": "3c437fac6478dbc68c795385b0b64b12d67bafb1dff121c02aa35057222283ab",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 42827,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 400,
+          "height": 400,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 71824,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 400,
+              "height": 400,
+              "offset": 0,
+              "hashBytes": "c599674c504aeb0f",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 71824,
+              "expectedLength": 71824,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "0feb4a504c6799c5",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 42727,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 71824,
+          "decodedSha256": "44d892cbe655a540a4bb2c51634afd679c4d8694aa6fb07177ee71e0022feaa4",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "0a0f20c1cae68d4ea145efe217603a58841f9a30c99ebf61ea62720077ee6c28"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/scenery_builderbase_ofthenorth.sctx",
+      "storedPath": "image/background_icons/scenery_builderbase_ofthenorth.sctx",
+      "manifestSizeBytes": 49435,
+      "manifestSha256": "eb9e2e00c014f173fc3c41a0117ddf07473b5a5f64fa7ac3b8b1579585380f90",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 49435,
+      "actualSha256": "eb9e2e00c014f173fc3c41a0117ddf07473b5a5f64fa7ac3b8b1579585380f90",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 49435,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 400,
+          "height": 400,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 71824,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 400,
+              "height": 400,
+              "offset": 0,
+              "hashBytes": "11e747404c3ab768",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 71824,
+              "expectedLength": 71824,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "68b73a4c4047e711",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 49335,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 71824,
+          "decodedSha256": "506a639d7dfed20b0fc57a8817ed997962a12f9fb33d80186889f4be25a3f801",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "1bc6e42edf320eedda0dabadc5a464ed5f92fd83485e11ae082fcedbd4ecbcee"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/scenery_builderbase_stage01.sctx",
+      "storedPath": "image/background_icons/scenery_builderbase_stage01.sctx",
+      "manifestSizeBytes": 50354,
+      "manifestSha256": "0b7e0b878d7454ec437b3a45b3aaede7baea72aef254d83cde21ab81897847e7",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 50354,
+      "actualSha256": "0b7e0b878d7454ec437b3a45b3aaede7baea72aef254d83cde21ab81897847e7",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 50354,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 400,
+          "height": 400,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 71824,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 400,
+              "height": 400,
+              "offset": 0,
+              "hashBytes": "5e4a2176d02d8298",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 71824,
+              "expectedLength": 71824,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "98822dd076214a5e",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 50254,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 71824,
+          "decodedSha256": "681670ccbc24ac07bfae30e6895d592a5687c5051170322ecee742b5291e3009",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "22075c6cec71e4f373162086528df55fe459f5858b968e9c9bcabddd6bba4586"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/scenery_builderbase_stage02.sctx",
+      "storedPath": "image/background_icons/scenery_builderbase_stage02.sctx",
+      "manifestSizeBytes": 37769,
+      "manifestSha256": "a5f57a55e9999c2248cfe9e4be54cfefcf6d6aa2a048109c9cfbb7ba368c5d20",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 37769,
+      "actualSha256": "a5f57a55e9999c2248cfe9e4be54cfefcf6d6aa2a048109c9cfbb7ba368c5d20",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 37769,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 393,
+          "height": 345,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 61248,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 393,
+              "height": 345,
+              "offset": 0,
+              "hashBytes": "6959b9924aa215b5",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 61248,
+              "expectedLength": 61248,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "b515a24a92b95969",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 37669,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 61248,
+          "decodedSha256": "41084f87969eb90beec71ab3dd6fc96f2625292c8910f4dee3bca6a848e3c0f7",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "7b5c05d29cc8bdafb46a9678d03e861bf10c55db471cb95aed9181e0a57723c8"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/scenery_homevillage.sctx",
+      "storedPath": "image/background_icons/scenery_homevillage.sctx",
+      "manifestSizeBytes": 42897,
+      "manifestSha256": "5e5f8d2d60eb40dfdd336d0ceafd0f8fe544dea05eee17faedb4644f0db0077a",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 42897,
+      "actualSha256": "5e5f8d2d60eb40dfdd336d0ceafd0f8fe544dea05eee17faedb4644f0db0077a",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 42897,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 400,
+          "height": 400,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 71824,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 400,
+              "height": 400,
+              "offset": 0,
+              "hashBytes": "77db025bc2d641a4",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 71824,
+              "expectedLength": 71824,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "a441d6c25b02db77",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 42797,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 71824,
+          "decodedSha256": "34e864032043486c1341280dd33f560e8c5c9278a32c36e8dc961efe45c8c309",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "4880ef0f6c883bc9777a677b3cd4beef6612c3a5ec51631dfd55439b567e4176"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/scenery_warbase_original.sctx",
+      "storedPath": "image/background_icons/scenery_warbase_original.sctx",
+      "manifestSizeBytes": 40338,
+      "manifestSha256": "5fb5accc45354bbbfc4bb86783f568435957669b4b9b40876e0dcb7d9fa0abfd",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 40338,
+      "actualSha256": "5fb5accc45354bbbfc4bb86783f568435957669b4b9b40876e0dcb7d9fa0abfd",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 40338,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 400,
+          "height": 400,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 71824,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 400,
+              "height": 400,
+              "offset": 0,
+              "hashBytes": "859d0151d13122a9",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 71824,
+              "expectedLength": 71824,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "a92231d151019d85",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 40238,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 71824,
+          "decodedSha256": "3d4883bf40f396498dba32c291379c35e14fa3c156be194bc25fc6e49c9d44c8",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "b1702929ebf53f1d7425c9e34fd8f50ffad4fdc5b4bb511657945b553b028dd8"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/village_bgr_image.sctx",
+      "storedPath": "image/background_icons/village_bgr_image.sctx",
+      "manifestSizeBytes": 141186,
+      "manifestSha256": "7b1d75425532a85f98c5962a1a62cabd8002511d751d38a3da6ad01b497f2808",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 141186,
+      "actualSha256": "7b1d75425532a85f98c5962a1a62cabd8002511d751d38a3da6ad01b497f2808",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 141186,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 714,
+          "height": 490,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 156128,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 714,
+              "height": 490,
+              "offset": 0,
+              "hashBytes": "2c147971e6607479",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 156128,
+              "expectedLength": 156128,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "797460e67179142c",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 141086,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 156128,
+          "decodedSha256": "b3e57510f369b8cd95d82559c2f1c52a0147050d6aa98bd4d2315bc0e6f53856",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "f1c0f0eab7674cc3dcab637e4f6828ef865f49520c472f258509f7992091680c"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/war_bgr_image.sctx",
+      "storedPath": "image/background_icons/war_bgr_image.sctx",
+      "manifestSizeBytes": 145066,
+      "manifestSha256": "d61ec6e601cc5430bea8dbd57c08e4ef02a44220874ebf96646c0f55494f61cc",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 145066,
+      "actualSha256": "d61ec6e601cc5430bea8dbd57c08e4ef02a44220874ebf96646c0f55494f61cc",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 145066,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 714,
+          "height": 490,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 156128,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 714,
+              "height": 490,
+              "offset": 0,
+              "hashBytes": "1991e85d8ad64d1c",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 156128,
+              "expectedLength": 156128,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "1c4dd68a5de89119",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 144966,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 156128,
+          "decodedSha256": "5d31193caf4a3f73a89790f063053bcff5ada0a2ef9c1b47510b005dbd7e12c0",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "6697aaeca01e73fbd85f8715a52549d3ce9ffdb3211c4bd24d2ae256b8ce6ff1"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/background_icons/war_league_23_bgr_image.sctx",
+      "storedPath": "image/background_icons/war_league_23_bgr_image.sctx",
+      "manifestSizeBytes": 130743,
+      "manifestSha256": "7b8226f5be0a859a3b356198781bfde03dd018b41de0cb515e986c7c16ba577e",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 130743,
+      "actualSha256": "7b8226f5be0a859a3b356198781bfde03dd018b41de0cb515e986c7c16ba577e",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 130743,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 714,
+          "height": 490,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 156128,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 714,
+              "height": 490,
+              "offset": 0,
+              "hashBytes": "f5543bb064c87a0a",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 156128,
+              "expectedLength": 156128,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "0a7ac864b03b54f5",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 130643,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 156128,
+          "decodedSha256": "c90fe770fe357fa35695c7cc99bc3d02ba57d0da25f2fef28bfb28c41b19e3a3",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "df1b123ac96b2a7d30b124f06acbf9c51bee8d073fe463462b8a0872481d6af6"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/aq_original.sctx",
+      "storedPath": "image/skin_icons/aq_original.sctx",
+      "manifestSizeBytes": 7620,
+      "manifestSha256": "58c74888af6de14170af70a4b350a203c3ca8a28e66d06d4be02b459f524094c",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 7620,
+      "actualSha256": "58c74888af6de14170af70a4b350a203c3ca8a28e66d06d4be02b459f524094c",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 7620,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "d29c2c75ef68b9c9",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "c9b968ef752c9cd2",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 7520,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "5c2fe1ec354f325843a23a8e8a2cfc38964493e242c15628364a1e19bd9f9bd7",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "d80e0185e857093b7037c120221c0d98360a5aade589ae4a2dd49811f54fd544"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/bc_original.sctx",
+      "storedPath": "image/skin_icons/bc_original.sctx",
+      "manifestSizeBytes": 11893,
+      "manifestSha256": "1c7f20c3a98953eb08752539e55c003798c49af2621d36824e2b12f5aef4224c",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 11893,
+      "actualSha256": "1c7f20c3a98953eb08752539e55c003798c49af2621d36824e2b12f5aef4224c",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 11893,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "e34853eff7a909fe",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "fe09a9f7ef5348e3",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 11793,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "476c2cc40a291014fd20357c79ea86d2b190c4a8e7b29524b36c168fbc77819a",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "ba4bc4f78be2ab05dd3039a1426db1e7bd9646c1b16178f25b749db8a76e1dbd"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/bk_original.sctx",
+      "storedPath": "image/skin_icons/bk_original.sctx",
+      "manifestSizeBytes": 8520,
+      "manifestSha256": "4be3fe03c70cfa999220db9e36c27308b13b8df054cd3a80d8d2070e2f40438d",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 8520,
+      "actualSha256": "4be3fe03c70cfa999220db9e36c27308b13b8df054cd3a80d8d2070e2f40438d",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 8520,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "376c654f3a86f8f5",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "f5f8863a4f656c37",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 8420,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "f5f3cb68ccecde031d6f9b8b11d9907d3691b4e07badced73d84bb380794042e",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "fa861e6a3576e766c2e11f207bb5a9b7ca506b554fa1a8930c266a1a3c6023d7"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/bm_original.sctx",
+      "storedPath": "image/skin_icons/bm_original.sctx",
+      "manifestSizeBytes": 12476,
+      "manifestSha256": "1de091dbb3ab6d9d84d248a7e966cee897da79674cf6c5226aa3a3869af38253",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 12476,
+      "actualSha256": "1de091dbb3ab6d9d84d248a7e966cee897da79674cf6c5226aa3a3869af38253",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 12476,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "13d6144c61336e81",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "816e33614c14d613",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 12376,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "612fc229e84395a6270c2b24a943599312ecc1b9d9e3d0e1fc5d9621172eb5eb",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "36155be27df879c9336d1e9320e23a4491a672ee616f411fb465963c61cfb5f1"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/builder_original.sctx",
+      "storedPath": "image/skin_icons/builder_original.sctx",
+      "manifestSizeBytes": 9732,
+      "manifestSha256": "a7628264950537b20853f2878355ec8eae307f603f6b8b592eaccb364c2278b6",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 9732,
+      "actualSha256": "a7628264950537b20853f2878355ec8eae307f603f6b8b592eaccb364c2278b6",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 9732,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "327a02a82452d173",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "73d15224a8027a32",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 9632,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "2551a347a3d80e77cb3afe73e4e6f5d94cfe64d85b4a878049686278706d8366",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "c6c0304958f04d1a79f7fa80f6b4cfff61aff357c31b2a41e929a08fe1115a58"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/dd_original.sctx",
+      "storedPath": "image/skin_icons/dd_original.sctx",
+      "manifestSizeBytes": 10649,
+      "manifestSha256": "14bb370b02f94d6bb3fa37210b15777fd97f37fefba177983e487e9c36e5406c",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 10649,
+      "actualSha256": "14bb370b02f94d6bb3fa37210b15777fd97f37fefba177983e487e9c36e5406c",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 10649,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "58bb4991d1d3f035",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "35f0d3d19149bb58",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 10549,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "22a67b611a143b9870e6fba68aac84cb3672d6837823d7ce4dbbdc5c11aa0e0d",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "df6ea42051e2712003c9e63cadd5d26b1193d62a7adc0644e969db5a34ddb461"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/guardian_longshot.sctx",
+      "storedPath": "image/skin_icons/guardian_longshot.sctx",
+      "manifestSizeBytes": 8434,
+      "manifestSha256": "a8718a26a66241e217acc5d067546796303e9d79fcaabe64a4daf1797becff37",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 8434,
+      "actualSha256": "a8718a26a66241e217acc5d067546796303e9d79fcaabe64a4daf1797becff37",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 8434,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "437995f813e9ddcc",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "ccdde913f8957943",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 8334,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "d08788d0e5a57fd1bb2815cec5f610a7f1d48fa78e9a5ee504f60ab2a1912e58",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "d2659211a2081275c8d38a67f4dc0c0f01cfcf173ca937b2ea2214f901c19df2"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/guardian_smasher.sctx",
+      "storedPath": "image/skin_icons/guardian_smasher.sctx",
+      "manifestSizeBytes": 8611,
+      "manifestSha256": "a6ee73cac76a8f99a99e84633520c875c140911de3e06a94e04b0eb9969eb3c2",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 8611,
+      "actualSha256": "a6ee73cac76a8f99a99e84633520c875c140911de3e06a94e04b0eb9969eb3c2",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 8611,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "876f4dfacf19f6f0",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "f0f619cffa4d6f87",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 8511,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "e7d4d02b31ad31a5cc61650730836695556ebe61bd3fb0c147db06b8e17dfeee",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "e657fb3a3ca822f88153f8120c091e8b1a4e2f8d42afd209070c369e924844bd"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/gw_original.sctx",
+      "storedPath": "image/skin_icons/gw_original.sctx",
+      "manifestSizeBytes": 8161,
+      "manifestSha256": "a97bd0585e11d89e606c744c4a87b7725dfa8f60359073cab6bed8788032ce92",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 8161,
+      "actualSha256": "a97bd0585e11d89e606c744c4a87b7725dfa8f60359073cab6bed8788032ce92",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 8161,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "6967c61dfa14395a",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "5a3914fa1dc66769",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 8061,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "8a3a49bc251490560e69646d181cbd46af79ed7634be65c48007d663be46fc93",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "2d26fab8c30f5409515ffd0c2726a805fe7472ce1f7dcaf4c1941709b65bc3ee"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/mp_original.sctx",
+      "storedPath": "image/skin_icons/mp_original.sctx",
+      "manifestSizeBytes": 9379,
+      "manifestSha256": "c2a1d57e21dda6119af7e62575921edd564b11fc7ca2cb2eb1fd6858fcef0e59",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 9379,
+      "actualSha256": "c2a1d57e21dda6119af7e62575921edd564b11fc7ca2cb2eb1fd6858fcef0e59",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 9379,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "1f72512d7a83d595",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "95d5837a2d51721f",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 9279,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "38769f1a213a285f08adfca5319a1e2a0763cd4315541bf9093616a3a18efeaf",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "1a0149314e2c53aa612c6034b600889ffdf4dcf50904e94e357aecdc02fca82e"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/skin_icons/rc_original.sctx",
+      "storedPath": "image/skin_icons/rc_original.sctx",
+      "manifestSizeBytes": 8260,
+      "manifestSha256": "753aaba1dcf2639d1e6d29c8b55c86f76309d8e84ee60ce8ae1840c1e4536eb4",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 8260,
+      "actualSha256": "753aaba1dcf2639d1e6d29c8b55c86f76309d8e84ee60ce8ae1840c1e4536eb4",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 8260,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 166,
+          "height": 166,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 12544,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 166,
+              "height": 166,
+              "offset": 0,
+              "hashBytes": "6b34042726fa6326",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 12544,
+              "expectedLength": 12544,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "2663fa262704346b",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 8160,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 12544,
+          "decodedSha256": "7a6acb9654da2bc0201fca18b5b92dac7bbfa5a649af8900c0c160d78adf1367",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "4225d60e3cb7c6e912e4dd2db74e0fe2a9760c3524a3033807649ccb8624d0fd"
+        }
+      }
+    },
+    {
+      "archivePath": "assets/image/water.sctx",
+      "storedPath": "image/water.sctx",
+      "manifestSizeBytes": 10952,
+      "manifestSha256": "b611d7bc78ad660b74755b199f0b8d5a0972cabd76511c02cc8544d0e25a9296",
+      "integrityStatus": "VERIFIED",
+      "parseStatus": "STRUCTURE_VALID",
+      "actualSizeBytes": 10952,
+      "actualSha256": "b611d7bc78ad660b74755b199f0b8d5a0972cabd76511c02cc8544d0e25a9296",
+      "metadata": {
+        "containerStatus": "STRUCTURE_VALID",
+        "containerFormat": "FLATBUFFERS_SCTX",
+        "fileSizeBytes": 10952,
+        "streamingSection": {
+          "offset": 4,
+          "length": 48,
+          "flatbufferIdentifier": "SCTX",
+          "flatbufferRootOffset": 28,
+          "tableFieldCount": 11
+        },
+        "texture": {
+          "pixelFormatId": 208,
+          "pixelFormatName": "ASTC_RGBA8_6x6",
+          "width": 256,
+          "height": 256,
+          "mipmapLevelCount": 1,
+          "flags": 5,
+          "isCompressed": true,
+          "usesPadding": false,
+          "declaredDataLength": 29584,
+          "declaredSizeStatus": "MATCH",
+          "variants": {
+            "present": false,
+            "streamingIdCount": 0,
+            "streamingTextureCount": 0,
+            "streamingTextures": []
+          }
+        },
+        "mainMetadata": {
+          "offset": 56,
+          "length": 44,
+          "mipmapCount": 1,
+          "mipmaps": [
+            {
+              "level": 0,
+              "width": 256,
+              "height": 256,
+              "offset": 0,
+              "hashBytes": "ef246d09cd2fd427",
+              "hashAlgorithm": "FNV1A64",
+              "storedLength": 29584,
+              "expectedLength": 29584,
+              "sizeStatus": "MATCH",
+              "computedFnv1a64": "27d42fcd096d24ef",
+              "hashStatus": "MATCH",
+              "payloadStatus": "VALID"
+            }
+          ]
+        },
+        "texturePayload": {
+          "offset": 100,
+          "alignmentPaddingBytes": 0,
+          "storedLength": 10852,
+          "compression": "ZSTD",
+          "status": "ZSTD_DECOMPRESSED_SIZE_MATCH",
+          "decodedLength": 29584,
+          "decodedSha256": "e39e0c27c21ddc91a4664bebefdeb1ed2085093f0de78a9a469e6c426e31d880",
+          "declaredDataLengthMatches": true,
+          "mipmapErrors": 0,
+          "error": null,
+          "storedSha256": "206c1dd729eb3370f58d8fcbf496af59667837d90e12dc4b5f2747401dc7aa9c"
+        }
+      }
+    }
+  ]
+}
