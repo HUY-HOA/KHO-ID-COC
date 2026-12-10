@@ -417,3 +417,12 @@ Expected APK build 19.32.4 / fingerprint 19.32.2 snapshot:
 This audit checks provenance and index coverage. It does not prove that every indexed value is a visible game entity, and it does not change the canonical artwork registry. The existing exact-export resolution remains **14,167/14,170 matched with 3 unresolved**. The three unresolved Town Hall base exports remain ambiguous between multiple containers; they must stay unresolved until APK evidence distinguishes the correct container.
 
 The CI workflow now watches both `tables/logic/**` and `tables/csv/**`, because the audit validates both source namespaces. Regression tests and the real-catalog report are run independently from the catalog-consistency and artwork-registry validators.
+## 23. SC container version audit and pinned v5 parser probe
+
+The archive adds two read-only SC inspection utilities:
+- `scripts/audit-sc-container-versions.py` checks every canonical `.sc` binary against its registry size/SHA-256 and records the exact header version/descriptor range.
+- `scripts/audit-sc5-parser-compatibility.py` invokes the pinned upstream `sc5-parser` `--info` command only for exact SC v5 header candidates. Other versions and malformed headers are not passed to the v5 parser.
+
+CI installs the parser from fixed commit `9108080256a0df6cd772d81afdbc26047d79d78d`. This stage does not extract or approve artwork; it determines which source files can be examined by the v5 parser. The current run is pending, so no actual SC v5 count or parser success count is claimed yet.
+
+The SCTX preview pipeline separately decodes mipmap 0 to contact sheets after size/hash/mipmap validation. It does not change source files or canonical artwork approval. Third-party versions, licenses and usage are listed in `THIRD-PARTY-NOTICES.md`.
