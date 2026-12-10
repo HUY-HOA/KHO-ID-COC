@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static contract checks for the community browser and Android copy-in client."""
 from pathlib import Path
+import struct
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,15 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("512x512", manifest)
         self.assertIn("icon-192.png", manifest)
         self.assertIn("icon-512.png", manifest)
+
+    def test_pwa_raster_icon_dimensions(self):
+        signature = b"\\x89PNG\\r\\n\\x1a\\n"
+        for size in (192, 512):
+            path = COMMUNITY / f"icon-{size}.png"
+            payload = path.read_bytes()
+            self.assertTrue(payload.startswith(signature), path)
+            width, height = struct.unpack(">II", payload[16:24])
+            self.assertEqual((width, height), (size, size), path)
 
     def test_install_prompt_is_wired(self):
         html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
