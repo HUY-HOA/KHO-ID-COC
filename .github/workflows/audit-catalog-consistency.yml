@@ -11,6 +11,7 @@ on:
       - "scripts/build-sctx-contact-sheets.py"
       - "scripts/audit-sc-container-versions.py"
       - "scripts/audit-sc5-parser-compatibility.py"
+      - "scripts/build-sc-export-contact-sheets.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
@@ -18,6 +19,7 @@ on:
       - "tests/test-build-sctx-contact-sheets.py"
       - "tests/test-audit-sc-container-versions.py"
       - "tests/test-audit-sc5-parser-compatibility.py"
+      - "tests/test-build-sc-export-contact-sheets.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -36,6 +38,7 @@ on:
       - "scripts/build-sctx-contact-sheets.py"
       - "scripts/audit-sc-container-versions.py"
       - "scripts/audit-sc5-parser-compatibility.py"
+      - "scripts/build-sc-export-contact-sheets.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
@@ -43,6 +46,7 @@ on:
       - "tests/test-build-sctx-contact-sheets.py"
       - "tests/test-audit-sc-container-versions.py"
       - "tests/test-audit-sc5-parser-compatibility.py"
+      - "tests/test-build-sc-export-contact-sheets.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -90,7 +94,8 @@ jobs:
             scripts/build-artwork-contact-sheets.py \
             scripts/build-sctx-contact-sheets.py \
             scripts/audit-sc-container-versions.py \
-            scripts/audit-sc5-parser-compatibility.py
+            scripts/audit-sc5-parser-compatibility.py \
+            scripts/build-sc-export-contact-sheets.py
       - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
@@ -100,6 +105,7 @@ jobs:
           python3 tests/test-build-sctx-contact-sheets.py
           python3 tests/test-audit-sc-container-versions.py
           python3 tests/test-audit-sc5-parser-compatibility.py
+          python3 tests/test-build-sc-export-contact-sheets.py
       - name: Resolve active catalog fingerprint
         run: |
           ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
@@ -165,6 +171,14 @@ jobs:
             --report /tmp/sctx-contact-sheet-report.json \
             --strict
 
+      - name: Extract safe SC v5 exports with verified external textures
+        run: |
+          python3 scripts/build-sc-export-contact-sheets.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output-dir /tmp/sc-export-previews \
+            --report /tmp/sc-export-preview-report.json
+
       - name: Upload consistency and resolution reports
         uses: actions/upload-artifact@v4
         with:
@@ -178,8 +192,10 @@ jobs:
             /tmp/sctx-contact-sheet-report.json
             /tmp/sc-container-version-report.json
             /tmp/sc5-parser-compatibility-report.json
+            /tmp/sc-export-preview-report.json
             /tmp/artwork-contact-sheets/
             /tmp/sctx-contact-sheets/
+            /tmp/sc-export-previews/
           if-no-files-found: error
       - name: Commit exact reference resolutions to the PR branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
