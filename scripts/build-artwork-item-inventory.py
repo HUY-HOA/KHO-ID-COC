@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a conservative artwork-item candidate inventory from direct APK GlobalID rows."""
+"""Build artwork-item candidates from direct CSV GlobalID references and exact raw rows."""
 from __future__ import annotations
 
 import argparse
@@ -28,117 +28,155 @@ def safe_path(root: Path, relative: str) -> Path:
     try:
         candidate.relative_to(root.resolve())
     except ValueError as error:
-        raise SystemExit(f"Unsafe relative path in manifest: {relative}") from error
+        raise SystemExit(f"Unsafe relative path in manifest/reference: {relative}") from error
     return candidate
 
 
-def explicit_base(table: str, raw: dict[str, Any]) -> tuple[str | None, list[dict[str, str]]]:
-    """Return only a Base explicitly named in source values; numeric enum codes stay UNKNOWN."""
+def explicit_base(table: str, raw: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
+    """Only interpret literal Base values; do not decode numeric enums by guessing."""
     evidence: list[dict[str, str]] = []
     candidates: set[str] = set()
-    for field in ("Base", "BaseType", "VillageType", "HomeType"):
+    for field in ("Base", "BaseType", "VillageType", "HomeType", "VillageBase"):
         value = raw.get(field)
         if value in (None, ""):
             continue
-        text_value = str(value).strip().upper()
-        mapped: str | None = None
-        if text_value in {"HOME", "BUILDER", "GLOBAL"}:
-            mapped = text_value
-        elif field == "HomeType" and table == "logic/village_backgrounds" and text_value == "BB":
-            mapped = "BUILDER"
-        evidence.append({"field": field, "sourceValue": str(value)})
-        if mapped:
-            candidates.add(mapped)
+        source_value = str(value).strip()
+        normalized = source_value.upper()
+        if normalized in {"HOME", "BUILDER", "GLOBAL"}:
+            candidates.add(normalized)
+            evidence.append({"field": field, "sourceValue": source_value})
+        elif field == "HomeType" and table == "logic/village_backgrounds" and normalized == "BB":
+            candidates.add("BUILDER")
+            evidence.append({"field": field, "sourceValue": source_value})
     if len(candidates) == 1:
         return next(iter(candidates)), evidence
-    return None, evidence
+    return "UNKNOWN", evidence
 
 
 def build_inventory(root: Path) -> dict[str, Any]:
-    links_root = safe_path(root, "logic-asset-links")
-    manifest_path = links_root / "manifest.json"
+    index_root = safe_path(root, "global-id-index")
+    manifest_path = index_root / "manifest.json"
     manifest = read_json(manifest_path)
     manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
 
+    source_tables: dict[str, dict[int, dict[str, Any]]] = {}
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    direct_rows = 0
-    continuation_rows_skipped = 0
-    rows_without_direct_id = 0
-    source_row_count = 0
     table_counts: Counter[str] = Counter()
+    csv_logic_reference_count = 0
+    non_logic_csv_reference_count = 0
+    scindex_reference_count = 0
+    index_id_count = 0
 
-    for table_entry in manifest.get("tables", []):
-        table = str(table_entry.get("table") or "")
-        if not table:
-            raise SystemExit("Logic asset link manifest contains a table without a name")
-        for chunk in table_entry.get("chunks", []):
-            payload = read_json(safe_path(links_root, str(chunk.get("path") or "")))
-            records = payload.get("records")
-            if not isinstance(records, list):
-                raise SystemExit(f"Expected records array in {chunk.get('path')}")
-            if len(records) != int(chunk.get("record_count", -1)):
-                raise SystemExit(f"Record count mismatch in {chunk.get('path')}")
-            for record in records:
-                source_row_count += 1
-                identity = record.get("identity_context") or {}
-                identity_status = identity.get("status")
-                raw = record.get("raw_entity_fields") or {}
+    chunks = manifest.get("chunks")
+    if not isinstance(chunks, list) or not chunks:
+        raise SystemExit("global-id-index/manifest.json has no chunks")
 
-                if identity_status == "continuation_row_candidate":
-                    continuation_rows_skipped += 1
+    for chunk in chunks:
+        relative = str(chunk.get("path") or "")
+        payload = read_json(safe_path(root, relative))
+        ids = payload.get("ids")
+        if not isinstance(ids, list):
+            raise SystemExit(f"Expected ids array in {relative}")
+        if len(ids) != int(chunk.get("id_count", -1)):
+            raise SystemExit(f"GlobalID count mismatch in {relative}")
+        index_id_count += len(ids)
+
+        for entry in ids:
+            if not isinstance(entry, dict):
+                raise SystemExit(f"Invalid GlobalID entry in {relative}")
+            global_id = str(entry.get("global_id") or "").strip()
+            if not global_id:
+                raise SystemExit(f"Blank GlobalID in {relative}")
+            references = entry.get("references")
+            if not isinstance(references, list):
+                raise SystemExit(f"GlobalID {global_id} has invalid references")
+
+            for reference in references:
+                if not isinstance(reference, dict):
+                    raise SystemExit(f"Invalid source reference for GlobalID {global_id}")
+                source_type = reference.get("source_type")
+                table = str(reference.get("table") or "")
+                if source_type == "scindex":
+                    scindex_reference_count += 1
                     continue
-                if identity_status != "direct_global_id":
-                    rows_without_direct_id += 1
+                if source_type != "csv":
+                    continue
+                if not table.startswith("logic/"):
+                    non_logic_csv_reference_count += 1
                     continue
 
-                global_id = str(raw.get("GlobalID") or "").strip()
-                if not global_id:
+                source_file = str(reference.get("source_file") or "")
+                row_index = reference.get("row_index")
+                if not source_file or not isinstance(row_index, int):
+                    raise SystemExit(f"Missing source file/row for GlobalID {global_id}")
+                if source_file != table + ".csv":
                     raise SystemExit(
-                        f"Row marked direct_global_id has blank source GlobalID: {table} row {record.get('source_row_index')}"
-                    )
-                anchor = identity.get("anchor") or {}
-                if str(anchor.get("global_id") or "").strip() != global_id:
-                    raise SystemExit(
-                        f"Direct source GlobalID disagrees with identity anchor: {table} row {record.get('source_row_index')}"
+                        f"GlobalID {global_id}: table/source_file mismatch "
+                        f"({table} vs {source_file})"
                     )
 
+                if table not in source_tables:
+                    table_path = safe_path(root, f"tables/{table}.json")
+                    table_payload = read_json(table_path)
+                    rows = table_payload.get("rows")
+                    if not isinstance(rows, list):
+                        raise SystemExit(f"Expected rows array in {table_path}")
+                    row_map: dict[int, dict[str, Any]] = {}
+                    for row in rows:
+                        if not isinstance(row, dict) or not isinstance(row.get("_row_index"), int):
+                            raise SystemExit(f"Invalid source row in {table_path}")
+                        row_map[row["_row_index"]] = row
+                    source_tables[table] = row_map
+
+                raw = source_tables[table].get(row_index)
+                if raw is None:
+                    raise SystemExit(f"GlobalID {global_id}: source row missing ({table} row {row_index})")
+                if str(raw.get("GlobalID") or "").strip() != global_id:
+                    raise SystemExit(
+                        f"GlobalID {global_id}: source row GlobalID mismatch at {table} row {row_index}"
+                    )
                 name = str(raw.get("Name") or "").strip()
+                indexed_name = str(reference.get("name") or "").strip()
                 if not name:
+                    raise SystemExit(f"GlobalID {global_id}: source row Name is blank at {table} row {row_index}")
+                if indexed_name and indexed_name != name:
                     raise SystemExit(
-                        f"Row marked direct_global_id has blank source Name: {table} row {record.get('source_row_index')}"
+                        f"GlobalID {global_id}: source row Name mismatch at {table} row {row_index}"
                     )
 
-                base, base_evidence = explicit_base(table, raw)
                 tid = str(raw.get("TID") or "").strip()
                 info_tid = str(raw.get("InfoTID") or "").strip()
-                reference = {
+                base, base_evidence = explicit_base(table, raw)
+                source_ref = {
+                    "sourceType": "csv",
+                    "sourceFile": source_file,
                     "table": table,
-                    "sourceFile": str(table) + ".csv",
-                    "sourceRowIndex": int(record.get("source_row_index", 0)),
+                    "sourceRowIndex": row_index,
                     "globalIdField": "GlobalID",
                     "globalIdValue": global_id,
                     "nameField": "Name",
                     "nameValue": name,
                     "tid": tid or None,
                     "infoTid": info_tid or None,
-                    "identityStatus": "direct_global_id",
+                    "identityStatus": "direct_source_global_id",
                     "baseEvidence": base_evidence,
                 }
                 grouped[global_id].append({
-                    "reference": reference,
                     "name": name,
                     "table": table,
-                    "base": base,
                     "tid": tid,
                     "infoTid": info_tid,
+                    "base": base,
+                    "reference": source_ref,
                 })
-                direct_rows += 1
+                csv_logic_reference_count += 1
                 table_counts[table] += 1
 
     items: list[dict[str, Any]] = []
     name_conflicts = 0
     base_conflicts = 0
     known_base_count = 0
+
     for global_id in sorted(grouped, key=lambda value: (len(value), value)):
         source_rows = sorted(
             grouped[global_id],
@@ -146,58 +184,62 @@ def build_inventory(root: Path) -> dict[str, Any]:
         )
         names = sorted({item["name"] for item in source_rows})
         tables = sorted({item["table"] for item in source_rows})
-        bases = sorted({item["base"] for item in source_rows if item["base"]})
-        distinct_base_evidence = {
-            (entry["field"], entry["sourceValue"])
-            for item in source_rows
-            for entry in item["reference"]["baseEvidence"]
-        }
+        bases = sorted({item["base"] for item in source_rows if item["base"] != "UNKNOWN"})
         if len(names) > 1:
             name_conflicts += 1
         if len(bases) > 1:
             base_conflicts += 1
-
         base = bases[0] if len(bases) == 1 else "UNKNOWN"
         if base != "UNKNOWN":
             known_base_count += 1
-        category = tables[0].removeprefix("logic/") if len(tables) == 1 else "multi_source"
+
         tids = sorted({item["tid"] for item in source_rows if item["tid"]})
         info_tids = sorted({item["infoTid"] for item in source_rows if item["infoTid"]})
-        review_status = "IN_REVIEW" if len(names) > 1 or len(bases) > 1 else "NOT_REVIEWED"
         items.append({
             "dataId": global_id,
             "name": names[0],
             "sourceNames": names,
             "base": base,
-            "category": category,
+            "category": tables[0].removeprefix("logic/") if len(tables) == 1 else "multi_source",
             "sourceTables": tables,
             "catalogFingerprint": root.name,
             "coverageStatus": "UNKNOWN",
-            "reviewStatus": review_status,
+            "reviewStatus": "IN_REVIEW" if len(names) > 1 or len(bases) > 1 else "NOT_REVIEWED",
             "tids": tids,
             "infoTids": info_tids,
-            "baseEvidenceValues": [
-                {"field": field, "sourceValue": value}
-                for field, value in sorted(distinct_base_evidence)
-            ],
             "sourceReferences": [item["reference"] for item in source_rows],
         })
 
+    unique_id_count = int(manifest.get("unique_global_id_count", index_id_count))
+    if index_id_count != unique_id_count:
+        raise SystemExit(
+            f"GlobalID index manifest mismatch: declared {unique_id_count}, read {index_id_count}"
+        )
+
+    source_apk_build_version = None
+    source_apk_sha256 = None
+    latest_path = root.parent.parent / "latest.json"
+    if latest_path.is_file():
+        latest = read_json(latest_path)
+        if latest.get("game_data_version") == root.name:
+            source_apk_build_version = latest.get("apk_build_version") or latest.get("source_apk_build_version")
+            source_apk_sha256 = latest.get("apk_sha256") or latest.get("source_apk_sha256")
+
     return {
         "schemaVersion": 1,
-        "inventoryType": "direct-apk-global-id-artwork-item-candidates",
+        "inventoryType": "direct-apk-csv-global-id-artwork-item-candidates",
         "catalog": {
             "gameDataVersion": root.name,
-            "sourceApkBuildVersion": manifest.get("source_apk_build_version"),
-            "sourceApkSha256": manifest.get("source_apk_sha256"),
+            "sourceApkBuildVersion": source_apk_build_version,
+            "sourceApkSha256": source_apk_sha256,
         },
         "source": {
-            "manifest": "logic-asset-links/manifest.json",
+            "manifest": "global-id-index/manifest.json",
             "manifestSha256": manifest_sha,
             "selectionRule": (
-                "Only rows whose identity_context.status is direct_global_id and whose "
-                "raw_entity_fields.GlobalID equals identity_context.anchor.global_id are included. "
-                "Continuation rows with inherited group IDs are excluded."
+                "Only GlobalID references with source_type=csv and table under logic/ are included. "
+                "Every candidate is verified against the exact source row's raw GlobalID and Name. "
+                "SCINDEX references are not treated as entity/item rows."
             ),
             "baseRule": (
                 "Only literal HOME/BUILDER/GLOBAL source values are interpreted. Numeric VillageType "
@@ -205,16 +247,16 @@ def build_inventory(root: Path) -> dict[str, Any]:
             ),
         },
         "counts": {
-            "logicRowsScanned": source_row_count,
-            "directGlobalIdRows": direct_rows,
-            "continuationRowsExcluded": continuation_rows_skipped,
-            "otherRowsWithoutDirectGlobalId": rows_without_direct_id,
-            "uniqueDirectGlobalIds": len(items),
+            "globalIdIndexIds": index_id_count,
+            "directCsvLogicGlobalIdReferences": csv_logic_reference_count,
+            "otherCsvGlobalIdReferencesExcluded": non_logic_csv_reference_count,
+            "scindexGlobalIdReferencesExcluded": scindex_reference_count,
+            "uniqueDirectCsvLogicGlobalIds": len(items),
             "itemsWithKnownBaseFromLiteralSourceValue": known_base_count,
             "itemsWithUnknownBase": len(items) - known_base_count,
             "itemsWithNameConflict": name_conflicts,
             "itemsWithBaseConflict": base_conflicts,
-            "sourceTablesWithDirectIds": len(table_counts),
+            "sourceTablesWithDirectGlobalIds": len(table_counts),
         },
         "tableCounts": dict(sorted(table_counts.items())),
         "items": items,
@@ -223,10 +265,13 @@ def build_inventory(root: Path) -> dict[str, Any]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build a candidate inventory from direct source GlobalID rows; continuation rows are never promoted."
+        description="Build artwork-item candidates only from direct APK CSV GlobalID source rows."
     )
     parser.add_argument("--version-root", help="Catalog directory; defaults to data/latest.json.")
-    parser.add_argument("--output", help="Output JSON path; defaults to artwork-registry/item-inventory.candidates.json under the catalog.")
+    parser.add_argument(
+        "--output",
+        help="Output JSON path; defaults to artwork-registry/item-inventory.candidates.json under the catalog.",
+    )
     parser.add_argument("--summary-only", action="store_true", help="Print counts only and do not write inventory.")
     return parser.parse_args()
 
@@ -237,9 +282,9 @@ def main() -> int:
         root = Path(args.version_root).resolve()
     else:
         latest = read_json(Path("data/latest.json"))
-        version = latest.get("active_catalog", {}).get("game_data_version")
+        version = latest.get("game_data_version")
         if not version:
-            raise SystemExit("data/latest.json has no active_catalog.game_data_version")
+            raise SystemExit("data/latest.json has no game_data_version")
         root = (Path("data/generated") / str(version)).resolve()
     if not root.is_dir():
         raise SystemExit(f"Catalog directory does not exist: {root}")
@@ -253,9 +298,16 @@ def main() -> int:
         }, ensure_ascii=False, indent=2))
         return 0
 
-    destination = Path(args.output).resolve() if args.output else root / "artwork-registry" / "item-inventory.candidates.json"
+    destination = (
+        Path(args.output).resolve()
+        if args.output
+        else root / "artwork-registry" / "item-inventory.candidates.json"
+    )
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    destination.write_text(
+        json.dumps(inventory, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(json.dumps({
         "output": str(destination),
         "gameDataVersion": inventory["catalog"]["gameDataVersion"],
