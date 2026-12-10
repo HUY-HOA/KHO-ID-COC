@@ -6,8 +6,10 @@ on:
     paths:
       - "scripts/audit-catalog-consistency.py"
       - "scripts/audit-unresolved-export-candidates.py"
+      - "scripts/apply-unique-export-name-resolutions.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
+      - "tests/test-apply-unique-export-name-resolutions.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -21,8 +23,10 @@ on:
     paths:
       - "scripts/audit-catalog-consistency.py"
       - "scripts/audit-unresolved-export-candidates.py"
+      - "scripts/apply-unique-export-name-resolutions.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
+      - "tests/test-apply-unique-export-name-resolutions.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -35,7 +39,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   catalog-consistency:
@@ -43,40 +47,60 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          persist-credentials: true
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile audit utilities
-        run: python3 -m py_compile scripts/audit-catalog-consistency.py scripts/audit-unresolved-export-candidates.py
-      - name: Run audit regression tests
+      - name: Compile audit and resolution utilities
+        run: |
+          python3 -m py_compile \
+            scripts/audit-catalog-consistency.py \
+            scripts/audit-unresolved-export-candidates.py \
+            scripts/apply-unique-export-name-resolutions.py
+      - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
           python3 tests/test-audit-unresolved-export-candidates.py
-      - name: Audit active catalog manifests and canonical registry
-        run: python3 scripts/audit-catalog-consistency.py --output /tmp/catalog-consistency-report.json
+          python3 tests/test-apply-unique-export-name-resolutions.py
       - name: Resolve active catalog fingerprint
         run: |
           ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
           echo "ACTIVE_VERSION=$ACTIVE_VERSION" >> "$GITHUB_ENV"
+      - name: Apply exact unique export-name resolutions
+        id: apply_unique
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          python3 scripts/apply-unique-export-name-resolutions.py \
+            --version-root "data/generated/$ACTIVE_VERSION" \
+            --report /tmp/unique-export-resolution-report.json
+      - name: Record no-write resolution report
+        if: steps.apply_unique.outcome == 'skipped'
+        run: |
+          printf '%s\n' '{"resolvedCount":0,"reason":"Automatic data resolution is restricted to same-repository pull requests."}' \
+            > /tmp/unique-export-resolution-report.json
+      - name: Audit active catalog manifests after exact resolutions
+        run: python3 scripts/audit-catalog-consistency.py --output /tmp/catalog-consistency-report.json
       - name: Validate all canonical artwork candidate files and source rows
         run: |
           python3 scripts/validate-artwork-registry.py \
-            --registry "data/generated/${ACTIVE_VERSION}/artwork-registry/registry.json" \
-            --catalog-root "data/generated/${ACTIVE_VERSION}" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
             --check-files
-      - name: Audit unresolved asset references without guessing mappings
+      - name: Audit remaining unresolved asset references
         run: |
           python3 scripts/audit-unresolved-asset-refs.py \
-            --version-root "data/generated/${ACTIVE_VERSION}" \
+            --version-root "data/generated/$ACTIVE_VERSION" \
             --summary-only \
             > /tmp/unresolved-reference-report.json
-      - name: Audit unresolved export-name candidates without changing mappings
+      - name: Audit remaining export-name candidates without guessing
         run: |
           python3 scripts/audit-unresolved-export-candidates.py \
-            --version-root "data/generated/${ACTIVE_VERSION}" \
+            --version-root "data/generated/$ACTIVE_VERSION" \
             --output /tmp/unresolved-export-candidates.json
-      - name: Upload consistency reports
+      - name: Upload consistency and resolution reports
         uses: actions/upload-artifact@v4
         with:
           name: active-catalog-consistency-audit
@@ -84,4 +108,17 @@ jobs:
             /tmp/catalog-consistency-report.json
             /tmp/unresolved-reference-report.json
             /tmp/unresolved-export-candidates.json
+            /tmp/unique-export-resolution-report.json
           if-no-files-found: error
+      - name: Commit exact reference resolutions to the PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git add "data/generated/$ACTIVE_VERSION/asset-map"
+          if git diff --cached --quiet; then
+            echo "No new exact export resolutions to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: resolve exact unique export-name references"
+          git push origin "HEAD:$GITHUB_HEAD_REF"
