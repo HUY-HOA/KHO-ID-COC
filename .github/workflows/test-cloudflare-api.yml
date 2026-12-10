@@ -1,0 +1,41 @@
+name: Test COC-ID-LIO Cloudflare Worker source
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+    paths:
+      - "cloudflare/coc-id-lio-api/**"
+      - "tests/cloudflare-worker.test.mjs"
+      - ".github/workflows/test-cloudflare-api.yml"
+  pull_request:
+    paths:
+      - "cloudflare/coc-id-lio-api/**"
+      - "tests/cloudflare-worker.test.mjs"
+      - ".github/workflows/test-cloudflare-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  worker-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Wrangler JSONC
+        run: node -e "JSON.parse(require('node:fs').readFileSync('cloudflare/coc-id-lio-api/wrangler.jsonc', 'utf8'))"
+
+      - name: Run Worker contract tests
+        run: node --test tests/cloudflare-worker.test.mjs
+
+      - name: Check whitespace errors
+        run: git diff --check
