@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   candidate-inventory:
@@ -43,11 +43,11 @@ jobs:
         run: |
           python3 scripts/build-artwork-item-inventory.py \
             --version-root data/generated/19.32.2 \
-            --output /tmp/item-inventory.candidates.json
+            --output data/generated/19.32.2/artwork-registry/item-inventory.candidates.json
           python3 - <<'PY'
           import json
           from pathlib import Path
-          inventory = json.loads(Path("/tmp/item-inventory.candidates.json").read_text(encoding="utf-8"))
+          inventory = json.loads(Path("data/generated/19.32.2/artwork-registry/item-inventory.candidates.json").read_text(encoding="utf-8"))
           counts = inventory["counts"]
           assert counts["globalIdIndexIds"] == 14014, counts
           assert counts["uniqueDirectCsvLogicGlobalIds"] == 1826, counts
@@ -65,5 +65,17 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: apk-artwork-item-inventory-candidates
-          path: /tmp/item-inventory.candidates.json
+          path: data/generated/19.32.2/artwork-registry/item-inventory.candidates.json
           if-no-files-found: error
+
+      - name: Commit versioned candidate inventory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated/19.32.2/artwork-registry/item-inventory.candidates.json
+          if git diff --cached --quiet; then
+            echo "Candidate inventory is unchanged."
+          else
+            git commit -m "data: refresh APK artwork item candidate inventory"
+            git push
+          fi
