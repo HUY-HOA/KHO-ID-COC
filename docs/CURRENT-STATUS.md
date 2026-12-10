@@ -401,3 +401,19 @@ Kết quả CI trên catalog thật:
 - Workflow commit dữ liệu đã xác minh vào nhánh PR; branch HEAD: `83d02b3bcd5113b9fd9d43827c9c4b6bca78d690`.
 
 Internal consistency vẫn **PASS**, nhưng catalog coverage vẫn `partial`: artwork registry chưa có item-to-asset mappings, 1.722 item Base UNKNOWN và 1.904 binary artwork candidates NEEDS_REVIEW. Exact container/export crosswalk không đồng nghĩa với artwork approval hoặc Android render readiness. PR [#2](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/2) vẫn là Draft và chưa merge vào `main`.
+
+## 22. Full GlobalID namespace and raw-source coverage audit
+
+Added `scripts/audit-global-id-reference-coverage.py`, its regression tests, the `audit-global-id-reference-coverage.yml` workflow and `docs/GLOBAL-ID-REFERENCE-AUDIT.md`. This audit covers the complete `global-id-index/` and does not expand the artwork identity set or modify asset mappings.
+
+Expected APK build 19.32.4 / fingerprint 19.32.2 snapshot:
+- **14,014** distinct indexed GlobalID values and **17,080** source references.
+- **3,690/3,690** CSV references are validated against the exact raw source table, row index, GlobalID and Name when populated.
+- **1,826** direct `logic/` CSV references remain classified as entity candidates for subsequent category/Base/artwork review.
+- **1,864** non-logic CSV references remain a separate source-specific identifier namespace; they are not automatically treated as artwork items.
+- **13,390** SCINDEX references remain a separate resource/index namespace and are not promoted into entity identities.
+- Mixed-source identifiers retain every source reference and classification; the same numeric string appearing in two tables/namespaces is not silently collapsed into an assumed game item.
+
+This audit checks provenance and index coverage. It does not prove that every indexed value is a visible game entity, and it does not change the canonical artwork registry. The existing exact-export resolution remains **14,167/14,170 matched with 3 unresolved**. The three unresolved Town Hall base exports remain ambiguous between multiple containers; they must stay unresolved until APK evidence distinguishes the correct container.
+
+The CI workflow now watches both `tables/logic/**` and `tables/csv/**`, because the audit validates both source namespaces. Regression tests and the real-catalog report are run independently from the catalog-consistency and artwork-registry validators.
