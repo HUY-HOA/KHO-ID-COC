@@ -78,8 +78,23 @@ class DecodeOdinMetadataTests(unittest.TestCase):
                             }],
                         }],
                     }],
-                    "materials": [{"shader": "test"}],
-                    "animation": {"channels": []},
+                    "materials": [{
+                        "name": "TestShader",
+                        "shader": "character",
+                        "blendMode": 4,
+                        "constants": [{"name": "diffuse"}],
+                        "variables": [{"name": "color"}],
+                    }],
+                    "animation": {
+                        "firstFrame": 0,
+                        "lastFrame": 2,
+                        "frameRate": 30,
+                        "keyframeCount": 3,
+                        "packed": {
+                            "stride": 16,
+                            "nodes": [{"dataSize": 8, "flags": 3, "frameCount": 3, "nodeIndex": 0}],
+                        },
+                    },
                 },
             },
         }
