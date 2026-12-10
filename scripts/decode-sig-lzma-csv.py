@@ -282,7 +282,9 @@ def main() -> int:
     report, outputs = decode_catalog_resources(root)
     output_dir.mkdir(parents=True, exist_ok=True)
     for name, decoded in outputs.items():
-        (output_dir / name).write_bytes(decoded)
+        destination = output_dir / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(decoded)
     (output_dir / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
