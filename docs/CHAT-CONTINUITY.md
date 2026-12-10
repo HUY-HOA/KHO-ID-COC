@@ -313,3 +313,21 @@ CI `48399239151` passed parser, lookup, link-builder and real-catalog smoke chec
 - 596 payloads are ZSTD, 185 raw/unknown; pixel formats: 768 ASTC_RGBA8_6x6, 12 ASTC_RGBA8_4x4, 1 ASTC_RGBA8_8x8; 677 unique dimensions.
 - Report: data/generated/19.32.2/attachment-assets/sctx-audit-report.json. No PNG conversion, visual review or runtime-render claim.
 - A later workflow expands this audit to direct 2D and 3D manifest namespaces separately.
+
+## 21. Cập nhật audit Odin GLB và SCTX — 10/12/2026
+
+Snapshot mới nhất đã được đối chiếu với report JSON đã commit và GitHub Actions:
+- Structural audit GLB 422/422 size/SHA-256 và chunk boundaries: run 48505350538.
+- Odin FLA2 metadata decode 422/422; 1.129 mesh/primitive, 69.220 nodes, 115 skins, 136 meshDataInfo, 272 vertex descriptors, 789 vertex attributes, 139 Odin materials và metadata animation ở 290 models: run 48509797912.
+- SCTX FlatBuffers audit: 781 attachment + 26 direct 2D + 138 direct 3D = **945/945** file passed integrity, structure, decompressed payload length/hash and mipmap FNV-1a hash validation. Run 48524610681; reports đã commit trong từng namespace.
+
+Các phần này xác minh cấu trúc và bytes nguồn. Chúng không tạo mapping artwork đã VERIFIED, không chứng minh texture đúng với từng model, không phải visual approval hoặc Android renderer test.
+
+**Các mục vẫn còn chặn nghiệm thu kho hoàn chỉnh:**
+1. 1.826 canonical artwork items vẫn Base=UNKNOWN; cần enum/schema definition chính xác trước khi phân loại HOME/BUILDER/GLOBAL.
+2. Canonical artwork registry vẫn 0 assets và 0 mappings; chưa có artwork mapping được review/VERIFIED.
+3. 134 asset refs unresolved; 462 SWF binaries, 8.803 movie-clip bundle, 1.739 sound path và 781 opaque SWF-texture keys còn gap ở snapshot APK.
+4. 2D/3D binary integrity đã được audit nhiều nhóm, nhưng chưa có PNG/contact-sheet visual review đầy đủ, texture-to-model dependency mapping đầy đủ hoặc render test trên Android.
+5. REST API/Cloudflare R2 delivery và tích hợp COC-LIO chưa triển khai.
+
+Các ghi chú cũ ở Section 9/17/20 là lịch sử của lần snapshot trước, không phải trạng thái hiện hành sau các workflow trên. Không dùng chúng để kết luận decoder hoặc direct SCTX audits chưa chạy.
