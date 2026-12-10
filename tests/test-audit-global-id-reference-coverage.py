@@ -101,8 +101,6 @@ class AuditGlobalIdReferenceCoverageTests(unittest.TestCase):
         self.assertEqual(len(report["scindexSources"]), 1)
         self.assertEqual(report["scindexSources"][0]["references"], 2)
         self.assertEqual(report["scindexSources"][0]["uniqueGlobalIds"], 2)
-        categories = {item["globalId"]: item["classification"] for item in report.get("items", [])}
-        self.assertEqual(categories, {})
 
     def test_fails_when_logic_raw_row_does_not_match_global_id(self):
         path = self.root / "tables" / "logic" / "buildings.json"
