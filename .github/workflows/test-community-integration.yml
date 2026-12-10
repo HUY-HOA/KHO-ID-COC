@@ -16,7 +16,9 @@ on:
       - "docs/community/**"
       - "docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md"
       - "integrations/android/**"
+      - "cloudflare/workers/coc-id-lio-api/**"
       - "tests/test-community-integration.py"
+      - "tests/test-app-api-worker.mjs"
       - ".github/workflows/test-community-integration.yml"
 
 permissions:
