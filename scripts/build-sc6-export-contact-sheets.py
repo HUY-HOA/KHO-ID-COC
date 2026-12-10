@@ -1,0 +1,528 @@
+#!/usr/bin/env python3
+"""Read SC2 v6 containers and generate approximate, dependency-aware export previews.
+
+Uses the pinned external SC-Studio Document reader and Renderer in read-only mode.
+The original SC/SCTX files and canonical registry are never modified.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import sys
+from collections import Counter
+from pathlib import Path, PurePosixPath
+from typing import Any, Callable
+
+from PIL import Image, ImageDraw, ImageFont
+
+SC_MIME = "application/vnd.supercell.sc"
+SCTX_MIME = "application/vnd.supercell.sctx"
+SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9_. -]+$")
+
+
+class Sc6PreviewError(RuntimeError):
+    pass
+
+
+def require(ok: bool, message: str) -> None:
+    if not ok:
+        raise Sc6PreviewError(message)
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise Sc6PreviewError(f"Cannot read valid JSON {path}: {exc}") from exc
+    require(isinstance(value, dict), f"Expected JSON object: {path}")
+    return value
+
+
+def safe_relative(value: Any, label: str) -> PurePosixPath:
+    raw = str(value or "").replace("\\", "/")
+    relative = PurePosixPath(raw)
+    require(bool(raw) and not relative.is_absolute() and ".." not in relative.parts,
+            f"{label}: unsafe relative path {raw!r}")
+    return relative
+
+
+def safe_file(root: Path, value: Any, label: str) -> Path:
+    relative = safe_relative(value, label)
+    path = (root / Path(*relative.parts)).resolve()
+    try:
+        path.relative_to(root.resolve())
+    except ValueError as exc:
+        raise Sc6PreviewError(f"{label}: path escapes catalog root: {value}") from exc
+    require(path.is_file(), f"{label}: file does not exist: {value}")
+    return path
+
+
+def load_header_auditor():
+    source = Path(__file__).resolve().with_name("audit-sc-container-versions.py")
+    spec = importlib.util.spec_from_file_location("audit_sc_headers_for_sc6", source)
+    require(spec is not None and spec.loader is not None,
+            "Cannot load scripts/audit-sc-container-versions.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_sctx_preview_helper():
+    source = Path(__file__).resolve().with_name("build-sctx-contact-sheets.py")
+    spec = importlib.util.spec_from_file_location("sctx_preview_for_sc6", source)
+    require(spec is not None and spec.loader is not None,
+            "Cannot load scripts/build-sctx-contact-sheets.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_sc_studio_runtime():
+    # Qt must select its offscreen backend before any PyQt module is imported.
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PyQt6.QtWidgets import QApplication
+    from sc_studio.document import Document
+    import sc_studio.rendering as rendering
+
+    app = QApplication.instance() or QApplication(["sc6-archive-preview"])
+    app.setQuitOnLastWindowClosed(False)
+    original_decode_texture = rendering.decode_texture
+
+    sctx_helper = load_sctx_preview_helper()
+    sctx_audit = sctx_helper.load_sctx_audit_module()
+    astc_decoder = sctx_helper.load_astc_decoder()
+
+    def decode_texture_with_sctx(doc, texture_data):
+        external = str(texture_data.get("external_texture") or "")
+        if external.lower().endswith(".sctx"):
+            relative = safe_relative(external, "SC SCTX sidecar")
+            sidecar = (doc.path.parent / Path(*relative.parts)).resolve()
+            try:
+                sidecar.relative_to(doc.path.parent.resolve())
+            except ValueError as exc:
+                raise Sc6PreviewError(
+                    f"SC SCTX sidecar escapes container directory: {external}"
+                ) from exc
+            require(sidecar.is_file(), f"SC SCTX sidecar missing: {external}")
+            image, _evidence = sctx_helper.decode_sctx_mip0(
+                sidecar.read_bytes(),
+                parser=sctx_audit.parse_sctx,
+                astc_decoder=astc_decoder,
+                zstd_decompressor=sctx_audit.decompress_zstd,
+            )
+            return rendering.qt_image(image)
+        return original_decode_texture(doc, texture_data)
+
+    # Renderer.atlas calls this module-level function. Only external SCTX is
+    # overridden; embedded/KTX textures continue through SC-Studio's decoder.
+    rendering.decode_texture = decode_texture_with_sctx
+    return Document, rendering.Renderer, rendering.pil_image, app
+
+
+def load_fonts() -> tuple[ImageFont.ImageFont, ImageFont.ImageFont]:
+    candidates = (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+    )
+    title = ImageFont.load_default()
+    detail = ImageFont.load_default()
+    for candidate in candidates:
+        try:
+            title = ImageFont.truetype(candidate, 14)
+            detail = ImageFont.truetype(candidate, 11)
+            break
+        except OSError:
+            continue
+    return title, detail
+
+
+def write_contact_sheets(
+    images: list[tuple[Path, str]],
+    output_dir: Path,
+    *,
+    columns: int = 5,
+    rows: int = 6,
+) -> list[dict[str, Any]]:
+    if not images:
+        return []
+    title_font, detail_font = load_fonts()
+    tile_w, tile_h = 260, 230
+    thumb_w, thumb_h = 230, 165
+    per_sheet = columns * rows
+    sheets = []
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for start in range(0, len(images), per_sheet):
+        batch = images[start:start + per_sheet]
+        canvas = Image.new("RGB", (columns * tile_w, rows * tile_h), "white")
+        draw = ImageDraw.Draw(canvas)
+        for index, (path, label) in enumerate(batch):
+            with Image.open(path) as source:
+                image = source.convert("RGBA")
+                image.thumbnail((thumb_w, thumb_h), Image.Resampling.LANCZOS)
+            x = (index % columns) * tile_w
+            y = (index // columns) * tile_h
+            px = x + (tile_w - image.width) // 2
+            py = y + 4 + (thumb_h - image.height) // 2
+            canvas.paste(image.convert("RGB"), (px, py), image.getchannel("A"))
+            draw.text((x + 8, y + 174), label[:38], fill="black", font=title_font)
+            draw.text((x + 8, y + 198), path.name[:36], fill="black", font=detail_font)
+            image.close()
+        number = start // per_sheet + 1
+        target = output_dir / f"sc6-contact-sheet-{number:03d}.png"
+        canvas.save(target, format="PNG", optimize=True)
+        canvas.close()
+        sheets.append({
+            "path": target.as_posix(),
+            "resourceCount": len(batch),
+            "sourceImages": [path.name for path, _label in batch],
+        })
+    return sheets
+
+
+def verify_external_textures(
+    root: Path,
+    sc_path: Path,
+    doc: Any,
+    registry_assets_by_storage: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    missing = []
+    unsupported = []
+    verified = []
+    texture_rows = doc.tables.get("Textures", {}).get("textures", [])
+    for index, texture in enumerate(texture_rows):
+        selected = texture.get("highres") or texture.get("lowres") or {}
+        external = str(selected.get("external_texture") or "")
+        if not external:
+            continue
+        relative = safe_relative(external, f"SC texture {index}")
+        path = (sc_path.parent / Path(*relative.parts)).resolve()
+        try:
+            path.relative_to(root.resolve())
+        except ValueError:
+            missing.append({"textureIndex": index, "external": external, "reason": "PATH_ESCAPES_CATALOG"})
+            continue
+        if not path.is_file():
+            missing.append({"textureIndex": index, "external": external, "reason": "FILE_MISSING"})
+            continue
+        storage = path.relative_to(root).as_posix()
+        registered = registry_assets_by_storage.get(storage)
+        if registered is None:
+            missing.append({"textureIndex": index, "external": external, "reason": "NOT_IN_CANONICAL_ASSET_INVENTORY"})
+            continue
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if registered.get("sizeBytes") != len(data) or str(registered.get("sha256") or "").lower() != digest:
+            missing.append({"textureIndex": index, "external": external, "reason": "SIZE_OR_SHA256_MISMATCH"})
+            continue
+        extension = path.suffix.lower()
+        if extension not in {".sctx", ".ktx"}:
+            unsupported.append({"textureIndex": index, "external": external, "reason": "UNSUPPORTED_EXTERNAL_TEXTURE_EXTENSION"})
+            continue
+        verified.append({
+            "textureIndex": index,
+            "external": external,
+            "storagePath": storage,
+            "sizeBytes": len(data),
+            "sha256": digest,
+            "format": "SCTX" if extension == ".sctx" else "KTX",
+        })
+    return {
+        "totalTextureRecords": len(texture_rows),
+        "externalTextureRecords": len(verified) + len(missing) + len(unsupported),
+        "verifiedExternalTextures": verified,
+        "missingOrUnverifiedExternalTextures": missing,
+        "unsupportedExternalTextures": unsupported,
+        "ready": not missing and not unsupported,
+    }
+
+
+def sample_frame_indices(frame_count: int, max_samples: int) -> list[int]:
+    if frame_count <= 0:
+        return [0]
+    if max_samples <= 1 or frame_count <= max_samples:
+        return list(range(frame_count)) if max_samples > 1 else [0]
+    if max_samples == 2:
+        return [0, frame_count - 1]
+    indices = {
+        round(i * (frame_count - 1) / (max_samples - 1))
+        for i in range(max_samples)
+    }
+    return sorted(indices)
+
+
+def build_sc6_previews(
+    catalog_root: Path,
+    registry_path: Path,
+    output_dir: Path,
+    *,
+    scale: float = 0.5,
+    max_animation_samples: int = 3,
+    document_loader: Callable[[Path], Any] | None = None,
+    renderer_factory: Callable[[Any], Any] | None = None,
+    image_converter: Callable[[Any], Image.Image] | None = None,
+    app_factory: Callable[[], Any] | None = None,
+    columns: int = 5,
+    rows: int = 6,
+) -> dict[str, Any]:
+    require(0 < scale <= 2, "scale must be in (0, 2]")
+    require(max_animation_samples >= 1, "max_animation_samples must be positive")
+    require(columns >= 1 and rows >= 1, "contact sheet columns/rows must be positive")
+    root = catalog_root.resolve()
+    output = output_dir.resolve()
+    registry = read_json(registry_path)
+    assets = registry.get("assets")
+    require(isinstance(assets, list), "Canonical artwork registry has no assets array")
+    registry_assets_by_storage = {
+        str(item.get("storagePath")): item
+        for item in assets
+        if isinstance(item, dict) and item.get("storagePath")
+    }
+    sc_candidates = [
+        item for item in assets
+        if isinstance(item, dict)
+        and (str(item.get("storagePath") or "").lower().endswith(".sc")
+             or str(item.get("mimeType") or "").lower() == SC_MIME)
+    ]
+
+    header_auditor = load_header_auditor()
+    if document_loader is None or renderer_factory is None or image_converter is None:
+        Document, Renderer, pil_image, _app = load_sc_studio_runtime()
+        document_loader = document_loader or Document.load
+        renderer_factory = renderer_factory or Renderer
+        image_converter = image_converter or pil_image
+    if app_factory is not None:
+        app_factory()
+    output.mkdir(parents=True, exist_ok=True)
+
+    result_rows = []
+    all_sheets = []
+    counts: Counter[str] = Counter()
+
+    for container_index, asset in enumerate(sc_candidates):
+        storage = str(asset.get("storagePath") or "")
+        sc_path = safe_file(root, storage, "SC candidate")
+        binary = sc_path.read_bytes()
+        digest = hashlib.sha256(binary).hexdigest()
+        size = len(binary)
+        require(asset.get("sizeBytes") == size,
+                f"{storage}: registry size mismatch (expected {asset.get('sizeBytes')}, got {size})")
+        require(str(asset.get("sha256") or "").lower() == digest,
+                f"{storage}: registry SHA-256 mismatch")
+        counts["integrityVerifiedBinaries"] += 1
+        header = header_auditor.parse_sc_header(binary)
+        row: dict[str, Any] = {
+            "assetId": asset.get("assetId"),
+            "storagePath": storage,
+            "sizeBytes": size,
+            "sha256": digest,
+            "headerVersion": header.get("version"),
+            "headerStatus": header.get("formatStatus"),
+            "assetVerificationStatus": asset.get("assetVerificationStatus"),
+            "parseStatus": "NOT_RUN",
+            "dependencyStatus": "NOT_CHECKED",
+            "resourceCount": 0,
+            "exportNameCount": 0,
+            "renderedResourceCount": 0,
+            "renderFailures": [],
+            "contactSheets": [],
+        }
+        if header.get("version") != 6 or header.get("formatStatus") != "SC_V6_CANDIDATE":
+            row["parseStatus"] = "SKIPPED_NON_V6_OR_INVALID_HEADER"
+            row["previewStatus"] = "NOT_APPLICABLE"
+            counts["skippedNonV6OrInvalid"] += 1
+            result_rows.append(row)
+            continue
+        counts["scV6Candidates"] += 1
+
+        try:
+            doc = document_loader(sc_path)
+            if int(getattr(doc, "version", -1)) != 6:
+                raise ValueError(f"Reader opened SC version {getattr(doc, 'version', None)}, not v6")
+            row["parseStatus"] = "OK"
+            counts["parsedV6Containers"] += 1
+            tables = doc.tables
+            table_counts = {}
+            for name, table in tables.items():
+                if isinstance(table, dict):
+                    table_counts[name] = sum(
+                        len(value) for value in table.values()
+                        if isinstance(value, (list, tuple))
+                    )
+            row["tableRecordCounts"] = table_counts
+            row["resourceCount"] = len(doc.index)
+            row["exportNameCount"] = sum(len(v) for v in doc.names.values())
+            row["uniqueExportNameCount"] = len({
+                name for names in doc.names.values() for name in names
+            })
+            textures = verify_external_textures(root, sc_path, doc, registry_assets_by_storage)
+            row["dependencies"] = textures
+            row["dependencyStatus"] = (
+                "EXACT_EXTERNAL_TEXTURES_VERIFIED"
+                if textures["ready"] else
+                "MISSING_OR_UNSUPPORTED_EXTERNAL_TEXTURES"
+            )
+            if not textures["ready"]:
+                row["previewStatus"] = "SKIPPED_MISSING_OR_UNSUPPORTED_TEXTURES"
+                counts["dependencyBlockedContainers"] += 1
+                result_rows.append(row)
+                continue
+
+            container_dir_name = f"sc6-{container_index+1:04d}-{re.sub(r'[^A-Za-z0-9_.-]+','_',sc_path.stem)[:70]}"
+            container_out = output / container_dir_name
+            container_out.mkdir(parents=True, exist_ok=True)
+            renderer = renderer_factory(doc)
+            previews: list[tuple[Path, str]] = []
+            for resource_id in sorted(doc.index):
+                kind, _raw = doc.index[resource_id]
+                if kind not in {"movieclips", "shapes", "textfields"}:
+                    continue
+                export_names = list(doc.names.get(resource_id, []))
+                safe_names = [
+                    name for name in export_names
+                    if SAFE_NAME_RE.fullmatch(name.strip()) and name.strip() not in {".", ".."}
+                ]
+                if not safe_names:
+                    continue
+                primary_name = safe_names[0].strip()
+                try:
+                    resource = doc.resource(resource_id)
+                    frame_count = (
+                        len(resource.get("frames", []))
+                        if kind == "movieclips" else 1
+                    )
+                    frame_indices = sample_frame_indices(frame_count, max_animation_samples)
+                    rendered = 0
+                    for frame_index in frame_indices:
+                        qimage, _bounds = renderer.render(
+                            resource_id, frame=frame_index, scale=scale,
+                        )
+                        image = image_converter(qimage)
+                        filename = f"{primary_name[:90]}__id{resource_id}__f{frame_index:04d}.png"
+                        image_path = container_out / filename
+                        image.save(image_path, format="PNG", optimize=True)
+                        previews.append((image_path, f"{primary_name} [{frame_index}]"))
+                        image.close()
+                        rendered += 1
+                    row["renderedResourceCount"] += 1
+                    counts["renderedResources"] += 1
+                    counts["renderedFrames"] += rendered
+                except Exception as exc:
+                    failure = {
+                        "resourceId": int(resource_id),
+                        "kind": kind,
+                        "exportNames": export_names,
+                        "error": f"{type(exc).__name__}: {exc}",
+                    }
+                    row["renderFailures"].append(failure)
+                    counts["resourceRenderFailures"] += 1
+
+            sheets = write_contact_sheets(
+                previews, container_out / "contact-sheets",
+                columns=columns, rows=rows,
+            )
+            row["previewImageCount"] = len(previews)
+            row["contactSheets"] = [
+                sheet["path"].replace(output.as_posix() + "/", "")
+                for sheet in sheets
+            ]
+            all_sheets.extend(sheets)
+            if row["renderFailures"]:
+                row["previewStatus"] = "PARTIAL_RENDER"
+                counts["partialRenderContainers"] += 1
+            elif previews:
+                row["previewStatus"] = "PREVIEW_BUILT"
+                counts["previewBuiltContainers"] += 1
+            else:
+                row["previewStatus"] = "NO_EXPORTS_RENDERED"
+                counts["noExportsRendered"] += 1
+        except Exception as exc:
+            row["parseStatus"] = "FAILED"
+            row["parseError"] = f"{type(exc).__name__}: {exc}"
+            row["previewStatus"] = "PARSE_FAILED"
+            counts["v6ParseFailures"] += 1
+        result_rows.append(row)
+
+    return {
+        "schemaVersion": 1,
+        "catalogFingerprint": registry.get("catalog", {}).get("gameDataVersion"),
+        "reportType": "sc2-v6-container-read-and-export-preview-audit",
+        "previewOnly": True,
+        "sourceModified": False,
+        "runtimeApprovalChanged": False,
+        "artworkMappingsCreated": 0,
+        "parser": {
+            "name": "rawnullbyte/SC-Studio",
+            "version": "0.6.2",
+            "commit": "be656dcd12ac88d1ca7986c8985dacb812bf9506",
+            "license": "GPL-3.0-or-later",
+            "rendering": "SC-Studio approximate offline renderer; not Titan Engine",
+        },
+        "summary": {
+            "scCandidates": len(sc_candidates),
+            "integrityVerifiedBinaries": counts["integrityVerifiedBinaries"],
+            "scV6Candidates": counts["scV6Candidates"],
+            "parsedV6Containers": counts["parsedV6Containers"],
+            "v6ParseFailures": counts["v6ParseFailures"],
+            "dependencyBlockedContainers": counts["dependencyBlockedContainers"],
+            "skippedNonV6OrInvalid": counts["skippedNonV6OrInvalid"],
+            "previewBuiltContainers": counts["previewBuiltContainers"],
+            "partialRenderContainers": counts["partialRenderContainers"],
+            "noExportsRendered": counts["noExportsRendered"],
+            "renderedResources": counts["renderedResources"],
+            "renderedFrames": counts["renderedFrames"],
+            "resourceRenderFailures": counts["resourceRenderFailures"],
+            "contactSheets": len(all_sheets),
+        },
+        "contactSheets": [
+            {
+                "path": sheet["path"].replace(output.as_posix() + "/", ""),
+                "resourceCount": sheet["resourceCount"],
+            }
+            for sheet in all_sheets
+        ],
+        "containers": result_rows,
+        "notes": [
+            "Only exact SC v6 header candidates are passed to SC-Studio Document.load.",
+            "External textures must have exact catalog paths and matching size/SHA-256; external SCTX is decoded only after SCTX container/mipmap checks.",
+            "The offline renderer samples frame 0, middle and last for animated exports by default; it does not render every animation frame.",
+            "SC-Studio describes its output as approximate preview rather than Titan Engine rendering.",
+            "This process is read-only: no SC/SCTX bytes, registry, mapping approvals or source manifests are changed.",
+        ],
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog-root", type=Path, required=True)
+    parser.add_argument("--registry", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--scale", type=float, default=0.5)
+    parser.add_argument("--max-animation-samples", type=int, default=3)
+    parser.add_argument("--columns", type=int, default=5)
+    parser.add_argument("--rows", type=int, default=6)
+    args = parser.parse_args()
+    try:
+        report = build_sc6_previews(
+            args.catalog_root, args.registry, args.output_dir,
+            scale=args.scale,
+            max_animation_samples=args.max_animation_samples,
+            columns=args.columns,
+            rows=args.rows,
+        )
+    except Sc6PreviewError as exc:
+        print(f"SC6 PREVIEW AUDIT FAILED: {exc}", file=sys.stderr)
+        return 1
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                           encoding="utf-8")
+    print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
