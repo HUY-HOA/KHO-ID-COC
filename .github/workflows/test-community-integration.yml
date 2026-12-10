@@ -9,6 +9,7 @@ on:
       - "integrations/android/**"
       - "cloudflare/workers/coc-id-lio-api/**"
       - "tests/test-community-integration.py"
+      - "tests/test-app-api-worker.mjs"
       - ".github/workflows/test-community-integration.yml"
   pull_request:
     paths:
@@ -37,6 +38,8 @@ jobs:
           node-version: "22"
       - name: Check API Worker JavaScript syntax
         run: node --check cloudflare/workers/coc-id-lio-api/src/index.js
+      - name: Exercise API Worker against the checked-in catalog
+        run: node --test tests/test-app-api-worker.mjs
       - name: Check browser JavaScript syntax
         run: node --check docs/community/app.js
       - name: Check community service worker syntax
