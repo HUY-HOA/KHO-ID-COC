@@ -37,7 +37,7 @@ def safe_path(root: Path, relative: str) -> Path:
     return candidate
 
 
-def load_logic_rows(root: Path, table: str, cache: dict[str, dict[int, dict[str, Any]]]) -> dict[int, dict[str, Any]]:
+def load_csv_rows(root: Path, table: str, cache: dict[str, dict[int, dict[str, Any]]]) -> dict[int, dict[str, Any]]:
     if table in cache:
         return cache[table]
     path = safe_path(root, f"tables/{table}.json")
@@ -57,7 +57,7 @@ def load_logic_rows(root: Path, table: str, cache: dict[str, dict[int, dict[str,
     return mapped
 
 
-def validate_logic_reference(
+def validate_csv_reference(
     root: Path,
     global_id: str,
     reference: dict[str, Any],
@@ -66,16 +66,18 @@ def validate_logic_reference(
     table = str(reference.get("table") or "")
     source_file = str(reference.get("source_file") or "")
     row_index = reference.get("row_index")
-    if not table.startswith("logic/"):
-        return
+    if not (table.startswith("logic/") or table.startswith("csv/")):
+        raise SystemExit(
+            f"GlobalID {global_id}: unsupported CSV table namespace {table!r}"
+        )
     if source_file != f"{table}.csv":
         raise SystemExit(
-            f"GlobalID {global_id}: logic table/source_file mismatch "
+            f"GlobalID {global_id}: CSV table/source_file mismatch "
             f"({table!r} vs {source_file!r})"
         )
     if not isinstance(row_index, int):
         raise SystemExit(f"GlobalID {global_id}: missing integer row_index in {table}")
-    row = load_logic_rows(root, table, row_cache).get(row_index)
+    row = load_csv_rows(root, table, row_cache).get(row_index)
     if row is None:
         raise SystemExit(f"GlobalID {global_id}: missing raw row {table}#{row_index}")
     raw_id = str(row.get("GlobalID") or "").strip()
@@ -131,6 +133,7 @@ def build_report(root: Path) -> dict[str, Any]:
     mixed_ids = 0
     direct_logic_csv_reference_count = 0
     other_csv_reference_count = 0
+    csv_references_verified = 0
     scindex_reference_count = 0
     actual_chunk_ids = 0
 
@@ -188,8 +191,9 @@ def build_report(root: Path) -> dict[str, Any]:
                 source_file_counts[source_key][source_type] += 1
 
                 if source_type == "csv":
+                    validate_csv_reference(root, global_id, reference, row_cache)
+                    csv_references_verified += 1
                     if table.startswith("logic/"):
-                        validate_logic_reference(root, global_id, reference, row_cache)
                         has_logic_csv = True
                         direct_logic_csv_reference_count += 1
                     else:
@@ -202,6 +206,7 @@ def build_report(root: Path) -> dict[str, Any]:
                             "rowIndex": reference.get("row_index"),
                             "name": reference.get("name"),
                             "textId": reference.get("text_id"),
+                            "sourceRowVerified": True,
                         })
                 elif source_type == "scindex":
                     scindex_reference_count += 1
@@ -308,7 +313,10 @@ def build_report(root: Path) -> dict[str, Any]:
             "uniqueIdsWithScindex": ids_with_scindex,
             "mixedSourceIds": mixed_ids,
             "classificationCounts": dict(sorted(classification_counts.items())),
-            "logicSourceTablesValidated": len(row_cache),
+            "csvSourceTablesValidated": len(row_cache),
+            "csvReferencesVerifiedAgainstRawRows": csv_references_verified,
+            "logicCsvReferencesVerified": direct_logic_csv_reference_count,
+            "nonLogicCsvReferencesVerified": other_csv_reference_count,
             "nonLogicCsvReferencesListed": len(non_logic_csv_references),
             "scindexSourceFiles": len(scindex_source_rows),
         },
