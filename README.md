@@ -279,3 +279,8 @@ python3 scripts/audit-gltf-dependencies.py --catalog-root data/generated/19.32.2
 \`\`\`
 
 The generated report is \`data/generated/19.32.2/3d-assets/gltf-dependency-audit.json\`. See [GLB dependency audit](docs/3D-DEPENDENCY-AUDIT.md) for status definitions and limitations.
+
+
+## Artwork Base evidence review
+
+The item-level APK Base evidence report is generated from exact raw rows and keeps numeric VillageType enums unresolved until their APK definition is known. See [Base evidence review guide](docs/ARTWORK-BASE-EVIDENCE-REVIEW.md) and data/generated/19.32.2/artwork-registry/base-evidence-review.json.
