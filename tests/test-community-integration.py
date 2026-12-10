@@ -28,6 +28,17 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("serviceWorker", app)
         self.assertIn("addEventListener", worker)
         self.assertIn("<svg", icon)
+        self.assertIn("192x192", manifest)
+        self.assertIn("512x512", manifest)
+        self.assertIn("icon-192.png", manifest)
+        self.assertIn("icon-512.png", manifest)
+
+    def test_install_prompt_is_wired(self):
+        html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
+        app = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        self.assertIn('id="install-app"', html)
+        self.assertIn("beforeinstallprompt", app)
+        self.assertIn("appinstalled", app)
 
     def test_browser_uses_active_pointer_and_exact_indexes(self):
         source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
