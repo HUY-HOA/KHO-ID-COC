@@ -87,7 +87,11 @@ These states must not be collapsed into one “available” boolean. A game asse
 
 The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 4,999 physical payload files checked and hashed with zero errors. The current coverage still has one unresolved SCINDEX source, so the overall coverage status is partial. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
 
-The original APK currently has 144/144 CSV tables decoded, and 20/21 SCINDEX files decoded. data/assetdata.scindex remains unresolved because the parser expects `csv/assetdata.json`, which is absent (ENOENT). It is preserved as a known gap rather than used to invent IDs. A separate SCINDEX warning about physical/header row counts and trailing bytes must also be audited; do not confuse that warning with the failed input.
+The active APK catalog has 144/144 CSV tables decoded and 21/21 SCINDEX sources decoded. `data/assetdata.scindex` uses a multi-table decoder and retains 31,679 rows across `swf-texture`, `swf`, `movie-clip` and `sound`. Earlier notes about a missing `csv/assetdata.json` input and a 20/21 SCINDEX state describe the superseded single-table parser, not the current catalog. See [CURRENT-STATUS.md](CURRENT-STATUS.md) for the authoritative snapshot and parser history.
+
+
+
+**Draft PR build result (not yet published to `main`):** the exact movie-clip resolver in [draft PR #1](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/1) generated a validated asset-map artifact with **14,167 matched / 3 unresolved** references. It exact-joined 131 unique export names to stored SWF binaries; the three remaining names occur in both `sc/building_bases.sc` and `sc/buildings.sc`, so they remain unresolved. The artifact passed `validate-catalog.py --hash`; see [MOVIE-CLIP-EXPORT-RESOLUTION.md](MOVIE-CLIP-EXPORT-RESOLUTION.md). Until the draft PR is accepted and its catalog build runs on `main`, the published map continues to report 14,036 matched / 134 unresolved.
 
 ## File sizes and delivery
 
