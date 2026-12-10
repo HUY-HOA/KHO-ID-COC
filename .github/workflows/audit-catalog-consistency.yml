@@ -12,6 +12,7 @@ on:
       - "scripts/audit-sc-container-versions.py"
       - "scripts/audit-sc5-parser-compatibility.py"
       - "scripts/build-sc-export-contact-sheets.py"
+      - "scripts/build-sc6-export-contact-sheets.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
@@ -20,6 +21,7 @@ on:
       - "tests/test-audit-sc-container-versions.py"
       - "tests/test-audit-sc5-parser-compatibility.py"
       - "tests/test-build-sc-export-contact-sheets.py"
+      - "tests/test-build-sc6-export-contact-sheets.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -39,6 +41,7 @@ on:
       - "scripts/audit-sc-container-versions.py"
       - "scripts/audit-sc5-parser-compatibility.py"
       - "scripts/build-sc-export-contact-sheets.py"
+      - "scripts/build-sc6-export-contact-sheets.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
@@ -47,6 +50,7 @@ on:
       - "tests/test-audit-sc-container-versions.py"
       - "tests/test-audit-sc5-parser-compatibility.py"
       - "tests/test-build-sc-export-contact-sheets.py"
+      - "tests/test-build-sc6-export-contact-sheets.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -82,9 +86,11 @@ jobs:
           python-version: "3.12"
       - name: Install pinned preview and parser dependencies
         run: |
-          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
           python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
           command -v sc5-parser
+          QT_QPA_PLATFORM=offscreen python3 -c "from sc_studio.document import Document; from sc_studio.rendering import Renderer; print('SC-Studio v6 runtime imports OK')"
       - name: Compile audit and artwork preview utilities
         run: |
           python3 -m py_compile \
@@ -95,7 +101,8 @@ jobs:
             scripts/build-sctx-contact-sheets.py \
             scripts/audit-sc-container-versions.py \
             scripts/audit-sc5-parser-compatibility.py \
-            scripts/build-sc-export-contact-sheets.py
+            scripts/build-sc-export-contact-sheets.py \
+            scripts/build-sc6-export-contact-sheets.py
       - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
@@ -106,6 +113,7 @@ jobs:
           python3 tests/test-audit-sc-container-versions.py
           python3 tests/test-audit-sc5-parser-compatibility.py
           python3 tests/test-build-sc-export-contact-sheets.py
+          python3 tests/test-build-sc6-export-contact-sheets.py
       - name: Resolve active catalog fingerprint
         run: |
           ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
@@ -179,6 +187,18 @@ jobs:
             --output-dir /tmp/sc-export-previews \
             --report /tmp/sc-export-preview-report.json
 
+      - name: Parse SC2 v6 and build dependency-checked export contact sheets
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/build-sc6-export-contact-sheets.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output-dir /tmp/sc6-export-previews \
+            --report /tmp/sc6-export-preview-report.json \
+            --scale 0.5 \
+            --max-animation-samples 3
+
       - name: Upload consistency and resolution reports
         uses: actions/upload-artifact@v4
         with:
@@ -193,9 +213,11 @@ jobs:
             /tmp/sc-container-version-report.json
             /tmp/sc5-parser-compatibility-report.json
             /tmp/sc-export-preview-report.json
+            /tmp/sc6-export-preview-report.json
             /tmp/artwork-contact-sheets/
             /tmp/sctx-contact-sheets/
             /tmp/sc-export-previews/
+            /tmp/sc6-export-previews/
           if-no-files-found: error
       - name: Commit exact reference resolutions to the PR branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
