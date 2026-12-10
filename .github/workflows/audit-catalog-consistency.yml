@@ -45,6 +45,12 @@ on:
 permissions:
   contents: write
 
+# This workflow may commit generated asset-map updates to the PR branch.
+# Serialize runs for the same PR/ref to avoid non-fast-forward push races.
+concurrency:
+  group: archive-catalog-resolution-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
 jobs:
   catalog-consistency:
     runs-on: ubuntu-latest
