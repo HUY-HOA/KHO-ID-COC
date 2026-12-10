@@ -89,6 +89,15 @@ The published map contains 10,295 asset records, 4,992 records with stored binar
 
 The active APK snapshot has 144/144 CSV tables decoded and 21/21 SCINDEX sources prepared and decoded, with zero current decoder failures. The multi-table `data/assetdata.scindex` source is decoded by `scripts/decode-multitable-scindex.py` into four tables: `swf-texture` (781 rows), `swf` (803), `movie-clip` (26,675) and `sound` (3,420), for 31,679 rows total. The earlier single-table parser's missing `csv/assetdata.json` (ENOENT) is retained in `parser_history` as historical provenance only; it is not a current unresolved SCINDEX source.
 
+Run the archive-wide consistency check from the repository root:
+
+```bash
+python3 scripts/audit-catalog-consistency.py
+python3 tests/test-audit-catalog-consistency.py -v
+```
+
+The audit cross-checks the active fingerprint and manifest/count relationships across coverage, GlobalID, ID-index, SCINDEX, asset-map and artwork registry. `internalConsistency=PASS` means those totals and source-inventory hashes reconcile; it does not mean 100% game coverage. It reports rather than hides known unresolved references, missing APK binaries, UNKNOWN Base items and artwork candidates without approved mappings. The same checks run in GitHub Actions via `.github/workflows/audit-catalog-consistency.yml`.
+
 ## File sizes and delivery
 
 GitHub is suitable for source metadata, manifests, scripts and moderately sized assets. The complete visual attachment payloads exceed 500 MB, so large-scale app delivery may be more efficient through Cloudflare R2. R2 is not yet deployed by this repository. Moving delivery to R2 must retain the same storage_path, SHA-256, version and asset-map contract; do not replace the archive with external links to community sites.
@@ -167,7 +176,7 @@ The registry intentionally separates binary availability from mapping evidence. 
 
 Run \`python3 scripts/audit-gltf-dependencies.py --catalog-root data/generated/19.32.2 --strict\` to verify every GLB against its manifest size/SHA-256 and check the GLB v2 chunk envelope. Standard JSON glTF files also receive structure and exact relative URI dependency checks.
 
-The APK's Odin models may use a custom \`FLA2\` FlatBuffer first chunk followed by \`BIN\`, rather than a standard JSON chunk. Those files are recorded as \`PRESERVED_UNPARSED\` with chunk offsets, lengths and SHA-256; this is not a corrupt-file status and it is not a render-ready status. See [3D dependency audit](3D-DEPENDENCY-AUDIT.md).
+The APK's Odin models use a custom \`FLA2\` FlatBuffer first chunk followed by \`BIN\`, rather than a standard JSON glTF chunk. All 422 GLB files passed structural/size/SHA-256 audit, and a separate pinned transient decoder workflow decoded metadata for 422/422 files (1,129 meshes/primitives, 69,220 nodes and 115 skins). This is metadata/layout decoding only: it does not prove that SCTX companions are correctly associated, that proprietary shaders are supported, or that the models have been rendered on Android. See [3D dependency audit](3D-DEPENDENCY-AUDIT.md).
 
 
 ## SCTX audit result — fingerprint 19.32.2
