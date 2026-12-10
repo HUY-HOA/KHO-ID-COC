@@ -58,8 +58,8 @@ class DecodeOdinMetadataTests(unittest.TestCase):
             "animations": [{"name": "Idle", "channels": [{}], "samplers": [{}]}],
             "skins": [{"name": "Rig", "joints": [0]}],
             "accessors": [{}],
-            "buffers": [{"name": "Buffer", "byteLength": 8}],
-            "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": 8}],
+            "buffers": [{"name": "Buffer", "byteLength": 64}],
+            "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": 64}],
             "cameras": [],
             "extensionsUsed": ["SC_odin_format", "SC_shader"],
             "extensionsRequired": ["SC_odin_format"],
@@ -123,7 +123,7 @@ class DecodeOdinMetadataTests(unittest.TestCase):
         image_path.write_bytes(b"test image")
         metadata = MODULE.collect_model_metadata(
             self.document(),
-            8,
+            64,
             MODULE.PurePosixPath("3d-assets/sc3d/test.glb"),
             self.root,
         )
@@ -144,6 +144,12 @@ class DecodeOdinMetadataTests(unittest.TestCase):
         self.assertEqual(metadata["odin"]["status"], "VALID")
         self.assertEqual(metadata["primitives"][0]["meshDataInfoReferenceStatus"], "EXACT_MESH_DATA_INFO_INDEX")
         self.assertEqual(metadata["nodes"][0]["odinParent"], 0)
+        self.assertEqual(metadata["odin"]["bufferView"]["byteLength"], 64)
+        self.assertEqual(metadata["odin"]["meshDataInfos"][0]["vertexDescriptors"][0]["firstVertexRangeStatus"], "FIRST_VERTEX_WITHIN_BUFFER_VIEW")
+        self.assertEqual(metadata["odin"]["materialCount"], 1)
+        self.assertEqual(metadata["odin"]["materials"][0]["shader"], "test")
+        self.assertTrue(metadata["odin"]["animationPresent"])
+        self.assertEqual(metadata["odin"]["animationSummary"]["packedValueType"], "NoneType")
 
     def test_rejects_buffer_view_out_of_bin_bounds(self):
         doc = self.document()
@@ -153,6 +159,7 @@ class DecodeOdinMetadataTests(unittest.TestCase):
         )
         self.assertEqual(metadata["bufferLayout"]["status"], "INVALID")
         self.assertTrue(metadata["bufferLayout"]["errors"])
+        self.assertEqual(metadata["odin"]["status"], "INVALID")
 
     def test_reports_missing_uri_exactly_without_fuzzy_matching(self):
         metadata = MODULE.collect_model_metadata(
