@@ -85,9 +85,22 @@ These states must not be collapsed into one “available” boolean. A game asse
 
 ## Current mapping baseline
 
-The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 4,999 physical payload files checked and hashed with zero errors. The current coverage still has one unresolved SCINDEX source, so the overall coverage status is partial. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
+The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. After the exact unique export-name crosswalk, 14,167 references are matched and 3 remain unresolved. The 131 added matches retain exact movie-clip row/key/payload evidence and are synchronized across references, game-entities and by-global-id chunks. The validator reports 4,999 physical payload files checked and hashed with zero errors. Overall catalog coverage remains partial because unresolved asset references, missing APK binaries and unreviewed artwork mappings are still open; this is not a current SCINDEX decode failure. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
 
-The original APK currently has 144/144 CSV tables decoded, and 20/21 SCINDEX files decoded. data/assetdata.scindex remains unresolved because the parser expects `csv/assetdata.json`, which is absent (ENOENT). It is preserved as a known gap rather than used to invent IDs. A separate SCINDEX warning about physical/header row counts and trailing bytes must also be audited; do not confuse that warning with the failed input.
+The active APK snapshot has 144/144 CSV tables decoded and 21/21 SCINDEX sources prepared and decoded, with zero current decoder failures. The multi-table `data/assetdata.scindex` source is decoded by `scripts/decode-multitable-scindex.py` into four tables: `swf-texture` (781 rows), `swf` (803), `movie-clip` (26,675) and `sound` (3,420), for 31,679 rows total. The earlier single-table parser's missing `csv/assetdata.json` (ENOENT) is retained in `parser_history` as historical provenance only; it is not a current unresolved SCINDEX source.
+
+Run the archive-wide consistency check from the repository root:
+
+```bash
+python3 scripts/audit-catalog-consistency.py
+python3 tests/test-audit-catalog-consistency.py -v
+```
+
+The audit cross-checks the active fingerprint and manifest/count relationships across coverage, GlobalID, ID-index, SCINDEX, asset-map and artwork registry. `internalConsistency=PASS` means those totals and source-inventory hashes reconcile; it does not mean 100% game coverage. It reports rather than hides known unresolved references, missing APK binaries, UNKNOWN Base items and artwork candidates without approved mappings. The same checks run in GitHub Actions via `.github/workflows/audit-catalog-consistency.yml`.
+
+
+
+The additional exact-export rule is recorded in `asset-map/mapping-rules.json` as `exact_unique_export_name_from_assetdata_scindex`. It accepts only a case-sensitive, unique `movie-clip.export_name` record whose value-index path and FlatBuffer SWF path agree, whose SWF path resolves to one assets.scdb/asset-map UUID, and whose binary is stored with SHA-256 evidence. Three Town Hall `OverrideExportNameBase` references remain unresolved because each exact export exists in both `sc/building_bases.sc` and `sc/buildings.sc`; do not choose either container without more source evidence.
 
 ## File sizes and delivery
 
@@ -167,7 +180,7 @@ The registry intentionally separates binary availability from mapping evidence. 
 
 Run \`python3 scripts/audit-gltf-dependencies.py --catalog-root data/generated/19.32.2 --strict\` to verify every GLB against its manifest size/SHA-256 and check the GLB v2 chunk envelope. Standard JSON glTF files also receive structure and exact relative URI dependency checks.
 
-The APK's Odin models may use a custom \`FLA2\` FlatBuffer first chunk followed by \`BIN\`, rather than a standard JSON chunk. Those files are recorded as \`PRESERVED_UNPARSED\` with chunk offsets, lengths and SHA-256; this is not a corrupt-file status and it is not a render-ready status. See [3D dependency audit](3D-DEPENDENCY-AUDIT.md).
+The APK's Odin models use a custom \`FLA2\` FlatBuffer first chunk followed by \`BIN\`, rather than a standard JSON glTF chunk. All 422 GLB files passed structural/size/SHA-256 audit, and a separate pinned transient decoder workflow decoded metadata for 422/422 files (1,129 meshes/primitives, 69,220 nodes and 115 skins). This is metadata/layout decoding only: it does not prove that SCTX companions are correctly associated, that proprietary shaders are supported, or that the models have been rendered on Android. See [3D dependency audit](3D-DEPENDENCY-AUDIT.md).
 
 
 ## SCTX audit result — fingerprint 19.32.2
@@ -191,3 +204,10 @@ Current fingerprint 19.32.2 result:
 - Geometry 339; Texture 336; NormalMap 310; MaterialMap 322; EmissionMap 165.
 
 The report keeps metadata-only assets separate from stored binaries and does not infer Base or approve shared Geometry paths used by multiple GlobalIDs. Use it as an exact source-link layer; it is not a runtime artwork map.
+## Exact GlobalID → visual-resource candidate index
+
+`artwork-registry/mapping-candidates.json` is a review index generated from `logic-asset-links/` and the canonical artwork registry. It keeps only direct item rows whose GlobalID, Name, table and row match the canonical item inventory. Direct paths are joined to exact `assets.scdb`/asset-map records; SC exports additionally require an exact `(SWF path, ExportName)` tuple from the decoded `assetdata.scindex/movie-clip` records.
+
+The index records the item identity, source table/row/field, original source path, any exact container/export tuple, stored asset path and SHA-256 when available. It separates direct item rows from continuation-row context candidates. A continuation candidate retains the anchor GlobalID only as context and is never promoted into a direct item identity.
+
+This is deliberately **not** `registry.json`'s canonical `mappings` array. It does not infer or approve Base, artwork role, normal/Supercharge progression, level or form. Every link remains a review candidate, even when the path/container join and binary checksum are exact. Use it to prioritize visual review and mapping work; do not render a candidate solely because it appears in this index.

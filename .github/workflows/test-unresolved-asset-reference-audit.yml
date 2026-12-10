@@ -50,17 +50,18 @@ jobs:
           report = json.loads(Path("/tmp/unresolved-audit.json").read_text(encoding="utf-8"))
           counts = report["counts"]
           assert counts["references"] == 14170, counts
-          assert counts["matched"] == 14036, counts
-          assert counts["unresolved"] == 134, counts
-          groups = { (g["table"], g["field"]): g["reference_count"] for g in [] }
+          assert counts["matched"] == 14167, counts
+          assert counts["unresolved"] == 3, counts
           full = json.loads(__import__("subprocess").check_output([
               "python3", "scripts/audit-unresolved-asset-refs.py",
               "--version-root", "data/generated/19.32.2"
           ], text=True))
-          actual = { (g["table"], g["field"]): g["reference_count"] for g in full["groups"] }
-          assert actual[("logic/special_abilities", "OverrideExportName")] == 54, actual
-          assert actual[("logic/special_abilities", "OverrideExportNameBase")] == 35, actual
-          assert actual[("logic/gem_bundles", "ShopItemExportName")] == 6, actual
-          assert actual[("logic/alliance_levels", "BannerSWF")] == 8, actual
+          actual = {
+              (g["table"], g["field"]): g["reference_count"]
+              for g in full["groups"]
+          }
+          assert actual == {
+              ("logic/special_abilities", "OverrideExportNameBase"): 3
+          }, actual
           print("Active APK catalog unresolved-reference audit passed.")
           PY

@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Static contract checks for the community browser and Android copy-in client."""
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+COMMUNITY = ROOT / "docs" / "community"
+ANDROID = ROOT / "integrations" / "android"
+
+
+class CommunityIntegrationTests(unittest.TestCase):
+    def test_community_page_loads_local_assets(self):
+        html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="styles.css"', html)
+        self.assertIn('src="app.js"', html)
+        for element_id in (
+            "search-form", "search-input", "status", "stats", "results",
+            "detail-panel", "source-references", "asset-results",
+        ):
+            self.assertIn('id="' + element_id + '"', html)
+
+    def test_browser_uses_active_pointer_and_exact_indexes(self):
+        source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        for token in (
+            "data/latest.json",
+            "global-id-index/manifest.json",
+            "asset-map/manifest.json",
+            "by_global_id",
+            "asset_key_index_path",
+            'reference.status === "matched"',
+            "stored_in_repository",
+            "sha256",
+        ):
+            self.assertIn(token, source)
+        self.assertNotIn("api.github.com", source)
+        self.assertNotIn("github_pat_", source.lower())
+
+    def test_android_client_is_versioned_and_hash_verified(self):
+        source = (ANDROID / "ClashArchiveClient.kt").read_text(encoding="utf-8")
+        for token in (
+            "fun lookupGlobalId",
+            "fun downloadAsset",
+            "data/latest.json",
+            "global-id-index/manifest.json",
+            "asset_key_index_path",
+            "stored_in_repository",
+            "MessageDigest.getInstance",
+            "SHA-256",
+            "safeRelative",
+        ):
+            self.assertIn(token, source)
+        self.assertNotIn("github_pat_", source.lower())
+        self.assertNotIn("ghp_", source.lower())
+
+    def test_android_readme_documents_worker_thread_and_permission(self):
+        readme = (ANDROID / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Dispatchers.IO", readme)
+        self.assertIn("android.permission.INTERNET", readme)
+        self.assertIn("SHA-256", readme)
+
+
+if __name__ == "__main__":
+    unittest.main()

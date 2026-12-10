@@ -29,7 +29,10 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 6. [Schema ID](docs/ID-SCHEMA.md)
 7. [Kho tài nguyên và lookup](docs/ASSET-ARCHIVE.md)
 8. [Tích hợp Android/COC-LIO](docs/INTEGRATION.md)
-9. [Artwork registry schema](schemas/artwork-registry.schema.json)
+9. [Định dạng tài nguyên và preview 2D/3D](docs/ASSET-FORMATS.md)
+10. [Artwork registry schema](schemas/artwork-registry.schema.json)
+11. [Audit phạm vi và provenance của toàn bộ GlobalID](docs/GLOBAL-ID-REFERENCE-AUDIT.md)
+12. [Thông báo giấy phép và dependency bên thứ ba](THIRD-PARTY-NOTICES.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
@@ -64,7 +67,7 @@ Kết quả đã kiểm tra từ manifest của APK nguồn:
 
 Đây là số liệu kiểm kê nguồn APK. Tài nguyên được coi là **đã lưu trong kho** chỉ khi manifest có storage_path, file thực tồn tại và validator xác nhận kích thước/hash. Workflow đã trích xuất tệp thật cho cả 1.681 audio attachment, 2 video, 24 font, 92 shader, fingerprint.json và 1.093 resource bổ sung (645 Flutter, 283 Android, 104 logic, 32 CSV, 23 localization và 6 metadata/runtime/support khác). Nhóm này gồm 635 JSON, 278 XML, 142 CSV và 17 SCINDEX cùng các định dạng hỗ trợ khác. Tất cả được ghi trong manifest có SHA-256.
 
-Bản catalog đã xuất bản hiện ghi nhận **10.295 bản ghi asset**, trong đó **4.992 bản ghi có file thực được nối vào asset map**; có 357 ShortID và 6.515 UUID. Bản đồ ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.036 khớp chính xác** và **134 unresolved**. Validator snapshot đã xác minh **4.999/4.999 payload files** về kích thước/SHA-256; số payload files được kiểm tra không đồng nghĩa với số asset records có binary. CSV đã giải mã 144/144; SCINDEX hiện đã giải mã 21/21, tổng 45.069 parsed rows (bao gồm multi-table assetdata 31.679 rows), không còn SCINDEX failed ở catalog hiện tại. Coverage tổng thể vẫn là `partial` vì 134 references chưa có exact mapping và còn các khoảng trống tài nguyên khác. 134 unresolved đã được phân nhóm theo source table/field; phần lớn là ExportName thiếu container context, không được tự đoán hoặc đổi thành `not_in_apk`. Xem [trạng thái kỹ thuật và phân tích unresolved đầy đủ](docs/CURRENT-STATUS.md). Các tệp cấu hình dịch vụ/đăng nhập và telemetry không cần thiết, thư viện nền tảng và dữ liệu opaque chưa xác định không được tự động đánh dấu là public resource.
+Bản catalog đã xuất bản hiện ghi nhận **10.295 bản ghi asset**, trong đó **4.992 bản ghi có file thực được nối vào asset map**; có 357 ShortID và 6.515 UUID. Bản đồ hiện ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.167 khớp chính xác** và **3 unresolved**. 131 export references được giải quyết bằng exact `assetdata.scindex/movie-clip` evidence; 3 Town Hall base exports còn mơ hồ giữa hai container. Validator snapshot đã xác minh **4.999/4.999 payload files** về kích thước/SHA-256; số payload files được kiểm tra không đồng nghĩa với số asset records có binary. CSV đã giải mã 144/144; SCINDEX hiện đã giải mã 21/21, tổng 45.069 parsed rows (bao gồm multi-table assetdata 31.679 rows), không còn SCINDEX failed ở catalog hiện tại. Coverage tổng thể vẫn là `partial` vì còn 3 references ambiguous, 1.826 item chưa có artwork mapping, 1.904 binary candidates chưa review và các gap binary/dependency khác. Báo cáo exact-export audit giữ evidence container và SCINDEX row/key; không đoán mapping cho các tên xuất hiện ở nhiều container. Xem [trạng thái kỹ thuật và phân tích unresolved đầy đủ](docs/CURRENT-STATUS.md). Các tệp cấu hình dịch vụ/đăng nhập và telemetry không cần thiết, thư viện nền tảng và dữ liệu opaque chưa xác định không được tự động đánh dấu là public resource.
 
 ## Cấu trúc dữ liệu
 
@@ -85,6 +88,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 | support-assets/files/ | Font, shader và fingerprint.json gốc để xác định phiên bản dữ liệu |
 | apk-resource-assets/files/ | JSON/XML/CSV, Flutter/Android resources, logic, localization và cấu hình hỗ trợ |
 | asset-map/ | Ánh xạ GlobalID, ShortID, UUID, path và asset thực |
+| artwork-registry/mapping-candidates.json | Candidate liên kết GlobalID → source field → binary/container/export theo exact APK evidence; không phải mapping đã duyệt |
 | apk-assets/ | Kiểm kê đường dẫn APK, bao gồm tệp chưa giải nén |
 
 Ở cấp gốc repo:
@@ -120,7 +124,7 @@ python3 scripts/audit-unresolved-asset-refs.py --version-root data/generated/19.
 python3 scripts/validate-artwork-registry.py --registry data/generated/19.32.2/artwork-registry/registry.json --catalog-root data/generated/19.32.2 --check-files
 ```
 
-Artwork schema/validator hiện mới là hợp đồng và bộ kiểm tra. Canonical registry chưa được populate; chưa có mapping nào được đánh dấu VERIFIED bởi việc thêm schema/validator.
+Canonical artwork registry hiện đã được populate với 1.826 item identities và 1.904 binary candidates; toàn bộ binary vẫn `NEEDS_REVIEW` và canonical `mappings` hiện có 0 quan hệ. `artwork-registry/mapping-candidates.json` là lớp liên kết exact để ưu tiên review; nó không tự gán Base/role/level và không thay thế mapping đã được phê duyệt. Không có mapping nào được đánh dấu `VERIFIED` chỉ vì schema, parser hoặc preview đã chạy.
 
 
 Lệnh tự đọc data/latest.json; có thể chỉ định `--version-root data/generated/19.32.2` để truy vấn một phiên bản cũ.
@@ -317,3 +321,12 @@ Inspect an item with \`python3 scripts/query-logic-assets.py --global-id 5200000
 ## Latest canonical artwork registry status — 2026-12-10
 
 The APK-backed numeric VillageType selector is now decoded from the same-build \`deeplinks.csv\` resource and accepted only after exact source/hash validation. Latest item Base counts: 103 BUILDER, 1 HOME, 1,722 UNKNOWN (1,826 direct APK CSV item identities total). The canonical registry preserves 1,904 binary candidates and currently has 0 item-to-artwork mappings. All candidates remain NEEDS_REVIEW; overall coverage is still partial. See [current technical status](docs/CURRENT-STATUS.md), [chat continuity](docs/CHAT-CONTINUITY.md) and [Base evidence review](docs/ARTWORK-BASE-EVIDENCE-REVIEW.md).
+
+## Community browser and Android copy-in client
+
+- Static community browser: [docs/community](docs/community/) — search the complete 14,014-value GlobalID index with source-row provenance and exact stored asset links.
+- Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file, no archive-specific library dependency, version-aware lookup and SHA-256-verified downloads.
+- Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
+- Current exact asset references on the working catalog branch: **14,167 matched / 3 unresolved** out of 14,170. The three Town Hall base exports remain unresolved until their exact container is proven.
+
+The browser can be published with GitHub Pages using the repository `/docs` folder. The Android client uses public raw GitHub files; do not embed a personal token in an APK. Cloudflare delivery remains a later private/high-volume option, not a fictitious active API.

@@ -185,3 +185,11 @@ python3 scripts/query-logic-assets.py --storage-path attachment-assets/files/sc/
 The output contains the original logic table/source row, raw GlobalID/Name/TID/InfoTID fields, source field/path, exact asset-map record, movie-clip ExportName and bundle reference. A continuation row with no direct GlobalID can be included only via `--include-continuation-candidates`; it remains explicitly marked as a candidate derived from the contiguous table group, and must not be treated as a direct entity identifier.
 
 The link is a low-level resource resolution. The application must still apply independent artwork Base, role and level validation, confirm that the corresponding binary is stored, decode SC/SCTX where required, and show a placeholder rather than a wrong asset when any step is unresolved.
+
+## 10. Ready-to-copy community and Android integrations
+
+A static community browser is available under [docs/community](community/). It searches the active 14,014-value GlobalID index and displays source provenance plus exact asset-map links. After GitHub Pages is enabled with the `/docs` folder, it is served at `/community/`.
+
+For an existing Android app, copy [ClashArchiveClient.kt](../integrations/android/ClashArchiveClient.kt) into the app and follow [the Android quick-start](../integrations/android/README.md). The client resolves `data/latest.json`, looks up GlobalID records, follows exact asset-key locations and verifies SHA-256 on downloads. Calls are blocking and must run on a worker thread / `Dispatchers.IO`.
+
+The browser and client are transport/lookup layers, not renderers for proprietary SC/SCTX/SI or GLB. Exact asset references do not replace canonical artwork Base/role/level approval.

@@ -1,0 +1,251 @@
+name: Audit active catalog consistency
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-catalog-consistency.py"
+      - "scripts/audit-unresolved-export-candidates.py"
+      - "scripts/apply-unique-export-name-resolutions.py"
+      - "scripts/build-artwork-contact-sheets.py"
+      - "scripts/build-sctx-contact-sheets.py"
+      - "scripts/audit-sc-container-versions.py"
+      - "scripts/audit-sc5-parser-compatibility.py"
+      - "scripts/build-sc-export-contact-sheets.py"
+      - "scripts/build-sc6-export-contact-sheets.py"
+      - "scripts/build-artwork-mapping-candidates.py"
+      - "tests/test-audit-catalog-consistency.py"
+      - "tests/test-audit-unresolved-export-candidates.py"
+      - "tests/test-apply-unique-export-name-resolutions.py"
+      - "tests/test-build-artwork-contact-sheets.py"
+      - "tests/test-build-sctx-contact-sheets.py"
+      - "tests/test-audit-sc-container-versions.py"
+      - "tests/test-audit-sc5-parser-compatibility.py"
+      - "tests/test-build-sc-export-contact-sheets.py"
+      - "tests/test-build-sc6-export-contact-sheets.py"
+      - "tests/test-build-artwork-mapping-candidates.py"
+      - ".github/workflows/audit-catalog-consistency.yml"
+      - "data/latest.json"
+      - "data/generated/**/coverage.json"
+      - "data/generated/**/global-id-index/manifest.json"
+      - "data/generated/**/id-index/manifest.json"
+      - "data/generated/**/scindex-catalog/manifest.json"
+      - "data/generated/**/asset-map/manifest.json"
+      - "data/generated/**/artwork-registry/registry.json"
+      - "data/generated/**/artwork-registry/item-inventory.candidates.json"
+  pull_request:
+    paths:
+      - "scripts/audit-catalog-consistency.py"
+      - "scripts/audit-unresolved-export-candidates.py"
+      - "scripts/apply-unique-export-name-resolutions.py"
+      - "scripts/build-artwork-contact-sheets.py"
+      - "scripts/build-sctx-contact-sheets.py"
+      - "scripts/audit-sc-container-versions.py"
+      - "scripts/audit-sc5-parser-compatibility.py"
+      - "scripts/build-sc-export-contact-sheets.py"
+      - "scripts/build-sc6-export-contact-sheets.py"
+      - "scripts/build-artwork-mapping-candidates.py"
+      - "tests/test-audit-catalog-consistency.py"
+      - "tests/test-audit-unresolved-export-candidates.py"
+      - "tests/test-apply-unique-export-name-resolutions.py"
+      - "tests/test-build-artwork-contact-sheets.py"
+      - "tests/test-build-sctx-contact-sheets.py"
+      - "tests/test-audit-sc-container-versions.py"
+      - "tests/test-audit-sc5-parser-compatibility.py"
+      - "tests/test-build-sc-export-contact-sheets.py"
+      - "tests/test-build-sc6-export-contact-sheets.py"
+      - "tests/test-build-artwork-mapping-candidates.py"
+      - ".github/workflows/audit-catalog-consistency.yml"
+      - "data/latest.json"
+      - "data/generated/**/coverage.json"
+      - "data/generated/**/global-id-index/manifest.json"
+      - "data/generated/**/id-index/manifest.json"
+      - "data/generated/**/scindex-catalog/manifest.json"
+      - "data/generated/**/asset-map/manifest.json"
+      - "data/generated/**/artwork-registry/registry.json"
+      - "data/generated/**/artwork-registry/item-inventory.candidates.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# This workflow may commit generated asset-map updates to the PR branch.
+# Serialize runs for the same PR/ref to avoid non-fast-forward push races.
+concurrency:
+  group: archive-catalog-resolution-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog-consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned preview and parser dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+          command -v sc5-parser
+          QT_QPA_PLATFORM=offscreen python3 -c "from sc_studio.document import Document; from sc_studio.rendering import Renderer; print('SC-Studio v6 runtime imports OK')"
+      - name: Compile audit and artwork preview utilities
+        run: |
+          python3 -m py_compile scripts/audit-catalog-consistency.py
+          python3 -m py_compile scripts/audit-unresolved-export-candidates.py
+          python3 -m py_compile scripts/apply-unique-export-name-resolutions.py
+          python3 -m py_compile scripts/build-artwork-contact-sheets.py
+          python3 -m py_compile scripts/build-sctx-contact-sheets.py
+          python3 -m py_compile scripts/audit-sc-container-versions.py
+          python3 -m py_compile scripts/audit-sc5-parser-compatibility.py
+          python3 -m py_compile scripts/build-sc-export-contact-sheets.py
+          python3 -m py_compile scripts/build-sc6-export-contact-sheets.py
+          python3 -m py_compile scripts/build-artwork-mapping-candidates.py
+      - name: Run audit and resolution regression tests
+        run: |
+          python3 tests/test-audit-catalog-consistency.py
+          python3 tests/test-audit-unresolved-export-candidates.py
+          python3 tests/test-apply-unique-export-name-resolutions.py
+          python3 tests/test-build-artwork-contact-sheets.py
+          python3 tests/test-build-sctx-contact-sheets.py
+          python3 tests/test-audit-sc-container-versions.py
+          python3 tests/test-audit-sc5-parser-compatibility.py
+          python3 tests/test-build-sc-export-contact-sheets.py
+          python3 tests/test-build-sc6-export-contact-sheets.py
+          python3 tests/test-build-artwork-mapping-candidates.py
+      - name: Resolve active catalog fingerprint
+        run: |
+          ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
+          echo "ACTIVE_VERSION=$ACTIVE_VERSION" >> "$GITHUB_ENV"
+      - name: Apply exact unique export-name resolutions
+        id: apply_unique
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          python3 scripts/apply-unique-export-name-resolutions.py \
+            --version-root "data/generated/$ACTIVE_VERSION" \
+            --report /tmp/unique-export-resolution-report.json
+      - name: Record no-write resolution report
+        if: steps.apply_unique.outcome == 'skipped'
+        run: |
+          printf '%s\n' '{"resolvedCount":0,"reason":"Automatic data resolution is restricted to same-repository pull requests."}' \
+            > /tmp/unique-export-resolution-report.json
+      - name: Audit active catalog manifests after exact resolutions
+        run: python3 scripts/audit-catalog-consistency.py --output /tmp/catalog-consistency-report.json
+      - name: Validate all canonical artwork candidate files and source rows
+        run: |
+          python3 scripts/validate-artwork-registry.py \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --check-files
+      - name: Build exact GlobalID-to-artwork mapping candidate index
+        run: |
+          python3 scripts/build-artwork-mapping-candidates.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --output "data/generated/$ACTIVE_VERSION/artwork-registry/mapping-candidates.json"
+
+      - name: Audit remaining unresolved asset references
+        run: |
+          python3 scripts/audit-unresolved-asset-refs.py \
+            --version-root "data/generated/$ACTIVE_VERSION" \
+            --summary-only \
+            > /tmp/unresolved-reference-report.json
+      - name: Audit remaining export-name candidates without guessing
+        run: |
+          python3 scripts/audit-unresolved-export-candidates.py \
+            --version-root "data/generated/$ACTIVE_VERSION" \
+            --output /tmp/unresolved-export-candidates.json
+      - name: Build integrity-checked PNG artwork contact sheets
+        run: |
+          python3 scripts/build-artwork-contact-sheets.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output-dir /tmp/artwork-contact-sheets \
+            --report /tmp/artwork-contact-sheet-report.json
+      - name: Audit SC container header versions and binary integrity
+        run: |
+          python3 scripts/audit-sc-container-versions.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output /tmp/sc-container-version-report.json
+
+      - name: Probe verified SC v5 containers with the pinned parser
+        run: |
+          python3 scripts/audit-sc5-parser-compatibility.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output /tmp/sc5-parser-compatibility-report.json
+
+      - name: Build integrity-checked SCTX ASTC mip-zero contact sheets
+        run: |
+          python3 scripts/build-sctx-contact-sheets.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output-dir /tmp/sctx-contact-sheets \
+            --report /tmp/sctx-contact-sheet-report.json \
+            --strict
+
+      - name: Extract safe SC v5 exports with verified external textures
+        run: |
+          python3 scripts/build-sc-export-contact-sheets.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output-dir /tmp/sc-export-previews \
+            --report /tmp/sc-export-preview-report.json
+
+      - name: Parse SC2 v6 and build dependency-checked export contact sheets
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/build-sc6-export-contact-sheets.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output-dir /tmp/sc6-export-previews \
+            --report /tmp/sc6-export-preview-report.json \
+            --scale 0.5 \
+            --max-animation-samples 3
+
+      - name: Upload consistency and resolution reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: active-catalog-consistency-audit
+          path: |
+            /tmp/catalog-consistency-report.json
+            /tmp/unresolved-reference-report.json
+            /tmp/unresolved-export-candidates.json
+            /tmp/unique-export-resolution-report.json
+            /tmp/artwork-contact-sheet-report.json
+            /tmp/sctx-contact-sheet-report.json
+            /tmp/sc-container-version-report.json
+            /tmp/sc5-parser-compatibility-report.json
+            /tmp/sc-export-preview-report.json
+            /tmp/sc6-export-preview-report.json
+            data/generated/${{ env.ACTIVE_VERSION }}/artwork-registry/mapping-candidates.json
+            /tmp/artwork-contact-sheets/
+            /tmp/sctx-contact-sheets/
+            /tmp/sc-export-previews/
+            /tmp/sc6-export-previews/
+          if-no-files-found: error
+      - name: Commit exact reference resolutions to the PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git add "data/generated/$ACTIVE_VERSION/asset-map"
+          git add "data/generated/$ACTIVE_VERSION/artwork-registry/mapping-candidates.json"
+          if git diff --cached --quiet; then
+            echo "No new exact export resolutions to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: resolve exact unique export-name references"
+          git push origin "HEAD:$GITHUB_HEAD_REF"

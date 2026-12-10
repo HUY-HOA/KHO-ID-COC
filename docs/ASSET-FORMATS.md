@@ -57,3 +57,37 @@ Authentication/service configuration, telemetry bridge scripts, platform binarie
 The support-assets directory holds 24 font resources, 92 shader files and the exact fingerprint.json extracted from the APK. The fingerprint confirms the embedded game-data version and the game's file inventory; it is not itself an asset ID map. Its version and SHA-1 are summarized in fingerprint-summary.json and validated against the original extracted JSON.
 
 Fonts and shaders are supporting resources, not standalone images or 3D geometry. Do not map them to a building or troop artwork field merely because they are stored beside the visual catalog.
+
+## Generated SCTX previews
+
+The archive now has an offline preview builder: `scripts/build-sctx-contact-sheets.py`. It reads only canonical registry SCTX candidates, rechecks each source file's byte size and SHA-256, parses the SCTX container, validates mipmap-0 length/hash evidence, decompresses the payload when required, and decodes the ASTC mip-zero image into generated contact sheets.
+
+The preview builder is intentionally separate from source extraction:
+- Original SCTX bytes, manifests and SHA-256 values are never rewritten.
+- Only mipmap level 0 is converted for visual inspection; lower mip levels remain in the original payload.
+- The report retains asset ID, source storage path, size/hash and texture format/dimensions.
+- Preview success does not prove the texture belongs to a specific GlobalID, model, Base, role or level. It does not approve an artwork candidate or create a mapping.
+- The preview tool is an offline CI aid, not the Android runtime renderer.
+
+CI pins `texture2ddecoder==1.0.6` for ASTC block decoding. The PyPI project documents the BGRA output contract and identifies the wrapper/codecs as MIT-licensed: [texture2ddecoder on PyPI](https://pypi.org/project/texture2ddecoder/). The dependency is used only in the preview workflow; it is not copied into the game APK or runtime application.
+## SC container header and version-specific inspection
+
+The archive includes `scripts/audit-sc-container-versions.py`. It rechecks every canonical SC candidate against its stored byte length and SHA-256, then classifies the header using the exact `SC` magic, little-endian version and descriptor byte range. A version-5 header is only a `SC_V5_CANDIDATE`; it is not automatically treated as a successfully parsed file.
+
+For version-5 candidates only, `scripts/audit-sc5-parser-compatibility.py` invokes the pinned upstream `sc5-parser` tool in read-only `--info` mode. Non-v5 or invalid headers are skipped. The parser is pinned at commit `9108080256a0df6cd772d81afdbc26047d79d78d` and declared MIT by upstream. No parser source is vendored into this archive.
+
+Full license and dependency provenance is recorded in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). A successful `--info` result is a format-inspection result only; it does not prove that every export has all dependencies, that an image matches an item/Base/level, or that an Android renderer is available.
+## SC2 v6 containers and export previews
+
+The APK-derived SC header audit identified the active catalog's SC files as version 6. SC v6 has a different header layout from v5: two flag bytes follow the version, then the descriptor length and FlatBuffer header. `scripts/audit-sc-container-versions.py` parses that layout separately and verifies each file against the canonical registry size/SHA-256.
+
+For v6 containers, CI uses the pinned upstream [SC-Studio](https://github.com/rawnullbyte/SC-Studio) reader at commit `be656dcd12ac88d1ca7986c8985dacb812bf9506`. `scripts/build-sc6-export-contact-sheets.py` reads canonical files with its `Document.load` API, checks each external texture reference against the exact stored path, byte length and SHA-256, then renders named resources with the upstream offline `Renderer` and assembles contact sheets.
+
+External `.sctx` sidecars are not passed to an unsupported generic texture decoder. The workflow uses the archive's SCTX parser and ASTC mip-zero decoder, after container and payload integrity checks. If a sidecar is missing, not in the canonical asset inventory, has a hash mismatch or uses an unsupported external format, the container is recorded as dependency-blocked and is not previewed.
+
+The SC-Studio output is an **approximate preview**, not a match for Titan Engine/game rendering. By default, animated exports are sampled at up to three frames (first, middle and last), not every frame. A preview is not approval of item, Base, role or level mapping. Original SC/SCTX bytes and canonical approval states are never changed.
+
+The upstream parser is GPL-3.0-or-later and is installed transiently at a pinned commit during CI; it is not copied into this repository or an application package. Full dependency and schema licenses are listed in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
+### SC v6 review scope — direct item exports only
+
+The SC v6 preview workflow derives its export allowlist from `logic-asset-links/manifest.json`. It passes an export to the renderer only when the source row has a direct GlobalID and `assetdata.scindex/movie-clip` provides an exact `(SWF path, ExportName)` tuple linked to the same stored SC bundle. Continuation-row exports and other context-only references are deliberately excluded from direct item previews. This bounds preview work to item-backed resources and prevents a level continuation from being rendered as a separate identity.

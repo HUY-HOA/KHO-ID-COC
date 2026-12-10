@@ -8,7 +8,7 @@
 
 ## Snapshot hiện hành và ưu tiên tài liệu
 
-Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.036 matched và 134 unresolved; overall coverage vẫn partial. Chi tiết và phân loại 134 unresolved nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork registry có 1.826 direct CSV GlobalID identities và 1.904 APK-derived binary asset candidates; mỗi item/asset giữ source provenance. Tất cả asset candidate vẫn NEEDS_REVIEW, Base/role UNKNOWN và mappings còn 0. Odin workflow 48509797912 đã decode metadata cho 422/422 GLB; 945 SCTX cũng đã qua integrity/mipmap audit. Báo cáo logic 3D links 48526887849 ghi nhận 1.472 sc3d refs từ 339 GlobalID với exact path/UUID joins; 215 binary refs stored/hash verified, 1.257 metadata-only. Đây chưa phải Android renderer test. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
+Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.167 matched và 3 unresolved sau exact-export crosswalk; overall coverage vẫn partial. 131 reference được giải quyết bằng exact unique export-name + container/path + stored-binary evidence; 3 Town Hall base exports còn ambiguous. Chi tiết nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork registry có 1.826 direct CSV GlobalID identities và 1.904 APK-derived binary asset candidates; mỗi item/asset giữ source provenance. Tất cả asset candidate vẫn NEEDS_REVIEW, Base/role UNKNOWN và mappings còn 0. Odin workflow 48509797912 đã decode metadata cho 422/422 GLB; 945 SCTX cũng đã qua integrity/mipmap audit. Báo cáo logic 3D links 48526887849 ghi nhận 1.472 sc3d refs từ 339 GlobalID với exact path/UUID joins; 215 binary refs stored/hash verified, 1.257 metadata-only. Đây chưa phải Android renderer test. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
 
 **Quy tắc đọc tài liệu:** `docs/CURRENT-STATUS.md` và manifest đang hoạt động là nguồn trạng thái kỹ thuật có thẩm quyền. Những đoạn trong sổ này và trong lịch sử yêu cầu nhắc 20/21 SCINDEX, decoder assetdata failed/ENOENT, hoặc nói chưa có CLI truy vấn TID/InfoTID phải được xem là snapshot lịch sử đã superseded. Không dùng các số lịch sử đó để mô tả trạng thái hiện tại; vẫn giữ chúng để truy vết quyết định và quá trình sửa lỗi.
 
@@ -180,7 +180,7 @@ Catalog:
 - ID index: 365.422 identifier-like entries.
 - GlobalID index: 14.014 GlobalID duy nhất, 17.080 source references; CSV có 3.690 GlobalID references, SCINDEX có 13.390 entries.
 - assets.scdb: 6.515 rows, 357 ShortID duy nhất, 6.515 UUID. Manifest ghi 4.962 hàng thuộc nhóm 3D; đây là metadata classification, không phải 4.962 mô hình đã render.
-- Asset map: 10.295 records, 4.992 records được lưu thành file; 14.170 asset references, 14.036 matched, 134 unresolved.
+- Asset map: 10.295 records, 4.992 records được lưu thành file; 14.170 asset references, 14.167 matched, 3 unresolved (131 resolved by exact unique movie-clip export evidence).
 - Direct APK files: 317 direct 2D/UI; 631 direct 3D (422 GLB, 138 SCTX, 71 PNG companion).
 - Visual base attachments: 1.122 payload (341 SC, 781 SCTX).
 - Validator snapshot: 4.999/4.999 physical payload file được xác minh size/hash ở lần workflow đã công bố.
@@ -199,7 +199,7 @@ Chức năng tra cứu hiện có:
 2. Mở rộng query/index cho TID, InfoTID, internal Name, localization và field tùy ý; không gộp namespace.
 3. Điều tra `data/assetdata.scindex` và cảnh báo parser SCINDEX; giữ nguyên binary nguồn và báo cáo lỗi.
 4. Bổ sung công cụ audit/validator trùng ID, missing fields, ID namespace, duplicates và provenance.
-5. Rà soát asset-map theo logic row continuation, export/container, ShortID/UUID/path; xử lý 134 unresolved bằng exact source evidence, không fuzzy.
+5. Rà soát asset-map theo logic row continuation, export/container, ShortID/UUID/path; 131 unresolved đã được xử lý bằng exact source evidence, còn 3 ambiguous phải giữ unresolved cho tới khi có nguồn phân định container.
 6. Hoàn thiện mapping 2D: PNG/SI/SC/SCTX, attachment, SC export, entity icon và level artwork.
 7. Hoàn thiện 3D: GLB/SC3D, textures, materials, skeleton/rig, animation, particle/effects, dependency graph, storage cho file lớn và preview/render tests.
 8. Hoàn thiện canonical artwork registry và resolver strict Base/role/level; đưa 246-ID baseline cũ thành regression input nếu catalog hiện tại còn tương thích, nếu không thì tính baseline mới.
@@ -363,3 +363,52 @@ Current registry snapshot:
 The old Section 18 Base-evidence report counts predate the deeplink enum proof and are historical. The latest authoritative state is the refreshed candidate inventory and canonical registry. CI: [candidate registry run 48532688266](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688266), [validator tests 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
 
 No asset or mapping was deleted or cleared. The seeder now preserves all existing binary candidates and mappings when refreshing item identities. Do not begin COC-LIO integration yet: artwork mapping and runtime renderer verification remain incomplete.
+
+
+## 24. Exact asset reference resolution — latest state 10/12/2026
+
+Kho đã có rule và công cụ để giải quyết export references chỉ khi bằng chứng APK đủ duy nhất. Workflow [48599268387](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268387) tự chạy resolver trên nhánh PR, cập nhật đồng bộ ba mirror của asset-map và commit dữ liệu vào branch. 131/134 unresolved được matched chính xác; 3 `OverrideExportNameBase` của Archer/Barbarian/Wizard Town Hall vẫn ambiguous giữa `sc/building_bases.sc` và `sc/buildings.sc`. ID lookup workflow [48599268659](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268659) cũng passed.
+
+State hiện tại: 14.167/14.170 asset references matched, 3 unresolved; 1.826 canonical artwork items vẫn chưa có artwork mappings, 1.904 binary candidates vẫn NEEDS_REVIEW, Base UNKNOWN ở 1.722 item. Đây là tiến triển trong asset-container crosswalk, chưa phải artwork approval, renderer validation hoặc 100% game coverage. PR #2 vẫn Draft, chưa merge vào main.
+
+## 25. Full GlobalID source-namespace audit — 11/12/2026
+
+The repository now includes a full audit of the 14,014 distinct values in `global-id-index/` and all 17,080 source references. The audit verifies all 3,690 CSV references against exact raw rows and explicitly separates:
+- 1,826 direct `logic/` CSV references (entity candidates, not automatically artwork-approved items);
+- 1,864 non-logic CSV references (source-specific identifiers, not presumed game items);
+- 13,390 SCINDEX references (resource/index namespace, not promoted to entity identities).
+
+The audit script, tests, workflow and report guide are:
+- `scripts/audit-global-id-reference-coverage.py`
+- `tests/test-audit-global-id-reference-coverage.py`
+- `.github/workflows/audit-global-id-reference-coverage.yml`
+- `docs/GLOBAL-ID-REFERENCE-AUDIT.md`
+
+The workflow watches both `tables/logic/**` and `tables/csv/**`, validates the exact source rows, and uploads a complete report. CI had passed on the source branch before this audit was brought into the archive-consistency work branch; the integrated branch must run its own checks before acceptance.
+
+This audit does not change artwork item identity or mapping status. Keep the current asset-map result at 14,167 matched / 3 unresolved. The remaining three Town Hall base exports are genuinely ambiguous between containers and must not be guessed. The overall catalog remains partial because artwork mapping/review, unavailable APK binaries, dependency mapping and runtime renderer validation remain incomplete.
+## 26. SC container audit and texture preview tooling — 11/12/2026
+
+The GitHub archive now contains:
+- A size/SHA-verified SC container header classifier that distinguishes exact header versions and only flags v5 candidates when the `SC` magic, version field and descriptor range are structurally valid.
+- A compatibility probe that calls upstream `sc5-parser --info` only for SC v5 candidates. The upstream parser is installed transiently at fixed commit `9108080256a0df6cd772d81afdbc26047d79d78d`; it is not vendored.
+- An offline SCTX ASTC mipmap-0 preview builder. It validates source size/SHA, SCTX container layout, decoded payload size and mipmap hash before creating contact sheets.
+
+These are archive/preview tools, not runtime renderers and not artwork approval. Original SCTX/SC binaries remain unchanged, and no GlobalID/Base/level mapping is inferred. The CI report must be inspected before calling the parser or preview pipeline successful. Licenses and dependency pins are documented in `THIRD-PARTY-NOTICES.md`.
+## 27. SC2 v6 reader and approximate export preview — 11/12/2026
+
+The APK's 342 `.sc` candidates are version 6, so the v5-only parser is not used on them. The SC header audit was corrected to account for v6 flag bytes and the descriptor-size field at the v6 offset; a regression test asserts this layout.
+
+Added `scripts/build-sc6-export-contact-sheets.py` and its tests. It opens only exact SC v6 candidates with the pinned `rawnullbyte/SC-Studio` reader at commit `be656dcd12ac88d1ca7986c8985dacb812bf9506`. The reader builds a read-only document model, verifies exact external texture path/size/SHA against the registry, uses the archive's SCTX ASTC mip-zero preview decoder for SCTX sidecars and builds contact sheets from named resources.
+
+The preview renderer is approximate, not Titan Engine. Animated resources are sampled (up to first/middle/last frames) by default; any missing/unverified sidecar blocks preview, and per-resource render errors remain visible in the report. No SC/SCTX source files, canonical IDs, approval statuses or artwork mappings are modified. SC-Studio is GPL-3.0-or-later and transient CI-only; its provenance is recorded in `THIRD-PARTY-NOTICES.md`.
+## 28. Exact GlobalID-to-artwork candidate index — 11/12/2026
+
+The repository now has `scripts/build-artwork-mapping-candidates.py` and `tests/test-build-artwork-mapping-candidates.py`. The catalog-consistency workflow builds `data/generated/<fingerprint>/artwork-registry/mapping-candidates.json` from direct logic-asset links and the canonical artwork inventory.
+
+The generator rechecks each direct GlobalID source reference against the canonical item's table/row/GlobalID/Name evidence, then records exact direct path and SC ExportName relations with matching asset-map/storage SHA-256 when stored. Level continuation rows are included only as separate context-only candidates and do not inherit a direct item identity.
+
+The generated file is only a review index. It does not create or update canonical `registry.json` mappings, infer Base/role/level/form, or approve any candidate. `mappings` remains the sole canonical runtime mapping layer and must continue to require explicit evidence and review.
+## 29. SC v6 preview allowlist refinement — 11/12/2026
+
+The SC v6 preview builder now derives an exact allowlist from `logic-asset-links`: only direct GlobalID source rows with a matched `(SWF path, ExportName)` tuple and the same stored SC asset are rendered. Continuation-level rows stay context-only and are excluded from direct-item rendering. This prevents redundant rendering of unrelated exports and avoids visually promoting an inherited level row to its own item.

@@ -5962,18 +5962,44 @@
         {
           "field": "BannerSWF",
           "value": "badge_lvl1",
-          "relation": "asset_file_or_container",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
-          "export_name": null,
-          "status": "unresolved",
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "badge_lvl1",
+          "status": "matched",
           "table": "logic/alliance_levels",
           "source_file": "logic/alliance_levels.csv",
           "source_row_index": 3,
           "global_id": null,
           "entity_name": "1",
-          "text_id": null
+          "text_id": null,
+          "container_reference": "sc/ui.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22646,
+            "source_key_index": 23959,
+            "source_key_hex": "06bca9b307a947768bef76c8e380b7a6",
+            "payload_sha256": "dcce0218b59c8762fb995f7e70a4a44dad468e954de1813f4fea3fe103e2603b",
+            "payload_offset": 2810136,
+            "payload_size": 56,
+            "path_evidence": {
+              "value_index_path": "sc/ui.sc",
+              "flatbuffer_swf_path": "sc/ui.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_type": "SWF",
+            "asset_filename": "sc/ui.sc",
+            "storage_path": "attachment-assets/files/sc/ui.sc",
+            "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+          }
         }
       ]
     },
@@ -5990,18 +6016,44 @@
         {
           "field": "BannerSWF",
           "value": "badge_lvl2",
-          "relation": "asset_file_or_container",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
-          "export_name": null,
-          "status": "unresolved",
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "badge_lvl2",
+          "status": "matched",
           "table": "logic/alliance_levels",
           "source_file": "logic/alliance_levels.csv",
           "source_row_index": 7,
           "global_id": null,
           "entity_name": "5",
-          "text_id": null
+          "text_id": null,
+          "container_reference": "sc/ui.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22647,
+            "source_key_index": 23960,
+            "source_key_hex": "708133219ac046cd862772b4c312e4cd",
+            "payload_sha256": "e4fd0271fea7bf896d55cb1d85118a18291ccd802905990ff2c792a0225e8caf",
+            "payload_offset": 2810208,
+            "payload_size": 56,
+            "path_evidence": {
+              "value_index_path": "sc/ui.sc",
+              "flatbuffer_swf_path": "sc/ui.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_type": "SWF",
+            "asset_filename": "sc/ui.sc",
+            "storage_path": "attachment-assets/files/sc/ui.sc",
+            "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+          }
         }
       ]
     },
@@ -6018,18 +6070,44 @@
         {
           "field": "BannerSWF",
           "value": "badge_lvl3",
-          "relation": "asset_file_or_container",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
-          "export_name": null,
-          "status": "unresolved",
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "badge_lvl3",
+          "status": "matched",
           "table": "logic/alliance_levels",
           "source_file": "logic/alliance_levels.csv",
           "source_row_index": 11,
           "global_id": null,
           "entity_name": "9",
-          "text_id": null
+          "text_id": null,
+          "container_reference": "sc/ui.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22648,
+            "source_key_index": 23961,
+            "source_key_hex": "b12b8189247b4b2c9d4f34ab93de4988",
+            "payload_sha256": "616298f71cb7bea615654af879f9f8c05badb8585c14cc99b7131e54cab885b4",
+            "payload_offset": 2810280,
+            "payload_size": 56,
+            "path_evidence": {
+              "value_index_path": "sc/ui.sc",
+              "flatbuffer_swf_path": "sc/ui.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_type": "SWF",
+            "asset_filename": "sc/ui.sc",
+            "storage_path": "attachment-assets/files/sc/ui.sc",
+            "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+          }
         }
       ]
     },
@@ -6046,18 +6124,44 @@
         {
           "field": "BannerSWF",
           "value": "badge_lvl4",
-          "relation": "asset_file_or_container",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
-          "export_name": null,
-          "status": "unresolved",
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "badge_lvl4",
+          "status": "matched",
           "table": "logic/alliance_levels",
           "source_file": "logic/alliance_levels.csv",
           "source_row_index": 13,
           "global_id": null,
           "entity_name": "11",
-          "text_id": null
+          "text_id": null,
+          "container_reference": "sc/ui.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22649,
+            "source_key_index": 23962,
+            "source_key_hex": "97cde29ddf754f0e85d9f8f95f804c9f",
+            "payload_sha256": "764161a3914591fae3037fa8a5fc4170b845c534069f9f22818a188709a47e88",
+            "payload_offset": 2810352,
+            "payload_size": 56,
+            "path_evidence": {
+              "value_index_path": "sc/ui.sc",
+              "flatbuffer_swf_path": "sc/ui.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_type": "SWF",
+            "asset_filename": "sc/ui.sc",
+            "storage_path": "attachment-assets/files/sc/ui.sc",
+            "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+          }
         }
       ]
     },
@@ -6074,18 +6178,44 @@
         {
           "field": "BannerSWF",
           "value": "badge_lvl5",
-          "relation": "asset_file_or_container",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
-          "export_name": null,
-          "status": "unresolved",
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "badge_lvl5",
+          "status": "matched",
           "table": "logic/alliance_levels",
           "source_file": "logic/alliance_levels.csv",
           "source_row_index": 15,
           "global_id": null,
           "entity_name": "13",
-          "text_id": null
+          "text_id": null,
+          "container_reference": "sc/ui.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22650,
+            "source_key_index": 23963,
+            "source_key_hex": "190c0584800449cea2f51983c5d2f251",
+            "payload_sha256": "006db0b486c440dc3b315ae55b98dab13d6a83a50025b9ae8362cb91c47e7fc7",
+            "payload_offset": 2810424,
+            "payload_size": 56,
+            "path_evidence": {
+              "value_index_path": "sc/ui.sc",
+              "flatbuffer_swf_path": "sc/ui.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_type": "SWF",
+            "asset_filename": "sc/ui.sc",
+            "storage_path": "attachment-assets/files/sc/ui.sc",
+            "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+          }
         }
       ]
     },
@@ -6102,18 +6232,44 @@
         {
           "field": "BannerSWF",
           "value": "badge_lvl5",
-          "relation": "asset_file_or_container",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
-          "export_name": null,
-          "status": "unresolved",
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "badge_lvl5",
+          "status": "matched",
           "table": "logic/alliance_levels",
           "source_file": "logic/alliance_levels.csv",
           "source_row_index": 16,
           "global_id": null,
           "entity_name": "14",
-          "text_id": null
+          "text_id": null,
+          "container_reference": "sc/ui.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22650,
+            "source_key_index": 23963,
+            "source_key_hex": "190c0584800449cea2f51983c5d2f251",
+            "payload_sha256": "006db0b486c440dc3b315ae55b98dab13d6a83a50025b9ae8362cb91c47e7fc7",
+            "payload_offset": 2810424,
+            "payload_size": 56,
+            "path_evidence": {
+              "value_index_path": "sc/ui.sc",
+              "flatbuffer_swf_path": "sc/ui.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_type": "SWF",
+            "asset_filename": "sc/ui.sc",
+            "storage_path": "attachment-assets/files/sc/ui.sc",
+            "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+          }
         }
       ]
     },
@@ -6130,18 +6286,44 @@
         {
           "field": "BannerSWF",
           "value": "badge_lvl6",
-          "relation": "asset_file_or_container",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
-          "export_name": null,
-          "status": "unresolved",
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "badge_lvl6",
+          "status": "matched",
           "table": "logic/alliance_levels",
           "source_file": "logic/alliance_levels.csv",
           "source_row_index": 17,
           "global_id": null,
           "entity_name": "15",
-          "text_id": null
+          "text_id": null,
+          "container_reference": "sc/ui.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22651,
+            "source_key_index": 23964,
+            "source_key_hex": "1842b61d16824b9caf19196a2a6d9d3e",
+            "payload_sha256": "7d8a3d95d45444a761291805dc75a93fec869a2788d27cdfa84949a7471e1a78",
+            "payload_offset": 2810496,
+            "payload_size": 56,
+            "path_evidence": {
+              "value_index_path": "sc/ui.sc",
+              "flatbuffer_swf_path": "sc/ui.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_type": "SWF",
+            "asset_filename": "sc/ui.sc",
+            "storage_path": "attachment-assets/files/sc/ui.sc",
+            "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+          }
         }
       ]
     },
@@ -6158,18 +6340,44 @@
         {
           "field": "BannerSWF",
           "value": "badge_lvl7",
-          "relation": "asset_file_or_container",
-          "match_method": null,
-          "asset_keys": [],
-          "matched_asset_filenames": [],
-          "export_name": null,
-          "status": "unresolved",
+          "relation": "export_inside_asset_container",
+          "match_method": "exact_unique_export_name_from_assetdata_scindex",
+          "asset_keys": [
+            "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
+          ],
+          "matched_asset_filenames": [
+            "sc/ui.sc"
+          ],
+          "export_name": "badge_lvl7",
+          "status": "matched",
           "table": "logic/alliance_levels",
           "source_file": "logic/alliance_levels.csv",
           "source_row_index": 18,
           "global_id": null,
           "entity_name": "16",
-          "text_id": null
+          "text_id": null,
+          "container_reference": "sc/ui.sc",
+          "resolution_evidence": {
+            "source": "data/assetdata.scindex",
+            "source_table": "movie-clip",
+            "source_row_index": 22652,
+            "source_key_index": 23965,
+            "source_key_hex": "8690924e264645f18cbebcfb0ae48cc6",
+            "payload_sha256": "bb1fb06fcba621b7f4cf8ce2b90d7768ab97d023c0af4b80882ef968ac43fe56",
+            "payload_offset": 2810568,
+            "payload_size": 56,
+            "path_evidence": {
+              "value_index_path": "sc/ui.sc",
+              "flatbuffer_swf_path": "sc/ui.sc",
+              "paths_match": true
+            },
+            "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+            "asset_type": "SWF",
+            "asset_filename": "sc/ui.sc",
+            "storage_path": "attachment-assets/files/sc/ui.sc",
+            "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
+          }
         }
       ]
     },

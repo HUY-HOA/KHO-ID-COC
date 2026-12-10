@@ -59,14 +59,40 @@ Có warning lịch sử về physical row count/trailing bytes trong một SCIND
 | Asset records | 10.295 |
 | Asset records có file thực được lưu | 4.992 |
 | Tham chiếu tài nguyên từ logic | 14.170 |
-| Tham chiếu matched exact | 14.036 |
-| Tham chiếu unresolved | 134 |
+| Tham chiếu matched exact | 14.167 |
+| Tham chiếu unresolved | 3 |
 
 Validator snapshot trong workflow build đã xác minh 4.999/4.999 payload files về size/SHA-256 tại lần xuất bản tương ứng. Con số này là số payload file được kiểm tra, không phải số asset record có binary; không được nhầm với 4.992 asset records stored.
 
-### Phân loại 134 tham chiếu unresolved
+### 3 unresolved references còn lại sau exact-export crosswalk
 
-Đã đọc toàn bộ 15 chunk trong `asset-map/references/`: tổng cộng 14.170 references, gồm 14.036 matched và 134 unresolved. 134 là số lần tham chiếu, không phải số asset/file duy nhất.
+Bản đồ ban đầu có 134 unresolved references. Audit exact-export mới đã tìm thấy **131 tham chiếu có đúng một movie-clip row, một container và một asset binary được lưu** bằng phép so khớp `export_name` chính xác, phân biệt hoa thường. Các tham chiếu này đã được chuyển sang `matched` và đồng bộ trong ba lớp `references/`, `game-entities/` và `by-global-id/`; mỗi hàng giữ SCINDEX key, payload hash/offset, path evidence và asset UUID/SHA-256. CI xác nhận 131 top-level refs, 131 game-entity refs và 4 GlobalID refs đã cập nhật.
+
+| Bảng nguồn | Field | Đã resolve | Còn unresolved |
+|---|---|---:|---:|
+| `logic/alliance_levels` | `BannerSWF` | 8 | 0 |
+| `logic/collection_rarities` | `CounterExportName` | 4 | 0 |
+| `logic/gem_bundles` | `ShopItemExportName` | 6 | 0 |
+| `logic/gem_bundles` | `ShopInfoItemExportName` | 6 | 0 |
+| `logic/special_abilities` | `IconExportName` | 12 | 0 |
+| `logic/special_abilities` | `OverrideExportName` | 54 | 0 |
+| `logic/special_abilities` | `OverrideExportNameBase` | 32 | 3 |
+| `logic/special_abilities` | `OverrideConstructionExportName` | 4 | 0 |
+| `logic/special_abilities` | `OverrideUpgradeExportName` | 1 | 0 |
+| `logic/special_abilities` | `OverrideLockedExportName` | 1 | 0 |
+| `logic/special_abilities` | `OverrideDamagedExportName` | 3 | 0 |
+| **Tổng** | | **131** | **3** |
+
+Ba tham chiếu còn lại đều thuộc `logic/special_abilities.OverrideExportNameBase`:
+- Row 1964, `ArcherTownHallVariantAbility`: `townhall_base`.
+- Row 1966, `BarbarianTownHallVariantAbility`: `townhall_lvl10_base`.
+- Row 1968, `WizardTownHallVariantAbility`: `townhall_base`.
+
+Mỗi tên có hai exact movie-clip candidates: `sc/building_bases.sc` và `sc/buildings.sc`; cả hai container đều có file đã lưu và hash hợp lệ. Vì source row không chỉ rõ container nên không chọn một trong hai. Cả ba giữ nguyên `unresolved`.
+
+#### Breakdown của 134 unresolved trước khi áp dụng exact-export crosswalk (lịch sử)
+
+Đây là snapshot điều tra ban đầu, trước khi 131 tham chiếu trên được xử lý; không dùng nó làm trạng thái hiện hành.
 
 | Bảng nguồn | Field | References | Unique values | Nhận định hiện tại |
 |---|---|---:|---:|---|
@@ -83,7 +109,6 @@ Validator snapshot trong workflow build đã xác minh 4.999/4.999 payload files
 | `logic/special_abilities` | `OverrideDamagedExportName` | 3 | 3 | Thiếu container path exact. |
 | **Tổng** | | **134** | | |
 
-Không được đổi các mục này thành `not_in_apk` chỉ vì chưa có exact join. Hiện chúng được phân loại là thiếu ngữ cảnh định vị/container hoặc export tuple; muốn giải quyết phải tìm bằng chứng APK-derived về container path và đúng ExportName. Không dùng basename/fuzzy match hoặc đoán container.
 
 ## 4. Assetdata exact crosswalk
 
@@ -152,17 +177,19 @@ Công cụ đã có:
 - `scripts/audit-unresolved-asset-refs.py`: đọc reference chunks, kiểm tra count với asset-map manifest, nhóm unresolved theo table/field/relation/status và xuất JSON/Markdown; không tự đoán path/container hoặc đổi status.
 - `schemas/artwork-registry.schema.json` + `scripts/validate-artwork-registry.py`: schema và validator strict cho canonical artwork registry; tách binary verification khỏi mapping verification, kiểm Base/role/level/form, aliasGroup, sharedAssetException, source rows và hash file.
 - `scripts/decode-multitable-scindex.py`: decode multi-table SCINDEX assetdata.
+- `scripts/audit-catalog-consistency.py`: đối chiếu fingerprint, CSV, GlobalID, ID-index, SCINDEX, asset-map và canonical artwork registry; kiểm source-inventory SHA-256, số lượng chunk và trạng thái current-vs-historical. Báo cáo tách internal consistency khỏi các gap coverage đã biết.
 
 Các lần chạy thành công đã xác minh:
 - Build APK-derived catalog: [run 48398997163](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48398997163).
-- Test ID lookup tools: [run 48399195302](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399195302).
-- Test multi-table SCINDEX decoder: [run 48399239151](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399239151).
+- Test ID lookup tools (current PR head): [run 48595132488](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48595132488).
+- Multi-table SCINDEX decoder test: [run 48399239151](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399239151).
+- Archive-wide manifest/artwork consistency audit: [run 48595132448](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48595132448), success; canonical artwork validator `--check-files` and unresolved-reference audit also passed in that run.
 
-Các run trên xác minh công cụ và parser ở các mốc trước. Đợt phát triển 10/12/2026 mới nhất có CI riêng cho audit, inventory và canonical registry; xem Section 11.
+Audit workflow artifact: `active-catalog-consistency-audit`. The latest post-resolution audit reports internalConsistency=PASS, 14,167/14,170 references matched and 3 ambiguous references remaining. This does **not** mean 100% game-data or artwork coverage: 1,826 artwork items remain without mappings, 1,904 binary candidates remain awaiting review, and overall catalog coverage is `partial`.
 
 ## 8. Các phần chưa hoàn thành
 
-1. Xác định APK-derived container context cho 134 references unresolved; không đoán.
+1. Điều tra thêm ngữ cảnh APK/source cho 3 unresolved `OverrideExportNameBase` references (rows 1964, 1966, 1968); giữ ambiguous nếu chưa có bằng chứng chọn giữa hai container.
 2. Điều tra 462 SWF binaries không có trong APK snapshot và 8.803 movie-clip rows có bundle binary chưa stored.
 3. Tìm exact source relation cho 1.739 sound paths chưa vào asset map và 781 opaque SWF-texture keys.
 4. Canonical registry có 1.826 item identities và 1.904 binary visual candidates đã đối chiếu size/SHA-256; cả 1.904 vẫn NEEDS_REVIEW, Base/role UNKNOWN và chưa có mapping. Còn thiếu phân loại Base/role/level/form và review trực quan.
@@ -173,7 +200,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 
 ## 9. Thứ tự công việc tiếp theo
 
-1. Tiếp tục audit 134 unresolved bằng exact source path, container và ExportName.
+1. Tiếp tục điều tra 3 unresolved Town Hall base exports bằng source/schema evidence; không tự chọn giữa `sc/building_bases.sc` và `sc/buildings.sc`.
 2. Mở rộng exact 3D links từ logic/skins sang các bảng/nhóm còn lại nếu có; điều tra 1.257 3D refs chỉ có metadata, đồng thời giữ nguyên trạng thái unresolved/metadata-only.
 3. Mở rộng canonical registry: xác minh Base enum, phân role/level/form, review 1.904 binary candidates và chỉ tạo exact mappings có provenance. Hiện đã có asset inventory; chưa có mapping.
 4. Kiểm tra đầy đủ model dependencies và renderer.
@@ -213,8 +240,8 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 - Updated `docs/CURRENT-STATUS.md`, `README.md`, `PROJECT-REQUIREMENTS.md`, `docs/CHAT-CONTINUITY.md` and `docs/ARTWORK-AND-3D-SPEC.md` to make 21/21 SCINDEX the current state and mark 20/21 / ENOENT notes as historical.
 - No existing data tables, IDs, assets or binaries were removed in this batch.
 
-### Remaining work (unchanged)
-- Exact path/container resolution for 134 unresolved refs.
+### Remaining work from the pre-resolution snapshot (superseded)
+- Exact path/container resolution for the original 134 unresolved refs; 131 were subsequently resolved by exact SCINDEX export evidence, leaving 3 ambiguous.
 - Resolve or document the 462 SWF, 8.803 movie-clip bundle, 1.739 sound and 781 texture mapping/storage gaps.
 - Phân loại Base cho 1.826 direct CSV logic IDs từ enum/schema evidence; populate artwork assets/mappings bằng APK/official-source evidence.
 - Build/verify 2D+3D dependencies và actual SC/SCTX/SI/GLB renderer behavior.
@@ -341,3 +368,102 @@ CI evidence:
 - Schema/validator regression suite passed: [run 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
 
 This resolves Base only for 104 of 1,826 items. It does not complete artwork roles, level/progression classification, binary visual review, item-to-asset mapping, 3D/texture rendering or COC-LIO integration. Overall coverage remains \`partial\`.
+
+
+## 20. Archive-wide consistency gate — 10/12/2026
+
+Đã bổ sung `scripts/audit-catalog-consistency.py`, `tests/test-audit-catalog-consistency.py` và workflow `.github/workflows/audit-catalog-consistency.yml`. Audit kiểm tra sự nhất quán giữa `data/latest.json`, coverage, GlobalID index, ID index, SCINDEX manifest, asset-map manifest, canonical artwork registry và SHA-256 của candidate inventory.
+
+Workflow này là baseline pre-resolution: nó audit 134 unresolved references trước khi exact-export resolver được bổ sung. CI thành công: [run 48595132448](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48595132448). Trạng thái sau xử lý được ghi tại Section 21 và run [48599268387](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268387).
+
+Kết quả hiện hành:
+- Internal consistency: **PASS**.
+- 144/144 CSV và 21/21 SCINDEX decoded; 45.069 SCINDEX rows.
+- 365.422 ID-index entries; 14.014 unique GlobalIDs; 17.080 source references.
+- 10.295 asset records; 4.992 stored; 14.167/14.170 references matched; 3 unresolved.
+- 1.826 artwork item identities, 1.904 binary candidates, **1.826 items without mappings**. Base: 1 HOME, 103 BUILDER, 1.722 UNKNOWN. All 1.904 binary candidates remain `NEEDS_REVIEW`.
+
+Audit `PASS` chỉ xác nhận các manifest/index totals và source hashes nhất quán. Exact-export resolver đã xử lý 131 tham chiếu bằng bằng chứng duy nhất; 3 ambiguous còn lại không bị tự gán. Audit không tự gắn artwork, không chứng minh binary absent trong APK là không tồn tại ở nguồn server-side, và không nâng catalog coverage khỏi `partial`. Historical parser ENOENT của single-table decoder được giữ trong `parser_history`; current multi-table decoder status vẫn 21/21.
+
+Code và tài liệu đang nằm trên draft PR [#2](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/2), chưa merge vào `main`.
+
+
+## 21. Exact unique export-name resolution — 10/12/2026
+
+Đã thêm `scripts/apply-unique-export-name-resolutions.py` và `tests/test-apply-unique-export-name-resolutions.py`. Rule mới chỉ nhận `export_name` exact, phân biệt hoa thường, khi đúng một movie-clip row, một SWF path, path từ value-index và FlatBuffer khớp nhau, `assetFilename`/UUID khớp đúng assets.scdb/asset-map và binary đã lưu có SHA-256. Mọi kết quả giữ nguyên SCINDEX source row/key/payload evidence.
+
+Kết quả CI trên catalog thật:
+- **131/134** unresolved references được đổi sang `matched`; **3** Town Hall base exports có hai container candidates được giữ unresolved.
+- Đồng bộ 131/131 records trong `asset-map/references/`, 131/131 trong `game-entities/`, và 4/4 references có GlobalID trong `by-global-id/`.
+- Asset references: **14.167 matched / 3 unresolved** trên tổng 14.170.
+- Strict artwork registry validation `--check-files`, manifest consistency audit, unresolved-reference audit, candidate audit và regression tests đều passed.
+- Audit workflow: [run 48599268387](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268387). ID lookup workflow: [run 48599268659](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48599268659).
+- Workflow commit dữ liệu đã xác minh vào nhánh PR; branch HEAD: `83d02b3bcd5113b9fd9d43827c9c4b6bca78d690`.
+
+Internal consistency vẫn **PASS**, nhưng catalog coverage vẫn `partial`: artwork registry chưa có item-to-asset mappings, 1.722 item Base UNKNOWN và 1.904 binary artwork candidates NEEDS_REVIEW. Exact container/export crosswalk không đồng nghĩa với artwork approval hoặc Android render readiness. PR [#2](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/2) vẫn là Draft và chưa merge vào `main`.
+
+## 22. Full GlobalID namespace and raw-source coverage audit
+
+Added `scripts/audit-global-id-reference-coverage.py`, its regression tests, the `audit-global-id-reference-coverage.yml` workflow and `docs/GLOBAL-ID-REFERENCE-AUDIT.md`. This audit covers the complete `global-id-index/` and does not expand the artwork identity set or modify asset mappings.
+
+Expected APK build 19.32.4 / fingerprint 19.32.2 snapshot:
+- **14,014** distinct indexed GlobalID values and **17,080** source references.
+- **3,690/3,690** CSV references are validated against the exact raw source table, row index, GlobalID and Name when populated.
+- **1,826** direct `logic/` CSV references remain classified as entity candidates for subsequent category/Base/artwork review.
+- **1,864** non-logic CSV references remain a separate source-specific identifier namespace; they are not automatically treated as artwork items.
+- **13,390** SCINDEX references remain a separate resource/index namespace and are not promoted into entity identities.
+- Mixed-source identifiers retain every source reference and classification; the same numeric string appearing in two tables/namespaces is not silently collapsed into an assumed game item.
+
+This audit checks provenance and index coverage. It does not prove that every indexed value is a visible game entity, and it does not change the canonical artwork registry. The existing exact-export resolution remains **14,167/14,170 matched with 3 unresolved**. The three unresolved Town Hall base exports remain ambiguous between multiple containers; they must stay unresolved until APK evidence distinguishes the correct container.
+
+The CI workflow now watches both `tables/logic/**` and `tables/csv/**`, because the audit validates both source namespaces. Regression tests and the real-catalog report are run independently from the catalog-consistency and artwork-registry validators.
+## 23. SC container version audit and pinned v5 parser probe
+
+The archive adds two read-only SC inspection utilities:
+- `scripts/audit-sc-container-versions.py` checks every canonical `.sc` binary against its registry size/SHA-256 and records the exact header version/descriptor range.
+- `scripts/audit-sc5-parser-compatibility.py` invokes the pinned upstream `sc5-parser` `--info` command only for exact SC v5 header candidates. Other versions and malformed headers are not passed to the v5 parser.
+
+CI installs the parser from fixed commit `9108080256a0df6cd772d81afdbc26047d79d78d`. This stage does not extract or approve artwork; it determines which source files can be examined by the v5 parser. The current run is pending, so no actual SC v5 count or parser success count is claimed yet.
+
+The SCTX preview pipeline separately decodes mipmap 0 to contact sheets after size/hash/mipmap validation. It does not change source files or canonical artwork approval. Third-party versions, licenses and usage are listed in `THIRD-PARTY-NOTICES.md`.
+## 24. SC2 v6 header correction and read-only export preview path
+
+The active SC candidates were identified as version 6 from the version field. The SC header auditor was corrected to parse the v6-specific two-byte flags before reading the descriptor length; regression tests cover both v5 and v6 header layouts.
+
+The earlier header inventory counted 342 canonical SC files, all with version field 6. The v5-only parser is therefore skipped for this catalog. A separate transient SC2 v5/v6 reader/renderer, pinned at `rawnullbyte/SC-Studio` commit `be656dcd12ac88d1ca7986c8985dacb812bf9506`, has been added for a read-only v6 preview probe.
+
+`scripts/build-sc6-export-contact-sheets.py` now:
+- verifies each `.sc` byte length and SHA-256 against the canonical registry;
+- opens only valid SC v6 candidates;
+- checks external SCTX/KTX references against exact canonical paths, size and SHA-256;
+- uses the archive's SCTX ASTC mip-zero decoder for SCTX texture sidecars;
+- renders named movieclip/shape/textfield resources to preview images and contact sheets, sampling up to three frames for animated resources;
+- records parser failures, dependency gaps and resource-level render failures without changing source bytes or artwork approval.
+
+The upstream renderer documents its output as approximate, not Titan Engine rendering. This is a preview/inspection stage, not a production Android renderer or artwork mapping approval. The integrated CI run for this new v6 path must pass before its counts are accepted as current.
+## 25. Exact GlobalID-to-artwork candidate index
+
+Added `scripts/build-artwork-mapping-candidates.py` and its regression tests. The catalog-consistency workflow generates `artwork-registry/mapping-candidates.json` from the exact logic source row links and the canonical artwork registry.
+
+The index separates:
+- direct source GlobalID rows verified against the canonical item's exact table/row/GlobalID/Name provenance;
+- exact direct visual asset path → SCDB/asset-map records and stored binary hashes;
+- exact SC export links requiring the decoded `(SWF path, ExportName)` tuple;
+- continuation-row resource candidates retained in a separate context-only array, never assigned a direct item ID.
+
+The candidate index is a separate review artifact. It does not modify canonical `registry.json` mappings, infer Base/role/level/form, change asset approval statuses, or create VERIFIED mappings. Its report counts are generated by CI and must be read from the versioned `mapping-candidates.json` after the integrated run finishes.
+### SC v6 preview scope refinement
+
+The SC v6 renderer now reads its allowlist from exact movie-clip links on direct GlobalID logic rows. A bundle is previewed only for a verified `(SWF path, ExportName)` pair associated with the same SC storage asset. Continuation-row context is not promoted to item identity and is excluded from direct-item preview generation. This reduces unnecessary rendering while preserving the full raw SC binary and complete source link index.
+
+## 26. Community browser and Android copy-in integration — 2026-12-11
+
+Added a dependency-free static browser under `docs/community/`. It loads `data/latest.json`, all three active GlobalID chunks and the two direct GlobalID asset-map chunks. Search supports GlobalID, source name, TID, source table and source file. Selected records show source provenance and resolve matched asset keys through `asset-key-index.json` to only the required asset chunks. Only binaries marked `stored_in_repository=true` are linked; asset references are explicitly not presented as canonical artwork approval.
+
+Added `integrations/android/ClashArchiveClient.kt` and its copy-in README. The client resolves the active version pointer, searches the full GlobalID index, returns source and unresolved references, resolves exact asset-key locations, downloads stored binaries into app cache and verifies SHA-256 before returning them. Network calls are blocking and must run off the Android main thread. The client does not render SC/SCTX/SI or GLB formats.
+
+Added `tests/test-community-integration.py` and `.github/workflows/test-community-integration.yml` for browser syntax and static integration-contract checks. These tests must pass in GitHub Actions before the integration is marked CI-verified.
+
+Also synchronized `data/latest.json` to the current exact asset-map counts: 14,170 total references, 14,167 matched and 3 unresolved. The three remaining Town Hall `OverrideExportNameBase` records remain deliberately unresolved because both `sc/building_bases.sc` and `sc/buildings.sc` are exact candidates; no container is guessed.
+
+GitHub Pages is not enabled by this code change. To publish the browser, choose Settings → Pages → Deploy from a branch → `main` → `/docs` after the archive PR is accepted. Cloudflare is not configured or deployed by this phase.
