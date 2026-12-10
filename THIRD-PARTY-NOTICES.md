@@ -43,3 +43,12 @@ This document records third-party packages and tools used by repository workflow
 ## License and redistribution note
 
 The archive preserves original Clash of Clans data and assets. Third-party parser/decoder licenses do not grant rights to redistribute Supercell game assets. Refer to `docs/SOURCE-POLICY.md` for the archive's source, rights, and binary-sharing policy.
+## rawnullbyte/SC-Studio (SC2 v5/v6 reader and approximate preview renderer)
+
+- Project: https://github.com/rawnullbyte/SC-Studio
+- Pinned commit: `be656dcd12ac88d1ca7986c8985dacb812bf9506` (upstream package version `0.6.2`).
+- License declared by upstream `pyproject.toml`: GPL-3.0-or-later.
+- Additional schema provenance: upstream `THIRD_PARTY_LICENSE.txt` identifies its SupercellFlash schema source under MIT.
+- Workflow use: transient CI-only, read-only parsing of exact version-6 containers and approximate export preview via upstream `Document` and `Renderer` APIs. It is not vendored, copied into COC-LIO, packaged in an application APK, or deployed as a service.
+- Limitations: upstream describes rendering as approximate rather than Titan Engine rendering. External SCTX previews use the archive's independent integrity-checked SCTX decoder; missing or unverified texture sidecars block container preview.
+- The archive retains the commit and report provenance. The pinned source is installed only inside the GitHub Actions runner.
