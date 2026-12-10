@@ -30,6 +30,7 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 7. [Kho tài nguyên và lookup](docs/ASSET-ARCHIVE.md)
 8. [Tích hợp Android/COC-LIO](docs/INTEGRATION.md)
 9. [Artwork registry schema](schemas/artwork-registry.schema.json)
+10. [Cloudflare API and Worker status](docs/CLOUDFLARE-API.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
@@ -104,7 +105,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 
 Ứng dụng nên đọc data/latest.json, sau đó đọc asset-map/manifest.json của phiên bản đang hoạt động. Đừng hard-code phiên bản hoặc giả định mọi metadata đều có file nhị phân. Tệp asset-key-index.json trong asset-map cho phép tải chính xác các chunk chứa asset được truy vấn, không cần tải toàn bộ catalog.
 
-Hiện kho cung cấp **catalog JSON tĩnh và file thô qua GitHub**; chưa triển khai REST API hoặc Cloudflare R2 public delivery. Hướng tích hợp riêng tư và phương án mở rộng được ghi trong INTEGRATION.md.
+Dữ liệu gốc vẫn được lưu trong GitHub. Một Cloudflare Worker API chỉ đọc đã được triển khai tại https://coc-id-lio-api.coc-id-lio.workers.dev/ để proxy JSON và file từ GitHub; KV cache và D1 lưu metadata phiên bản. Worker chưa có endpoint tra cứu ID trực tiếp, chưa tích hợp vào COC-LIO và không dùng R2. Kiểm thử HTTP công khai vẫn cần xác minh; xem docs/CLOUDFLARE-API.md. Mã nguồn Worker được mirror trên nhánh phát triển, không tự động deploy khi GitHub thay đổi.
 
 Tra cứu trực tiếp trên bản catalog đã tải về:
 
