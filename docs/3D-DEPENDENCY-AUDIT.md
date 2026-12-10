@@ -65,3 +65,7 @@ This is a decoded metadata/layout report, not a complete render pipeline. The re
 Workflow `48509797912` passed for all 422 GLB files. The generated `odin-model-decode-report.json` records 422/422 decoded metadata, 1,129 meshes/primitives, 69,220 nodes, 115 skins, 136 meshDataInfos, 272 vertex descriptors, 789 vertex attributes, 139 Odin material records and custom animation metadata in 290 models (20,222 keyframes, 25,958 packed track nodes). All 1,129 primitive-to-meshDataInfo references are valid; there are no buffer-layout or Odin validation failures.
 
 This is metadata decoding, not an Android render test. The asset registry still has no approved model-to-GlobalID/Base/level mappings.
+
+## Exact APK source references to 3D assets
+
+The separate \`logic-3d-asset-links.json\` report records exact source-row references from \`logic/skins\` to GLB Geometry and SCTX Texture/NormalMap/MaterialMap/EmissionMap files. It scans all populated logic asset-link chunks and verifies stored binaries against the exact 3D manifest. Current result: 1,472 references from 339 direct GlobalIDs, 215 stored binary links verified and 1,257 exact metadata-only links. Shared asset paths are not automatically approved for multiple items. This link report complements Odin metadata decoding; it does not replace Base/role/level review or Android render testing.
