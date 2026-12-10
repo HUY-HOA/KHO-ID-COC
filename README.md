@@ -321,3 +321,12 @@ Inspect an item with \`python3 scripts/query-logic-assets.py --global-id 5200000
 ## Latest canonical artwork registry status — 2026-12-10
 
 The APK-backed numeric VillageType selector is now decoded from the same-build \`deeplinks.csv\` resource and accepted only after exact source/hash validation. Latest item Base counts: 103 BUILDER, 1 HOME, 1,722 UNKNOWN (1,826 direct APK CSV item identities total). The canonical registry preserves 1,904 binary candidates and currently has 0 item-to-artwork mappings. All candidates remain NEEDS_REVIEW; overall coverage is still partial. See [current technical status](docs/CURRENT-STATUS.md), [chat continuity](docs/CHAT-CONTINUITY.md) and [Base evidence review](docs/ARTWORK-BASE-EVIDENCE-REVIEW.md).
+
+## Community browser and Android copy-in client
+
+- Static community browser: [docs/community](docs/community/) — search the complete 14,014-value GlobalID index with source-row provenance and exact stored asset links.
+- Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file, no archive-specific library dependency, version-aware lookup and SHA-256-verified downloads.
+- Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
+- Current exact asset references on the working catalog branch: **14,167 matched / 3 unresolved** out of 14,170. The three Town Hall base exports remain unresolved until their exact container is proven.
+
+The browser can be published with GitHub Pages using the repository `/docs` folder. The Android client uses public raw GitHub files; do not embed a personal token in an APK. Cloudflare delivery remains a later private/high-volume option, not a fictitious active API.
