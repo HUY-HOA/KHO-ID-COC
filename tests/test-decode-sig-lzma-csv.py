@@ -30,7 +30,7 @@ def make_supercell_sig_resource(payload: bytes) -> bytes:
     packed[5:13] = len(payload).to_bytes(8, "little")
     assert packed[8] == 0
     resource_payload = bytes(packed[:9] + packed[13:])
-    return b"Sig:APK_TEST_SIGNATURE:" + MODULE.TRIM_MARKER + resource_payload
+    return b"Sig:APK_TEST_SIGNATURE:" + resource_payload
 
 
 class DecodeSigLzmaCsvTests(unittest.TestCase):
