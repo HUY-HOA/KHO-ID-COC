@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Validate the canonical artwork registry without auto-approving any mappings."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+BASES = {"HOME", "BUILDER", "GLOBAL", "UNKNOWN"}
+ROLES = {
+    "ENTITY_ICON", "LEVEL_ARTWORK", "SUPERCHARGE_ARTWORK", "TRANSFORMED_FORM",
+    "SKIN", "ANIMATION", "MARKETING", "RESOURCE_ICON", "CLAN_BADGE",
+    "LEAGUE_BADGE", "CLAN_LABEL", "UNKNOWN",
+}
+MAPPING_STATUSES = {"VERIFIED", "NEEDS_REVIEW", "UNRESOLVED", "NOT_AVAILABLE", "REJECTED"}
+ASSET_STATUSES = {"VERIFIED", "NEEDS_REVIEW", "UNRESOLVED", "REJECTED"}
+PROGRESSION_TYPES = {"NORMAL", "SUPERCHARGE", "NONE"}
+SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+
+
+def read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as error:
+        raise SystemExit(f"Registry file not found: {path}") from error
+    except json.JSONDecodeError as error:
+        raise SystemExit(f"Invalid JSON in {path}: {error}") from error
+
+
+def is_nonempty_string(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def valid_datetime(value: Any) -> bool:
+    if not is_nonempty_string(value):
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.tzinfo is not None
+    except ValueError:
+        return False
+
+
+def safe_relative_path(root: Path, value: Any) -> Path | None:
+    if not is_nonempty_string(value):
+        return None
+    candidate_text = str(value)
+    path = Path(candidate_text)
+    if path.is_absolute() or ".." in path.parts:
+        return None
+    candidate = (root / path).resolve()
+    try:
+        candidate.relative_to(root.resolve())
+    except ValueError:
+        return None
+    return candidate
+
+
+def require_fields(record: dict[str, Any], fields: set[str], label: str, errors: list[str]) -> None:
+    for field in sorted(fields - set(record)):
+        errors.append(f"{label}: missing required field '{field}'")
+
+
+def validate_evidence(evidence: Any, label: str, errors: list[str]) -> None:
+    if not isinstance(evidence, list) or not evidence:
+        errors.append(f"{label}: evidence must be a non-empty array")
+        return
+    allowed_types = {
+        "apk_logic_reference", "apk_container_export", "apk_asset_registry",
+        "official_supercell_page", "official_supercell_api", "manual_visual_review",
+        "client_comparison", "other",
+    }
+    for index, item in enumerate(evidence):
+        item_label = f"{label}.evidence[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{item_label}: expected object")
+            continue
+        if item.get("type") not in allowed_types:
+            errors.append(f"{item_label}: unsupported evidence type")
+        if not is_nonempty_string(item.get("reference")):
+            errors.append(f"{item_label}: reference is required")
+
+
+def validate_shared_exception(value: Any, label: str, errors: list[str]) -> bool:
+    if not isinstance(value, dict):
+        errors.append(f"{label}: sharedAssetException must be an object")
+        return False
+    require_fields(value, {"reason", "approvedBy", "reviewedAt", "evidence"}, label, errors)
+    valid = (
+        is_nonempty_string(value.get("reason"))
+        and is_nonempty_string(value.get("approvedBy"))
+        and valid_datetime(value.get("reviewedAt"))
+    )
+    if not valid:
+        errors.append(f"{label}: sharedAssetException requires reason, approvedBy and timezone-aware reviewedAt")
+    validate_evidence(value.get("evidence"), label, errors)
+    return valid
+
+
+def validate_registry(
+    payload: Any,
+    catalog_root: Path,
+    check_files: bool = False,
+) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return ["Registry root must be a JSON object"]
+
+    require_fields(payload, {"schemaVersion", "catalog", "items", "assets", "mappings"}, "registry", errors)
+    if payload.get("schemaVersion") != 1:
+        errors.append("registry: schemaVersion must be 1")
+
+    catalog = payload.get("catalog")
+    if not isinstance(catalog, dict):
+        errors.append("registry.catalog: expected object")
+        catalog = {}
+    require_fields(catalog, {"gameDataVersion", "sourceApkBuildVersion", "sourceApkSha256"}, "registry.catalog", errors)
+    if not is_nonempty_string(catalog.get("gameDataVersion")):
+        errors.append("registry.catalog.gameDataVersion: required non-empty string")
+    if not is_nonempty_string(catalog.get("sourceApkBuildVersion")):
+        errors.append("registry.catalog.sourceApkBuildVersion: required non-empty string")
+    if not isinstance(catalog.get("sourceApkSha256"), str) or not SHA256_RE.fullmatch(catalog.get("sourceApkSha256", "")):
+        errors.append("registry.catalog.sourceApkSha256: expected 64-character SHA-256")
+
+    arrays: dict[str, list[Any]] = {}
+    for name in ("items", "assets", "mappings"):
+        value = payload.get(name)
+        if not isinstance(value, list):
+            errors.append(f"registry.{name}: expected array")
+            arrays[name] = []
+        else:
+            arrays[name] = value
+
+    items_by_id: dict[str, dict[str, Any]] = {}
+    for index, item in enumerate(arrays["items"]):
+        label = f"items[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{label}: expected object")
+            continue
+        require_fields(
+            item,
+            {"dataId", "name", "base", "category", "catalogFingerprint", "coverageStatus", "reviewStatus"},
+            label,
+            errors,
+        )
+        data_id = item.get("dataId")
+        if not is_nonempty_string(data_id):
+            errors.append(f"{label}.dataId: expected non-empty string")
+        elif data_id in items_by_id:
+            errors.append(f"{label}.dataId: duplicate item ID {data_id}")
+        else:
+            items_by_id[data_id] = item
+        if item.get("base") not in BASES:
+            errors.append(f"{label}.base: unsupported Base")
+        if not is_nonempty_string(item.get("name")) or not is_nonempty_string(item.get("category")):
+            errors.append(f"{label}: name and category must be non-empty strings")
+        if item.get("catalogFingerprint") != catalog.get("gameDataVersion"):
+            errors.append(f"{label}.catalogFingerprint: does not match registry catalog.gameDataVersion")
+        if item.get("coverageStatus") not in {"COMPLETE", "PARTIAL", "PORTRAIT_ONLY", "NOT_AVAILABLE", "UNRESOLVED", "UNKNOWN"}:
+            errors.append(f"{label}.coverageStatus: unsupported value")
+        if item.get("reviewStatus") not in {"NOT_REVIEWED", "IN_REVIEW", "APPROVED", "REJECTED"}:
+            errors.append(f"{label}.reviewStatus: unsupported value")
+
+    assets_by_id: dict[str, dict[str, Any]] = {}
+    for index, asset in enumerate(arrays["assets"]):
+        label = f"assets[{index}]"
+        if not isinstance(asset, dict):
+            errors.append(f"{label}: expected object")
+            continue
+        require_fields(
+            asset,
+            {"assetId", "sourceProvider", "assetTitle", "declaredBase", "verifiedBase",
+             "assetRole", "assetVerificationStatus"},
+            label,
+            errors,
+        )
+        asset_id = asset.get("assetId")
+        if not is_nonempty_string(asset_id):
+            errors.append(f"{label}.assetId: expected non-empty string")
+        elif asset_id in assets_by_id:
+            errors.append(f"{label}.assetId: duplicate asset ID {asset_id}")
+        else:
+            assets_by_id[asset_id] = asset
+
+        if not is_nonempty_string(asset.get("sourceProvider")) or not is_nonempty_string(asset.get("assetTitle")):
+            errors.append(f"{label}: sourceProvider and assetTitle are required")
+        if asset.get("declaredBase") not in BASES or asset.get("verifiedBase") not in BASES:
+            errors.append(f"{label}: declaredBase and verifiedBase must be valid Base values")
+        if asset.get("assetRole") not in ROLES:
+            errors.append(f"{label}.assetRole: unsupported role")
+        if asset.get("assetVerificationStatus") not in ASSET_STATUSES:
+            errors.append(f"{label}.assetVerificationStatus: unsupported status")
+
+        source_apk_path = asset.get("sourceApkPath")
+        source_url = asset.get("sourceUrl")
+        if not is_nonempty_string(source_apk_path) and not is_nonempty_string(source_url):
+            errors.append(f"{label}: sourceApkPath or sourceUrl is required")
+        if is_nonempty_string(source_url) and not source_url.startswith("https://"):
+            errors.append(f"{label}.sourceUrl: only HTTPS sources are allowed")
+        if is_nonempty_string(asset.get("sourceApkSha256")) and not SHA256_RE.fullmatch(asset["sourceApkSha256"]):
+            errors.append(f"{label}.sourceApkSha256: expected 64-character SHA-256")
+
+        declared_base = asset.get("declaredBase")
+        verified_base = asset.get("verifiedBase")
+        if declared_base not in ("UNKNOWN", None) and verified_base not in ("UNKNOWN", None) and declared_base != verified_base:
+            errors.append(f"{label}: declaredBase conflicts with verifiedBase")
+
+        mime_type = asset.get("mimeType")
+        if mime_type is not None:
+            if not isinstance(mime_type, str) or not re.fullmatch(r"[A-Za-z0-9.+-]+/[A-Za-z0-9.+-]+", mime_type):
+                errors.append(f"{label}.mimeType: invalid MIME type")
+            elif mime_type.startswith("image/"):
+                if not isinstance(asset.get("width"), int) or asset["width"] < 1:
+                    errors.append(f"{label}.width: positive image width is required")
+                if not isinstance(asset.get("height"), int) or asset["height"] < 1:
+                    errors.append(f"{label}.height: positive image height is required")
+
+        sha256 = asset.get("sha256")
+        if sha256 is not None and (not isinstance(sha256, str) or not SHA256_RE.fullmatch(sha256)):
+            errors.append(f"{label}.sha256: expected 64-character SHA-256")
+        size = asset.get("sizeBytes")
+        if size is not None and (not isinstance(size, int) or size < 1):
+            errors.append(f"{label}.sizeBytes: expected positive integer")
+
+        storage_path = asset.get("storagePath")
+        resolved_storage: Path | None = None
+        if storage_path is not None:
+            resolved_storage = safe_relative_path(catalog_root, storage_path)
+            if resolved_storage is None:
+                errors.append(f"{label}.storagePath: expected safe path relative to catalog root")
+
+        if asset.get("assetVerificationStatus") == "VERIFIED":
+            required_binary = ("mimeType", "sizeBytes", "sha256", "storagePath", "verificationMethod", "reviewedAt")
+            for field in required_binary:
+                if field not in asset:
+                    errors.append(f"{label}: VERIFIED asset requires {field}")
+            if not is_nonempty_string(asset.get("verificationMethod")):
+                errors.append(f"{label}.verificationMethod: required for VERIFIED asset")
+            if not valid_datetime(asset.get("reviewedAt")):
+                errors.append(f"{label}.reviewedAt: timezone-aware ISO-8601 timestamp required")
+            if verified_base == "UNKNOWN":
+                errors.append(f"{label}: VERIFIED asset cannot have verifiedBase UNKNOWN")
+            if check_files and resolved_storage is not None and resolved_storage.is_file():
+                content = resolved_storage.read_bytes()
+                actual_sha = hashlib.sha256(content).hexdigest()
+                if len(content) != size:
+                    errors.append(f"{label}.storagePath: file size mismatch (expected {size}, actual {len(content)})")
+                if isinstance(sha256, str) and actual_sha.casefold() != sha256.casefold():
+                    errors.append(f"{label}.storagePath: SHA-256 mismatch")
+            elif check_files and resolved_storage is not None:
+                errors.append(f"{label}.storagePath: stored binary file does not exist")
+        elif check_files and resolved_storage is not None and not resolved_storage.is_file():
+            errors.append(f"{label}.storagePath: stored binary file does not exist")
+
+        if asset.get("sharedAssetException") is not None:
+            validate_shared_exception(asset["sharedAssetException"], f"{label}.sharedAssetException", errors)
+
+    mapping_scope_seen: set[tuple[Any, ...]] = set()
+    mappings_by_asset: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    mapping_ids: set[str] = set()
+    for index, mapping in enumerate(arrays["mappings"]):
+        label = f"mappings[{index}]"
+        if not isinstance(mapping, dict):
+            errors.append(f"{label}: expected object")
+            continue
+        require_fields(
+            mapping,
+            {"mappingId", "dataId", "base", "category", "role", "progressionType", "mappingStatus", "evidence"},
+            label,
+            errors,
+        )
+        mapping_id = mapping.get("mappingId")
+        if not is_nonempty_string(mapping_id):
+            errors.append(f"{label}.mappingId: expected non-empty string")
+        elif mapping_id in mapping_ids:
+            errors.append(f"{label}.mappingId: duplicate mapping ID {mapping_id}")
+        else:
+            mapping_ids.add(mapping_id)
+
+        data_id = mapping.get("dataId")
+        item = items_by_id.get(data_id) if isinstance(data_id, str) else None
+        if item is None:
+            errors.append(f"{label}.dataId: item does not exist in registry")
+        elif mapping.get("base") != item.get("base"):
+            errors.append(f"{label}.base: mapping Base must exactly match the item Base")
+        elif mapping.get("category") != item.get("category"):
+            errors.append(f"{label}.category: mapping category must match the item category")
+
+        if mapping.get("base") not in BASES:
+            errors.append(f"{label}.base: unsupported Base")
+        if mapping.get("role") not in ROLES:
+            errors.append(f"{label}.role: unsupported role")
+        progression = mapping.get("progressionType")
+        if progression not in PROGRESSION_TYPES:
+            errors.append(f"{label}.progressionType: unsupported value")
+
+        role = mapping.get("role")
+        level = mapping.get("level")
+        form = mapping.get("form")
+        if role == "LEVEL_ARTWORK":
+            if not isinstance(level, int) or level < 1:
+                errors.append(f"{label}: LEVEL_ARTWORK requires a positive integer level")
+            if progression != "NORMAL" or form is not None:
+                errors.append(f"{label}: LEVEL_ARTWORK requires progressionType NORMAL and no form")
+        elif role == "SUPERCHARGE_ARTWORK":
+            if not isinstance(level, int) or level < 1:
+                errors.append(f"{label}: SUPERCHARGE_ARTWORK requires a positive integer level")
+            if progression != "SUPERCHARGE" or form is not None:
+                errors.append(f"{label}: SUPERCHARGE_ARTWORK requires progressionType SUPERCHARGE and no form")
+        elif role == "ENTITY_ICON":
+            if level is not None or form is not None or progression != "NONE":
+                errors.append(f"{label}: ENTITY_ICON cannot have a level/form and requires progressionType NONE")
+        elif role == "TRANSFORMED_FORM":
+            if not is_nonempty_string(form) or progression != "NONE":
+                errors.append(f"{label}: TRANSFORMED_FORM requires form and progressionType NONE")
+        elif progression != "NONE":
+            errors.append(f"{label}: non-progression roles must use progressionType NONE")
+
+        status = mapping.get("mappingStatus")
+        if status not in MAPPING_STATUSES:
+            errors.append(f"{label}.mappingStatus: unsupported status")
+        validate_evidence(mapping.get("evidence"), label, errors)
+
+        asset_id = mapping.get("assetId")
+        asset = assets_by_id.get(asset_id) if isinstance(asset_id, str) else None
+        if status == "NOT_AVAILABLE":
+            if asset_id is not None:
+                errors.append(f"{label}: NOT_AVAILABLE mapping must not reference an asset")
+        else:
+            if not is_nonempty_string(asset_id):
+                errors.append(f"{label}.assetId: required unless mappingStatus is NOT_AVAILABLE")
+            elif asset is None:
+                errors.append(f"{label}.assetId: asset does not exist in registry")
+            else:
+                mappings_by_asset[asset_id].append(mapping)
+                if asset.get("assetRole") != role:
+                    errors.append(f"{label}: mapping role does not match asset assetRole")
+                asset_base = asset.get("verifiedBase")
+                if asset_base == "GLOBAL" and mapping.get("base") in {"HOME", "BUILDER"}:
+                    if asset.get("sharedAssetException") is None:
+                        errors.append(f"{label}: GLOBAL asset requires an approved sharedAssetException for Base-specific use")
+                elif asset_base != mapping.get("base"):
+                    errors.append(f"{label}: asset verifiedBase does not match mapping Base")
+
+                if status == "VERIFIED":
+                    if asset.get("assetVerificationStatus") != "VERIFIED":
+                        errors.append(f"{label}: VERIFIED mapping requires VERIFIED binary asset")
+                    if not is_nonempty_string(asset.get("storagePath")):
+                        errors.append(f"{label}: VERIFIED mapping requires stored binary")
+                    if not is_nonempty_string(mapping.get("approvedBy")):
+                        errors.append(f"{label}.approvedBy: required for VERIFIED mapping")
+                    if not valid_datetime(mapping.get("reviewedAt")):
+                        errors.append(f"{label}.reviewedAt: timezone-aware ISO-8601 timestamp required for VERIFIED mapping")
+                    if item is not None and item.get("base") == "UNKNOWN":
+                        errors.append(f"{label}: UNKNOWN Base item cannot have a VERIFIED mapping")
+
+        scope = (
+            mapping.get("dataId"), mapping.get("base"), mapping.get("category"),
+            mapping.get("role"), level, progression, form,
+        )
+        if scope in mapping_scope_seen:
+            errors.append(f"{label}: duplicate item/Base/category/role/level/form mapping scope")
+        mapping_scope_seen.add(scope)
+
+    for asset_id, mappings in mappings_by_asset.items():
+        data_ids = {mapping.get("dataId") for mapping in mappings}
+        bases = {mapping.get("base") for mapping in mappings}
+        if len(data_ids) > 1 or len(bases) > 1:
+            asset = assets_by_id.get(asset_id, {})
+            if asset.get("sharedAssetException") is None:
+                errors.append(f"asset {asset_id}: use across multiple items/Bases requires sharedAssetException")
+
+        if len(mappings) > 1 and len(data_ids) == 1 and len(bases) == 1:
+            scopes = {
+                (mapping.get("level"), mapping.get("form"), mapping.get("progressionType"))
+                for mapping in mappings
+            }
+            if len(scopes) > 1:
+                alias_groups = {mapping.get("aliasGroup") for mapping in mappings}
+                if None in alias_groups or "" in alias_groups or len(alias_groups) != 1:
+                    errors.append(f"asset {asset_id}: reuse across multiple levels/forms requires one shared aliasGroup")
+
+    return errors
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Validate item/Base/role/level mapping separately from binary asset integrity."
+    )
+    parser.add_argument("--registry", help="Path to artwork registry JSON.")
+    parser.add_argument("--catalog-root", help="Catalog root used to resolve relative storagePath values.")
+    parser.add_argument("--check-files", action="store_true", help="Check stored binary existence, byte size and SHA-256.")
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    registry_path = Path(args.registry).resolve() if args.registry else None
+    if registry_path is None:
+        latest = read_json(Path("data/latest.json"))
+        version = latest.get("active_catalog", {}).get("game_data_version")
+        if not version:
+            raise SystemExit("data/latest.json has no active_catalog.game_data_version")
+        catalog_root = Path("data/generated") / str(version)
+        registry_path = catalog_root / "artwork-registry" / "registry.json"
+    else:
+        catalog_root = Path(args.catalog_root).resolve() if args.catalog_root else registry_path.parent.parent.resolve()
+
+    payload = read_json(registry_path)
+    errors = validate_registry(payload, catalog_root.resolve(), args.check_files)
+    report = {
+        "registry": str(registry_path),
+        "catalog_root": str(catalog_root.resolve()),
+        "items": len(payload.get("items", [])) if isinstance(payload, dict) and isinstance(payload.get("items"), list) else 0,
+        "assets": len(payload.get("assets", [])) if isinstance(payload, dict) and isinstance(payload.get("assets"), list) else 0,
+        "mappings": len(payload.get("mappings", [])) if isinstance(payload, dict) and isinstance(payload.get("mappings"), list) else 0,
+        "valid": not errors,
+        "errors": errors,
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
