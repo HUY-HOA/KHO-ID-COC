@@ -147,9 +147,15 @@ class DecodeOdinMetadataTests(unittest.TestCase):
         self.assertEqual(metadata["odin"]["bufferView"]["byteLength"], 64)
         self.assertEqual(metadata["odin"]["meshDataInfos"][0]["vertexDescriptors"][0]["firstVertexRangeStatus"], "FIRST_VERTEX_WITHIN_BUFFER_VIEW")
         self.assertEqual(metadata["odin"]["materialCount"], 1)
-        self.assertEqual(metadata["odin"]["materials"][0]["shader"], "test")
+        self.assertEqual(metadata["odin"]["materials"][0]["shader"], "character")
+        self.assertEqual(metadata["odin"]["materials"][0]["constantCount"], 1)
+        self.assertEqual(metadata["odin"]["materials"][0]["variableNames"], ["color"])
         self.assertTrue(metadata["odin"]["animationPresent"])
-        self.assertEqual(metadata["odin"]["animationSummary"]["packedValueType"], "NoneType")
+        self.assertEqual(metadata["odin"]["animationSummary"]["keyframeCount"], 3)
+        self.assertEqual(metadata["odin"]["animationSummary"]["packedStride"], 16)
+        self.assertEqual(metadata["odin"]["animationSummary"]["packedNodeCount"], 1)
+        self.assertEqual(metadata["odin"]["animationSummary"]["packedNodeSamples"][0]["nodeIndex"], 0)
+        self.assertEqual(metadata["odin"]["meshDataInfos"][0]["vertexDescriptors"][0]["attributes"][0]["formatName"], "Float3")
 
     def test_rejects_buffer_view_out_of_bin_bounds(self):
         doc = self.document()
@@ -171,7 +177,7 @@ class DecodeOdinMetadataTests(unittest.TestCase):
         self.assertEqual(dependency["resolvedPath"], "3d-assets/sc3d/textures/test.png")
 
     def test_build_report_verifies_manifest_and_decodes_with_injected_decoder(self):
-        binary = make_glb(b"FAKE-FLATBUFFER", b"GEOMETRY")
+        binary = make_glb(b"FAKE-FLATBUFFER", b"G" * 64)
         entry = self.write_model(binary)
         self.write_manifest(entry)
         report = MODULE.build_report(
