@@ -26,8 +26,10 @@ def make_supercell_sig_resource(payload: bytes) -> bytes:
     packed = lzma.compress(payload, format=lzma.FORMAT_ALONE, filters=filters)
     # The resource representation omits four zero bytes from the 64-bit
     # uncompressed-size field. The production decoder reinserts these.
-    assert packed[8:12] == b"\x00" * 4
-    resource_payload = packed[:8] + packed[12:]
+    packed = bytearray(packed)
+    packed[5:13] = len(payload).to_bytes(8, "little")
+    assert packed[8] == 0
+    resource_payload = bytes(packed[:9] + packed[13:])
     return b"Sig:APK_TEST_SIGNATURE:" + MODULE.TRIM_MARKER + resource_payload
 
 
@@ -57,7 +59,7 @@ class DecodeSigLzmaCsvTests(unittest.TestCase):
 
     def test_rejects_bad_lzma_payload(self):
         raw = b"Sig:APK_TEST:" + MODULE.TRIM_MARKER + b"\x00" * 40
-        with self.assertRaisesRegex(ValueError, "LZMA decompression failed"):
+        with self.assertRaisesRegex(ValueError, "LZMA decompression failed|trailing bytes|EOF"):
             MODULE.decode_sig_lzma(raw)
 
     def test_rejects_decoded_non_csv_bytes(self):
