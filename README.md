@@ -270,7 +270,7 @@ CI generates the candidate inventory and canonical item registry, validates ever
 
 ## GLB integrity and dependency audit
 
-The archive includes a structural audit for every APK-derived GLB. It verifies manifest size/SHA-256 and GLB v2 chunk boundaries. Standard glTF JSON files are parsed for structure and exact relative URI dependencies. Supercell Odin FLA2 FlatBuffer files are recorded as preserved_unparsed with per-chunk hashes; they are not incorrectly treated as corrupt or render-ready. The audit does not infer item/Base/level mappings.
+The archive includes a structural audit and a separate optional metadata decode for all 422 APK-derived Supercell Odin GLB files. The structural audit verifies manifest size/SHA-256 and GLB v2 chunk boundaries; the pinned CI decoder then validates FLA2 metadata, buffer layout, primitive-to-meshDataInfo references, Odin materials and packed animation metadata. This is not an Android renderer test and does not infer item/Base/level mappings.
 
 Run:
 \`\`\`bash
@@ -284,3 +284,13 @@ The generated report is \`data/generated/19.32.2/3d-assets/gltf-dependency-audit
 ## Artwork Base evidence review
 
 The item-level APK Base evidence report is generated from exact raw rows and keeps numeric VillageType enums unresolved until their APK definition is known. See [Base evidence review guide](docs/ARTWORK-BASE-EVIDENCE-REVIEW.md) and data/generated/19.32.2/artwork-registry/base-evidence-review.json.
+
+## SCTX container and mipmap audit
+
+GitHub Actions run [48524610681](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48524610681) audited all three SCTX namespaces:
+- 781/781 attachment SCTX files.
+- 26/26 direct 2D/UI SCTX files.
+- 138/138 direct 3D companion SCTX files.
+- Total: 945/945 integrity, FlatBuffers container, decompressed payload length and mipmap FNV-1a hash checks passed.
+
+Reports are stored under \`data/generated/19.32.2/{attachment-assets,2d-assets,3d-assets}/sctx-audit-report.json\`. This validates the source payloads; it does not convert them to PNG, visually review them, prove the correct model/item association or demonstrate Android rendering.
