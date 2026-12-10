@@ -298,3 +298,18 @@ CI `48399239151` passed parser, lookup, link-builder and real-catalog smoke chec
 - Review report counts: 104 numeric VillageType items requiring enum definition; 91 items with name/table hints only; 1,631 without Base evidence in their item source row; zero literal Base candidates in this inventory snapshot.
 - No numeric enum or name hint was auto-decoded to HOME/BUILDER/GLOBAL. Canonical registry remains unchanged and item Base remains UNKNOWN pending APK enum/schema evidence.
 - Report path: data/generated/19.32.2/artwork-registry/base-evidence-review.json. See docs/ARTWORK-BASE-EVIDENCE-REVIEW.md.
+
+## 19. Odin FLA2 metadata decode — 10/12/2026
+
+- Workflow 48509797912 passed on all 422 APK-derived GLB files using a pinned transient CI checkout of Daniil-SV/gltf-Supercell-IO at b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4. No GPL source is vendored in this repo.
+- Report: data/generated/19.32.2/3d-assets/odin-model-decode-report.json. 422/422 metadata decoded; 0 integrity/decode/buffer/Odin validation failures.
+- 1,129 meshes/primitives, 69,220 nodes, 115 skins; 136 meshDataInfos, 272 vertex descriptors, 789 vertex attributes; all 1,129 primitive references resolve to valid meshDataInfo indexes.
+- 139 Odin materials (136 character, 3 uber). 290 models contain custom Odin animation metadata: 20,222 keyframes and 25,958 packed track nodes.
+- Metadata decode does not mean the model has been rendered in Android. Model-to-GlobalID/Base/level and SCTX companion mapping remain unresolved.
+
+## 20. SCTX attachment payload audit — 10/12/2026
+
+- Workflow 48509926522 passed. 781/781 attachment SCTX files verified against manifest size/SHA-256, container structure and expected decompressed payload length/hash.
+- 596 payloads are ZSTD, 185 raw/unknown; pixel formats: 768 ASTC_RGBA8_6x6, 12 ASTC_RGBA8_4x4, 1 ASTC_RGBA8_8x8; 677 unique dimensions.
+- Report: data/generated/19.32.2/attachment-assets/sctx-audit-report.json. No PNG conversion, visual review or runtime-render claim.
+- A later workflow expands this audit to direct 2D and 3D manifest namespaces separately.
