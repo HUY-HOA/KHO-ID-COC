@@ -3,7 +3,7 @@
 **Snapshot kiểm tra:** 10/12/2026  
 **Repository:** HUY-HOA/Clash-of-Clans-ID  
 **Branch:** main  
-**Nguồn catalog:** workflow build 46, commit `f7c2dd27dd476b05ca44a791cae7f50dc1e5bedf`; baseline repo được đối chiếu ở commit `c3b5e2b4dc842c5ddafc86edccda88bdae8bbbc1`.  
+**Nguồn catalog:** workflow build 46, commit `f7c2dd27dd476b05ca44a791cae7f50dc1e5bedf`; baseline repo được đối chiếu ở commit `c3b5e2b4dc842c5ddafc86edccda88bdae8bbbc1` (mốc đầu đợt kiểm tra, không phải HEAD hiện tại).  
 **APK build:** 19.32.4  
 **Embedded game-data fingerprint:** 19.32.2  
 **APK SHA-256:** `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`  
@@ -150,7 +150,7 @@ Công cụ đã có:
 - `scripts/query-assetdata-links.py`: lookup exact assetdata crosswalk.
 - `scripts/query-logic-assets.py`: lookup logic-table asset references và continuation candidates.
 - `scripts/audit-unresolved-asset-refs.py`: đọc reference chunks, kiểm tra count với asset-map manifest, nhóm unresolved theo table/field/relation/status và xuất JSON/Markdown; không tự đoán path/container hoặc đổi status.
-- `schemas/artwork-registry.schema.json` + `scripts/validate-artwork-registry.py`: schema và validator strict cho canonical artwork registry; tách binary verification khỏi mapping verification, kiểm Base/role/level/form, aliasGroup, sharedAssetException và hash file.
+- `schemas/artwork-registry.schema.json` + `scripts/validate-artwork-registry.py`: schema và validator strict cho canonical artwork registry; tách binary verification khỏi mapping verification, kiểm Base/role/level/form, aliasGroup, sharedAssetException, source rows và hash file.
 - `scripts/decode-multitable-scindex.py`: decode multi-table SCINDEX assetdata.
 
 Các lần chạy thành công đã xác minh:
@@ -158,14 +158,14 @@ Các lần chạy thành công đã xác minh:
 - Test ID lookup tools: [run 48399195302](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399195302).
 - Test multi-table SCINDEX decoder: [run 48399239151](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399239151).
 
-Đây là các run thành công của các commit công việc trước đó. Commit HEAD hiện tại là commit tài liệu; tại lần kiểm tra không có workflow run push gắn trực tiếp với HEAD đó.
+Các run trên xác minh công cụ và parser ở các mốc trước. Đợt phát triển 10/12/2026 mới nhất có CI riêng cho audit, inventory và canonical registry; xem Section 11.
 
 ## 8. Các phần chưa hoàn thành
 
 1. Xác định APK-derived container context cho 134 references unresolved; không đoán.
 2. Điều tra 462 SWF binaries không có trong APK snapshot và 8.803 movie-clip rows có bundle binary chưa stored.
 3. Tìm exact source relation cho 1.739 sound paths chưa vào asset map và 781 opaque SWF-texture keys.
-4. Xây canonical artwork registry theo dataId/Base/category/role/level/form/state/evidence/review; phân biệt Base HOME/BUILDER/GLOBAL.
+4. Canonical registry đã có 1.826 item identities từ GlobalID CSV logic trực tiếp; còn thiếu phân loại Base/role/level/form và toàn bộ artwork assets/mappings.
 5. Tạo 2D/3D dependency graph: GLB/glTF ↔ SCTX/PNG texture ↔ material/rig/animation/scene/effect.
 6. Xác minh decoder/renderers cho SC/SCTX/SI và mô hình 3D trên Android thật; chưa có bằng chứng test render thực tế.
 7. Hoàn thiện storage/delivery dung lượng lớn. Cloudflare R2/Worker và REST API chưa được deploy.
@@ -175,7 +175,7 @@ Các lần chạy thành công đã xác minh:
 
 1. Tiếp tục audit 134 unresolved bằng exact source path, container và ExportName.
 2. Xây công cụ/báo cáo dependency và trạng thái binary cho SC/SCTX/SI/GLB, không thay đổi nguồn gốc dữ liệu.
-3. Tạo canonical artwork registry và strict resolver; item chưa xác minh phải giữ trạng thái NOT_AVAILABLE/UNRESOLVED, không fallback ảnh sai.
+3. Mở rộng canonical registry: xác minh Base enum, phân role/level/form; bổ sung binary assets và exact mappings có provenance. Hiện registry đã có item identities nhưng chưa có asset/mapping.
 4. Kiểm tra đầy đủ model dependencies và renderer.
 5. Hoàn thiện CLI/API contract, chunk loading, cache và storage.
 6. Sau khi kho đạt điều kiện mới tích hợp vào COC-LIO.
@@ -199,13 +199,15 @@ Các lần chạy thành công đã xác minh:
 - Review buckets chỉ là nhóm điều tra. Chúng không tạo container path, không chứng minh asset vắng trong APK và không đổi mapping status.
 - CI synthetic tests + real APK catalog audit passed: [run 48449994218](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48449994218).
 
-### Canonical artwork registry contract
-- Added `schemas/artwork-registry.schema.json`.
-- Added `scripts/validate-artwork-registry.py` and `tests/test-validate-artwork-registry.py`.
-- Added `.github/workflows/test-artwork-registry.yml`.
-- Validator rejects cross-Base mappings, wrong role, missing level/form, normal/Supercharge progression mismatch, unverified binary referenced by a VERIFIED mapping, missing evidence/review fields, unapproved global/shared asset use, duplicate mapping scopes, unknown fields and file hash/size mismatch when `--check-files` is used.
-- Registry population has **not** started: no item/artwork mapping has been auto-generated or declared VERIFIED by this batch. Next step is source-backed item inventory and conservative population with an entry for each item, including missing-artwork states.
-- Initial registry CI passed: [run 48450346608](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48450346608). Updated strict validator + expanded regression suite passed: [run 48450476120](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48450476120).
+### Canonical artwork registry — item identity đã được khởi tạo
+- Schema: `schemas/artwork-registry.schema.json`; validator: `scripts/validate-artwork-registry.py`; item inventory builder: `scripts/build-artwork-item-inventory.py`; registry seeder: `scripts/build-artwork-registry.py`.
+- Inventory đọc GlobalID index 14.014 ID và chọn **1.826 GlobalID** có reference `source_type=csv` trong 12 bảng `logic/*`. Mỗi reference được đối chiếu chính xác với raw table row: GlobalID, Name, row index, TID và InfoTID. 1.864 CSV GlobalID references thuộc namespace/bảng khác và 13.390 SCINDEX references không bị coi là item identities trong artwork registry.
+- 1.826 item records được tạo trong `data/generated/19.32.2/artwork-registry/registry.json`; candidate inventory có tại `data/generated/19.32.2/artwork-registry/item-inventory.candidates.json`.
+- Provenance: APK build `19.32.4`, fingerprint `19.32.2`, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`. Registry lưu SHA-256 của candidate inventory nguồn.
+- Hiện cả **1.826 item đều Base=UNKNOWN và coverageStatus=UNKNOWN**; đây là chủ ý vì chưa có enum/literal source evidence đủ để phân loại HOME/BUILDER/GLOBAL. Không suy diễn Base từ số hoặc tên.
+- Canonical registry hiện có **1.826 items, 0 assets, 0 mappings**. Không có artwork nào được tự gán hoặc đánh dấu VERIFIED. Đây là bước tạo danh tính item và provenance, chưa phải artwork catalog hoàn chỉnh.
+- Validator kiểm tra item source references trên raw table gốc; từ chối ID kế thừa từ continuation rows, source row không tồn tại, GlobalID/Name/TID/InfoTID mismatch, candidate inventory hash mismatch, cross-Base, sai role/level/form, asset chưa VERIFIED được mapping VERIFIED, alias/shared-asset thiếu duyệt.
+- CI hoàn chỉnh cho inventory + registry generation + raw-source validation + commit dữ liệu đã passed: [run 48452354447](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48452354447). Inventory/provenance test trước đó: [run 48451892776](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48451892776). Strict registry validator regression suite: [run 48452220639](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48452220639).
 
 ### Documentation reconciliation
 - Updated `docs/CURRENT-STATUS.md`, `README.md`, `PROJECT-REQUIREMENTS.md`, `docs/CHAT-CONTINUITY.md` and `docs/ARTWORK-AND-3D-SPEC.md` to make 21/21 SCINDEX the current state and mark 20/21 / ENOENT notes as historical.
@@ -214,6 +216,6 @@ Các lần chạy thành công đã xác minh:
 ### Remaining work (unchanged)
 - Exact path/container resolution for 134 unresolved refs.
 - Resolve or document the 462 SWF, 8.803 movie-clip bundle, 1.739 sound and 781 texture mapping/storage gaps.
-- Populate canonical artwork items and mappings with APK/official-source evidence.
-- Build/verify 2D+3D dependencies and actual SC/SCTX/SI/GLB renderer behavior.
+- Phân loại Base cho 1.826 direct CSV logic IDs từ enum/schema evidence; populate artwork assets/mappings bằng APK/official-source evidence.
+- Build/verify 2D+3D dependencies và actual SC/SCTX/SI/GLB renderer behavior.
 - Storage/API and COC-LIO integration remain incomplete.
