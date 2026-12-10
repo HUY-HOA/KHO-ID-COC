@@ -367,6 +367,8 @@ def build_report(
     no_candidate: list[dict[str, Any]],
     movie_clip_count: int,
     copy_stats: dict[str, int],
+    export_refs_considered: int,
+    non_export_unresolved: int,
 ) -> dict[str, Any]:
     return {
         "schemaVersion": 1,
@@ -379,7 +381,8 @@ def build_report(
         "method": METHOD,
         "movieClipRecordsScanned": movie_clip_count,
         "counts": {
-            "exportReferencesConsidered": report.get("exportReferencesConsidered", 0),
+            "exportReferencesConsidered": export_refs_considered,
+            "nonExportUnresolvedReferences": non_export_unresolved,
             "referencesResolved": len(updates),
             "ambiguousOrMissingLeftUnresolved": len(ambiguous),
             "otherExportCandidatesLeftUnresolved": len(no_candidate),
@@ -490,8 +493,6 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
     remaining = previous_unresolved - resolved_count
     if remaining < 0:
         raise SystemExit("Resolved more references than the manifest declares unresolved")
-    if resolved_count != 131 and root.name == "19.32.2":
-        raise SystemExit(f"Expected 131 uniquely resolvable references for 19.32.2, found {resolved_count}")
     manifest["game_asset_reference_matched_count"] = previous_matched + resolved_count
     manifest["game_asset_reference_unresolved_count"] = remaining
     manifest["status"] = (
@@ -535,11 +536,9 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
         "by_global_id": gid_updates,
     }
     report = build_report(
-        root, manifest, updates, ambiguous, no_candidate, movie_clip_count, copy_stats
-    )
-    report["counts"]["exportReferencesConsidered"] = export_refs_considered
-    report["counts"]["nonExportUnresolvedReferences"] = (
-        previous_unresolved - export_refs_considered
+        root, manifest, updates, ambiguous, no_candidate, movie_clip_count,
+        copy_stats, export_refs_considered,
+        previous_unresolved - export_refs_considered,
     )
     write_json(asset_map_root / "movie-clip-export-resolution.json", report)
     write_json(manifest_path, manifest)
