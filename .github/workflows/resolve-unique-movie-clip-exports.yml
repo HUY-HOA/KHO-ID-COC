@@ -1,0 +1,95 @@
+name: Resolve unique exact movie-clip exports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/resolve-unique-movie-clip-exports.py"
+      - "tests/test-resolve-unique-movie-clip-exports.py"
+      - ".github/workflows/resolve-unique-movie-clip-exports.yml"
+      - "data/generated/19.32.2/asset-map/**"
+      - "data/generated/19.32.2/assetdata-links/**"
+      - "data/generated/19.32.2/tables/logic/**"
+  pull_request:
+    paths:
+      - "scripts/resolve-unique-movie-clip-exports.py"
+      - "tests/test-resolve-unique-movie-clip-exports.py"
+      - ".github/workflows/resolve-unique-movie-clip-exports.yml"
+      - "data/generated/19.32.2/asset-map/**"
+      - "data/generated/19.32.2/assetdata-links/**"
+      - "data/generated/19.32.2/tables/logic/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve-exact-movie-clip-exports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out ID archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile resolver and run regression tests
+        run: |
+          python3 -m py_compile scripts/resolve-unique-movie-clip-exports.py
+          python3 tests/test-resolve-unique-movie-clip-exports.py -v
+
+      - name: Resolve unique exports in the active APK catalog
+        run: |
+          python3 scripts/resolve-unique-movie-clip-exports.py \
+            --version-root data/generated/19.32.2
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("data/generated/19.32.2")
+          manifest = json.loads((root / "asset-map/manifest.json").read_text(encoding="utf-8"))
+          report = json.loads((root / "asset-map/movie-clip-export-resolution.json").read_text(encoding="utf-8"))
+
+          assert manifest["game_asset_reference_count"] == 14170, manifest
+          assert manifest["game_asset_reference_matched_count"] == 14167, manifest
+          assert manifest["game_asset_reference_unresolved_count"] == 3, manifest
+          assert report["movieClipRecordsScanned"] == 26675, report
+          assert report["counts"]["referencesResolved"] == 131, report
+          assert report["counts"]["ambiguousOrMissingLeftUnresolved"] == 3, report
+          assert report["counts"]["gameEntityCopiesUpdated"] == 131, report
+
+          refs = []
+          for chunk in manifest["chunks"]["references"]:
+              payload = json.loads((root / "asset-map" / chunk["path"]).read_text(encoding="utf-8"))
+              assert len(payload["references"]) == chunk["record_count"], chunk
+              refs.extend(payload["references"])
+          matched = [r for r in refs if r.get("match_method") == "unique_exact_movie_clip_export_name"]
+          unresolved = [r for r in refs if r.get("status") != "matched"]
+          assert len(matched) == 131, len(matched)
+          assert len(unresolved) == 3, len(unresolved)
+          for ref in matched:
+              assert ref["relation"] == "export_inside_asset_container", ref
+              assert ref["container_reference"] in ref["matched_asset_filenames"], ref
+              assert ref["export_name"] == ref["value"], ref
+              assert len(ref["asset_keys"]) == 1, ref
+          print(json.dumps({
+              "references_total": len(refs),
+              "matched": manifest["game_asset_reference_matched_count"],
+              "unresolved": manifest["game_asset_reference_unresolved_count"],
+              "new_unique_movie_clip_matches": len(matched),
+              "ambiguous_left_unresolved": len(unresolved),
+          }, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Validate catalog payloads and checksums
+        run: python3 scripts/validate-catalog.py data/generated/19.32.2 --hash
+
+      - name: Upload resolved asset-map snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-asset-map-after-unique-movie-clip-resolution
+          path: data/generated/19.32.2/asset-map/
+          if-no-files-found: error
