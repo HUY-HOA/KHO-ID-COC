@@ -29,8 +29,8 @@ class FakeDoc:
         self.tables={"Textures":{"textures":textures or []},
                      "MovieClips":{"movieclips":[{"id":1}]},
                      "Shapes":{"shapes":[]}}
-        self.index={1:("movieclips",{})}
-        self.names={1:["cannon_default"]}
+        self.index={1:("movieclips",{}), 2:("movieclips",{})}
+        self.names={1:["cannon_default"], 2:["unlinked_debug"]}
     def resource(self,resource_id):
         return {"frames":[{"elements":[]},{"elements":[]},{"elements":[]}]}
 
@@ -61,6 +61,30 @@ class Sc6PreviewTests(unittest.TestCase):
                     "sha256":hashlib.sha256(data).hexdigest(),"assetVerificationStatus":"NEEDS_REVIEW"})
         registry=root/"registry.json"
         write_json(registry,{"catalog":{"gameDataVersion":"19.32.2"},"assets":assets})
+        write_json(root/"logic-asset-links/manifest.json",{
+            "tables":[{
+                "table":"logic/buildings",
+                "chunks":[{"path":"tables/buildings/part-0001.json","record_count":1}]
+            }]
+        })
+        write_json(root/"logic-asset-links/tables/buildings/part-0001.json",{
+            "records":[{
+                "source_table":"logic/buildings",
+                "source_row_index":1,
+                "identity_context":{"status":"direct_global_id","anchor":{
+                    "global_id":"1000001","name":"Cannon","source_row_index":1
+                }},
+                "asset_references":[{
+                    "source_field":"SWF","source_value":"sc/buildings.sc",
+                    "movie_clip_exports":[{
+                        "mapping_status":"matched_exact","export_name":"cannon_default",
+                        "swf_path":"sc/buildings.sc","source_table":"assetdata.scindex/movie-clip",
+                        "source_row_index":22,"assetdata_key_hex":"00"*16,
+                        "bundle_asset":{"asset_key":"uuid:sc","storage_path":sc.relative_to(root).as_posix()}
+                    }]
+                }]
+            }]
+        })
         return root,registry,sc
 
     def test_v6_container_renders_sampled_export_frames(self):
@@ -76,6 +100,10 @@ class Sc6PreviewTests(unittest.TestCase):
         self.assertEqual(result["summary"]["previewBuiltContainers"],1)
         self.assertEqual(result["summary"]["renderedResources"],1)
         self.assertEqual(result["summary"]["renderedFrames"],3)
+        self.assertEqual(result["summary"]["matchedDirectItemExports"],1)
+        self.assertEqual(result["summary"]["missingDirectItemExports"],0)
+        self.assertEqual(result["summary"]["renderedResources"],1)
+        self.assertEqual(result["containers"][0]["requestedDirectGlobalIdExportCount"],1)
         self.assertTrue(result["previewOnly"])
         self.assertFalse(result["sourceModified"])
         self.assertEqual(result["artworkMappingsCreated"],0)
@@ -90,6 +118,33 @@ class Sc6PreviewTests(unittest.TestCase):
         )
         self.assertEqual(result["summary"]["dependencyBlockedContainers"],1)
         self.assertEqual(result["summary"]["renderedResources"],0)
+
+    def test_container_without_direct_global_id_export_candidate_is_skipped(self):
+        root,registry,_sc=self.fixture()
+        # Replace the exact item/export linkage with a context-only continuation row.
+        write_json(root/"logic-asset-links/tables/buildings/part-0001.json",{
+            "records":[{
+                "source_table":"logic/buildings","source_row_index":2,
+                "identity_context":{"status":"continuation_row_candidate","anchor":{
+                    "global_id":"1000001","name":"Cannon","source_row_index":1
+                }},
+                "asset_references":[{
+                    "movie_clip_exports":[{
+                        "mapping_status":"matched_exact","export_name":"cannon_default",
+                        "swf_path":"sc/buildings.sc",
+                        "bundle_asset":{"storage_path":"attachment-assets/files/sc/buildings.sc"}
+                    }]
+                }]
+            }]
+        })
+        result=MODULE.build_sc6_previews(
+            root,registry,root/"out",
+            document_loader=lambda path: (_ for _ in ()).throw(AssertionError("context-only export must not render")),
+            renderer_factory=FakeRenderer,
+            image_converter=lambda image:image,
+        )
+        self.assertEqual(result["summary"]["noDirectItemExportCandidates"],1)
+        self.assertEqual(result["summary"]["parsedV6Containers"],0)
 
     def test_non_v6_header_is_skipped(self):
         root,registry,sc=self.fixture()
