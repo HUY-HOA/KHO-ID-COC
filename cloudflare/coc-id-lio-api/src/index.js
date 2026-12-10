@@ -1,3 +1,5 @@
+import { handleAssetLookup } from "./lookup.js";
+
 const GITHUB_ARCHIVE_BASE = "https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main";
 
 const CORS_HEADERS = {
@@ -170,6 +172,10 @@ export default {
         r2: "disabled",
         generated_at: new Date().toISOString(),
       });
+    }
+
+    if (pathname === "/v1/lookup/asset") {
+      return handleAssetLookup(url, request, env, executionContext);
     }
 
     if (pathname === "/v1/catalog/latest") {
