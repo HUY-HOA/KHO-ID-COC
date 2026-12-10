@@ -270,15 +270,107 @@ def collect_model_metadata(
     skins = as_objects(document.get("skins"), "skins")
     textures = as_objects(document.get("textures"), "textures")
 
+    root_extensions = document.get("extensions")
+    if not isinstance(root_extensions, dict):
+        root_extensions = {}
+    odin_extension = root_extensions.get("SC_odin_format")
+    if not isinstance(odin_extension, dict):
+        odin_extension = {}
+    mesh_data_infos_raw = odin_extension.get("meshDataInfos")
+    mesh_data_infos = mesh_data_infos_raw if isinstance(mesh_data_infos_raw, list) else []
+    odin_materials = odin_extension.get("materials")
+    if not isinstance(odin_materials, list):
+        odin_materials = []
+    odin_animation = odin_extension.get("animation")
+    root_buffer_view_index = odin_extension.get("bufferView")
+
+    odin_mesh_data_info_records: list[dict[str, Any]] = []
+    odin_validation_errors: list[str] = []
+    vertex_descriptor_count = 0
+    vertex_attribute_count = 0
+    for info_index, info in enumerate(mesh_data_infos):
+        if not isinstance(info, dict):
+            odin_validation_errors.append(f"meshDataInfos[{info_index}] is not an object")
+            continue
+        vertex_descriptors = info.get("vertexDescriptors")
+        if not isinstance(vertex_descriptors, list):
+            vertex_descriptors = []
+        descriptor_records = []
+        vertex_descriptor_count += len(vertex_descriptors)
+        for descriptor_index, descriptor in enumerate(vertex_descriptors):
+            if not isinstance(descriptor, dict):
+                odin_validation_errors.append(
+                    f"meshDataInfos[{info_index}].vertexDescriptors[{descriptor_index}] is not an object"
+                )
+                continue
+            stride = int(descriptor.get("stride", 0) or 0)
+            descriptor_offset = int(descriptor.get("offset", 0) or 0)
+            attributes = descriptor.get("attributes")
+            if not isinstance(attributes, list):
+                attributes = []
+            vertex_attribute_count += len(attributes)
+            if stride <= 0 and attributes:
+                odin_validation_errors.append(
+                    f"meshDataInfos[{info_index}].vertexDescriptors[{descriptor_index}] has non-positive stride"
+                )
+            descriptor_records.append({
+                "descriptorIndex": descriptor_index,
+                "offset": descriptor_offset,
+                "stride": stride,
+                "attributes": [
+                    {
+                        "name": attribute.get("name"),
+                        "format": attribute.get("format"),
+                        "index": attribute.get("index"),
+                        "offset": attribute.get("offset", 0),
+                    }
+                    for attribute in attributes if isinstance(attribute, dict)
+                ],
+            })
+        odin_mesh_data_info_records.append({
+            "index": info_index,
+            "vertexDescriptorCount": len(vertex_descriptors),
+            "vertexDescriptors": descriptor_records,
+        })
+
+    if root_buffer_view_index is not None:
+        if not isinstance(root_buffer_view_index, int) or not (0 <= root_buffer_view_index < len(buffer_views)):
+            odin_validation_errors.append(
+                f"root Odin bufferView index {root_buffer_view_index!r} is out of range"
+            )
+
     primitive_records: list[dict[str, Any]] = []
     primitive_count = 0
+    odin_primitive_reference_count = 0
+    odin_primitive_reference_errors = 0
+    mesh_info_indexes_by_mesh: dict[int, list[int]] = {}
     for mesh_index, mesh in enumerate(meshes):
         primitives = as_objects(mesh.get("primitives"), f"meshes[{mesh_index}].primitives")
         primitive_count += len(primitives)
+        mesh_info_indexes_by_mesh[mesh_index] = []
         for primitive_index, primitive in enumerate(primitives):
             attrs = primitive.get("attributes")
             if not isinstance(attrs, dict):
                 attrs = {}
+            primitive_extensions = primitive.get("extensions")
+            if not isinstance(primitive_extensions, dict):
+                primitive_extensions = {}
+            primitive_odin = primitive_extensions.get("SC_odin_format")
+            if not isinstance(primitive_odin, dict):
+                primitive_odin = {}
+            mesh_info_index = primitive_odin.get("meshDataInfoIndex")
+            reference_status = "NO_ODIN_MESH_INFO_REFERENCE"
+            if mesh_info_index is not None:
+                odin_primitive_reference_count += 1
+                if isinstance(mesh_info_index, int) and 0 <= mesh_info_index < len(mesh_data_infos):
+                    reference_status = "EXACT_MESH_DATA_INFO_INDEX"
+                    mesh_info_indexes_by_mesh[mesh_index].append(mesh_info_index)
+                else:
+                    reference_status = "INVALID_MESH_DATA_INFO_INDEX"
+                    odin_primitive_reference_errors += 1
+                    odin_validation_errors.append(
+                        f"mesh[{mesh_index}].primitive[{primitive_index}] references invalid meshDataInfoIndex {mesh_info_index!r}"
+                    )
             primitive_records.append({
                 "meshIndex": mesh_index,
                 "meshName": safe_name(mesh, mesh_index),
@@ -288,6 +380,9 @@ def collect_model_metadata(
                 "mode": primitive.get("mode", 4),
                 "attributes": sorted(str(key) for key in attrs.keys()),
                 "targetsPresent": primitive.get("targets") is not None,
+                "odinExtensionKeys": sorted(str(key) for key in primitive_odin.keys()),
+                "meshDataInfoIndex": mesh_info_index,
+                "meshDataInfoReferenceStatus": reference_status,
             })
 
     image_records: list[dict[str, Any]] = []
@@ -353,17 +448,24 @@ def collect_model_metadata(
         }
         for index, material in enumerate(materials)
     ]
-    node_records = [
-        {
+    node_records = []
+    for index, node in enumerate(nodes):
+        node_extensions = node.get("extensions")
+        if not isinstance(node_extensions, dict):
+            node_extensions = {}
+        node_odin = node_extensions.get("SC_odin_format")
+        if not isinstance(node_odin, dict):
+            node_odin = {}
+        node_records.append({
             "index": index,
             "name": safe_name(node, index),
             "mesh": node.get("mesh"),
             "skin": node.get("skin"),
             "camera": node.get("camera"),
             "children": node.get("children") or [],
-        }
-        for index, node in enumerate(nodes)
-    ]
+            "odinParent": node_odin.get("parent"),
+            "odinExtensionKeys": sorted(str(key) for key in node_odin.keys()),
+        })
     animation_records = [
         {
             "index": index,
@@ -410,14 +512,48 @@ def collect_model_metadata(
             "textures": len(textures),
         },
         "extensions": extension_values,
+        "odin": {
+            "rootExtensionKeys": sorted(str(key) for key in root_extensions.keys()),
+            "extensionKeys": sorted(str(key) for key in odin_extension.keys()),
+            "bufferViewIndex": root_buffer_view_index,
+            "bufferView": (
+                {
+                    "index": root_buffer_view_index,
+                    "byteOffset": buffer_views[root_buffer_view_index].get("byteOffset", 0),
+                    "byteLength": buffer_views[root_buffer_view_index].get("byteLength"),
+                    "buffer": buffer_views[root_buffer_view_index].get("buffer", 0),
+                }
+                if isinstance(root_buffer_view_index, int)
+                and 0 <= root_buffer_view_index < len(buffer_views)
+                else None
+            ),
+            "meshDataInfoCount": len(mesh_data_infos),
+            "vertexDescriptorCount": vertex_descriptor_count,
+            "vertexAttributeCount": vertex_attribute_count,
+            "meshDataInfos": odin_mesh_data_info_records,
+            "primitiveMeshDataInfoReferenceCount": odin_primitive_reference_count,
+            "invalidPrimitiveMeshDataInfoReferenceCount": odin_primitive_reference_errors,
+            "materialCount": len(odin_materials),
+            "materialKeys": sorted(str(key) for key in odin_materials[0].keys())
+            if odin_materials and isinstance(odin_materials[0], dict) else [],
+            "animationPresent": odin_animation is not None,
+            "animationKeys": sorted(str(key) for key in odin_animation.keys())
+            if isinstance(odin_animation, dict) else [],
+            "validationErrors": odin_validation_errors,
+            "status": "VALID" if not odin_validation_errors else "INVALID",
+        },
         "bufferLayout": buffer_layout,
         "buffers": buffer_records,
         "images": image_records,
         "textures": texture_records,
         "materials": material_records,
         "meshes": [
-            {"index": i, "name": safe_name(mesh, i),
-             "primitiveCount": len(as_objects(mesh.get("primitives"), f"meshes[{i}].primitives"))}
+            {
+                "index": i,
+                "name": safe_name(mesh, i),
+                "primitiveCount": len(as_objects(mesh.get("primitives"), f"meshes[{i}].primitives")),
+                "meshDataInfoIndexes": mesh_info_indexes_by_mesh.get(i, []),
+            }
             for i, mesh in enumerate(meshes)
         ],
         "primitives": primitive_records,
