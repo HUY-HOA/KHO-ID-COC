@@ -183,7 +183,7 @@ Repository hiện có:
 
 **Snapshot đã populate:** `data/generated/19.32.2/artwork-registry/registry.json` có **1.826 item identities** từ direct CSV GlobalID rows của 12 bảng logic. Mỗi item giữ raw source file/table/row, GlobalID, Name, TID/InfoTID. Candidate input `item-inventory.candidates.json` có SHA-256 được ghi trong `registry.sourceInventory`. Nguồn là APK build 19.32.4, fingerprint 19.32.2, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
 
-**Chưa hoàn thành:** registry hiện có 1.826 items, **0 assets, 0 mappings**. Tất cả item đang `Base=UNKNOWN`, `coverageStatus=UNKNOWN`, `reviewStatus=NOT_REVIEWED` vì chưa có đủ enum/literal evidence để xác định HOME/BUILDER/GLOBAL và chưa được review artwork. 1.826 là direct logic CSV item identities được lấy từ index, không phải toàn bộ 14.014 GlobalID trong catalog và không bao gồm các SCINDEX resource references.
+**Chưa hoàn thành:** registry hiện có 1.826 item identities, **1.904 binary asset candidates và 0 mappings**. Cả 1.904 candidate vẫn `assetVerificationStatus=NEEDS_REVIEW`, `verifiedBase=UNKNOWN`, `assetRole=UNKNOWN`; hash/size đã được kiểm tra nhưng nội dung/role/Base/level chưa được review. Tất cả 1.826 item vẫn `Base=UNKNOWN`, `coverageStatus=UNKNOWN`, `reviewStatus=NOT_REVIEWED` vì chưa có enum/literal evidence đủ để xác định HOME/BUILDER/GLOBAL. 1.826 là direct logic CSV item identities, không phải toàn bộ 14.014 GlobalID và không bao gồm SCINDEX resource references.
 
 Quy tắc validator gồm: item Base phải khớp mapping Base; asset verifiedBase phải khớp mapping Base; GLOBAL asset dùng cho HOME/BUILDER cần sharedAssetException được duyệt; LEVEL_ARTWORK bắt buộc level + NORMAL; SUPERCHARGE_ARTWORK bắt buộc level + SUPERCHARGE; ENTITY_ICON không được gắn level/form; TRANSFORMED_FORM cần form; mapping VERIFIED đòi hỏi binary VERIFIED, file lưu, SHA-256, evidence, reviewer và timestamp. Asset dùng chung nhiều cấp phải có aliasGroup và evidence; asset dùng qua nhiều item/Base phải có ngoại lệ được duyệt. Validator kiểm tra source row GlobalID/Name/TID/InfoTID và sourceInventory hash. Có thể chạy `--check-files` để xác minh file thật, kích thước và SHA-256.
 
@@ -193,3 +193,7 @@ CI generation + full raw-source validation + versioned registry commit đã pass
 ## 15. Item-level Base evidence review
 
 Repository có scripts/build-artwork-base-evidence-review.py và report data/generated/19.32.2/artwork-registry/base-evidence-review.json. Snapshot hiện tại kiểm tra đúng source row cho 1.826/1.826 item identities; 104 có numeric VillageType cần enum definition, 91 chỉ có name/table hints và 1.631 chưa có Base evidence. Không mục nào được auto-assign Base từ numeric enum hoặc name. Canonical Base vẫn UNKNOWN cho tới khi có định nghĩa enum hoặc literal APK evidence. Xem [ARTWORK-BASE-EVIDENCE-REVIEW.md](ARTWORK-BASE-EVIDENCE-REVIEW.md).
+
+## 16. APK visual binary candidate inventory — 10/12/2026
+
+Workflow 48526141775 thêm 1.904 binary records vào canonical registry: 151 direct 2D/UI, 631 direct 3D và 1.122 visual attachment payloads. Mỗi record có APK source path, storage path, size và SHA-256; CI chạy validator với \`--check-files\`. Tất cả binary records vẫn NEEDS_REVIEW/Base UNKNOWN/role UNKNOWN và không có mapping nào được tạo. Binary hash integrity không thay thế visual review hay item/Base/level mapping evidence.
