@@ -40,5 +40,7 @@ jobs:
             echo "PWA icons are already up to date."
           else
             git commit -m "build: regenerate community PWA raster icons"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
