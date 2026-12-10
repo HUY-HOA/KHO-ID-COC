@@ -266,3 +266,16 @@ python3 scripts/validate-artwork-registry.py --registry data/generated/19.32.2/a
 ```
 
 CI generates the candidate inventory and canonical item registry, validates every source row and commits versioned JSON to the matching catalog. Latest successful integration run: [48452354447](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48452354447).
+
+
+## GLB integrity and dependency audit
+
+The archive includes a structural audit for every APK-derived GLB. It verifies manifest size/SHA-256, parses GLB v2 containers and inventories glTF structures, then resolves only explicitly declared relative buffer/image URIs by exact path. It does not infer item/Base/level mappings or claim Android renderability.
+
+Run:
+\`\`\`bash
+python3 tests/test-audit-gltf-dependencies.py -v
+python3 scripts/audit-gltf-dependencies.py --catalog-root data/generated/19.32.2 --strict
+\`\`\`
+
+The generated report is \`data/generated/19.32.2/3d-assets/gltf-dependency-audit.json\`. See [GLB dependency audit](docs/3D-DEPENDENCY-AUDIT.md) for status definitions and limitations.
