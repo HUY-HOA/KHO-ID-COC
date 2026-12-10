@@ -1,0 +1,63 @@
+name: Audit APK-derived GLB dependencies
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-gltf-dependencies.py"
+      - "tests/test-audit-gltf-dependencies.py"
+      - ".github/workflows/audit-gltf-dependencies.yml"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+  pull_request:
+    paths:
+      - "scripts/audit-gltf-dependencies.py"
+      - "tests/test-audit-gltf-dependencies.py"
+      - ".github/workflows/audit-gltf-dependencies.yml"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit-glb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile audit tool
+        run: python3 -m py_compile scripts/audit-gltf-dependencies.py
+
+      - name: Run dependency audit regression tests
+        run: python3 tests/test-audit-gltf-dependencies.py -v
+
+      - name: Audit every APK-derived GLB and verify manifest integrity
+        run: |
+          python3 scripts/audit-gltf-dependencies.py \
+            --catalog-root data/generated/19.32.2 \
+            --strict
+
+      - name: Upload GLB dependency audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-derived-gltf-dependency-audit
+          path: data/generated/19.32.2/3d-assets/gltf-dependency-audit.json
+          if-no-files-found: error
+
+      - name: Commit generated dependency audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated/19.32.2/3d-assets/gltf-dependency-audit.json
+          if git diff --cached --quiet; then
+            echo "GLB dependency audit is unchanged."
+          else
+            git commit -m "data: publish APK-derived GLB dependency audit"
+            git push
+          fi
