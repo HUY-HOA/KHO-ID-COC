@@ -10,12 +10,14 @@ on:
       - "scripts/build-artwork-contact-sheets.py"
       - "scripts/build-sctx-contact-sheets.py"
       - "scripts/audit-sc-container-versions.py"
+      - "scripts/audit-sc5-parser-compatibility.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
       - "tests/test-build-artwork-contact-sheets.py"
       - "tests/test-build-sctx-contact-sheets.py"
       - "tests/test-audit-sc-container-versions.py"
+      - "tests/test-audit-sc5-parser-compatibility.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -33,12 +35,14 @@ on:
       - "scripts/build-artwork-contact-sheets.py"
       - "scripts/build-sctx-contact-sheets.py"
       - "scripts/audit-sc-container-versions.py"
+      - "scripts/audit-sc5-parser-compatibility.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
       - "tests/test-build-artwork-contact-sheets.py"
       - "tests/test-build-sctx-contact-sheets.py"
       - "tests/test-audit-sc-container-versions.py"
+      - "tests/test-audit-sc5-parser-compatibility.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -74,6 +78,7 @@ jobs:
           python-version: "3.12"
       - name: Install preview dependency
         run: python3 -m pip install --disable-pip-version-check Pillow zstandard texture2ddecoder==1.0.6
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
       - name: Compile audit and artwork preview utilities
         run: |
           python3 -m py_compile \
@@ -82,7 +87,8 @@ jobs:
             scripts/apply-unique-export-name-resolutions.py \
             scripts/build-artwork-contact-sheets.py \
             scripts/build-sctx-contact-sheets.py \
-            scripts/audit-sc-container-versions.py
+            scripts/audit-sc-container-versions.py \
+            scripts/audit-sc5-parser-compatibility.py
       - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
@@ -91,6 +97,7 @@ jobs:
           python3 tests/test-build-artwork-contact-sheets.py
           python3 tests/test-build-sctx-contact-sheets.py
           python3 tests/test-audit-sc-container-versions.py
+          python3 tests/test-audit-sc5-parser-compatibility.py
       - name: Resolve active catalog fingerprint
         run: |
           ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
@@ -140,6 +147,13 @@ jobs:
             --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
             --output /tmp/sc-container-version-report.json
 
+      - name: Probe verified SC v5 containers with the pinned parser
+        run: |
+          python3 scripts/audit-sc5-parser-compatibility.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output /tmp/sc5-parser-compatibility-report.json
+
       - name: Build integrity-checked SCTX ASTC mip-zero contact sheets
         run: |
           python3 scripts/build-sctx-contact-sheets.py \
@@ -161,6 +175,7 @@ jobs:
             /tmp/artwork-contact-sheet-report.json
             /tmp/sctx-contact-sheet-report.json
             /tmp/sc-container-version-report.json
+            /tmp/sc5-parser-compatibility-report.json
             /tmp/artwork-contact-sheets/
             /tmp/sctx-contact-sheets/
           if-no-files-found: error
