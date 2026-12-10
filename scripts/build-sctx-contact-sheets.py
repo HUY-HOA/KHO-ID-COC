@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 MAX_TEXTURE_DIMENSION = 8192
 MAX_DECODED_BYTES = 512 * 1024 * 1024
 SCTX_MIME = "application/vnd.supercell.sctx"
+_AUDIT_MODULE = None
 
 
 class PreviewError(RuntimeError):
@@ -55,13 +56,16 @@ def safe_storage_path(root: Path, value: Any) -> Path:
 
 
 def load_sctx_audit_module():
-    source = Path(__file__).resolve().with_name("audit-sctx-assets.py")
-    spec = importlib.util.spec_from_file_location("audit_sctx_assets_for_previews", source)
-    require(spec is not None and spec.loader is not None,
-            "Cannot load scripts/audit-sctx-assets.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    global _AUDIT_MODULE
+    if _AUDIT_MODULE is None:
+        source = Path(__file__).resolve().with_name("audit-sctx-assets.py")
+        spec = importlib.util.spec_from_file_location("audit_sctx_assets_for_previews", source)
+        require(spec is not None and spec.loader is not None,
+                "Cannot load scripts/audit-sctx-assets.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _AUDIT_MODULE = module
+    return _AUDIT_MODULE
 
 
 def load_astc_decoder():
@@ -291,8 +295,6 @@ def build_contact_sheets(
                 draw.text((x + 8, y + 205), PurePosixPath(storage).name[:38],
                           fill="black", font=detail_font)
                 draw.text((x + 8, y + 222), status[:40], fill="black", font=detail_font)
-                if "evidence" in locals():
-                    evidence = None
                 image.close()
 
             filename = f"sctx-contact-sheet-{sheet_index:03d}.png"
