@@ -168,3 +168,12 @@ The registry intentionally separates binary availability from mapping evidence. 
 Run \`python3 scripts/audit-gltf-dependencies.py --catalog-root data/generated/19.32.2 --strict\` to verify every GLB against its manifest size/SHA-256 and check the GLB v2 chunk envelope. Standard JSON glTF files also receive structure and exact relative URI dependency checks.
 
 The APK's Odin models may use a custom \`FLA2\` FlatBuffer first chunk followed by \`BIN\`, rather than a standard JSON chunk. Those files are recorded as \`PRESERVED_UNPARSED\` with chunk offsets, lengths and SHA-256; this is not a corrupt-file status and it is not a render-ready status. See [3D dependency audit](3D-DEPENDENCY-AUDIT.md).
+
+
+## SCTX audit result — fingerprint 19.32.2
+
+The audited SCTX inventory covers all current manifests: 781 visual attachment SCTX files, 26 direct 2D/UI SCTX files and 138 direct 3D companion SCTX files (945 total). Workflow [48524610681](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48524610681) passed all audit stages and published separate JSON reports for each namespace.
+
+The parser reads SCTX FlatBuffers using vtable field offsets, mipmap descriptors and FNV-1a 64-bit mipmap hashes. All 945 files passed file size/SHA-256, container structure and payload length/hash checks, with no parse, integrity or payload size failures.
+
+This is source-data integrity validation only. No PNG previews or visual approvals are implied. Exact model/material/texture-to-item/Base/level associations and renderer behavior still require separate verification.
