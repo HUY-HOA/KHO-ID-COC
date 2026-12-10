@@ -69,6 +69,8 @@ Kết quả đã kiểm tra từ manifest của APK nguồn:
 
 Bản catalog đã xuất bản hiện ghi nhận **10.295 bản ghi asset**, trong đó **4.992 bản ghi có file thực được nối vào asset map**; có 357 ShortID và 6.515 UUID. Bản đồ ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.036 khớp chính xác** và **134 unresolved**. Validator snapshot đã xác minh **4.999/4.999 payload files** về kích thước/SHA-256; số payload files được kiểm tra không đồng nghĩa với số asset records có binary. CSV đã giải mã 144/144; SCINDEX hiện đã giải mã 21/21, tổng 45.069 parsed rows (bao gồm multi-table assetdata 31.679 rows), không còn SCINDEX failed ở catalog hiện tại. Coverage tổng thể vẫn là `partial` vì 134 references chưa có exact mapping và còn các khoảng trống tài nguyên khác. 134 unresolved đã được phân nhóm theo source table/field; phần lớn là ExportName thiếu container context, không được tự đoán hoặc đổi thành `not_in_apk`. Xem [trạng thái kỹ thuật và phân tích unresolved đầy đủ](docs/CURRENT-STATUS.md). Các tệp cấu hình dịch vụ/đăng nhập và telemetry không cần thiết, thư viện nền tảng và dữ liệu opaque chưa xác định không được tự động đánh dấu là public resource.
 
+Draft PR #1 đã build một asset-map artifact khác: exact-join thêm 131 export references, đạt 14.167 matched / 3 unresolved và vượt qua `validate-catalog.py --hash`. Kết quả này chưa được merge/publish lên `main`; xem [kết quả resolver](docs/MOVIE-CLIP-EXPORT-RESOLUTION.md).
+
 ## Cấu trúc dữ liệu
 
 Tất cả dữ liệu được phân vùng theo phiên bản trong data/generated/<game-data-version>/.
