@@ -30,20 +30,27 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
              "OverrideExportName": "ambiguous_export"},
             {"_row_index": 5, "Name": "Missing", "OverrideSWF": "",
              "OverrideExportName": "missing_export"},
+            {"_row_index": 6, "Name": "BaseOnly", "OverrideSWF": "",
+             "OverrideExportName": "", "OverrideExportNameBase": "base_export"},
         ]
         (logic_root / "special_abilities.json").write_text(json.dumps({
-            "headers": ["Name", "OverrideSWF", "OverrideExportName"],
+            "headers": ["Name", "OverrideSWF", "OverrideExportName", "OverrideExportNameBase"],
             "rows": self.source_rows,
         }), encoding="utf-8")
 
-        self.references = [
-            {"field": "OverrideExportName", "value": row["OverrideExportName"],
-             "relation": "asset_export_or_file_stem", "status": "unresolved",
-             "table": "logic/special_abilities", "source_file": "logic/special_abilities.csv",
-             "source_row_index": row["_row_index"], "global_id": None,
-             "entity_name": row["Name"] or ("Exact" if row["_row_index"] == 2 else None)}
-            for row in self.source_rows
-        ]
+        self.references = []
+        for row in self.source_rows:
+            for field in ("OverrideExportName", "OverrideExportNameBase"):
+                value = str(row.get(field) or "").strip()
+                if value:
+                    self.references.append({
+                        "field": field, "value": value,
+                        "relation": "asset_export_or_file_stem", "status": "unresolved",
+                        "table": "logic/special_abilities",
+                        "source_file": "logic/special_abilities.csv",
+                        "source_row_index": row["_row_index"], "global_id": None,
+                        "entity_name": row["Name"] or ("Exact" if row["_row_index"] == 2 else None)
+                    })
         (asset_root / "manifest.json").write_text(json.dumps({
             "chunks": {"references": [{"path": "references/part-0001.json",
                                        "record_count": len(self.references)}]}
@@ -73,6 +80,7 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
             movie("unique_export", "sc/ui.sc", 3),
             movie("ambiguous_export", "sc/ui.sc", 4),
             movie("ambiguous_export", "sc/shop.sc", 5),
+            movie("base_export", "sc/building_bases.sc", 6),
         ]
         (movie_root / "part-0001.json").write_text(json.dumps({
             "record_count": len(records), "records": records
@@ -109,6 +117,8 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
                          "AMBIGUOUS_EXPORT_NAME_ACROSS_CONTAINERS")
         self.assertEqual(by_name["missing_export"]["candidateStatus"],
                          "NO_EXACT_MOVIE_CLIP_CANDIDATE")
+        self.assertEqual(by_name["base_export"]["candidateStatus"],
+                         "UNIQUE_EXPORT_CANDIDATE_NO_SOURCE_CONTAINER")
         self.assertEqual(by_name["exact_export"]["candidateContainerPaths"], ["sc/buildings.sc"])
         self.assertEqual(set(by_name["ambiguous_export"]["candidateContainerPaths"]),
                          {"sc/ui.sc", "sc/shop.sc"})
