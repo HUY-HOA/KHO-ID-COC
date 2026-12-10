@@ -1,0 +1,75 @@
+name: Audit active catalog consistency
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-catalog-consistency.py"
+      - "tests/test-audit-catalog-consistency.py"
+      - ".github/workflows/audit-catalog-consistency.yml"
+      - "data/latest.json"
+      - "data/generated/**/coverage.json"
+      - "data/generated/**/global-id-index/manifest.json"
+      - "data/generated/**/id-index/manifest.json"
+      - "data/generated/**/scindex-catalog/manifest.json"
+      - "data/generated/**/asset-map/manifest.json"
+      - "data/generated/**/artwork-registry/registry.json"
+      - "data/generated/**/artwork-registry/item-inventory.candidates.json"
+  pull_request:
+    paths:
+      - "scripts/audit-catalog-consistency.py"
+      - "tests/test-audit-catalog-consistency.py"
+      - ".github/workflows/audit-catalog-consistency.yml"
+      - "data/latest.json"
+      - "data/generated/**/coverage.json"
+      - "data/generated/**/global-id-index/manifest.json"
+      - "data/generated/**/id-index/manifest.json"
+      - "data/generated/**/scindex-catalog/manifest.json"
+      - "data/generated/**/asset-map/manifest.json"
+      - "data/generated/**/artwork-registry/registry.json"
+      - "data/generated/**/artwork-registry/item-inventory.candidates.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog-consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile audit utility
+        run: python3 -m py_compile scripts/audit-catalog-consistency.py
+      - name: Run audit regression tests
+        run: python3 tests/test-audit-catalog-consistency.py
+      - name: Audit active catalog manifests and canonical registry
+        run: python3 scripts/audit-catalog-consistency.py --output /tmp/catalog-consistency-report.json
+      - name: Resolve active catalog fingerprint
+        run: |
+          ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
+          echo "ACTIVE_VERSION=$ACTIVE_VERSION" >> "$GITHUB_ENV"
+      - name: Validate all canonical artwork candidate files and source rows
+        run: |
+          python3 scripts/validate-artwork-registry.py \
+            --registry "data/generated/${ACTIVE_VERSION}/artwork-registry/registry.json" \
+            --catalog-root "data/generated/${ACTIVE_VERSION}" \
+            --check-files
+      - name: Audit unresolved asset references without guessing mappings
+        run: |
+          python3 scripts/audit-unresolved-asset-refs.py \
+            --version-root "data/generated/${ACTIVE_VERSION}" \
+            --summary-only \
+            > /tmp/unresolved-reference-report.json
+      - name: Upload consistency reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: active-catalog-consistency-audit
+          path: |
+            /tmp/catalog-consistency-report.json
+            /tmp/unresolved-reference-report.json
+          if-no-files-found: error
