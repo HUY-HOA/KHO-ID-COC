@@ -69,7 +69,7 @@ def row_from_source(
 
 
 def exact_source_container(row: dict[str, Any], source_field: str) -> tuple[str | None, str | None]:
-    """Find an explicit SWF container field in the same source row."""
+    """Find a single explicit or inherited SWF container field."""
     candidates = []
     for name, value in row.items():
         if name == source_field or not str(name).casefold().endswith("swf"):
@@ -84,6 +84,44 @@ def exact_source_container(row: dict[str, Any], source_field: str) -> tuple[str 
     if len(unique_values) > 1:
         return "(multiple_swf_fields)", None
     return None, None
+
+
+def load_effective_source_rows(
+    root: Path,
+    table: str,
+    cache: dict[str, dict[int, dict[str, Any]]],
+) -> dict[int, dict[str, Any]]:
+    """Mirror build-asset-map's exact continuation-row container inheritance."""
+    if table in cache:
+        return cache[table]
+    payload = read_json(safe_path(root, source_table_path(table)))
+    rows = payload.get("rows")
+    if not isinstance(rows, list):
+        raise SystemExit(f"Expected rows in {table}")
+    current_containers: dict[str, str] = {}
+    effective_by_index: dict[int, dict[str, Any]] = {}
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("_row_index"), int):
+            raise SystemExit(f"Invalid source row in {table}")
+        row_index = row["_row_index"]
+        if row_index in effective_by_index:
+            raise SystemExit(f"Duplicate row index in {table}: {row_index}")
+        row_gid = str(row.get("GlobalID") or "").strip()
+        row_name = str(row.get("Name") or "").strip()
+        if row_gid or row_name:
+            current_containers = {}
+        for field, value in row.items():
+            if str(field).casefold().endswith(("swf", "file", "path")):
+                raw = str(value or "").strip()
+                if raw:
+                    current_containers[str(field)] = raw
+        effective = dict(current_containers)
+        for field, value in row.items():
+            if str(value or "").strip() or field not in effective:
+                effective[field] = value
+        effective_by_index[row_index] = effective
+    cache[table] = effective_by_index
+    return effective_by_index
 
 
 def build_movie_clip_index(root: Path) -> tuple[dict[str, list[dict[str, Any]]], dict[str, Any]]:
@@ -174,6 +212,7 @@ def build_report(root: Path) -> dict[str, Any]:
 
     movie_index, movie_meta = build_movie_clip_index(root)
     row_cache: dict[str, dict[int, dict[str, Any]]] = {}
+    effective_row_cache: dict[str, dict[int, dict[str, Any]]] = {}
     rows: list[dict[str, Any]] = []
     ref_count = 0
     unresolved_count = 0
@@ -204,6 +243,11 @@ def build_report(root: Path) -> dict[str, Any]:
             if not isinstance(row_index, int):
                 raise SystemExit(f"Unresolved reference has no source row: {table}.{field}")
             source = row_from_source(root, table, row_index, row_cache)
+            effective_source = load_effective_source_rows(
+                root, table, effective_row_cache
+            ).get(row_index)
+            if effective_source is None:
+                raise SystemExit(f"Missing effective source row {table}#{row_index}")
             raw_source_value = str(source.get(field) or "").strip()
             if str(ref.get("source_file") or "") != f"{table}.csv":
                 raise SystemExit(
@@ -235,7 +279,13 @@ def build_report(root: Path) -> dict[str, Any]:
             if not is_export:
                 continue
             export_name = raw_source_value
-            source_container_field, source_container = exact_source_container(source, field)
+            source_container_field, source_container = exact_source_container(effective_source, field)
+            direct_container_value = str(source.get(source_container_field) or "").strip() if source_container_field not in (None, "(multiple_swf_fields)") else ""
+            container_evidence = (
+                "direct_source_row" if direct_container_value == source_container and source_container
+                else "inherited_continuation_context" if source_container
+                else "none"
+            )
             candidates = movie_index.get(export_name, [])
             status, candidate_paths = classify_candidate(
                 candidates, source_container_field, source_container
@@ -259,6 +309,7 @@ def build_report(root: Path) -> dict[str, Any]:
                 "exportName": export_name,
                 "sourceContainerField": source_container_field,
                 "sourceContainer": source_container,
+                "sourceContainerEvidence": container_evidence,
                 "candidateStatus": status,
                 "candidateContainerPaths": candidate_paths,
                 "candidateAssets": candidate_assets,
@@ -279,6 +330,7 @@ def build_report(root: Path) -> dict[str, Any]:
             "assetdataManifest": "assetdata-links/manifest.json",
             "movieClipIndex": movie_meta,
             "sourceRowsVerified": len(source_rows_checked),
+            "sourceTableContextsBuilt": len(effective_row_cache),
         },
         "counts": {
             "assetReferencesScanned": ref_count,
