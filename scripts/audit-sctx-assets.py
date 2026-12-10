@@ -333,20 +333,13 @@ def _parse_sctx_legacy(
 
 
 
-def fb_table(
+def fb_table_at(
     data: bytes,
-    identifier: bytes | None = None,
+    table_pos: int,
 ) -> tuple[int, int, int]:
-    """Return (table position, vtable position, object length) for one FlatBuffer root."""
-    if len(data) < 8:
-        raise ValueError("FlatBuffer is shorter than its root offset and identifier")
-    if identifier is not None and data[4:8] != identifier:
-        raise ValueError(
-            f"FlatBuffer identifier mismatch: expected {identifier!r}, got {data[4:8]!r}"
-        )
-    table_pos = u32(data, 0)
+    """Return (table position, vtable position, object length) for a table."""
     if table_pos < 4 or table_pos + 4 > len(data):
-        raise ValueError("FlatBuffer root table offset is outside the chunk")
+        raise ValueError("FlatBuffer table position is outside the chunk")
     vtable_distance = struct.unpack_from("<i", data, table_pos)[0]
     vtable_pos = table_pos - vtable_distance
     if vtable_pos < 0 or vtable_pos + 4 > len(data):
@@ -360,6 +353,45 @@ def fb_table(
     if table_pos + object_length > len(data):
         raise ValueError("FlatBuffer table object exceeds chunk bounds")
     return table_pos, vtable_pos, object_length
+
+
+def fb_table(
+    data: bytes,
+    identifier: bytes | None = None,
+) -> tuple[int, int, int]:
+    """Return root-table metadata after validating an optional file identifier."""
+    if len(data) < 8:
+        raise ValueError("FlatBuffer is shorter than its root offset and identifier")
+    if identifier is not None and data[4:8] != identifier:
+        raise ValueError(
+            f"FlatBuffer identifier mismatch: expected {identifier!r}, got {data[4:8]!r}"
+        )
+    table_pos = u32(data, 0)
+    return fb_table_at(data, table_pos)
+
+
+def fb_vector_table_positions(
+    data: bytes,
+    table_info: tuple[int, int, int],
+    field_index: int,
+) -> list[int]:
+    vector_pos = fb_target(data, table_info, field_index)
+    if vector_pos is None:
+        return []
+    count = u32(data, vector_pos)
+    start = vector_pos + 4
+    if start + count * 4 > len(data):
+        raise ValueError(f"FlatBuffer table vector field {field_index} exceeds chunk")
+    positions: list[int] = []
+    for index in range(count):
+        element_pos = start + index * 4
+        target = element_pos + u32(data, element_pos)
+        if target < 0 or target + 4 > len(data):
+            raise ValueError(
+                f"FlatBuffer table vector field {field_index} has an invalid item"
+            )
+        positions.append(target)
+    return positions
 
 
 def fb_field_pos(
@@ -495,30 +527,29 @@ def parse_sctx_flatbuffer(
         "streamingTextures": [],
     }
     if variant_target is not None:
-        variant_info = fb_table(
-            texture_chunk[variant_target - u32(texture_chunk, variant_target):],
-        )
-        # The schema's variant arrays are optional. Count them only when present.
-        id_vector = fb_target(
-            texture_chunk[variant_target - u32(texture_chunk, variant_target):],
-            variant_info,
-            0,
-        )
-        texture_chunk_view = texture_chunk[
-            variant_target - u32(texture_chunk, variant_target):
-        ]
+        variant_info = fb_table_at(texture_chunk, variant_target)
+        # The schema's variant arrays are optional. Count and describe them by
+        # exact nested-table references; byte payloads remain inside SCTX.
+        id_vector = fb_target(texture_chunk, variant_info, 0)
         if id_vector is not None:
-            variant_summary["streamingIdCount"] = u32(texture_chunk_view, id_vector)
-        texture_vector = fb_target(texture_chunk_view, variant_info, 1)
-        if texture_vector is not None:
-            count = u32(texture_chunk_view, texture_vector)
-            variant_summary["streamingTextureCount"] = count
-            # Preserve descriptors as counts only; their pixel payloads are not
-            # assumed to be external files or item mappings.
-            variant_summary["streamingTextures"] = [
-                {"index": i, "status": "present_in_flatbuffer"}
-                for i in range(count)
-            ]
+            variant_summary["streamingIdCount"] = u32(texture_chunk, id_vector)
+        streaming_tables = fb_vector_table_positions(
+            texture_chunk, variant_info, 1
+        )
+        variant_summary["streamingTextureCount"] = len(streaming_tables)
+        variant_summary["streamingTextures"] = []
+        for index, table_pos in enumerate(streaming_tables):
+            texture_info = fb_table_at(texture_chunk, table_pos)
+            texture_data = fb_vector_bytes(texture_chunk, texture_info, 3)
+            variant_summary["streamingTextures"].append({
+                "index": index,
+                "pixelFormatId": fb_scalar(texture_chunk, texture_info, 0, "<i"),
+                "width": fb_scalar(texture_chunk, texture_info, 1, "<H"),
+                "height": fb_scalar(texture_chunk, texture_info, 2, "<H"),
+                "embeddedDataBytes": len(texture_data),
+                "embeddedDataSha256": sha256_bytes(texture_data),
+                "status": "metadata_and_embedded_payload_indexed",
+            })
 
     if level_count < 1 or level_count > 64:
         raise ValueError(f"Unexpected SCTX mipmap level count: {level_count}")
