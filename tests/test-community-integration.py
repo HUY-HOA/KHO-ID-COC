@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static contract checks for the community browser and Android copy-in client."""
+"""Static contract checks for the community browser, API Worker and Android client."""
 from pathlib import Path
 import struct
 import unittest
@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 COMMUNITY = ROOT / "docs" / "community"
 ANDROID = ROOT / "integrations" / "android"
+API_WORKER = ROOT / "cloudflare" / "workers" / "coc-id-lio-api" / "src" / "index.js"
 
 
 class CommunityIntegrationTests(unittest.TestCase):
@@ -24,9 +25,9 @@ class CommunityIntegrationTests(unittest.TestCase):
         manifest = (COMMUNITY / "manifest.webmanifest").read_text(encoding="utf-8")
         worker = (COMMUNITY / "service-worker.js").read_text(encoding="utf-8")
         icon = (COMMUNITY / "icon.svg").read_text(encoding="utf-8")
-        app = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         self.assertIn('"start_url": "/community/"', manifest)
-        self.assertIn("serviceWorker", app)
+        self.assertIn("serviceWorker", app_source)
         self.assertIn("addEventListener", worker)
         self.assertIn("<svg", icon)
         self.assertIn("192x192", manifest)
@@ -45,50 +46,69 @@ class CommunityIntegrationTests(unittest.TestCase):
 
     def test_install_prompt_is_wired(self):
         html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
-        app = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         self.assertIn('id="install-app"', html)
-        self.assertIn("beforeinstallprompt", app)
-        self.assertIn("appinstalled", app)
+        self.assertIn("beforeinstallprompt", app_source)
+        self.assertIn("appinstalled", app_source)
 
-    def test_browser_uses_active_pointer_and_exact_indexes(self):
-        source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+    def test_community_uses_app_facing_api_not_full_asset_map_boot(self):
+        app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         for token in (
-            "data/latest.json",
-            "global-id-index/manifest.json",
-            "asset-map/manifest.json",
-            "by_global_id",
-            "asset_key_index_path",
-            'reference.status === "matched"',
+            "v1/catalog/latest",
+            "v1/search/global-ids",
+            "v1/lookup/global-id",
             "stored_in_repository",
             "sha256",
         ):
+            self.assertIn(token, app_source)
+        self.assertNotIn("asset_key_index_path", app_source)
+        self.assertNotIn("api.github.com", app_source)
+        self.assertNotIn("github_pat_", app_source.lower())
+
+    def test_api_worker_exposes_read_only_search_and_lookup(self):
+        source = API_WORKER.read_text(encoding="utf-8")
+        for token in (
+            '"/v1/search/global-ids"',
+            '"/v1/lookup/global-id"',
+            "searchGlobalIds",
+            "lookupGlobalId",
+            "asset_key_index_path",
+            "stored_in_repository",
+            "sha256",
+            "safeRelative",
+            "GET, HEAD, OPTIONS",
+            "Access-Control-Allow-Origin",
+        ):
             self.assertIn(token, source)
-        self.assertNotIn("api.github.com", source)
+        self.assertIn('if (!["GET", "HEAD"].includes(request.method))', source)
         self.assertNotIn("github_pat_", source.lower())
 
-    def test_android_client_is_versioned_and_hash_verified(self):
+    def test_android_client_uses_single_call_endpoints_and_hash_checks(self):
         source = (ANDROID / "ClashArchiveClient.kt").read_text(encoding="utf-8")
         for token in (
+            "fun searchGlobalIds",
             "fun lookupGlobalId",
             "fun downloadAsset",
-            "data/latest.json",
-            "global-id-index/manifest.json",
-            "asset_key_index_path",
+            "v1/search/global-ids",
+            "v1/lookup/global-id",
             "stored_in_repository",
             "MessageDigest.getInstance",
             "SHA-256",
             "safeRelative",
+            "refreshCatalog",
         ):
             self.assertIn(token, source)
         self.assertNotIn("github_pat_", source.lower())
         self.assertNotIn("ghp_", source.lower())
 
-    def test_android_readme_documents_worker_thread_and_permission(self):
+    def test_android_readme_documents_fast_path_and_worker_thread(self):
         readme = (ANDROID / "README.md").read_text(encoding="utf-8")
         self.assertIn("Dispatchers.IO", readme)
         self.assertIn("android.permission.INTERNET", readme)
         self.assertIn("SHA-256", readme)
-        self.assertIn("coc-id-lio-api.coc-id-lio.workers.dev", readme)
+        self.assertIn("v1/search/global-ids", readme)
+        self.assertIn("v1/lookup/global-id", readme)
+        self.assertIn("gameDataVersion", readme)
 
 
 if __name__ == "__main__":

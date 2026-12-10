@@ -16,7 +16,7 @@ Keep the archive as the canonical, versioned data source. It has three thin cons
 
 1. **Community browser/PWA:** `docs/community/`, deployed on Cloudflare Workers. On Android Chrome, use the browser menu and choose Install app or Add to Home screen when offered. The service worker caches the app shell; catalog data is fetched online.
 2. **Read-only API:** a Worker proxy for the versioned GitHub catalog. It is read-only and caches JSON metadata through the existing KV binding.
-3. **Android copy-in client:** `integrations/android/ClashArchiveClient.kt`. An existing Android app can copy in one Kotlin file and call `lookupGlobalId()` / `downloadAsset()`.
+3. **Android copy-in client:** `integrations/android/ClashArchiveClient.kt`. An existing Android app can copy in one Kotlin file and call `searchGlobalIds()`, `lookupGlobalId()` and `downloadAsset()`. Search and detail resolution are one API request each; asset download is version-pinned and SHA-256 verified.
 
 ## Browser data flow
 
@@ -30,7 +30,7 @@ The browser does not claim that every resource has a binary. It does not treat a
 
 ## Android integration
 
-See [integrations/android/README.md](../integrations/android/README.md). The client uses the live HTTPS API Worker and Android's built-in JSON/network APIs. It resolves versioned metadata and streams binary downloads to app cache while verifying SHA-256. Use a worker thread or `Dispatchers.IO`; do not run network calls on the Android main thread.
+See [integrations/android/README.md](../integrations/android/README.md). The client uses the live HTTPS API Worker and Android's built-in JSON/network APIs. It uses the app-facing search/lookup endpoints and streams version-pinned binary downloads to app cache while verifying SHA-256. Use a worker thread or `Dispatchers.IO`; do not run network calls on the Android main thread.
 
 ## Contract and security
 

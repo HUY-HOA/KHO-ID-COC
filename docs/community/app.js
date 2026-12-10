@@ -6,17 +6,16 @@
   const requestedRef = new URLSearchParams(window.location.search).get("ref") || "main";
   const encodedRef = requestedRef.split("/").map(encodeURIComponent).join("/");
   const RAW_BASE = "https://raw.githubusercontent.com/" + OWNER + "/" + REPOSITORY + "/" + encodedRef + "/";
+
   const state = {
     versionRoot: "",
     gameVersion: "",
-    globalIds: [],
-    assetMapById: new Map(),
-    assetMapManifest: null,
-    assetKeyIndex: null,
     selectedId: null
   };
 
   let deferredInstallPrompt = null;
+  let searchSequence = 0;
+  let detailSequence = 0;
   const installButton = document.getElementById("install-app");
 
   const ui = {
@@ -47,8 +46,35 @@
   }
 
   async function getJson(path) {
-    const response = await fetch(rawUrl(path), { headers: { "Accept": "application/json" } });
-    if (!response.ok) throw new Error("Không tải được " + path + " (HTTP " + response.status + ").");
+    const response = await fetch(rawUrl(path), {
+      headers: { "Accept": "application/json" }
+    });
+    if (!response.ok) {
+      throw new Error("Không tải được " + path + " (HTTP " + response.status + ").");
+    }
+    return response.json();
+  }
+
+  async function getApiJson(path, params = {}) {
+    const apiPath = String(path || "").replace(/^\/+/, "");
+    if (!apiPath.startsWith("v1/")) throw new Error("API path không hợp lệ.");
+    const url = new URL("/" + apiPath, window.location.origin);
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== undefined && value !== null && value !== "") {
+        url.searchParams.set(key, String(value));
+      }
+    }
+    const response = await fetch(url.toString(), {
+      headers: { "Accept": "application/json" }
+    });
+    if (!response.ok) {
+      let detail = "";
+      try {
+        const payload = await response.json();
+        detail = payload.detail || payload.error || "";
+      } catch {}
+      throw new Error(detail || ("API trả về HTTP " + response.status + "."));
+    }
     return response.json();
   }
 
@@ -73,35 +99,18 @@
   }
 
   async function boot() {
-    setStatus("Đang tải version pointer và chỉ mục ID…");
-    const latest = await getJson("data/latest.json");
+    setStatus("Đang kết nối kho dữ liệu…");
+    const latest = await getApiJson("v1/catalog/latest");
     const active = latest.active_catalog;
-    if (!active || !active.game_data_version) throw new Error("data/latest.json không có active_catalog hợp lệ.");
-    state.gameVersion = String(active.game_data_version);
-    state.versionRoot = "data/generated/" + encodeURIComponent(state.gameVersion) + "/";
-
-    const [globalManifest, assetMapManifest] = await Promise.all([
-      getJson(state.versionRoot + "global-id-index/manifest.json"),
-      getJson(state.versionRoot + "asset-map/manifest.json")
-    ]);
-    state.assetMapManifest = assetMapManifest;
-
-    const globalChunks = await Promise.all((globalManifest.chunks || []).map(chunk =>
-      getJson(state.versionRoot + safePath(chunk.path))
-    ));
-    state.globalIds = globalChunks.flatMap(chunk => Array.isArray(chunk.ids) ? chunk.ids : []);
-
-    const mapChunkInfo = (((assetMapManifest.chunks || {}).by_global_id) || []);
-    const mapChunks = await Promise.all(mapChunkInfo.map(chunk =>
-      getJson(state.versionRoot + "asset-map/" + safePath(chunk.path))
-    ));
-    for (const chunk of mapChunks) {
-      for (const item of (chunk.items || [])) {
-        if (item && item.global_id !== undefined) state.assetMapById.set(String(item.global_id), item);
-      }
+    if (!active || !active.game_data_version) {
+      throw new Error("Catalog pointer không có active_catalog hợp lệ.");
     }
 
+    state.gameVersion = String(active.game_data_version);
+    state.versionRoot = "data/generated/" + encodeURIComponent(state.gameVersion) + "/";
+    const globalManifest = await getJson(state.versionRoot + "global-id-index/manifest.json");
     const counts = active.counts || {};
+
     ui.stats.replaceChildren();
     [
       "Fingerprint " + state.gameVersion,
@@ -111,37 +120,21 @@
       formatCount(counts.unresolved_asset_references) + " unresolved"
     ].forEach(value => ui.stats.appendChild(makeElement("span", value, "stat")));
 
-    setStatus("Đã tải " + formatCount(state.globalIds.length) + " GlobalID từ catalog " +
-      state.gameVersion + ". Nhập ID, tên, TID hoặc bảng nguồn để tìm.");
+    setStatus("Kho đã sẵn sàng · " + formatCount(globalManifest.unique_global_id_count) +
+      " GlobalID · nhập ID, tên, TID hoặc bảng nguồn để tìm.");
     ui.results.replaceChildren(makeElement("p", "Nhập từ khóa để bắt đầu tra cứu.", "empty-state"));
     ui.resultCount.textContent = "0";
   }
 
-  function searchRecords(query) {
-    const q = query.trim().toLocaleLowerCase();
-    if (!q) return [];
-    const exact = [];
-    const partial = [];
-    for (const record of state.globalIds) {
-      const id = String(record.global_id || "");
-      const refs = Array.isArray(record.references) ? record.references : [];
-      const fields = [id];
-      for (const ref of refs) {
-        fields.push(ref.name || "", ref.text_id || "", ref.table || "", ref.source_file || "");
-      }
-      if (id === query.trim()) exact.push(record);
-      else if (fields.some(value => String(value).toLocaleLowerCase().includes(q))) partial.push(record);
-    }
-    return exact.concat(partial).slice(0, 80);
-  }
-
   function renderSearchResults(records) {
     ui.results.replaceChildren();
-    ui.resultCount.textContent = formatCount(records.length) + (records.length === 80 ? "+" : "");
+    ui.resultCount.textContent = formatCount(records.length);
     if (!records.length) {
-      ui.results.appendChild(makeElement("p", "Không tìm thấy GlobalID phù hợp trong chỉ mục hiện hành.", "empty-state"));
+      ui.results.appendChild(makeElement("p",
+        "Không tìm thấy GlobalID phù hợp trong catalog hiện hành.", "empty-state"));
       return;
     }
+
     for (const record of records) {
       const refs = Array.isArray(record.references) ? record.references : [];
       const first = refs.find(ref => ref.name) || refs[0] || {};
@@ -158,42 +151,16 @@
     }
   }
 
-  async function loadAssetRecords(assetKeys) {
-    if (!assetKeys.length) return [];
-    if (!state.assetKeyIndex) {
-      const indexPath = state.assetMapManifest.asset_key_index_path;
-      if (!indexPath) throw new Error("Asset map chưa khai báo asset_key_index_path.");
-      const index = await getJson(state.versionRoot + "asset-map/" + safePath(indexPath));
-      state.assetKeyIndex = index.items || {};
-    }
-
-    const groups = new Map();
-    for (const key of assetKeys) {
-      const location = state.assetKeyIndex[key];
-      if (!location || !location.chunk_path || !Number.isInteger(location.record_index)) continue;
-      if (!groups.has(location.chunk_path)) groups.set(location.chunk_path, []);
-      groups.get(location.chunk_path).push({ key, index: location.record_index });
-    }
-
-    const output = [];
-    for (const [chunkPath, locations] of groups.entries()) {
-      const payload = await getJson(state.versionRoot + "asset-map/" + safePath(chunkPath));
-      const assets = Array.isArray(payload.assets) ? payload.assets : [];
-      for (const location of locations) {
-        const asset = assets[location.index];
-        if (asset && String(asset.asset_key) === location.key) output.push(asset);
-      }
-    }
-    return output;
-  }
-
   function renderSourceReferences(globalRecord) {
     ui.sourceReferences.replaceChildren();
-    const refs = Array.isArray(globalRecord.references) ? globalRecord.references : [];
+    const refs = globalRecord && Array.isArray(globalRecord.references)
+      ? globalRecord.references : [];
     if (!refs.length) {
-      ui.sourceReferences.appendChild(makeElement("p", "Không có source references trong index.", "empty-state"));
+      ui.sourceReferences.appendChild(makeElement("p",
+        "Không có source references trong index.", "empty-state"));
       return;
     }
+
     const list = makeElement("div", undefined, "reference-list");
     for (const ref of refs) {
       const card = makeElement("article", undefined, "reference-card");
@@ -215,18 +182,22 @@
     ui.assetResults.replaceChildren();
     if (!assets.length) {
       ui.assetResults.appendChild(makeElement("p",
-        "Không có binary asset lưu trong repository được liên kết trực tiếp với GlobalID này.",
+        "Không có binary asset được liên kết trực tiếp với GlobalID này. Có thể vẫn còn metadata hoặc tham chiếu chưa giải quyết.",
         "empty-state"));
       return;
     }
+
     const list = makeElement("div", undefined, "asset-list");
     for (const asset of assets) {
       const card = makeElement("article", undefined, "asset-card");
       card.appendChild(makeElement("strong", asset.asset_filename || asset.asset_key || "Asset"));
-      const status = asset.stored_in_repository ? "Đã lưu trong repository" : "Chỉ có metadata";
-      card.appendChild(makeElement("div", status + " · " + (asset.asset_type || asset.source || "unknown type"),
+      const stored = asset.stored_in_repository === true;
+      const status = stored ? "Đã lưu binary trong repository" : "Chỉ có metadata";
+      card.appendChild(makeElement("div",
+        status + " · " + (asset.asset_type || asset.source || "unknown type"),
         "reference-meta"));
-      if (asset.storage_path && asset.stored_in_repository) {
+
+      if (asset.storage_path && stored) {
         const path = state.versionRoot + safePath(asset.storage_path);
         const ext = String(asset.storage_path).split(".").pop().toLowerCase();
         if (["png", "jpg", "jpeg", "webp"].includes(ext)) {
@@ -243,70 +214,110 @@
         link.rel = "noopener noreferrer";
         card.appendChild(link);
       }
-      if (asset.sha256) card.appendChild(makeElement("div", "SHA-256: " + asset.sha256, "reference-meta"));
+      if (asset.sha256) {
+        card.appendChild(makeElement("div", "SHA-256: " + asset.sha256, "reference-meta"));
+      }
       list.appendChild(card);
     }
     ui.assetResults.appendChild(list);
   }
 
+  async function searchRecords(query) {
+    const normalized = query.trim();
+    if (!normalized) return [];
+    const payload = await getApiJson("v1/search/global-ids", {
+      q: normalized,
+      limit: 80
+    });
+    return Array.isArray(payload.results) ? payload.results : [];
+  }
+
   async function showDetail(globalId) {
-    const source = state.globalIds.find(item => String(item.global_id) === globalId);
-    if (!source) return;
+    const requestId = ++detailSequence;
     state.selectedId = globalId;
     ui.detail.hidden = false;
     ui.detailTitle.textContent = "GlobalID " + globalId;
     ui.detailVersion.textContent = state.gameVersion;
-    ui.detailSummary.replaceChildren();
-    ui.detailSummary.appendChild(makeElement("p",
-      "Tìm thấy " + formatCount((source.references || []).length) +
-      " source references trong GlobalID index.", "muted"));
-    renderSourceReferences(source);
-    ui.assetResults.replaceChildren(makeElement("p", "Đang kiểm tra asset map…", "empty-state"));
-
-    const mapEntry = state.assetMapById.get(globalId);
-    if (!mapEntry) {
-      ui.assetResults.replaceChildren(makeElement("p",
-        "GlobalID có trong index APK, nhưng chưa có entity row trực tiếp trong asset map. Đây không phải lỗi mất ID.",
-        "empty-state"));
-      return;
-    }
-
-    const keys = new Set();
-    const references = [];
-    for (const entity of (mapEntry.entities || [])) {
-      for (const reference of (entity.asset_references || [])) {
-        references.push(reference);
-        if (reference.status === "matched") {
-          for (const key of (reference.asset_keys || [])) keys.add(String(key));
-        }
-      }
-    }
-    const summary = makeElement("div", undefined, "summary-row");
-    addPill(summary, references.length + " asset refs");
-    addPill(summary, keys.size + " exact asset keys");
-    addPill(summary, references.filter(ref => ref.status === "unresolved").length + " unresolved");
-    ui.detailSummary.appendChild(summary);
+    ui.detailSummary.replaceChildren(makeElement("p", "Đang lấy source provenance và asset map…", "muted"));
+    ui.sourceReferences.replaceChildren();
+    ui.assetResults.replaceChildren(makeElement("p", "Đang kiểm tra binary asset…", "empty-state"));
 
     try {
-      const assets = await loadAssetRecords(Array.from(keys));
-      renderAssets(assets);
+      const payload = await getApiJson("v1/lookup/global-id", { value: globalId });
+      if (requestId !== detailSequence) return;
+
+      const catalog = payload.catalog || {};
+      if (catalog.game_data_version) {
+        state.gameVersion = String(catalog.game_data_version);
+        state.versionRoot = "data/generated/" + encodeURIComponent(state.gameVersion) + "/";
+        ui.detailVersion.textContent = state.gameVersion;
+      }
+
+      if (!payload.found) {
+        ui.detailSummary.replaceChildren(makeElement("p",
+          "GlobalID này không có trong catalog hiện hành.", "empty-state"));
+        renderSourceReferences(null);
+        renderAssets([]);
+        return;
+      }
+
+      const counts = payload.counts || {};
+      ui.detailSummary.replaceChildren();
+      ui.detailSummary.appendChild(makeElement("p",
+        "Game data " + state.gameVersion + " · APK build " +
+        (catalog.source_apk_build_version || "unknown"), "muted"));
+      const summary = makeElement("div", undefined, "summary-row");
+      addPill(summary, formatCount(counts.source_references) + " source refs");
+      addPill(summary, formatCount(counts.asset_references) + " asset refs");
+      addPill(summary, formatCount(counts.exact_asset_keys) + " exact asset keys");
+      addPill(summary, formatCount(counts.unresolved_asset_references) + " unresolved");
+      addPill(summary, formatCount(counts.stored_asset_records) + " stored binaries");
+      ui.detailSummary.appendChild(summary);
+
+      renderSourceReferences(payload.global_id_record);
+      renderAssets(Array.isArray(payload.assets) ? payload.assets : []);
+      setStatus("Đã tải chi tiết GlobalID " + globalId + ".", false);
     } catch (error) {
-      ui.assetResults.replaceChildren(makeElement("p", error.message || String(error), "empty-state"));
+      if (requestId !== detailSequence) return;
+      ui.detailSummary.replaceChildren(makeElement("p",
+        error.message || String(error), "empty-state"));
+      ui.assetResults.replaceChildren(makeElement("p",
+        "Không tải được asset map. Thử lại khi kết nối ổn định.", "empty-state"));
     }
   }
 
-  ui.form.addEventListener("submit", event => {
+  ui.form.addEventListener("submit", async event => {
     event.preventDefault();
-    const query = ui.input.value;
-    const results = searchRecords(query);
-    renderSearchResults(results);
-    if (results.length === 1) showDetail(String(results[0].global_id));
-    else {
+    const query = ui.input.value.trim();
+    const requestId = ++searchSequence;
+    if (!query) {
+      renderSearchResults([]);
       ui.detail.hidden = true;
-      setStatus(results.length ? "Tìm thấy " + results.length + " kết quả (tối đa 80)." : "Không có kết quả phù hợp.", false);
+      setStatus("Nhập GlobalID, tên, TID hoặc bảng nguồn để tra cứu.", false);
+      return;
+    }
+
+    setStatus("Đang tìm trong catalog…", false);
+    ui.results.replaceChildren(makeElement("p", "Đang tìm kiếm…", "empty-state"));
+    try {
+      const results = await searchRecords(query);
+      if (requestId !== searchSequence) return;
+      renderSearchResults(results);
+      if (results.length === 1) {
+        await showDetail(String(results[0].global_id));
+      } else {
+        ui.detail.hidden = true;
+        setStatus(results.length
+          ? "Tìm thấy " + formatCount(results.length) + " kết quả (tối đa 80)."
+          : "Không có kết quả phù hợp.", false);
+      }
+    } catch (error) {
+      if (requestId !== searchSequence) return;
+      ui.results.replaceChildren(makeElement("p",
+        error.message || String(error), "empty-state"));
+      setStatus("Không thể tìm kiếm. Kiểm tra API hoặc kết nối rồi thử lại.", true);
     }
   });
-
 
   if (installButton) {
     window.addEventListener("beforeinstallprompt", event => {
@@ -334,13 +345,13 @@
   }
 
   if ("serviceWorker" in navigator && window.location.protocol === "https:") {
-    navigator.serviceWorker.register("/community/service-worker.js", { scope: "/community/" }).catch(() => {});
+    navigator.serviceWorker.register("/community/service-worker.js", { scope: "/community/" })
+      .catch(() => {});
   }
 
   boot().catch(error => {
     setStatus(error.message || String(error), true);
     ui.results.replaceChildren(makeElement("p",
-      "Không tải được catalog. Kiểm tra repository public, nhánh dữ liệu và đường truyền rồi tải lại trang.",
-      "empty-state"));
+      "Không tải được catalog. Thử tải lại trang hoặc kiểm tra API.", "empty-state"));
   });
 })();

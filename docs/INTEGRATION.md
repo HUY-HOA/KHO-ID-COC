@@ -206,3 +206,59 @@ The browser and client are transport/lookup layers, not renderers for proprietar
 - Versioned JSON and files: `https://coc-id-lio-api.coc-id-lio.workers.dev/data/...`
 
 The community Worker serves the browser and forwards `/v1/*` and `/data/*` to the existing API Worker. GitHub `main` remains the source of truth. KV caches JSON metadata and D1 stores version history. R2 has not been enabled and is not required for current public delivery.
+
+
+## 12. Recommended app-facing API (preferred integration)
+
+For new app integrations, **do not reimplement the raw chunk/index resolution algorithm** above. Use the app-facing read-only API instead. This keeps the app independent of catalog chunk sizes and file layout.
+
+Base URL: `https://coc-id-lio-api.coc-id-lio.workers.dev/`
+
+### Search
+
+```http
+GET /v1/search/global-ids?q=Town%20Hall&limit=30
+```
+
+Searches exact GlobalID first, then source name, TID, table and source file. `limit` is bounded to 1–80. Response fields: `schema_version`, `catalog`, `query`, `total_matches`, `results[]`.
+
+### One-call detail lookup
+
+```http
+GET /v1/lookup/global-id?value=1000001
+```
+
+Returns `catalog`, `found`, `global_id_record`, `asset_map_entry`, flattened `references[]`, `unresolved_references[]`, `assets[]` and `counts`. API server resolves the exact asset keys and returns only records reached from the selected GlobalID. No app-side index scanning is needed.
+
+### Binary download
+
+An asset can be downloaded only when `stored_in_repository=true` and `storage_path` is nonempty:
+
+```
+GET /data/generated/<catalog.game_data_version>/<asset.storage_path>
+```
+
+Stream the response to app cache, calculate SHA-256 and compare with `asset.sha256` before opening it. Keep the version returned by lookup pinned through the download call.
+
+### Minimal JavaScript example
+
+```js
+const API = "https://coc-id-lio-api.coc-id-lio.workers.dev";
+
+const search = await fetch(
+  API + "/v1/search/global-ids?q=" + encodeURIComponent("Town Hall") + "&limit=30"
+).then(response => {
+  if (!response.ok) throw new Error("Search failed: " + response.status);
+  return response.json();
+});
+
+const id = search.results[0]?.global_id;
+const detail = id == null ? null : await fetch(
+  API + "/v1/lookup/global-id?value=" + encodeURIComponent(id)
+).then(response => {
+  if (!response.ok) throw new Error("Lookup failed: " + response.status);
+  return response.json();
+});
+```
+
+The Kotlin copy-in client wraps these endpoints in `searchGlobalIds()` and `lookupGlobalId()`; see [Android quick-start](../integrations/android/README.md). The raw JSON/chunk algorithm remains documented above for offline or custom clients.

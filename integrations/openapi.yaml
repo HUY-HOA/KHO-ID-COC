@@ -1,0 +1,310 @@
+openapi: 3.1.0
+info:
+  title: COC-ID-LIO Read-only Archive API
+  version: "1.0.0"
+  description: >
+    App-facing API for searching Clash of Clans GlobalIDs, retrieving exact source
+    and asset references, and downloading stored versioned binaries. The archive is
+    community-maintained and is not endorsed by Supercell. GitHub main is the
+    canonical public data source. Coverage is version-dependent and may be partial.
+servers:
+  - url: https://coc-id-lio-api.coc-id-lio.workers.dev
+    description: Production Cloudflare Worker
+tags:
+  - name: Health
+  - name: Catalog
+  - name: GlobalID
+  - name: Files
+paths:
+  /v1/health:
+    get:
+      tags: [Health]
+      summary: Check API, KV and D1 availability
+      operationId: getHealth
+      responses:
+        "200":
+          description: Health status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: [ok, degraded] }
+                  service: { type: string }
+                  mode: { type: string }
+                  source: { type: string }
+                  kv: { type: string }
+                  d1: { type: string }
+                  r2: { type: string }
+                  capabilities:
+                    type: array
+                    items: { type: string }
+                  generated_at: { type: string, format: date-time }
+  /v1/catalog/latest:
+    get:
+      tags: [Catalog]
+      summary: Get the active catalog pointer
+      operationId: getLatestCatalog
+      responses:
+        "200":
+          description: Latest catalog pointer
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, active_catalog]
+                properties:
+                  schema_version: { type: integer }
+                  updated_at_utc: { type: string, format: date-time }
+                  active_catalog:
+                    type: object
+                    properties:
+                      game_data_version: { type: string, example: "19.32.2" }
+                      source_apk_build_version: { type: string, example: "19.32.4" }
+                      source_apk_sha256: { type: string }
+                      coverage_status: { type: string, example: partial }
+                      counts: { type: object, additionalProperties: true }
+                      paths: { type: object, additionalProperties: { type: string } }
+  /v1/catalog/versions:
+    get:
+      tags: [Catalog]
+      summary: List catalog versions recorded in D1
+      operationId: listCatalogVersions
+      responses:
+        "200":
+          description: Catalog version history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  versions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        game_data_version: { type: string }
+                        source_apk_build_version: { type: string }
+                        source_apk_sha256: { type: string }
+                        updated_at_utc: { type: string }
+                        coverage_status: { type: string }
+        "503":
+          description: Catalog history database unavailable
+  /v1/catalog/manifest:
+    get:
+      tags: [Catalog]
+      summary: Get an exact version's asset-map manifest
+      operationId: getCatalogManifest
+      parameters:
+        - name: version
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+\\.[0-9]+\\.[0-9]+$'
+          example: "19.32.2"
+      responses:
+        "200":
+          description: Asset map manifest
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "400":
+          description: Invalid version
+  /v1/search/global-ids:
+    get:
+      tags: [GlobalID]
+      summary: Search GlobalID, name, TID, source table or source file
+      operationId: searchGlobalIds
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Search text. Exact GlobalID matches are returned before partial text matches.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 80
+            default: 30
+      responses:
+        "200":
+          description: Search results and catalog version provenance
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, catalog, query, total_matches, results]
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog:
+                    $ref: '#/components/schemas/CatalogProvenance'
+                  query: { type: string }
+                  total_matches: { type: integer }
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/GlobalIdRecord'
+        "400":
+          description: Missing or overlong query
+  /v1/lookup/global-id:
+    get:
+      tags: [GlobalID]
+      summary: Resolve one GlobalID and its exact asset records in one call
+      operationId: lookupGlobalId
+      parameters:
+        - name: value
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]{1,32}$'
+          example: "1000001"
+      responses:
+        "200":
+          description: GlobalID source and exact asset-map records
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - schema_version
+                  - catalog
+                  - query
+                  - found
+                  - global_id_record
+                  - references
+                  - unresolved_references
+                  - assets
+                  - counts
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog:
+                    $ref: '#/components/schemas/CatalogProvenance'
+                  query:
+                    type: object
+                    properties:
+                      type: { type: string, enum: [GlobalID] }
+                      value: { type: string }
+                  found: { type: boolean }
+                  global_id_record:
+                    oneOf:
+                      - $ref: '#/components/schemas/GlobalIdRecord'
+                      - type: "null"
+                  asset_map_entry:
+                    type: [object, "null"]
+                    additionalProperties: true
+                  references:
+                    type: array
+                    items: { type: object, additionalProperties: true }
+                  unresolved_references:
+                    type: array
+                    items: { type: object, additionalProperties: true }
+                  assets:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AssetRecord'
+                  counts:
+                    type: object
+                    properties:
+                      source_references: { type: integer }
+                      asset_references: { type: integer }
+                      unresolved_asset_references: { type: integer }
+                      exact_asset_keys: { type: integer }
+                      asset_records: { type: integer }
+                      stored_asset_records: { type: integer }
+        "400":
+          description: Invalid GlobalID
+  /data/{path}:
+    get:
+      tags: [Files]
+      summary: Retrieve a versioned JSON file or stored binary
+      operationId: getArchiveFile
+      description: >
+        Construct the path from the lookup response:
+        /data/generated/{catalog.game_data_version}/{asset.storage_path}.
+        Only use records with stored_in_repository=true and verify the downloaded
+        bytes against asset.sha256. Do not use guessed paths.
+      parameters:
+        - name: path
+          in: path
+          required: true
+          description: Relative path below data/, beginning with generated/
+          schema:
+            type: string
+      responses:
+        "200":
+          description: File bytes (JSON or binary, according to the path)
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Path rejected
+        "404":
+          description: File not found
+        "502":
+          description: Canonical source temporarily unavailable
+    head:
+      tags: [Files]
+      summary: Check a versioned file without downloading its body
+      operationId: headArchiveFile
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: File exists
+        "404":
+          description: File not found
+components:
+  schemas:
+    CatalogProvenance:
+      type: object
+      required: [game_data_version, source_apk_build_version, coverage_status]
+      properties:
+        game_data_version: { type: string }
+        source_apk_build_version: { type: string }
+        source_apk_sha256: { type: string }
+        coverage_status: { type: string }
+    GlobalIdRecord:
+      type: object
+      required: [global_id, references]
+      properties:
+        global_id: { type: string }
+        references:
+          type: array
+          items:
+            type: object
+            properties:
+              source_type: { type: string }
+              source_file: { type: string }
+              table: { type: string }
+              row_index: { type: integer }
+              name: { type: string }
+              text_id: { type: string }
+            additionalProperties: true
+    AssetRecord:
+      type: object
+      required: [asset_key, stored_in_repository]
+      properties:
+        asset_key: { type: string }
+        asset_filename: { type: string }
+        asset_type: { type: [string, integer] }
+        storage_path: { type: string }
+        stored_in_repository: { type: boolean }
+        sha256: { type: string }
+      additionalProperties: true

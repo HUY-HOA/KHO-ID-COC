@@ -1,30 +1,61 @@
-# Android integration — copy-in client
+# Android integration — app-ready client
 
-The easiest integration path is a single Kotlin source file. It has no Retrofit, OkHttp, database or archive-specific Gradle dependency; it uses Android's built-in `org.json`, HTTPS and file APIs.
+The archive now exposes app-facing endpoints so the Android app does **not** need to download or understand the raw 14k GlobalID index and asset-map chunk layout.
 
-Copy [ClashArchiveClient.kt](ClashArchiveClient.kt) into your app's source tree. Its default endpoint is the live read-only Cloudflare catalog API: `https://coc-id-lio-api.coc-id-lio.workers.dev/`. The API proxies the versioned GitHub catalog and uses the existing KV cache.
+## What to copy
 
-## 1. Manifest permission
+Copy `ClashArchiveClient.kt` into your Android app's Kotlin source tree. It uses:
+- Android built-in `org.json`, `Uri`, HTTPS and file APIs.
+- No Retrofit, OkHttp, Room, database, GitHub token or archive-specific Gradle dependency.
+- A read-only Cloudflare API. GitHub remains the canonical data source.
 
-Add this to the app manifest:
+Add the internet permission once in `AndroidManifest.xml`:
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 ```
 
-## 2. Create the client
+## Initialize once
+
+Create one client at application scope and pass the app cache directory:
 
 ```kotlin
-private val archive by lazy {
-    ClashArchiveClient(cacheDirectory = applicationContext.cacheDir)
+val archive = ClashArchiveClient(
+    cacheDirectory = applicationContext.cacheDir
+)
+```
+
+Default API endpoint:
+
+`https://coc-id-lio-api.coc-id-lio.workers.dev/`
+
+You can override `baseUrl` for local/staging environments, but it must use HTTPS.
+
+## Search by ID, name or TID
+
+The app can search by GlobalID, internal source name, TID, source table or source file:
+
+```kotlin
+lifecycleScope.launch {
+    try {
+        val result = withContext(Dispatchers.IO) {
+            archive.searchGlobalIds("Town Hall", limit = 30)
+        }
+
+        // result.results is a JSONArray of GlobalID records.
+        // result.gameDataVersion tells you which catalog produced the results.
+        renderSearchResults(result.results, result.gameDataVersion)
+    } catch (error: Exception) {
+        showError(error.message ?: "Search failed")
+    }
 }
 ```
 
-For an Activity or Fragment, pass `applicationContext.cacheDir`. Do not use a personal GitHub token in the APK.
+The search API returns exact GlobalID matches first and caps the result count at 80.
 
-## 3. Look up a GlobalID
+## One-call GlobalID detail
 
-The client reads `data/latest.json`, resolves the active fingerprint, scans the three GlobalID index chunks and finds exact asset-map records. Network calls are blocking, so run them off the main thread:
+Select a result and request the full details:
 
 ```kotlin
 lifecycleScope.launch {
@@ -33,56 +64,80 @@ lifecycleScope.launch {
             archive.lookupGlobalId("1000001")
         }
 
-        val source = result.globalIdRecord
-        val name = source?.optJSONArray("references")
+        if (!result.found) {
+            showNotFound()
+            return@launch
+        }
+
+        val name = result.globalIdRecord
+            ?.optJSONArray("references")
             ?.optJSONObject(0)
             ?.optString("name")
             ?: "Unknown item"
 
-        // Render name, source references and available asset metadata in your UI.
-        titleTextView.text = name
-        statusTextView.text =
-            "Version ${result.gameDataVersion} · ${result.assetRecords.size} stored asset(s)"
+        renderGlobalId(
+            name = name,
+            globalId = "1000001",
+            sourceReferences = result.globalIdRecord?.optJSONArray("references"),
+            assetReferences = result.references,
+            unresolvedReferences = result.unresolvedReferences,
+            assets = result.assetRecords,
+            gameDataVersion = result.gameDataVersion
+        )
     } catch (error: Exception) {
-        statusTextView.text = error.message ?: "Archive lookup failed"
+        showError(error.message ?: "GlobalID lookup failed")
     }
 }
 ```
 
-## 4. Download a verified binary
+The API performs the exact ID lookup and follows the matching asset keys on the server. The app receives source provenance, matched/unresolved asset references, binary metadata, checksums and the exact catalog version.
+
+## Download a verified binary
+
+Only entries with `stored_in_repository=true` contain a stored binary. Pin the download to the version returned by the lookup:
 
 ```kotlin
-lifecycleScope.launch {
-    val asset = result.assetRecords.firstOrNull {
-        it.optBoolean("stored_in_repository", false)
-    }
+val storedAsset = result.assetRecords.firstOrNull {
+    it.optBoolean("stored_in_repository", false)
+}
 
-    if (asset == null) {
-        // Show a placeholder: the catalog has no stored binary for this lookup.
-        return@launch
-    }
-
+if (storedAsset == null) {
+    showAssetUnavailable()
+} else {
     val file = withContext(Dispatchers.IO) {
-        archive.downloadAsset(asset)
+        archive.downloadAsset(storedAsset, result.gameDataVersion)
     }
-
-    // Use a PNG decoder, SC/SCTX parser or GLB renderer appropriate to the file type.
-    // downloadAsset verifies SHA-256 before returning the cached file.
+    // Decode PNG with Android; use a compatible renderer/parser for SC/SCTX/SI/GLB.
 }
 ```
 
-## 5. What the client does
+Downloads are streamed into app cache and checked against SHA-256 before the file is returned. Metadata-only assets are rejected. Passing `result.gameDataVersion` prevents a catalog update between lookup and download from mixing versions.
 
-- Resolves the active game-data fingerprint using `data/latest.json`; it does not hard-code 19.32.2.
-- Searches all 14,014 distinct GlobalID values in the current index.
-- Preserves source table, source row, name and TID references.
-- Follows exact `asset_key` locations via `asset-key-index.json`; it does not download every asset chunk.
-- Returns only binary records marked `stored_in_repository=true`.
-- Downloads to app cache and checks SHA-256 before returning a file.
-- Retains unresolved references separately; it never fills gaps with a guessed or fuzzy asset.
+## Optional Executor callbacks
 
-## 6. Important format limits
+The client also provides `lookupGlobalIdAsync` and `searchGlobalIdsAsync`. These execute network work on the supplied `Executor`; callbacks run on that same executor. Use a background executor for I/O and post UI changes to the main thread (for example with `Handler(Looper.getMainLooper()).post { ... }`).
 
-The client is a data transport/lookup layer, not an artwork renderer. PNG can be decoded by Android. GLB needs a glTF renderer such as Filament. SC, SCTX and SI need compatible parsers; a downloaded file is not automatically viewable. The canonical artwork registry is a separate verification layer: an exact resource reference does not approve item, Base, role or level.
+## Suggested app flow
 
-The community browser is live at `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`. The Android client uses the separate read-only API endpoint above. Do not embed a GitHub PAT or other long-lived secret in the app. R2 is not enabled; current delivery uses the Worker proxy to public GitHub files.
+1. Initialize one `ClashArchiveClient` in the app/application-scoped repository.
+2. Call `searchGlobalIds(query)` from a ViewModel/repository background context.
+3. Render the returned GlobalID rows.
+4. Call `lookupGlobalId(id)` when the user opens a row.
+5. Show provenance and availability separately. Do not represent unresolved references as available art.
+6. Offer download only for `stored_in_repository=true`.
+7. Pass the lookup's `gameDataVersion` to `downloadAsset`.
+8. Decode/render according to the actual asset type.
+
+Use `refreshCatalog()` when the app deliberately needs the current version pointer refreshed.
+
+## API and data limits
+
+- API health: `/v1/health`
+- Latest catalog: `/v1/catalog/latest`
+- Search: `/v1/search/global-ids?q=Town%20Hall&limit=30`
+- Lookup: `/v1/lookup/global-id?value=1000001`
+- Binary delivery: `/data/generated/{version}/{storage_path}`
+
+The active catalog currently has partial coverage. The three ambiguous Town Hall Base export references remain unresolved; artwork approval/mapping is a separate process. SC/SCTX/SI/GLB files are delivered as raw binaries and still require compatible renderers. This client is the data/search/download integration layer, not a universal game asset renderer or a compiled APK.
+
+Never embed a personal GitHub access token or Cloudflare secret in the application. The API is public, read-only and uses Worker/KV caching.

@@ -9,13 +9,13 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import java.util.concurrent.Executor
 
 /**
- * Minimal, dependency-free Android client for the public, static COC ID archive.
+ * Small Android integration client for the COC-ID-LIO read-only archive API.
  *
- * Network methods are blocking. Call them from Dispatchers.IO or another worker thread.
- * Binary downloads are accepted only when the catalog says stored_in_repository=true
- * and the downloaded bytes match the catalog SHA-256.
+ * Network methods are blocking. Call them on Dispatchers.IO, an Executor, or another
+ * background thread. The app does not need to parse the archive's chunk/index layout.
  */
 class ClashArchiveClient(
     private val cacheDirectory: File,
@@ -23,118 +23,123 @@ class ClashArchiveClient(
     private val connectTimeoutMs: Int = 15_000,
     private val readTimeoutMs: Int = 45_000
 ) {
+    data class SearchResult(
+        val gameDataVersion: String,
+        val sourceApkBuildVersion: String,
+        val sourceApkSha256: String,
+        val coverageStatus: String,
+        val query: String,
+        val totalMatches: Int,
+        val results: JSONArray
+    )
+
     data class LookupResult(
         val gameDataVersion: String,
         val sourceApkBuildVersion: String,
+        val sourceApkSha256: String,
+        val coverageStatus: String,
+        val found: Boolean,
         val globalIdRecord: JSONObject?,
         val assetMapEntry: JSONObject?,
+        /** All exact asset-map references, including unresolved references. */
         val references: JSONArray,
         val unresolvedReferences: JSONArray,
+        /** All exact asset records; check stored_in_repository before downloading. */
         val assetRecords: List<JSONObject>
     )
 
-    private data class Catalog(
-        val version: String,
-        val sourceApkBuildVersion: String,
-        val versionRoot: String,
-        val globalIdManifest: JSONObject,
-        val assetMapManifest: JSONObject
-    )
-
     @Volatile
-    private var cachedCatalog: Catalog? = null
+    private var cachedLatestVersion: String? = null
 
-    private val jsonCache = HashMap<String, JSONObject>()
+    private val normalizedBaseUrl = baseUrl.trimEnd('/')
+
+    init {
+        require(connectTimeoutMs > 0) { "connectTimeoutMs must be positive." }
+        require(readTimeoutMs > 0) { "readTimeoutMs must be positive." }
+        val parsed = URL(normalizedBaseUrl)
+        require(parsed.protocol.equals("https", ignoreCase = true)) {
+            "The archive API must use HTTPS."
+        }
+        require(parsed.host.isNotBlank()) { "The archive API host is missing." }
+    }
 
     /**
-     * Looks up an exact GlobalID across the complete 14k-value GlobalID index,
-     * then resolves any exact asset-map references that have stored binaries.
+     * Search by exact GlobalID, internal name, TID, source table or source file.
+     * Limit is clamped by the API to 1..80. Exact GlobalID matches come first.
+     */
+    @Throws(IOException::class)
+    fun searchGlobalIds(query: String, limit: Int = 30): SearchResult {
+        val normalizedQuery = query.trim()
+        require(normalizedQuery.isNotEmpty()) { "Search query must not be empty." }
+        require(normalizedQuery.length <= 100) { "Search query must be at most 100 characters." }
+        require(limit in 1..80) { "Search limit must be between 1 and 80." }
+
+        val payload = getJson(
+            "v1/search/global-ids",
+            mapOf("q" to normalizedQuery, "limit" to limit.toString())
+        )
+        val catalog = payload.optJSONObject("catalog") ?: JSONObject()
+        return SearchResult(
+            gameDataVersion = catalog.optString("game_data_version", ""),
+            sourceApkBuildVersion = catalog.optString("source_apk_build_version", "unknown"),
+            sourceApkSha256 = catalog.optString("source_apk_sha256", ""),
+            coverageStatus = catalog.optString("coverage_status", "unknown"),
+            query = payload.optString("query", normalizedQuery),
+            totalMatches = payload.optInt("total_matches", 0),
+            results = payload.optJSONArray("results") ?: JSONArray()
+        )
+    }
+
+    /**
+     * One-call exact GlobalID lookup. The API resolves source rows and all exact
+     * asset-map references. The returned gameDataVersion must be passed to
+     * downloadAsset so a catalog update cannot mix metadata from two versions.
      */
     @Throws(IOException::class)
     fun lookupGlobalId(globalId: String): LookupResult {
         val id = globalId.trim()
-        require(id.isNotEmpty()) { "GlobalID must not be empty." }
-        val catalog = catalog()
-
-        var globalRecord: JSONObject? = null
-        val globalChunks = catalog.globalIdManifest.getJSONArray("chunks")
-        for (i in 0 until globalChunks.length()) {
-            val chunkInfo = globalChunks.getJSONObject(i)
-            val payload = json(catalog.versionRoot + safeRelative(chunkInfo.getString("path")))
-            val rows = payload.optJSONArray("ids") ?: JSONArray()
-            for (rowIndex in 0 until rows.length()) {
-                val candidate = rows.optJSONObject(rowIndex) ?: continue
-                if (candidate.optString("global_id") == id) {
-                    globalRecord = candidate
-                    break
-                }
-            }
-            if (globalRecord != null) break
+        require(id.matches(Regex("^[0-9]{1,32}$"))) {
+            "GlobalID must contain 1–32 digits."
         }
 
-        var assetMapEntry: JSONObject? = null
-        val mapChunks = catalog.assetMapManifest
-            .getJSONObject("chunks")
-            .optJSONArray("by_global_id") ?: JSONArray()
-        for (i in 0 until mapChunks.length()) {
-            val chunkInfo = mapChunks.getJSONObject(i)
-            val payload = json(
-                catalog.versionRoot + "asset-map/" + safeRelative(chunkInfo.getString("path"))
-            )
-            val rows = payload.optJSONArray("items") ?: JSONArray()
-            for (rowIndex in 0 until rows.length()) {
-                val candidate = rows.optJSONObject(rowIndex) ?: continue
-                if (candidate.optString("global_id") == id) {
-                    assetMapEntry = candidate
-                    break
-                }
-            }
-            if (assetMapEntry != null) break
+        val payload = getJson("v1/lookup/global-id", mapOf("value" to id))
+        val catalog = payload.optJSONObject("catalog") ?: JSONObject()
+        val assetArray = payload.optJSONArray("assets") ?: JSONArray()
+        val assets = ArrayList<JSONObject>(assetArray.length())
+        for (index in 0 until assetArray.length()) {
+            assetArray.optJSONObject(index)?.let(assets::add)
         }
 
-        val allReferences = JSONArray()
-        val unresolved = JSONArray()
-        val assetKeys = linkedSetOf<String>()
-        val entities = assetMapEntry?.optJSONArray("entities") ?: JSONArray()
-        for (entityIndex in 0 until entities.length()) {
-            val entity = entities.optJSONObject(entityIndex) ?: continue
-            val refs = entity.optJSONArray("asset_references") ?: JSONArray()
-            for (refIndex in 0 until refs.length()) {
-                val ref = refs.optJSONObject(refIndex) ?: continue
-                allReferences.put(ref)
-                if (ref.optString("status") == "unresolved") unresolved.put(ref)
-                if (ref.optString("status") == "matched") {
-                    val keys = ref.optJSONArray("asset_keys") ?: JSONArray()
-                    for (keyIndex in 0 until keys.length()) {
-                        val key = keys.optString(keyIndex)
-                        if (key.isNotBlank()) assetKeys.add(key)
-                    }
-                }
-            }
-        }
-
-        val assets = resolveAssetKeys(catalog, assetKeys)
         return LookupResult(
-            gameDataVersion = catalog.version,
-            sourceApkBuildVersion = catalog.sourceApkBuildVersion,
-            globalIdRecord = globalRecord,
-            assetMapEntry = assetMapEntry,
-            references = allReferences,
-            unresolvedReferences = unresolved,
+            gameDataVersion = catalog.optString("game_data_version", ""),
+            sourceApkBuildVersion = catalog.optString("source_apk_build_version", "unknown"),
+            sourceApkSha256 = catalog.optString("source_apk_sha256", ""),
+            coverageStatus = catalog.optString("coverage_status", "unknown"),
+            found = payload.optBoolean("found", false),
+            globalIdRecord = payload.optJSONObject("global_id_record"),
+            assetMapEntry = payload.optJSONObject("asset_map_entry"),
+            references = payload.optJSONArray("references") ?: JSONArray(),
+            unresolvedReferences = payload.optJSONArray("unresolved_references") ?: JSONArray(),
             assetRecords = assets
         )
     }
 
     /**
-     * Downloads one catalog asset into app cache and validates its SHA-256.
-     * SC/SCTX/SI/GLB files are returned as raw files; the app still needs the
-     * appropriate decoder or renderer for the specific format.
+     * Downloads a catalog asset to app cache and validates its SHA-256.
+     *
+     * Pass LookupResult.gameDataVersion to keep lookup and download pinned to the
+     * same catalog version. Only assets marked stored_in_repository=true are accepted.
+     * SC/SCTX/SI/GLB are returned as raw files and still need format-specific renderers.
      */
     @Throws(IOException::class)
-    fun downloadAsset(asset: JSONObject): File {
-        val catalog = catalog()
+    fun downloadAsset(asset: JSONObject, gameDataVersion: String? = null): File {
         if (!asset.optBoolean("stored_in_repository", false)) {
             throw IOException("This asset has metadata only; no binary is stored in the archive.")
+        }
+
+        val version = (gameDataVersion ?: activeCatalogVersion()).trim()
+        if (!version.matches(Regex("^[0-9]+\\.[0-9]+\\.[0-9]+$"))) {
+            throw IOException("A valid catalog version is required to download this asset.")
         }
 
         val storagePath = safeRelative(asset.optString("storage_path", ""))
@@ -143,7 +148,7 @@ class ClashArchiveClient(
             throw IOException("Asset does not have a valid SHA-256 checksum.")
         }
 
-        val directory = File(cacheDirectory, "coc-id-archive/${catalog.version}/$expectedSha")
+        val directory = File(cacheDirectory, "coc-id-archive/$version/$expectedSha")
         if (!directory.exists() && !directory.mkdirs()) {
             throw IOException("Cannot create the archive cache directory.")
         }
@@ -157,11 +162,12 @@ class ClashArchiveClient(
             throw IOException("Cannot replace an invalid cached asset.")
         }
 
+        val relativePath = "data/generated/$version/$storagePath"
+        val connection = openConnection(relativePath)
         val temporary = File.createTempFile("archive-", ".part", directory)
-        val connection = openConnection(catalog.versionRoot + storagePath)
         try {
             val status = connection.responseCode
-            if (status !in 200..299) throw IOException("Asset download failed with HTTP $status.")
+            if (status !in 200..299) throw httpError(connection, status, "Asset download")
             val digest = MessageDigest.getInstance("SHA-256")
             connection.inputStream.use { input ->
                 FileOutputStream(temporary).use { output ->
@@ -178,12 +184,11 @@ class ClashArchiveClient(
 
             val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
             if (actualSha != expectedSha) {
-                temporary.delete()
                 throw IOException("SHA-256 mismatch; the downloaded file was discarded.")
             }
             if (!temporary.renameTo(destination)) {
                 temporary.copyTo(destination, overwrite = true)
-                temporary.delete()
+                if (!temporary.delete()) temporary.deleteOnExit()
             }
             return destination
         } catch (error: Exception) {
@@ -195,94 +200,113 @@ class ClashArchiveClient(
         }
     }
 
-    private fun resolveAssetKeys(catalog: Catalog, assetKeys: Set<String>): List<JSONObject> {
-        if (assetKeys.isEmpty()) return emptyList()
-
-        val locatorPath = catalog.assetMapManifest.optString("asset_key_index_path", "")
-        if (locatorPath.isBlank()) throw IOException("Asset map has no asset_key_index_path.")
-        val locator = json(catalog.versionRoot + "asset-map/" + safeRelative(locatorPath))
-            .optJSONObject("items") ?: JSONObject()
-
-        val byChunk = linkedMapOf<String, MutableList<Pair<String, Int>>>()
-        for (key in assetKeys) {
-            val location = locator.optJSONObject(key) ?: continue
-            val chunkPath = location.optString("chunk_path", "")
-            val recordIndex = location.optInt("record_index", -1)
-            if (chunkPath.isBlank() || recordIndex < 0) continue
-            byChunk.getOrPut(safeRelative(chunkPath)) { mutableListOf() }
-                .add(key to recordIndex)
-        }
-
-        val result = mutableListOf<JSONObject>()
-        for ((chunkPath, locations) in byChunk) {
-            val payload = json(catalog.versionRoot + "asset-map/" + chunkPath)
-            val rows = payload.optJSONArray("assets") ?: JSONArray()
-            for ((key, index) in locations) {
-                val asset = rows.optJSONObject(index) ?: continue
-                if (asset.optString("asset_key") == key) result.add(asset)
-            }
-        }
-        return result
+    /**
+     * Clears the locally remembered version pointer. The next download without an
+     * explicit version will ask the API for the current catalog again.
+     */
+    fun refreshCatalog() {
+        cachedLatestVersion = null
     }
 
-    private fun catalog(): Catalog {
-        cachedCatalog?.let { return it }
+    /**
+     * Convenience wrappers. The callback is invoked on the supplied Executor's
+     * thread; use a main-thread Executor before touching Android UI views.
+     */
+    fun lookupGlobalIdAsync(
+        globalId: String,
+        executor: Executor,
+        callback: (Result<LookupResult>) -> Unit
+    ) {
+        executor.execute { callback(runCatching { lookupGlobalId(globalId) }) }
+    }
+
+    fun searchGlobalIdsAsync(
+        query: String,
+        limit: Int = 30,
+        executor: Executor,
+        callback: (Result<SearchResult>) -> Unit
+    ) {
+        executor.execute { callback(runCatching { searchGlobalIds(query, limit) }) }
+    }
+
+    private fun activeCatalogVersion(): String {
+        cachedLatestVersion?.let { return it }
         synchronized(this) {
-            cachedCatalog?.let { return it }
-            val latest = json("data/latest.json")
+            cachedLatestVersion?.let { return it }
+            val latest = getJson("v1/catalog/latest")
             val active = latest.optJSONObject("active_catalog")
-                ?: throw IOException("data/latest.json has no active_catalog.")
+                ?: throw IOException("Latest catalog response has no active_catalog.")
             val version = active.optString("game_data_version", "")
-            if (version.isBlank()) throw IOException("Active game-data version is missing.")
-            val versionRoot = "data/generated/" + safeRelative(version) + "/"
-            val built = active.optString("source_apk_build_version", "unknown")
-            val loaded = Catalog(
-                version = version,
-                sourceApkBuildVersion = built,
-                versionRoot = versionRoot,
-                globalIdManifest = json(versionRoot + "global-id-index/manifest.json"),
-                assetMapManifest = json(versionRoot + "asset-map/manifest.json")
-            )
-            cachedCatalog = loaded
-            return loaded
+            if (!version.matches(Regex("^[0-9]+\\.[0-9]+\\.[0-9]+$"))) {
+                throw IOException("Latest catalog version is missing or invalid.")
+            }
+            cachedLatestVersion = version
+            return version
         }
     }
 
-    private fun json(relativePath: String): JSONObject {
-        val path = safeRelative(relativePath)
-        synchronized(jsonCache) { jsonCache[path]?.let { return it } }
-        val parsed = JSONObject(readText(path))
-        synchronized(jsonCache) { jsonCache[path] = parsed }
-        return parsed
-    }
-
-    private fun readText(relativePath: String): String {
-        val connection = openConnection(relativePath)
+    private fun getJson(
+        relativePath: String,
+        query: Map<String, String> = emptyMap()
+    ): JSONObject {
+        val connection = openConnection(relativePath, query)
         try {
             val status = connection.responseCode
-            if (status !in 200..299) throw IOException("Catalog request failed with HTTP $status: $relativePath")
-            return connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            if (status !in 200..299) throw httpError(connection, status, "API request")
+            val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            return try {
+                JSONObject(body)
+            } catch (error: Exception) {
+                throw IOException("Archive API returned invalid JSON.", error)
+            }
         } finally {
             connection.disconnect()
         }
     }
 
-    private fun openConnection(relativePath: String): HttpURLConnection {
+    private fun openConnection(
+        relativePath: String,
+        query: Map<String, String> = emptyMap()
+    ): HttpURLConnection {
         val path = safeRelative(relativePath)
         val encodedPath = path.split("/")
             .joinToString("/") { Uri.encode(it) }
-        val connection = URL(baseUrl.trimEnd('/') + "/" + encodedPath).openConnection() as HttpURLConnection
+        val encodedQuery = query.entries.joinToString("&") { (key, value) ->
+            Uri.encode(key) + "=" + Uri.encode(value)
+        }
+        val querySuffix = if (encodedQuery.isEmpty()) "" else "?$encodedQuery"
+        val connection = URL("$normalizedBaseUrl/$encodedPath$querySuffix")
+            .openConnection() as HttpURLConnection
         connection.requestMethod = "GET"
         connection.connectTimeout = connectTimeoutMs
         connection.readTimeout = readTimeoutMs
-        connection.setRequestProperty("Accept", "*/*")
-        connection.setRequestProperty("User-Agent", "COC-ID-Archive-Android/1.0")
+        connection.instanceFollowRedirects = true
+        connection.useCaches = false
+        connection.setRequestProperty("Accept", "application/json, application/octet-stream")
+        connection.setRequestProperty("User-Agent", "COC-ID-Archive-Android/2.0")
         return connection
+    }
+
+    private fun httpError(
+        connection: HttpURLConnection,
+        status: Int,
+        operation: String
+    ): IOException {
+        val detail = try {
+            connection.errorStream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                ?.take(500)
+        } catch (_: Exception) {
+            null
+        }
+        val suffix = if (detail.isNullOrBlank()) "" else " $detail"
+        return IOException("$operation failed with HTTP $status.$suffix")
     }
 
     private fun safeRelative(path: String): String {
         val value = path.replace('\\', '/').trimStart('/')
-        if (value.isBlank() || value.split("/").any { it.isBlank() || it == "." || it == ".." }) {
+        if (value.isBlank() || value.split("/").any {
+                it.isBlank() || it == "." || it == ".."
+            } || !value.matches(Regex("^[A-Za-z0-9._/-]+$"))) {
             throw IOException("Unsafe or empty catalog path.")
         }
         return value
