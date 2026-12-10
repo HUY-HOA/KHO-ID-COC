@@ -1,180 +1,189 @@
 # Trạng thái kỹ thuật — Clash-of-Clans-ID
 
-**Snapshot:** 10/12/2026  
+**Snapshot kiểm tra:** 10/12/2026  
 **Repository:** HUY-HOA/Clash-of-Clans-ID  
 **Branch:** main  
-**Game APK build:** 19.32.4  
+**HEAD đã kiểm tra:** `c3b5e2b4dc842c5ddafc86edccda88bdae8bbbc1`  
+**APK build:** 19.32.4  
 **Embedded game-data fingerprint:** 19.32.2  
-**APK SHA-256:** `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`
+**APK SHA-256:** `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`  
+**Coverage tổng thể:** `partial`
 
-> Đây là snapshot tại thời điểm ghi. Mỗi lần tiếp tục phải đọc lại data/latest.json, manifests và GitHub Actions; không giả định các số liệu này là vĩnh viễn.
+> Snapshot này được đọc lại từ `data/latest.json`, các manifest của fingerprint 19.32.2 và GitHub Actions. Không dùng số liệu của các ghi chú cũ nếu mâu thuẫn với manifest đang hoạt động.
 
-## 1. Workflow và nguồn
+## 1. Trạng thái nguồn và dữ liệu ID
 
-- APK được lấy từ release `HUY-HOA/COC-LIO` tag `coc-apk-assets`.
-- Workflow APK gần nhất trong lịch sử Actions tại lần kiểm tra đã có run success: run `48385480622`, commit nguồn `664b5300475fc1c240a1c3d1fdb5b178b484e5ec`.
-- Một số run push liền kề bị cancelled do concurrency; run success là lần tạo catalog cần tham chiếu.
-- `data/latest.json` trỏ tới game-data version `19.32.2`, APK build `19.32.4`, coverage status `partial`.
-
-## 2. ID và bảng logic
-
-| Thành phần | Trạng thái đã xác minh |
+| Hạng mục | Đã xác minh |
 |---|---:|
-| CSV tables | 144/144 decoded |
-| SCINDEX | 20/21 decoded |
-| Identifier-like index entries | 365,422 |
-| Unique GlobalID | 14,014 |
-| GlobalID source references | 17,080 |
-| CSV GlobalID references | 3,690 |
-| SCINDEX GlobalID entries | 13,390 |
-| assets.scdb rows | 6,515 |
-| Unique ShortID | 357 |
-| UUID | 6,515 |
+| CSV nguồn | 144 |
+| CSV đã giải mã | 144/144 |
+| Số dòng CSV/logic/localization được giữ | 297.727 |
+| Identifier-like entries trong ID index | 365.422 |
+| GlobalID duy nhất trong hợp nhất CSV + SCINDEX | 14.014 |
+| GlobalID source references | 17.080 |
+| assets.scdb metadata rows | 6.515 |
+| UUID duy nhất | 6.515 |
+| ShortID duy nhất | 357 |
 
-GlobalID, TID, ShortID, UUID, Name và ExportName vẫn là các namespace/lookup keys riêng. Đừng hiểu con số 365,422 là số GlobalID; đó là tổng identifier-like entries ở id-index.
+Các namespace vẫn phải tách biệt: GlobalID, TID/InfoTID, ShortID, UUID, Name/InternalName, ExportName, path, assetFilename và resource key. 365.422 là tổng identifier-like entries, không phải số GlobalID.
 
-## 3. Gap SCINDEX cần xử lý
+## 2. SCINDEX — trạng thái đã sửa lỗi assetdata
 
-`data/assetdata.scindex` là index duy nhất có outcome failed. Manifest cho thấy parser tìm file `csv/assetdata.json` nhưng file đầu vào không tồn tại (ENOENT). Đây là lỗi chuẩn bị/ghép input cần điều tra; chưa có căn cứ nói rằng nó đã được giải quyết bằng cách thay row-count.
-
-Trong log còn có warning ở một SCINDEX khác về physical row count khác header và trailing bytes, dù outcome hiện được ghi decoded. Phải audit riêng log/raw/schema của index đó; không được đồng nhất “decoded” với “đã xác minh hoàn toàn”.
-
-## 4. Asset map và tài nguyên
-
-| Chỉ số | Số lượng |
+| Hạng mục | Kết quả |
 |---|---:|
-| Asset records | 10,295 |
-| Asset records stored in repository | 4,992 |
-| Game asset references | 14,170 |
-| Matched references | 14,036 |
-| Unresolved references | 134 |
-| Direct 2D/UI files | 317 |
-| Direct 3D files | 631 |
-| Visual attachment payloads | 1,122 |
-| Audio attachment payloads | 1,681 |
-| Direct MP4 videos | 2 |
-| Registered extra files | 36 |
-| Selected APK support/resource files | 1,093 |
+| SCINDEX source indexes | 21 |
+| Prepared inputs | 21/21 |
+| Decoded indexes | 21/21 |
+| Failed indexes hiện tại | 0 |
+| Parsed rows tổng hợp | 45.069 |
+| Multi-table assetdata rows | 31.679 |
+| Multi-table tables | 4 |
 
-Trong 631 direct 3D files có inventory phân loại 422 GLB, 138 SCTX và 71 PNG companions. 1.122 visual attachment gồm 341 SC và 781 SCTX. SCTX có thể là texture/container và không tự động đồng nghĩa 2D; phải phân loại dựa trên đường dẫn nguồn và metadata.
+`data/assetdata.scindex` từng thất bại với decoder đơn bảng do cấu trúc thực tế là multi-table và thiếu input CSV giả định. Decoder mới `scripts/decode-multitable-scindex.py` đã giải mã thành công và giữ nguyên binary gốc. Lịch sử lỗi cũ được lưu trong `parser_history`; không được diễn giải lỗi parser cũ thành lỗi hiện tại.
 
-Validator snapshot trong workflow đã xác minh 4.999/4.999 payload files với size/SHA-256 hợp lệ ở lần xuất bản đó. Đây không chứng minh mọi asset record có binary hoặc mọi model đều render được.
+Bốn bảng assetdata:
+- `swf-texture`: 781 rows.
+- `swf`: 803 rows.
+- `movie-clip`: 26.675 rows.
+- `sound`: 3.420 rows.
 
-## 5. Lookup tool hiện tại
+Binary gốc: `binary-indexes/data__assetdata.scindex.bin`  
+SHA-256: `bd5e29bd26e5d1d356f686c7aaf958012660f49f695e14abc8e214f1d280ff9d`
 
-`scripts/query-assets.py` hiện hỗ trợ:
-- `--global-id`
-- `--short-id`
-- `--uuid`
-- `--path`
+Có warning lịch sử về physical row count/trailing bytes trong một SCINDEX đơn bảng. Kết quả parser được ghi là decoded; việc decoded không đồng nghĩa mọi trường opaque đã được hiểu ngữ nghĩa. Tiếp tục giữ raw binary, log và metadata.
 
-Chưa có query trực tiếp theo TID/InfoTID, internal Name, localization text hoặc generic field. id-index đã có identifier-like fields nhưng chưa có lookup CLI/API thân thiện theo namespace. Đây là việc ưu tiên cao.
+## 3. Asset map — độ phủ hiện tại
 
-## 6. Các thành phần chưa triển khai/kiểm chứng
+| Hạng mục | Số lượng |
+|---|---:|
+| Asset records | 10.295 |
+| Asset records có file thực được lưu | 4.992 |
+| Tham chiếu tài nguyên từ logic | 14.170 |
+| Tham chiếu matched exact | 14.036 |
+| Tham chiếu unresolved | 134 |
 
-- Chưa xác nhận deployed REST API.
-- Cloudflare R2/Worker chưa được triển khai trong repo; không hardcode endpoint giả.
-- Chưa có Android renderer đã kiểm chứng cho SC/SCTX/SI.
-- GLB có thể được render bởi glTF renderer, nhưng cần xác minh model dependencies và test thật.
-- Chưa hoàn tất canonical artwork registry strict Base/role/level.
-- 134 asset references vẫn unresolved.
-- 1 SCINDEX source vẫn failed.
+Validator snapshot trong workflow build đã xác minh 4.999/4.999 payload files về size/SHA-256 tại lần xuất bản tương ứng. Con số này là số payload file được kiểm tra, không phải số asset record có binary; không được nhầm với 4.992 asset records stored.
 
-## 7. Phân biệt các catalog không được gộp
+### Phân loại 134 tham chiếu unresolved
 
-Có ít nhất hai baseline riêng:
-1. APK archive 19.32.2/10,295 asset records — kho tổng hợp ID/asset từ APK.
-2. COC-LIO artwork catalog cũ theo APK COC-LIO-v1.0.1 — 246 entity IDs và 921 image records theo đặc tả artwork Library.
+Đã đọc toàn bộ 15 chunk trong `asset-map/references/`: tổng cộng 14.170 references, gồm 14.036 matched và 134 unresolved. 134 là số lần tham chiếu, không phải số asset/file duy nhất.
 
-Không cộng hoặc so trực tiếp các số trên. Khi bắt đầu artwork registry mới, phải xác định rõ nó sinh từ game-data fingerprint nào.
+| Bảng nguồn | Field | References | Unique values | Nhận định hiện tại |
+|---|---|---:|---:|---|
+| `logic/alliance_levels` | `BannerSWF` | 8 | 7 | Có tên như `badge_lvl1`; không có container path kèm theo để join exact. |
+| `logic/collection_rarities` | `CounterExportName` | 4 | 4 | Export name độc lập, chưa có container path exact. |
+| `logic/gem_bundles` | `ShopItemExportName` | 6 | 1 | 6 row dùng `offer_item_battlepass`. |
+| `logic/gem_bundles` | `ShopInfoItemExportName` | 6 | 1 | 6 row dùng `offer_item_battlepass_info`. |
+| `logic/special_abilities` | `IconExportName` | 12 | 9 | Export names chưa được ghép với container bằng tuple exact. |
+| `logic/special_abilities` | `OverrideExportName` | 54 | 38 | Export names chưa có container context exact trong reference. |
+| `logic/special_abilities` | `OverrideExportNameBase` | 35 | 3 | Base export names; không tự xem là một asset độc lập. |
+| `logic/special_abilities` | `OverrideConstructionExportName` | 4 | 2 | Thiếu container path exact. |
+| `logic/special_abilities` | `OverrideUpgradeExportName` | 1 | 1 | Thiếu container path exact. |
+| `logic/special_abilities` | `OverrideLockedExportName` | 1 | 1 | Thiếu container path exact. |
+| `logic/special_abilities` | `OverrideDamagedExportName` | 3 | 3 | Thiếu container path exact. |
+| **Tổng** | | **134** | | |
 
-## 8. Ưu tiên phiên làm việc tiếp theo
+Không được đổi các mục này thành `not_in_apk` chỉ vì chưa có exact join. Hiện chúng được phân loại là thiếu ngữ cảnh định vị/container hoặc export tuple; muốn giải quyết phải tìm bằng chứng APK-derived về container path và đúng ExportName. Không dùng basename/fuzzy match hoặc đoán container.
 
-1. Query theo TID/InfoTID, internal name và localization.
-2. Audit SCINDEX failed + warning.
-3. Audit identifier namespaces, duplicates và provenance.
-4. Audit 134 unresolved references.
-5. Xây canonical artwork registry và strict resolver.
-6. Hoàn thiện 2D mapping/container exports.
-7. Hoàn thiện GLB/SC3D + texture/material/rig/animation/effect dependency graph và storage lớn.
-8. Chỉ sau đó tích hợp runtime vào COC-LIO theo lazy load/cache.
+## 4. Assetdata exact crosswalk
 
-Không BUILD APK, không merge PR, không deploy production nếu chưa có lệnh/cho phép rõ ràng.
+`data/generated/19.32.2/assetdata-links/` giữ 31.679 rows:
 
+| Table | Rows | Exact link | Stored / remaining |
+|---|---:|---:|---|
+| `swf` | 803 | 803 exact tới SCDB UUID + asset map | 341 stored; 462 binary không có trong APK được cung cấp |
+| `movie-clip` | 26.675 | 26.675 exact tới SWF path/bundle | 17.872 thuộc bundle có binary stored; 8.803 bundle binary chưa stored |
+| `sound` | 3.420 | 1.681 exact APK path keys | 1.681 stored; 1.739 chưa có trong asset map |
+| `swf-texture` | 781 | Chưa có exact path/UUID mapping | Opaque keys và payload refs vẫn được giữ |
 
-## 9. Bổ sung CLI tra cứu namespace ID — cập nhật 10/12/2026
+Các phép nối SWF sử dụng exact `assetdata path == assets.scdb.assetFilename`, sau đó UUID phải trỏ đúng asset-map row. Sound sử dụng exact `apk-path:<path>`. Không dùng fuzzy matching.
 
-Đã thêm `scripts/query-ids.py` để khai thác trực tiếp index 365.422 identifier-like entries trong 144 bảng. Công cụ hỗ trợ:
-- exact `GlobalID`, `TID/TextID`, `InfoTID/InfoTextID`, `Name/InternalName/ExportName`;
-- `--field FIELD --value VALUE` cho bất kỳ field nào đang có trong id-index;
-- `--identifier VALUE` để tra cứu giá trị trên mọi field đã index;
-- `--list-fields` để xem tên field, số entry và bảng xuất hiện;
-- localization theo `vi`, `en` hoặc tất cả ngôn ngữ; tìm chuỗi con bằng `--text`;
-- trả source file, table, row index, field chính xác và raw source row.
+Ví dụ low-level join đã xác minh: `april25_event_building` → `sc/april25.sc` → UUID `4b18244b-d09a-61d0-30ce-2e6cf4f180b2` → `attachment-assets/files/sc/april25.sc`. Đây là liên kết container/export; chưa tự chứng minh GlobalID, Base, artwork role hoặc level.
 
-Không sửa hoặc thay thế `scripts/query-assets.py`; hai CLI phục vụ hai nhu cầu riêng. Đã bổ sung bộ kiểm thử fixture và workflow CI riêng `.github/workflows/test-query-tools.yml`, không kích hoạt quá trình tải APK/ghi lại catalog.
+## 5. Logic-table asset crosswalk
 
-**CI mới nhất:** xem workflow run tên “Test ID lookup tools”; chỉ ghi PASS sau khi GitHub Actions hoàn tất thành công. Catalog APK hiện tại không bị tái sinh bởi thay đổi CLI này; fingerprint và file dữ liệu hiện hành vẫn được giữ nguyên.
+`data/generated/19.32.2/logic-asset-links/manifest.json`:
 
-
-## 10. Cập nhật multi-table assetdata SCINDEX — 10/12/2026
-
-Đã giải mã thành công cấu trúc multi-table của `data/assetdata.scindex`. Parser SCINDEX đơn-bảng cũ vẫn lưu lịch sử lỗi ở field `legacy_parser_error`; decoder mới `scripts/decode-multitable-scindex.py` xử lý đầy đủ file và ghi output mới, không thay binary gốc.
-
-Kết quả catalog đã xuất bản:
-- 31.679 value entries (16-byte opaque keys).
-- 4.223 value entries có source path.
-- 31.679 rows trên 4 bảng:
-  - `swf-texture`: 781.
-  - `swf`: 803.
-  - `movie-clip`: 26.675.
-  - `sound`: 3.420.
-- 26.675 movie-clip rows có record metadata được xử lý; mỗi row giữ FlatBuffer block offsets, payload offset/size và SHA-256.
-- `scindex-catalog/manifest.json`: 21 decoded, 0 failed, 45.069 parsed rows tổng hợp từ SCINDEX đơn-bảng + multi-table.
-- `coverage.json`: SCINDEX 21/21 decoded; binary index failed count sau fallback là 0. Overall status vẫn `partial`.
-- Binary gốc còn tại `binary-indexes/data__assetdata.scindex.bin`, SHA-256 `bd5e29bd26e5d1d356f686c7aaf958012660f49f695e14abc8e214f1d280ff9d`.
-
-Đã thêm `scripts/query-scindex-assets.py` để tra table/key/path/ExportName. `scripts/query-ids.py` và `scripts/query-assets.py` vẫn giữ độc lập. Các bài CI parser đã đạt; workflow query smoke test đang được bổ sung.
-
-
-## 11. Exact assetdata crosswalk — published snapshot
-
-Published at `data/generated/19.32.2/assetdata-links/` and built by `scripts/build-assetdata-link-map.py`; lookup via `scripts/query-assetdata-links.py`. The manifest covers 31,679 records:
-| Table | Source rows | Exact link | Stored binary / remaining |
-|---|---:|---:|---:|
-| `swf` | 803 | 803 to SCDB UUID + asset-map | 341 stored; 462 not present in supplied APK |
-| `movie-clip` | 26,675 | 26,675 to exact SWF path/bundle | 17,872 point to stored SWF; 8,803 depend on missing bundle binary |
-| `sound` | 3,420 | 1,681 exact APK path keys | 1,681 stored; 1,739 not in asset-map |
-| `swf-texture` | 781 | no exact path/UUID mapping | opaque key + raw binary payload references retained |
-
-All SWF path matches use exact `assetdata path == assets.scdb.assetFilename`, and the UUID must resolve to an asset-map row with the same source row/file. Sound uses exact `apk-path:<path>`. No fuzzy matching was used.
-
-Example verified join: `april25_event_building` → `sc/april25.sc` → UUID `4b18244b-d09a-61d0-30ce-2e6cf4f180b2` → `attachment-assets/files/sc/april25.sc`. This is a low-level container/export link, not yet entity GlobalID or artwork level/Base verification.
-
-Follow-up gaps: inspect the 462 SWF bundles absent from APK via allowed official sources; investigate the 781 SWF-texture opaque keys and their payload structure; inspect the 1,739 sound paths absent from asset-map. Keep them referenced and unresolved until exact source/binary evidence is found. Overall coverage remains `partial`.
-
-
-## 12. Logic-table asset crosswalk — latest verified publication
-
-The successful catalog build `48398997163` published logic crosswalk output for fingerprint 19.32.2. The later test workflow `48399239151` passed all tests and real-catalog smoke checks.
-
-`logic-asset-links/manifest.json`:
 | Metric | Count |
 |---|---:|
 | Populated logic tables | 93 |
-| Tables with source-row files | 93 |
-| Source rows scanned | 22,068 |
-| Rows with one or more asset references | 5,284 |
-| Total explicit + continuation-candidate path refs | 8,456 |
-| Direct path refs from explicit source fields | 7,668 |
-| Direct exact path → SCDB/asset-map matches | 7,469 |
-| Direct paths unresolved | 199 |
-| Exact SWF path + ExportName → movie-clip matches | 4,903 |
-| Matched exports with stored SWF bundle binary | 4,872 |
-| Matched exports whose bundle is metadata-only | 31 |
-| ExportName refs not found as exact movie-clip tuple | 143 |
-| Continuation-row candidate paths confirmed by exact movie-clip tuple | 788 |
+| Tables có source-row files | 93 |
+| Source rows scanned | 22.068 |
+| Rows có asset references | 5.284 |
+| Explicit + continuation-candidate path refs | 8.456 |
+| Direct path refs từ source fields | 7.668 |
+| Direct exact path → SCDB/asset-map matches | 7.469 |
+| Direct path unresolved | 199 |
+| Exact SWF path + ExportName → movie-clip matches | 4.903 |
+| Matched exports có stored SWF bundle | 4.872 |
+| Matched exports bundle metadata-only | 31 |
+| ExportName không tìm thấy exact movie-clip tuple | 143 |
+| Continuation-row candidate paths được xác nhận exact | 788 |
 
-The 788 continuation records cover logic rows where GlobalID/Name/SWF are blank but level fields and ExportName exist. Their SWF path is carried from the contiguous group anchor and checked against the movie-clip index. They remain labelled `continuation_row_path_candidate`; no anchor GlobalID is copied into the continuation row's source data. Default GlobalID query excludes these rows; the caller must explicitly request `--include-continuation-candidates`.
+788 continuation candidates chỉ dùng path từ group anchor làm candidate rồi xác minh exact tuple; không copy GlobalID của anchor vào source row. Query GlobalID mặc định loại nhóm candidate này trừ khi caller yêu cầu rõ.
 
-Added `scripts/query-logic-assets.py` and `tests/test-query-logic-assets.py`. CI passed on run `48399239151`, including real catalog lookups for GlobalID `1000001` and ExportName `town_hall_lvl1`. The catalog build run `48398997163` succeeded and published the new output. Existing ID, asset-map, assetdata crosswalk and binary source files remain in place.
+## 6. Tài nguyên 2D, 3D và media đã kiểm kê
+
+| Nhóm | Files | Bytes / ghi chú |
+|---|---:|---|
+| Direct 2D/UI bucket | 317 | 2.652.822 bytes |
+| Direct 3D bucket | 631 | 90.878.068 bytes |
+| Visual attachments | 1.122 | 535.784.681 bytes; 341 SC + 781 SCTX |
+| Audio attachments | 1.681 | Được lưu trong media namespace riêng |
+| Direct video | 2 | MP4 |
+| Registered extra files | 36 | Tách namespace |
+| Support files | 117 | 24 font, 92 shader, 1 fingerprint |
+| APK resource files | 1.093 | JSON/XML/CSV, Flutter/Android, localization và runtime support |
+
+Direct 3D inventory: 422 GLB, 138 SCTX, 71 PNG companions. Số lượng file không chứng minh model đã đủ dependency hoặc render được.
+
+Direct 2D/UI gồm 166 JSON, 112 SI, 26 SCTX, 12 PNG và 1 SC. Không được xem mọi SCTX là ảnh raster; phải phân loại theo nội dung và metadata.
+
+Visual attachments có 341 SC và 781 SCTX. Đây là container/texture payloads đã trích; còn phải tạo dependency graph và kiểm chứng cách đọc/render.
+
+## 7. Công cụ và CI đã xác minh
+
+Công cụ đã có:
+- `scripts/query-assets.py`: GlobalID/ShortID/UUID/path trên asset map.
+- `scripts/query-ids.py`: GlobalID, TID, InfoTID, Name/InternalName/ExportName, arbitrary field, localization và source-row provenance.
+- `scripts/query-scindex-assets.py`: lookup multi-table assetdata theo table/key/path/ExportName.
+- `scripts/query-assetdata-links.py`: lookup exact assetdata crosswalk.
+- `scripts/query-logic-assets.py`: lookup logic-table asset references và continuation candidates.
+- `scripts/decode-multitable-scindex.py`: decode multi-table SCINDEX assetdata.
+
+Các lần chạy thành công đã xác minh:
+- Build APK-derived catalog: [run 48398997163](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48398997163).
+- Test ID lookup tools: [run 48399195302](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399195302).
+- Test multi-table SCINDEX decoder: [run 48399239151](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48399239151).
+
+Đây là các run thành công của các commit công việc trước đó. Commit HEAD hiện tại là commit tài liệu; tại lần kiểm tra không có workflow run push gắn trực tiếp với HEAD đó.
+
+## 8. Các phần chưa hoàn thành
+
+1. Xác định APK-derived container context cho 134 references unresolved; không đoán.
+2. Điều tra 462 SWF binaries không có trong APK snapshot và 8.803 movie-clip rows có bundle binary chưa stored.
+3. Tìm exact source relation cho 1.739 sound paths chưa vào asset map và 781 opaque SWF-texture keys.
+4. Xây canonical artwork registry theo dataId/Base/category/role/level/form/state/evidence/review; phân biệt Base HOME/BUILDER/GLOBAL.
+5. Tạo 2D/3D dependency graph: GLB/glTF ↔ SCTX/PNG texture ↔ material/rig/animation/scene/effect.
+6. Xác minh decoder/renderers cho SC/SCTX/SI và mô hình 3D trên Android thật; chưa có bằng chứng test render thực tế.
+7. Hoàn thiện storage/delivery dung lượng lớn. Cloudflare R2/Worker và REST API chưa được deploy.
+8. Tích hợp catalog vào COC-LIO chưa hoàn tất; chưa xây APK ứng dụng.
+
+## 9. Thứ tự công việc tiếp theo
+
+1. Tiếp tục audit 134 unresolved bằng exact source path, container và ExportName.
+2. Xây công cụ/báo cáo dependency và trạng thái binary cho SC/SCTX/SI/GLB, không thay đổi nguồn gốc dữ liệu.
+3. Tạo canonical artwork registry và strict resolver; item chưa xác minh phải giữ trạng thái NOT_AVAILABLE/UNRESOLVED, không fallback ảnh sai.
+4. Kiểm tra đầy đủ model dependencies và renderer.
+5. Hoàn thiện CLI/API contract, chunk loading, cache và storage.
+6. Sau khi kho đạt điều kiện mới tích hợp vào COC-LIO.
+
+## 10. Quy tắc bảo toàn và quyền thao tác
+
+- Chỉ dùng dữ liệu APK của chủ dự án làm nguồn ID canonical. Nguồn cộng đồng/third-party không được dùng làm bằng chứng VERIFIED.
+- Giữ toàn bộ file, ID, dữ liệu, script, workflow và tài liệu hiện có. Phát triển theo hướng bổ sung; mặc định số file xóa là 0.
+- Không ghi đè fingerprint/catalog cũ khi có APK mới; tạo version mới.
+- Không đánh dấu asset stored nếu bytes không tồn tại và không qua size/SHA-256 validation.
+- Không BUILD APK nếu người dùng chưa gửi đúng lệnh `BUILD APK`.
+- Không merge PR, không deploy production/live infrastructure nếu chưa được cho phép rõ ràng.
+- Mọi lần cập nhật phải ghi rõ file thêm/sửa/xóa, commit, CI/test và phần còn thiếu.
