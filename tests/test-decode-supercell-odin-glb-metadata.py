@@ -72,7 +72,7 @@ class DecodeOdinMetadataTests(unittest.TestCase):
                             "stride": 24,
                             "attributes": [{
                                 "name": "a_position",
-                                "format": "Float3",
+                                "format": 30,
                                 "index": 0,
                                 "offset": 0,
                             }],
