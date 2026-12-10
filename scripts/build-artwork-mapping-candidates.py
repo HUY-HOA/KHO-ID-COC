@@ -292,7 +292,7 @@ def build_report(
                 raise CandidateBuildError(
                     f"{record.get('source_table')} row {record.get('source_row_index')}: "
                     "direct source identity does not match canonical item source row; "
-                    f"anchor Name {anchor_name!r} differs from raw source Name {source_name!r}"
+                    f"anchor Name {anchor_name!r} does not match canonical item source row raw Name {source_name!r}"
                 )
             item = items_by_id[global_id]
             item_source_refs = item.get("sourceReferences") or []
