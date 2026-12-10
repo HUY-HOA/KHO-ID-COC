@@ -120,6 +120,7 @@ def build_report(root: Path) -> dict[str, Any]:
     source_type_counts: Counter[str] = Counter()
     table_counts: dict[str, Counter[str]] = defaultdict(Counter)
     source_file_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    table_id_sets: dict[str, set[str]] = defaultdict(set)
     row_cache: dict[str, dict[int, dict[str, Any]]] = {}
     non_logic_csv_references: list[dict[str, Any]] = []
     scindex_references_by_source: dict[str, dict[str, Any]] = {}
@@ -183,6 +184,7 @@ def build_report(root: Path) -> dict[str, Any]:
                 table_key = table or "(no table)"
                 source_key = source_file or "(no source file)"
                 table_counts[table_key][source_type] += 1
+                table_id_sets[table_key].add(global_id)
                 source_file_counts[source_key][source_type] += 1
 
                 if source_type == "csv":
@@ -262,10 +264,7 @@ def build_report(root: Path) -> dict[str, Any]:
         {
             "table": table,
             "references": sum(counts.values()),
-            "uniqueGlobalIds": len({
-                item["globalId"] for item in non_logic_csv_references
-                if item.get("table") == table
-            }) if not table.startswith("logic/") else None,
+            "uniqueGlobalIds": len(table_id_sets[table]),
             "sourceTypes": dict(sorted(counts.items())),
         }
         for table, counts in sorted(table_counts.items())
