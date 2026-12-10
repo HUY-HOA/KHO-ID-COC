@@ -162,7 +162,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 
 ## 8. Các phần chưa hoàn thành
 
-1. Xác định APK-derived container context cho 134 references unresolved; không đoán.
+1. Bản đồ đã xuất bản trên `main` vẫn có 134 unresolved. Draft PR #1 đã build resolver exact, nối được 131 references; còn 3 tên export trùng hai container cần giữ unresolved cho tới khi có thêm source context.
 2. Điều tra 462 SWF binaries không có trong APK snapshot và 8.803 movie-clip rows có bundle binary chưa stored.
 3. Tìm exact source relation cho 1.739 sound paths chưa vào asset map và 781 opaque SWF-texture keys.
 4. Canonical registry có 1.826 item identities và 1.904 binary visual candidates đã đối chiếu size/SHA-256; cả 1.904 vẫn NEEDS_REVIEW, Base/role UNKNOWN và chưa có mapping. Còn thiếu phân loại Base/role/level/form và review trực quan.
@@ -173,7 +173,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 
 ## 9. Thứ tự công việc tiếp theo
 
-1. Tiếp tục audit 134 unresolved bằng exact source path, container và ExportName.
+1. Kiểm tra và công bố resolver trong draft PR #1: 131 unique movie-clip export refs đã được exact-join; điều tra riêng 3 refs còn trùng container.
 2. Mở rộng exact 3D links từ logic/skins sang các bảng/nhóm còn lại nếu có; điều tra 1.257 3D refs chỉ có metadata, đồng thời giữ nguyên trạng thái unresolved/metadata-only.
 3. Mở rộng canonical registry: xác minh Base enum, phân role/level/form, review 1.904 binary candidates và chỉ tạo exact mappings có provenance. Hiện đã có asset inventory; chưa có mapping.
 4. Kiểm tra đầy đủ model dependencies và renderer.
@@ -214,7 +214,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 - No existing data tables, IDs, assets or binaries were removed in this batch.
 
 ### Remaining work (unchanged)
-- Exact path/container resolution for 134 unresolved refs.
+- Draft PR #1 đã xử lý 131/134 bằng exact unique movie-clip export join; 3 refs trùng container còn unresolved. Artifact đã qua `validate-catalog.py --hash`, nhưng chưa được merge/publish lên `main`.
 - Resolve or document the 462 SWF, 8.803 movie-clip bundle, 1.739 sound and 781 texture mapping/storage gaps.
 - Phân loại Base cho 1.826 direct CSV logic IDs từ enum/schema evidence; populate artwork assets/mappings bằng APK/official-source evidence.
 - Build/verify 2D+3D dependencies và actual SC/SCTX/SI/GLB renderer behavior.
@@ -341,3 +341,20 @@ CI evidence:
 - Schema/validator regression suite passed: [run 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
 
 This resolves Base only for 104 of 1,826 items. It does not complete artwork roles, level/progression classification, binary visual review, item-to-asset mapping, 3D/texture rendering or COC-LIO integration. Overall coverage remains \`partial\`.
+
+## 24. Exact movie-clip export resolver — build trong draft PR ngày 10/12/2026
+
+Draft PR [#1](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/1) đã bổ sung `scripts/resolve-unique-movie-clip-exports.py`, regression tests, workflow độc lập và tích hợp vào workflow build catalog chính.
+
+GitHub Actions [run 48588139894](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48588139894) hoàn tất:
+- Quét đủ 26.675 movie-clip records của APK-derived `assetdata.scindex`.
+- Xác minh và exact-join **131/134** unresolved export references vào một SWF container, một asset key và binary đã lưu.
+- Cập nhật đồng bộ 131 per-row references trong `game-entities` và 4 bản sao có GlobalID trong `by-global-id`.
+- Kết quả trên asset-map snapshot tạo trong workflow: **14.167 matched / 3 unresolved** trên 14.170 references.
+- Ba unresolved còn lại: `logic/special_abilities` rows 1964, 1966, 1968; `townhall_base` và `townhall_lvl10_base` xuất hiện đồng thời ở `sc/building_bases.sc` và `sc/buildings.sc`. Không tự chọn container.
+- Regression tests, kiểm tra dữ liệu thật và `scripts/validate-catalog.py data/generated/19.32.2 --hash` đều thành công.
+
+Artifact `apk-asset-map-after-unique-movie-clip-resolution` (ID 16426541498) chứa asset-map snapshot sau khi áp dụng resolver. Xem [đặc tả kết quả resolver](MOVIE-CLIP-EXPORT-RESOLUTION.md).
+
+**Trạng thái publish:** artifact này được build trong draft PR, chưa được merge vào `main`; bản đồ được publish trên `main` vẫn giữ số cũ 14.036 matched / 134 unresolved cho tới khi PR được chấp nhận và workflow build catalog chạy trên `main`. Đây không phải kết quả hoàn tất toàn bộ kho: các gap SWF/media/texture, canonical artwork mapping, dependency graph và renderer vẫn còn.
+
