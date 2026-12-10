@@ -195,7 +195,7 @@ Audit workflow artifact: `active-catalog-consistency-audit`. The latest post-res
 4. Canonical registry có 1.826 item identities và 1.904 binary visual candidates đã đối chiếu size/SHA-256; cả 1.904 vẫn NEEDS_REVIEW, Base/role UNKNOWN và chưa có mapping. Còn thiếu phân loại Base/role/level/form và review trực quan.
 5. Báo cáo exact 3D logic links đã nối 1.472 tham chiếu sc3d từ 339 GlobalID trong logic/skins; còn phải mở rộng dependency graph model/material/animation và kiểm tra các nguồn asset còn thiếu.
 6. Xác minh decoder/renderers cho SC/SCTX/SI và mô hình 3D trên Android thật; chưa có bằng chứng test render thực tế.
-7. Hoàn thiện storage/delivery dung lượng lớn. Cloudflare R2/Worker và REST API chưa được deploy.
+7. R2 dung lượng lớn chưa bật; public catalog hiện được phục vụ qua hai Cloudflare Workers, API chỉ đọc, KV cache và D1 version history. R2 chỉ cần khi chuyển các binary lớn khỏi GitHub hoặc cần delivery private.
 8. Tích hợp catalog vào COC-LIO chưa hoàn tất; chưa xây APK ứng dụng.
 
 ## 9. Thứ tự công việc tiếp theo
@@ -423,7 +423,7 @@ The archive adds two read-only SC inspection utilities:
 - `scripts/audit-sc-container-versions.py` checks every canonical `.sc` binary against its registry size/SHA-256 and records the exact header version/descriptor range.
 - `scripts/audit-sc5-parser-compatibility.py` invokes the pinned upstream `sc5-parser` `--info` command only for exact SC v5 header candidates. Other versions and malformed headers are not passed to the v5 parser.
 
-CI installs the parser from fixed commit `9108080256a0df6cd772d81afdbc26047d79d78d`. This stage does not extract or approve artwork; it determines which source files can be examined by the v5 parser. The current run is pending, so no actual SC v5 count or parser success count is claimed yet.
+CI installs the parser from fixed commit `9108080256a0df6cd772d81afdbc26047d79d78d`. The completed archive-wide audit run [48622243764](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48622243764) passed this v5 probe. The active catalog header inventory contains 342 canonical SC candidates, all version 6, so the v5 parser is correctly skipped for this snapshot; this does not extract or approve artwork.
 
 The SCTX preview pipeline separately decodes mipmap 0 to contact sheets after size/hash/mipmap validation. It does not change source files or canonical artwork approval. Third-party versions, licenses and usage are listed in `THIRD-PARTY-NOTICES.md`.
 ## 24. SC2 v6 header correction and read-only export preview path
@@ -440,7 +440,7 @@ The earlier header inventory counted 342 canonical SC files, all with version fi
 - renders named movieclip/shape/textfield resources to preview images and contact sheets, sampling up to three frames for animated resources;
 - records parser failures, dependency gaps and resource-level render failures without changing source bytes or artwork approval.
 
-The upstream renderer documents its output as approximate, not Titan Engine rendering. This is a preview/inspection stage, not a production Android renderer or artwork mapping approval. The integrated CI run for this new v6 path must pass before its counts are accepted as current.
+The upstream renderer documents its output as approximate, not Titan Engine rendering. The completed audit [48622243764](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48622243764) passed the SC2 v6 parse/dependency-checked preview stage and uploaded its reports/contact sheets. This remains a preview/inspection stage, not a production Android renderer or artwork mapping approval.
 ## 25. Exact GlobalID-to-artwork candidate index
 
 Added `scripts/build-artwork-mapping-candidates.py` and its regression tests. The catalog-consistency workflow generates `artwork-registry/mapping-candidates.json` from the exact logic source row links and the canonical artwork registry.
@@ -462,16 +462,32 @@ Added a dependency-free static browser under `docs/community/`. It loads `data/l
 
 Added `integrations/android/ClashArchiveClient.kt` and its copy-in README. The client resolves the active version pointer, searches the full GlobalID index, returns source and unresolved references, resolves exact asset-key locations, downloads stored binaries into app cache and verifies SHA-256 before returning them. Network calls are blocking and must run off the Android main thread. The client does not render SC/SCTX/SI or GLB formats.
 
-Added `tests/test-community-integration.py` and `.github/workflows/test-community-integration.yml` for browser syntax and static integration-contract checks. These tests must pass in GitHub Actions before the integration is marked CI-verified.
+Added `tests/test-community-integration.py` and `.github/workflows/test-community-integration.yml` for browser syntax, service-worker syntax, PWA manifest/icon dimensions, install prompt hooks and Android client contract. The latest main-branch run [48626623883](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48626623883) and ID lookup run [48626623870](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48626623870) completed successfully.
 
 Also synchronized `data/latest.json` to the current exact asset-map counts: 14,170 total references, 14,167 matched and 3 unresolved. The three remaining Town Hall `OverrideExportNameBase` records remain deliberately unresolved because both `sc/building_bases.sc` and `sc/buildings.sc` are exact candidates; no container is guessed.
 
-GitHub Pages is not enabled by this code change. To publish the browser, choose Settings → Pages → Deploy from a branch → `main` → `/docs` after the archive PR is accepted. Cloudflare is not configured or deployed by this phase.
+Phần Pages không còn là đường triển khai đang dùng: community browser/PWA đã được xuất bản qua Cloudflare Worker, nêu tại mục 28.
 
 ## 28. Community PWA and Cloudflare delivery — 2026-12-11
 
-The public community browser is deployed at `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`. Its web app manifest, SVG icon and service worker make the app shell installable/cacheable on supported mobile browsers. Catalog data remains online and versioned.
+The public community browser/PWA is deployed at `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`. Its web app manifest, SVG icon, verified 192×192 and 512×512 PNG icons, service worker and browser-native install prompt make the app shell installable/cacheable on supported mobile browsers. The raster icons are reproducibly generated by `scripts/build-community-pwa-icons.py` and `.github/workflows/build-community-pwa-icons.yml`. The latest icon build run [48626434916](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48626434916) completed successfully. Catalog data remains online and versioned.
 
-The Android client now defaults to `https://coc-id-lio-api.coc-id-lio.workers.dev/`. The API Worker is read-only and uses the existing KV cache and D1 catalog-version history. The community Worker serves the frontend and proxies the catalog API and `/data/*` paths. GitHub `main` remains the canonical source; R2 is not enabled.
+The Android client now defaults to `https://coc-id-lio-api.coc-id-lio.workers.dev/`. The API Worker is read-only and uses the existing KV cache and D1 catalog-version history. The community Worker serves the frontend and proxies the catalog API and `/data/*` paths. GitHub `main` remains the canonical source; R2 is not enabled. Worker deployments and the active workers.dev subdomain were confirmed through the Cloudflare account API. A direct external HTTP smoke request from this execution environment was blocked, so browser access is not claimed as independently end-to-end tested here.
 
 The Android Kotlin client remains a copy-in integration source, not a compiled APK. SC/SCTX/SI/GLB rendering still requires application-specific format handlers.
+
+
+## 29. Completed build and remaining explicit coverage limits — 2026-12-11
+
+The main-branch build/validation state is:
+- Archive-wide catalog consistency and SC/SCTX/SC v6 preview audit: [GitHub Actions run 48622243764](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48622243764), success. Its 35.8 MB artifact `active-catalog-consistency-audit` includes consistency reports, unresolved-reference reports, mapping candidates and generated preview/contact-sheet outputs.
+- PWA integration checks: [run 48626623883](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48626623883), success.
+- ID lookup tool tests: [run 48626623870](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48626623870), success.
+- Reproducible raster PWA icon build: [run 48626434916](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48626434916), success.
+
+The active catalog remains **partial**, not 100% complete:
+- 14,167/14,170 exact asset references matched; 3 Town Hall base exports remain ambiguous and unresolved.
+- 1,826 canonical item identities and 1,904 binary artwork candidates are retained; 0 item-to-artwork mappings are approved. Unknown Base/role/level states are not guessed.
+- Supplied APK inventory gaps remain: 462 SWF binaries, 8,803 movie-clip bundles and 1,739 sound references without stored asset binaries/mappings, plus 781 SWF-texture references without exact mapping.
+- The Android deliverable is a copy-in Kotlin client source, not a compiled APK. Production Android rendering for SC/SCTX/SI/GLB remains outside this build.
+- Cloudflare R2 is disabled; GitHub remains the canonical public data store and Workers provide the API/frontend delivery layer.
