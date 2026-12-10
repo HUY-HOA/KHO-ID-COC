@@ -270,7 +270,7 @@ CI generates the candidate inventory and canonical item registry, validates ever
 
 ## GLB integrity and dependency audit
 
-The archive includes a structural audit for every APK-derived GLB. It verifies manifest size/SHA-256, parses GLB v2 containers and inventories glTF structures, then resolves only explicitly declared relative buffer/image URIs by exact path. It does not infer item/Base/level mappings or claim Android renderability.
+The archive includes a structural audit for every APK-derived GLB. It verifies manifest size/SHA-256 and GLB v2 chunk boundaries. Standard glTF JSON files are parsed for structure and exact relative URI dependencies. Supercell Odin FLA2 FlatBuffer files are recorded as preserved_unparsed with per-chunk hashes; they are not incorrectly treated as corrupt or render-ready. The audit does not infer item/Base/level mappings.
 
 Run:
 \`\`\`bash
