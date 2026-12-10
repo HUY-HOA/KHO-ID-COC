@@ -191,9 +191,9 @@ The link is a low-level resource resolution. The application must still apply in
 
 ## 10. Ready-to-copy community and Android integrations
 
-A static community browser is available under [docs/community](community/). It searches the active 14,014-value GlobalID index and displays source provenance plus exact asset-map links. After GitHub Pages is enabled with the `/docs` folder, it is served at `/community/`.
+The community browser/PWA is deployed at `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`. It calls the same app-facing API as mobile clients: `/v1/search/global-ids` and `/v1/lookup/global-id`. Search and details are loaded on demand; the browser no longer scans the complete asset map on initial page load.
 
-For an existing Android app, copy [ClashArchiveClient.kt](../integrations/android/ClashArchiveClient.kt) into the app and follow [the Android quick-start](../integrations/android/README.md). The client resolves `data/latest.json`, looks up GlobalID records, follows exact asset-key locations and verifies SHA-256 on downloads. Calls are blocking and must run on a worker thread / `Dispatchers.IO`.
+For an existing Android app, copy [ClashArchiveClient.kt](../integrations/android/ClashArchiveClient.kt) into the app and follow [the Android quick-start](../integrations/android/README.md). The client exposes `searchGlobalIds()`, `lookupGlobalId()` and `downloadAsset()`. Search/detail each use one API call; downloads are pinned to the version returned by lookup and verified with SHA-256. Network calls are blocking and must run on `Dispatchers.IO` or another background executor.
 
 The browser and client are transport/lookup layers, not renderers for proprietary SC/SCTX/SI or GLB. Exact asset references do not replace canonical artwork Base/role/level approval.
 
