@@ -1,0 +1,61 @@
+name: Test artwork Base-field audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-artwork-base-values.py"
+      - "tests/test-audit-artwork-base-values.py"
+      - ".github/workflows/test-artwork-base-audit.yml"
+      - "data/generated/19.32.2/artwork-registry/registry.json"
+      - "data/generated/19.32.2/tables/logic/**"
+  pull_request:
+    paths:
+      - "scripts/audit-artwork-base-values.py"
+      - "tests/test-audit-artwork-base-values.py"
+      - ".github/workflows/test-artwork-base-audit.yml"
+      - "data/generated/19.32.2/artwork-registry/registry.json"
+      - "data/generated/19.32.2/tables/logic/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-artwork-base-fields:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile audit utility
+        run: python3 -m py_compile scripts/audit-artwork-base-values.py
+      - name: Run tests
+        run: python3 tests/test-audit-artwork-base-values.py -v
+      - name: Audit current canonical item registry
+        run: |
+          python3 scripts/audit-artwork-base-values.py \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --catalog-root data/generated/19.32.2 \
+            --output /tmp/artwork-base-field-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/artwork-base-field-audit.json").read_text(encoding="utf-8"))
+          counts = report["counts"]
+          assert counts["items"] == 1826, counts
+          assert counts["sourceReferencesScanned"] == 1826, counts
+          assert counts["sourceReferencesVerifiedAgainstRawRows"] == 1826, counts
+          village = {(x["table"], x["field"]): x for x in report["fields"]}.get(("logic/buildings", "VillageType"))
+          assert village is not None, "missing logic/buildings VillageType audit"
+          assert village["valueCounts"] == {"1": 32}, village
+          assert all(
+              item["base"] == "UNKNOWN"
+              for item in json.loads(Path("data/generated/19.32.2/artwork-registry/registry.json").read_text(encoding="utf-8"))["items"]
+          )
+          print(json.dumps({"counts": counts, "fields": report["fields"]}, indent=2))
+          print("Artwork Base-field audit passed without assigning numeric enum values.")
+          PY
