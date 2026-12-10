@@ -243,3 +243,26 @@ python3 scripts/query-logic-assets.py --storage-path attachment-assets/files/sc/
 ```
 
 By default, `--global-id` returns rows whose own source record contains that GlobalID. Add `--include-continuation-candidates` to include contiguous level rows whose GlobalID field is blank; those rows retain an explicit candidate status and are not silently relabelled as direct GlobalID rows.
+
+
+## Canonical artwork item registry — APK identity seed
+
+The current APK-derived item-identity registry is versioned at:
+
+- `data/generated/19.32.2/artwork-registry/registry.json`
+- `data/generated/19.32.2/artwork-registry/item-inventory.candidates.json`
+
+The item inventory contains **1,826 unique direct GlobalIDs** sourced from 12 `logic/*` CSV tables. Each item is checked against its exact raw source row (GlobalID, Name, TID/InfoTID) and retains source file, table and row index. It excludes SCINDEX resource references and does not promote inherited continuation-row IDs to item identities. This is an item-identity subset of the catalog's 14,014 GlobalIDs, not the full ID index.
+
+Source APK: build `19.32.4`, game-data fingerprint `19.32.2`, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
+
+The current canonical registry has **1,826 items, 0 assets and 0 mappings**. All items are currently `Base=UNKNOWN` and `coverageStatus=UNKNOWN`; no artwork is auto-assigned. Populate Base/role/level and artwork only after exact APK/official-source evidence and review.
+
+Build and validate locally:
+```bash
+python3 scripts/build-artwork-item-inventory.py --version-root data/generated/19.32.2
+python3 scripts/build-artwork-registry.py --catalog-root data/generated/19.32.2
+python3 scripts/validate-artwork-registry.py --registry data/generated/19.32.2/artwork-registry/registry.json --catalog-root data/generated/19.32.2
+```
+
+CI generates the candidate inventory and canonical item registry, validates every source row and commits versioned JSON to the matching catalog. Latest successful integration run: [48452354447](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48452354447).
