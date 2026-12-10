@@ -121,6 +121,34 @@ class ValidateArtworkRegistryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("SHA-256 mismatch", result.stdout)
 
+    def test_rejects_unknown_fields(self):
+        self.registry["items"][0]["legacyImage"] = "wrong.png"
+        self.write_registry()
+        result = self.run_cli()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unsupported field 'legacyImage'", result.stdout)
+
+    def test_shared_asset_across_levels_requires_alias_group(self):
+        second = dict(self.registry["mappings"][0])
+        second.update({
+            "mappingId": "map-cannon-level-2",
+            "level": 2,
+            "evidence": [{"type": "apk_container_export", "reference": "fixture;level=2"}],
+        })
+        self.registry["mappings"].append(second)
+        self.write_registry()
+        result = self.run_cli()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("requires one shared aliasGroup", result.stdout)
+
+    def test_global_asset_for_home_requires_explicit_shared_exception(self):
+        self.registry["assets"][0]["declaredBase"] = "GLOBAL"
+        self.registry["assets"][0]["verifiedBase"] = "GLOBAL"
+        self.write_registry()
+        result = self.run_cli()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("requires an approved sharedAssetException", result.stdout)
+
     def test_not_available_does_not_reference_asset(self):
         self.registry["assets"] = []
         self.registry["mappings"][0] = {
