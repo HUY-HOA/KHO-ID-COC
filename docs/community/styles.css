@@ -26,6 +26,8 @@ main { max-width: 1320px; margin: auto; padding: 40px 28px 64px; }
 .intro { max-width: 820px; margin-bottom: 28px; }
 .intro h2 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.04em; margin-bottom: 10px; }
 .intro-copy { max-width: 660px; color: var(--muted); line-height: 1.7; }
+.install-button { margin-top: 16px; min-height: 42px; }
+.install-button[hidden] { display: none; }
 .search-form { display: flex; gap: 10px; margin-top: 26px; }
 .search-form input { flex: 1; min-width: 0; border: 1px solid #465874; background: #0e1729; color: var(--text); border-radius: 12px; padding: 16px 18px; font-size: 1rem; outline: none; }
 .search-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #f1b84b22; }
