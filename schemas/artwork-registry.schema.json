@@ -657,22 +657,156 @@
       ]
     },
     "baseEvidence": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "field",
-        "sourceValue"
-      ],
-      "properties": {
-        "field": {
-          "type": "string",
-          "minLength": 1
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "sourceValue"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceValue": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         },
-        "sourceValue": {
-          "type": "string",
-          "minLength": 1
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "sourceValue",
+            "evidenceType"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceValue": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceType": {
+              "const": "literal_base_value"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "sourceValue",
+            "evidenceType",
+            "interpretedBase"
+          ],
+          "properties": {
+            "field": {
+              "const": "HomeType"
+            },
+            "sourceValue": {
+              "const": "BB"
+            },
+            "evidenceType": {
+              "const": "literal_home_type_value"
+            },
+            "interpretedBase": {
+              "const": "BUILDER"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "sourceValue",
+            "evidenceType",
+            "interpretedBase",
+            "enumSourceFile",
+            "enumSourceApkPath",
+            "enumSourceApkSha256",
+            "enumSourceDecodedSha256",
+            "enumSourceActions"
+          ],
+          "properties": {
+            "field": {
+              "const": "VillageType"
+            },
+            "sourceValue": {
+              "type": "string",
+              "pattern": "^(0|1)$"
+            },
+            "evidenceType": {
+              "const": "apk_deeplink_numeric_village_selector"
+            },
+            "interpretedBase": {
+              "enum": [
+                "HOME",
+                "BUILDER"
+              ]
+            },
+            "enumSourceFile": {
+              "const": "sig-csv-decoded/csv/deeplinks.csv"
+            },
+            "enumSourceApkPath": {
+              "type": "string",
+              "minLength": 1
+            },
+            "enumSourceApkSha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "enumSourceDecodedSha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "enumSourceActions": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "action",
+                  "parameterType",
+                  "parameterName",
+                  "description",
+                  "sourceLine"
+                ],
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "OpenShop",
+                      "OpenLayoutEditor"
+                    ]
+                  },
+                  "parameterType": {
+                    "const": "int"
+                  },
+                  "parameterName": {
+                    "const": "village"
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceLine": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
         }
-      }
+      ]
     },
     "sourceReference": {
       "type": "object",
