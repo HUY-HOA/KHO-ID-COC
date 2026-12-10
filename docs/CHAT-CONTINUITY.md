@@ -8,7 +8,7 @@
 
 ## Snapshot hiện hành và ưu tiên tài liệu
 
-Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.036 matched và 134 unresolved; overall coverage vẫn partial. Chi tiết và phân loại 134 unresolved nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork item registry đã được seed với 1.826 direct CSV GlobalID identities, mỗi ID có source row provenance; hiện 0 binary assets, 0 artwork mappings và Base/coverage đều UNKNOWN. GLB audit workflow 48505350538 đã xác minh 422/422 GLB về size/SHA-256 và chunk envelope; cả 422 đều là FLA2 Odin ở trạng thái PRESERVED_UNPARSED, chưa phải model render-ready. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
+Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.036 matched và 134 unresolved; overall coverage vẫn partial. Chi tiết và phân loại 134 unresolved nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork registry có 1.826 direct CSV GlobalID identities và 1.904 APK-derived binary asset candidates; mỗi item/asset giữ source provenance. Tất cả asset candidate vẫn NEEDS_REVIEW, Base/role UNKNOWN và mappings còn 0. Odin workflow 48509797912 đã decode metadata cho 422/422 GLB; đây chưa phải Android renderer test. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
 
 **Quy tắc đọc tài liệu:** `docs/CURRENT-STATUS.md` và manifest đang hoạt động là nguồn trạng thái kỹ thuật có thẩm quyền. Những đoạn trong sổ này và trong lịch sử yêu cầu nhắc 20/21 SCINDEX, decoder assetdata failed/ENOENT, hoặc nói chưa có CLI truy vấn TID/InfoTID phải được xem là snapshot lịch sử đã superseded. Không dùng các số lịch sử đó để mô tả trạng thái hiện tại; vẫn giữ chúng để truy vết quyết định và quá trình sửa lỗi.
 
@@ -325,9 +325,19 @@ Các phần này xác minh cấu trúc và bytes nguồn. Chúng không tạo ma
 
 **Các mục vẫn còn chặn nghiệm thu kho hoàn chỉnh:**
 1. 1.826 canonical artwork items vẫn Base=UNKNOWN; cần enum/schema definition chính xác trước khi phân loại HOME/BUILDER/GLOBAL.
-2. Canonical artwork registry vẫn 0 assets và 0 mappings; chưa có artwork mapping được review/VERIFIED.
+2. Canonical artwork registry có 1.904 binary candidates nhưng 0 item-to-asset mappings; toàn bộ candidate vẫn NEEDS_REVIEW và Base/role UNKNOWN. Chưa có mapping artwork được review/VERIFIED.
 3. 134 asset refs unresolved; 462 SWF binaries, 8.803 movie-clip bundle, 1.739 sound path và 781 opaque SWF-texture keys còn gap ở snapshot APK.
 4. 2D/3D binary integrity đã được audit nhiều nhóm, nhưng chưa có PNG/contact-sheet visual review đầy đủ, texture-to-model dependency mapping đầy đủ hoặc render test trên Android.
 5. REST API/Cloudflare R2 delivery và tích hợp COC-LIO chưa triển khai.
 
 Các ghi chú cũ ở Section 9/17/20 là lịch sử của lần snapshot trước, không phải trạng thái hiện hành sau các workflow trên. Không dùng chúng để kết luận decoder hoặc direct SCTX audits chưa chạy.
+
+
+### 22. Inventory binary artwork candidates — 10/12/2026
+
+Workflow 48526141775 passed và commit \`a88247878caf4a1bceb33aa60f7e9e8774821154\` đã cập nhật canonical registry:
+- Giữ nguyên 1.826 item identities.
+- Thêm 1.904 binary candidates: 151 direct 2D/UI, 631 direct 3D, 1.122 visual attachments.
+- Extension count: 83 PNG, 945 SCTX, 342 SC, 112 SI, 422 GLB.
+- Mỗi candidate được kiểm tra file thật, size và SHA-256 so với manifest trước khi thêm.
+- Tất cả asset candidate giữ NEEDS_REVIEW, Base/role UNKNOWN; mappings vẫn 0. Đây là asset inventory chứ không phải mapping artwork đã xác minh.
