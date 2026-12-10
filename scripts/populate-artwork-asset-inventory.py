@@ -165,7 +165,7 @@ def build_asset_inventory(
     catalog_root: Path,
     registry_path: Path,
     reviewed_at: str = DEFAULT_REVIEWED_AT,
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     root = catalog_root.resolve()
     registry = read_json(registry_path)
     if registry.get("schemaVersion") != 1:
