@@ -125,13 +125,15 @@ Không tuyên bố “đủ 100% toàn bộ game” khi còn index chưa giải 
 
 Ưu tiên theo thứ tự, không nhảy sang build APK ứng dụng khi kho chưa đạt yêu cầu:
 
-1. Đọc toàn bộ tài liệu này và kiểm tra HEAD, `data/latest.json`, coverage, source manifest, ID-index, GlobalID-index, SCINDEX và asset-map hiện hành.
-2. Rà soát chất lượng bộ ID: namespace, các trường chưa được index, TID/localization, tên nội bộ, ID từ SCINDEX và các bảng thiếu; xây chỉ mục truy vấn trực tiếp cho từng loại.
-3. Điều tra `data/assetdata.scindex` và những ID chưa được đưa vào catalog. Không tự tạo giá trị thay thế.
-4. Rà soát mapping asset 2D: PNG/SI, SC/SCTX, attachment, export/container và icon/entity.
-5. Hoàn thiện lưu trữ + ánh xạ tài nguyên 3D và dependencies; nếu quá lớn thì thiết kế delivery/storage phù hợp, không xóa khỏi scope.
-6. Bổ sung query API/CLI, chunk loading, cache, version resolution và ví dụ tích hợp Android.
-7. Viết báo cáo coverage, danh sách unresolved và các giới hạn thực tế; chỉ sau đó mới tích hợp kho vào COC-LIO.
+1. Đọc tài liệu chuẩn và kiểm tra HEAD, `data/latest.json`, manifest, coverage và Actions mới nhất trước mỗi đợt thay đổi.
+2. Dùng `scripts/audit-unresolved-asset-refs.py` để theo dõi 134 unresolved; xử lý từng nhóm bằng exact APK-derived path/container/ExportName evidence, không fuzzy và không gắn `not_in_apk` khi chưa chứng minh.
+3. Hoàn thiện inventory item từ mọi bảng logic có entity/object ID, giữ dataId và source row gốc; phân loại Base/category chỉ khi field logic hoặc nguồn chính thức chứng minh được. Mỗi item phải có record ngay cả khi không có artwork.
+4. Populate canonical artwork registry theo `schemas/artwork-registry.schema.json`; chạy `scripts/validate-artwork-registry.py`. Không tạo mapping VERIFIED nếu chưa có binary/provenance/hash và mapping evidence/review chính xác. Giữ HOME/BUILDER/GLOBAL, role, level, progression và form tách biệt.
+5. Xử lý các gap assetdata: 462 SWF binary không có trong APK snapshot, 8.803 movie-clip bundle chưa stored, 1.739 sound paths chưa có asset-map record, 781 swf-texture keys opaque. Ưu tiên tìm dữ liệu APK-derived hoặc nguồn Supercell chính thức có thể truy xuất; nếu không có thì giữ trạng thái rõ ràng.
+6. Tạo dependency graph 2D/3D: GLB/glTF/SC3D ↔ SCTX/PNG texture ↔ material/rig/skeleton/animation/scene/particle/effect; xác minh từng dependency và checksum. Không suy luận mô hình render-ready chỉ từ đuôi file.
+7. Xây/kiểm chứng decoder cho SC/SCTX/SI và renderer Android cho GLB + proprietary containers trên thiết bị; chuẩn hóa preview/contact-sheet và regression cases.
+8. Hoàn thiện API/CLI contract, chunk loading, cache, version resolution và storage/delivery dung lượng lớn; chưa deploy production khi chưa được phép.
+9. Chỉ tích hợp COC-LIO sau khi data contract, registry, asset delivery và kiểm tra runtime ổn định.
 
 ## 10. Quy trình bắt buộc khi mở chat mới
 
