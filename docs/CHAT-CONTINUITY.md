@@ -346,3 +346,20 @@ Workflow 48526141775 passed và commit \`a88247878caf4a1bceb33aa60f7e9e877482115
 ### 23. Exact logic-to-3D link report — 10/12/2026
 
 Workflow 48526887849 đã xuất bản \`data/generated/19.32.2/3d-assets/logic-3d-asset-links.json\`. Report quét 5.284 hàng logic có asset references và ghi 1.472 tham chiếu \`sc3d/\` từ 339 direct GlobalID trong \`logic/skins\`. Có 215 links tới binary đã lưu và kiểm tra size/SHA-256, 1.257 links exact tới asset metadata nhưng binary không có trong APK snapshot. Các field được giữ riêng: Geometry, Texture, NormalMap, MaterialMap và EmissionMap. Không chuyển các link này thành artwork mapping VERIFIED; Base/role review và shared model exceptions vẫn cần làm.
+
+
+## 19. Base enum result and current registry state — 10/12/2026
+
+The current APK-derived item inventory has verified numeric VillageType evidence from \`sig-csv-decoded/csv/deeplinks.csv\`: \`OpenShop\` and \`OpenLayoutEditor\` independently state \`0==Home\` and \`1==BuilderBase\`. The inventory builder verifies the decoded file SHA-256 against the APK decode report before interpreting those values.
+
+Current registry snapshot:
+- 1,826 direct CSV logic item identities.
+- Base: 103 BUILDER, 1 HOME, 0 GLOBAL, 1,722 UNKNOWN.
+- 1,904 APK-derived visual binary candidates, all \`NEEDS_REVIEW\`.
+- 0 item-to-artwork mappings.
+- 422 Odin GLB metadata decoded; 945 SCTX structurally/payload audited; 1,472 exact 3D references from 339 GlobalIDs, with 215 stored binary links and 1,257 metadata-only links.
+- 134 main asset references remain unresolved; overall coverage is partial.
+
+The old Section 18 Base-evidence report counts predate the deeplink enum proof and are historical. The latest authoritative state is the refreshed candidate inventory and canonical registry. CI: [candidate registry run 48532688266](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688266), [validator tests 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
+
+No asset or mapping was deleted or cleared. The seeder now preserves all existing binary candidates and mappings when refreshing item identities. Do not begin COC-LIO integration yet: artwork mapping and runtime renderer verification remain incomplete.
