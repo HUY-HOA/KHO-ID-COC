@@ -254,6 +254,79 @@ def sample_frame_indices(frame_count: int, max_samples: int) -> list[int]:
     return sorted(indices)
 
 
+def load_direct_global_id_export_candidates(
+    catalog_root: Path,
+    sc_candidates: list[dict[str, Any]],
+) -> dict[str, dict[str, list[dict[str, Any]]]]:
+    """Load only exact SC exports directly referenced by a canonical item source row."""
+    links_root = catalog_root / "logic-asset-links"
+    manifest_path = links_root / "manifest.json"
+    require(manifest_path.is_file(), "logic-asset-links/manifest.json is missing")
+    manifest = read_json(manifest_path)
+    tables = manifest.get("tables")
+    require(isinstance(tables, list), "logic-asset-links manifest has no tables array")
+    wanted_storage = {
+        str(asset.get("storagePath"))
+        for asset in sc_candidates
+        if isinstance(asset, dict) and asset.get("storagePath")
+    }
+    by_storage: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for table in tables:
+        require(isinstance(table, dict), "logic-asset-links table descriptor is invalid")
+        for chunk in table.get("chunks", []):
+            relative = str(chunk.get("path") or "")
+            require(bool(relative), "logic-asset-links chunk path is missing")
+            payload = read_json(safe_file(links_root, relative, "logic link chunk"))
+            records = payload.get("records")
+            require(isinstance(records, list), f"{relative} has no records array")
+            require(len(records) == int(chunk.get("record_count", -1)),
+                    f"{relative}: record count differs from manifest")
+            for record in records:
+                if not isinstance(record, dict):
+                    continue
+                identity = record.get("identity_context") or {}
+                if identity.get("status") != "direct_global_id":
+                    # Continuation-row resources remain context-only and never
+                    # become direct GlobalID export-preview targets.
+                    continue
+                anchor = identity.get("anchor") or {}
+                global_id = str(anchor.get("global_id") or
+                                (record.get("raw_entity_fields") or {}).get("GlobalID") or "").strip()
+                if not global_id:
+                    continue
+                for reference in record.get("asset_references", []):
+                    if not isinstance(reference, dict):
+                        continue
+                    for export in reference.get("movie_clip_exports", []):
+                        if not isinstance(export, dict) or export.get("mapping_status") != "matched_exact":
+                            continue
+                        name = str(export.get("export_name") or "").strip()
+                        swf_path = str(export.get("swf_path") or "").strip()
+                        bundle = export.get("bundle_asset") or {}
+                        storage = str(bundle.get("storage_path") or "")
+                        if not name or not storage or storage not in wanted_storage:
+                            continue
+                        if not SAFE_NAME_RE.fullmatch(name) or name in {".", ".."}:
+                            continue
+                        by_storage.setdefault(storage, {}).setdefault(name, []).append({
+                            "globalId": global_id,
+                            "entityName": anchor.get("name"),
+                            "sourceTable": record.get("source_table"),
+                            "sourceRowIndex": record.get("source_row_index"),
+                            "sourceField": reference.get("source_field"),
+                            "sourceValue": reference.get("source_value"),
+                            "exportField": export.get("export_field"),
+                            "exportName": name,
+                            "swfPath": swf_path,
+                            "assetdataTable": export.get("source_table"),
+                            "assetdataRowIndex": export.get("source_row_index"),
+                            "assetdataKeyHex": export.get("assetdata_key_hex"),
+                            "assetKey": bundle.get("asset_key"),
+                            "storagePath": storage,
+                        })
+    return by_storage
+
+
 def build_sc6_previews(
     catalog_root: Path,
     registry_path: Path,
@@ -289,6 +362,7 @@ def build_sc6_previews(
     ]
 
     header_auditor = load_header_auditor()
+    exports_by_storage = load_direct_global_id_export_candidates(root, sc_candidates)
     if document_loader is None or renderer_factory is None or image_converter is None:
         Document, Renderer, pil_image, _app = load_sc_studio_runtime()
         document_loader = document_loader or Document.load
@@ -326,6 +400,9 @@ def build_sc6_previews(
             "dependencyStatus": "NOT_CHECKED",
             "resourceCount": 0,
             "exportNameCount": 0,
+            "requestedDirectGlobalIdExportCount": len(exports_by_storage.get(storage, {})),
+            "matchedRequestedExportCount": 0,
+            "missingRequestedExportNames": [],
             "renderedResourceCount": 0,
             "renderFailures": [],
             "contactSheets": [],
@@ -337,6 +414,18 @@ def build_sc6_previews(
             result_rows.append(row)
             continue
         counts["scV6Candidates"] += 1
+        requested_exports = exports_by_storage.get(storage, {})
+        if not requested_exports:
+            row["parseStatus"] = "SKIPPED_NO_DIRECT_GLOBAL_ID_EXPORT_CANDIDATES"
+            row["previewStatus"] = "NO_DIRECT_ITEM_EXPORTS"
+            counts["noDirectItemExportCandidates"] += 1
+            result_rows.append(row)
+            continue
+        row["requestedExportEvidence"] = [
+            evidence
+            for name in sorted(requested_exports)
+            for evidence in requested_exports[name]
+        ]
 
         try:
             doc = document_loader(sc_path)
@@ -376,18 +465,25 @@ def build_sc6_previews(
             container_out.mkdir(parents=True, exist_ok=True)
             renderer = renderer_factory(doc)
             previews: list[tuple[Path, str]] = []
+            resource_ids_by_export: dict[str, list[Any]] = {}
+            for resource_id, names in doc.names.items():
+                for name in names:
+                    if name in requested_exports:
+                        resource_ids_by_export.setdefault(name, []).append(resource_id)
+            matched_requested_names = set(resource_ids_by_export)
+            row["matchedRequestedExportCount"] = len(matched_requested_names)
+            row["missingRequestedExportNames"] = sorted(set(requested_exports) - matched_requested_names)
+            counts["matchedDirectItemExports"] += len(matched_requested_names)
+            counts["missingDirectItemExports"] += len(row["missingRequestedExportNames"])
             for resource_id in sorted(doc.index):
                 kind, _raw = doc.index[resource_id]
                 if kind not in {"movieclips", "shapes", "textfields"}:
                     continue
                 export_names = list(doc.names.get(resource_id, []))
-                safe_names = [
-                    name for name in export_names
-                    if SAFE_NAME_RE.fullmatch(name.strip()) and name.strip() not in {".", ".."}
-                ]
-                if not safe_names:
+                matched_names = [name for name in export_names if name in requested_exports]
+                if not matched_names:
                     continue
-                primary_name = safe_names[0].strip()
+                primary_name = matched_names[0].strip()
                 try:
                     resource = doc.resource(resource_id)
                     frame_count = (
@@ -465,6 +561,13 @@ def build_sc6_previews(
             "scCandidates": len(sc_candidates),
             "integrityVerifiedBinaries": counts["integrityVerifiedBinaries"],
             "scV6Candidates": counts["scV6Candidates"],
+            "directItemExportCandidateContainers": sum(
+                bool(exports_by_storage.get(str(asset.get("storagePath") or "")))
+                for asset in sc_candidates
+            ),
+            "noDirectItemExportCandidates": counts["noDirectItemExportCandidates"],
+            "matchedDirectItemExports": counts["matchedDirectItemExports"],
+            "missingDirectItemExports": counts["missingDirectItemExports"],
             "parsedV6Containers": counts["parsedV6Containers"],
             "v6ParseFailures": counts["v6ParseFailures"],
             "dependencyBlockedContainers": counts["dependencyBlockedContainers"],
@@ -486,7 +589,8 @@ def build_sc6_previews(
         ],
         "containers": result_rows,
         "notes": [
-            "Only exact SC v6 header candidates are passed to SC-Studio Document.load.",
+            "Only exact SC v6 header candidates with direct GlobalID-to-SWF ExportName references are opened for visual preview.",
+            "The preview set is restricted to exact movie-clip tuples already recorded in logic-asset-links; unreferenced bundle exports are not exhaustively rendered.",
             "External textures must have exact catalog paths and matching size/SHA-256; external SCTX is decoded only after SCTX container/mipmap checks.",
             "The offline renderer samples frame 0, middle and last for animated exports by default; it does not render every animation frame.",
             "SC-Studio describes its output as approximate preview rather than Titan Engine rendering.",
