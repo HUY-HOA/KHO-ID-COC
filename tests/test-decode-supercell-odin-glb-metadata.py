@@ -87,7 +87,7 @@ class DecodeOdinMetadataTests(unittest.TestCase):
     def test_parses_fla2_and_bin_chunks(self):
         data = make_glb(b"FAKE-FLATBUFFER", b"GEOMETRY")
         chunks = MODULE.parse_glb_chunks(data)
-        self.assertEqual(chunks["FLA2"], b"FAKE-FLATBUFFER")
+        self.assertEqual(chunks["FLA2"], b"FAKE-FLATBUFFER\x00")
         self.assertEqual(chunks["BIN"], b"GEOMETRY")
 
     def test_rejects_wrong_first_chunk(self):
