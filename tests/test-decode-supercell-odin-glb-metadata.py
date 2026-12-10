@@ -40,7 +40,7 @@ class DecodeOdinMetadataTests(unittest.TestCase):
             "asset": {"version": "2.0", "generator": "test"},
             "scene": 0,
             "scenes": [{"name": "Scene", "nodes": [0]}],
-            "nodes": [{"name": "TestNode", "mesh": 0}],
+            "nodes": [{"name": "TestNode", "mesh": 0, "extensions": {"SC_odin_format": {"parent": 0}}}],
             "meshes": [{
                 "name": "TestMesh",
                 "primitives": [{
@@ -48,6 +48,7 @@ class DecodeOdinMetadataTests(unittest.TestCase):
                     "indices": 2,
                     "material": 0,
                     "mode": 4,
+                    "extensions": {"SC_odin_format": {"meshDataInfoIndex": 0}},
                 }],
             }],
             "materials": [{"name": "TestMaterial", "extensions": {"SC_shader": {}}}],
@@ -62,6 +63,25 @@ class DecodeOdinMetadataTests(unittest.TestCase):
             "cameras": [],
             "extensionsUsed": ["SC_odin_format", "SC_shader"],
             "extensionsRequired": ["SC_odin_format"],
+            "extensions": {
+                "SC_odin_format": {
+                    "bufferView": 0,
+                    "meshDataInfos": [{
+                        "vertexDescriptors": [{
+                            "offset": 0,
+                            "stride": 24,
+                            "attributes": [{
+                                "name": "a_position",
+                                "format": "Float3",
+                                "index": 0,
+                                "offset": 0,
+                            }],
+                        }],
+                    }],
+                    "materials": [{"shader": "test"}],
+                    "animation": {"channels": []},
+                },
+            },
         }
 
     def write_model(self, binary: bytes):
@@ -117,6 +137,13 @@ class DecodeOdinMetadataTests(unittest.TestCase):
             "resolved_exact_local_uri",
         )
         self.assertEqual(metadata["materials"][0]["extensionKeys"], ["SC_shader"])
+        self.assertEqual(metadata["odin"]["meshDataInfoCount"], 1)
+        self.assertEqual(metadata["odin"]["vertexDescriptorCount"], 1)
+        self.assertEqual(metadata["odin"]["vertexAttributeCount"], 1)
+        self.assertEqual(metadata["odin"]["primitiveMeshDataInfoReferenceCount"], 1)
+        self.assertEqual(metadata["odin"]["status"], "VALID")
+        self.assertEqual(metadata["primitives"][0]["meshDataInfoReferenceStatus"], "EXACT_MESH_DATA_INFO_INDEX")
+        self.assertEqual(metadata["nodes"][0]["odinParent"], 0)
 
     def test_rejects_buffer_view_out_of_bin_bounds(self):
         doc = self.document()
