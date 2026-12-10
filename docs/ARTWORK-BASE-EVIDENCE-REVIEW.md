@@ -42,3 +42,11 @@ These groups are review statuses; they are not coverage percentages and do not i
 ## Next evidence required
 
 Find the enum definition or an exact schema/reference in the owner-provided APK build. If it is stored in a binary or code resource, preserve the original bytes, decoder version, offsets/source references and hash. After the enum is established, add an explicit mapping rule with tests and review the affected items before changing canonical Base values.
+
+## Updated status — 10/12/2026
+
+The earlier numeric-enum review above is historical. The exact APK-decoded \`deeplinks.csv\` resource has since been used as enum evidence. The inventory builder accepts \`VillageType=0\` as HOME and \`VillageType=1\` as BUILDER only after verifying both \`OpenShop\` and \`OpenLayoutEditor\` parameter descriptions and the decoded CSV SHA-256 recorded in the same APK decode report.
+
+Latest result: 104/1,826 items now have Base classifications (**1 HOME, 103 BUILDER**); 1,722 remain UNKNOWN. The canonical registry was regenerated and validated successfully in [workflow 48532688266](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688266). The separate schema/validator regression suite passed in [workflow 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
+
+This changes item Base only. It does not mark any binary artwork VERIFIED or create an artwork mapping. The registry still has 1,904 candidates, all NEEDS_REVIEW, and zero item-to-artwork mappings. The earlier generated JSON report is not refreshed by this update and must not be treated as the current Base count; use the candidate inventory and canonical registry.
