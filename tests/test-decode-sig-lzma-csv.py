@@ -49,6 +49,16 @@ class DecodeSigLzmaCsvTests(unittest.TestCase):
         self.assertEqual(report["dataRowCount"], 2)
         self.assertEqual(report["header"], ["Name", "Value", "Description"])
 
+    def test_decodes_raw_lzma_stream_without_sig_prefix(self):
+        expected = b"Name,Type\\nVillageType,Builder\\n"
+        wrapped = make_supercell_sig_resource(expected)
+        prefix = b"Sig:APK_TEST_SIGNATURE:"
+        self.assertTrue(wrapped.startswith(prefix))
+        raw_lzma = wrapped[len(prefix):]
+        decoded, offset = MODULE.decode_sig_lzma(raw_lzma)
+        self.assertEqual(decoded, expected)
+        self.assertEqual(offset, 0)
+
     def test_rejects_missing_sig_prefix(self):
         with self.assertRaisesRegex(ValueError, "Sig: prefix"):
             MODULE.decode_sig_lzma(b"not a supercell resource")
