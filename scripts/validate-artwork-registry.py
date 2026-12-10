@@ -147,6 +147,34 @@ def validate_registry(
         else:
             arrays[name] = value
 
+    source_table_cache: dict[str, dict[int, dict[str, Any]]] = {}
+
+    def load_source_table(table: str, label: str) -> dict[int, dict[str, Any]]:
+        if table in source_table_cache:
+            return source_table_cache[table]
+        if not table.startswith("logic/") or ".." in Path(table).parts:
+            errors.append(f"{label}.table: expected a safe logic table name")
+            source_table_cache[table] = {}
+            return {}
+        relative = f"tables/{table}.json"
+        source_path = safe_relative_path(catalog_root, relative)
+        if source_path is None or not source_path.is_file():
+            errors.append(f"{label}.table: raw source table is missing ({relative})")
+            source_table_cache[table] = {}
+            return {}
+        payload = read_json(source_path)
+        rows = payload.get("rows")
+        if not isinstance(rows, list):
+            errors.append(f"{label}.table: raw source table has no rows array ({relative})")
+            source_table_cache[table] = {}
+            return {}
+        row_map: dict[int, dict[str, Any]] = {}
+        for row in rows:
+            if isinstance(row, dict) and isinstance(row.get("_row_index"), int):
+                row_map[row["_row_index"]] = row
+        source_table_cache[table] = row_map
+        return row_map
+
     items_by_id: dict[str, dict[str, Any]] = {}
     for index, item in enumerate(arrays["items"]):
         label = f"items[{index}]"
@@ -155,13 +183,14 @@ def validate_registry(
             continue
         reject_unknown_fields(
             item,
-            {"dataId", "name", "base", "category", "catalogFingerprint", "coverageStatus", "reviewStatus", "reviewNotes"},
+            {"dataId", "name", "base", "category", "catalogFingerprint", "coverageStatus", "reviewStatus",
+             "reviewNotes", "sourceNames", "sourceTables", "tids", "infoTids", "sourceReferences"},
             label,
             errors,
         )
         require_fields(
             item,
-            {"dataId", "name", "base", "category", "catalogFingerprint", "coverageStatus", "reviewStatus"},
+            {"dataId", "name", "base", "category", "catalogFingerprint", "coverageStatus", "reviewStatus", "sourceReferences"},
             label,
             errors,
         )
@@ -182,6 +211,126 @@ def validate_registry(
             errors.append(f"{label}.coverageStatus: unsupported value")
         if item.get("reviewStatus") not in {"NOT_REVIEWED", "IN_REVIEW", "APPROVED", "REJECTED"}:
             errors.append(f"{label}.reviewStatus: unsupported value")
+
+        source_names = item.get("sourceNames")
+        if source_names is not None and (
+            not isinstance(source_names, list)
+            or not source_names
+            or any(not is_nonempty_string(value) for value in source_names)
+        ):
+            errors.append(f"{label}.sourceNames: expected non-empty string array when provided")
+            source_names = []
+        if isinstance(source_names, list) and item.get("name") not in source_names:
+            errors.append(f"{label}.name: must appear in sourceNames when sourceNames is provided")
+
+        source_tables = item.get("sourceTables")
+        if source_tables is not None and (
+            not isinstance(source_tables, list)
+            or not source_tables
+            or any(not is_nonempty_string(value) or not value.startswith("logic/") for value in source_tables)
+        ):
+            errors.append(f"{label}.sourceTables: expected non-empty logic table name array when provided")
+            source_tables = []
+
+        for list_field in ("tids", "infoTids"):
+            values = item.get(list_field)
+            if values is not None and (
+                not isinstance(values, list)
+                or any(not is_nonempty_string(value) for value in values)
+            ):
+                errors.append(f"{label}.{list_field}: expected string array when provided")
+
+        source_references = item.get("sourceReferences")
+        if not isinstance(source_references, list) or not source_references:
+            errors.append(f"{label}.sourceReferences: at least one exact APK CSV source reference is required")
+            source_references = []
+
+        recognized_bases: set[str] = set()
+        for ref_index, source_ref in enumerate(source_references):
+            ref_label = f"{label}.sourceReferences[{ref_index}]"
+            if not isinstance(source_ref, dict):
+                errors.append(f"{ref_label}: expected object")
+                continue
+            reject_unknown_fields(
+                source_ref,
+                {"sourceType", "sourceFile", "table", "sourceRowIndex", "globalIdField", "globalIdValue",
+                 "nameField", "nameValue", "tid", "infoTid", "identityStatus", "baseEvidence"},
+                ref_label,
+                errors,
+            )
+            require_fields(
+                source_ref,
+                {"sourceType", "sourceFile", "table", "sourceRowIndex", "globalIdField", "globalIdValue",
+                 "nameField", "nameValue", "identityStatus"},
+                ref_label,
+                errors,
+            )
+            table = source_ref.get("table")
+            if source_ref.get("sourceType") != "csv":
+                errors.append(f"{ref_label}.sourceType: only direct APK CSV rows are accepted for item identity")
+            if not is_nonempty_string(table) or not str(table).startswith("logic/"):
+                errors.append(f"{ref_label}.table: expected logic table")
+                continue
+            if source_ref.get("sourceFile") != f"{table}.csv":
+                errors.append(f"{ref_label}.sourceFile: must exactly match table + '.csv'")
+            if source_ref.get("globalIdField") != "GlobalID":
+                errors.append(f"{ref_label}.globalIdField: must be GlobalID")
+            if source_ref.get("globalIdValue") != data_id:
+                errors.append(f"{ref_label}.globalIdValue: must exactly equal item dataId")
+            if source_ref.get("nameField") != "Name":
+                errors.append(f"{ref_label}.nameField: must be Name")
+            if not is_nonempty_string(source_ref.get("nameValue")):
+                errors.append(f"{ref_label}.nameValue: required")
+            elif source_ref.get("nameValue") != item.get("name") and source_ref.get("nameValue") not in (source_names or []):
+                errors.append(f"{ref_label}.nameValue: must match item name or one of sourceNames")
+            if source_ref.get("identityStatus") != "direct_source_global_id":
+                errors.append(f"{ref_label}.identityStatus: inherited/candidate rows are not direct item identities")
+            row_index = source_ref.get("sourceRowIndex")
+            if not isinstance(row_index, int) or row_index < 0:
+                errors.append(f"{ref_label}.sourceRowIndex: expected non-negative integer")
+                continue
+            if source_tables is not None and table not in source_tables:
+                errors.append(f"{ref_label}.table: missing from item sourceTables")
+
+            source_rows = load_source_table(str(table), ref_label)
+            raw = source_rows.get(row_index)
+            if raw is None:
+                errors.append(f"{ref_label}: exact raw source row not found")
+                continue
+            if str(raw.get("GlobalID") or "").strip() != str(data_id or ""):
+                errors.append(f"{ref_label}: raw source GlobalID does not match item dataId")
+            if str(raw.get("Name") or "").strip() != str(source_ref.get("nameValue") or ""):
+                errors.append(f"{ref_label}: raw source Name does not match source reference")
+            for field_name, ref_field in (("TID", "tid"), ("InfoTID", "infoTid")):
+                if source_ref.get(ref_field) is not None and str(raw.get(field_name) or "").strip() != str(source_ref[ref_field]):
+                    errors.append(f"{ref_label}.{ref_field}: raw source field mismatch")
+
+            base_evidence = source_ref.get("baseEvidence", [])
+            if not isinstance(base_evidence, list):
+                errors.append(f"{ref_label}.baseEvidence: expected array")
+                base_evidence = []
+            for evidence_index, evidence in enumerate(base_evidence):
+                evidence_label = f"{ref_label}.baseEvidence[{evidence_index}]"
+                if not isinstance(evidence, dict):
+                    errors.append(f"{evidence_label}: expected object")
+                    continue
+                reject_unknown_fields(evidence, {"field", "sourceValue"}, evidence_label, errors)
+                field_name = evidence.get("field")
+                source_value = evidence.get("sourceValue")
+                if not is_nonempty_string(field_name) or str(raw.get(field_name) or "").strip() != str(source_value or ""):
+                    errors.append(f"{evidence_label}: base evidence does not match raw source field")
+                    continue
+                normalized = str(source_value).strip().upper()
+                if normalized in {"HOME", "BUILDER", "GLOBAL"}:
+                    recognized_bases.add(normalized)
+                elif field_name == "HomeType" and table == "logic/village_backgrounds" and normalized == "BB":
+                    recognized_bases.add("BUILDER")
+
+        if item.get("base") in {"HOME", "BUILDER", "GLOBAL"}:
+            if recognized_bases != {item.get("base")}:
+                errors.append(f"{label}.base: assigned Base requires matching literal APK source evidence")
+        elif recognized_bases:
+            errors.append(f"{label}.base: use a Base value supported by the literal APK source evidence")
 
     assets_by_id: dict[str, dict[str, Any]] = {}
     for index, asset in enumerate(arrays["assets"]):
