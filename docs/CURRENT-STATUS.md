@@ -168,7 +168,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 4. Canonical registry có 1.826 item identities và 1.904 binary visual candidates đã đối chiếu size/SHA-256; cả 1.904 vẫn NEEDS_REVIEW, Base/role UNKNOWN và chưa có mapping. Còn thiếu phân loại Base/role/level/form và review trực quan.
 5. Báo cáo exact 3D logic links đã nối 1.472 tham chiếu sc3d từ 339 GlobalID trong logic/skins; còn phải mở rộng dependency graph model/material/animation và kiểm tra các nguồn asset còn thiếu.
 6. Xác minh decoder/renderers cho SC/SCTX/SI và mô hình 3D trên Android thật; chưa có bằng chứng test render thực tế.
-7. Hoàn thiện storage/delivery dung lượng lớn. Cloudflare R2/Worker và REST API chưa được deploy.
+7. Storage/delivery dung lượng lớn vẫn chưa hoàn tất. Cloudflare Worker chỉ đọc đã được deploy để proxy GitHub và dùng KV/D1; chưa có direct ID lookup/search API, R2 đang disabled và HTTP public smoke test chưa được xác minh.
 8. Tích hợp catalog vào COC-LIO chưa hoàn tất; chưa xây APK ứng dụng.
 
 ## 9. Thứ tự công việc tiếp theo
@@ -177,7 +177,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 2. Mở rộng exact 3D links từ logic/skins sang các bảng/nhóm còn lại nếu có; điều tra 1.257 3D refs chỉ có metadata, đồng thời giữ nguyên trạng thái unresolved/metadata-only.
 3. Mở rộng canonical registry: xác minh Base enum, phân role/level/form, review 1.904 binary candidates và chỉ tạo exact mappings có provenance. Hiện đã có asset inventory; chưa có mapping.
 4. Kiểm tra đầy đủ model dependencies và renderer.
-5. Hoàn thiện CLI/API contract, chunk loading, cache và storage.
+5. Hoàn thiện API contract và direct ID lookup/search; kiểm thử chunk loading, cache, giới hạn kích thước và storage/delivery. Worker hiện tại mới là proxy read-only.
 6. Sau khi kho đạt điều kiện mới tích hợp vào COC-LIO.
 
 ## 10. Quy tắc bảo toàn và quyền thao tác
@@ -218,7 +218,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 - Resolve or document the 462 SWF, 8.803 movie-clip bundle, 1.739 sound and 781 texture mapping/storage gaps.
 - Phân loại Base cho 1.826 direct CSV logic IDs từ enum/schema evidence; populate artwork assets/mappings bằng APK/official-source evidence.
 - Build/verify 2D+3D dependencies và actual SC/SCTX/SI/GLB renderer behavior.
-- Storage/API and COC-LIO integration remain incomplete.
+- Cloudflare has a minimal deployed read-only proxy, but API lookup/search, large-object storage and COC-LIO integration remain incomplete.
 
 
 ## 12. GLB Odin: kiểm tra container và giải mã metadata — 10/12/2026
@@ -341,3 +341,16 @@ CI evidence:
 - Schema/validator regression suite passed: [run 48532688571](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48532688571).
 
 This resolves Base only for 104 of 1,826 items. It does not complete artwork roles, level/progression classification, binary visual review, item-to-asset mapping, 3D/texture rendering or COC-LIO integration. Overall coverage remains \`partial\`.
+
+
+## 20. Cloudflare API proxy — deployment snapshot and source control mirror
+
+Cloudflare account COC-ID-LIO đã có Worker read-only tên coc-id-lio-api tại https://coc-id-lio-api.coc-id-lio.workers.dev/. Cloudflare API xác nhận deployment 4959524a-4351-4735-873e-f992ed74bb5e đang nhận 100% traffic và có binding tới KV namespace COC-ID-LIO-CACHE cùng D1 database coc_id_lio_catalog. R2 không được bật; không có thay đổi tới account Cloudflare của COC-LIO, AUTU-LIO hoặc BOT-COC-LIO.
+
+Worker hiện proxy nguồn GitHub Public, hỗ trợ health, latest pointer, version list, asset-map manifest và đường dẫn /data cho JSON/binary trong cây generated. D1 chỉ lưu version metadata trong catalog_versions; hai bảng lookup_cache và api_daily_stats hiện chưa được Worker sử dụng. Chưa có endpoint trực tiếp để lookup GlobalID/UUID/ShortID/TID/path/ExportName và chưa có search API. Worker không phải một bản import toàn bộ catalog vào D1.
+
+Mã nguồn Worker đang chạy đã được mirror vào nhánh feat/versioned-cloudflare-api-source tại cloudflare/coc-id-lio-api/src/index.js cùng cấu hình Wrangler không chứa secret tại cloudflare/coc-id-lio-api/wrangler.jsonc. Thêm docs/CLOUDFLARE-API.md và 9 contract tests trong tests/cloudflare-worker.test.mjs; workflow .github/workflows/test-cloudflare-api.yml kiểm thử source khi có push/PR tương ứng. Cấu hình chỉ tham chiếu KV/D1 hiện có; không tạo R2 và không tự deploy.
+
+Local Node.js 22 contract tests: 9/9 passed. Đây là mock tests, không phải live HTTP smoke test; public workers.dev endpoint chưa được xác nhận bằng request thực trong môi trường hiện tại. COC-LIO chưa chuyển base URL sang Worker. GitHub và Cloudflare không được kết nối qua webhook/Actions deploy; Worker đọc public raw GitHub URL trực tiếp và phản ánh thay đổi sau khi cache hết hạn.
+
+Tiếp theo: mở rộng API lookup/search dựa trên schema index/chunk thực tế, thêm tests exact-match theo namespace, đặt giới hạn phân trang/kích thước và chỉ sau đó mới xem xét tích hợp app. Không deploy Worker live hoặc thay đổi production services trong bước này.
