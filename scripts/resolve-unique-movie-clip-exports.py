@@ -283,24 +283,36 @@ def update_reference_copies(
     updates: dict[tuple[Any, ...], dict[str, Any]],
     chunk_key: str,
     record_key: str,
-    nested: bool,
 ) -> int:
     directory = root / "asset-map"
-    groups = load_chunk_records(root, directory, manifest.get("chunks", {}).get(chunk_key, []), record_key)
+    groups = load_chunk_records(
+        root, directory, manifest.get("chunks", {}).get(chunk_key, []), record_key
+    )
     copy_updates = 0
     for path, payload, records in groups:
         dirty = False
         for record in records:
-            refs = record.get("asset_references", []) if nested else [record]
-            for ref in refs:
-                if not isinstance(ref, dict):
+            if chunk_key == "game_entities":
+                entities = [record]
+            elif chunk_key == "by_global_id":
+                entities = record.get("entities", [])
+            else:
+                raise SystemExit(f"Unsupported nested asset-map index: {chunk_key}")
+            for entity in entities:
+                if not isinstance(entity, dict):
                     continue
-                candidate = updates.get(reference_key(ref))
-                if candidate is None or ref.get("status") == "matched":
-                    continue
-                apply_resolution(ref, candidate)
-                copy_updates += 1
-                dirty = True
+                refs = entity.get("asset_references", [])
+                if not isinstance(refs, list):
+                    raise SystemExit(f"Invalid asset_references in {path}")
+                for ref in refs:
+                    if not isinstance(ref, dict):
+                        continue
+                    candidate = updates.get(reference_key(ref))
+                    if candidate is None or ref.get("status") == "matched":
+                        continue
+                    apply_resolution(ref, candidate)
+                    copy_updates += 1
+                    dirty = True
         if dirty:
             write_json(path, payload)
     return copy_updates
@@ -308,6 +320,7 @@ def update_reference_copies(
 
 def build_report(
     root: Path,
+    manifest: dict[str, Any],
     updates: dict[tuple[Any, ...], dict[str, Any]],
     ambiguous: list[dict[str, Any]],
     no_candidate: list[dict[str, Any]],
@@ -319,8 +332,8 @@ def build_report(
         "auditType": "unique-exact-movie-clip-export-resolution",
         "catalog": {
             "gameDataVersion": root.name,
-            "sourceApkBuildVersion": "19.32.4",
-            "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+            "sourceApkBuildVersion": manifest.get("source_apk_build_version"),
+            "sourceApkSha256": manifest.get("source_apk_sha256"),
         },
         "method": METHOD,
         "movieClipRecordsScanned": movie_clip_count,
@@ -352,10 +365,8 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
     asset_map_root = root / "asset-map"
     manifest_path = asset_map_root / "manifest.json"
     manifest = read_json(manifest_path)
-    link_manifest = read_json(root / "assetdata-links" / "manifest.json")
-    source_index = read_json(root / "assetdata-links" / "manifest.json")
-    del link_manifest, source_index
-
+    if not (root / "assetdata-links" / "manifest.json").is_file():
+        raise SystemExit("Missing assetdata-links/manifest.json")
     movie_index, movie_clip_count = build_movie_clip_index(root)
     row_cache: dict[str, dict[int, dict[str, Any]]] = {}
     reference_chunks = load_chunk_records(
@@ -367,6 +378,13 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
     no_candidate: list[dict[str, Any]] = []
     total_refs = 0
     existing_matched = 0
+    previous_matched = int(manifest.get("game_asset_reference_matched_count", -1))
+    previous_unresolved = int(manifest.get("game_asset_reference_unresolved_count", -1))
+    declared_total = int(manifest.get("game_asset_reference_count", -1))
+    if previous_matched < 0 or previous_unresolved < 0 or declared_total < 0:
+        raise SystemExit("Asset-map manifest is missing reference totals")
+    if previous_matched + previous_unresolved != declared_total:
+        raise SystemExit("Asset-map manifest reference totals do not add up")
 
     for path, payload, refs in reference_chunks:
         dirty = False
@@ -400,20 +418,34 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
         if dirty:
             write_json(path, payload)
 
+    if total_refs != declared_total:
+        raise SystemExit(
+            f"Asset reference count mismatch: read={total_refs}, manifest={declared_total}"
+        )
+    if existing_matched != previous_matched:
+        raise SystemExit(
+            f"Matched reference count mismatch: chunks={existing_matched}, "
+            f"manifest={previous_matched}"
+        )
+    if total_refs - existing_matched != previous_unresolved:
+        raise SystemExit("Unresolved reference count mismatch before resolution")
+
     # Mirror changes into the per-row and per-GlobalID copies so every lookup
     # path returns the same status and exact container/export tuple.
     entity_updates = update_reference_copies(
-        root, manifest, updates, "game_entities", "entities", nested=True
+        root, manifest, updates, "game_entities", "entities"
     )
     gid_updates = update_reference_copies(
-        root, manifest, updates, "by_global_id", "items", nested=True
+        root, manifest, updates, "by_global_id", "items"
     )
 
     resolved_count = len(updates)
-    remaining = manifest.get("game_asset_reference_unresolved_count", 0) - resolved_count
+    remaining = previous_unresolved - resolved_count
     if remaining < 0:
         raise SystemExit("Resolved more references than the manifest declares unresolved")
-    manifest["game_asset_reference_matched_count"] = existing_matched + resolved_count
+    if resolved_count != 131 and root.name == "19.32.2":
+        raise SystemExit(f"Expected 131 uniquely resolvable references for 19.32.2, found {resolved_count}")
+    manifest["game_asset_reference_matched_count"] = previous_matched + resolved_count
     manifest["game_asset_reference_unresolved_count"] = remaining
     manifest["status"] = (
         "generated_with_unresolved_references" if remaining else "generated"
@@ -452,17 +484,18 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
         "by_global_id": gid_updates,
     }
     report = build_report(
-        root, updates, ambiguous, no_candidate, movie_clip_count, copy_stats
+        root, manifest, updates, ambiguous, no_candidate, movie_clip_count, copy_stats
     )
     write_json(asset_map_root / "movie-clip-export-resolution.json", report)
     write_json(manifest_path, manifest)
 
-    if total_refs != manifest.get("game_asset_reference_count"):
-        raise SystemExit(
-            f"Asset reference count mismatch: read={total_refs}, "
-            f"manifest={manifest.get('game_asset_reference_count')}"
-        )
-    if resolved_count + remaining != manifest.get("game_asset_reference_unresolved_count") + resolved_count:
+    if (
+        int(manifest.get("game_asset_reference_matched_count", -1))
+        + int(manifest.get("game_asset_reference_unresolved_count", -1))
+        != declared_total
+    ):
+        raise SystemExit("Resolved asset reference totals do not add up")
+    if manifest.get("game_asset_reference_unresolved_count") != remaining:
         raise SystemExit("Unresolved reference count consistency check failed")
     return {
         "assetReferencesScanned": total_refs,
