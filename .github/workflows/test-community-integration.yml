@@ -2,11 +2,12 @@ name: Test community archive integration
 
 on:
   push:
-    branches: [main, work/archive-consistency-audit]
+    branches: [main]
     paths:
       - "docs/community/**"
       - "docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md"
       - "integrations/android/**"
+      - "cloudflare/workers/coc-id-lio-api/**"
       - "tests/test-community-integration.py"
       - ".github/workflows/test-community-integration.yml"
   pull_request:
@@ -34,9 +35,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check API Worker JavaScript syntax
+        run: node --check cloudflare/workers/coc-id-lio-api/src/index.js
       - name: Check browser JavaScript syntax
         run: node --check docs/community/app.js
       - name: Check community service worker syntax
         run: node --check docs/community/service-worker.js
       - name: Run archive integration contract tests
-        run: python3 tests/test-community-integration.py -v
+        run: python3 -m unittest tests/test-community-integration.py -v
