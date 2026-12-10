@@ -8,10 +8,12 @@ on:
       - "scripts/audit-unresolved-export-candidates.py"
       - "scripts/apply-unique-export-name-resolutions.py"
       - "scripts/build-artwork-contact-sheets.py"
+      - "scripts/build-sctx-contact-sheets.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
       - "tests/test-build-artwork-contact-sheets.py"
+      - "tests/test-build-sctx-contact-sheets.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -27,10 +29,12 @@ on:
       - "scripts/audit-unresolved-export-candidates.py"
       - "scripts/apply-unique-export-name-resolutions.py"
       - "scripts/build-artwork-contact-sheets.py"
+      - "scripts/build-sctx-contact-sheets.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
       - "tests/test-build-artwork-contact-sheets.py"
+      - "tests/test-build-sctx-contact-sheets.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -65,20 +69,22 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install preview dependency
-        run: python3 -m pip install --disable-pip-version-check Pillow
+        run: python3 -m pip install --disable-pip-version-check Pillow zstandard texture2ddecoder==1.0.6
       - name: Compile audit and artwork preview utilities
         run: |
           python3 -m py_compile \
             scripts/audit-catalog-consistency.py \
             scripts/audit-unresolved-export-candidates.py \
             scripts/apply-unique-export-name-resolutions.py \
-            scripts/build-artwork-contact-sheets.py
+            scripts/build-artwork-contact-sheets.py \
+            scripts/build-sctx-contact-sheets.py
       - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
           python3 tests/test-audit-unresolved-export-candidates.py
           python3 tests/test-apply-unique-export-name-resolutions.py
           python3 tests/test-build-artwork-contact-sheets.py
+          python3 tests/test-build-sctx-contact-sheets.py
       - name: Resolve active catalog fingerprint
         run: |
           ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
@@ -121,6 +127,15 @@ jobs:
             --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
             --output-dir /tmp/artwork-contact-sheets \
             --report /tmp/artwork-contact-sheet-report.json
+      - name: Build integrity-checked SCTX ASTC mip-zero contact sheets
+        run: |
+          python3 scripts/build-sctx-contact-sheets.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output-dir /tmp/sctx-contact-sheets \
+            --report /tmp/sctx-contact-sheet-report.json \
+            --strict
+
       - name: Upload consistency and resolution reports
         uses: actions/upload-artifact@v4
         with:
@@ -131,7 +146,9 @@ jobs:
             /tmp/unresolved-export-candidates.json
             /tmp/unique-export-resolution-report.json
             /tmp/artwork-contact-sheet-report.json
+            /tmp/sctx-contact-sheet-report.json
             /tmp/artwork-contact-sheets/
+            /tmp/sctx-contact-sheets/
           if-no-files-found: error
       - name: Commit exact reference resolutions to the PR branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
