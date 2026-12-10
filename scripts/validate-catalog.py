@@ -141,9 +141,17 @@ if asset_map:
             if rel and not safe_file(rel, ROOT / "asset-map").is_file():
                 errors.append("Asset-map chunk missing: " + rel)
     stored_records = 0
+    asset_records_by_key = {}
     for chunk_info in asset_map.get("chunks", {}).get("assets", []):
         payload = load_json(ROOT / "asset-map" / chunk_info.get("path", ""))
         for record in payload.get("assets", []):
+            asset_key = str(record.get("asset_key") or "")
+            if not asset_key:
+                errors.append("Asset-map record is missing asset_key.")
+            elif asset_key in asset_records_by_key:
+                errors.append("Duplicate asset-map asset_key: " + asset_key)
+            else:
+                asset_records_by_key[asset_key] = record
             if record.get("stored_in_repository"):
                 stored_records += 1
                 storage = safe_file(record.get("storage_path"))
@@ -155,6 +163,72 @@ if asset_map:
         "references": total,
         "matched": matched,
         "unresolved": unresolved,
+    }
+
+    # Recount every canonical reference chunk, not just the manifest totals.
+    reference_status_counts = {"matched": 0, "unresolved": 0}
+    reference_rows = 0
+    unique_movie_clip_resolutions = 0
+    for chunk_info in asset_map.get("chunks", {}).get("references", []):
+        rel = chunk_info.get("path", "")
+        reference_path = safe_file(rel, ROOT / "asset-map")
+        if reference_path is None:
+            continue
+        payload = load_json(reference_path, required=True)
+        references = payload.get("references", [])
+        if not isinstance(references, list):
+            errors.append("Asset-map reference chunk has no references array: " + str(rel))
+            continue
+        if chunk_info.get("record_count") != len(references):
+            errors.append("Asset-map reference chunk count mismatch: " + str(rel))
+        for reference in references:
+            reference_rows += 1
+            status = str(reference.get("status") or "")
+            if status not in reference_status_counts:
+                errors.append("Unknown asset-map reference status: " + status)
+                continue
+            reference_status_counts[status] += 1
+            if reference.get("match_method") == "unique_exact_movie_clip_export_name":
+                unique_movie_clip_resolutions += 1
+                if status != "matched":
+                    errors.append("Unique movie-clip resolution is not marked matched.")
+                if reference.get("relation") != "export_inside_asset_container":
+                    errors.append("Unique movie-clip resolution has wrong relation.")
+                container = str(reference.get("container_reference") or "")
+                export_name = str(reference.get("export_name") or "")
+                if not container or export_name != str(reference.get("value") or ""):
+                    errors.append("Unique movie-clip resolution lacks exact container/export evidence.")
+                keys = reference.get("asset_keys")
+                if not isinstance(keys, list) or len(keys) != 1:
+                    errors.append("Unique movie-clip resolution must name exactly one asset key.")
+                    continue
+                asset = asset_records_by_key.get(str(keys[0]))
+                if asset is None:
+                    errors.append("Unique movie-clip resolution points to an unknown asset key: " + str(keys[0]))
+                    continue
+                if asset.get("asset_filename") != container:
+                    errors.append("Unique movie-clip resolution container does not match the asset filename.")
+                if not asset.get("stored_in_repository"):
+                    errors.append("Unique movie-clip resolution points to a non-stored binary.")
+                if not asset.get("sha256"):
+                    errors.append("Unique movie-clip resolution points to an asset without SHA-256.")
+                storage = safe_file(asset.get("storage_path"))
+                if storage is None or not storage.is_file():
+                    errors.append("Unique movie-clip resolution points to a missing binary.")
+    if reference_rows != total:
+        errors.append(
+            "Asset-map reference chunk total mismatch: manifest="
+            + str(total) + ", chunks=" + str(reference_rows)
+        )
+    if reference_status_counts["matched"] != matched:
+        errors.append("Asset-map matched count does not match the reference chunks.")
+    if reference_status_counts["unresolved"] != unresolved:
+        errors.append("Asset-map unresolved count does not match the reference chunks.")
+    results["asset_map_reference_validation"] = {
+        "references": reference_rows,
+        "matched": reference_status_counts["matched"],
+        "unresolved": reference_status_counts["unresolved"],
+        "unique_movie_clip_export_resolutions": unique_movie_clip_resolutions,
     }
 
 if coverage.get("failed_csv_file_count", 0):
