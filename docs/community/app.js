@@ -304,6 +304,10 @@
     }
   });
 
+  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+    navigator.serviceWorker.register("/community/service-worker.js", { scope: "/community/" }).catch(() => {});
+  }
+
   boot().catch(error => {
     setStatus(error.message || String(error), true);
     ui.results.replaceChildren(makeElement("p",

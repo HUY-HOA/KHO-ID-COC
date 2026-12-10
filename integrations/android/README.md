@@ -2,7 +2,7 @@
 
 The easiest integration path is a single Kotlin source file. It has no Retrofit, OkHttp, database or archive-specific Gradle dependency; it uses Android's built-in `org.json`, HTTPS and file APIs.
 
-Copy [ClashArchiveClient.kt](ClashArchiveClient.kt) into your app's source tree. The default URL points to the public `main` branch of this repository.
+Copy [ClashArchiveClient.kt](ClashArchiveClient.kt) into your app's source tree. Its default endpoint is the live read-only Cloudflare catalog API: `https://coc-id-lio-api.coc-id-lio.workers.dev/`. The API proxies the versioned GitHub catalog and uses the existing KV cache.
 
 ## 1. Manifest permission
 
@@ -85,4 +85,4 @@ lifecycleScope.launch {
 
 The client is a data transport/lookup layer, not an artwork renderer. PNG can be decoded by Android. GLB needs a glTF renderer such as Filament. SC, SCTX and SI need compatible parsers; a downloaded file is not automatically viewable. The canonical artwork registry is a separate verification layer: an exact resource reference does not approve item, Base, role or level.
 
-The current archive is public and static. If the repository becomes private, anonymous raw GitHub URLs will stop working. Do not embed a GitHub PAT or other long-lived secret in the app; switch to an authenticated backend or the planned Cloudflare delivery layer.
+The community browser is live at `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`. The Android client uses the separate read-only API endpoint above. Do not embed a GitHub PAT or other long-lived secret in the app. R2 is not enabled; current delivery uses the Worker proxy to public GitHub files.

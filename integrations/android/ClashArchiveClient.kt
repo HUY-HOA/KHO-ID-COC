@@ -19,7 +19,7 @@ import java.security.MessageDigest
  */
 class ClashArchiveClient(
     private val cacheDirectory: File,
-    private val baseUrl: String = "https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main/",
+    private val baseUrl: String = "https://coc-id-lio-api.coc-id-lio.workers.dev/",
     private val connectTimeoutMs: Int = 15_000,
     private val readTimeoutMs: Int = 45_000
 ) {

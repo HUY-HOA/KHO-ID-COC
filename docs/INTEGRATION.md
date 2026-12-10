@@ -104,7 +104,7 @@ The application should:
 
 The current catalog publishes asset-key-index.json with one location entry per asset record, so mobile clients do not need to scan all 10 asset chunks to resolve a short list of references.
 
-The archive is currently a static JSON/file repository, not a deployed REST API. Do not assume that an API endpoint or Cloudflare R2 bucket already exists.
+The canonical archive remains versioned static JSON and binary files in GitHub. A live read-only Cloudflare API serves the catalog with KV caching and D1 version history: `https://coc-id-lio-api.coc-id-lio.workers.dev/`. The community browser is served at `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`.
 
 ## 5. Private repository delivery
 
@@ -115,7 +115,7 @@ For private use, choose one of:
 - Cloudflare R2 with a Worker that issues short-lived, access-controlled downloads;
 - a manual import/sync path that copies the archive to the user's device.
 
-The current repository has not deployed the R2 bucket or Worker. Those require account-side configuration and secrets; the app should not be wired to fictitious endpoints.
+The read-only API Worker and community Worker are deployed in the COC-ID-LIO account. R2 remains disabled and is not required for current public delivery. Do not assume an R2 bucket exists.
 
 ## 6. Android format handlers
 
@@ -159,11 +159,14 @@ Currently available in the repository:
 - a GlobalID/ShortID/UUID mapping generator;
 - validation and latest-pointer generators.
 
+Deployed:
+- read-only API Worker and `/data/*` file proxy;
+- KV JSON cache and D1 catalog-version history on the API Worker;
+- community browser/PWA on the community Worker.
+
 Not yet deployed:
-- REST API;
-- Cloudflare R2 bucket/public or private delivery;
-- thumbnails/preview web app;
-- an Android renderer for proprietary SC/SCTX/SI formats.
+- R2 object storage (not currently required for public delivery);
+- a complete Android renderer for proprietary SC/SCTX/SI and GLB formats.
 
 These are separate implementation tasks; the presence of a binary file does not mean Android can render it without the appropriate decoder.
 
@@ -193,3 +196,13 @@ A static community browser is available under [docs/community](community/). It s
 For an existing Android app, copy [ClashArchiveClient.kt](../integrations/android/ClashArchiveClient.kt) into the app and follow [the Android quick-start](../integrations/android/README.md). The client resolves `data/latest.json`, looks up GlobalID records, follows exact asset-key locations and verifies SHA-256 on downloads. Calls are blocking and must run on a worker thread / `Dispatchers.IO`.
 
 The browser and client are transport/lookup layers, not renderers for proprietary SC/SCTX/SI or GLB. Exact asset references do not replace canonical artwork Base/role/level approval.
+
+## 11. Live Cloudflare endpoints
+
+- Community browser/PWA: `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`
+- API health: `https://coc-id-lio-api.coc-id-lio.workers.dev/v1/health`
+- Latest catalog pointer: `https://coc-id-lio-api.coc-id-lio.workers.dev/v1/catalog/latest`
+- Version-specific asset-map manifest: `https://coc-id-lio-api.coc-id-lio.workers.dev/v1/catalog/manifest?version=19.32.2`
+- Versioned JSON and files: `https://coc-id-lio-api.coc-id-lio.workers.dev/data/...`
+
+The community Worker serves the browser and forwards `/v1/*` and `/data/*` to the existing API Worker. GitHub `main` remains the source of truth. KV caches JSON metadata and D1 stores version history. R2 has not been enabled and is not required for current public delivery.
