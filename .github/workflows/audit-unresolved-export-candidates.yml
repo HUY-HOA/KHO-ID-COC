@@ -53,7 +53,7 @@ jobs:
           ).read_text(encoding="utf-8"))
           counts = report["counts"]
           assert counts["unresolvedAssetReferencesScanned"] == 134, counts
-          assert counts["exportReferencesWithCandidateAudit"] >= 120, counts
+          assert counts["exportReferencesWithCandidateAudit"] == 134, counts
           assert report["policy"]["canonicalAssetMapModified"] is False
           assert report["policy"]["uniqueExportWithoutSourceContainerAutoMatched"] is False
           print(json.dumps(counts, ensure_ascii=False, indent=2))
