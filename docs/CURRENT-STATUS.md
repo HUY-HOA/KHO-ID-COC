@@ -467,3 +467,11 @@ Added `tests/test-community-integration.py` and `.github/workflows/test-communit
 Also synchronized `data/latest.json` to the current exact asset-map counts: 14,170 total references, 14,167 matched and 3 unresolved. The three remaining Town Hall `OverrideExportNameBase` records remain deliberately unresolved because both `sc/building_bases.sc` and `sc/buildings.sc` are exact candidates; no container is guessed.
 
 GitHub Pages is not enabled by this code change. To publish the browser, choose Settings → Pages → Deploy from a branch → `main` → `/docs` after the archive PR is accepted. Cloudflare is not configured or deployed by this phase.
+
+## 28. Community PWA and Cloudflare delivery — 2026-12-11
+
+The public community browser is deployed at `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`. Its web app manifest, SVG icon and service worker make the app shell installable/cacheable on supported mobile browsers. Catalog data remains online and versioned.
+
+The Android client now defaults to `https://coc-id-lio-api.coc-id-lio.workers.dev/`. The API Worker is read-only and uses the existing KV cache and D1 catalog-version history. The community Worker serves the frontend and proxies the catalog API and `/data/*` paths. GitHub `main` remains the canonical source; R2 is not enabled.
+
+The Android Kotlin client remains a copy-in integration source, not a compiled APK. SC/SCTX/SI/GLB rendering still requires application-specific format handlers.
