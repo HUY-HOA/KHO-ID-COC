@@ -165,7 +165,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 1. Xác định APK-derived container context cho 134 references unresolved; không đoán.
 2. Điều tra 462 SWF binaries không có trong APK snapshot và 8.803 movie-clip rows có bundle binary chưa stored.
 3. Tìm exact source relation cho 1.739 sound paths chưa vào asset map và 781 opaque SWF-texture keys.
-4. Canonical registry đã có 1.826 item identities từ GlobalID CSV logic trực tiếp; còn thiếu phân loại Base/role/level/form và toàn bộ artwork assets/mappings.
+4. Canonical registry có 1.826 item identities và 1.904 binary visual candidates đã đối chiếu size/SHA-256; cả 1.904 vẫn NEEDS_REVIEW, Base/role UNKNOWN và chưa có mapping. Còn thiếu phân loại Base/role/level/form và review trực quan.
 5. Tạo 2D/3D dependency graph: GLB/glTF ↔ SCTX/PNG texture ↔ material/rig/animation/scene/effect.
 6. Xác minh decoder/renderers cho SC/SCTX/SI và mô hình 3D trên Android thật; chưa có bằng chứng test render thực tế.
 7. Hoàn thiện storage/delivery dung lượng lớn. Cloudflare R2/Worker và REST API chưa được deploy.
@@ -175,7 +175,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 
 1. Tiếp tục audit 134 unresolved bằng exact source path, container và ExportName.
 2. Xây công cụ/báo cáo dependency và trạng thái binary cho SC/SCTX/SI/GLB, không thay đổi nguồn gốc dữ liệu.
-3. Mở rộng canonical registry: xác minh Base enum, phân role/level/form; bổ sung binary assets và exact mappings có provenance. Hiện registry đã có item identities nhưng chưa có asset/mapping.
+3. Mở rộng canonical registry: xác minh Base enum, phân role/level/form, review 1.904 binary candidates và chỉ tạo exact mappings có provenance. Hiện đã có asset inventory; chưa có mapping.
 4. Kiểm tra đầy đủ model dependencies và renderer.
 5. Hoàn thiện CLI/API contract, chunk loading, cache và storage.
 6. Sau khi kho đạt điều kiện mới tích hợp vào COC-LIO.
@@ -205,7 +205,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 - 1.826 item records được tạo trong `data/generated/19.32.2/artwork-registry/registry.json`; candidate inventory có tại `data/generated/19.32.2/artwork-registry/item-inventory.candidates.json`.
 - Provenance: APK build `19.32.4`, fingerprint `19.32.2`, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`. Registry lưu SHA-256 của candidate inventory nguồn.
 - Hiện cả **1.826 item đều Base=UNKNOWN và coverageStatus=UNKNOWN**; đây là chủ ý vì chưa có enum/literal source evidence đủ để phân loại HOME/BUILDER/GLOBAL. Không suy diễn Base từ số hoặc tên.
-- Canonical registry hiện có **1.826 items, 0 assets, 0 mappings**. Không có artwork nào được tự gán hoặc đánh dấu VERIFIED. Đây là bước tạo danh tính item và provenance, chưa phải artwork catalog hoàn chỉnh.
+- Canonical registry hiện có **1.826 items, 1.904 binary candidates, 0 mappings**. 1.904 asset record đều NEEDS_REVIEW, Base/role UNKNOWN; binary integrity được kiểm tra riêng, không có artwork mapping nào tự gán hoặc được duyệt VERIFIED. Đây là inventory binary, chưa phải artwork catalog hoàn chỉnh.
 - Validator kiểm tra item source references trên raw table gốc; từ chối ID kế thừa từ continuation rows, source row không tồn tại, GlobalID/Name/TID/InfoTID mismatch, candidate inventory hash mismatch, cross-Base, sai role/level/form, asset chưa VERIFIED được mapping VERIFIED, alias/shared-asset thiếu duyệt.
 - CI hoàn chỉnh cho inventory + registry generation + raw-source validation + commit dữ liệu đã passed: [run 48452354447](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48452354447). Inventory/provenance test trước đó: [run 48451892776](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48451892776). Strict registry validator regression suite: [run 48452220639](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48452220639).
 
@@ -287,3 +287,18 @@ Báo cáo:
 - \`data/generated/19.32.2/3d-assets/sctx-audit-report.json\`
 
 Những bước còn lại: xuất/preview ảnh ASTC nếu cần, kiểm tra trực quan, nối đúng 138 SCTX companion với model/material/texture reference có bằng chứng, rồi thử renderer thực tế. Không gán texture theo tên gần giống.
+
+
+## 16. APK visual binary candidate inventory — cập nhật 10/12/2026
+
+Workflow [48526141775](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48526141775) thành công. Công cụ \`scripts/populate-artwork-asset-inventory.py\` đã thêm các binary visual assets vào canonical registry theo storage path và source APK path chính xác; không thay đổi item identities và không tạo mappings.
+
+Kết quả trong \`data/generated/19.32.2/artwork-registry/registry.json\`:
+- 1.826 item identities giữ nguyên.
+- **1.904 binary asset records** được thêm: 151 direct 2D/UI, 631 direct 3D và 1.122 visual attachment payloads.
+- Theo extension: 83 PNG, 945 SCTX, 342 SC, 112 SI và 422 GLB.
+- Mỗi record có source APK path, source APK SHA-256, storage path, byte length và SHA-256 của binary lưu trữ. Workflow kiểm tra file tồn tại và size/hash trước khi commit.
+- Tất cả 1.904 asset record giữ \`assetVerificationStatus=NEEDS_REVIEW\`, \`declaredBase=UNKNOWN\`, \`verifiedBase=UNKNOWN\`, \`assetRole=UNKNOWN\`. Đây là candidate records đã kiểm tra toàn vẹn bytes, chưa được review nội dung/role/Base/level; không đưa vào runtime resolver.
+- Mappings vẫn **0**; không có item nào bị gán tài nguyên theo tên hoặc phỏng đoán.
+
+Workflow chạy 6 regression tests, build inventory, chạy canonical registry validator với \`--check-files\`, kiểm số lượng namespace và upload artifact registry. Artifact: \`apk-artwork-binary-candidate-registry\`. Không có file hay asset cũ nào bị xóa.
