@@ -29,8 +29,9 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 6. [Schema ID](docs/ID-SCHEMA.md)
 7. [Kho tài nguyên và lookup](docs/ASSET-ARCHIVE.md)
 8. [Tích hợp Android/COC-LIO](docs/INTEGRATION.md)
-9. [Artwork registry schema](schemas/artwork-registry.schema.json)
-10. [Audit phạm vi và provenance của toàn bộ GlobalID](docs/GLOBAL-ID-REFERENCE-AUDIT.md)
+9. [Định dạng tài nguyên và preview 2D/3D](docs/ASSET-FORMATS.md)
+10. [Artwork registry schema](schemas/artwork-registry.schema.json)
+11. [Audit phạm vi và provenance của toàn bộ GlobalID](docs/GLOBAL-ID-REFERENCE-AUDIT.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
