@@ -19,6 +19,7 @@ on:
       - "scripts/decode-multitable-scindex.py"
       - "scripts/build-assetdata-link-map.py"
       - "scripts/build-logic-asset-links.py"
+      - "scripts/build-identifier-lookup-index.py"
       - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
 
@@ -259,6 +260,8 @@ jobs:
             python3 scripts/build-assetdata-link-map.py "$version_root"
             python3 scripts/build-logic-asset-links.py "$version_root"
           fi
+          # Generate a compact exact-value lookup index from APK-derived ID chunks.
+          python3 scripts/build-identifier-lookup-index.py "$version_root"
           python3 scripts/validate-catalog.py "$version_root" --hash
           # Rebase conflicts are common when a long APK extraction overlaps README/docs commits
           # or another data publication. Keep the build output in .work, refresh main first,
