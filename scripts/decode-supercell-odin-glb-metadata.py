@@ -894,7 +894,10 @@ def build_report(
             "totals": totals,
             "status": (
                 "DECODED_METADATA"
-                if decoded_count == len(glb_entries) and not integrity_failure_count
+                if decoded_count == len(glb_entries)
+                and not integrity_failure_count
+                and not buffer_layout_failure_count
+                and not odin_validation_failure_count
                 else "PARTIAL"
             ),
         },
