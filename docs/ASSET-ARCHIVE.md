@@ -204,3 +204,10 @@ Current fingerprint 19.32.2 result:
 - Geometry 339; Texture 336; NormalMap 310; MaterialMap 322; EmissionMap 165.
 
 The report keeps metadata-only assets separate from stored binaries and does not infer Base or approve shared Geometry paths used by multiple GlobalIDs. Use it as an exact source-link layer; it is not a runtime artwork map.
+## Exact GlobalID → visual-resource candidate index
+
+`artwork-registry/mapping-candidates.json` is a review index generated from `logic-asset-links/` and the canonical artwork registry. It keeps only direct item rows whose GlobalID, Name, table and row match the canonical item inventory. Direct paths are joined to exact `assets.scdb`/asset-map records; SC exports additionally require an exact `(SWF path, ExportName)` tuple from the decoded `assetdata.scindex/movie-clip` records.
+
+The index records the item identity, source table/row/field, original source path, any exact container/export tuple, stored asset path and SHA-256 when available. It separates direct item rows from continuation-row context candidates. A continuation candidate retains the anchor GlobalID only as context and is never promoted into a direct item identity.
+
+This is deliberately **not** `registry.json`'s canonical `mappings` array. It does not infer or approve Base, artwork role, normal/Supercharge progression, level or form. Every link remains a review candidate, even when the path/container join and binary checksum are exact. Use it to prioritize visual review and mapping work; do not render a candidate solely because it appears in this index.
