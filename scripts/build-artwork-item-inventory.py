@@ -218,12 +218,17 @@ def build_inventory(root: Path) -> dict[str, Any]:
 
     source_apk_build_version = None
     source_apk_sha256 = None
+    source_apk_name = None
+    source_apk_bytes = None
     latest_path = root.parent.parent / "latest.json"
     if latest_path.is_file():
         latest = read_json(latest_path)
-        if latest.get("game_data_version") == root.name:
-            source_apk_build_version = latest.get("apk_build_version") or latest.get("source_apk_build_version")
-            source_apk_sha256 = latest.get("apk_sha256") or latest.get("source_apk_sha256")
+        active_catalog = latest.get("active_catalog") or {}
+        if active_catalog.get("game_data_version") == root.name:
+            source_apk_build_version = active_catalog.get("source_apk_build_version")
+            source_apk_sha256 = active_catalog.get("source_apk_sha256")
+            source_apk_name = active_catalog.get("source_apk_name")
+            source_apk_bytes = active_catalog.get("source_apk_bytes")
 
     return {
         "schemaVersion": 1,
@@ -232,6 +237,8 @@ def build_inventory(root: Path) -> dict[str, Any]:
             "gameDataVersion": root.name,
             "sourceApkBuildVersion": source_apk_build_version,
             "sourceApkSha256": source_apk_sha256,
+            "sourceApkName": source_apk_name,
+            "sourceApkBytes": source_apk_bytes,
         },
         "source": {
             "manifest": "global-id-index/manifest.json",
