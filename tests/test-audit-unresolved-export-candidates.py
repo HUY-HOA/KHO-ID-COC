@@ -23,10 +23,12 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
             {"_row_index": 1, "Name": "Exact", "OverrideSWF": "sc/buildings.sc",
              "OverrideExportName": "exact_export"},
             {"_row_index": 2, "Name": "", "OverrideSWF": "",
+             "OverrideExportName": "continuation_export"},
+            {"_row_index": 3, "Name": "Unique", "OverrideSWF": "",
              "OverrideExportName": "unique_export"},
-            {"_row_index": 3, "Name": "Ambiguous", "OverrideSWF": "",
+            {"_row_index": 4, "Name": "Ambiguous", "OverrideSWF": "",
              "OverrideExportName": "ambiguous_export"},
-            {"_row_index": 4, "Name": "Missing", "OverrideSWF": "",
+            {"_row_index": 5, "Name": "Missing", "OverrideSWF": "",
              "OverrideExportName": "missing_export"},
         ]
         (logic_root / "special_abilities.json").write_text(json.dumps({
@@ -39,7 +41,7 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
              "relation": "asset_export_or_file_stem", "status": "unresolved",
              "table": "logic/special_abilities", "source_file": "logic/special_abilities.csv",
              "source_row_index": row["_row_index"], "global_id": None,
-             "entity_name": row["Name"] or ("Unique" if row["_row_index"] == 2 else None)}
+             "entity_name": row["Name"] or ("Exact" if row["_row_index"] == 2 else None)}
             for row in self.source_rows
         ]
         (asset_root / "manifest.json").write_text(json.dumps({
@@ -67,9 +69,10 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
 
         records = [
             movie("exact_export", "sc/buildings.sc", 1),
-            movie("unique_export", "sc/ui.sc", 2),
-            movie("ambiguous_export", "sc/ui.sc", 3),
-            movie("ambiguous_export", "sc/shop.sc", 4),
+            movie("continuation_export", "sc/buildings.sc", 2),
+            movie("unique_export", "sc/ui.sc", 3),
+            movie("ambiguous_export", "sc/ui.sc", 4),
+            movie("ambiguous_export", "sc/shop.sc", 5),
         ]
         (movie_root / "part-0001.json").write_text(json.dumps({
             "record_count": len(records), "records": records
@@ -96,6 +99,10 @@ class AuditUnresolvedExportCandidatesTests(unittest.TestCase):
         report = json.loads(output.read_text(encoding="utf-8"))
         by_name = {item["exportName"]: item for item in report["candidates"]}
         self.assertEqual(by_name["exact_export"]["candidateStatus"], "EXACT_SOURCE_PAIR_MATCH")
+        self.assertEqual(by_name["continuation_export"]["candidateStatus"],
+                         "EXACT_SOURCE_PAIR_MATCH")
+        self.assertEqual(by_name["continuation_export"]["sourceContainerEvidence"],
+                         "inherited_continuation_context")
         self.assertEqual(by_name["unique_export"]["candidateStatus"],
                          "UNIQUE_EXPORT_CANDIDATE_NO_SOURCE_CONTAINER")
         self.assertEqual(by_name["ambiguous_export"]["candidateStatus"],
