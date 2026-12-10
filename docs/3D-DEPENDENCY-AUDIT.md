@@ -37,9 +37,9 @@ The \`--strict\` option fails the workflow on missing files, manifest integrity 
 
 ## Interpreting the result
 
-A passing structural audit means only that the stored GLB files match the archive manifest and their GLB structures can be parsed. It does not prove that external texture files are semantically the correct textures, that every material/shader extension is supported, or that a model can render in COC-LIO.
+A passing FLA2 metadata decode means that the stored GLB matches the archive manifest and the decoded Odin/glTF metadata passes the structural buffer and reference checks. It does not prove that SCTX companions are the correct textures for each model, that material shaders are supported by the Android runtime, or that a model can render in COC-LIO.
 
-The report lists nodes, meshes, materials, textures, images, animations, skins, scenes, buffers, buffer views, accessors and declared extensions only for standard JSON glTF files. For Odin FLA2 files, it records the custom chunk inventory and SHA-256 while leaving the FlatBuffer payload untouched. External dependencies are followed only when a parsed JSON document explicitly declares a relative URI. FLA2 models therefore remain dependency-uninspected until a compatible decoder is integrated.
+The initial structural audit records the GLB v2 envelope and per-chunk hashes. A separate optional metadata workflow now decodes the Odin FLA2 FlatBuffer using a pinned transient CI checkout of Daniil-SV/gltf-Supercell-IO. The resulting report inventories meshDataInfos, vertex descriptors/attributes, primitive links, nodes, skins, Odin materials and packed animation metadata. It does not modify source GLB files or vendor the upstream GPL decoder into the repository.
 
 SCTX companions and Supercell-specific attachments require their own format/dependency decoder. Model-to-GlobalID/Base/level mappings require exact source evidence and must be added to the canonical artwork registry only after review.
 
@@ -52,3 +52,10 @@ The audit preserves this distinction:
 - Container/hash validation can pass while the model payload remains \`preserved_unparsed\`.
 - The report must not claim mesh/material/animation counts or dependency resolution for FLA2 until a compatible decoder has actually decoded those fields.
 - A public optional Blender decoder reference is [Daniil-SV/gltf-Supercell-IO](https://github.com/Daniil-SV/gltf-Supercell-IO). Its repository declares GPL-3.0 and Blender 5.2+ requirements. It is not vendored into this archive or treated as a COC-LIO runtime dependency. Any future integration needs an explicit license/architecture review.
+
+
+## Decoded Odin metadata snapshot — 10/12/2026
+
+Workflow `48509797912` passed for all 422 GLB files. The generated `odin-model-decode-report.json` records 422/422 decoded metadata, 1,129 meshes/primitives, 69,220 nodes, 115 skins, 136 meshDataInfos, 272 vertex descriptors, 789 vertex attributes, 139 Odin material records and custom animation metadata in 290 models (20,222 keyframes, 25,958 packed track nodes). All 1,129 primitive-to-meshDataInfo references are valid; there are no buffer-layout or Odin validation failures.
+
+This is metadata decoding, not an Android render test. The asset registry still has no approved model-to-GlobalID/Base/level mappings.
