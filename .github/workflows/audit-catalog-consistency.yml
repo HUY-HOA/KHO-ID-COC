@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "scripts/audit-catalog-consistency.py"
+      - "scripts/audit-unresolved-export-candidates.py"
       - "tests/test-audit-catalog-consistency.py"
+      - "tests/test-audit-unresolved-export-candidates.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -18,7 +20,9 @@ on:
   pull_request:
     paths:
       - "scripts/audit-catalog-consistency.py"
+      - "scripts/audit-unresolved-export-candidates.py"
       - "tests/test-audit-catalog-consistency.py"
+      - "tests/test-audit-unresolved-export-candidates.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -43,10 +47,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile audit utility
-        run: python3 -m py_compile scripts/audit-catalog-consistency.py
+      - name: Compile audit utilities
+        run: python3 -m py_compile scripts/audit-catalog-consistency.py scripts/audit-unresolved-export-candidates.py
       - name: Run audit regression tests
-        run: python3 tests/test-audit-catalog-consistency.py
+        run: |
+          python3 tests/test-audit-catalog-consistency.py
+          python3 tests/test-audit-unresolved-export-candidates.py
       - name: Audit active catalog manifests and canonical registry
         run: python3 scripts/audit-catalog-consistency.py --output /tmp/catalog-consistency-report.json
       - name: Resolve active catalog fingerprint
@@ -65,6 +71,11 @@ jobs:
             --version-root "data/generated/${ACTIVE_VERSION}" \
             --summary-only \
             > /tmp/unresolved-reference-report.json
+      - name: Audit unresolved export-name candidates without changing mappings
+        run: |
+          python3 scripts/audit-unresolved-export-candidates.py \
+            --version-root "data/generated/${ACTIVE_VERSION}" \
+            --output /tmp/unresolved-export-candidates.json
       - name: Upload consistency reports
         uses: actions/upload-artifact@v4
         with:
@@ -72,4 +83,5 @@ jobs:
           path: |
             /tmp/catalog-consistency-report.json
             /tmp/unresolved-reference-report.json
+            /tmp/unresolved-export-candidates.json
           if-no-files-found: error
