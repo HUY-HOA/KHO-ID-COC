@@ -173,12 +173,18 @@ Không đặt mục tiêu 100% bằng mọi giá. NOT_AVAILABLE/UNRESOLVED là k
 
 ## 14. Schema và validator đã được bổ sung
 
-Repository đã có:
-- `schemas/artwork-registry.schema.json`: JSON Schema cho item, binary asset, mapping, evidence và ngoại lệ dùng chung asset.
-- `scripts/validate-artwork-registry.py`: validator độc lập, không tự tạo mapping hoặc nâng candidate thành VERIFIED.
-- `tests/test-validate-artwork-registry.py`: regression tests cho Base, role, level/progression, trạng thái binary, hash, aliasGroup, shared asset exception và field không hợp lệ.
-- `.github/workflows/test-artwork-registry.yml`: CI kiểm tra schema JSON, compile validator và test.
+Repository hiện có:
+- `schemas/artwork-registry.schema.json`: JSON Schema cho item, binary asset, mapping, source reference, evidence và ngoại lệ dùng chung asset.
+- `scripts/build-artwork-item-inventory.py`: lấy GlobalID có nguồn trực tiếp từ CSV logic, đối chiếu raw source row và giữ TID/InfoTID.
+- `scripts/build-artwork-registry.py`: tạo canonical item identity registry từ candidate inventory; không tự thêm binary hoặc mapping.
+- `scripts/validate-artwork-registry.py`: validator độc lập, kiểm item source row, asset binary và mapping riêng biệt; không tự nâng candidate thành VERIFIED.
+- Tests: `tests/test-build-artwork-item-inventory.py`, `tests/test-build-artwork-registry.py`, `tests/test-validate-artwork-registry.py`.
+- CI: `.github/workflows/test-artwork-registry.yml` và `.github/workflows/test-artwork-item-inventory.yml`.
 
-Quy tắc validator gồm: item Base phải khớp mapping Base; asset verifiedBase phải khớp mapping Base; GLOBAL asset dùng cho HOME/BUILDER cần sharedAssetException được duyệt; LEVEL_ARTWORK bắt buộc level + NORMAL; SUPERCHARGE_ARTWORK bắt buộc level + SUPERCHARGE; ENTITY_ICON không được gắn level/form; TRANSFORMED_FORM cần form; mapping VERIFIED đòi hỏi binary VERIFIED, file lưu, SHA-256, evidence, reviewer và timestamp. Asset dùng chung nhiều cấp phải có aliasGroup và evidence; asset dùng qua nhiều item/Base phải có ngoại lệ được duyệt. Có thể chạy `--check-files` để xác minh file thật, kích thước và SHA-256.
+**Snapshot đã populate:** `data/generated/19.32.2/artwork-registry/registry.json` có **1.826 item identities** từ direct CSV GlobalID rows của 12 bảng logic. Mỗi item giữ raw source file/table/row, GlobalID, Name, TID/InfoTID. Candidate input `item-inventory.candidates.json` có SHA-256 được ghi trong `registry.sourceInventory`. Nguồn là APK build 19.32.4, fingerprint 19.32.2, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
 
-**Giới hạn hiện tại:** mới bổ sung schema/validator/CI; canonical registry theo APK fingerprint chưa được populate, chưa có item/artwork mapping nào được tự động tuyên bố VERIFIED. Không được coi việc validator test fixture đạt là artwork catalog đã hoàn thành. Khi populate, phải tạo entry cho từng item kể cả khi chưa có artwork và chỉ dùng bằng chứng APK/nguồn Supercell chính thức theo các mục trên.
+**Chưa hoàn thành:** registry hiện có 1.826 items, **0 assets, 0 mappings**. Tất cả item đang `Base=UNKNOWN`, `coverageStatus=UNKNOWN`, `reviewStatus=NOT_REVIEWED` vì chưa có đủ enum/literal evidence để xác định HOME/BUILDER/GLOBAL và chưa được review artwork. 1.826 là direct logic CSV item identities được lấy từ index, không phải toàn bộ 14.014 GlobalID trong catalog và không bao gồm các SCINDEX resource references.
+
+Quy tắc validator gồm: item Base phải khớp mapping Base; asset verifiedBase phải khớp mapping Base; GLOBAL asset dùng cho HOME/BUILDER cần sharedAssetException được duyệt; LEVEL_ARTWORK bắt buộc level + NORMAL; SUPERCHARGE_ARTWORK bắt buộc level + SUPERCHARGE; ENTITY_ICON không được gắn level/form; TRANSFORMED_FORM cần form; mapping VERIFIED đòi hỏi binary VERIFIED, file lưu, SHA-256, evidence, reviewer và timestamp. Asset dùng chung nhiều cấp phải có aliasGroup và evidence; asset dùng qua nhiều item/Base phải có ngoại lệ được duyệt. Validator kiểm tra source row GlobalID/Name/TID/InfoTID và sourceInventory hash. Có thể chạy `--check-files` để xác minh file thật, kích thước và SHA-256.
+
+CI generation + full raw-source validation + versioned registry commit đã passed: [workflow run 48452354447](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48452354447).
