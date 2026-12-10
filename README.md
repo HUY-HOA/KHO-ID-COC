@@ -29,9 +29,10 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 6. [Schema ID](docs/ID-SCHEMA.md)
 7. [Audit coverage của toàn bộ GlobalID](docs/GLOBAL-ID-REFERENCE-AUDIT.md)
 8. [Audit ứng viên export unresolved](docs/UNRESOLVED-EXPORT-CANDIDATE-AUDIT.md)
-7. [Kho tài nguyên và lookup](docs/ASSET-ARCHIVE.md)
-8. [Tích hợp Android/COC-LIO](docs/INTEGRATION.md)
-9. [Artwork registry schema](schemas/artwork-registry.schema.json)
+9. [Kết quả exact movie-clip export resolution](docs/MOVIE-CLIP-EXPORT-RESOLUTION.md)
+10. [Kho tài nguyên và lookup](docs/ASSET-ARCHIVE.md)
+11. [Tích hợp Android/COC-LIO](docs/INTEGRATION.md)
+12. [Artwork registry schema](schemas/artwork-registry.schema.json)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
