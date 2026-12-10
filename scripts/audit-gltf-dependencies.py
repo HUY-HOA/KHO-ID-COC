@@ -54,7 +54,13 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def parse_glb(data: bytes) -> tuple[dict[str, Any], int]:
+def parse_glb(data: bytes) -> tuple[dict[str, Any] | None, int, dict[str, Any]]:
+    """Parse the GLB envelope and distinguish standard JSON from Supercell Odin FLA2.
+
+    Supercell Odin models retain the GLB v2 header but put a FlatBuffer in a
+    custom FLA2 chunk instead of a glTF JSON chunk. That payload is preserved
+    and hashed here; this tool does not pretend to decode the FlatBuffer.
+    """
     if len(data) < 12:
         raise ValueError("GLB header is shorter than 12 bytes")
     magic, version, declared_length = struct.unpack_from("<4sII", data, 0)
@@ -70,19 +76,28 @@ def parse_glb(data: bytes) -> tuple[dict[str, Any], int]:
     offset = 12
     json_document: dict[str, Any] | None = None
     bin_length = 0
-    chunk_index = 0
+    chunks: list[dict[str, Any]] = []
+    first_chunk_type: bytes | None = None
+    has_fla2 = False
     while offset < len(data):
         if offset + 8 > len(data):
             raise ValueError("Truncated GLB chunk header")
-        chunk_length, chunk_type = struct.unpack_from("<II", data, offset)
-        offset += 8
-        chunk_end = offset + chunk_length
+        chunk_length = struct.unpack_from("<I", data, offset)[0]
+        chunk_type_bytes = data[offset + 4:offset + 8]
+        chunk_data_offset = offset + 8
+        chunk_end = chunk_data_offset + chunk_length
         if chunk_end > len(data):
             raise ValueError("GLB chunk exceeds declared file length")
-        chunk = data[offset:chunk_end]
-        if chunk_index == 0 and chunk_type != GLB_JSON_CHUNK:
-            raise ValueError("First GLB chunk is not JSON")
-        if chunk_type == GLB_JSON_CHUNK:
+        if chunk_length % 4:
+            raise ValueError("GLB chunk length is not aligned to a four-byte boundary")
+        chunk = data[chunk_data_offset:chunk_end]
+        if first_chunk_type is None:
+            first_chunk_type = chunk_type_bytes
+            if first_chunk_type not in {b"JSON", b"FLA2"}:
+                raise ValueError(
+                    f"Unsupported first GLB chunk type: {first_chunk_type!r}"
+                )
+        if chunk_type_bytes == b"JSON":
             if json_document is not None:
                 raise ValueError("GLB contains more than one JSON chunk")
             try:
@@ -92,19 +107,46 @@ def parse_glb(data: bytes) -> tuple[dict[str, Any], int]:
             if not isinstance(decoded, dict):
                 raise ValueError("GLB JSON root must be an object")
             json_document = decoded
-        elif chunk_type == GLB_BIN_CHUNK:
+        elif chunk_type_bytes == b"BIN\x00":
             bin_length += chunk_length
+        elif chunk_type_bytes == b"FLA2":
+            has_fla2 = True
+
+        if chunk_type_bytes == b"BIN\x00":
+            chunk_name = "BIN"
+        elif all(32 <= value < 127 for value in chunk_type_bytes):
+            chunk_name = chunk_type_bytes.decode("ascii")
+        else:
+            chunk_name = chunk_type_bytes.hex()
+        chunks.append({
+            "type": chunk_name,
+            "offset": offset,
+            "data_offset": chunk_data_offset,
+            "length": chunk_length,
+            "sha256": sha256_bytes(chunk),
+        })
         offset = chunk_end
-        chunk_index += 1
 
     if offset != len(data):
         raise ValueError("Unexpected trailing bytes after GLB chunks")
-    if json_document is None:
-        raise ValueError("GLB has no JSON chunk")
-    asset = json_document.get("asset")
-    if not isinstance(asset, dict) or str(asset.get("version", "")) != "2.0":
-        raise ValueError("GLB JSON does not declare glTF asset version 2.0")
-    return json_document, bin_length
+
+    if json_document is not None:
+        asset = json_document.get("asset")
+        if not isinstance(asset, dict) or str(asset.get("version", "")) != "2.0":
+            raise ValueError("GLB JSON does not declare glTF asset version 2.0")
+        format_kind = "supercell_odin_fla2_with_json" if has_fla2 else "standard_gltf_json"
+        container_status = "PARSED"
+    elif has_fla2 and first_chunk_type == b"FLA2":
+        format_kind = "supercell_odin_fla2"
+        container_status = "PRESERVED_UNPARSED"
+    else:
+        raise ValueError("GLB has neither a JSON chunk nor a recognized Supercell FLA2 chunk")
+
+    return json_document, bin_length, {
+        "format": format_kind,
+        "status": container_status,
+        "chunks": chunks,
+    }
 
 
 def resolve_uri(
@@ -291,47 +333,55 @@ def audit_catalog(catalog_root: Path, manifest_path: Path) -> dict[str, Any]:
             integrity_failures += 1
 
         try:
-            document, bin_length = parse_glb(binary)
-            dependencies = collect_dependencies(
-                document, bin_length, full_relative, root
-            )
-            result["parse_status"] = "PARSED"
-            result["dependencies"] = dependencies
-            result["structure"] = {
-                "nodes": count_array(document, "nodes"),
-                "meshes": count_array(document, "meshes"),
-                "materials": count_array(document, "materials"),
-                "textures": count_array(document, "textures"),
-                "images": count_array(document, "images"),
-                "animations": count_array(document, "animations"),
-                "skins": count_array(document, "skins"),
-                "scenes": count_array(document, "scenes"),
-                "buffers": count_array(document, "buffers"),
-                "buffer_views": count_array(document, "bufferViews"),
-                "accessors": count_array(document, "accessors"),
-                "extensions_used": document.get("extensionsUsed", []),
-                "extensions_required": document.get("extensionsRequired", []),
-            }
-            for dependency in dependencies:
-                if dependency["status"] == "missing_local_dependency":
-                    missing_dependencies += 1
-                elif dependency["status"] in {
-                    "non_local_uri_not_fetched",
-                    "unsafe_uri_path",
-                    "image_has_no_uri_or_buffer_view",
-                    "invalid_buffer_view_reference",
-                    "embedded_bin_chunk_too_short",
-                }:
-                    non_local_dependencies += 1
+            document, bin_length, container = parse_glb(binary)
+            result["container_format"] = container["format"]
+            result["chunks"] = container["chunks"]
+            result["parse_status"] = container["status"]
+            if document is None:
+                result["preservation_status"] = "preserved_unparsed"
+                result["dependency_inspection_status"] = "not_inspected_custom_flatbuffer"
+            else:
+                dependencies = collect_dependencies(
+                    document, bin_length, full_relative, root
+                )
+                result["dependencies"] = dependencies
+                result["dependency_inspection_status"] = "glb_json_uris_inspected"
+                result["structure"] = {
+                    "nodes": count_array(document, "nodes"),
+                    "meshes": count_array(document, "meshes"),
+                    "materials": count_array(document, "materials"),
+                    "textures": count_array(document, "textures"),
+                    "images": count_array(document, "images"),
+                    "animations": count_array(document, "animations"),
+                    "skins": count_array(document, "skins"),
+                    "scenes": count_array(document, "scenes"),
+                    "buffers": count_array(document, "buffers"),
+                    "buffer_views": count_array(document, "bufferViews"),
+                    "accessors": count_array(document, "accessors"),
+                    "extensions_used": document.get("extensionsUsed", []),
+                    "extensions_required": document.get("extensionsRequired", []),
+                }
+                for dependency in dependencies:
+                    if dependency["status"] == "missing_local_dependency":
+                        missing_dependencies += 1
+                    elif dependency["status"] in {
+                        "non_local_uri_not_fetched",
+                        "unsafe_uri_path",
+                        "image_has_no_uri_or_buffer_view",
+                        "invalid_buffer_view_reference",
+                        "embedded_bin_chunk_too_short",
+                    }:
+                        non_local_dependencies += 1
         except (ValueError, TypeError, KeyError) as error:
             result["parse_status"] = "FAILED"
             result["error"] = str(error)
             parse_failures += 1
-
         results.append(result)
 
     verified = sum(item["integrity_status"] == "VERIFIED" for item in results)
-    parsed = sum(item["parse_status"] == "PARSED" for item in results)
+    parsed = sum(item["parse_status"] in {"PARSED", "PRESERVED_UNPARSED"} for item in results)
+    standard_json = sum(item.get("container_format") == "standard_gltf_json" for item in results)
+    odin_fla2 = sum(item.get("container_format") == "supercell_odin_fla2" for item in results)
     return {
         "schemaVersion": 1,
         "catalog": {
@@ -340,15 +390,18 @@ def audit_catalog(catalog_root: Path, manifest_path: Path) -> dict[str, Any]:
             "sourceApkSha256": manifest.get("source_apk_sha256"),
         },
         "scope": (
-            "GLB container, JSON structure, manifest size/SHA-256 and exact local "
-            "URI dependency audit. This does not prove item mapping, Base, SC/SCTX "
-            "decoding, renderer compatibility or runtime renderability."
+            "GLB v2 envelope, chunk boundaries/hashes, manifest size/SHA-256 and "
+            "exact local URI dependency audit when a JSON chunk exists. Supercell "
+            "Odin FLA2 FlatBuffers are preserved_unparsed, not decoded. This does "
+            "not prove item mapping, Base, SC/SCTX decoding or runtime renderability."
         ),
         "summary": {
             "manifestGlbCount": len(model_entries),
             "integrityVerifiedCount": verified,
             "integrityFailureCount": integrity_failures,
-            "parsedCount": parsed,
+            "containerValidatedCount": parsed,
+            "standardGltfJsonParsedCount": standard_json,
+            "supercellOdinFla2PreservedCount": odin_fla2,
             "parseFailureCount": parse_failures,
             "missingLocalDependencyCount": missing_dependencies,
             "nonLocalOrInvalidDependencyCount": non_local_dependencies,
