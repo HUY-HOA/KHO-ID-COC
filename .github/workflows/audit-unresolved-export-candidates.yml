@@ -1,0 +1,68 @@
+name: Audit unresolved exact export candidates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-unresolved-export-candidates.py"
+      - "tests/test-audit-unresolved-export-candidates.py"
+      - ".github/workflows/audit-unresolved-export-candidates.yml"
+      - "data/generated/19.32.2/asset-map/**"
+      - "data/generated/19.32.2/assetdata-links/**"
+      - "data/generated/19.32.2/tables/logic/**"
+  pull_request:
+    paths:
+      - "scripts/audit-unresolved-export-candidates.py"
+      - "tests/test-audit-unresolved-export-candidates.py"
+      - ".github/workflows/audit-unresolved-export-candidates.yml"
+      - "data/generated/19.32.2/asset-map/**"
+      - "data/generated/19.32.2/assetdata-links/**"
+      - "data/generated/19.32.2/tables/logic/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-unresolved-exports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile audit tool and run regression tests
+        run: |
+          python3 -m py_compile scripts/audit-unresolved-export-candidates.py
+          python3 tests/test-audit-unresolved-export-candidates.py -v
+
+      - name: Build exact export candidate report from APK catalog
+        run: |
+          python3 scripts/audit-unresolved-export-candidates.py \
+            --version-root data/generated/19.32.2 \
+            --output data/generated/19.32.2/asset-map/unresolved-export-candidates.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path(
+              "data/generated/19.32.2/asset-map/unresolved-export-candidates.json"
+          ).read_text(encoding="utf-8"))
+          counts = report["counts"]
+          assert counts["unresolvedAssetReferencesScanned"] == 134, counts
+          assert counts["exportReferencesWithCandidateAudit"] >= 120, counts
+          assert report["policy"]["canonicalAssetMapModified"] is False
+          assert report["policy"]["uniqueExportWithoutSourceContainerAutoMatched"] is False
+          print(json.dumps(counts, ensure_ascii=False, indent=2))
+          print("Conservative exact export candidate audit passed.")
+          PY
+
+      - name: Upload unresolved export candidate report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-unresolved-export-candidates
+          path: data/generated/19.32.2/asset-map/unresolved-export-candidates.json
+          if-no-files-found: error
