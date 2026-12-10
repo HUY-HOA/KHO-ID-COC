@@ -7,15 +7,15 @@ on:
       - "scripts/build-artwork-item-inventory.py"
       - "tests/test-build-artwork-item-inventory.py"
       - ".github/workflows/test-artwork-item-inventory.yml"
-      - "data/generated/19.32.2/logic-asset-links/manifest.json"
-      - "data/generated/19.32.2/logic-asset-links/tables/**"
+      - "data/generated/19.32.2/global-id-index/**"
+      - "data/generated/19.32.2/tables/logic/**"
   pull_request:
     paths:
       - "scripts/build-artwork-item-inventory.py"
       - "tests/test-build-artwork-item-inventory.py"
       - ".github/workflows/test-artwork-item-inventory.yml"
-      - "data/generated/19.32.2/logic-asset-links/manifest.json"
-      - "data/generated/19.32.2/logic-asset-links/tables/**"
+      - "data/generated/19.32.2/global-id-index/**"
+      - "data/generated/19.32.2/tables/logic/**"
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
       - name: Run inventory builder tests
         run: python3 tests/test-build-artwork-item-inventory.py -v
 
-      - name: Build inventory from direct APK GlobalID rows
+      - name: Build inventory from direct APK CSV GlobalID rows
         run: |
           python3 scripts/build-artwork-item-inventory.py \
             --version-root data/generated/19.32.2 \
@@ -49,14 +49,16 @@ jobs:
           from pathlib import Path
           inventory = json.loads(Path("/tmp/item-inventory.candidates.json").read_text(encoding="utf-8"))
           counts = inventory["counts"]
-          assert counts["logicRowsScanned"] > 0, counts
-          assert counts["directGlobalIdRows"] >= counts["uniqueDirectGlobalIds"], counts
-          assert counts["continuationRowsExcluded"] > 0, counts
-          assert counts["uniqueDirectGlobalIds"] > 100, counts
+          assert counts["globalIdIndexIds"] == 14014, counts
+          assert counts["uniqueDirectCsvLogicGlobalIds"] == 1826, counts
+          assert counts["directCsvLogicGlobalIdReferences"] == 1826, counts
+          assert counts["scindexGlobalIdReferencesExcluded"] == 13390, counts
+          assert counts["itemsWithKnownBaseFromLiteralSourceValue"] == 0, counts
+          assert counts["itemsWithNameConflict"] == 0, counts
           assert all(item["coverageStatus"] == "UNKNOWN" for item in inventory["items"])
           assert all(item["reviewStatus"] in {"NOT_REVIEWED", "IN_REVIEW"} for item in inventory["items"])
           print(json.dumps({"counts": counts, "tableCounts": inventory["tableCounts"]}, indent=2))
-          print("Direct GlobalID artwork item candidate inventory passed.")
+          print("Direct CSV GlobalID artwork item candidate inventory passed.")
           PY
 
       - name: Upload candidate inventory report
