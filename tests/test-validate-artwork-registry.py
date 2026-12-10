@@ -19,6 +19,19 @@ class ValidateArtworkRegistryTests(unittest.TestCase):
         self.binary_path.parent.mkdir(parents=True)
         self.binary = b"test-png-binary"
         self.binary_path.write_bytes(self.binary)
+        source_table_path = self.root / "tables" / "logic" / "buildings.json"
+        source_table_path.parent.mkdir(parents=True)
+        source_table_path.write_text(json.dumps({
+            "headers": ["Name", "GlobalID", "TID", "InfoTID", "Base"],
+            "rows": [{
+                "_row_index": 3,
+                "Name": "Cannon",
+                "GlobalID": "1000001",
+                "TID": "TID_BUILDING_CANNON",
+                "InfoTID": "TID_BUILDING_CANNON_INFO",
+                "Base": "HOME",
+            }],
+        }), encoding="utf-8")
         self.registry = {
             "schemaVersion": 1,
             "catalog": {
@@ -34,6 +47,24 @@ class ValidateArtworkRegistryTests(unittest.TestCase):
                 "catalogFingerprint": "19.32.2",
                 "coverageStatus": "PARTIAL",
                 "reviewStatus": "APPROVED",
+                "sourceNames": ["Cannon"],
+                "sourceTables": ["logic/buildings"],
+                "tids": ["TID_BUILDING_CANNON"],
+                "infoTids": ["TID_BUILDING_CANNON_INFO"],
+                "sourceReferences": [{
+                    "sourceType": "csv",
+                    "sourceFile": "logic/buildings.csv",
+                    "table": "logic/buildings",
+                    "sourceRowIndex": 3,
+                    "globalIdField": "GlobalID",
+                    "globalIdValue": "1000001",
+                    "nameField": "Name",
+                    "nameValue": "Cannon",
+                    "tid": "TID_BUILDING_CANNON",
+                    "infoTid": "TID_BUILDING_CANNON_INFO",
+                    "identityStatus": "direct_source_global_id",
+                    "baseEvidence": [{"field": "Base", "sourceValue": "HOME"}],
+                }],
             }],
             "assets": [{
                 "assetId": "asset-cannon-level-1",
@@ -92,6 +123,20 @@ class ValidateArtworkRegistryTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertTrue(report["valid"], report["errors"])
         self.assertEqual(report["mappings"], 1)
+
+    def test_rejects_inherited_global_id_source_row(self):
+        self.registry["items"][0]["sourceReferences"][0]["identityStatus"] = "continuation_row_candidate"
+        self.write_registry()
+        result = self.run_cli()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("inherited/candidate rows are not direct item identities", result.stdout)
+
+    def test_rejects_source_row_mismatch(self):
+        self.registry["items"][0]["sourceReferences"][0]["sourceRowIndex"] = 999
+        self.write_registry()
+        result = self.run_cli()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("exact raw source row not found", result.stdout)
 
     def test_rejects_cross_base_mapping(self):
         self.registry["items"][0]["base"] = "BUILDER"
