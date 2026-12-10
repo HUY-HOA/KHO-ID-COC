@@ -409,3 +409,6 @@ The repository now has `scripts/build-artwork-mapping-candidates.py` and `tests/
 The generator rechecks each direct GlobalID source reference against the canonical item's table/row/GlobalID/Name evidence, then records exact direct path and SC ExportName relations with matching asset-map/storage SHA-256 when stored. Level continuation rows are included only as separate context-only candidates and do not inherit a direct item identity.
 
 The generated file is only a review index. It does not create or update canonical `registry.json` mappings, infer Base/role/level/form, or approve any candidate. `mappings` remains the sole canonical runtime mapping layer and must continue to require explicit evidence and review.
+## 29. SC v6 preview allowlist refinement — 11/12/2026
+
+The SC v6 preview builder now derives an exact allowlist from `logic-asset-links`: only direct GlobalID source rows with a matched `(SWF path, ExportName)` tuple and the same stored SC asset are rendered. Continuation-level rows stay context-only and are excluded from direct-item rendering. This prevents redundant rendering of unrelated exports and avoids visually promoting an inherited level row to its own item.
