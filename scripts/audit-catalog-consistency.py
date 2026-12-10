@@ -142,6 +142,9 @@ def audit_catalog(repo: Path, requested_version: str | None = None) -> dict:
     base_counts = Counter(str(x.get("base") or "UNKNOWN") for x in items)
     asset_states = Counter(str(x.get("assetVerificationStatus") or "MISSING_STATUS") for x in assets)
     mapping_states = Counter(str(x.get("mappingStatus") or "MISSING_STATUS") for x in mappings)
+    mapped_item_ids = {str(x.get("dataId") or "") for x in mappings if isinstance(x, dict)}
+    require(mapped_item_ids.issubset(set(ids)), "Artwork mapping references an item ID absent from the canonical registry")
+    unmapped_items = len(set(ids) - mapped_item_ids)
 
     return {"schemaVersion": 1, "gameDataVersion": version,
         "sourceApkBuildVersion": active.get("source_apk_build_version"),
@@ -151,13 +154,14 @@ def audit_catalog(repo: Path, requested_version: str | None = None) -> dict:
             "scindexSourcesFailed": failed, "scindexParsedRows": rows, "assetRecords": total,
             "storedAssetRecords": stored, "assetReferences": refs_total, "matchedAssetReferences": matched,
             "unresolvedAssetReferences": unresolved, "artworkItems": len(items), "artworkAssets": len(assets),
-            "artworkMappings": len(mappings), "artworkBaseCounts": dict(sorted(base_counts.items())),
+            "artworkMappings": len(mappings), "unmappedArtworkItems": unmapped_items,
+            "artworkBaseCounts": dict(sorted(base_counts.items())),
             "artworkAssetStatusCounts": dict(sorted(asset_states.items())),
             "artworkMappingStatusCounts": dict(sorted(mapping_states.items()))},
         "knownGaps": {"catalogCoverageStatus": coverage.get("status"),
             "unresolvedAssetReferences": unresolved, "artworkItemsWithUnknownBase": base_counts.get("UNKNOWN", 0),
             "artworkAssetsNeedingReview": asset_states.get("NEEDS_REVIEW", 0),
-            "artworkMappingsNotYetCreated": len(mappings),
+            "artworkItemsWithoutMappings": unmapped_items,
             "historicalScindexParserFailures": sci.get("parser_history", [])},
         "notes": ["PASS means manifest/index counts reconcile, not 100% game coverage.",
             "Historical SCINDEX parser failures are provenance only, not current decoder failures.",
