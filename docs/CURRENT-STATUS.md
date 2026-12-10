@@ -3,7 +3,7 @@
 **Snapshot kiểm tra:** 10/12/2026  
 **Repository:** HUY-HOA/Clash-of-Clans-ID  
 **Branch:** main  
-**HEAD đã kiểm tra:** `c3b5e2b4dc842c5ddafc86edccda88bdae8bbbc1`  
+**Nguồn catalog:** workflow build 46, commit `f7c2dd27dd476b05ca44a791cae7f50dc1e5bedf`; baseline repo được đối chiếu ở commit `c3b5e2b4dc842c5ddafc86edccda88bdae8bbbc1`.  
 **APK build:** 19.32.4  
 **Embedded game-data fingerprint:** 19.32.2  
 **APK SHA-256:** `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`  
@@ -149,6 +149,8 @@ Công cụ đã có:
 - `scripts/query-scindex-assets.py`: lookup multi-table assetdata theo table/key/path/ExportName.
 - `scripts/query-assetdata-links.py`: lookup exact assetdata crosswalk.
 - `scripts/query-logic-assets.py`: lookup logic-table asset references và continuation candidates.
+- `scripts/audit-unresolved-asset-refs.py`: đọc reference chunks, kiểm tra count với asset-map manifest, nhóm unresolved theo table/field/relation/status và xuất JSON/Markdown; không tự đoán path/container hoặc đổi status.
+- `schemas/artwork-registry.schema.json` + `scripts/validate-artwork-registry.py`: schema và validator strict cho canonical artwork registry; tách binary verification khỏi mapping verification, kiểm Base/role/level/form, aliasGroup, sharedAssetException và hash file.
 - `scripts/decode-multitable-scindex.py`: decode multi-table SCINDEX assetdata.
 
 Các lần chạy thành công đã xác minh:
@@ -187,3 +189,31 @@ Các lần chạy thành công đã xác minh:
 - Không BUILD APK nếu người dùng chưa gửi đúng lệnh `BUILD APK`.
 - Không merge PR, không deploy production/live infrastructure nếu chưa được cho phép rõ ràng.
 - Mọi lần cập nhật phải ghi rõ file thêm/sửa/xóa, commit, CI/test và phần còn thiếu.
+
+
+## 11. Đợt phát triển bổ sung ngày 10/12/2026
+
+### Unresolved reference audit
+- Added `scripts/audit-unresolved-asset-refs.py`, `tests/test-audit-unresolved-asset-refs.py` and `.github/workflows/test-unresolved-asset-reference-audit.yml`.
+- Công cụ đọc 14.170 reference rows, kiểm tra số lượng với manifest, báo 14.036 matched / 134 unresolved và nhóm unresolved theo table/field/relation/status.
+- Review buckets chỉ là nhóm điều tra. Chúng không tạo container path, không chứng minh asset vắng trong APK và không đổi mapping status.
+- CI synthetic tests + real APK catalog audit passed: [run 48449994218](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48449994218).
+
+### Canonical artwork registry contract
+- Added `schemas/artwork-registry.schema.json`.
+- Added `scripts/validate-artwork-registry.py` and `tests/test-validate-artwork-registry.py`.
+- Added `.github/workflows/test-artwork-registry.yml`.
+- Validator rejects cross-Base mappings, wrong role, missing level/form, normal/Supercharge progression mismatch, unverified binary referenced by a VERIFIED mapping, missing evidence/review fields, unapproved global/shared asset use, duplicate mapping scopes, unknown fields and file hash/size mismatch when `--check-files` is used.
+- Registry population has **not** started: no item/artwork mapping has been auto-generated or declared VERIFIED by this batch. Next step is source-backed item inventory and conservative population with an entry for each item, including missing-artwork states.
+- Initial registry CI passed: [run 48450346608](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48450346608). Updated strict validator + expanded regression suite passed: [run 48450476120](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48450476120).
+
+### Documentation reconciliation
+- Updated `docs/CURRENT-STATUS.md`, `README.md`, `PROJECT-REQUIREMENTS.md`, `docs/CHAT-CONTINUITY.md` and `docs/ARTWORK-AND-3D-SPEC.md` to make 21/21 SCINDEX the current state and mark 20/21 / ENOENT notes as historical.
+- No existing data tables, IDs, assets or binaries were removed in this batch.
+
+### Remaining work (unchanged)
+- Exact path/container resolution for 134 unresolved refs.
+- Resolve or document the 462 SWF, 8.803 movie-clip bundle, 1.739 sound and 781 texture mapping/storage gaps.
+- Populate canonical artwork items and mappings with APK/official-source evidence.
+- Build/verify 2D+3D dependencies and actual SC/SCTX/SI/GLB renderer behavior.
+- Storage/API and COC-LIO integration remain incomplete.
