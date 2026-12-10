@@ -39,13 +39,13 @@ class ExportCandidateAuditTests(unittest.TestCase):
             "chunks":[{"path":"tables/movie-clip/part-0001.json","record_count":4}]}]})
         write_json(root/"assetdata-links/tables/movie-clip/part-0001.json",{"records":[
             {"export_name":"UniqueIcon","swf_path":"sc/ui.sc","source_row_index":1,
-             "source_key_hex":"a","swf_asset":{"mapping_status":"matched_exact","asset_map":{"stored_in_repository":True,"storage_path":"attachment-assets/files/sc/ui.sc","sha256":"a"*64}}},
+             "source_key_index":11,"source_key_hex":"a","path_evidence":{"value_index_path":"sc/ui.sc","flatbuffer_swf_path":"sc/ui.sc","paths_match":True},"swf_asset":{"mapping_status":"matched_exact","asset_map":{"asset_key":"uuid:a","asset_filename":"sc/ui.sc","uuid":"a","asset_type":"SWF","stored_in_repository":True,"storage_path":"attachment-assets/files/sc/ui.sc","sha256":"a"*64}}},
             {"export_name":"SharedExport","swf_path":"sc/a.sc","source_row_index":2,
-             "source_key_hex":"b","swf_asset":{"mapping_status":"matched_exact","asset_map":{"stored_in_repository":True,"storage_path":"attachment-assets/files/sc/a.sc","sha256":"b"*64}}},
+             "source_key_index":12,"source_key_hex":"b","path_evidence":{"value_index_path":"sc/a.sc","flatbuffer_swf_path":"sc/a.sc","paths_match":True},"swf_asset":{"mapping_status":"matched_exact","asset_map":{"asset_key":"uuid:b","asset_filename":"sc/a.sc","uuid":"b","asset_type":"SWF","stored_in_repository":True,"storage_path":"attachment-assets/files/sc/a.sc","sha256":"b"*64}}},
             {"export_name":"SharedExport","swf_path":"sc/b.sc","source_row_index":3,
-             "source_key_hex":"c","swf_asset":{"mapping_status":"matched_exact","asset_map":{"stored_in_repository":False,"storage_path":None,"sha256":None}}},
+             "source_key_index":13,"source_key_hex":"c","path_evidence":{"value_index_path":"sc/b.sc","flatbuffer_swf_path":"sc/b.sc","paths_match":True},"swf_asset":{"mapping_status":"matched_exact","asset_map":{"asset_key":"uuid:c","asset_filename":"sc/b.sc","uuid":"c","asset_type":"SWF","stored_in_repository":False,"storage_path":None,"sha256":None}}},
             {"export_name":"Badge1","swf_path":"sc/ui.sc","source_row_index":4,
-             "source_key_hex":"d","swf_asset":{"mapping_status":"matched_exact","asset_map":{"stored_in_repository":True,"storage_path":"attachment-assets/files/sc/ui.sc","sha256":"d"*64}}},
+             "source_key_index":14,"source_key_hex":"d","path_evidence":{"value_index_path":"sc/ui.sc","flatbuffer_swf_path":"sc/ui.sc","paths_match":True},"swf_asset":{"mapping_status":"matched_exact","asset_map":{"asset_key":"uuid:d","asset_filename":"sc/ui.sc","uuid":"d","asset_type":"SWF","stored_in_repository":True,"storage_path":"attachment-assets/files/sc/ui.sc","sha256":"d"*64}}},
         ]})
         return root
 
@@ -54,6 +54,8 @@ class ExportCandidateAuditTests(unittest.TestCase):
         row=next(x for x in r["results"] if x["exportName"]=="UniqueIcon")
         self.assertEqual(row["candidateStatus"],"UNIQUE_CONTAINER_CANDIDATE")
         self.assertEqual(row["containerCandidates"][0]["swfPath"],"sc/ui.sc")
+        self.assertEqual(row["containerCandidates"][0]["assetKeys"],["uuid:a"])
+        self.assertTrue(row["containerCandidates"][0]["pathEvidenceVerified"])
         self.assertEqual(r["verifiedMappingsCreated"],0)
         self.assertFalse(r["mappingStatusChanged"])
 
