@@ -1,0 +1,617 @@
+#!/usr/bin/env python3
+"""Decode Supercell Odin FLA2 metadata using an externally pinned decoder checkout.
+
+The upstream decoder is loaded at runtime from a separate checkout. No upstream
+source files are copied into this repository, and the original APK binaries are
+never modified. This script produces an inventory/dependency report only; it
+does not claim that custom materials are renderable in an Android runtime.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib
+import json
+import posixpath
+import re
+import struct
+import sys
+from pathlib import Path, PurePosixPath
+from typing import Any
+from urllib.parse import unquote, urlsplit
+
+GLB_MAGIC = b"glTF"
+UPSTREAM_REPOSITORY = "https://github.com/Daniil-SV/gltf-Supercell-IO"
+UPSTREAM_COMMIT = "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4"
+UPSTREAM_LICENSE = "GPL-3.0"
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as error:
+        raise SystemExit(f"Missing JSON file: {path}") from error
+    except json.JSONDecodeError as error:
+        raise SystemExit(f"Invalid JSON in {path}: {error}") from error
+    if not isinstance(value, dict):
+        raise SystemExit(f"Expected JSON object in {path}")
+    return value
+
+
+def safe_relative_path(value: str) -> PurePosixPath:
+    path = PurePosixPath(str(value).replace("\\", "/"))
+    if not value or path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"Unsafe relative path: {value!r}")
+    return path
+
+
+def path_inside(root: Path, relative: PurePosixPath) -> Path:
+    base = root.resolve()
+    candidate = (base / Path(*relative.parts)).resolve()
+    try:
+        candidate.relative_to(base)
+    except ValueError as error:
+        raise ValueError(f"Path escapes catalog root: {relative.as_posix()}") from error
+    return candidate
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def load_upstream_decoder(decoder_root: Path):
+    """Load only the upstream flatbuffer subpackage without importing Blender."""
+    package_root = decoder_root.resolve() / "gltf_supercell_io"
+    flatbuffer_init = package_root / "com" / "flatbuffer" / "__init__.py"
+    if not flatbuffer_init.is_file():
+        raise SystemExit(
+            f"Pinned decoder checkout is missing {flatbuffer_init}; "
+            "expected Daniil-SV/gltf-Supercell-IO"
+        )
+    # The add-on's top-level package imports Blender. Provide a namespace shell
+    # so Python can load the data-only com.flatbuffer subpackage without bpy.
+    import types
+
+    root_package = types.ModuleType("gltf_supercell_io")
+    root_package.__path__ = [str(package_root)]
+    root_package.__package__ = "gltf_supercell_io"
+    sys.modules["gltf_supercell_io"] = root_package
+    module = importlib.import_module("gltf_supercell_io.com.flatbuffer")
+    decoder = getattr(module, "deserialize_glb_json", None)
+    if not callable(decoder):
+        raise SystemExit("Pinned decoder does not expose deserialize_glb_json")
+    return decoder
+
+
+def parse_glb_chunks(data: bytes) -> dict[str, bytes]:
+    if len(data) < 12:
+        raise ValueError("GLB header shorter than 12 bytes")
+    magic, version, declared_length = struct.unpack_from("<4sII", data, 0)
+    if magic != GLB_MAGIC:
+        raise ValueError("Invalid GLB magic")
+    if version != 2:
+        raise ValueError(f"Unsupported GLB version: {version}")
+    if declared_length != len(data):
+        raise ValueError(
+            f"GLB declared size {declared_length} differs from actual {len(data)}"
+        )
+
+    offset = 12
+    chunks: dict[str, bytes] = {}
+    chunk_types: list[str] = []
+    while offset < len(data):
+        if offset + 8 > len(data):
+            raise ValueError("Truncated GLB chunk header")
+        length = struct.unpack_from("<I", data, offset)[0]
+        chunk_type = data[offset + 4:offset + 8]
+        start = offset + 8
+        end = start + length
+        if end > len(data):
+            raise ValueError("GLB chunk exceeds file boundary")
+        if length % 4:
+            raise ValueError("GLB chunk length is not four-byte aligned")
+        if chunk_type == b"BIN\x00":
+            name = "BIN"
+        elif all(32 <= value < 127 for value in chunk_type):
+            name = chunk_type.decode("ascii")
+        else:
+            name = chunk_type.hex()
+        if name in chunks:
+            raise ValueError(f"Duplicate GLB chunk: {name}")
+        chunks[name] = data[start:end]
+        chunk_types.append(name)
+        offset = end
+
+    if offset != len(data):
+        raise ValueError("Trailing bytes after GLB chunks")
+    if not chunk_types or chunk_types[0] != "FLA2":
+        raise ValueError(f"Expected FLA2 as first chunk, got {chunk_types[:1]}")
+    if len(chunk_types) < 2 or chunk_types[1] != "BIN":
+        raise ValueError(f"Expected BIN as second chunk, got {chunk_types}")
+    return chunks
+
+
+def as_objects(value: Any, label: str) -> list[dict[str, Any]]:
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise ValueError(f"Decoded glTF {label} is not an array")
+    result = []
+    for index, item in enumerate(value):
+        if not isinstance(item, dict):
+            raise ValueError(f"Decoded glTF {label}[{index}] is not an object")
+        result.append(item)
+    return result
+
+
+def safe_name(item: dict[str, Any], index: int) -> str:
+    value = item.get("name")
+    return str(value) if value not in (None, "") else f"#{index}"
+
+
+def check_buffer_layout(
+    document: dict[str, Any],
+    bin_length: int,
+) -> dict[str, Any]:
+    buffers = as_objects(document.get("buffers"), "buffers")
+    views = as_objects(document.get("bufferViews"), "bufferViews")
+    errors: list[str] = []
+    external_buffers: list[dict[str, Any]] = []
+    expected_embedded_bytes = 0
+
+    for index, buffer in enumerate(buffers):
+        byte_length = int(buffer.get("byteLength", 0))
+        uri = buffer.get("uri")
+        if uri:
+            external_buffers.append({"index": index, "uri": str(uri), "byteLength": byte_length})
+        elif index == 0:
+            expected_embedded_bytes = max(expected_embedded_bytes, byte_length)
+            if byte_length > bin_length:
+                errors.append(
+                    f"buffer[{index}] declares {byte_length} bytes but BIN has {bin_length}"
+                )
+        else:
+            errors.append(f"buffer[{index}] has no URI and is not the first embedded buffer")
+
+    view_ranges: list[dict[str, Any]] = []
+    for index, view in enumerate(views):
+        buffer_index = int(view.get("buffer", 0))
+        offset = int(view.get("byteOffset", 0))
+        length = int(view.get("byteLength", 0))
+        end = offset + length
+        if buffer_index < 0 or buffer_index >= len(buffers):
+            errors.append(f"bufferView[{index}] references invalid buffer {buffer_index}")
+        elif buffer_index == 0 and not buffers[buffer_index].get("uri") and end > bin_length:
+            errors.append(
+                f"bufferView[{index}] range {offset}:{end} exceeds embedded BIN length {bin_length}"
+            )
+        view_ranges.append({
+            "index": index,
+            "buffer": buffer_index,
+            "byteOffset": offset,
+            "byteLength": length,
+            "endOffset": end,
+        })
+
+    return {
+        "bufferCount": len(buffers),
+        "bufferViewCount": len(views),
+        "binChunkBytes": bin_length,
+        "expectedEmbeddedBufferBytes": expected_embedded_bytes,
+        "externalBuffers": external_buffers,
+        "viewRanges": view_ranges,
+        "errors": errors,
+        "status": "VALID" if not errors else "INVALID",
+    }
+
+
+def resolve_exact_uri(
+    uri: str,
+    model_relative: PurePosixPath,
+    catalog_root: Path,
+) -> dict[str, Any]:
+    parsed = urlsplit(uri)
+    if parsed.scheme.lower() == "data":
+        return {"uri": uri, "status": "embedded_data_uri"}
+    if parsed.scheme or parsed.netloc:
+        return {"uri": uri, "status": "remote_uri_not_fetched"}
+    decoded = unquote(parsed.path)
+    try:
+        rel = safe_relative_path(decoded)
+    except ValueError:
+        return {"uri": uri, "status": "unsafe_uri_path"}
+    joined = PurePosixPath(posixpath.normpath((model_relative.parent / rel).as_posix()))
+    if joined.is_absolute() or ".." in joined.parts:
+        return {"uri": uri, "status": "unsafe_uri_path"}
+    try:
+        target = path_inside(catalog_root, joined)
+    except ValueError:
+        return {"uri": uri, "status": "unsafe_uri_path"}
+    if not target.is_file():
+        return {
+            "uri": uri,
+            "status": "missing_exact_local_uri",
+            "resolvedPath": joined.as_posix(),
+        }
+    binary = target.read_bytes()
+    return {
+        "uri": uri,
+        "status": "resolved_exact_local_uri",
+        "resolvedPath": joined.as_posix(),
+        "sizeBytes": len(binary),
+        "sha256": sha256_bytes(binary),
+    }
+
+
+def collect_model_metadata(
+    document: dict[str, Any],
+    bin_length: int,
+    model_relative: PurePosixPath,
+    catalog_root: Path,
+) -> dict[str, Any]:
+    asset = document.get("asset")
+    if not isinstance(asset, dict):
+        raise ValueError("Decoded FLA2 document has no asset object")
+    version = str(asset.get("version") or "")
+    if version != "2.0":
+        raise ValueError(f"Decoded glTF asset version must be 2.0, got {version!r}")
+
+    accessors = as_objects(document.get("accessors"), "accessors")
+    animations = as_objects(document.get("animations"), "animations")
+    buffers = as_objects(document.get("buffers"), "buffers")
+    buffer_views = as_objects(document.get("bufferViews"), "bufferViews")
+    cameras = as_objects(document.get("cameras"), "cameras")
+    images = as_objects(document.get("images"), "images")
+    materials = as_objects(document.get("materials"), "materials")
+    meshes = as_objects(document.get("meshes"), "meshes")
+    nodes = as_objects(document.get("nodes"), "nodes")
+    samplers = as_objects(document.get("samplers"), "samplers")
+    scenes = as_objects(document.get("scenes"), "scenes")
+    skins = as_objects(document.get("skins"), "skins")
+    textures = as_objects(document.get("textures"), "textures")
+
+    primitive_records: list[dict[str, Any]] = []
+    primitive_count = 0
+    for mesh_index, mesh in enumerate(meshes):
+        primitives = as_objects(mesh.get("primitives"), f"meshes[{mesh_index}].primitives")
+        primitive_count += len(primitives)
+        for primitive_index, primitive in enumerate(primitives):
+            attrs = primitive.get("attributes")
+            if not isinstance(attrs, dict):
+                attrs = {}
+            primitive_records.append({
+                "meshIndex": mesh_index,
+                "meshName": safe_name(mesh, mesh_index),
+                "primitiveIndex": primitive_index,
+                "materialIndex": primitive.get("material"),
+                "indexAccessor": primitive.get("indices"),
+                "mode": primitive.get("mode", 4),
+                "attributes": sorted(str(key) for key in attrs.keys()),
+                "targetsPresent": primitive.get("targets") is not None,
+            })
+
+    image_records: list[dict[str, Any]] = []
+    uri_dependencies: list[dict[str, Any]] = []
+    for index, image in enumerate(images):
+        record = {
+            "index": index,
+            "name": safe_name(image, index),
+            "mimeType": image.get("mimeType"),
+            "bufferView": image.get("bufferView"),
+            "uri": image.get("uri"),
+        }
+        if isinstance(image.get("uri"), str):
+            dependency = resolve_exact_uri(image["uri"], model_relative, catalog_root)
+            dependency["kind"] = "image"
+            dependency["index"] = index
+            uri_dependencies.append(dependency)
+        image_records.append(record)
+
+    buffer_records: list[dict[str, Any]] = []
+    for index, buffer in enumerate(buffers):
+        record = {
+            "index": index,
+            "name": safe_name(buffer, index),
+            "byteLength": buffer.get("byteLength"),
+            "uri": buffer.get("uri"),
+        }
+        if isinstance(buffer.get("uri"), str):
+            dependency = resolve_exact_uri(buffer["uri"], model_relative, catalog_root)
+            dependency["kind"] = "buffer"
+            dependency["index"] = index
+            uri_dependencies.append(dependency)
+        buffer_records.append(record)
+
+    extension_values = {
+        "extensionsUsed": document.get("extensionsUsed", []),
+        "extensionsRequired": document.get("extensionsRequired", []),
+    }
+    for key, value in extension_values.items():
+        if not isinstance(value, list):
+            raise ValueError(f"{key} must be an array")
+        extension_values[key] = [str(v) for v in value]
+
+    texture_records = [
+        {
+            "index": index,
+            "name": safe_name(texture, index),
+            "sampler": texture.get("sampler"),
+            "source": texture.get("source"),
+            "extensionKeys": sorted((texture.get("extensions") or {}).keys())
+            if isinstance(texture.get("extensions"), dict) else [],
+        }
+        for index, texture in enumerate(textures)
+    ]
+    material_records = [
+        {
+            "index": index,
+            "name": safe_name(material, index),
+            "extensionKeys": sorted((material.get("extensions") or {}).keys())
+            if isinstance(material.get("extensions"), dict) else [],
+            "extrasKeys": sorted((material.get("extras") or {}).keys())
+            if isinstance(material.get("extras"), dict) else [],
+        }
+        for index, material in enumerate(materials)
+    ]
+    node_records = [
+        {
+            "index": index,
+            "name": safe_name(node, index),
+            "mesh": node.get("mesh"),
+            "skin": node.get("skin"),
+            "camera": node.get("camera"),
+            "children": node.get("children") or [],
+        }
+        for index, node in enumerate(nodes)
+    ]
+    animation_records = [
+        {
+            "index": index,
+            "name": safe_name(animation, index),
+            "channelCount": len(as_objects(animation.get("channels"), f"animations[{index}].channels")),
+            "samplerCount": len(as_objects(animation.get("samplers"), f"animations[{index}].samplers")),
+        }
+        for index, animation in enumerate(animations)
+    ]
+    skin_records = [
+        {
+            "index": index,
+            "name": safe_name(skin, index),
+            "jointCount": len(skin.get("joints") or []),
+            "skeleton": skin.get("skeleton"),
+            "inverseBindMatrices": skin.get("inverseBindMatrices"),
+        }
+        for index, skin in enumerate(skins)
+    ]
+
+    buffer_layout = check_buffer_layout(document, bin_length)
+    return {
+        "asset": {
+            "version": version,
+            "minVersion": asset.get("minVersion"),
+            "generator": asset.get("generator"),
+            "copyright": asset.get("copyright"),
+        },
+        "scene": document.get("scene"),
+        "counts": {
+            "accessors": len(accessors),
+            "animations": len(animations),
+            "buffers": len(buffers),
+            "bufferViews": len(buffer_views),
+            "cameras": len(cameras),
+            "images": len(images),
+            "materials": len(materials),
+            "meshes": len(meshes),
+            "primitives": primitive_count,
+            "nodes": len(nodes),
+            "samplers": len(samplers),
+            "scenes": len(scenes),
+            "skins": len(skins),
+            "textures": len(textures),
+        },
+        "extensions": extension_values,
+        "bufferLayout": buffer_layout,
+        "buffers": buffer_records,
+        "images": image_records,
+        "textures": texture_records,
+        "materials": material_records,
+        "meshes": [
+            {"index": i, "name": safe_name(mesh, i),
+             "primitiveCount": len(as_objects(mesh.get("primitives"), f"meshes[{i}].primitives"))}
+            for i, mesh in enumerate(meshes)
+        ],
+        "primitives": primitive_records,
+        "nodes": node_records,
+        "animations": animation_records,
+        "skins": skin_records,
+        "uriDependencies": uri_dependencies,
+    }
+
+
+def build_report(
+    catalog_root: Path,
+    manifest_path: Path,
+    decode_fla2,
+) -> dict[str, Any]:
+    root = catalog_root.resolve()
+    manifest = read_json(manifest_path)
+    stored_directory = safe_relative_path(str(manifest.get("stored_directory") or ""))
+    stored_root_relative = stored_directory.parent
+    assets = manifest.get("assets")
+    if not isinstance(assets, list):
+        raise SystemExit("3D manifest has no assets array")
+
+    glb_entries = [
+        entry for entry in assets
+        if isinstance(entry, dict)
+        and str(entry.get("extension", "")).lower() == ".glb"
+    ]
+    models: list[dict[str, Any]] = []
+    failure_count = 0
+    integrity_failure_count = 0
+    buffer_layout_failure_count = 0
+    external_uri_count = 0
+    unresolved_uri_count = 0
+    totals: dict[str, int] = {
+        key: 0 for key in (
+            "accessors", "animations", "buffers", "bufferViews", "cameras",
+            "images", "materials", "meshes", "primitives", "nodes",
+            "samplers", "scenes", "skins", "textures"
+        )
+    }
+
+    for entry in glb_entries:
+        stored_value = str(entry.get("stored_path") or "")
+        model: dict[str, Any] = {
+            "archivePath": entry.get("archive_path"),
+            "storedPath": stored_value,
+            "manifestSizeBytes": entry.get("size_bytes"),
+            "manifestSha256": entry.get("sha256"),
+            "integrityStatus": "NOT_CHECKED",
+            "decodeStatus": "NOT_CHECKED",
+        }
+        try:
+            relative = safe_relative_path(stored_value)
+            full_relative = stored_root_relative / relative
+            file_path = path_inside(root, full_relative)
+        except ValueError as error:
+            model["integrityStatus"] = "UNSAFE_MANIFEST_PATH"
+            model["error"] = str(error)
+            failure_count += 1
+            integrity_failure_count += 1
+            models.append(model)
+            continue
+
+        if not file_path.is_file():
+            model["integrityStatus"] = "MISSING_FILE"
+            failure_count += 1
+            integrity_failure_count += 1
+            models.append(model)
+            continue
+
+        binary = file_path.read_bytes()
+        actual_hash = sha256_bytes(binary)
+        expected_size = entry.get("size_bytes")
+        expected_hash = str(entry.get("sha256") or "").lower()
+        size_ok = expected_size is None or len(binary) == int(expected_size)
+        hash_ok = not expected_hash or actual_hash == expected_hash
+        model["actualSizeBytes"] = len(binary)
+        model["actualSha256"] = actual_hash
+        if size_ok and hash_ok:
+            model["integrityStatus"] = "VERIFIED"
+        else:
+            model["integrityStatus"] = "SIZE_OR_HASH_MISMATCH"
+            model["error"] = {"sizeMatches": size_ok, "sha256Matches": hash_ok}
+            integrity_failure_count += 1
+            failure_count += 1
+            models.append(model)
+            continue
+
+        try:
+            chunks = parse_glb_chunks(binary)
+            model["chunkHashes"] = {
+                name: {"sizeBytes": len(payload), "sha256": sha256_bytes(payload)}
+                for name, payload in chunks.items()
+            }
+            document = decode_fla2(chunks["FLA2"])
+            if not isinstance(document, dict):
+                raise ValueError("FLA2 decoder did not return a JSON object")
+            metadata = collect_model_metadata(
+                document,
+                len(chunks["BIN"]),
+                full_relative,
+                root,
+            )
+            model["decodeStatus"] = "DECODED_METADATA"
+            model["metadata"] = metadata
+            if metadata["bufferLayout"]["status"] != "VALID":
+                buffer_layout_failure_count += 1
+            for key, value in metadata["counts"].items():
+                totals[key] = totals.get(key, 0) + int(value)
+            for dependency in metadata["uriDependencies"]:
+                external_uri_count += 1
+                if dependency["status"] not in {
+                    "embedded_data_uri", "resolved_exact_local_uri"
+                }:
+                    unresolved_uri_count += 1
+        except Exception as error:
+            model["decodeStatus"] = "FAILED"
+            model["error"] = f"{type(error).__name__}: {error}"
+            failure_count += 1
+        models.append(model)
+
+    decoded_count = sum(
+        model["decodeStatus"] == "DECODED_METADATA" for model in models
+    )
+    return {
+        "schemaVersion": 1,
+        "catalog": {
+            "gameDataVersion": manifest.get("game_data_version"),
+            "sourceApkBuildVersion": manifest.get("source_apk_build_version"),
+            "sourceApkSha256": manifest.get("source_apk_sha256"),
+        },
+        "decoder": {
+            "repository": UPSTREAM_REPOSITORY,
+            "commit": UPSTREAM_COMMIT,
+            "license": UPSTREAM_LICENSE,
+            "integration": "transient CI checkout; source not vendored in this repository",
+        },
+        "scope": (
+            "FLA2 FlatBuffer metadata decode and exact URI/buffer-layout audit. "
+            "Original GLB files are unchanged. This is not an Android render test "
+            "and does not establish item/Base/level artwork mappings."
+        ),
+        "summary": {
+            "manifestGlbCount": len(glb_entries),
+            "integrityVerifiedCount": sum(
+                model["integrityStatus"] == "VERIFIED" for model in models
+            ),
+            "decodedMetadataCount": decoded_count,
+            "decodeFailureCount": sum(
+                model["decodeStatus"] == "FAILED" for model in models
+            ),
+            "integrityFailureCount": integrity_failure_count,
+            "bufferLayoutFailureCount": buffer_layout_failure_count,
+            "externalUriCount": external_uri_count,
+            "unresolvedOrRemoteUriCount": unresolved_uri_count,
+            "totals": totals,
+            "status": (
+                "DECODED_METADATA"
+                if decoded_count == len(glb_entries) and not integrity_failure_count
+                else "PARTIAL"
+            ),
+        },
+        "models": models,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Decode APK-derived Supercell Odin FLA2 metadata without modifying source GLB files."
+    )
+    parser.add_argument("--catalog-root", type=Path, required=True)
+    parser.add_argument("--decoder-root", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--strict", action="store_true")
+    args = parser.parse_args()
+
+    root = args.catalog_root.resolve()
+    manifest = args.manifest or root / "3d-assets" / "manifest.json"
+    output = args.output or root / "3d-assets" / "odin-model-decode-report.json"
+    decode_fla2 = load_upstream_decoder(args.decoder_root)
+
+    report = build_report(root, manifest, decode_fla2)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
+    if args.strict and report["summary"]["status"] != "DECODED_METADATA":
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
