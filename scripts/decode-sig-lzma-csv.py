@@ -131,7 +131,12 @@ def decode_catalog_resources(
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError) as error:
         raise SystemExit(f"Invalid APK resource manifest: {error}") from error
-    latest = json.loads((root / "data" / "latest.json").read_text(encoding="utf-8"))
+    repo_root = root
+    while not (repo_root / "data" / "latest.json").is_file():
+        if repo_root.parent == repo_root:
+            raise SystemExit("Could not locate repository data/latest.json from catalog root")
+        repo_root = repo_root.parent
+    latest = json.loads((repo_root / "data" / "latest.json").read_text(encoding="utf-8"))
     active = latest.get("active_catalog") or {}
     if active.get("game_data_version") != GAME_DATA_VERSION:
         raise SystemExit("data/latest.json fingerprint mismatch")
