@@ -18,6 +18,7 @@ on:
       - "scripts/extract-apk-resource-assets.py"
       - "scripts/decode-multitable-scindex.py"
       - "scripts/build-assetdata-link-map.py"
+      - "scripts/resolve-unique-movie-clip-exports.py"
       - "scripts/build-logic-asset-links.py"
       - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
@@ -257,6 +258,7 @@ jobs:
              && [ -f "$version_root/assets-scdb/tables-manifest.json" ] \
              && [ -f "$version_root/asset-map/asset-key-index.json" ]; then
             python3 scripts/build-assetdata-link-map.py "$version_root"
+            python3 scripts/resolve-unique-movie-clip-exports.py --version-root "$version_root"
             python3 scripts/build-logic-asset-links.py "$version_root"
           fi
           python3 scripts/validate-catalog.py "$version_root" --hash
