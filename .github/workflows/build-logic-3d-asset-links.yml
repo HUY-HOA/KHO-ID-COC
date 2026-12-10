@@ -1,0 +1,92 @@
+name: Build exact APK logic to 3D asset links
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build-logic-3d-asset-links.py"
+      - "tests/test-build-logic-3d-asset-links.py"
+      - ".github/workflows/build-logic-3d-asset-links.yml"
+      - "data/generated/19.32.2/logic-asset-links/**"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+  pull_request:
+    paths:
+      - "scripts/build-logic-3d-asset-links.py"
+      - "tests/test-build-logic-3d-asset-links.py"
+      - ".github/workflows/build-logic-3d-asset-links.yml"
+      - "data/generated/19.32.2/logic-asset-links/**"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-3d-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile builder
+        run: python3 -m py_compile scripts/build-logic-3d-asset-links.py
+
+      - name: Run exact-link regression tests
+        run: python3 tests/test-build-logic-3d-asset-links.py -v
+
+      - name: Build exact APK logic to 3D link report and verify stored binaries
+        run: |
+          python3 scripts/build-logic-3d-asset-links.py \
+            --catalog-root data/generated/19.32.2
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/generated/19.32.2/3d-assets/logic-3d-asset-links.json").read_text(encoding="utf-8"))
+          summary = report["summary"]
+          assert summary["sc3dReferenceCount"] > 0, summary
+          assert summary["uniqueDirectGlobalIds"] > 0, summary
+          assert summary["rowsWithSc3dReferences"] > 0, summary
+          assert summary["binaryStatusCounts"].get("STORED_SIZE_SHA256_VERIFIED", 0) > 0, summary
+          assert all(
+              not row["storagePath"] or row["binaryStatus"] == "STORED_SIZE_SHA256_VERIFIED"
+              for row in report["references"]
+          )
+          assert all(
+              row["globalId"] is not None
+              for row in report["references"]
+              if row["identityStatus"] == "DIRECT_GLOBAL_ID"
+          )
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload exact 3D link report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-logic-to-3d-asset-links
+          path: data/generated/19.32.2/3d-assets/logic-3d-asset-links.json
+          if-no-files-found: error
+
+      - name: Commit exact 3D link report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated/19.32.2/3d-assets/logic-3d-asset-links.json
+          if git diff --cached --quiet; then
+            echo "3D asset link report is unchanged."
+          else
+            git commit -m "data: publish exact APK logic to 3D asset links"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main update; retrying ($attempt/3)."
+            done
+            exit 1
+          fi
