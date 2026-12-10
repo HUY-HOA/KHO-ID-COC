@@ -6,6 +6,12 @@
 
 ## 1. Mục đích tài liệu
 
+## Snapshot hiện hành và ưu tiên tài liệu
+
+Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.036 matched và 134 unresolved; overall coverage vẫn partial. Chi tiết và phân loại 134 unresolved nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md).
+
+**Quy tắc đọc tài liệu:** `docs/CURRENT-STATUS.md` và manifest đang hoạt động là nguồn trạng thái kỹ thuật có thẩm quyền. Những đoạn trong sổ này và trong lịch sử yêu cầu nhắc 20/21 SCINDEX, decoder assetdata failed/ENOENT, hoặc nói chưa có CLI truy vấn TID/InfoTID phải được xem là snapshot lịch sử đã superseded. Không dùng các số lịch sử đó để mô tả trạng thái hiện tại; vẫn giữ chúng để truy vết quyết định và quá trình sửa lỗi.
+
 Tài liệu này gom những yêu cầu có thể khôi phục từ các trao đổi liên quan, các đặc tả đã lưu trong Library và trạng thái thực tế của repository. Dùng làm điểm bắt đầu cho mọi chat mới để không lặp lại câu hỏi hoặc làm sai scope.
 
 Nguồn hội thoại chia sẻ do chủ dự án gửi:  
