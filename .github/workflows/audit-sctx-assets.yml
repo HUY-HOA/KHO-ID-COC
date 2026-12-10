@@ -8,6 +8,8 @@ on:
       - "tests/test-audit-sctx-assets.py"
       - ".github/workflows/audit-sctx-assets.yml"
       - "data/generated/19.32.2/attachment-assets/manifest.json"
+      - "data/generated/19.32.2/2d-assets/manifest.json"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
   pull_request:
     paths:
       - "scripts/audit-sctx-assets.py"
@@ -39,17 +41,38 @@ jobs:
           python3 -m py_compile scripts/audit-sctx-assets.py
           python3 tests/test-audit-sctx-assets.py -v
 
-      - name: Audit all APK-derived SCTX files and verify payload lengths
+      - name: Audit APK visual attachment SCTX files
         run: |
           python3 scripts/audit-sctx-assets.py \
             --catalog-root data/generated/19.32.2 \
             --strict
 
-      - name: Upload SCTX metadata audit
+      - name: Audit direct 2D and UI SCTX files
+        run: |
+          python3 scripts/audit-sctx-assets.py \
+            --catalog-root data/generated/19.32.2 \
+            --manifest data/generated/19.32.2/2d-assets/manifest.json \
+            --storage-root data/generated/19.32.2/2d-assets \
+            --output data/generated/19.32.2/2d-assets/sctx-audit-report.json \
+            --strict
+
+      - name: Audit direct 3D companion SCTX files
+        run: |
+          python3 scripts/audit-sctx-assets.py \
+            --catalog-root data/generated/19.32.2 \
+            --manifest data/generated/19.32.2/3d-assets/manifest.json \
+            --storage-root data/generated/19.32.2/3d-assets \
+            --output data/generated/19.32.2/3d-assets/sctx-audit-report.json \
+            --strict
+
+      - name: Upload SCTX metadata audit reports
         uses: actions/upload-artifact@v4
         with:
-          name: apk-derived-sctx-metadata-audit
-          path: data/generated/19.32.2/attachment-assets/sctx-audit-report.json
+          name: apk-derived-sctx-metadata-audits
+          path: |
+            data/generated/19.32.2/attachment-assets/sctx-audit-report.json
+            data/generated/19.32.2/2d-assets/sctx-audit-report.json
+            data/generated/19.32.2/3d-assets/sctx-audit-report.json
           if-no-files-found: error
 
       - name: Commit SCTX audit report
@@ -57,6 +80,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/generated/19.32.2/attachment-assets/sctx-audit-report.json
+          git add data/generated/19.32.2/2d-assets/sctx-audit-report.json
+          git add data/generated/19.32.2/3d-assets/sctx-audit-report.json
           if git diff --cached --quiet; then
             echo "SCTX audit report is unchanged."
           else
