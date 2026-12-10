@@ -248,3 +248,23 @@ Báo cáo tại data/generated/19.32.2/artwork-registry/base-evidence-review.jso
 - 0 item được tự gán literal Base trong inventory hiện tại.
 
 Báo cáo không thay đổi canonical registry. Toàn bộ 1.826 item vẫn giữ Base=UNKNOWN cho tới khi có enum/schema APK chính xác và được review. Xem docs/ARTWORK-BASE-EVIDENCE-REVIEW.md.
+
+## 14. Giải mã metadata model Odin FLA2 — cập nhật 10/12/2026
+
+Workflow 48509797912 thành công. Công cụ scripts/decode-supercell-odin-glb-metadata.py dùng decoder tùy chọn ghim commit b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4 trong checkout tạm của CI; mã nguồn GPL không được copy vào repository và không được đưa vào APK/runtime.
+
+Báo cáo data/generated/19.32.2/3d-assets/odin-model-decode-report.json xác nhận:
+- 422/422 GLB đúng size/SHA-256 và decode được FLA2 metadata; 0 decode failure, 0 buffer layout failure, 0 Odin validation failure.
+- 1.129 mesh/primitive, 69.220 node, 115 skin.
+- 136 meshDataInfo, 272 vertex descriptors, 789 vertex attributes; cả 1.129 primitive đều trỏ tới meshDataInfo hợp lệ.
+- 139 Odin material records; shader: character 136, uber 3.
+- 290 model có metadata animation riêng; 20.222 keyframe và 25.958 packed track-node.
+- 0 external URI trong glTF JSON; geometry dùng bufferView/BIN và custom Odin descriptors.
+
+Đây là giải mã metadata/cấu trúc, không phải renderer test. Registry vẫn có 0 asset mapping; chưa nối model/texture companion vào đúng GlobalID/Base/level. Không kết luận 422 model đều xem được trong COC-LIO.
+
+## 15. Kiểm toán SCTX payload — attachment namespace
+
+Workflow 48509926522 thành công. Report data/generated/19.32.2/attachment-assets/sctx-audit-report.json xác minh 781/781 tệp SCTX về file size, SHA-256, header/section structure và payload length/hash sau giải nén. Có 596 ZSTD, 185 RAW_OR_UNKNOWN; pixel format gồm ASTC_RGBA8_6x6 768, ASTC_RGBA8_4x4 12 và ASTC_RGBA8_8x8 1; 677 kích thước khác nhau. Không có lỗi parse, integrity hoặc payload size mismatch.
+
+Kiểm tra này không xuất PNG và không xác minh hình ảnh trực quan hoặc mapping item. Audit bổ sung các manifest direct 2D/3D đang được chạy riêng; cập nhật kết quả sau khi workflow hoàn thành.
