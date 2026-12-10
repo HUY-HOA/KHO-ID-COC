@@ -1,0 +1,89 @@
+name: Decode APK Sig-prefixed LZMA CSV resources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/decode-sig-lzma-csv.py"
+      - "tests/test-decode-sig-lzma-csv.py"
+      - ".github/workflows/decode-sig-lzma-csv.yml"
+      - "data/latest.json"
+      - "data/generated/19.32.2/apk-resource-assets/manifest.json"
+      - "data/generated/19.32.2/apk-resource-assets/files/csv/client_globals.csv"
+      - "data/generated/19.32.2/apk-resource-assets/files/logic/globals.csv"
+      - "data/generated/19.32.2/apk-resource-assets/files/logic/village_backgrounds.csv"
+  pull_request:
+    paths:
+      - "scripts/decode-sig-lzma-csv.py"
+      - "tests/test-decode-sig-lzma-csv.py"
+      - ".github/workflows/decode-sig-lzma-csv.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode-apk-sig-csv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile decoder
+        run: python3 -m py_compile scripts/decode-sig-lzma-csv.py
+
+      - name: Run Sig/LZMA decoder regression tests
+        run: python3 tests/test-decode-sig-lzma-csv.py -v
+
+      - name: Decode APK resources using their exact source manifest paths
+        run: |
+          python3 scripts/decode-sig-lzma-csv.py \
+            --catalog-root data/generated/19.32.2
+          python3 - <<'PY'
+          import csv, json
+          from pathlib import Path
+          root = Path("data/generated/19.32.2/sig-csv-decoded")
+          report = json.loads((root / "report.json").read_text(encoding="utf-8"))
+          assert report["summary"]["resourceCount"] == 3, report["summary"]
+          assert report["summary"]["decodedResourceCount"] == 3, report["summary"]
+          for item in report["resources"]:
+              path = root / item["decodedOutputPath"]
+              assert path.is_file() and path.stat().st_size == item["decodedSizeBytes"]
+              with path.open(encoding="utf-8-sig", newline="") as stream:
+                  header = next(csv.reader(stream))
+              assert header == item["header"], (path, header, item["header"])
+              print(f"{path}: {item['columnCount']} columns, {item['dataRowCount']} data rows")
+          print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload decoded APK CSV resources
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-sig-lzma-decoded-csv
+          path: data/generated/19.32.2/sig-csv-decoded/
+          if-no-files-found: error
+
+      - name: Commit decoded APK-derived CSV and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add data/generated/19.32.2/sig-csv-decoded/
+          if git diff --cached --quiet; then
+            echo "Decoded Sig CSV resources are unchanged."
+          else
+            git commit -m "data: publish decoded APK Sig CSV resources"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main update; retrying ($attempt/3)."
+            done
+            exit 1
+          fi
