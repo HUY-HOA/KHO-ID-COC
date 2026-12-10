@@ -105,7 +105,8 @@
         "category",
         "catalogFingerprint",
         "coverageStatus",
-        "reviewStatus"
+        "reviewStatus",
+        "sourceReferences"
       ],
       "properties": {
         "dataId": {
@@ -149,6 +150,47 @@
         },
         "reviewNotes": {
           "type": "string"
+        },
+        "sourceNames": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sourceTables": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^logic/"
+          }
+        },
+        "tids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "infoTids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sourceReferences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
         }
       }
     },
@@ -595,6 +637,91 @@
           }
         }
       ]
+    },
+    "baseEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "sourceValue"
+      ],
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceValue": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceType",
+        "sourceFile",
+        "table",
+        "sourceRowIndex",
+        "globalIdField",
+        "globalIdValue",
+        "nameField",
+        "nameValue",
+        "identityStatus"
+      ],
+      "properties": {
+        "sourceType": {
+          "const": "csv"
+        },
+        "sourceFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "table": {
+          "type": "string",
+          "pattern": "^logic/"
+        },
+        "sourceRowIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "globalIdField": {
+          "const": "GlobalID"
+        },
+        "globalIdValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nameField": {
+          "const": "Name"
+        },
+        "nameValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "infoTid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identityStatus": {
+          "const": "direct_source_global_id"
+        },
+        "baseEvidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/baseEvidence"
+          }
+        }
+      }
     }
   }
 }
