@@ -10,7 +10,8 @@
     "catalog",
     "items",
     "assets",
-    "mappings"
+    "mappings",
+    "sourceInventory"
   ],
   "properties": {
     "schemaVersion": {
@@ -35,6 +36,23 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/mapping"
+      }
+    },
+    "sourceInventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
       }
     }
   },
