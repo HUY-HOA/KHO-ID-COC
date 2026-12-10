@@ -219,3 +219,19 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 - Phân loại Base cho 1.826 direct CSV logic IDs từ enum/schema evidence; populate artwork assets/mappings bằng APK/official-source evidence.
 - Build/verify 2D+3D dependencies và actual SC/SCTX/SI/GLB renderer behavior.
 - Storage/API and COC-LIO integration remain incomplete.
+
+
+## 12. Kiểm tra cấu trúc 3D GLB — cập nhật 10/12/2026
+
+Đã bổ sung công cụ scripts/audit-gltf-dependencies.py, bộ kiểm thử và workflow .github/workflows/audit-gltf-dependencies.yml. GitHub Actions run 48505350538 đã chạy thành công; 8/8 kiểm thử hồi quy đạt.
+
+Báo cáo được lưu tại data/generated/19.32.2/3d-assets/gltf-dependency-audit.json:
+- 422/422 GLB có file thực, đúng kích thước và SHA-256 so với manifest.
+- 422/422 container có header GLB v2 và ranh giới chunk hợp lệ.
+- Cả 422 file đều dùng chunk đầu FLA2 và chunk nhị phân BIN; không có JSON glTF chuẩn.
+- Cả 422 được phân loại PRESERVED_UNPARSED. Đây là container được kiểm chứng nhưng payload Odin FlatBuffer chưa giải mã; không được hiểu là model đã render được.
+- Không có lỗi integrity hoặc lỗi cấu trúc container. Dependency bên trong FLA2 chưa thể kiểm kê bằng parser JSON.
+
+Công cụ giữ nguyên binary gốc, ghi offset, độ dài và SHA-256 của từng chunk. Xem docs/3D-DEPENDENCY-AUDIT.md.
+
+Ảnh hưởng tới coverage: không nâng coverage tổng thể lên complete. 134 asset references vẫn unresolved; canonical artwork registry vẫn có 0 assets và 0 mappings; Base chưa được xác minh đầy đủ; SC/SCTX và renderer 3D vẫn còn việc cần làm.
