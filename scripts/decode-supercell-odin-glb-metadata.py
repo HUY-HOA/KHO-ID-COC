@@ -375,6 +375,20 @@ def collect_model_metadata(
             odin_validation_errors.append(
                 f"root Odin bufferView index {root_buffer_view_index!r} is out of range"
             )
+        else:
+            root_view_for_validation = buffer_views[root_buffer_view_index]
+            view_buffer_index = int(root_view_for_validation.get("buffer", 0) or 0)
+            view_offset = int(root_view_for_validation.get("byteOffset", 0) or 0)
+            view_length = int(root_view_for_validation.get("byteLength", 0) or 0)
+            if view_buffer_index < 0 or view_buffer_index >= len(buffers):
+                odin_validation_errors.append(
+                    f"root Odin bufferView references invalid buffer {view_buffer_index}"
+                )
+            elif view_buffer_index == 0 and not buffers[view_buffer_index].get("uri"):
+                if view_offset < 0 or view_length < 0 or view_offset + view_length > bin_length:
+                    odin_validation_errors.append(
+                        f"root Odin bufferView range {view_offset}:{view_offset + view_length} exceeds BIN chunk length {bin_length}"
+                    )
     elif mesh_data_infos:
         odin_validation_errors.append("meshDataInfos exists but root Odin bufferView is missing")
 
