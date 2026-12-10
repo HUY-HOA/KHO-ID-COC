@@ -166,7 +166,8 @@ def load_chunk_records(root: Path, asset_root: Path, specs: list[dict[str, Any]]
 def update_nested_views(chunks: list[tuple[Path, dict[str, Any]]], *,
                         list_key: str, resolutions: dict[tuple, dict],
                         expected_keys: set[tuple], label: str,
-                        global_only: set[tuple] | None = None) -> tuple[int, list[Path]]:
+                        global_only: set[tuple] | None = None,
+                        write: bool = True) -> tuple[int, list[Path]]:
     found: dict[tuple, int] = {}
     changed_paths: list[Path] = []
     updated = 0
@@ -190,7 +191,7 @@ def update_nested_views(chunks: list[tuple[Path, dict[str, Any]]], *,
                         require(ref.get("match_method") == "exact_unique_export_name_from_assetdata_scindex"
                                 and ref.get("resolution_evidence") == resolutions[key]["resolution_evidence"],
                                 f"{label} already contains a conflicting mapping for {key}")
-        if dirty:
+        if dirty and write:
             write_json(path, payload)
             changed_paths.append(path)
     expected = expected_keys if global_only is None else (expected_keys & global_only)
@@ -259,11 +260,11 @@ def apply_resolutions(version_root: Path, *, write: bool = True) -> dict[str, An
     gid_chunks = load_chunk_records(root, asset_root, gid_specs, "items")
     game_updated, game_paths = update_nested_views(
         game_chunks, list_key="entities", resolutions=resolutions,
-        expected_keys=expected_keys, label="game-entities")
+        expected_keys=expected_keys, label="game-entities", write=write)
     expected_global_keys = {key for key, ref in current_refs.items() if ref.get("global_id") not in (None, "")}
     gid_updated, gid_paths = update_nested_views(
         gid_chunks, list_key="items", resolutions=resolutions,
-        expected_keys=expected_global_keys, label="by-global-id", global_only=expected_global_keys)
+        expected_keys=expected_global_keys, label="by-global-id", global_only=expected_global_keys, write=write)
 
     # Make sure mirror update counts are exact. A non-GlobalID entity must not be
     # forced into by-global-id; the game-entities view must contain every resolved ref.
