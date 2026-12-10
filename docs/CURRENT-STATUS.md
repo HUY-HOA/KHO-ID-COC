@@ -491,3 +491,35 @@ The active catalog remains **partial**, not 100% complete:
 - Supplied APK inventory gaps remain: 462 SWF binaries, 8,803 movie-clip bundles and 1,739 sound references without stored asset binaries/mappings, plus 781 SWF-texture references without exact mapping.
 - The Android deliverable is a copy-in Kotlin client source, not a compiled APK. Production Android rendering for SC/SCTX/SI/GLB remains outside this build.
 - Cloudflare R2 is disabled; GitHub remains the canonical public data store and Workers provide the API/frontend delivery layer.
+
+
+## 30. App-ready API and Android integration — 2026-12-11
+
+PR [#5](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/5) is merged to `main` at commit `c3530f20a30a1c9a44a5746477add4aa18910261`. The archive now has a preferred app-facing contract; new mobile clients do not need to load and scan the raw index/chunk structure.
+
+### App-facing API
+
+The existing API Worker `coc-id-lio-api` was updated through the Cloudflare account API. Deployment succeeded with deployment ID `7afb6cb57e8f4341a80553a37119930d`, worker tag `25b2edb503a8409aa788017a3b5d68a0`. The existing KV and D1 bindings, worker.dev service and read-only mode were retained. Observability logs and traces are enabled with 10% sampling and query-string redaction.
+
+New endpoints:
+- `GET /v1/search/global-ids?q=...`: exact GlobalID first, then source name, TID, table and source file; result limit 1–80.
+- `GET /v1/lookup/global-id?value=...`: one-call GlobalID source record, exact asset-map references, unresolved references, asset metadata and counts.
+- Stored binary download remains `GET /data/generated/<version>/<storage_path>`; app must verify SHA-256 and only offer records with `stored_in_repository=true`.
+
+Search/lookup responses are cached in KV under the active game-data version. GitHub `main` remains canonical and D1 retains version history. The API remains GET/HEAD/OPTIONS only; no write endpoints or client secrets were added.
+
+### App integration deliverables
+
+- `integrations/android/ClashArchiveClient.kt`: copy-in Kotlin client now exposes `searchGlobalIds()`, `lookupGlobalId()`, version-pinned `downloadAsset()`, SHA-256 validation, catalog refresh and optional Executor callback wrappers.
+- `integrations/android/README.md`: quick-start with INTERNET permission, client initialization, search/detail/download examples and app flow.
+- `integrations/openapi.yaml`: OpenAPI 3.1 contract for the public endpoints.
+- `cloudflare/workers/coc-id-lio-api/src/index.js` and `wrangler.toml`: reproducible Worker source/config; deployment instructions are in that directory's README.
+- `docs/community/app.js`: community browser uses the same API instead of loading all index and asset-map chunks on startup.
+- Integration tests check Worker/API contracts, JavaScript syntax, PWA shell, and Android SDK integration.
+
+Validation:
+- PR integration run [48630023340](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48630023340): success; Worker JS syntax, browser JS syntax, service worker syntax and Python contract tests all passed.
+- PR merged; main-branch validation runs [48630229178](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48630229178) and [48630228985](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48630228985) were still in progress at the time this status note was written.
+- Cloudflare API confirmed the Worker upload succeeded and retained its KV/D1 binding definitions. Direct external HTTP smoke requests to the workers.dev URLs were not accessible from this execution environment, so endpoint behaviour is not claimed as independently verified through a real public HTTP client in this session.
+
+The Android client remains an SDK source file, not a full application or compiled APK. The host app project and package/application architecture are not present here; this repo can prepare the backend, API contract and copy-in client, but cannot merge the SDK into an app repository it does not contain. Production renderers for SC/SCTX/SI/GLB remain application-specific. Current catalog coverage remains `partial`; 3 asset references remain unresolved and artwork mappings are not automatically approved.
