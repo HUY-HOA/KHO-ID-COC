@@ -1,4 +1,4 @@
-name: Test APK artwork item candidate inventory
+name: Test APK artwork item inventory and GlobalID provenance
 
 on:
   push:
@@ -11,6 +11,8 @@ on:
       - "schemas/artwork-registry.schema.json"
       - "scripts/validate-artwork-registry.py"
       - "tests/test-validate-artwork-registry.py"
+      - "scripts/build-global-id-provenance-report.py"
+      - "tests/test-build-global-id-provenance-report.py"
       - ".github/workflows/test-artwork-item-inventory.yml"
       - "data/generated/19.32.2/global-id-index/**"
       - "data/generated/19.32.2/tables/logic/**"
@@ -25,6 +27,8 @@ on:
       - "schemas/artwork-registry.schema.json"
       - "scripts/validate-artwork-registry.py"
       - "tests/test-validate-artwork-registry.py"
+      - "scripts/build-global-id-provenance-report.py"
+      - "tests/test-build-global-id-provenance-report.py"
       - ".github/workflows/test-artwork-item-inventory.yml"
       - "data/generated/19.32.2/global-id-index/**"
       - "data/generated/19.32.2/tables/logic/**"
@@ -51,12 +55,14 @@ jobs:
           python3 -m py_compile scripts/build-artwork-item-inventory.py
           python3 -m py_compile scripts/build-artwork-registry.py
           python3 -m py_compile scripts/validate-artwork-registry.py
+          python3 -m py_compile scripts/build-global-id-provenance-report.py
 
-      - name: Run inventory and registry builder tests
+      - name: Run inventory, registry and provenance tests
         run: |
           python3 tests/test-build-artwork-item-inventory.py -v
           python3 tests/test-build-artwork-registry.py -v
           python3 tests/test-validate-artwork-registry.py -v
+          python3 tests/test-build-global-id-provenance-report.py -v
 
       - name: Build inventory from direct APK CSV GlobalID rows
         run: |
@@ -83,6 +89,34 @@ jobs:
           print("Direct CSV GlobalID artwork item candidate inventory passed.")
           PY
 
+      - name: Build complete GlobalID source provenance report
+        run: |
+          python3 scripts/build-global-id-provenance-report.py \
+            --version-root data/generated/19.32.2 \
+            --output data/generated/19.32.2/global-id-provenance-report.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/generated/19.32.2/global-id-provenance-report.json").read_text(encoding="utf-8"))
+          summary = report["summary"]
+          expected = {
+              "uniqueGlobalIds": 14014,
+              "sourceReferences": 17080,
+          }
+          for key, value in expected.items():
+              assert summary[key] == value, (key, summary[key], value)
+          categories = summary["referenceCountsByCategory"]
+          assert categories["direct_logic_csv"] == 1826, categories
+          assert categories["non_logic_csv"] == 1864, categories
+          assert categories["scindex"] == 13390, categories
+          assert categories["other"] == 0, categories
+          unique = summary["uniqueGlobalIdsByCategory"]
+          assert unique["scindex"] == 13390, unique
+          assert len(report["ids"]) == 14014, len(report["ids"])
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          print("Complete GlobalID source provenance report passed.")
+          PY
+
       - name: Seed and validate canonical artwork registry
         run: |
           python3 scripts/build-artwork-registry.py \
@@ -107,23 +141,27 @@ jobs:
           print("Canonical registry passed: 1826 item identities, 104 APK-enum Base classifications, 1904 preserved binary candidates, zero mappings.")
           PY
 
-      - name: Upload item inventory and canonical registry
+      - name: Upload item inventory, canonical registry and provenance report
         uses: actions/upload-artifact@v4
         with:
-          name: apk-artwork-item-inventory-and-registry
+          name: apk-artwork-inventory-and-global-id-provenance
           path: |
             data/generated/19.32.2/artwork-registry/item-inventory.candidates.json
             data/generated/19.32.2/artwork-registry/registry.json
+            data/generated/19.32.2/global-id-provenance-report.json
           if-no-files-found: error
 
-      - name: Commit versioned candidate inventory
+      - name: Commit versioned inventory and provenance report
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/generated/19.32.2/artwork-registry/item-inventory.candidates.json data/generated/19.32.2/artwork-registry/registry.json
+          git add data/generated/19.32.2/artwork-registry/item-inventory.candidates.json
+          git add data/generated/19.32.2/artwork-registry/registry.json
+          git add data/generated/19.32.2/global-id-provenance-report.json
           if git diff --cached --quiet; then
-            echo "Candidate inventory is unchanged."
+            echo "GlobalID provenance and artwork inventory are unchanged."
           else
-            git commit -m "data: refresh APK artwork item candidate inventory"
-            git push
+            git commit -m "data: publish GlobalID provenance and artwork inventory"
+            git push origin HEAD:main
           fi
