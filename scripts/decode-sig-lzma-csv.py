@@ -23,11 +23,11 @@ SOURCE_APK_BUILD = "19.32.4"
 SOURCE_APK_SHA256 = "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"
 TRIM_MARKER = b"]\x00\x00\x04\x00"
 MAX_DECODED_BYTES = 16 * 1024 * 1024
-INPUTS = (
-    "apk-resource-assets/files/csv/client_globals.csv",
-    "apk-resource-assets/files/logic/globals.csv",
-    "apk-resource-assets/files/logic/village_backgrounds.csv",
-)
+LEGACY_OUTPUT_NAMES = {
+    "apk-resource-assets/files/csv/client_globals.csv": "client_globals.csv",
+    "apk-resource-assets/files/logic/globals.csv": "globals.csv",
+    "apk-resource-assets/files/logic/village_backgrounds.csv": "village_backgrounds.csv",
+}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -57,11 +57,14 @@ def decode_sig_lzma(
     *,
     max_output_bytes: int = MAX_DECODED_BYTES,
 ) -> tuple[bytes, int]:
-    if not raw.startswith(b"Sig:"):
-        raise ValueError("resource does not start with the APK Sig: prefix")
     marker_offset = raw.find(TRIM_MARKER)
     if marker_offset < 0:
         raise ValueError("APK Sig/LZMA trim marker was not found")
+    has_sig_prefix = raw.startswith(b"Sig:")
+    if not has_sig_prefix and marker_offset != 0:
+        raise ValueError(
+            "resource is neither Sig-prefixed nor a raw LZMA stream beginning at offset 0"
+        )
     compressed_input = raw[marker_offset:]
     if len(compressed_input) < 16:
         raise ValueError("trimmed LZMA resource is too short")
@@ -145,36 +148,76 @@ def decode_catalog_resources(
     if active.get("source_apk_sha256") != SOURCE_APK_SHA256:
         raise SystemExit("data/latest.json source APK hash mismatch")
 
-    listed = {str(item.get("stored_path")): item for item in manifest.get("files", [])}
+    entries = manifest.get("files", [])
+    if not isinstance(entries, list):
+        raise SystemExit("APK resource manifest files member is not an array")
     reports: list[dict[str, Any]] = []
     outputs: dict[str, bytes] = {}
+    candidate_count = 0
+    skipped_plain_csv_count = 0
+    failed_candidates: list[dict[str, str]] = []
+    csv_entry_count = 0
 
-    for relative_text in INPUTS:
-        relative = safe_relative(relative_text, "Sig CSV input")
-        entry = listed.get(relative.as_posix())
+    for entry in entries:
         if not isinstance(entry, dict):
-            raise SystemExit(f"APK resource manifest does not list {relative_text}")
-        raw_path = resolve_under(root, relative, relative_text)
+            raise SystemExit("APK resource manifest contains a non-object file entry")
+        archive_path = str(entry.get("archive_path") or "")
+        stored_path = str(entry.get("stored_path") or "")
+        if not (archive_path.lower().endswith(".csv") or stored_path.lower().endswith(".csv")):
+            continue
+        csv_entry_count += 1
+        relative = safe_relative(stored_path, "APK CSV stored_path")
+        raw_path = resolve_under(root, relative, stored_path)
         if not raw_path.is_file():
-            raise SystemExit(f"APK raw resource is missing: {relative_text}")
+            raise SystemExit(f"APK raw CSV resource is missing: {stored_path}")
         raw = raw_path.read_bytes()
         expected_size = entry.get("size_bytes")
         expected_hash = str(entry.get("sha256") or "").lower()
         actual_hash = sha256_bytes(raw)
         if expected_size != len(raw) or expected_hash != actual_hash:
             raise SystemExit(
-                f"APK raw resource integrity mismatch before decoding: {relative_text}"
+                f"APK raw resource integrity mismatch before signature scan: {stored_path}"
             )
 
-        decoded, marker_offset = decode_sig_lzma(raw)
-        csv_info = inspect_csv(decoded, relative_text)
-        output_name = PurePosixPath(relative.name).with_suffix(".csv").as_posix()
+        is_sig_candidate = raw.startswith(b"Sig:") and TRIM_MARKER in raw
+        is_raw_lzma_candidate = raw.startswith(TRIM_MARKER)
+        if not is_sig_candidate and not is_raw_lzma_candidate:
+            skipped_plain_csv_count += 1
+            continue
+
+        candidate_count += 1
+        try:
+            decoded, marker_offset = decode_sig_lzma(raw)
+            csv_info = inspect_csv(decoded, stored_path)
+        except ValueError as error:
+            failed_candidates.append({
+                "sourceApkPath": archive_path,
+                "sourceStoragePath": relative.as_posix(),
+                "reason": str(error),
+            })
+            continue
+
+        # Preserve the original APK folder hierarchy for additional files;
+        # retain the original flat names for the three resources already published.
+        output_name = LEGACY_OUTPUT_NAMES.get(relative.as_posix())
+        if output_name is None:
+            prefix = PurePosixPath("apk-resource-assets/files")
+            try:
+                output_relative = relative.relative_to(prefix)
+            except ValueError as error:
+                raise SystemExit(
+                    f"CSV storage path is outside apk-resource-assets/files: {stored_path}"
+                ) from error
+            output_name = output_relative.as_posix()
+        if output_name in outputs:
+            raise SystemExit(f"Duplicate decoded CSV output path: {output_name}")
         outputs[output_name] = decoded
         reports.append({
-            "sourceApkPath": str(entry.get("archive_path") or ""),
+            "sourceApkPath": archive_path,
             "sourceStoragePath": relative.as_posix(),
             "sourceSizeBytes": len(raw),
             "sourceSha256": actual_hash,
+            "sourceEncoding": "SIG_LZMA" if is_sig_candidate else "RAW_LZMA",
             "trimMarker": TRIM_MARKER.hex(),
             "trimMarkerOffset": marker_offset,
             "decodedOutputPath": output_name,
@@ -183,6 +226,22 @@ def decode_catalog_resources(
             "format": "UTF8_CSV",
             **csv_info,
         })
+
+    status = (
+        "DECODED"
+        if candidate_count > 0 and not failed_candidates
+        else "PARTIAL"
+    )
+    summary = {
+        "csvManifestEntryCount": csv_entry_count,
+        "compressedCandidateCount": candidate_count,
+        "skippedPlainCsvCount": skipped_plain_csv_count,
+        "decodedResourceCount": len(reports),
+        "failedCandidateCount": len(failed_candidates),
+        "totalDecodedBytes": sum(int(x["decodedSizeBytes"]) for x in reports),
+        "totalDataRows": sum(int(x["dataRowCount"]) for x in reports),
+        "status": status,
+    }
 
     return {
         "schemaVersion": 1,
@@ -198,14 +257,10 @@ def decode_catalog_resources(
             "maxDecodedBytes": MAX_DECODED_BYTES,
             "sourceFilesRemainUnmodified": True,
             "sourceOfAlgorithm": "Reimplemented from published Supercell resource decoder behavior; input/output bytes remain APK-derived.",
+            "scannedAllCsvEntriesInApkResourceManifest": True,
         },
-        "summary": {
-            "resourceCount": len(reports),
-            "decodedResourceCount": sum(x["format"] == "UTF8_CSV" for x in reports),
-            "totalDecodedBytes": sum(int(x["decodedSizeBytes"]) for x in reports),
-            "totalDataRows": sum(int(x["dataRowCount"]) for x in reports),
-            "status": "DECODED" if reports and all(x["format"] == "UTF8_CSV" for x in reports) else "PARTIAL",
-        },
+        "summary": summary,
+        "failedCandidates": failed_candidates,
         "resources": reports,
     }, outputs
 
