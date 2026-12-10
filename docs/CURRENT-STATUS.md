@@ -166,7 +166,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 2. Điều tra 462 SWF binaries không có trong APK snapshot và 8.803 movie-clip rows có bundle binary chưa stored.
 3. Tìm exact source relation cho 1.739 sound paths chưa vào asset map và 781 opaque SWF-texture keys.
 4. Canonical registry có 1.826 item identities và 1.904 binary visual candidates đã đối chiếu size/SHA-256; cả 1.904 vẫn NEEDS_REVIEW, Base/role UNKNOWN và chưa có mapping. Còn thiếu phân loại Base/role/level/form và review trực quan.
-5. Tạo 2D/3D dependency graph: GLB/glTF ↔ SCTX/PNG texture ↔ material/rig/animation/scene/effect.
+5. Báo cáo exact 3D logic links đã nối 1.472 tham chiếu sc3d từ 339 GlobalID trong logic/skins; còn phải mở rộng dependency graph model/material/animation và kiểm tra các nguồn asset còn thiếu.
 6. Xác minh decoder/renderers cho SC/SCTX/SI và mô hình 3D trên Android thật; chưa có bằng chứng test render thực tế.
 7. Hoàn thiện storage/delivery dung lượng lớn. Cloudflare R2/Worker và REST API chưa được deploy.
 8. Tích hợp catalog vào COC-LIO chưa hoàn tất; chưa xây APK ứng dụng.
@@ -174,7 +174,7 @@ Các run trên xác minh công cụ và parser ở các mốc trước. Đợt p
 ## 9. Thứ tự công việc tiếp theo
 
 1. Tiếp tục audit 134 unresolved bằng exact source path, container và ExportName.
-2. Xây công cụ/báo cáo dependency và trạng thái binary cho SC/SCTX/SI/GLB, không thay đổi nguồn gốc dữ liệu.
+2. Mở rộng exact 3D links từ logic/skins sang các bảng/nhóm còn lại nếu có; điều tra 1.257 3D refs chỉ có metadata, đồng thời giữ nguyên trạng thái unresolved/metadata-only.
 3. Mở rộng canonical registry: xác minh Base enum, phân role/level/form, review 1.904 binary candidates và chỉ tạo exact mappings có provenance. Hiện đã có asset inventory; chưa có mapping.
 4. Kiểm tra đầy đủ model dependencies và renderer.
 5. Hoàn thiện CLI/API contract, chunk loading, cache và storage.
@@ -302,3 +302,20 @@ Kết quả trong \`data/generated/19.32.2/artwork-registry/registry.json\`:
 - Mappings vẫn **0**; không có item nào bị gán tài nguyên theo tên hoặc phỏng đoán.
 
 Workflow chạy 6 regression tests, build inventory, chạy canonical registry validator với \`--check-files\`, kiểm số lượng namespace và upload artifact registry. Artifact: \`apk-artwork-binary-candidate-registry\`. Không có file hay asset cũ nào bị xóa.
+
+
+## 17. Exact logic row → 3D model/texture links — cập nhật 10/12/2026
+
+Workflow [48526887849](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48526887849) đã chạy thành công. Công cụ \`scripts/build-logic-3d-asset-links.py\` quét các bảng logic có asset references, giữ source row và chỉ nối bằng source value/path exact tới \`assets.scdb\` + \`asset-map\`. File report: \`data/generated/19.32.2/3d-assets/logic-3d-asset-links.json\`.
+
+Kết quả:
+- 5.284 hàng logic có asset references được quét.
+- **1.472 tham chiếu sc3d** thuộc \`logic/skins\`, từ **339 GlobalID trực tiếp**; mỗi hàng giữ GlobalID/Name/TID/source row.
+- 1.415 đường dẫn nguồn duy nhất; 162 binary path duy nhất đã lưu.
+- 1.472/1.472 tham chiếu nối chính xác tới metadata trong asset registry; không dùng fuzzy/substring.
+- **215 tham chiếu** trỏ tới file thật đã lưu và được xác minh size/SHA-256; **1.257** có metadata exact nhưng binary không có trong APK snapshot.
+- Theo field: Geometry 339; Texture 336; NormalMap 310; MaterialMap 322; EmissionMap 165.
+- Geometry: 339 refs từ 339 GlobalID; 49 có GLB thật đã lưu/hash verified, 290 chỉ có metadata exact.
+- Có đường dẫn Geometry dùng chung giữa nhiều GlobalID; ví dụ các path được chia sẻ bởi 2–4 ID. Vì vậy không tự tạo mapping VERIFIED/shared-asset exception.
+
+Report là liên kết nguồn logic → model/texture, không phải mapping artwork đã được review. Base vẫn UNKNOWN; các texture/model chưa được kiểm tra trực quan hoặc render trên Android. Mappings trong canonical artwork registry vẫn 0.
