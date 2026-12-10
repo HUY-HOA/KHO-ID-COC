@@ -80,12 +80,12 @@ def source_row(
     return row
 
 
-def effective_source_containers(
+def effective_source_container_fields(
     root: Path,
     table: str,
     row_index: int,
-    cache: dict[str, dict[int, set[str]]],
-) -> set[str]:
+    cache: dict[str, dict[int, dict[str, str]]],
+) -> dict[str, str]:
     """Mirror build-asset-map container inheritance for continuation rows."""
     if table not in cache:
         payload = read_json(safe_path(root, f"tables/{table}.json"))
@@ -93,7 +93,7 @@ def effective_source_containers(
         if not isinstance(rows, list):
             raise SystemExit(f"Source table {table} has no rows array")
         current: dict[str, str] = {}
-        by_row: dict[int, set[str]] = {}
+        by_row: dict[int, dict[str, str]] = {}
         for row in rows:
             if not isinstance(row, dict) or not isinstance(row.get("_row_index"), int):
                 raise SystemExit(f"Invalid source row in {table}")
@@ -106,9 +106,10 @@ def effective_source_containers(
                     raw = str(value or "").strip()
                     if raw:
                         current[str(field)] = raw
-            by_row[row["_row_index"]] = set(current.values())
+            by_row[row["_row_index"]] = dict(current)
         cache[table] = by_row
-    return cache[table].get(row_index, set())
+    return cache[table].get(row_index, {})
+
 
 
 def validate_source_reference(
@@ -224,17 +225,21 @@ def resolve_candidate(
     reference: dict[str, Any],
     movie_index: dict[str, list[dict[str, Any]]],
     row_cache: dict[str, dict[int, dict[str, Any]]],
-    container_cache: dict[str, dict[int, set[str]]],
+    container_cache: dict[str, dict[int, dict[str, str]]],
 ) -> tuple[dict[str, Any] | None, str]:
     field = str(reference.get("field") or "")
     value = str(reference.get("value") or "").strip()
     if not (EXPORT_FIELD_RE.search(field) or field == "BannerSWF"):
         return None, "not_an_export_reference"
     validate_source_reference(root, reference, row_cache)
-    source_containers = effective_source_containers(
+    source_container_fields = effective_source_container_fields(
         root, str(reference.get("table") or ""), int(reference["source_row_index"]),
         container_cache,
     )
+    source_containers = {
+        path for source_field, path in source_container_fields.items()
+        if source_field != field and source_field.casefold() != "bannerswf"
+    }
 
     candidates = distinct_asset_candidates(movie_index.get(value, []))
     paths = {str(item.get("swf_path") or "") for item in candidates}
@@ -414,7 +419,7 @@ def resolve_catalog(root: Path) -> dict[str, Any]:
         raise SystemExit("Missing assetdata-links/manifest.json")
     movie_index, movie_clip_count = build_movie_clip_index(root)
     row_cache: dict[str, dict[int, dict[str, Any]]] = {}
-    container_cache: dict[str, dict[int, set[str]]] = {}
+    container_cache: dict[str, dict[int, dict[str, str]]] = {}
     reference_chunks = load_chunk_records(
         root, asset_map_root, manifest.get("chunks", {}).get("references", []), "references"
     )
