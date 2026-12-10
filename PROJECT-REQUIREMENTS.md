@@ -112,7 +112,7 @@ Không tuyên bố “đủ 100% toàn bộ game” khi còn index chưa giải 
 - Identifier-like entries: **365.422**; GlobalID duy nhất hợp nhất CSV + SCINDEX: **14.014**; GlobalID source references: **17.080**.
 - SCINDEX: **21/21** source indexes prepared và decoded; **0 failed** ở catalog hiện tại; **45.069 parsed rows** tổng hợp. Trong đó multi-table `data/assetdata.scindex` có **31.679 rows** thuộc `swf-texture` (781), `swf` (803), `movie-clip` (26.675), `sound` (3.420). Binary gốc được giữ nguyên và lịch sử lỗi decoder cũ được lưu trong manifest.
 - assets.scdb: **6.515** metadata rows; **357 ShortID** duy nhất; **6.515 UUID** duy nhất.
-- Asset map: **10.295** records; **4.992** records có file thật lưu trong repository; **14.170** asset references, **14.036 matched**, **134 unresolved**.
+- Asset map: **10.295** records; **4.992** records có file thật lưu trong repository; **14.170** asset references, hiện **14.167 matched**, **3 unresolved** sau exact unique export-name crosswalk.
 - File trực tiếp: **317** file 2D/UI; **631** file 3D (422 GLB, 138 SCTX, 71 PNG companions).
 - Visual attachments: **1.122** payload (341 SC, 781 SCTX); cần phân tích dependency/format, không mặc định tất cả là ảnh 2D.
 - Validator snapshot của catalog build đã xác minh **4.999/4.999 payload files** về size/SHA-256. Đây là số payload files được kiểm tra, không phải số asset records có binary.
@@ -126,7 +126,7 @@ Không tuyên bố “đủ 100% toàn bộ game” khi còn index chưa giải 
 Ưu tiên theo thứ tự, không nhảy sang build APK ứng dụng khi kho chưa đạt yêu cầu:
 
 1. Đọc tài liệu chuẩn và kiểm tra HEAD, `data/latest.json`, manifest, coverage và Actions mới nhất trước mỗi đợt thay đổi.
-2. Dùng `scripts/audit-unresolved-asset-refs.py` để theo dõi 134 unresolved; xử lý từng nhóm bằng exact APK-derived path/container/ExportName evidence, không fuzzy và không gắn `not_in_apk` khi chưa chứng minh.
+2. Dùng `scripts/audit-unresolved-asset-refs.py`, `scripts/audit-unresolved-export-candidates.py` và `scripts/apply-unique-export-name-resolutions.py` để theo dõi các unresolved còn lại; chỉ áp dụng khi export-name, container, SCINDEX path evidence và stored binary đều exact/unique.
 3. Inventory direct GlobalID từ CSV logic đã được seed: 1.826 ID duy nhất thuộc 12 bảng; mỗi ID đã đối chiếu với source row GlobalID/Name/TID/InfoTID. Đây chỉ là item-identity subset, không phải toàn bộ 14.014 GlobalID trong index. Tiếp tục audit 1.864 CSV references ngoài logic và phân loại các SCINDEX IDs theo namespace trước khi đưa vào các loại registry phù hợp.
 4. Canonical artwork registry có 1.826 item identities kèm source provenance và 1.904 binary visual candidates có source path, storage path, size và SHA-256 đã được kiểm tra. Cả 1.904 vẫn `NEEDS_REVIEW`, Base/role `UNKNOWN` và hiện có 0 mappings. Bước tiếp theo là giải mã enum/Base bằng nguồn APK chính xác, review binary, xác định role/level/form rồi mới tạo exact mappings theo `schemas/artwork-registry.schema.json`; chạy `scripts/validate-artwork-registry.py --check-files`. Không tạo mapping VERIFIED nếu thiếu bằng chứng item/Base/role/level và review. Giữ HOME/BUILDER/GLOBAL, role, level, progression và form tách biệt.
 5. Xử lý các gap assetdata: 462 SWF binary không có trong APK snapshot, 8.803 movie-clip bundle chưa stored, 1.739 sound paths chưa có asset-map record, 781 swf-texture keys opaque. Ưu tiên tìm dữ liệu APK-derived hoặc nguồn Supercell chính thức có thể truy xuất; nếu không có thì giữ trạng thái rõ ràng.
