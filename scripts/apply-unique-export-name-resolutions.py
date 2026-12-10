@@ -222,6 +222,30 @@ def apply_resolutions(version_root: Path, *, write: bool = True) -> dict[str, An
         resolutions[key] = make_resolution(item)
     expected_keys = set(resolutions)
 
+    # A repeat run after all unique candidates have been applied must not rewrite
+    # manifests or append a misleading "0 resolved" history note.
+    if not expected_keys:
+        return {
+            "schemaVersion": 1,
+            "catalogFingerprint": root.name,
+            "resolvedCount": 0,
+            "ambiguousRemaining": candidate_report["counts"]["candidateStatusCounts"].get("AMBIGUOUS_CONTAINER_CANDIDATE", 0),
+            "noExactMatchRemaining": candidate_report["counts"]["candidateStatusCounts"].get("NO_EXACT_MOVIE_CLIP_EXPORT", 0),
+            "matchedReferencesAfter": int(manifest.get("game_asset_reference_matched_count", 0)),
+            "unresolvedReferencesAfter": int(manifest.get("game_asset_reference_unresolved_count", 0)),
+            "topLevelReferencesUpdated": 0,
+            "gameEntityReferencesUpdated": 0,
+            "globalIdReferencesUpdated": 0,
+            "globalIdReferencesExpected": 0,
+            "writeApplied": False,
+            "noOp": True,
+            "changedFilePaths": [],
+            "unresolvedAmbiguousKeys": [
+                candidate_key(x) for x in candidate_report["results"]
+                if x.get("candidateStatus") == "AMBIGUOUS_CONTAINER_CANDIDATE"
+            ],
+        }
+
     ref_chunks = load_chunk_records(root, asset_root,
         (manifest.get("chunks") or {}).get("references", []), "references")
     current_refs: dict[tuple, dict[str, Any]] = {}
