@@ -87,6 +87,30 @@ class AuditSctxAssetsTests(unittest.TestCase):
         self.assertEqual(MODULE.expected_texture_size(298, 4, 4), 64)
         self.assertIsNone(MODULE.expected_texture_size(9999, 4, 4))
 
+    def test_storage_root_handles_direct_asset_manifests(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            storage = root / "3d-assets"
+            target = storage / "sc3d" / "model.sctx"
+            target.parent.mkdir(parents=True)
+            binary = make_sctx(b"G" * 64)
+            target.write_bytes(binary)
+            manifest = root / "3d-assets" / "manifest.json"
+            manifest.write_text(json.dumps({
+                "game_data_version": "19.32.2",
+                "assets": [{
+                    "stored_path": "sc3d/model.sctx",
+                    "archive_path": "assets/sc3d/model.sctx",
+                    "extension": ".sctx",
+                    "size_bytes": len(binary),
+                    "sha256": hashlib.sha256(binary).hexdigest(),
+                }],
+            }), encoding="utf-8")
+            report = MODULE.build_report(root, manifest, storage_root=storage)
+            self.assertEqual(report["storageRoot"], "3d-assets")
+            self.assertEqual(report["summary"]["integrityVerifiedCount"], 1)
+            self.assertEqual(report["summary"]["payloadLengthAndHashVerifiedCount"], 1)
+
     def test_manifest_report_verifies_stored_file(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
