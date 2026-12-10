@@ -177,3 +177,17 @@ The audited SCTX inventory covers all current manifests: 781 visual attachment S
 The parser reads SCTX FlatBuffers using vtable field offsets, mipmap descriptors and FNV-1a 64-bit mipmap hashes. All 945 files passed file size/SHA-256, container structure and payload length/hash checks, with no parse, integrity or payload size failures.
 
 This is source-data integrity validation only. No PNG previews or visual approvals are implied. Exact model/material/texture-to-item/Base/level associations and renderer behavior still require separate verification.
+
+
+## Exact 3D references from source logic rows
+
+The versioned report \`data/generated/19.32.2/3d-assets/logic-3d-asset-links.json\` records all exact logic source-field references beginning with \`sc3d/\`. The builder reads source table/row identity, exact field value, assets.scdb UUID and asset-map storage record; stored files are rechecked against the 3D manifest size/SHA-256.
+
+Current fingerprint 19.32.2 result:
+- 5,284 logic rows with asset references scanned.
+- 1,472 sc3d references across 339 direct GlobalIDs, all in \`logic/skins\`.
+- 1,415 unique source paths; 162 unique stored binary paths.
+- 215 references point to a stored binary with verified size/SHA-256; 1,257 exact metadata links have no binary in this APK snapshot.
+- Geometry 339; Texture 336; NormalMap 310; MaterialMap 322; EmissionMap 165.
+
+The report keeps metadata-only assets separate from stored binaries and does not infer Base or approve shared Geometry paths used by multiple GlobalIDs. Use it as an exact source-link layer; it is not a runtime artwork map.
