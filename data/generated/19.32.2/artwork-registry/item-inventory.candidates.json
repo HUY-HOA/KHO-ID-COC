@@ -12,7 +12,33 @@
     "manifest": "global-id-index/manifest.json",
     "manifestSha256": "283ff8341afee47224d345fb4c0cdef0633a6b9b4d801a8804f3d30266167c9e",
     "selectionRule": "Only GlobalID references with source_type=csv and table under logic/ are included. Every candidate is verified against the exact source row's raw GlobalID and Name. SCINDEX references are not treated as entity/item rows.",
-    "baseRule": "Only literal HOME/BUILDER/GLOBAL source values are interpreted. Numeric VillageType codes and blank values remain UNKNOWN."
+    "baseRule": "Literal HOME/BUILDER/GLOBAL values are interpreted directly. Numeric VillageType 0/1 are interpreted only when sig-csv-decoded/csv/deeplinks.csv contains matching int village descriptions in both OpenShop and OpenLayoutEditor (0=HOME, 1=BUILDER). Other numeric values and missing enum evidence remain UNKNOWN.",
+    "villageTypeEnumEvidence": {
+      "values": {
+        "0": "HOME",
+        "1": "BUILDER"
+      },
+      "sourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+      "sourceApkPath": "assets/csv/deeplinks.csv",
+      "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+      "decodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+      "sourceActions": [
+        {
+          "action": "OpenShop",
+          "parameterType": "int",
+          "parameterName": "village",
+          "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+          "sourceLine": 3
+        },
+        {
+          "action": "OpenLayoutEditor",
+          "parameterType": "int",
+          "parameterName": "village",
+          "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+          "sourceLine": 29
+        }
+      ]
+    }
   },
   "counts": {
     "globalIdIndexIds": 14014,
@@ -21,7 +47,9 @@
     "scindexGlobalIdReferencesExcluded": 13390,
     "uniqueDirectCsvLogicGlobalIds": 1826,
     "itemsWithKnownBaseFromLiteralSourceValue": 0,
-    "itemsWithUnknownBase": 1826,
+    "itemsWithKnownBaseFromExactVillageTypeEnum": 104,
+    "itemsWithKnownBaseFromExactSourceEvidence": 104,
+    "itemsWithUnknownBase": 1722,
     "itemsWithNameConflict": 0,
     "itemsWithBaseConflict": 0,
     "sourceTablesWithDirectGlobalIds": 12
@@ -1268,7 +1296,7 @@
       "sourceNames": [
         "BB Wall"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1295,7 +1323,34 @@
           "tid": "TID_BUILDING_WALL",
           "infoTid": "TID_WALL_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1305,7 +1360,7 @@
       "sourceNames": [
         "BB Builder Hall"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1332,7 +1387,34 @@
           "tid": "TID_BUILDING_TOWN_HALL2",
           "infoTid": "TID_TOWN_HALL2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1342,7 +1424,7 @@
       "sourceNames": [
         "BB Elixir Collector"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1369,7 +1451,34 @@
           "tid": "TID_BUILDING_ELIXIR_PUMP",
           "infoTid": "TID_ELIXIR_PUMP_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1379,7 +1488,7 @@
       "sourceNames": [
         "BB Elixir Storage"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1406,7 +1515,34 @@
           "tid": "TID_BUILDING_ELIXIR_STORAGE",
           "infoTid": "TID_ELIXIR_STORAGE_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1416,7 +1552,7 @@
       "sourceNames": [
         "BB Gold Mine"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1443,7 +1579,34 @@
           "tid": "TID_BUILDING_GOLD_MINE",
           "infoTid": "TID_GOLD_MINE_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1453,7 +1616,7 @@
       "sourceNames": [
         "BB Gold Storage"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1480,7 +1643,34 @@
           "tid": "TID_BUILDING_GOLD_STORAGE",
           "infoTid": "TID_GOLD_STORAGE_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1490,7 +1680,7 @@
       "sourceNames": [
         "BB Clock Tower"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1517,7 +1707,34 @@
           "tid": "TID_BUILDING_CLOCK_TOWER",
           "infoTid": "TID_CLOCK_TOWER_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1527,7 +1744,7 @@
       "sourceNames": [
         "BB Barracks"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1554,7 +1771,34 @@
           "tid": "TID_BUILDING_BARRACK2",
           "infoTid": "TID_BARRACK2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1564,7 +1808,7 @@
       "sourceNames": [
         "BB Double Cannon"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1591,7 +1835,34 @@
           "tid": "TID_BUILDING_DOUBLE_CANNON",
           "infoTid": "TID_DOUBLE_CANNON_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1601,7 +1872,7 @@
       "sourceNames": [
         "BB Army Camp"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1628,7 +1899,34 @@
           "tid": "TID_BUILDING_HOUSING",
           "infoTid": "TID_HOUSING2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1638,7 +1936,7 @@
       "sourceNames": [
         "BB Hidden Tesla"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1665,7 +1963,34 @@
           "tid": "TID_BUILDING_TESLA_TOWER2",
           "infoTid": "TID_TESLA_TOWER2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1675,7 +2000,7 @@
       "sourceNames": [
         "BB Cannon"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1702,7 +2027,34 @@
           "tid": "TID_BUILDING_CANNON2",
           "infoTid": "TID_CANNON2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1712,7 +2064,7 @@
       "sourceNames": [
         "BB Multi Mortar"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1739,7 +2091,34 @@
           "tid": "TID_BUILDING_MULTI_MORTAR",
           "infoTid": "TID_MULTI_MORTAR_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1749,7 +2128,7 @@
       "sourceNames": [
         "BB Star Laboratory"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1776,7 +2155,34 @@
           "tid": "TID_BUILDING_TELESCOPE",
           "infoTid": "TID_TELESCOPE_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1786,7 +2192,7 @@
       "sourceNames": [
         "BB Builders Hut"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1813,7 +2219,34 @@
           "tid": "TID_WORKER2_BUILDING",
           "infoTid": "TID_WORKER2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1823,7 +2256,7 @@
       "sourceNames": [
         "BB Archer Tower"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1850,7 +2283,34 @@
           "tid": "TID_BUILDING_ARCHER_TOWER2",
           "infoTid": "TID_ARCHER_TOWER2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1860,7 +2320,7 @@
       "sourceNames": [
         "BB Reinforcement Camp"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1887,7 +2347,34 @@
           "tid": "TID_BUILDING_REINFORCEMENT_CAMP",
           "infoTid": "TID_REINFORCEMENT_CAMP_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1897,7 +2384,7 @@
       "sourceNames": [
         "BB Firecrackers"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1924,7 +2411,34 @@
           "tid": "TID_BUILDING_AIR_DEFENSE_SMALL",
           "infoTid": "TID_AIR_DEFENSE_SMALL_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1934,7 +2448,7 @@
       "sourceNames": [
         "BB Guard Post"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1961,7 +2475,34 @@
           "tid": "TID_BUILDING_GUARD_POST",
           "infoTid": "TID_GUARD_POST_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1971,7 +2512,7 @@
       "sourceNames": [
         "BB Mega Tesla"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -1998,7 +2539,34 @@
           "tid": "TID_BUILDING_MEGA_TESLA",
           "infoTid": "TID_MEGA_TESLA_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2008,7 +2576,7 @@
       "sourceNames": [
         "BB Battle Machine Altar"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2035,7 +2603,34 @@
           "tid": "TID_WARMACHINE",
           "infoTid": "TID_WARMACHINE_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2045,7 +2640,7 @@
       "sourceNames": [
         "BB Air Bombs"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2072,7 +2667,34 @@
           "tid": "TID_BUILDING_AIR_DEFENSE2",
           "infoTid": "TID_AIR_DEFENSE2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2082,7 +2704,7 @@
       "sourceNames": [
         "BB Crusher"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2109,7 +2731,34 @@
           "tid": "TID_BUILDING_CRUSHER",
           "infoTid": "TID_BUILDING_CRUSHER_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2119,7 +2768,7 @@
       "sourceNames": [
         "BB Roaster"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2146,7 +2795,34 @@
           "tid": "TID_BUILDING_FLAMER",
           "infoTid": "TID_FLAMER_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2156,7 +2832,7 @@
       "sourceNames": [
         "BB Giant Cannon"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2183,7 +2859,34 @@
           "tid": "TID_BUILDING_GIANT_CANNON",
           "infoTid": "TID_GIANT_CANNON_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2193,7 +2896,7 @@
       "sourceNames": [
         "BB Gem Mine"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2220,7 +2923,34 @@
           "tid": "TID_BUILDING_GEM_MINE",
           "infoTid": "TID_GEM_MINE_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2378,7 +3108,7 @@
       "sourceNames": [
         "BB Lava Launcher"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2405,7 +3135,34 @@
           "tid": "TID_BUILDING_LAVA_LAUNCHER",
           "infoTid": "TID_LAVA_LAUNCHER_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2452,7 +3209,7 @@
       "sourceNames": [
         "BB BOB Control"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2479,7 +3236,34 @@
           "tid": "TID_BOB_UNLOCK_BUILDING",
           "infoTid": "TID_BOB_UNLOCK_BUILDING_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2933,7 +3717,7 @@
       "sourceNames": [
         "BB OTTOs Outpost"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -2960,7 +3744,34 @@
           "tid": "TID_BUILDING_OTTOS_OUTPOST",
           "infoTid": "TID_BUILDING_OTTOS_OUTPOST_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3007,7 +3818,7 @@
       "sourceNames": [
         "BB Battle Copter Altar"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -3034,7 +3845,34 @@
           "tid": "TID_HERO_BATTLE_COPTER",
           "infoTid": "TID_HERO_INFO_BATTLE_COPTER",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3044,7 +3882,7 @@
       "sourceNames": [
         "BB X-Bow"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -3071,7 +3909,34 @@
           "tid": "TID_BUILDING_XBOW2",
           "infoTid": "TID_BUILDING_XBOW2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3081,7 +3946,7 @@
       "sourceNames": [
         "BB Healing Hut"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "buildings",
       "sourceTables": [
         "logic/buildings"
@@ -3108,7 +3973,34 @@
           "tid": "TID_RECOVERY_BUILDING",
           "infoTid": "TID_RECOVERY_BUILDING_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5227,7 +6119,7 @@
       "sourceNames": [
         "BB Raged Barbarian"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5254,7 +6146,34 @@
           "tid": "TID_RAGED_BARBARIAN",
           "infoTid": "TID_CHARACTER_INFO_RAGED_BARBARIAN",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5264,7 +6183,7 @@
       "sourceNames": [
         "BB Sneaky Archer"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5291,7 +6210,34 @@
           "tid": "TID_SNEAKY_ARCHER",
           "infoTid": "TID_CHARACTER_INFO_SNEAKY_ARCHER",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5301,7 +6247,7 @@
       "sourceNames": [
         "BB Beta Minion"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5328,7 +6274,34 @@
           "tid": "TID_TOXIC_MINION",
           "infoTid": "TID_CHARACTER_INFO_TOXIC_MINION",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5338,7 +6311,7 @@
       "sourceNames": [
         "BB Boxer Giant"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5365,7 +6338,34 @@
           "tid": "TID_IRONFIST_GIANT",
           "infoTid": "TID_CHARACTER_INFO_IRONFIST_GIANT",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5375,7 +6375,7 @@
       "sourceNames": [
         "BB Bomber"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5402,7 +6402,34 @@
           "tid": "TID_BOMBER",
           "infoTid": "TID_CHARACTER_INFO_BOMBER",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5412,7 +6439,7 @@
       "sourceNames": [
         "BB Power PEKKA"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5439,7 +6466,34 @@
           "tid": "TID_SUPER_CHARGED_PEKKA",
           "infoTid": "TID_CHARACTER_INFO_SUPER_CHARGED_PEKKA",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5449,7 +6503,7 @@
       "sourceNames": [
         "BB Cannon Cart"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5476,7 +6530,34 @@
           "tid": "TID_MOVING_CANNON",
           "infoTid": "TID_CHARACTER_INFO_MOVING_CANNON",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5486,7 +6567,7 @@
       "sourceNames": [
         "BB Drop Ship"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5513,7 +6594,34 @@
           "tid": "TID_BALLOON_CARRIER",
           "infoTid": "TID_INFO_BALLOON_CARRIER",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5560,7 +6668,7 @@
       "sourceNames": [
         "BB Drop Ship Skeleton"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5587,7 +6695,34 @@
           "tid": "TID_SKELETON",
           "infoTid": "TID_CHARACTER_INFO_SKELETON2",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5597,7 +6732,7 @@
       "sourceNames": [
         "BB Baby Dragon"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5624,7 +6759,34 @@
           "tid": "TID_BABY_DRAGON2",
           "infoTid": "TID_CHARACTER_INFO_BABY_DRAGON2",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5634,7 +6796,7 @@
       "sourceNames": [
         "BB Night Witch"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5661,7 +6823,34 @@
           "tid": "TID_DARK_WITCH",
           "infoTid": "TID_CHARACTER_INFO_DARK_WITCH",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5671,7 +6860,7 @@
       "sourceNames": [
         "BB Bat"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5698,7 +6887,34 @@
           "tid": "TID_BAT",
           "infoTid": "TID_CHARACTER_INFO_BAT",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5708,7 +6924,7 @@
       "sourceNames": [
         "BB MovingCannonSecondary"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5735,7 +6951,34 @@
           "tid": "TID_MOVING_CANNON",
           "infoTid": "TID_CHARACTER_INFO_MOVING_CANNON",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -5819,7 +7062,7 @@
       "sourceNames": [
         "Royal Ghost"
       ],
-      "base": "UNKNOWN",
+      "base": "HOME",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -5846,7 +7089,34 @@
           "tid": "TID_GHOST",
           "infoTid": "TID_CHARACTER_INFO_GHOST",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "0",
+              "interpretedBase": "HOME",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -6670,7 +7940,7 @@
       "sourceNames": [
         "BB Hog Glider"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -6697,7 +7967,34 @@
           "tid": "TID_HOG_GLIDER",
           "infoTid": "TID_CHARACTER_INFO_HOG_GLIDER",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -6707,7 +8004,7 @@
       "sourceNames": [
         "BB Hog Rider"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -6734,7 +8031,34 @@
           "tid": "TID_HOG_RIDER",
           "infoTid": "TID_CHARACTER_INFO_HOG_RIDER",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -7961,7 +9285,7 @@
       "sourceNames": [
         "BB Enraged Bat"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -7988,7 +9312,34 @@
           "tid": "TID_BAT",
           "infoTid": "TID_CHARACTER_INFO_BAT",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -7998,7 +9349,7 @@
       "sourceNames": [
         "BB Electrofire Wizard"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -8025,7 +9376,34 @@
           "tid": "TID_ELECTROFIRE_WIZARD",
           "infoTid": "TID_ELECTROFIRE_WIZARD_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -8035,7 +9413,7 @@
       "sourceNames": [
         "BB Zappy"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "characters",
       "sourceTables": [
         "logic/characters"
@@ -8062,7 +9440,34 @@
           "tid": "TID_ZAPPY",
           "infoTid": "TID_ZAPPY_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13470,7 +14875,7 @@
       "sourceNames": [
         "Pine Tree_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13497,7 +14902,34 @@
           "tid": "TID_OBSTACLE_TREE",
           "infoTid": "TID_OBSTACLE_TREE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13507,7 +14939,7 @@
       "sourceNames": [
         "Large Stone_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13534,7 +14966,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13544,7 +15003,7 @@
       "sourceNames": [
         "Small Stone 1_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13571,7 +15030,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13581,7 +15067,7 @@
       "sourceNames": [
         "Small Stone 2_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13608,7 +15094,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13618,7 +15131,7 @@
       "sourceNames": [
         "Square Bush_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13645,7 +15158,34 @@
           "tid": "TID_OBSTACLE_BUSH",
           "infoTid": "TID_OBSTACLE_BUSH",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13655,7 +15195,7 @@
       "sourceNames": [
         "Square Tree_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13682,7 +15222,34 @@
           "tid": "TID_OBSTACLE_TREE",
           "infoTid": "TID_OBSTACLE_TREE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13692,7 +15259,7 @@
       "sourceNames": [
         "Mushrooms_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13719,7 +15286,34 @@
           "tid": "TID_OBSTACLE_MUSHROOM",
           "infoTid": "TID_OBSTACLE_MUSHROOM",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13729,7 +15323,7 @@
       "sourceNames": [
         "TombStone_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13756,7 +15350,34 @@
           "tid": "TID_OBSTACLE_TOMBSTONE",
           "infoTid": "TID_OBSTACLE_TOMBSTONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13766,7 +15387,7 @@
       "sourceNames": [
         "Fallen Tree_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13793,7 +15414,34 @@
           "tid": "TID_OBSTACLE_TRUNK",
           "infoTid": "TID_OBSTACLE_TRUNK",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13803,7 +15451,7 @@
       "sourceNames": [
         "Small Stone 3_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13830,7 +15478,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13840,7 +15515,7 @@
       "sourceNames": [
         "Small Stone 4_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13867,7 +15542,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13877,7 +15579,7 @@
       "sourceNames": [
         "Square Tree 2_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13904,7 +15606,34 @@
           "tid": "TID_OBSTACLE_TREE",
           "infoTid": "TID_OBSTACLE_TREE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13914,7 +15643,7 @@
       "sourceNames": [
         "Stone Pillar 1_village2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13941,7 +15670,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13951,7 +15707,7 @@
       "sourceNames": [
         "Large Stone_village22"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -13978,7 +15734,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -13988,7 +15771,7 @@
       "sourceNames": [
         "Old Barbarian Statue"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14015,7 +15798,34 @@
           "tid": "TID_OBSTACLE_OLD_BARBARIAN_STATUE",
           "infoTid": "TID_OBSTACLE_OLD_BARBARIAN_STATUE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14025,7 +15835,7 @@
       "sourceNames": [
         "Tree Stump"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14052,7 +15862,34 @@
           "tid": "TID_OBSTACLE_TREE_STUMP",
           "infoTid": "TID_OBSTACLE_TREE_STUMP",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14062,7 +15899,7 @@
       "sourceNames": [
         "Large_Pine_tree"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14089,7 +15926,34 @@
           "tid": "TID_OBSTACLE_LARGE_PINE_TREE",
           "infoTid": "TID_OBSTACLE_LARGE_PINE_TREE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14099,7 +15963,7 @@
       "sourceNames": [
         "Small_Pine Tree"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14126,7 +15990,34 @@
           "tid": "TID_OBSTACLE_SMALL_TREE",
           "infoTid": "TID_OBSTACLE_SMALL_TREE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14136,7 +16027,7 @@
       "sourceNames": [
         "Big_Pine Tree"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14163,7 +16054,34 @@
           "tid": "TID_OBSTACLE_BIG_TREE",
           "infoTid": "TID_OBSTACLE_BIG_TREE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14173,7 +16091,7 @@
       "sourceNames": [
         "Small Stone 1 new"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14200,7 +16118,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14210,7 +16155,7 @@
       "sourceNames": [
         "Small Stone 2 new"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14237,7 +16182,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14247,7 +16219,7 @@
       "sourceNames": [
         "Small Pillar 1 new"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14274,7 +16246,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14284,7 +16283,7 @@
       "sourceNames": [
         "Tall grass 1"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14311,7 +16310,34 @@
           "tid": "TID_GRASS",
           "infoTid": "TID_GRASS",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14321,7 +16347,7 @@
       "sourceNames": [
         "Tall grass 2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14348,7 +16374,34 @@
           "tid": "TID_GRASS",
           "infoTid": "TID_GRASS",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14728,7 +16781,7 @@
       "sourceNames": [
         "lanternCNY2019"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -14755,7 +16808,34 @@
           "tid": "TID_OBSTACLE_LANTERN_CNY2019",
           "infoTid": "TID_OBSTACLE_LANTERN_CNY2019",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15320,7 +17400,7 @@
       "sourceNames": [
         "BB2_Root_1"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15347,7 +17427,34 @@
           "tid": "TID_OBSTACLE_ROOT",
           "infoTid": "TID_OBSTACLE_ROOT",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15357,7 +17464,7 @@
       "sourceNames": [
         "BB2_Root_Large"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15384,7 +17491,34 @@
           "tid": "TID_OBSTACLE_ROOT_LARGE",
           "infoTid": "TID_OBSTACLE_ROOT_LARGE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15394,7 +17528,7 @@
       "sourceNames": [
         "BB2_Stone_1"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15421,7 +17555,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15431,7 +17592,7 @@
       "sourceNames": [
         "BB2_Stone_2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15458,7 +17619,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15468,7 +17656,7 @@
       "sourceNames": [
         "BB2_Stone_3"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15495,7 +17683,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15505,7 +17720,7 @@
       "sourceNames": [
         "BB2_Stone_4"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15532,7 +17747,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15542,7 +17784,7 @@
       "sourceNames": [
         "BB2_Root_Small_1"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15569,7 +17811,34 @@
           "tid": "TID_OBSTACLE_ROOT_SMALL",
           "infoTid": "TID_OBSTACLE_ROOT_SMALL",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15579,7 +17848,7 @@
       "sourceNames": [
         "BB2_Root_Small_2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15606,7 +17875,34 @@
           "tid": "TID_OBSTACLE_ROOT_SMALL",
           "infoTid": "TID_OBSTACLE_ROOT_SMALL",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15616,7 +17912,7 @@
       "sourceNames": [
         "BB2_Root_Small_3"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15643,7 +17939,34 @@
           "tid": "TID_OBSTACLE_ROOT_SMALL",
           "infoTid": "TID_OBSTACLE_ROOT_SMALL",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15653,7 +17976,7 @@
       "sourceNames": [
         "BB2_Root_2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15680,7 +18003,34 @@
           "tid": "TID_OBSTACLE_ROOT",
           "infoTid": "TID_OBSTACLE_ROOT",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15690,7 +18040,7 @@
       "sourceNames": [
         "BB2_Root_Small_4"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15717,7 +18067,34 @@
           "tid": "TID_OBSTACLE_ROOT_SMALL",
           "infoTid": "TID_OBSTACLE_ROOT_SMALL",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15727,7 +18104,7 @@
       "sourceNames": [
         "BB2_Stone_5"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15754,7 +18131,34 @@
           "tid": "TID_OBSTACLE_STONE",
           "infoTid": "TID_OBSTACLE_STONE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15764,7 +18168,7 @@
       "sourceNames": [
         "BB2_Pond_1"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15791,7 +18195,34 @@
           "tid": "TID_OBSTACLE_POND",
           "infoTid": "TID_OBSTACLE_POND",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15801,7 +18232,7 @@
       "sourceNames": [
         "BB2_Pond_2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15828,7 +18259,34 @@
           "tid": "TID_OBSTACLE_POND",
           "infoTid": "TID_OBSTACLE_POND",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15838,7 +18296,7 @@
       "sourceNames": [
         "BB2_Pond_3"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15865,7 +18323,34 @@
           "tid": "TID_OBSTACLE_POND_OVERGROWN",
           "infoTid": "TID_OBSTACLE_POND_OVERGROWN",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15875,7 +18360,7 @@
       "sourceNames": [
         "BB2_Pond_4"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15902,7 +18387,34 @@
           "tid": "TID_OBSTACLE_POND_LARGE",
           "infoTid": "TID_OBSTACLE_POND_LARGE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -15912,7 +18424,7 @@
       "sourceNames": [
         "BB2_Pond_5"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "obstacles",
       "sourceTables": [
         "logic/obstacles"
@@ -15939,7 +18451,34 @@
           "tid": "TID_OBSTACLE_POND_LARGE",
           "infoTid": "TID_OBSTACLE_POND_LARGE",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -34069,7 +36608,7 @@
       "sourceNames": [
         "BB Spring Trap"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "traps",
       "sourceTables": [
         "logic/traps"
@@ -34096,7 +36635,34 @@
           "tid": "TID_TRAP_EJECTOR",
           "infoTid": "TID_TRAP_EJECTOR_BB_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -34106,7 +36672,7 @@
       "sourceNames": [
         "BB Push Trap"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "traps",
       "sourceTables": [
         "logic/traps"
@@ -34133,7 +36699,34 @@
           "tid": "TID_PUSHER",
           "infoTid": "TID_PUSHER_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -34143,7 +36736,7 @@
       "sourceNames": [
         "AirTrap2"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "traps",
       "sourceTables": [
         "logic/traps"
@@ -34170,7 +36763,34 @@
           "tid": "TID_TRAP_AIR2",
           "infoTid": "TID_TRAP_AIR2_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -34180,7 +36800,7 @@
       "sourceNames": [
         "BB Mine"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "traps",
       "sourceTables": [
         "logic/traps"
@@ -34207,7 +36827,34 @@
           "tid": "TID_ADVANCED_TRAP",
           "infoTid": "TID_ADVANCED_TRAP_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -34217,7 +36864,7 @@
       "sourceNames": [
         "BB Mega Mine"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "traps",
       "sourceTables": [
         "logic/traps"
@@ -34244,7 +36891,34 @@
           "tid": "TID_ADVANCED_MEGA_TRAP",
           "infoTid": "TID_ADVANCED_MEGA_TRAP_INFO",
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -35155,7 +37829,7 @@
       "sourceNames": [
         "Lava Launcher Hit Spell"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "spells",
       "sourceTables": [
         "logic/spells"
@@ -35178,7 +37852,34 @@
           "tid": null,
           "infoTid": null,
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -36511,7 +39212,7 @@
       "sourceNames": [
         "Baby Dragon Flaming Sneeze"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "spells",
       "sourceTables": [
         "logic/spells"
@@ -36534,7 +39235,34 @@
           "tid": null,
           "infoTid": null,
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -36544,7 +39272,7 @@
       "sourceNames": [
         "Power PEKKA Overcharge"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "spells",
       "sourceTables": [
         "logic/spells"
@@ -36567,7 +39295,34 @@
           "tid": null,
           "infoTid": null,
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -36577,7 +39332,7 @@
       "sourceNames": [
         "Drop Ship Skeleton Bomb"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "spells",
       "sourceTables": [
         "logic/spells"
@@ -36600,7 +39355,34 @@
           "tid": null,
           "infoTid": null,
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -36610,7 +39392,7 @@
       "sourceNames": [
         "Night Witch Bat Swarm"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "spells",
       "sourceTables": [
         "logic/spells"
@@ -36633,7 +39415,34 @@
           "tid": null,
           "infoTid": null,
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -36643,7 +39452,7 @@
       "sourceNames": [
         "Cannon Cart Mortar Mode Splash"
       ],
-      "base": "UNKNOWN",
+      "base": "BUILDER",
       "category": "spells",
       "sourceTables": [
         "logic/spells"
@@ -36666,7 +39475,34 @@
           "tid": null,
           "infoTid": null,
           "identityStatus": "direct_source_global_id",
-          "baseEvidence": []
+          "baseEvidence": [
+            {
+              "field": "VillageType",
+              "sourceValue": "1",
+              "interpretedBase": "BUILDER",
+              "evidenceType": "apk_deeplink_numeric_village_selector",
+              "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+              "enumSourceApkPath": "assets/csv/deeplinks.csv",
+              "enumSourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+              "enumSourceDecodedSha256": "38ab432ac1eabd5a133043ad4e2ca3e53de54710a1c6cc4b9db5c9f741c40b6e",
+              "enumSourceActions": [
+                {
+                  "action": "OpenShop",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                  "sourceLine": 3
+                },
+                {
+                  "action": "OpenLayoutEditor",
+                  "parameterType": "int",
+                  "parameterName": "village",
+                  "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                  "sourceLine": 29
+                }
+              ]
+            }
+          ]
         }
       ]
     },
