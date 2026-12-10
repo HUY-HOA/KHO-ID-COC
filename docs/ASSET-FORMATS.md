@@ -57,3 +57,16 @@ Authentication/service configuration, telemetry bridge scripts, platform binarie
 The support-assets directory holds 24 font resources, 92 shader files and the exact fingerprint.json extracted from the APK. The fingerprint confirms the embedded game-data version and the game's file inventory; it is not itself an asset ID map. Its version and SHA-1 are summarized in fingerprint-summary.json and validated against the original extracted JSON.
 
 Fonts and shaders are supporting resources, not standalone images or 3D geometry. Do not map them to a building or troop artwork field merely because they are stored beside the visual catalog.
+
+## Generated SCTX previews
+
+The archive now has an offline preview builder: `scripts/build-sctx-contact-sheets.py`. It reads only canonical registry SCTX candidates, rechecks each source file's byte size and SHA-256, parses the SCTX container, validates mipmap-0 length/hash evidence, decompresses the payload when required, and decodes the ASTC mip-zero image into generated contact sheets.
+
+The preview builder is intentionally separate from source extraction:
+- Original SCTX bytes, manifests and SHA-256 values are never rewritten.
+- Only mipmap level 0 is converted for visual inspection; lower mip levels remain in the original payload.
+- The report retains asset ID, source storage path, size/hash and texture format/dimensions.
+- Preview success does not prove the texture belongs to a specific GlobalID, model, Base, role or level. It does not approve an artwork candidate or create a mapping.
+- The preview tool is an offline CI aid, not the Android runtime renderer.
+
+CI pins `texture2ddecoder==1.0.6` for ASTC block decoding. The PyPI project documents the BGRA output contract and identifies the wrapper/codecs as MIT-licensed: [texture2ddecoder on PyPI](https://pypi.org/project/texture2ddecoder/). The dependency is used only in the preview workflow; it is not copied into the game APK or runtime application.
