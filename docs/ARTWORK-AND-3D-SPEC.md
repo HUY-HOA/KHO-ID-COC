@@ -197,3 +197,8 @@ Repository có scripts/build-artwork-base-evidence-review.py và report data/gen
 ## 16. APK visual binary candidate inventory — 10/12/2026
 
 Workflow 48526141775 thêm 1.904 binary records vào canonical registry: 151 direct 2D/UI, 631 direct 3D và 1.122 visual attachment payloads. Mỗi record có APK source path, storage path, size và SHA-256; CI chạy validator với \`--check-files\`. Tất cả binary records vẫn NEEDS_REVIEW/Base UNKNOWN/role UNKNOWN và không có mapping nào được tạo. Binary hash integrity không thay thế visual review hay item/Base/level mapping evidence.
+
+
+## 17. Exact source logic links for 3D assets
+
+The APK logic link report identifies explicit 3D Geometry/Texture/NormalMap/MaterialMap/EmissionMap references by direct source row. Current fingerprint 19.32.2: 1,472 exact sc3d references from 339 direct GlobalIDs in \`logic/skins\`; 215 reference stored binaries with size/SHA-256 verified and 1,257 are metadata-only. Shared Geometry paths across several GlobalIDs are retained as shared candidates, not automatically approved mappings. The report does not resolve Base or render readiness.
