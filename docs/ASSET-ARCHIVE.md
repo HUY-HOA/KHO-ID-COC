@@ -85,9 +85,9 @@ These states must not be collapsed into one “available” boolean. A game asse
 
 ## Current mapping baseline
 
-The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 4,999 physical payload files checked and hashed with zero errors. The current coverage still has one unresolved SCINDEX source, so the overall coverage status is partial. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
+The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 4,999 physical payload files checked and hashed with zero errors. Overall catalog coverage remains partial because unresolved asset references, missing APK binaries and unreviewed artwork mappings are still open; this is not a current SCINDEX decode failure. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
 
-The original APK currently has 144/144 CSV tables decoded, and 20/21 SCINDEX files decoded. data/assetdata.scindex remains unresolved because the parser expects `csv/assetdata.json`, which is absent (ENOENT). It is preserved as a known gap rather than used to invent IDs. A separate SCINDEX warning about physical/header row counts and trailing bytes must also be audited; do not confuse that warning with the failed input.
+The active APK snapshot has 144/144 CSV tables decoded and 21/21 SCINDEX sources prepared and decoded, with zero current decoder failures. The multi-table `data/assetdata.scindex` source is decoded by `scripts/decode-multitable-scindex.py` into four tables: `swf-texture` (781 rows), `swf` (803), `movie-clip` (26,675) and `sound` (3,420), for 31,679 rows total. The earlier single-table parser's missing `csv/assetdata.json` (ENOENT) is retained in `parser_history` as historical provenance only; it is not a current unresolved SCINDEX source.
 
 ## File sizes and delivery
 
