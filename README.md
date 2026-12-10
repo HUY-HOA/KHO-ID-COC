@@ -29,6 +29,7 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 6. [Schema ID](docs/ID-SCHEMA.md)
 7. [Kho tài nguyên và lookup](docs/ASSET-ARCHIVE.md)
 8. [Tích hợp Android/COC-LIO](docs/INTEGRATION.md)
+9. [Artwork registry schema](schemas/artwork-registry.schema.json)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
@@ -111,6 +112,16 @@ Tra cứu trực tiếp trên bản catalog đã tải về:
 - `python3 scripts/query-assets.py --short-id 123`
 - `python3 scripts/query-assets.py --uuid <asset-uuid>`
 - `python3 scripts/query-assets.py --path sc/example.sctx`
+
+Audit references chưa khớp và kiểm tra strict artwork registry:
+```bash
+python3 scripts/audit-unresolved-asset-refs.py --version-root data/generated/19.32.2 --summary-only
+python3 scripts/audit-unresolved-asset-refs.py --version-root data/generated/19.32.2 --format markdown
+python3 scripts/validate-artwork-registry.py --registry data/generated/19.32.2/artwork-registry/registry.json --catalog-root data/generated/19.32.2 --check-files
+```
+
+Artwork schema/validator hiện mới là hợp đồng và bộ kiểm tra. Canonical registry chưa được populate; chưa có mapping nào được đánh dấu VERIFIED bởi việc thêm schema/validator.
+
 
 Lệnh tự đọc data/latest.json; có thể chỉ định `--version-root data/generated/19.32.2` để truy vấn một phiên bản cũ.
 
