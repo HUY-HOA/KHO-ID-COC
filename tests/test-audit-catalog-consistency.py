@@ -54,6 +54,8 @@ class CatalogConsistencyTests(unittest.TestCase):
         self.assertEqual(r["internalConsistency"], "PASS")
         self.assertEqual(r["knownGaps"]["unresolvedAssetReferences"], 1)
         self.assertEqual(r["knownGaps"]["artworkItemsWithUnknownBase"], 1)
+        self.assertEqual(r["knownGaps"]["artworkItemsWithoutMappings"], 1)
+        self.assertEqual(r["counts"]["unmappedArtworkItems"], 1)
 
     def test_reference_count_mismatch_fails(self):
         root = self.fixture(); p = root / "data/generated/1.2.3/asset-map/manifest.json"
