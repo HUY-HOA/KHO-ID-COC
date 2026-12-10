@@ -35,7 +35,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("icon-512.png", manifest)
 
     def test_pwa_raster_icon_dimensions(self):
-        signature = b"\\x89PNG\\r\\n\\x1a\\n"
+        signature = bytes([137, 80, 78, 71, 13, 10, 26, 10])
         for size in (192, 512):
             path = COMMUNITY / f"icon-{size}.png"
             payload = path.read_bytes()
