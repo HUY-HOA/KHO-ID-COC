@@ -178,6 +178,135 @@ class ValidateArtworkRegistryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("SHA-256 mismatch", result.stdout)
 
+    def test_accepts_village_type_only_when_exact_apk_deeplink_evidence_matches(self):
+        deeplink_text = (
+            '"Name","ParameterType","ParameterName","Description","Public"\n'
+            '"String","String","String","String","boolean"\n'
+            '"OpenShop","int","village","Open the shop. village is optional 0==Home, 1==BuilderBase","TRUE"\n'
+            '"OpenLayoutEditor","int","village","Open layout editor, optional village parameter 0==Home, 1==BuilderBase","TRUE"\n'
+        )
+        decoded_root = self.root / "sig-csv-decoded"
+        (decoded_root / "csv").mkdir(parents=True)
+        decoded_path = decoded_root / "csv" / "deeplinks.csv"
+        decoded_path.write_text(deeplink_text, encoding="utf-8")
+        decoded_sha = hashlib.sha256(decoded_path.read_bytes()).hexdigest()
+        (decoded_root / "report.json").write_text(json.dumps({
+            "catalog": {"sourceApkSha256": "a" * 64},
+            "resources": [{
+                "sourceApkPath": "assets/csv/deeplinks.csv",
+                "decodedOutputPath": "csv/deeplinks.csv",
+                "decodedSha256": decoded_sha,
+            }],
+        }), encoding="utf-8")
+
+        table_path = self.root / "tables" / "logic" / "buildings.json"
+        table = json.loads(table_path.read_text(encoding="utf-8"))
+        table["rows"][0].pop("Base", None)
+        table["rows"][0]["VillageType"] = "1"
+        table_path.write_text(json.dumps(table), encoding="utf-8")
+
+        evidence = {
+            "field": "VillageType",
+            "sourceValue": "1",
+            "evidenceType": "apk_deeplink_numeric_village_selector",
+            "interpretedBase": "BUILDER",
+            "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+            "enumSourceApkPath": "assets/csv/deeplinks.csv",
+            "enumSourceApkSha256": "a" * 64,
+            "enumSourceDecodedSha256": decoded_sha,
+            "enumSourceActions": [
+                {
+                    "action": "OpenShop",
+                    "parameterType": "int",
+                    "parameterName": "village",
+                    "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                    "sourceLine": 3,
+                },
+                {
+                    "action": "OpenLayoutEditor",
+                    "parameterType": "int",
+                    "parameterName": "village",
+                    "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                    "sourceLine": 4,
+                },
+            ],
+        }
+        self.registry["items"][0]["base"] = "BUILDER"
+        self.registry["items"][0]["sourceReferences"][0]["baseEvidence"] = [evidence]
+        self.registry["assets"][0]["declaredBase"] = "BUILDER"
+        self.registry["assets"][0]["verifiedBase"] = "BUILDER"
+        self.registry["mappings"][0]["base"] = "BUILDER"
+        self.write_registry()
+
+        result = self.run_cli("--check-files")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertTrue(report["valid"], report["errors"])
+
+    def test_rejects_village_type_evidence_from_different_deeplink_hash(self):
+        deeplink_text = (
+            '"Name","ParameterType","ParameterName","Description","Public"\n'
+            '"String","String","String","String","boolean"\n'
+            '"OpenShop","int","village","Open the shop. village is optional 0==Home, 1==BuilderBase","TRUE"\n'
+            '"OpenLayoutEditor","int","village","Open layout editor, optional village parameter 0==Home, 1==BuilderBase","TRUE"\n'
+        )
+        decoded_root = self.root / "sig-csv-decoded"
+        (decoded_root / "csv").mkdir(parents=True)
+        decoded_path = decoded_root / "csv" / "deeplinks.csv"
+        decoded_path.write_text(deeplink_text, encoding="utf-8")
+        decoded_sha = hashlib.sha256(decoded_path.read_bytes()).hexdigest()
+        (decoded_root / "report.json").write_text(json.dumps({
+            "catalog": {"sourceApkSha256": "a" * 64},
+            "resources": [{
+                "sourceApkPath": "assets/csv/deeplinks.csv",
+                "decodedOutputPath": "csv/deeplinks.csv",
+                "decodedSha256": decoded_sha,
+            }],
+        }), encoding="utf-8")
+
+        table_path = self.root / "tables" / "logic" / "buildings.json"
+        table = json.loads(table_path.read_text(encoding="utf-8"))
+        table["rows"][0].pop("Base", None)
+        table["rows"][0]["VillageType"] = "1"
+        table_path.write_text(json.dumps(table), encoding="utf-8")
+
+        evidence = {
+            "field": "VillageType",
+            "sourceValue": "1",
+            "evidenceType": "apk_deeplink_numeric_village_selector",
+            "interpretedBase": "BUILDER",
+            "enumSourceFile": "sig-csv-decoded/csv/deeplinks.csv",
+            "enumSourceApkPath": "assets/csv/deeplinks.csv",
+            "enumSourceApkSha256": "b" * 64,
+            "enumSourceDecodedSha256": decoded_sha,
+            "enumSourceActions": [
+                {
+                    "action": "OpenShop",
+                    "parameterType": "int",
+                    "parameterName": "village",
+                    "description": "Open the shop. village is optional 0==Home, 1==BuilderBase",
+                    "sourceLine": 3,
+                },
+                {
+                    "action": "OpenLayoutEditor",
+                    "parameterType": "int",
+                    "parameterName": "village",
+                    "description": "Open layout editor, optional village parameter 0==Home, 1==BuilderBase",
+                    "sourceLine": 4,
+                },
+            ],
+        }
+        self.registry["items"][0]["base"] = "BUILDER"
+        self.registry["items"][0]["sourceReferences"][0]["baseEvidence"] = [evidence]
+        self.registry["assets"][0]["declaredBase"] = "BUILDER"
+        self.registry["assets"][0]["verifiedBase"] = "BUILDER"
+        self.registry["mappings"][0]["base"] = "BUILDER"
+        self.write_registry()
+
+        result = self.run_cli()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("numeric VillageType evidence is not backed", result.stdout)
+
     def test_rejects_unknown_fields(self):
         self.registry["items"][0]["legacyImage"] = "wrong.png"
         self.write_registry()
