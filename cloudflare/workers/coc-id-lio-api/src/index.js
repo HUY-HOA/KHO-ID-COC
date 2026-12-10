@@ -86,7 +86,6 @@ async function activeCatalog(env, ctx) {
   if (!active || !/^[0-9]+\.[0-9]+\.[0-9]+$/.test(String(active.game_data_version || ""))) {
     throw new Error("Latest pointer has no valid active catalog.");
   }
-  await persistLatestPointer(pointer, env, ctx);
   return {
     pointer,
     version: String(active.game_data_version),
