@@ -85,7 +85,7 @@ These states must not be collapsed into one “available” boolean. A game asse
 
 ## Current mapping baseline
 
-The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. 14,036 references are matched by exact source/container/export rules; 134 remain unresolved. The validator reports 4,999 physical payload files checked and hashed with zero errors. Overall catalog coverage remains partial because unresolved asset references, missing APK binaries and unreviewed artwork mappings are still open; this is not a current SCINDEX decode failure. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
+The published map contains 10,295 asset records, 4,992 records with stored binaries, 357 ShortIDs, 6,515 UUIDs and 14,170 game asset references. After the exact unique export-name crosswalk, 14,167 references are matched and 3 remain unresolved. The 131 added matches retain exact movie-clip row/key/payload evidence and are synchronized across references, game-entities and by-global-id chunks. The validator reports 4,999 physical payload files checked and hashed with zero errors. Overall catalog coverage remains partial because unresolved asset references, missing APK binaries and unreviewed artwork mappings are still open; this is not a current SCINDEX decode failure. Treat asset-map/manifest.json, coverage.json and data/latest.json in the active version as authoritative.
 
 The active APK snapshot has 144/144 CSV tables decoded and 21/21 SCINDEX sources prepared and decoded, with zero current decoder failures. The multi-table `data/assetdata.scindex` source is decoded by `scripts/decode-multitable-scindex.py` into four tables: `swf-texture` (781 rows), `swf` (803), `movie-clip` (26,675) and `sound` (3,420), for 31,679 rows total. The earlier single-table parser's missing `csv/assetdata.json` (ENOENT) is retained in `parser_history` as historical provenance only; it is not a current unresolved SCINDEX source.
 
@@ -97,6 +97,10 @@ python3 tests/test-audit-catalog-consistency.py -v
 ```
 
 The audit cross-checks the active fingerprint and manifest/count relationships across coverage, GlobalID, ID-index, SCINDEX, asset-map and artwork registry. `internalConsistency=PASS` means those totals and source-inventory hashes reconcile; it does not mean 100% game coverage. It reports rather than hides known unresolved references, missing APK binaries, UNKNOWN Base items and artwork candidates without approved mappings. The same checks run in GitHub Actions via `.github/workflows/audit-catalog-consistency.yml`.
+
+
+
+The additional exact-export rule is recorded in `asset-map/mapping-rules.json` as `exact_unique_export_name_from_assetdata_scindex`. It accepts only a case-sensitive, unique `movie-clip.export_name` record whose value-index path and FlatBuffer SWF path agree, whose SWF path resolves to one assets.scdb/asset-map UUID, and whose binary is stored with SHA-256 evidence. Three Town Hall `OverrideExportNameBase` references remain unresolved because each exact export exists in both `sc/building_bases.sc` and `sc/buildings.sc`; do not choose either container without more source evidence.
 
 ## File sizes and delivery
 
