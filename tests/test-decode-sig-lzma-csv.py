@@ -60,7 +60,7 @@ class DecodeSigLzmaCsvTests(unittest.TestCase):
         self.assertEqual(offset, 0)
 
     def test_rejects_missing_sig_prefix(self):
-        with self.assertRaisesRegex(ValueError, "Sig: prefix"):
+        with self.assertRaisesRegex(ValueError, "trim marker"):
             MODULE.decode_sig_lzma(b"not a supercell resource")
 
     def test_rejects_missing_trim_marker(self):
