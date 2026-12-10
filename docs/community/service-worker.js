@@ -1,4 +1,4 @@
-const CACHE_NAME = "coc-id-community-shell-v1";
+const CACHE_NAME = "coc-id-community-shell-v2";
 const APP_SHELL = [
   "/community/",
   "/community/styles.css",
