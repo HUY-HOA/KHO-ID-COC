@@ -514,12 +514,14 @@ Search/lookup responses are cached in KV under the active game-data version. Git
 - `integrations/android/README.md`: quick-start with INTERNET permission, client initialization, search/detail/download examples and app flow.
 - `integrations/openapi.yaml`: OpenAPI 3.1 contract for the public endpoints.
 - `cloudflare/workers/coc-id-lio-api/src/index.js` and `wrangler.toml`: reproducible Worker source/config; deployment instructions are in that directory's README.
+- `cloudflare/workers/coc-id-lio-community/src/index.js` and `wrangler.toml`: tracked source/config for the public PWA frontend and `/v1/*` + `/data/*` forwarding; deployment instructions are in that directory's README.
 - `docs/community/app.js`: community browser uses the same API instead of loading all index and asset-map chunks on startup.
 - Integration tests check Worker/API contracts, JavaScript syntax, PWA shell, and Android SDK integration.
 
 Validation:
 - PR integration run [48630023340](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48630023340): success; Worker JS syntax, browser JS syntax, service worker syntax and Python contract tests all passed.
 - Main-branch API runtime integration test [48631177764](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48631177764): success; executes the real Worker handler against the checked-in versioned catalog, tests Town Hall search, GlobalID lookup, KV result caching, D1 version persistence, health, CORS, OPTIONS, GET-only policy and path traversal rejection. The same suite checks that Wrangler config points to the existing Cloudflare KV namespace and D1 database.
+- Final Cloudflare/frontend/OpenAPI regression run [48631849007](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48631849007): success; also checks the Community Worker source and cache policy, OpenAPI endpoints and the deploy config.
 - PR merged; main-branch validation runs [48630229178](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48630229178) (community/API integration) and [48630228985](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48630228985) (ID tools) both completed successfully. After the PWA cache-version bump, the follow-up community integration run [48630548136](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48630548136) also completed successfully.
 - Cloudflare API confirmed the Worker upload succeeded and retained its KV/D1 binding definitions.
 - Community Worker was redeployed as version 4, deployment ID `28f1f647cd084162a9d07fcd819728b5`; mutable app shell files now use `Cache-Control: no-cache` and immutable style/icon files receive a longer cache. The service worker cache key was bumped to `coc-id-community-shell-v2`, so installed PWA clients drop the previous shell cache when the worker updates.
