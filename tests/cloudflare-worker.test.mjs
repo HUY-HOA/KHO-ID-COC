@@ -316,3 +316,116 @@ test("lookup returns a clear not-found response for an absent exact key", async 
   assert.equal(response.status, 404);
   assert.equal((await response.json()).matched_index_records, 0);
 });
+
+
+async function getIdentifierBucket(value) {
+  const bytes = new TextEncoder().encode(value.toLowerCase());
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return digest[0].toString(16).padStart(2, "0");
+}
+
+async function createIdentifierLookupFixtures() {
+  const records = [
+    { value: "TID_BUILDING_CANNON", field: "TID", normalized_field: "tid", table: "logic/buildings", source_file: "logic/buildings.csv", source_row_index: 295, internal_name: "Cannon", text_id: "TID_BUILDING_CANNON" },
+    { value: "TID_BUILDING_CANNON", field: "TID", normalized_field: "tid", table: "localization/texts", source_file: "localization/texts.csv", source_row_index: 4, internal_name: null, text_id: null },
+    { value: "TID_CANNON_INFO", field: "InfoTID", normalized_field: "infotid", table: "logic/buildings", source_file: "logic/buildings.csv", source_row_index: 295, internal_name: "Cannon", text_id: "TID_BUILDING_CANNON" },
+    { value: "Cannon", field: "Name", normalized_field: "name", table: "logic/buildings", source_file: "logic/buildings.csv", source_row_index: 295, internal_name: "Cannon", text_id: "TID_BUILDING_CANNON" },
+    { value: "CANNON", field: "InternalName", normalized_field: "internalname", table: "logic/buildings", source_file: "logic/buildings.csv", source_row_index: 295, internal_name: "Cannon", text_id: "TID_BUILDING_CANNON" },
+  ].map((item) => ({ ...item, normalized_value: item.value.toLowerCase() }));
+  const groups = new Map();
+  for (const item of records) {
+    const prefix = await getIdentifierBucket(item.value);
+    if (!groups.has(prefix)) groups.set(prefix, []);
+    groups.get(prefix).push(item);
+  }
+
+  const buckets = {};
+  const fixtures = new Map();
+  for (const [prefix, items] of groups) {
+    items.sort((a, b) => a.normalized_value.localeCompare(b.normalized_value));
+    const path = "by-value/" + prefix + "/part-0001.json";
+    buckets[prefix] = [{
+      path,
+      entry_count: items.length,
+      first_value: items[0].normalized_value,
+      last_value: items[items.length - 1].normalized_value,
+    }];
+    fixtures.set("/data/generated/19.32.2/identifier-lookup-index/" + path, {
+      hash_prefix: prefix,
+      entry_count: items.length,
+      items,
+    });
+  }
+  fixtures.set("/data/generated/19.32.2/identifier-lookup-index/manifest.json", {
+    index_kind: "exact_value_hash_shards",
+    game_data_version: "19.32.2",
+    buckets,
+  });
+  return fixtures;
+}
+
+test("identifier lookup resolves TID and InfoTID with separate field namespaces", async () => {
+  const fixtures = await createIdentifierLookupFixtures();
+  globalThis.fetch = async (url) => {
+    const path = fixturePath(url);
+    if (!fixtures.has(path)) return new Response("not found", { status: 404 });
+    return jsonResponseForFixture(fixtures.get(path));
+  };
+
+  const tid = await call("/v1/lookup/id?type=tid&value=TID_BUILDING_CANNON&version=19.32.2");
+  const tidBody = await tid.response.json();
+  assert.equal(tid.response.status, 200);
+  assert.equal(tidBody.matched_index_records, 1);
+  assert.equal(tidBody.returned_records[0].field, "TID");
+  assert.equal(tidBody.returned_records[0].table, "logic/buildings");
+
+  const info = await call("/v1/lookup/id?type=info_tid&value=TID_CANNON_INFO&version=19.32.2");
+  const infoBody = await info.response.json();
+  assert.equal(info.response.status, 200);
+  assert.equal(infoBody.returned_records[0].field, "InfoTID");
+});
+
+test("identifier lookup handles Name/InternalName case-insensitively and typed fields exactly", async () => {
+  const fixtures = await createIdentifierLookupFixtures();
+  globalThis.fetch = async (url) => {
+    const path = fixturePath(url);
+    if (!fixtures.has(path)) return new Response("not found", { status: 404 });
+    return jsonResponseForFixture(fixtures.get(path));
+  };
+
+  const names = await call("/v1/lookup/id?type=name&value=cannon&version=19.32.2");
+  const namesBody = await names.response.json();
+  assert.equal(names.response.status, 200);
+  assert.equal(namesBody.matched_index_records, 2);
+
+  const field = await call("/v1/lookup/id?type=field&field=Name&value=CANNON&table=logic%2Fbuildings&version=19.32.2");
+  const fieldBody = await field.response.json();
+  assert.equal(field.response.status, 200);
+  assert.equal(fieldBody.matched_index_records, 1);
+  assert.equal(fieldBody.returned_records[0].field, "Name");
+});
+
+test("identifier lookup is exact, bounded and does not expose localization rows as game TIDs", async () => {
+  const fixtures = await createIdentifierLookupFixtures();
+  globalThis.fetch = async (url) => {
+    const path = fixturePath(url);
+    if (!fixtures.has(path)) return new Response("not found", { status: 404 });
+    return jsonResponseForFixture(fixtures.get(path));
+  };
+
+  const exact = await call("/v1/lookup/id?type=identifier&value=TID_BUILDING_CANNON&version=19.32.2&limit=1");
+  const exactBody = await exact.response.json();
+  assert.equal(exact.response.status, 200);
+  assert.equal(exactBody.matched_index_records, 2);
+  assert.equal(exactBody.returned_records.length, 1);
+  assert.equal(exactBody.truncated, true);
+
+  const tid = await call("/v1/lookup/id?type=tid&value=TID_BUILDING_CANNON&version=19.32.2");
+  assert.equal((await tid.response.json()).matched_index_records, 1);
+
+  const substring = await call("/v1/lookup/id?type=tid&value=TID_BUILDING&version=19.32.2");
+  assert.equal(substring.response.status, 404);
+
+  const invalidLimit = await call("/v1/lookup/id?type=tid&value=TID_BUILDING_CANNON&version=19.32.2&limit=1000");
+  assert.equal(invalidLimit.response.status, 400);
+});
