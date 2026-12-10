@@ -331,8 +331,17 @@ def parse_sctx(
     }
 
 
-def build_report(catalog_root: Path, manifest_path: Path) -> dict[str, Any]:
+def build_report(
+    catalog_root: Path,
+    manifest_path: Path,
+    storage_root: Path | None = None,
+) -> dict[str, Any]:
     root = catalog_root.resolve()
+    storage = (storage_root or root).resolve()
+    try:
+        storage_relative = storage.relative_to(root).as_posix()
+    except ValueError as error:
+        raise SystemExit("Storage root must be inside the catalog root") from error
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assets = manifest.get("assets")
     if not isinstance(assets, list):
@@ -364,8 +373,8 @@ def build_report(catalog_root: Path, manifest_path: Path) -> dict[str, Any]:
             relative = Path(stored)
             if relative.is_absolute() or ".." in relative.parts:
                 raise ValueError("Unsafe manifest storage path")
-            file_path = (root / relative).resolve()
-            file_path.relative_to(root)
+            file_path = (storage / relative).resolve()
+            file_path.relative_to(storage)
         except Exception as error:
             item["integrityStatus"] = "UNSAFE_PATH"
             item["error"] = str(error)
@@ -428,6 +437,7 @@ def build_report(catalog_root: Path, manifest_path: Path) -> dict[str, Any]:
             "sourceApkName": manifest.get("source_apk_name"),
             "sourceApkSha256": manifest.get("source_apk_sha256"),
         },
+        "storageRoot": storage_relative,
         "scope": (
             "SCTX container/header/payload structure, manifest size/SHA-256 and "
             "exact raw or Zstandard decoded payload length/hash. No PNG output, "
@@ -464,13 +474,14 @@ def main() -> int:
     )
     parser.add_argument("--catalog-root", type=Path, required=True)
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--storage-root", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
     root = args.catalog_root.resolve()
     manifest = args.manifest or root / "attachment-assets" / "manifest.json"
     output = args.output or root / "attachment-assets" / "sctx-audit-report.json"
-    report = build_report(root, manifest)
+    report = build_report(root, manifest, args.storage_root)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
