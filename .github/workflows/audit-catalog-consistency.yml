@@ -9,11 +9,13 @@ on:
       - "scripts/apply-unique-export-name-resolutions.py"
       - "scripts/build-artwork-contact-sheets.py"
       - "scripts/build-sctx-contact-sheets.py"
+      - "scripts/audit-sc-container-versions.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
       - "tests/test-build-artwork-contact-sheets.py"
       - "tests/test-build-sctx-contact-sheets.py"
+      - "tests/test-audit-sc-container-versions.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -30,11 +32,13 @@ on:
       - "scripts/apply-unique-export-name-resolutions.py"
       - "scripts/build-artwork-contact-sheets.py"
       - "scripts/build-sctx-contact-sheets.py"
+      - "scripts/audit-sc-container-versions.py"
       - "tests/test-audit-catalog-consistency.py"
       - "tests/test-audit-unresolved-export-candidates.py"
       - "tests/test-apply-unique-export-name-resolutions.py"
       - "tests/test-build-artwork-contact-sheets.py"
       - "tests/test-build-sctx-contact-sheets.py"
+      - "tests/test-audit-sc-container-versions.py"
       - ".github/workflows/audit-catalog-consistency.yml"
       - "data/latest.json"
       - "data/generated/**/coverage.json"
@@ -77,7 +81,8 @@ jobs:
             scripts/audit-unresolved-export-candidates.py \
             scripts/apply-unique-export-name-resolutions.py \
             scripts/build-artwork-contact-sheets.py \
-            scripts/build-sctx-contact-sheets.py
+            scripts/build-sctx-contact-sheets.py \
+            scripts/audit-sc-container-versions.py
       - name: Run audit and resolution regression tests
         run: |
           python3 tests/test-audit-catalog-consistency.py
@@ -85,6 +90,7 @@ jobs:
           python3 tests/test-apply-unique-export-name-resolutions.py
           python3 tests/test-build-artwork-contact-sheets.py
           python3 tests/test-build-sctx-contact-sheets.py
+          python3 tests/test-audit-sc-container-versions.py
       - name: Resolve active catalog fingerprint
         run: |
           ACTIVE_VERSION=$(python3 -c 'import json; print(json.load(open("data/latest.json", encoding="utf-8"))["active_catalog"]["game_data_version"])')
@@ -127,6 +133,13 @@ jobs:
             --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
             --output-dir /tmp/artwork-contact-sheets \
             --report /tmp/artwork-contact-sheet-report.json
+      - name: Audit SC container header versions and binary integrity
+        run: |
+          python3 scripts/audit-sc-container-versions.py \
+            --catalog-root "data/generated/$ACTIVE_VERSION" \
+            --registry "data/generated/$ACTIVE_VERSION/artwork-registry/registry.json" \
+            --output /tmp/sc-container-version-report.json
+
       - name: Build integrity-checked SCTX ASTC mip-zero contact sheets
         run: |
           python3 scripts/build-sctx-contact-sheets.py \
@@ -147,6 +160,7 @@ jobs:
             /tmp/unique-export-resolution-report.json
             /tmp/artwork-contact-sheet-report.json
             /tmp/sctx-contact-sheet-report.json
+            /tmp/sc-container-version-report.json
             /tmp/artwork-contact-sheets/
             /tmp/sctx-contact-sheets/
           if-no-files-found: error
