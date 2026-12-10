@@ -92,7 +92,8 @@ class DecodeOdinMetadataTests(unittest.TestCase):
 
     def test_rejects_wrong_first_chunk(self):
         data = make_glb(b"FAKE-FLATBUFFER", b"GEOMETRY")
-        wrong = data[:12] + struct.pack("<I", 4) + b"JSON" + b"    " + data[12 + 8 + 16:]
+        body = struct.pack("<I", 4) + b"JSON" + b"    " + data[12 + 8 + 16:]
+        wrong = struct.pack("<4sII", MODULE.GLB_MAGIC, 2, 12 + len(body)) + body
         with self.assertRaisesRegex(ValueError, "Expected FLA2"):
             MODULE.parse_glb_chunks(wrong)
 
