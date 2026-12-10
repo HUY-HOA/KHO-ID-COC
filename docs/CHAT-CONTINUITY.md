@@ -8,7 +8,7 @@
 
 ## Snapshot hiện hành và ưu tiên tài liệu
 
-Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.036 matched và 134 unresolved; overall coverage vẫn partial. Chi tiết và phân loại 134 unresolved nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork registry có 1.826 direct CSV GlobalID identities và 1.904 APK-derived binary asset candidates; mỗi item/asset giữ source provenance. Tất cả asset candidate vẫn NEEDS_REVIEW, Base/role UNKNOWN và mappings còn 0. Odin workflow 48509797912 đã decode metadata cho 422/422 GLB; đây chưa phải Android renderer test. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
+Tại lần đối chiếu ngày 10/12/2026, trạng thái catalog hiện hành là APK 19.32.4 / fingerprint 19.32.2: CSV 144/144, SCINDEX 21/21 decoded (45.069 rows), 14.170 asset references gồm 14.036 matched và 134 unresolved; overall coverage vẫn partial. Chi tiết và phân loại 134 unresolved nằm tại [docs/CURRENT-STATUS.md](CURRENT-STATUS.md). Canonical artwork registry có 1.826 direct CSV GlobalID identities và 1.904 APK-derived binary asset candidates; mỗi item/asset giữ source provenance. Tất cả asset candidate vẫn NEEDS_REVIEW, Base/role UNKNOWN và mappings còn 0. Odin workflow 48509797912 đã decode metadata cho 422/422 GLB; 945 SCTX cũng đã qua integrity/mipmap audit. Báo cáo logic 3D links 48526887849 ghi nhận 1.472 sc3d refs từ 339 GlobalID với exact path/UUID joins; 215 binary refs stored/hash verified, 1.257 metadata-only. Đây chưa phải Android renderer test. Không coi 1.826 là toàn bộ 14.014 GlobalID của archive.
 
 **Quy tắc đọc tài liệu:** `docs/CURRENT-STATUS.md` và manifest đang hoạt động là nguồn trạng thái kỹ thuật có thẩm quyền. Những đoạn trong sổ này và trong lịch sử yêu cầu nhắc 20/21 SCINDEX, decoder assetdata failed/ENOENT, hoặc nói chưa có CLI truy vấn TID/InfoTID phải được xem là snapshot lịch sử đã superseded. Không dùng các số lịch sử đó để mô tả trạng thái hiện tại; vẫn giữ chúng để truy vết quyết định và quá trình sửa lỗi.
 
@@ -341,3 +341,8 @@ Workflow 48526141775 passed và commit \`a88247878caf4a1bceb33aa60f7e9e877482115
 - Extension count: 83 PNG, 945 SCTX, 342 SC, 112 SI, 422 GLB.
 - Mỗi candidate được kiểm tra file thật, size và SHA-256 so với manifest trước khi thêm.
 - Tất cả asset candidate giữ NEEDS_REVIEW, Base/role UNKNOWN; mappings vẫn 0. Đây là asset inventory chứ không phải mapping artwork đã xác minh.
+
+
+### 23. Exact logic-to-3D link report — 10/12/2026
+
+Workflow 48526887849 đã xuất bản \`data/generated/19.32.2/3d-assets/logic-3d-asset-links.json\`. Report quét 5.284 hàng logic có asset references và ghi 1.472 tham chiếu \`sc3d/\` từ 339 direct GlobalID trong \`logic/skins\`. Có 215 links tới binary đã lưu và kiểm tra size/SHA-256, 1.257 links exact tới asset metadata nhưng binary không có trong APK snapshot. Các field được giữ riêng: Geometry, Texture, NormalMap, MaterialMap và EmissionMap. Không chuyển các link này thành artwork mapping VERIFIED; Base/role review và shared model exceptions vẫn cần làm.
