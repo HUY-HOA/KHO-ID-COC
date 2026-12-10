@@ -73,7 +73,7 @@ permissions:
 # Serialize runs for the same PR/ref to avoid non-fast-forward push races.
 concurrency:
   group: archive-catalog-resolution-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   catalog-consistency:
