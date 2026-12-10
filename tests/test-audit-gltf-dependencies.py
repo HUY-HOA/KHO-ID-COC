@@ -89,6 +89,31 @@ class GltfDependencyAuditTests(unittest.TestCase):
         self.assertEqual(model["dependencies"][0]["status"], "embedded_glb_bin_chunk")
         self.assertEqual(model["dependencies"][1]["status"], "embedded_buffer_view")
 
+    def test_recognizes_supercell_odin_fla2_chunk_without_claiming_decode(self):
+        fla2_payload = b"FLAT" * 8
+        bin_payload = b"GEOM" * 16
+        chunks = [
+            struct.pack("<II", len(fla2_payload), int.from_bytes(b"FLA2", "little")) + fla2_payload,
+            struct.pack("<II", len(bin_payload), int.from_bytes(bytes([66, 73, 78, 0]), "little")) + bin_payload,
+        ]
+        body = b"".join(chunks)
+        binary = struct.pack("<4sII", MODULE.GLB_MAGIC, 2, 12 + len(body)) + body
+        entry = self.write_model("odin.glb", binary)
+        self.write_manifest([entry])
+
+        report = MODULE.audit_catalog(self.root, self.manifest_path)
+        model = report["models"][0]
+        self.assertEqual(model["integrity_status"], "VERIFIED")
+        self.assertEqual(model["parse_status"], "PRESERVED_UNPARSED")
+        self.assertEqual(model["preservation_status"], "preserved_unparsed")
+        self.assertEqual(model["container_format"], "supercell_odin_fla2")
+        self.assertEqual([chunk["type"] for chunk in model["chunks"]], ["FLA2", "BIN"])
+        self.assertEqual(
+            report["summary"]["supercellOdinFla2PreservedCount"],
+            1,
+        )
+        self.assertEqual(report["summary"]["status"], "STRUCTURAL_AUDIT_PASSED")
+
     def test_resolves_exact_relative_image_uri(self):
         image = b"PNG-like test bytes"
         image_path = self.asset_dir / "textures" / "skin.png"
