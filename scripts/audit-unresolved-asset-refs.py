@@ -162,14 +162,18 @@ def to_markdown(report: dict[str, Any]) -> str:
         f"- Unresolved: **{counts['unresolved']}**",
         f"- Unique table/field/value triples: **{counts['unresolved_unique_values']}**",
         "",
-        "| Source table | Field | Relation | Count | Unique values | Review bucket |",
-        "|---|---|---|---:|---:|---|",
+        "| Source table | Field | Relation | Count | Unique values | Observed values | Review bucket |",
+        "|---|---|---|---:|---:|---|---|",
     ]
     for group in report["groups"]:
+        observed = ", ".join(
+            "`" + value.replace("|", "\\|").replace("`", "'") + "`"
+            for value in group["unique_values"]
+        )
         lines.append(
             f"| `{group['table']}` | `{group['field']}` | "
             f"`{group['relation']}` | {group['reference_count']} | "
-            f"{group['unique_value_count']} | `{group['audit_bucket']}` |"
+            f"{group['unique_value_count']} | {observed} | `{group['audit_bucket']}` |"
         )
     lines.extend([
         "",
