@@ -111,7 +111,7 @@ jobs:
             scripts/audit-sc-container-versions.py \
             scripts/audit-sc5-parser-compatibility.py \
             scripts/build-sc-export-contact-sheets.py \
-            scripts/build-sc6-export-contact-sheets.py
+            scripts/build-sc6-export-contact-sheets.py \
             scripts/build-artwork-mapping-candidates.py
       - name: Run audit and resolution regression tests
         run: |
