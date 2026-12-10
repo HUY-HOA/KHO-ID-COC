@@ -8,6 +8,8 @@ on:
     paths:
       - "cloudflare/coc-id-lio-api/**"
       - "tests/cloudflare-worker.test.mjs"
+      - "scripts/build-identifier-lookup-index.py"
+      - "tests/test-build-identifier-lookup-index.py"
       - ".github/workflows/test-cloudflare-api.yml"
   pull_request:
     paths:
@@ -30,6 +32,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test identifier lookup index builder
+        run: python3 tests/test-build-identifier-lookup-index.py
 
       - name: Validate Wrangler JSONC
         run: node -e "JSON.parse(require('node:fs').readFileSync('cloudflare/coc-id-lio-api/wrangler.jsonc', 'utf8'))"
