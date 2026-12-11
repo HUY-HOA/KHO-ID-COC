@@ -39,6 +39,12 @@ paths:
                   capabilities:
                     type: array
                     items: { type: string }
+                  entity_categories:
+                    type: array
+                    description: APK-backed game entity categories supported by game-entity search and lookup.
+                    items:
+                      type: string
+                      enum: [buildings, defenses, troops, heroes, spells, traps, pets, hero_equipment, guardians, squads, capital_buildings, capital_troops, capital_spells, capital_traps, capital_districts, capital_squads, obstacles, capital_obstacles, scenery, skins, village_objects, capital_village_objects, apprentices, seasonal_defenses, seasonal_defense_archetypes, mini_levels]
                   generated_at: { type: string, format: date-time }
   /v1/catalog/latest:
     get:
