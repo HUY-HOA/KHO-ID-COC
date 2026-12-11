@@ -57,6 +57,15 @@ class ClashArchiveClient(
         val assetRecords: List<JSONObject>
     )
 
+    data class LocalizationResult(
+        val gameDataVersion: String,
+        val tid: String,
+        val language: String,
+        val found: Boolean,
+        val matchedRecords: Int,
+        val translations: List<JSONObject>
+    )
+
     @Volatile
     private var cachedLatestVersion: String? = null
 
@@ -180,6 +189,41 @@ class ClashArchiveClient(
 
     fun lookupAssetPath(assetPath: String): AssetIdentifierResult =
         lookupAssetIdentifier("path", assetPath)
+
+    /**
+     * Resolves an exact TID or InfoTID to source-backed localized text.
+     * Defaults to Vietnamese; use "en" for the English texts table.
+     */
+    @Throws(IOException::class)
+    fun lookupLocalization(tid: String, language: String = "vi"): LocalizationResult {
+        val normalizedTid = tid.trim()
+        val normalizedLanguage = language.trim().lowercase()
+        require(normalizedTid.matches(Regex("^[A-Za-z0-9_]{1,120}$"))) {
+            "TID must contain 1–120 letters, digits or underscores."
+        }
+        require(normalizedLanguage.matches(Regex("^[a-z]{2,3}$"))) {
+            "Language must be a 2–3 letter language code."
+        }
+
+        val payload = getJson(
+            "v1/lookup/localization",
+            mapOf("tid" to normalizedTid, "language" to normalizedLanguage)
+        )
+        val catalog = payload.optJSONObject("catalog") ?: JSONObject()
+        val rows = payload.optJSONArray("translations") ?: JSONArray()
+        val translations = ArrayList<JSONObject>(rows.length())
+        for (index in 0 until rows.length()) {
+            rows.optJSONObject(index)?.let(translations::add)
+        }
+        return LocalizationResult(
+            gameDataVersion = catalog.optString("game_data_version", ""),
+            tid = normalizedTid,
+            language = normalizedLanguage,
+            found = payload.optBoolean("found", false),
+            matchedRecords = payload.optInt("matched_records", 0),
+            translations = translations
+        )
+    }
 
     /**
      * Downloads a catalog asset to app cache and validates its SHA-256.
