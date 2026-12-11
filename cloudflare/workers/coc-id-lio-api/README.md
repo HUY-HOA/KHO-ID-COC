@@ -25,6 +25,7 @@ The config binds the existing KV namespace `COC_ID_CACHE` and D1 database `DB`. 
 | GET | `/v1/catalog/versions` | Known catalog version history |
 | GET | `/v1/search/global-ids?q=Town%20Hall&limit=30` | Search by GlobalID, source name, TID, table or source file |
 | GET | `/v1/lookup/global-id?value=1000001` | One-call GlobalID + exact asset-map lookup |
+| GET | `/v1/lookup/asset-identifier?namespace=short_id&value=3788967` | Exact ShortID, UUID or asset-path lookup |
 | GET/HEAD | `/data/...` | Versioned JSON and stored binaries |
 
 ### Search response
@@ -34,6 +35,10 @@ Returns `schema_version`, `catalog`, the normalized `query`, `total_matches`, an
 ### Lookup response
 
 Returns `schema_version`, `catalog`, `query`, `found`, `global_id_record`, `asset_map_entry`, flattened `references`, `unresolved_references`, exact `assets`, and counts. An asset is not a downloadable binary unless `stored_in_repository=true` and `storage_path` is present. The app should download through `/data/generated/{game_data_version}/{storage_path}` and verify the returned bytes against `sha256`.
+
+### Asset-identifier lookup
+
+Use `GET /v1/lookup/asset-identifier?namespace=short_id&value=3788967`, where `namespace` is exactly one of `short_id`, `uuid`, or `path`. The service resolves the matching reverse index and exact asset-key records. These namespaces are not interchangeable: do not pass a GlobalID as a ShortID or UUID.
 
 ## Design and safety
 
