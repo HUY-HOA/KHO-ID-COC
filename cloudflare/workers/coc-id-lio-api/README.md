@@ -26,6 +26,7 @@ The config binds the existing KV namespace `COC_ID_CACHE` and D1 database `DB`. 
 | GET | `/v1/search/global-ids?q=Town%20Hall&limit=30` | Search by GlobalID, source name, TID, table or source file |
 | GET | `/v1/lookup/global-id?value=1000001` | One-call GlobalID + exact asset-map lookup |
 | GET | `/v1/lookup/asset-identifier?namespace=short_id&value=3788967` | Exact ShortID, UUID or asset-path lookup |
+| GET | `/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` | Exact TID/InfoTID localized text with source row |
 | GET/HEAD | `/data/...` | Versioned JSON and stored binaries |
 
 ### Search response
@@ -50,3 +51,8 @@ Use `GET /v1/lookup/asset-identifier?namespace=short_id&value=3788967`, where `n
 - Catalog paths are checked before proxying. Asset binaries are streamed from the public repository.
 - Search and lookup preserve source references and unresolved rows; they do not infer missing IDs or asset mappings.
 - CORS is enabled for read-only GET access by mobile and web clients. Do not embed a GitHub PAT in any client app.
+
+
+### Localization lookup
+
+Use `GET /v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` to retrieve the exact translation row from the current APK-derived localization table. The default language is `vi`; `en` maps to the base `localization/texts.csv` table. The response includes the translated text, language code, exact localization table, source CSV and row index. Unsupported languages and malformed TID values are rejected.

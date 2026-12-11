@@ -85,6 +85,23 @@ final byPath = await archive.lookupAssetPath('sc/buildings.sc');
 
 Each lookup returns the exact matched reverse-index record and asset metadata. It does not convert the supplied value into another identifier type.
 
+## Resolve TID / InfoTID localization
+
+```dart
+final localized = await archive.lookupLocalization(
+  'TID_BUILDING_CANNON',
+  language: 'vi', // Defaults to Vietnamese.
+);
+final text = localized.translations.firstOrNull?.text;
+
+final english = await archive.lookupLocalization(
+  'TID_BUILDING_CANNON',
+  language: 'en', // Uses localization/texts.csv.
+);
+```
+
+Each translation includes its TID, language, table, source CSV, row index, text column and exact text value. The server rejects language codes that are not present in the active catalog.
+
 ## Download and verify an asset
 
 ```dart

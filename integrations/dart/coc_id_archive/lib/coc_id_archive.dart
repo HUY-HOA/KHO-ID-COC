@@ -114,6 +114,59 @@ class AssetIdentifierLookupResult {
   final Map<String, dynamic> counts;
   final Map<String, dynamic> raw;
 }
+class LocalizationEntry {
+  const LocalizationEntry({
+    required this.tid,
+    required this.language,
+    required this.table,
+    required this.sourceFile,
+    required this.sourceRowIndex,
+    required this.textField,
+    required this.text,
+  });
+
+  final String tid;
+  final String language;
+  final String table;
+  final String sourceFile;
+  final int? sourceRowIndex;
+  final String? textField;
+  final String? text;
+
+  factory LocalizationEntry.fromJson(Map<String, dynamic> json) {
+    return LocalizationEntry(
+      tid: json['tid']?.toString() ?? '',
+      language: json['language']?.toString() ?? '',
+      table: json['table']?.toString() ?? '',
+      sourceFile: json['source_file']?.toString() ?? '',
+      sourceRowIndex: json['source_row_index'] is num
+          ? (json['source_row_index'] as num).toInt()
+          : null,
+      textField: json['text_field']?.toString(),
+      text: json['text']?.toString(),
+    );
+  }
+}
+
+class LocalizationLookupResult {
+  const LocalizationLookupResult({
+    required this.catalog,
+    required this.tid,
+    required this.language,
+    required this.found,
+    required this.matchedRecords,
+    required this.translations,
+    required this.raw,
+  });
+
+  final CatalogProvenance catalog;
+  final String tid;
+  final String language;
+  final bool found;
+  final int matchedRecords;
+  final List<LocalizationEntry> translations;
+  final Map<String, dynamic> raw;
+}
 class _DigestCollector implements Sink<Digest> {
   Digest? digest;
 
@@ -455,6 +508,43 @@ class CocIdArchiveClient {
         await tempDirectory.delete(recursive: true);
       }
     }
+  }
+
+  /// Resolves a TID/InfoTID to the exact text stored in one APK localization table.
+  /// Defaults to Vietnamese; pass en for the base English texts table.
+  Future<LocalizationLookupResult> lookupLocalization(
+    String tid, {
+    String language = 'vi',
+  }) async {
+    final normalizedTid = tid.trim();
+    final normalizedLanguage = language.trim().toLowerCase();
+    if (!RegExp(r'^[A-Za-z0-9_]{1,120}$').hasMatch(normalizedTid)) {
+      throw ArgumentError.value(tid, 'tid', 'Expected 1–120 letters, digits or underscores.');
+    }
+    if (!RegExp(r'^[a-z]{2,3}$').hasMatch(normalizedLanguage)) {
+      throw ArgumentError.value(language, 'language', 'Expected a 2–3 letter language code.');
+    }
+    final json = await _getJson('v1/lookup/localization', {
+      'tid': normalizedTid,
+      'language': normalizedLanguage,
+    });
+    final catalogJson = json['catalog'];
+    final translationRows = json['translations'];
+    return LocalizationLookupResult(
+      catalog: CatalogProvenance(
+        catalogJson is Map ? Map<String, dynamic>.from(catalogJson) : const {},
+      ),
+      tid: normalizedTid,
+      language: normalizedLanguage,
+      found: json['found'] == true,
+      matchedRecords: (json['matched_records'] as num?)?.toInt() ?? 0,
+      translations: translationRows is List
+          ? translationRows.whereType<Map>().map((row) {
+              return LocalizationEntry.fromJson(Map<String, dynamic>.from(row));
+            }).toList(growable: false)
+          : const [],
+      raw: Map<String, dynamic>.unmodifiable(json),
+    );
   }
 
   String _validateStoragePath(String path) {

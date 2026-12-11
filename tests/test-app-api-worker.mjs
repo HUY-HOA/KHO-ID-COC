@@ -265,3 +265,47 @@ test("UUID asset lookup normalizes hexadecimal letter case", async () => {
   assert.equal(body.query.value, uuid.toLowerCase());
   assert.equal(body.found, true);
 });
+
+test("Vietnamese localization lookup returns the exact TID, text and source row", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.catalog.game_data_version, "19.32.2");
+  assert.equal(body.query.type, "TID");
+  assert.equal(body.query.value, "TID_BUILDING_CANNON");
+  assert.equal(body.query.language, "vi");
+  assert.equal(body.found, true);
+  assert.equal(body.translations[0].text, "Đại bác");
+  assert.equal(body.translations[0].source_row_index, 18);
+  assert.equal(body.translations[0].source_file, "localization/vi.csv");
+});
+
+test("English localization lookup maps en to the source texts table", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=en"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.translations[0].language, "en");
+  assert.equal(body.translations[0].table, "localization/texts");
+  assert.equal(body.translations[0].text, "Cannon");
+});
+
+test("localization lookup rejects invalid TIDs and unsupported languages", async () => {
+  const runtime = await createRuntime();
+  const badTid = await runtime.dispatch(
+    "/v1/lookup/localization?tid=..%2Fprivate&language=vi"
+  );
+  assert.equal(badTid.status, 400);
+  const unsupported = await runtime.dispatch(
+    "/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=zz"
+  );
+  assert.equal(unsupported.status, 400);
+  const payload = await unsupported.json();
+  assert.ok(payload.available_languages.includes("vi"));
+});

@@ -161,6 +161,107 @@ void main() {
       client.close();
     });
 
+    test('localization lookup returns translated text and source provenance', () async {
+      Uri? requested;
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requested = request.url;
+          return http.Response.bytes(
+            utf8.encode(jsonEncode({
+              'schema_version': 1,
+              'catalog': {
+                'game_data_version': '19.32.2',
+                'source_apk_build_version': '19.32.4',
+                'source_apk_sha256': 'a' * 64,
+                'coverage_status': 'partial',
+              },
+              'query': {
+                'type': 'TID',
+                'value': 'TID_BUILDING_CANNON',
+                'language': 'vi',
+              },
+              'found': true,
+              'matched_records': 1,
+              'translations': [
+                {
+                  'tid': 'TID_BUILDING_CANNON',
+                  'language': 'vi',
+                  'table': 'localization/vi',
+                  'source_file': 'localization/vi.csv',
+                  'source_row_index': 18,
+                  'text_field': 'VI',
+                  'text': 'Đại bác',
+                }
+              ],
+            })),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }),
+      );
+
+      final result = await client.lookupLocalization('TID_BUILDING_CANNON');
+      expect(requested!.path, '/v1/lookup/localization');
+      expect(requested!.queryParameters, {
+        'tid': 'TID_BUILDING_CANNON',
+        'language': 'vi',
+      });
+      expect(result.found, isTrue);
+      expect(result.translations.single.text, 'Đại bác');
+      expect(result.translations.single.sourceRowIndex, 18);
+      expect(result.translations.single.sourceFile, 'localization/vi.csv');
+      client.close();
+    });
+
+    test('localization lookup accepts English and rejects malformed values', () async {
+      var requestedLanguage = '';
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requestedLanguage = request.url.queryParameters['language'] ?? '';
+          return http.Response(
+            jsonEncode({
+              'catalog': {'game_data_version': '19.32.2'},
+              'query': {
+                'type': 'TID',
+                'value': 'TID_BUILDING_CANNON',
+                'language': requestedLanguage,
+              },
+              'found': true,
+              'matched_records': 1,
+              'translations': [
+                {
+                  'tid': 'TID_BUILDING_CANNON',
+                  'language': 'en',
+                  'table': 'localization/texts',
+                  'source_file': 'localization/texts.csv',
+                  'source_row_index': 18,
+                  'text_field': 'EN',
+                  'text': 'Cannon',
+                }
+              ],
+            }),
+            200,
+          );
+        }),
+      );
+
+      final result = await client.lookupLocalization(
+        'TID_BUILDING_CANNON',
+        language: 'en',
+      );
+      expect(requestedLanguage, 'en');
+      expect(result.translations.single.text, 'Cannon');
+      await expectLater(
+        client.lookupLocalization('../private'),
+        throwsArgumentError,
+      );
+      await expectLater(
+        client.lookupLocalization('TID_BUILDING_CANNON', language: 'eng!'),
+        throwsArgumentError,
+      );
+      client.close();
+    });
+
     test('download streams to cache and verifies SHA-256', () async {
       final bytes = utf8.encode('COC-ID-LIO Dart SDK test asset');
       final checksum = sha256.convert(bytes).toString();
