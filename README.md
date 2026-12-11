@@ -322,10 +322,11 @@ Inspect an item with \`python3 scripts/query-logic-assets.py --global-id 5200000
 
 The APK-backed numeric VillageType selector is now decoded from the same-build \`deeplinks.csv\` resource and accepted only after exact source/hash validation. Latest item Base counts: 103 BUILDER, 1 HOME, 1,722 UNKNOWN (1,826 direct APK CSV item identities total). The canonical registry preserves 1,904 binary candidates and currently has 0 item-to-artwork mappings. All candidates remain NEEDS_REVIEW; overall coverage is still partial. See [current technical status](docs/CURRENT-STATUS.md), [chat continuity](docs/CHAT-CONTINUITY.md) and [Base evidence review](docs/ARTWORK-BASE-EVIDENCE-REVIEW.md).
 
-## Community browser and Android copy-in client
+## Community browser and app integration clients
 
 - Static community browser/PWA: [docs/community](docs/community/) — uses the same app-facing search/lookup API and loads detail only when a result is opened.
-- Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file with `searchGlobalIds()`, `lookupGlobalId()` and version-pinned, SHA-256-verified `downloadAsset()`.
+- Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file with GlobalID search/detail, ShortID/UUID/path lookup and version-pinned SHA-256-verified downloads.
+- Flutter/Dart SDK: [integrations/dart/coc_id_archive/README.md](integrations/dart/coc_id_archive/README.md) — typed async client for GlobalID and asset-namespace lookups, streamed downloads and SHA-256 verification.
 - Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
 - Current exact asset references on the working catalog branch: **14,167 matched / 3 unresolved** out of 14,170. The three Town Hall base exports remain unresolved until their exact container is proven.
 
@@ -339,5 +340,6 @@ The community browser/PWA is already served by Cloudflare Workers. The read-only
 - Latest catalog: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/catalog/latest
 - GlobalID search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/global-ids?q=Town%20Hall&limit=30`
 - One-call GlobalID detail: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/global-id?value=1000001`
+- ShortID/UUID/path lookup: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/asset-identifier?namespace=short_id&value=3788967`
 - OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
 - Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
