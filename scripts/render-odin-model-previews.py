@@ -222,8 +222,7 @@ def build_candidates(
 
 def load_sctx_preview_decoder(catalog_root: Path):
     """Load the archive's pinned SCTX parser and ASTC mip-zero decoder."""
-    scripts = catalog_root.parents[1] / "scripts"
-    source = scripts / "build-sctx-contact-sheets.py"
+    source = Path(__file__).resolve().with_name("build-sctx-contact-sheets.py")
     spec = importlib.util.spec_from_file_location("coc_sctx_preview_helper", source)
     require(spec is not None and spec.loader is not None,
             f"Cannot load archive SCTX preview helper: {source}")
