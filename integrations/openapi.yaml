@@ -226,7 +226,7 @@ paths:
   /v1/search/game-entities:
     get:
       tags: [GameData]
-      summary: Search APK-derived buildings, defenses, troops, heroes, spells, traps and pets
+      summary: Search APK-derived game entities, equipment, Clan Capital content, skins and scenery
       operationId: searchGameEntities
       parameters:
         - name: q
@@ -240,7 +240,7 @@ paths:
           description: Omit to search all categories. The all-category view does not duplicate the defense-only subset.
           schema:
             type: string
-            enum: [buildings, defenses, troops, heroes, spells, traps, pets]
+            enum: [buildings, defenses, troops, heroes, spells, traps, pets, hero_equipment, guardians, squads, capital_buildings, capital_troops, capital_spells, capital_traps, capital_districts, capital_squads, obstacles, capital_obstacles, scenery, skins, village_objects, capital_village_objects, apprentices, seasonal_defenses, seasonal_defense_archetypes, mini_levels]
         - name: limit
           in: query
           required: false
@@ -271,7 +271,7 @@ paths:
   /v1/lookup/game-entity:
     get:
       tags: [GameData]
-      summary: Retrieve a complete source-backed entity profile and all levels
+      summary: Retrieve a complete source-backed entity profile, levels and original source rows
       operationId: lookupGameEntity
       parameters:
         - name: value
@@ -285,7 +285,7 @@ paths:
           required: false
           schema:
             type: string
-            enum: [buildings, defenses, troops, heroes, spells, traps, pets]
+            enum: [buildings, defenses, troops, heroes, spells, traps, pets, hero_equipment, guardians, squads, capital_buildings, capital_troops, capital_spells, capital_traps, capital_districts, capital_squads, obstacles, capital_obstacles, scenery, skins, village_objects, capital_village_objects, apprentices, seasonal_defenses, seasonal_defense_archetypes, mini_levels]
       responses:
         "200":
           description: Exact matches and full entity if one unique match exists
@@ -454,7 +454,7 @@ components:
             additionalProperties: true
     GameEntitySummary:
       type: object
-      required: [category, name, source_table, source_file, source_row_index, level_count]
+      required: [category, name, source_table, source_file, source_row_index, level_count, source_row_count]
       properties:
         category: { type: string }
         name: { type: string }
@@ -467,12 +467,15 @@ components:
         source_table: { type: string }
         source_file: { type: string }
         source_row_index: { type: integer }
-        level_count: { type: integer }
+        level_count: { type: integer, description: Number of source rows with a recognized level field. }
+        source_row_count: { type: integer, description: Number of original grouped source rows retained in the profile. }
     GameEntityLevel:
       type: object
-      required: [source_row_index, fields]
+      required: [source_row_index, fields, row_kind]
       properties:
         level: { type: [string, "null"] }
+        level_field: { type: [string, "null"], description: Exact APK source column used for the level value. }
+        row_kind: { type: string, enum: [level, source_row] }
         source_row_index: { type: integer }
         fields:
           type: object
