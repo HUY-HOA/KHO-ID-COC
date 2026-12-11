@@ -428,6 +428,77 @@ void main() {
       client.close();
     });
 
+    test('3D lookup preserves direct dependencies and blocks metadata-only downloads', () async {
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          expect(request.url.path, '/v1/lookup/3d-assets');
+          expect(request.url.queryParameters, {'global_id': '52000000'});
+          return http.Response(
+            jsonEncode({
+              'catalog': {
+                'game_data_version': '19.32.2',
+                'source_apk_build_version': '19.32.4',
+                'source_apk_sha256': 'a' * 64,
+                'coverage_status': 'partial',
+              },
+              'query': {'global_id': '52000000'},
+              'found': true,
+              'entity_name': 'BarbarianKingDefault',
+              'tid': 'TID_BARBARIAN_KING',
+              'total_references': 2,
+              'stored_reference_count': 1,
+              'unique_stored_binary_count': 1,
+              'metadata_only_count': 1,
+              'references': [
+                {
+                  'source_field': 'Geometry',
+                  'source_value': 'sc3d/barbking_default_geo.glb',
+                  'binary_status': 'STORED_SIZE_SHA256_VERIFIED',
+                  'downloadable': true,
+                  'storage_path': '3d-assets/sc3d/barbking_default_geo.glb',
+                  'size_bytes': 1234,
+                  'sha256': 'b' * 64,
+                },
+                {
+                  'source_field': 'NormalMap',
+                  'source_value': 'sc3d/barbking_default_normal.sctx',
+                  'binary_status': 'EXACT_METADATA_ONLY',
+                  'downloadable': false,
+                  'storage_path': null,
+                  'size_bytes': null,
+                  'sha256': null,
+                },
+              ],
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+
+      final result = await client.lookup3dAssets(' 52000000 ');
+      expect(result.catalog.gameDataVersion, '19.32.2');
+      expect(result.globalId, '52000000');
+      expect(result.found, isTrue);
+      expect(result.entityName, 'BarbarianKingDefault');
+      expect(result.totalReferences, 2);
+      expect(result.storedReferenceCount, 1);
+      expect(result.metadataOnlyCount, 1);
+      expect(result.references[0]['source_field'], 'Geometry');
+      expect(result.references[0]['downloadable'], isTrue);
+      expect(result.references[1]['binary_status'], 'EXACT_METADATA_ONLY');
+
+      await expectLater(
+        client.download3dAsset(
+          result.references[1],
+          gameDataVersion: result.catalog.gameDataVersion,
+          destinationDirectory: Directory.systemTemp,
+        ),
+        throwsStateError,
+      );
+      client.close();
+    });
+
     test('download streams to cache and verifies SHA-256', () async {
       final bytes = utf8.encode('COC-ID-LIO Dart SDK test asset');
       final checksum = sha256.convert(bytes).toString();
