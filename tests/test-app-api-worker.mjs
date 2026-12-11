@@ -315,6 +315,9 @@ test("game entity lookup resolves hero and spell profiles by exact TID", async (
   );
   assert.equal(heroResponse.status, 200);
   const heroBody = await heroResponse.json();
+  assert.equal(heroBody.found, true, JSON.stringify(heroBody));
+  assert.equal(heroBody.match_count, 1, JSON.stringify(heroBody.matches));
+  assert.equal(heroBody.matches[0].name, "Barbarian King");
   assert.equal(heroBody.entity.name, "Barbarian King");
   assert.ok(heroBody.entity.level_count > 1);
   assert.equal(heroBody.entity.levels[0].fields.TID, "TID_BARBARIAN_KING");
@@ -331,7 +334,7 @@ test("game entity lookup resolves hero and spell profiles by exact TID", async (
 test("defense entity lookup returns defense class and all cannon levels", async () => {
   const runtime = await createRuntime();
   const response = await runtime.dispatch(
-    "/v1/lookup/game-entity?value=TID_BUILDING_CANNON&category=defenses"
+    "/v1/lookup/game-entity?value=1000008&category=defenses"
   );
   assert.equal(response.status, 200);
   const body = await response.json();
@@ -342,6 +345,20 @@ test("defense entity lookup returns defense class and all cannon levels", async 
   assert.equal(body.entity.levels[0].fields.BuildingClass, "Defense");
   assert.equal(body.entity.levels[0].fields.DPS, "7");
   assert.equal(body.entity.levels[0].fields.AttackSpeed, "800");
+});
+
+test("duplicate defense TID is explicitly ambiguous and never selects an unused row", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_BUILDING_CANNON&category=defenses"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.ambiguous, true);
+  assert.ok(body.match_count > 1);
+  assert.equal(body.entity, null);
+  assert.ok(body.matches.some(item => item.global_id === "1000008" && item.name === "Cannon"));
 });
 
 test("game entity endpoints validate category and report missing entities", async () => {
