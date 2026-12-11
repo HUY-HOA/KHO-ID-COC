@@ -22,7 +22,9 @@ def digest(data: bytes) -> str:
 
 class OdinPreviewCandidateTests(unittest.TestCase):
     def fixture(self):
-        root = Path(tempfile.mkdtemp())
+        workspace = Path(tempfile.mkdtemp())
+        root = workspace / "data/generated/19.32.2"
+        (workspace / "data").mkdir(parents=True, exist_ok=True)
         model = root / "3d-assets/sc3d/test_model.glb"
         texture = root / "3d-assets/sc3d/test_texture.sctx"
         material = root / "3d-assets/sc3d/test_material.sctx"
@@ -33,6 +35,21 @@ class OdinPreviewCandidateTests(unittest.TestCase):
         model.write_bytes(model_bytes)
         texture.write_bytes(texture_bytes)
         material.write_bytes(material_bytes)
+        (workspace / "data/latest.json").write_text(json.dumps({
+            "active_catalog": {
+                "game_data_version": "19.32.2",
+                "source_apk_build_version": "19.32.4",
+                "source_apk_sha256": "a" * 64,
+            }
+        }), encoding="utf-8")
+        (root / "3d-assets/manifest.json").write_text(json.dumps({
+            "assets": [{
+                "stored_path": "sc3d/test_model.glb",
+                "size_bytes": len(model_bytes),
+                "sha256": digest(model_bytes),
+                "extension": ".glb",
+            }]
+        }), encoding="utf-8")
 
         def ref(field, value, path, data, global_id="52000000", row=3):
             return {
@@ -53,7 +70,11 @@ class OdinPreviewCandidateTests(unittest.TestCase):
             }
 
         links = {
-            "catalog": {"gameDataVersion": "19.32.2"},
+            "catalog": {
+                "gameDataVersion": "19.32.2",
+                "sourceApkBuildVersion": "19.32.4",
+                "sourceApkSha256": "a" * 64,
+            },
             "references": [
                 ref("Geometry", "sc3d/test_model.glb", "3d-assets/sc3d/test_model.glb", model_bytes),
                 ref("Texture", "sc3d/test_texture.sctx", "3d-assets/sc3d/test_texture.sctx", texture_bytes),
@@ -71,10 +92,12 @@ class OdinPreviewCandidateTests(unittest.TestCase):
             ],
         }
         odin = {
-            "catalog": {"gameDataVersion": "19.32.2"},
+            "catalog": {"gameDataVersion": None},
             "models": [{
                 "storedPath": "sc3d/test_model.glb",
                 "archivePath": "assets/sc3d/test_model.glb",
+                "manifestSizeBytes": len(model_bytes),
+                "manifestSha256": digest(model_bytes),
                 "metadata": {
                     "counts": {"primitives": 2},
                     "odin": {"meshDataInfoCount": 1, "materialCount": 1},
@@ -108,6 +131,22 @@ class OdinPreviewCandidateTests(unittest.TestCase):
         root, odin, links = self.fixture()
         links["catalog"]["gameDataVersion"] = "19.31.0"
         with self.assertRaisesRegex(MODULE.PreviewError, "Fingerprint mismatch"):
+            MODULE.build_candidates(root, odin, links)
+
+
+    def test_rejects_active_fingerprint_mismatch(self):
+        root, odin, links = self.fixture()
+        latest_path = root.parents[2] / "data/latest.json"
+        latest = json.loads(latest_path.read_text(encoding="utf-8"))
+        latest["active_catalog"]["game_data_version"] = "19.31.0"
+        latest_path.write_text(json.dumps(latest), encoding="utf-8")
+        with self.assertRaisesRegex(MODULE.PreviewError, "differs from active fingerprint"):
+            MODULE.build_candidates(root, odin, links)
+
+    def test_rejects_odin_report_that_does_not_match_3d_manifest(self):
+        root, odin, links = self.fixture()
+        odin["models"][0]["manifestSha256"] = "0" * 64
+        with self.assertRaisesRegex(MODULE.PreviewError, "differs from active 3D manifest"):
             MODULE.build_candidates(root, odin, links)
 
     def test_rejects_path_traversal(self):
