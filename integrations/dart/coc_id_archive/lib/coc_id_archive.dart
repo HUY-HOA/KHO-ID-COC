@@ -93,6 +93,34 @@ class GlobalIdLookupResult {
   final Map<String, dynamic> raw;
 }
 
+/// Exact APK-authored GLB/SCTX dependencies for one direct GlobalID.
+class ThreeDAssetLookupResult {
+  const ThreeDAssetLookupResult({
+    required this.catalog,
+    required this.globalId,
+    required this.found,
+    required this.entityName,
+    required this.tid,
+    required this.totalReferences,
+    required this.storedReferenceCount,
+    required this.uniqueStoredBinaryCount,
+    required this.metadataOnlyCount,
+    required this.references,
+    required this.raw,
+  });
+
+  final CatalogProvenance catalog;
+  final String globalId;
+  final bool found;
+  final String? entityName;
+  final String? tid;
+  final int totalReferences;
+  final int storedReferenceCount;
+  final int uniqueStoredBinaryCount;
+  final int metadataOnlyCount;
+  final List<Map<String, dynamic>> references;
+  final Map<String, dynamic> raw;
+}
 class AssetIdentifierLookupResult {
   const AssetIdentifierLookupResult({
     required this.catalog,
