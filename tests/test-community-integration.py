@@ -155,6 +155,7 @@ class CommunityIntegrationTests(unittest.TestCase):
             "searchGameEntities",
             "lookupGameEntity",
             "lookup3dAssets",
+            '"/v1/lookup/3d-assets"',
             "logic-3d-asset-links.json",
             "app-entity-index",
             "game-entity-search",
@@ -182,6 +183,9 @@ class CommunityIntegrationTests(unittest.TestCase):
             "lookupAssetIdentifier",
             "searchGameEntities",
             "lookupGameEntity",
+            "lookup3dAssets",
+            "download3dAsset",
+            "ThreeDAssetLookupResult",
             "GameEntityProfile",
             "GameEntityLevel",
             "downloadAsset",
@@ -195,6 +199,9 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("lookupUuid", readme)
         self.assertIn("lookupAssetPath", readme)
         self.assertIn("lookupLocalization", readme)
+        self.assertIn("lookup3dAssets", readme)
+        self.assertIn("download3dAsset", readme)
+        self.assertIn("/v1/lookup/3d-assets", readme)
 
     def test_app_entity_index_covers_core_categories_and_retains_source_rows(self):
         manifest_path = ROOT / "data" / "generated" / "19.32.2" / "app-entity-index" / "manifest.json"
