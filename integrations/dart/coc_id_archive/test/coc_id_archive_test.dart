@@ -126,6 +126,7 @@ void main() {
                   'source_file': 'logic/characters.csv',
                   'source_row_index': 3,
                   'level_count': 14,
+                  'source_row_count': 14,
                 }
               ],
             }),
@@ -168,6 +169,7 @@ void main() {
             'source_file': 'logic/characters.csv',
             'source_row_index': 3,
             'level_count': 2,
+            'source_row_count': 2,
           };
           return http.Response(
             jsonEncode({
@@ -182,6 +184,8 @@ void main() {
                 'levels': [
                   {
                     'level': '1',
+                    'level_field': 'Level',
+                    'row_kind': 'level',
                     'source_row_index': 3,
                     'fields': {
                       'Hitpoints': '45',
@@ -191,6 +195,8 @@ void main() {
                   },
                   {
                     'level': '2',
+                    'level_field': 'Level',
+                    'row_kind': 'level',
                     'source_row_index': 4,
                     'fields': {'Hitpoints': '54', 'DPS': '11'},
                   }
@@ -214,6 +220,34 @@ void main() {
       expect(result.entity!.levels.first.fields['DPS'], '9');
       expect(result.entity!.levels.first.fields['AttackSpeed'], '1000');
       expect(result.entity!.levels.first.fields['AttackSpeed'], isA<String>());
+      expect(result.entity!.levels.first.levelField, 'Level');
+      expect(result.entity!.levels.first.rowKind, 'level');
+      expect(result.entity!.summary.sourceRowCount, 2);
+      client.close();
+    });
+
+    test('game entity SDK accepts the APK-backed Hero Equipment category', () async {
+      Uri? requested;
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requested = request.url;
+          return http.Response(
+            jsonEncode({
+              'catalog': {'game_data_version': '19.32.2'},
+              'query': {'value': 'Barbarian Puppet', 'category': 'hero_equipment'},
+              'total_matches': 0,
+              'results': [],
+            }),
+            200,
+          );
+        }),
+      );
+      final result = await client.searchGameEntities(
+        'Barbarian Puppet',
+        category: 'hero_equipment',
+      );
+      expect(requested!.queryParameters['category'], 'hero_equipment');
+      expect(result.results, isEmpty);
       client.close();
     });
 
