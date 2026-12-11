@@ -545,14 +545,11 @@ Both mobile SDKs expose the new calls:
 - Kotlin: `lookupShortId()`, `lookupUuid()`, `lookupAssetPath()`.
 - Dart/Flutter: `lookupShortId()`, `lookupUuid()`, `lookupAssetPath()`.
 
-The API Worker was redeployed successfully on 2026-12-11 with deployment ID `624501fcd63d432e8dc8b271cefd05b5`, version ID `624501fc-d63d-432e-8dc8-b271cefd05b5`, 100% traffic. Existing KV `COC_ID_CACHE`, D1 `DB`, read-only routes and workers.dev subdomain were retained.
+The API Worker was redeployed successfully on 2026-12-11 with final deployment ID `158630ca-e1b7-4d2c-b791-b1b282793dd9`, version ID `11546c31-50a8-412c-aeb6-bb218b69a048`, 100% traffic. This version includes case-normalized UUID lookup and exact ShortID/UUID/path resolution. Existing KV `COC_ID_CACHE`, D1 `DB`, read-only routes and workers.dev subdomain were retained.
 
 Validation:
-- PR integration workflow [48708131568](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708131568): success; tests API syntax, live catalog fixtures for ShortID/UUID, invalid namespace/path rejection, cache, read-only policy, community Worker and OpenAPI contract.
-- PR ID lookup workflow [48708131547](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708131547): success.
-- PR Dart SDK workflow [48708131494](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708131494): success; format, analyze and all unit tests.
-- Main ID lookup workflow [48708268771](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708268771): success.
-- Main integration workflow [48708268797](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708268797): success.
-- Main Dart workflow [48708268803](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708268803): queued/running at the time this status note was drafted; the PR run above already validated the same merged source.
+- Final main integration workflow [48708476000](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708476000): success; tests API syntax/runtime against the checked-in catalog, exact ShortID/UUID/path lookups, uppercase UUID normalization, unsafe path/namespace rejection, cache, read-only policy, community Worker and OpenAPI contract.
+- Main ID lookup workflow [48708476109](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708476109): success.
+- Final main Dart SDK workflow [48708500208](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708500208): success; `dart format`, `dart analyze` and all unit tests, including ShortID, UUID and positive asset-path lookup.
 
 The new API deployment was confirmed through Cloudflare's account control plane and deployment traffic allocation. A direct external HTTP smoke test from this execution environment remains unavailable; public endpoint behaviour is runtime-tested against the checked-in APK catalog in GitHub Actions.
