@@ -306,3 +306,13 @@ Search returns summaries. Lookup returns an entity profile with `levels[]`; each
 Supported categories are: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets`, `hero_equipment`, `guardians`, `squads`, `capital_buildings`, `capital_troops`, `capital_spells`, `capital_traps`, `capital_districts`, `capital_squads`, `obstacles`, `capital_obstacles`, `scenery`, `skins`, `village_objects`, `capital_village_objects`, `apprentices`, `seasonal_defenses`, `seasonal_defense_archetypes` and `mini_levels`.
 
 Both Android/Kotlin and Dart/Flutter clients expose typed search and lookup methods. The Kotlin implementation is blocking and must run on a background thread; Dart methods are asynchronous. Values such as `DPS`, `AttackSpeed`, `Hitpoints`, costs and upgrade times are returned as source strings. The API does not infer seconds, convert game ticks, calculate hidden stats or imply that every source field exists for every entity.
+
+## 16. Exact 3D model and texture dependencies
+
+Use the new endpoint to get the direct APK source-field references for a GlobalID:
+
+```http
+GET /v1/lookup/3d-assets?global_id=52000000
+```
+
+The result preserves source table, CSV row, source field, original path, asset UUID/type and binary status. It emits `download_url` only for a binary stored in the versioned archive with matching manifest size and SHA-256. An exact metadata-only reference remains visible for traceability but has `downloadable=false` and `download_url=null`. This endpoint does not mean the model is renderer-ready or that its artwork mapping has been approved; clients must still resolve all required material, texture, animation and renderer dependencies.
