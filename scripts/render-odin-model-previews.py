@@ -391,11 +391,7 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
     import bpy
     import addon_utils
 
-    """Enable the Khronos importer and explicitly inject Supercell's user extension."""
-    addon_path = str(addon_root.resolve())
-    if addon_path not in sys.path:
-        sys.path.insert(0, addon_path)
-
+    """Enable the pinned Supercell extension from Blender's user_default repository."""
     image_converter = ModuleType("gltf_image_converter")
     image_converter.decode_sctx = decode_sctx
     image_converter.SUPPORTED_CONVERTER_EXTENSIONS = [".sctx"]
@@ -403,21 +399,26 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
     install_offline_neko_api_stubs()
 
     addon_utils.enable("io_scene_gltf2", default_set=False, persistent=False)
-    gltf_addon = sys.modules.get("io_scene_gltf2")
-    require(gltf_addon is not None,
-            "Blender's Khronos io_scene_gltf2 add-on did not load")
     require("io_scene_gltf2" in bpy.context.preferences.addons,
             "Khronos io_scene_gltf2 is not enabled in Blender preferences")
 
-    import gltf_supercell_io
-    gltf_supercell_io.start_asset_worker = lambda: None
+    # The workflow installs the pinned package as a real Blender extension.
+    # Its namespace must match the add-on key used by get_prefs() and by the
+    # Khronos importer's automatic glTF2ImportUserExtension discovery.
+    extension_module_name = "bl_ext.user_default.gltf_supercell_io"
+    addon = importlib.import_module(extension_module_name)
+    addon.start_asset_worker = lambda: None
 
-    texture_loader = importlib.import_module("gltf_supercell_io.com.net.texture_loader")
+    texture_loader = importlib.import_module(
+        extension_module_name + ".com.net.texture_loader"
+    )
     texture_loader.download_raw_texture = lambda *args, **kwargs: None
     texture_loader.convert_texture = lambda *args, **kwargs: None
     texture_loader.convert_user_texture = lambda *args, **kwargs: None
 
-    texture_module = importlib.import_module("gltf_supercell_io.com.shader.importer")
+    texture_module = importlib.import_module(
+        extension_module_name + ".com.shader.importer"
+    )
     texture_requests: list[str] = []
     original_load_texture = texture_module.ShaderImporter.load_texture_image
 
@@ -429,32 +430,23 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
 
     texture_module.ShaderImporter.load_texture_image = tracked_load_texture
 
-    # Register scene properties/classes and SC glTF patches, but do not depend
-    # on addon_utils treating this cloned extension directory as an installed add-on.
-    gltf_supercell_io.register()
-    import_extension = gltf_supercell_io.glTF2ImportUserExtension()
+    # Enable only after replacing the worker and every network texture entry
+    # point. Blender now registers AddonPreferences and exposes local texture
+    # lookup preferences, while io_scene_gltf2 discovers the import extension.
+    addon_utils.enable(extension_module_name, default_set=False, persistent=False)
+    require(extension_module_name in bpy.context.preferences.addons,
+            "Pinned Supercell extension is not enabled in Blender preferences")
+
+    addon_preferences = bpy.context.preferences.addons[extension_module_name]
+    require(addon_preferences.preferences is not None,
+            "Supercell AddonPreferences were not registered")
+    extension_instance = addon.glTF2ImportUserExtension()
     extension_names = {
-        item.name for item in getattr(import_extension, "extensions", [])
+        item.name for item in getattr(extension_instance, "extensions", [])
     }
     require("SC_odin_format" in extension_names,
             "Supercell import extension does not declare SC_odin_format")
-
-    from io_scene_gltf2.io.imp.gltf2_io_gltf import glTFImporter
-    original_init = glTFImporter.__init__
-
-    def init_with_supercell_extension(self, filename, import_settings):
-        custom_extensions = import_settings.setdefault("import_user_extensions", [])
-        if not any(
-            isinstance(item, gltf_supercell_io.glTF2ImportUserExtension)
-            for item in custom_extensions
-        ):
-            custom_extensions.append(import_extension)
-        return original_init(self, filename, import_settings)
-
-    glTFImporter.__init__ = init_with_supercell_extension
-    require(glTFImporter.__init__ is init_with_supercell_extension,
-            "Failed to inject the Supercell importer user extension")
-    return gltf_supercell_io, texture_requests
+    return addon, texture_requests
 
 
 def clear_scene(bpy):
