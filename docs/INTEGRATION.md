@@ -289,3 +289,18 @@ GET /v1/lookup/localization?tid=TID_BUILDING_CANNON&language=en
 ```
 
 Language defaults to `vi`. `en` resolves the base `localization/texts.csv` table; other supported language codes correspond to exact `localization/<language>.csv` tables present in the catalog manifest. The result preserves TID, language, table, source file, row index, text column and text value. Unsupported languages are rejected rather than silently falling back to a different language.
+
+
+## 15. Game entity search and profiles
+
+The current versioned entity index groups all level rows under their base object.
+
+```http
+GET /v1/search/game-entities?q=Barbarian&category=troops
+GET /v1/lookup/game-entity?value=4000000&category=troops
+GET /v1/lookup/game-entity?value=TID_BUILDING_CANNON&category=defenses
+```
+
+Search returns summaries. Lookup returns an entity profile with `levels[]`; every level includes raw source fields and the original CSV row index. Categories are `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps` and `pets`.
+
+Both Android/Kotlin and Dart/Flutter clients expose typed search and lookup methods. The Kotlin implementation is blocking and must run on a background thread; Dart methods are asynchronous. Values such as `DPS`, `AttackSpeed`, `Hitpoints`, costs and upgrade times are returned as source strings. The API does not infer seconds, convert game ticks, calculate hidden stats or imply that every source field exists for every entity.
