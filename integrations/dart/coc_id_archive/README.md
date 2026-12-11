@@ -1,0 +1,123 @@
+# COC-ID-LIO Dart SDK
+
+A typed client for Flutter and Dart mobile apps. It wraps the public read-only API, preserves catalog provenance and unresolved references, and verifies downloaded binaries before publishing them into the app cache.
+
+## Add to your app
+
+You can use the package directly from this repository:
+
+```yaml
+dependencies:
+  coc_id_archive:
+    git:
+      url: https://github.com/HUY-HOA/Clash-of-Clans-ID.git
+      path: integrations/dart/coc_id_archive
+      ref: main
+```
+
+Or use a local path while developing:
+
+```yaml
+dependencies:
+  coc_id_archive:
+    path: ../Clash-of-Clans-ID/integrations/dart/coc_id_archive
+```
+
+Run `flutter pub get` or `dart pub get`.
+
+## Initialize
+
+```dart
+import 'package:coc_id_archive/coc_id_archive.dart';
+
+final archive = CocIdArchiveClient();
+```
+
+The production API URL is configured by default:
+
+`https://coc-id-lio-api.coc-id-lio.workers.dev/`
+
+The client accepts a custom HTTPS base URL and an injected `http.Client` for custom transport, interceptors or tests.
+
+## Search by GlobalID, name or TID
+
+```dart
+final search = await archive.searchGlobalIds('Town Hall', limit: 30);
+
+for (final item in search.results) {
+  final name = item.references.isEmpty ? 'Unknown' : item.references.first.name;
+  print(item.globalId + ': ' + name);
+}
+
+print('Catalog: ' + search.catalog.gameDataVersion);
+```
+
+Search supports GlobalID, source name, TID, source table and source file. Exact GlobalID matches are returned first. The API caps results at 80.
+
+## One-call detail lookup
+
+```dart
+final detail = await archive.lookupGlobalId('1000001');
+
+if (!detail.found) {
+  // Show a not-found state.
+} else {
+  final references = detail.globalIdRecord?.references ?? const [];
+  final name = references.isEmpty ? 'Unknown' : references.first.name;
+
+  print(name);
+  print('Assets: ' + detail.assets.length.toString());
+  print('Unresolved: ' + detail.unresolvedReferences.length.toString());
+}
+```
+
+The result includes the source row references, exact asset records, unresolved mappings and the catalog version. It does not silently infer missing IDs or artwork.
+
+## Download and verify an asset
+
+```dart
+final storedAssets = detail.assets.where((asset) => asset.storedInRepository);
+if (storedAssets.isNotEmpty) {
+  final file = await archive.downloadAsset(
+    storedAssets.first,
+    gameDataVersion: detail.catalog.gameDataVersion,
+    destinationDirectory: Directory(appCacheDirectory),
+  );
+
+  // Open the verified file with the renderer for its actual asset type.
+}
+```
+
+Downloads are streamed to a temporary file. The SDK calculates SHA-256 while writing and only moves the file into the cache when the checksum matches. Existing cache entries are re-hashed before reuse. The lookup's catalog version is required so a catalog update cannot mix metadata and binary files.
+
+## Flutter repository example
+
+```dart
+class ArchiveRepository {
+  ArchiveRepository(this.client);
+
+  final CocIdArchiveClient client;
+
+  Future<List<GlobalIdRecord>> search(String query) async {
+    final result = await client.searchGlobalIds(query);
+    return result.results;
+  }
+
+  Future<GlobalIdLookupResult> details(String globalId) {
+    return client.lookupGlobalId(globalId);
+  }
+}
+```
+
+Call the client from your repository/ViewModel and publish results with Provider, Riverpod, Bloc or your existing state manager. All network methods are asynchronous.
+
+## Error handling and lifecycle
+
+- `CocIdApiException`: HTTP, network, timeout or invalid JSON errors.
+- `ArgumentError`: invalid search query, GlobalID, limit or base URL.
+- `StateError`: metadata-only asset, unsafe path, missing checksum or checksum mismatch.
+- Call `archive.close()` when finished if the SDK created the HTTP transport. An injected `http.Client` remains owned by its caller.
+
+## Scope
+
+This package covers transport, typed search/detail results and verified binary downloads. It does not decode proprietary SC/SCTX/SI formats or render GLB scenes; those handlers belong in the host app. The catalog's partial coverage and unresolved mapping states are preserved as returned by the API.
