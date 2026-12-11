@@ -316,3 +316,14 @@ GET /v1/lookup/3d-assets?global_id=52000000
 ```
 
 The result preserves source table, CSV row, source field, original path, asset UUID/type and binary status. It emits `download_url` only for a binary stored in the versioned archive with matching manifest size and SHA-256. An exact metadata-only reference remains visible for traceability but has `downloadable=false` and `download_url=null`. This endpoint does not mean the model is renderer-ready or that its artwork mapping has been approved; clients must still resolve all required material, texture, animation and renderer dependencies.
+
+The standalone CLI provides exact lookups and a normalized report:
+```bash
+python3 scripts/query-3d-assets.py --summary
+python3 scripts/query-3d-assets.py --global-id 52000000
+python3 scripts/query-3d-assets.py --global-id 52000000 --field Geometry --stored-only
+```
+
+The Android/Kotlin client exposes blocking lookup3dAssets(globalId) and download3dAsset(reference, gameDataVersion) methods plus an Executor wrapper. The Dart SDK provides asynchronous equivalents with Directory-based cache output. Both clients preserve metadata-only references but refuse to download them, pin the download to the lookup's catalog version and reuse the existing SHA-256 validation. The community browser renders the 3D dependency section in the GlobalID detail panel; it creates a binary link only when downloadable=true and the API returns a same-origin archive path.
+
+Current coverage is limited to the exact logic/skins source references. An absent GlobalID match must not be interpreted as proof that the game entity has no model or texture elsewhere in the APK.
