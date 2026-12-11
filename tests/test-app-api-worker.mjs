@@ -451,6 +451,61 @@ test("reused Lightning TID is explicitly ambiguous across source spell rows", as
   assert.ok(body.matches.some(item => item.global_id === "26000000" && item.name === "Lightning"));
 });
 
+test("extended profiles resolve hero equipment, Capital Hall and mini-level records", async () => {
+  const runtime = await createRuntime();
+
+  const equipmentResponse = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_GEAR_TITLE_BARBARIAN_CROWN&category=hero_equipment"
+  );
+  assert.equal(equipmentResponse.status, 200);
+  const equipmentBody = await equipmentResponse.json();
+  assert.equal(equipmentBody.found, true, JSON.stringify(equipmentBody.matches));
+  assert.equal(equipmentBody.ambiguous, false);
+  assert.equal(equipmentBody.entity.name, "Barbarian Puppet");
+  assert.equal(equipmentBody.entity.level_count, 18);
+  assert.equal(equipmentBody.entity.levels[0].fields.UpgradeCosts, "120");
+  assert.equal(equipmentBody.entity.levels[0].fields.UpgradeResources, "CommonOre");
+  assert.equal(equipmentBody.entity.source_table, "logic/character_items");
+
+  const capitalResponse = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_CAPBUILD_CAPHQ&category=capital_buildings"
+  );
+  assert.equal(capitalResponse.status, 200);
+  const capitalBody = await capitalResponse.json();
+  assert.equal(capitalBody.found, true, JSON.stringify(capitalBody.matches));
+  assert.equal(capitalBody.entity.name, "Capital Hall");
+  assert.equal(capitalBody.entity.level_count, 10);
+  assert.equal(capitalBody.entity.levels[0].fields.BuildResource, "CapitalResource");
+  assert.equal(capitalBody.entity.levels[0].fields.Hitpoints, "10000");
+
+  const miniResponse = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=Elixir%20Collector%20Mini%20Levels&category=mini_levels"
+  );
+  assert.equal(miniResponse.status, 200);
+  const miniBody = await miniResponse.json();
+  assert.equal(miniBody.found, true, JSON.stringify(miniBody.matches));
+  assert.equal(miniBody.entity.level_count, 3);
+  assert.equal(miniBody.entity.levels[0].fields.TargetBuilding, "Elixir Collector");
+  assert.equal(miniBody.entity.levels[0].fields.ResourceMax, "16500");
+});
+
+test("seasonal defense entries preserve source rows without inventing levels", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=Season1&category=seasonal_defenses"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true, JSON.stringify(body.matches));
+  assert.equal(body.entity.name, "Season1");
+  assert.equal(body.entity.level_count, 0);
+  assert.equal(body.entity.source_row_count, 3);
+  assert.equal(body.entity.levels.length, 3);
+  assert.equal(body.entity.levels[0].level, null);
+  assert.equal(body.entity.levels[0].row_kind, "source_row");
+  assert.equal(body.entity.levels[0].fields.Archetypes, "HookTower");
+});
+
 test("game entity endpoints validate category and report missing entities", async () => {
   const runtime = await createRuntime();
   const invalid = await runtime.dispatch(
