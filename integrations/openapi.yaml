@@ -321,6 +321,441 @@ paths:
         "400":
           description: Invalid value or category
 
+  /v1/lookup/3d-assets:
+    get:
+      tags: [GameData, Files]
+      summary: Resolve APK-authored GLB and SCTX dependencies for one GlobalID
+      description: >
+        Returns exact source-field links from the APK-derived 3D dependency report.
+        A download_url is emitted only when the binary is stored in the versioned
+        archive and its manifest size and SHA-256 were verified. Metadata-only
+        links remain visible but are never made downloadable by this endpoint.
+      operationId: lookup3dAssets
+      parameters:
+        - name: global_id
+          in: query
+          required: true
+          description: Numeric GlobalID for a direct APK source-row identity.
+          schema: { type: string, pattern: '^[0-9]{1,32}    get:
+      tags: [GlobalID]
+      summary: Resolve a TID or InfoTID to exact source-backed localized text
+      operationId: lookupLocalization
+      parameters:
+        - name: tid
+          in: query
+          required: true
+          description: Exact TID/InfoTID key from the APK-derived localization tables.
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9_]{1,120}    get:
+      tags: [GlobalID, Files]
+      summary: Resolve an exact ShortID, UUID or asset path without mixing namespaces
+      operationId: lookupAssetIdentifier
+      parameters:
+        - name: namespace
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [short_id, uuid, path]
+        - name: value
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 180
+      responses:
+        "200":
+          description: Exact identifier-index record and matching asset records
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, catalog, query, found, matched_index_record, assets, counts]
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog:
+                    $ref: '#/components/schemas/CatalogProvenance'
+                  query:
+                    type: object
+                    properties:
+                      namespace: { type: string, enum: [short_id, uuid, path] }
+                      value: { type: string }
+                  found: { type: boolean }
+                  matched_index_record:
+                    type: [object, "null"]
+                    additionalProperties: true
+                  assets:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AssetRecord'
+                  counts:
+                    type: object
+                    properties:
+                      asset_keys: { type: integer }
+                      asset_records: { type: integer }
+                      stored_asset_records: { type: integer }
+        "400":
+          description: Unsupported namespace or invalid identifier value
+  /data/{path}:
+    get:
+      tags: [Files]
+      summary: Retrieve a versioned JSON file or stored binary
+      operationId: getArchiveFile
+      description: >
+        Construct the path from the lookup response:
+        /data/generated/{catalog.game_data_version}/{asset.storage_path}.
+        Only use records with stored_in_repository=true and verify the downloaded
+        bytes against the SHA-256 checksum in asset.sha256. Do not use guessed paths.
+      parameters:
+        - name: path
+          in: path
+          required: true
+          description: Relative path below data/, beginning with generated/
+          schema:
+            type: string
+      responses:
+        "200":
+          description: File bytes (JSON or binary, according to the path)
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Path rejected
+        "404":
+          description: File not found
+        "502":
+          description: Canonical source temporarily unavailable
+    head:
+      tags: [Files]
+      summary: Check a versioned file without downloading its body
+      operationId: headArchiveFile
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: File exists
+        "404":
+          description: File not found
+components:
+  schemas:
+    CatalogProvenance:
+      type: object
+      required: [game_data_version, source_apk_build_version, coverage_status]
+      properties:
+        game_data_version: { type: string }
+        source_apk_build_version: { type: string }
+        source_apk_sha256: { type: string }
+        coverage_status: { type: string }
+    GlobalIdRecord:
+      type: object
+      required: [global_id, references]
+      properties:
+        global_id: { type: string }
+        references:
+          type: array
+          items:
+            type: object
+            properties:
+              source_type: { type: string }
+              source_file: { type: string }
+              table: { type: string }
+              row_index: { type: integer }
+              name: { type: string }
+              text_id: { type: string }
+            additionalProperties: true
+    GameEntitySummary:
+      type: object
+      required: [category, name, source_table, source_file, source_row_index, level_count, source_row_count]
+      properties:
+        category: { type: string }
+        name: { type: string }
+        global_id: { type: [string, "null"] }
+        tid: { type: [string, "null"] }
+        info_tid: { type: [string, "null"] }
+        village_type: { type: [string, "null"] }
+        building_class: { type: [string, "null"] }
+        production_building: { type: [string, "null"] }
+        source_table: { type: string }
+        source_file: { type: string }
+        source_row_index: { type: integer }
+        level_count: { type: integer, description: Number of source rows with a recognized level field. }
+        source_row_count: { type: integer, description: Number of original grouped source rows retained in the profile. }
+    GameEntityLevel:
+      type: object
+      required: [source_row_index, fields, row_kind]
+      properties:
+        level: { type: [string, "null"] }
+        level_field: { type: [string, "null"], description: Exact APK source column used for the level value. }
+        row_kind: { type: string, enum: [level, source_row] }
+        source_row_index: { type: integer }
+        fields:
+          type: object
+          additionalProperties: { type: string }
+    GameEntityProfile:
+      allOf:
+        - $ref: '#/components/schemas/GameEntitySummary'
+        - type: object
+          required: [levels]
+          properties:
+            levels:
+              type: array
+              items: { $ref: '#/components/schemas/GameEntityLevel' }
+    AssetRecord:
+      type: object
+      required: [asset_key, stored_in_repository]
+      properties:
+        asset_key: { type: string }
+        asset_filename: { type: string }
+        asset_type: { type: [string, integer] }
+        storage_path: { type: string }
+        stored_in_repository: { type: boolean }
+        sha256: { type: string }
+      additionalProperties: true
+
+          example: TID_BUILDING_CANNON
+        - name: language
+          in: query
+          required: false
+          description: >
+            Language table code from the active catalog. Use en for the base
+            localization/texts.csv table. Defaults to vi.
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 3
+            default: vi
+          example: vi
+      responses:
+        "200":
+          description: Exact localized text rows and source provenance
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, catalog, query, found, matched_records, translations]
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog:
+                    $ref: '#/components/schemas/CatalogProvenance'
+                  query:
+                    type: object
+                    properties:
+                      type: { type: string, enum: [TID] }
+                      value: { type: string }
+                      language: { type: string }
+                  found: { type: boolean }
+                  matched_records: { type: integer }
+                  translations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        tid: { type: string }
+                        language: { type: string }
+                        table: { type: string }
+                        source_file: { type: string }
+                        source_row_index: { type: integer }
+                        text_field: { type: string }
+                        text: { type: [string, "null"] }
+        "400":
+          description: Invalid TID/InfoTID or language not present in the catalog
+  /v1/lookup/asset-identifier:
+    get:
+      tags: [GlobalID, Files]
+      summary: Resolve an exact ShortID, UUID or asset path without mixing namespaces
+      operationId: lookupAssetIdentifier
+      parameters:
+        - name: namespace
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [short_id, uuid, path]
+        - name: value
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 180
+      responses:
+        "200":
+          description: Exact identifier-index record and matching asset records
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, catalog, query, found, matched_index_record, assets, counts]
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog:
+                    $ref: '#/components/schemas/CatalogProvenance'
+                  query:
+                    type: object
+                    properties:
+                      namespace: { type: string, enum: [short_id, uuid, path] }
+                      value: { type: string }
+                  found: { type: boolean }
+                  matched_index_record:
+                    type: [object, "null"]
+                    additionalProperties: true
+                  assets:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AssetRecord'
+                  counts:
+                    type: object
+                    properties:
+                      asset_keys: { type: integer }
+                      asset_records: { type: integer }
+                      stored_asset_records: { type: integer }
+        "400":
+          description: Unsupported namespace or invalid identifier value
+  /data/{path}:
+    get:
+      tags: [Files]
+      summary: Retrieve a versioned JSON file or stored binary
+      operationId: getArchiveFile
+      description: >
+        Construct the path from the lookup response:
+        /data/generated/{catalog.game_data_version}/{asset.storage_path}.
+        Only use records with stored_in_repository=true and verify the downloaded
+        bytes against the SHA-256 checksum in asset.sha256. Do not use guessed paths.
+      parameters:
+        - name: path
+          in: path
+          required: true
+          description: Relative path below data/, beginning with generated/
+          schema:
+            type: string
+      responses:
+        "200":
+          description: File bytes (JSON or binary, according to the path)
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Path rejected
+        "404":
+          description: File not found
+        "502":
+          description: Canonical source temporarily unavailable
+    head:
+      tags: [Files]
+      summary: Check a versioned file without downloading its body
+      operationId: headArchiveFile
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: File exists
+        "404":
+          description: File not found
+components:
+  schemas:
+    CatalogProvenance:
+      type: object
+      required: [game_data_version, source_apk_build_version, coverage_status]
+      properties:
+        game_data_version: { type: string }
+        source_apk_build_version: { type: string }
+        source_apk_sha256: { type: string }
+        coverage_status: { type: string }
+    GlobalIdRecord:
+      type: object
+      required: [global_id, references]
+      properties:
+        global_id: { type: string }
+        references:
+          type: array
+          items:
+            type: object
+            properties:
+              source_type: { type: string }
+              source_file: { type: string }
+              table: { type: string }
+              row_index: { type: integer }
+              name: { type: string }
+              text_id: { type: string }
+            additionalProperties: true
+    AssetRecord:
+      type: object
+      required: [asset_key, stored_in_repository]
+      properties:
+        asset_key: { type: string }
+        asset_filename: { type: string }
+        asset_type: { type: [string, integer] }
+        storage_path: { type: string }
+        stored_in_repository: { type: boolean }
+        sha256: { type: string }
+      additionalProperties: true
+ }
+          example: "52000000"
+      responses:
+        "200":
+          description: Exact 3D source references and verified stored binary links
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, catalog, query, found, total_references, stored_reference_count, metadata_only_count, references]
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog: { $ref: '#/components/schemas/CatalogProvenance' }
+                  query:
+                    type: object
+                    properties:
+                      global_id: { type: string }
+                  found: { type: boolean }
+                  entity_name: { type: [string, "null"] }
+                  tid: { type: [string, "null"] }
+                  total_references: { type: integer }
+                  stored_reference_count: { type: integer }
+                  unique_stored_binary_count: { type: integer }
+                  metadata_only_count: { type: integer }
+                  references:
+                    type: array
+                    items:
+                      type: object
+                      required: [source_field, source_value, binary_status, link_status, downloadable, download_url]
+                      properties:
+                        source_table: { type: string }
+                        source_file: { type: string }
+                        source_row_index: { type: integer }
+                        source_field: { type: string }
+                        source_value: { type: string }
+                        extension: { type: string }
+                        entity_name: { type: string }
+                        tid: { type: string }
+                        asset_uuid: { type: string }
+                        asset_type: { type: string }
+                        asset_registry_status: { type: string }
+                        binary_status: { type: string }
+                        link_status: { type: string }
+                        downloadable: { type: boolean }
+                        storage_path: { type: [string, "null"] }
+                        size_bytes: { type: [integer, "null"] }
+                        sha256: { type: [string, "null"] }
+                        download_url: { type: [string, "null"] }
+        "400":
+          description: Invalid numeric GlobalID
+
   /v1/lookup/localization:
     get:
       tags: [GlobalID]
