@@ -22,6 +22,7 @@
     form: document.getElementById("search-form"),
     input: document.getElementById("search-input"),
     namespace: document.getElementById("search-namespace"),
+    language: document.getElementById("localization-language"),
     status: document.getElementById("status"),
     stats: document.getElementById("stats"),
     results: document.getElementById("results"),
@@ -361,16 +362,94 @@
     setStatus("Đã tra cứu exact " + namespace + " " + value + ".", false);
   }
 
+  function renderLocalizationResult(payload) {
+    ui.results.replaceChildren();
+    const translations = Array.isArray(payload.translations) ? payload.translations : [];
+    ui.resultCount.textContent = formatCount(translations.length);
+    if (!payload.found || !translations.length) {
+      ui.results.appendChild(makeElement("p",
+        "Không có bản dịch chính xác cho TID này trong ngôn ngữ đã chọn.",
+        "empty-state"));
+      return;
+    }
+    for (const translation of translations) {
+      const button = makeElement("button", undefined, "result-button");
+      button.type = "button";
+      button.appendChild(makeElement("span",
+        String(translation.text_field || translation.language || "Translation") +
+          " · " + String(translation.language || ""),
+        "result-id"));
+      button.appendChild(makeElement("span",
+        translation.text === null || translation.text === undefined
+          ? "Không có nội dung text"
+          : String(translation.text),
+        "result-name"));
+      button.addEventListener("click", () => renderLocalizationDetail(payload));
+      ui.results.appendChild(button);
+    }
+  }
+
+  function renderLocalizationDetail(payload) {
+    const catalog = payload.catalog || {};
+    const query = payload.query || {};
+    const translations = Array.isArray(payload.translations) ? payload.translations : [];
+    const tid = String(query.value || "");
+    const language = String(query.language || "vi");
+    state.selectedId = "tid:" + tid + ":" + language;
+    state.gameVersion = String(catalog.game_data_version || state.gameVersion);
+    state.versionRoot = "data/generated/" + encodeURIComponent(state.gameVersion) + "/";
+    ui.detail.hidden = false;
+    ui.detailTitle.textContent = "TID · " + tid + " · " + language;
+    ui.detailVersion.textContent = state.gameVersion;
+    ui.detailSummary.replaceChildren();
+    ui.detailSummary.appendChild(makeElement("p",
+      "Localization từ APK · " + language + " · Game data " + state.gameVersion +
+      " · APK build " + (catalog.source_apk_build_version || "unknown"),
+      "muted"));
+    for (const translation of translations) {
+      const card = makeElement("article", undefined, "reference-card");
+      card.appendChild(makeElement("strong",
+        translation.text_field || translation.language || "Translation"));
+      card.appendChild(makeElement("p",
+        translation.text === null || translation.text === undefined
+          ? "Không có nội dung trong hàng nguồn."
+          : String(translation.text),
+        "localized-value"));
+      ui.detailSummary.appendChild(card);
+    }
+
+    ui.sourceReferences.replaceChildren();
+    for (const translation of translations) {
+      const card = makeElement("article", undefined, "reference-card");
+      card.appendChild(makeElement("strong", translation.table || "Localization table"));
+      const meta = [
+        "Language: " + (translation.language || "—"),
+        "File: " + (translation.source_file || "—"),
+        "Row: " + (translation.source_row_index === undefined
+          ? "—" : translation.source_row_index),
+        "Field: " + (translation.text_field || "—")
+      ].join(" · ");
+      card.appendChild(makeElement("div", meta, "reference-meta"));
+      ui.sourceReferences.appendChild(card);
+    }
+    ui.assetResults.replaceChildren(makeElement("p",
+      "Bản ghi localization là text; không có binary asset trực tiếp cho TID này.",
+      "empty-state"));
+    setStatus("Đã tải bản dịch chính xác cho " + tid + " (" + language + ").", false);
+  }
+
   function updateSearchPlaceholder() {
     const placeholders = {
       global_id: "Nhập GlobalID, Town Hall, TID_BUILDING...",
       short_id: "Nhập ShortID, ví dụ 3788967",
       uuid: "Nhập UUID, ví dụ 1a94981f-0244-3a4c-c2af-c19c01806abd",
-      path: "Nhập đường dẫn asset, ví dụ sc/buildings.sc"
+      path: "Nhập đường dẫn asset, ví dụ sc/buildings.sc",
+      tid_localization: "Nhập TID hoặc InfoTID, ví dụ TID_BUILDING_CANNON"
     };
     if (ui.input) {
       ui.input.placeholder = placeholders[ui.namespace.value] || placeholders.global_id;
     }
+    if (ui.language) ui.language.hidden = ui.namespace.value !== "tid_localization";
   }
 
   ui.namespace.addEventListener("change", updateSearchPlaceholder);
@@ -403,6 +482,19 @@
           setStatus(results.length
             ? "Tìm thấy " + formatCount(results.length) + " kết quả (tối đa 80)."
             : "Không có kết quả phù hợp.", false);
+        }
+      } else if (namespace === "tid_localization") {
+        const payload = await getApiJson("v1/lookup/localization", {
+          tid: query,
+          language: ui.language.value || "vi"
+        });
+        if (requestId !== searchSequence) return;
+        renderLocalizationResult(payload);
+        if (payload.found) {
+          renderLocalizationDetail(payload);
+        } else {
+          ui.detail.hidden = true;
+          setStatus("Không tìm thấy bản dịch chính xác cho " + query + ".", false);
         }
       } else {
         const payload = await getApiJson("v1/lookup/asset-identifier", {
