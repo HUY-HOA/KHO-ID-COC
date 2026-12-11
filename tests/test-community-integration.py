@@ -31,7 +31,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         self.assertIn('"start_url": "/community/"', manifest)
         self.assertIn("serviceWorker", app_source)
-        self.assertIn("coc-id-community-shell-v4", worker)
+        self.assertIn("coc-id-community-shell-v5", worker)
         self.assertIn("addEventListener", worker)
         self.assertIn("<svg", icon)
         self.assertIn("192x192", manifest)
@@ -59,14 +59,36 @@ class CommunityIntegrationTests(unittest.TestCase):
         html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         self.assertIn('id="search-namespace"', html)
-        for namespace in ("global_id", "short_id", "uuid", "path", "tid_localization"):
+        for namespace in ("global_id", "short_id", "uuid", "path", "tid_localization", "game_entity"):
             self.assertIn('value="' + namespace + '"', html)
         self.assertIn("v1/lookup/asset-identifier", app_source)
         self.assertIn("v1/lookup/asset-identifier", app_source)
         self.assertIn("v1/lookup/localization", app_source)
         self.assertIn("localization-language", app_source)
         self.assertIn("renderLocalizationDetail", app_source)
+        self.assertIn("v1/search/game-entities", app_source)
+        self.assertIn("v1/lookup/game-entity", app_source)
+        self.assertIn("renderGameEntityProfile", app_source)
+        self.assertIn("entity-level-table", app_source)
+        self.assertIn("entity-category", html)
         self.assertIn("updateSearchPlaceholder", app_source)
+
+    def test_community_game_entity_mode_supports_all_categories_and_profiles(self):
+        html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
+        app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        self.assertIn('value="game_entity"', html)
+        self.assertIn('id="entity-category"', html)
+        for category in ("buildings", "defenses", "troops", "heroes", "spells", "traps", "pets"):
+            self.assertIn('value="' + category + '"', html)
+        for token in (
+            "v1/search/game-entities",
+            "v1/lookup/game-entity",
+            "renderGameEntityProfile",
+            "entity.levels",
+            "source_row_index",
+            "entity-level-table",
+        ):
+            self.assertIn(token, app_source)
 
     def test_community_uses_app_facing_api_not_full_asset_map_boot(self):
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
