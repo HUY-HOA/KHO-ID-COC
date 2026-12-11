@@ -31,7 +31,14 @@
       <p class="intro-copy">Tìm GlobalID, tên nội bộ, TID, bảng nguồn và những file asset có liên kết chính xác trong catalog đang hoạt động.</p>
       <button id="install-app" class="install-button" type="button" hidden>Cài kho cộng đồng</button>
       <form id="search-form" class="search-form">
-        <label class="sr-only" for="search-input">Tìm GlobalID, tên, TID hoặc bảng nguồn</label>
+        <label class="sr-only" for="search-namespace">Loại định danh cần tra cứu</label>
+        <select id="search-namespace" aria-label="Loại định danh">
+          <option value="global_id">GlobalID · Tên · TID · Bảng nguồn</option>
+          <option value="short_id">ShortID</option>
+          <option value="uuid">UUID</option>
+          <option value="path">Đường dẫn asset</option>
+        </select>
+        <label class="sr-only" for="search-input">Giá trị cần tra cứu</label>
         <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Nhập GlobalID, Town Hall, TID_BUILDING...">
         <button type="submit">Tra cứu</button>
       </form>
