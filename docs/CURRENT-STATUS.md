@@ -653,7 +653,7 @@ Catalog `19.32.2` now includes a generated `app-entity-index` with the following
 | Traps | 21 |
 | Pets | 18 |
 
-Each object stores its base identity, category, GlobalID where present, TID, InfoTID, source table/file/row and ordered `levels[]`. Each level preserves the original source row index and all non-empty fields as strings. No DPS/AttackSpeed unit conversion, derived-stat calculation, missing-value filling or inferred mapping is performed. Some source rows intentionally have no GlobalID. Reused TIDs (for example the Cannon and Lightning source entries) are returned as ambiguous; callers can use GlobalID to select the exact object.
+Each object stores its base identity, category, GlobalID where present, TID, InfoTID, source table/file/row and ordered `levels[]`. Each level preserves the original source row index and all non-empty fields as strings. No DPS/AttackSpeed unit conversion, derived-stat calculation, missing-value filling or inferred mapping is performed. Some source rows intentionally have no GlobalID. The PWA labels the raw `AttackSpeed` and `AltAttackSpeed` fields without appending a unit; their unit semantics remain unverified and no ms/seconds/tick conversion is applied. Reused TIDs (for example the Cannon and Lightning source entries) are returned as ambiguous; callers can use GlobalID to select the exact object.
 
 ### App-facing API
 
