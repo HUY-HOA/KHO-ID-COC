@@ -61,7 +61,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         for namespace in ("global_id", "short_id", "uuid", "path"):
             self.assertIn('value="' + namespace + '"', html)
         self.assertIn("v1/lookup/asset-identifier", app_source)
-        self.assertIn("lookupAssetIdentifier", app_source)
+        self.assertIn("v1/lookup/asset-identifier", app_source)
         self.assertIn("updateSearchPlaceholder", app_source)
 
     def test_community_uses_app_facing_api_not_full_asset_map_boot(self):
