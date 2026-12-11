@@ -277,3 +277,15 @@ GET /v1/lookup/asset-identifier?namespace=path&value=sc/buildings.sc
 The `namespace` parameter must be `short_id`, `uuid` or `path`. The endpoint searches the corresponding exact reverse index, follows the returned asset keys, and returns the matching metadata records and stored-binary status. It never treats a GlobalID as a ShortID or UUID. Binary downloads still require `stored_in_repository=true`, the exact `storage_path`, the matching `game_data_version` and SHA-256 verification.
 
 The Dart SDK exposes `lookupShortId()`, `lookupUuid()` and `lookupAssetPath()` for this operation.
+
+
+## 14. Resolve a TID/InfoTID to localized text
+
+Use the localization endpoint to retrieve the exact APK-derived translation without downloading every locale table:
+
+```http
+GET /v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi
+GET /v1/lookup/localization?tid=TID_BUILDING_CANNON&language=en
+```
+
+Language defaults to `vi`. `en` resolves the base `localization/texts.csv` table; other supported language codes correspond to exact `localization/<language>.csv` tables present in the catalog manifest. The result preserves TID, language, table, source file, row index, text column and text value. Unsupported languages are rejected rather than silently falling back to a different language.
