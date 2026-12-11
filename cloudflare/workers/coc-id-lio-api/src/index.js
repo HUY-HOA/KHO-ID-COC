@@ -493,6 +493,188 @@ async function lookupLocalization(url, env, ctx, method) {
   return reply(response, 200, { "Cache-Control": "public, max-age=60" }, method);
 }
 
+
+const GAME_ENTITY_CATEGORIES = ["buildings", "defenses", "troops", "heroes", "spells", "traps", "pets"];
+
+function gameEntitySummary(entity) {
+  return {
+    category: entity.category,
+    name: entity.name,
+    global_id: entity.global_id || null,
+    tid: entity.tid || null,
+    info_tid: entity.info_tid || null,
+    village_type: entity.village_type || null,
+    building_class: entity.building_class || null,
+    production_building: entity.production_building || null,
+    source_table: entity.source_table,
+    source_file: entity.source_file,
+    source_row_index: entity.source_row_index,
+    level_count: entity.level_count
+  };
+}
+
+function gameEntityMatchScore(entity, query) {
+  const q = query.toLowerCase();
+  const id = String(entity.global_id || "");
+  const tid = String(entity.tid || "").toLowerCase();
+  const infoTid = String(entity.info_tid || "").toLowerCase();
+  const name = String(entity.name || "").toLowerCase();
+
+  if (id && id === query) return 0;
+  if (tid && tid === q) return 0;
+  if (infoTid && infoTid === q) return 0;
+  if (name === q) return 1;
+  if (tid.startsWith(q) || infoTid.startsWith(q) || name.startsWith(q)) return 2;
+  if (name.includes(q) || tid.includes(q) || infoTid.includes(q)) return 3;
+  return -1;
+}
+
+async function loadGameEntities(version, categories, env, ctx) {
+  const manifest = await cachedJson(
+    versionPath(version, "app-entity-index/manifest.json"),
+    env,
+    ctx
+  );
+  const records = [];
+  for (const category of categories) {
+    const definition = manifest.categories && manifest.categories[category];
+    if (!definition) continue;
+    const chunks = Array.isArray(definition.chunks) ? definition.chunks : [];
+    const payloads = await Promise.all(chunks.map(chunk =>
+      cachedJson(versionPath(version, chunk.path), env, ctx)
+    ));
+    for (const payload of payloads) {
+      for (const item of (Array.isArray(payload.items) ? payload.items : [])) {
+        records.push(item);
+      }
+    }
+  }
+  return { manifest, records };
+}
+
+function validateGameEntityCategory(value) {
+  if (!value) return null;
+  const category = String(value).trim().toLowerCase();
+  return GAME_ENTITY_CATEGORIES.includes(category) ? category : false;
+}
+
+async function searchGameEntities(url, env, ctx, method) {
+  const query = String(url.searchParams.get("q") || "").trim();
+  const requestedCategory = validateGameEntityCategory(url.searchParams.get("category"));
+  if (!query || query.length > 100) {
+    return reply({ error: "Provide q with 1–100 characters." }, 400, {}, method);
+  }
+  if (requestedCategory === false) {
+    return reply({
+      error: "Invalid category.",
+      allowed_categories: GAME_ENTITY_CATEGORIES
+    }, 400, {}, method);
+  }
+  const parsedLimit = Number.parseInt(url.searchParams.get("limit") || "30", 10);
+  const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(80, parsedLimit)) : 30;
+  const catalog = await activeCatalog(env, ctx);
+  const categoryKey = requestedCategory || "all";
+  const cacheKey = "game-entity-search:v1:" + catalog.version + ":" +
+    categoryKey + ":" + encodeURIComponent(query.toLowerCase()) + ":" + limit;
+  try {
+    const cached = await env.COC_ID_CACHE.get(cacheKey);
+    if (cached !== null) {
+      return reply(JSON.parse(cached), 200, { "Cache-Control": "public, max-age=60" }, method);
+    }
+  } catch {}
+
+  // "all" excludes the defense-only view because defenses are already a subset of buildings.
+  const categories = requestedCategory
+    ? [requestedCategory]
+    : GAME_ENTITY_CATEGORIES.filter(category => category !== "defenses");
+  const loaded = await loadGameEntities(catalog.version, categories, env, ctx);
+  const matches = [];
+  for (const entity of loaded.records) {
+    const score = gameEntityMatchScore(entity, query);
+    if (score >= 0) matches.push({ score, entity });
+  }
+  matches.sort((a, b) =>
+    a.score - b.score ||
+    String(a.entity.name || "").localeCompare(String(b.entity.name || "")) ||
+    String(a.entity.category).localeCompare(String(b.entity.category))
+  );
+  const response = {
+    schema_version: 1,
+    catalog: {
+      game_data_version: catalog.version,
+      source_apk_build_version: catalog.source_apk_build_version,
+      source_apk_sha256: catalog.source_apk_sha256,
+      coverage_status: catalog.coverage_status
+    },
+    query: { value: query, category: requestedCategory },
+    total_matches: matches.length,
+    results: matches.slice(0, limit).map(match => gameEntitySummary(match.entity))
+  };
+  ctx.waitUntil(env.COC_ID_CACHE.put(
+    cacheKey,
+    JSON.stringify(response),
+    { expirationTtl: 60 }
+  ).catch(() => {}));
+  return reply(response, 200, { "Cache-Control": "public, max-age=60" }, method);
+}
+
+async function lookupGameEntity(url, env, ctx, method) {
+  const value = String(url.searchParams.get("value") || "").trim();
+  const requestedCategory = validateGameEntityCategory(url.searchParams.get("category"));
+  if (!value || value.length > 120) {
+    return reply({ error: "value must contain 1–120 characters." }, 400, {}, method);
+  }
+  if (requestedCategory === false) {
+    return reply({
+      error: "Invalid category.",
+      allowed_categories: GAME_ENTITY_CATEGORIES
+    }, 400, {}, method);
+  }
+  const catalog = await activeCatalog(env, ctx);
+  const categoryKey = requestedCategory || "all";
+  const cacheKey = "game-entity-lookup:v1:" + catalog.version + ":" +
+    categoryKey + ":" + encodeURIComponent(value.toLowerCase());
+  try {
+    const cached = await env.COC_ID_CACHE.get(cacheKey);
+    if (cached !== null) {
+      return reply(JSON.parse(cached), 200, { "Cache-Control": "public, max-age=60" }, method);
+    }
+  } catch {}
+
+  const categories = requestedCategory
+    ? [requestedCategory]
+    : GAME_ENTITY_CATEGORIES.filter(category => category !== "defenses");
+  const loaded = await loadGameEntities(catalog.version, categories, env, ctx);
+  const q = value.toLowerCase();
+  const matches = loaded.records.filter(entity => {
+    return (entity.global_id && String(entity.global_id) === value) ||
+      (entity.tid && String(entity.tid).toLowerCase() === q) ||
+      (entity.info_tid && String(entity.info_tid).toLowerCase() === q) ||
+      (entity.name && String(entity.name).toLowerCase() === q);
+  });
+  const response = {
+    schema_version: 1,
+    catalog: {
+      game_data_version: catalog.version,
+      source_apk_build_version: catalog.source_apk_build_version,
+      source_apk_sha256: catalog.source_apk_sha256,
+      coverage_status: catalog.coverage_status
+    },
+    query: { value, category: requestedCategory },
+    found: matches.length > 0,
+    ambiguous: matches.length > 1,
+    match_count: matches.length,
+    matches: matches.map(gameEntitySummary),
+    entity: matches.length === 1 ? matches[0] : null
+  };
+  ctx.waitUntil(env.COC_ID_CACHE.put(
+    cacheKey,
+    JSON.stringify(response),
+    { expirationTtl: 300 }
+  ).catch(() => {}));
+  return reply(response, 200, { "Cache-Control": "public, max-age=60" }, method);
+}
+
 async function proxy(path, request, env, ctx) {
   const isJson = path.endsWith(".json");
   const key = "gh:" + path;
@@ -566,7 +748,7 @@ export default {
         kv,
         d1,
         r2: "disabled",
-        capabilities: ["catalog", "global-id-search", "global-id-lookup", "asset-identifier-lookup", "tid-localization-lookup", "verified-asset-download"],
+        capabilities: ["catalog", "global-id-search", "global-id-lookup", "asset-identifier-lookup", "tid-localization-lookup", "game-entity-search", "game-entity-lookup", "verified-asset-download"],
         generated_at: new Date().toISOString()
       }, 200, {}, request.method);
     }
@@ -591,6 +773,20 @@ export default {
       try { return await searchGlobalIds(url, env, ctx, request.method); }
       catch (error) {
         return reply({ error: "GlobalID search failed.", detail: String(error && error.message || error) },
+          502, {}, request.method);
+      }
+    }
+    if (path === "/v1/search/game-entities") {
+      try { return await searchGameEntities(url, env, ctx, request.method); }
+      catch (error) {
+        return reply({ error: "Game entity search failed.", detail: String(error && error.message || error) },
+          502, {}, request.method);
+      }
+    }
+    if (path === "/v1/lookup/game-entity") {
+      try { return await lookupGameEntity(url, env, ctx, request.method); }
+      catch (error) {
+        return reply({ error: "Game entity lookup failed.", detail: String(error && error.message || error) },
           502, {}, request.method);
       }
     }
