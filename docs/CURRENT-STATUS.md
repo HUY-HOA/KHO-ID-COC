@@ -528,3 +528,31 @@ Validation:
  Direct external HTTP smoke requests to the workers.dev URLs were not accessible from this execution environment, so endpoint behaviour is not claimed as independently verified through a real public HTTP client in this session.
 
 The Android client remains an SDK source file, not a full application or compiled APK. The host app project and package/application architecture are not present here; this repo can prepare the backend, API contract and copy-in client, but cannot merge the SDK into an app repository it does not contain. Production renderers for SC/SCTX/SI/GLB remain application-specific. Current catalog coverage remains `partial`; 3 asset references remain unresolved and artwork mappings are not automatically approved.
+
+
+## 31. App-first asset identifier lookup — 2026-12-11
+
+PR [#7](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/7) merged to `main` at `39e93e9bffd6b179c1523034b8fe06026be4fd84`.
+
+The read-only API now supports:
+- `GET /v1/search/global-ids?q=...` — exact GlobalID first, then source name/TID/table/file.
+- `GET /v1/lookup/global-id?value=...` — source provenance, exact asset-map relations, unresolved references and asset records.
+- `GET /v1/lookup/asset-identifier?namespace=short_id|uuid|path&value=...` — exact lookup in the requested reverse-index namespace, followed by exact asset-key resolution.
+
+ShortID, UUID, GlobalID and resource path remain separate namespaces. The new lookup requires an explicit namespace, validates its syntax and does exact matching only. It does not infer a GlobalID from a ShortID/UUID or guess paths.
+
+Both mobile SDKs expose the new calls:
+- Kotlin: `lookupShortId()`, `lookupUuid()`, `lookupAssetPath()`.
+- Dart/Flutter: `lookupShortId()`, `lookupUuid()`, `lookupAssetPath()`.
+
+The API Worker was redeployed successfully on 2026-12-11 with deployment ID `624501fcd63d432e8dc8b271cefd05b5`, version ID `624501fc-d63d-432e-8dc8-b271cefd05b5`, 100% traffic. Existing KV `COC_ID_CACHE`, D1 `DB`, read-only routes and workers.dev subdomain were retained.
+
+Validation:
+- PR integration workflow [48708131568](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708131568): success; tests API syntax, live catalog fixtures for ShortID/UUID, invalid namespace/path rejection, cache, read-only policy, community Worker and OpenAPI contract.
+- PR ID lookup workflow [48708131547](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708131547): success.
+- PR Dart SDK workflow [48708131494](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708131494): success; format, analyze and all unit tests.
+- Main ID lookup workflow [48708268771](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708268771): success.
+- Main integration workflow [48708268797](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708268797): success.
+- Main Dart workflow [48708268803](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708268803): queued/running at the time this status note was drafted; the PR run above already validated the same merged source.
+
+The new API deployment was confirmed through Cloudflare's account control plane and deployment traffic allocation. A direct external HTTP smoke test from this execution environment remains unavailable; public endpoint behaviour is runtime-tested against the checked-in APK catalog in GitHub Actions.
