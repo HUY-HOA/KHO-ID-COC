@@ -167,6 +167,158 @@ class LocalizationLookupResult {
   final List<LocalizationEntry> translations;
   final Map<String, dynamic> raw;
 }
+class GameEntityLevel {
+  const GameEntityLevel({
+    required this.level,
+    required this.sourceRowIndex,
+    required this.fields,
+  });
+
+  final String? level;
+  final int sourceRowIndex;
+  final Map<String, dynamic> fields;
+
+  factory GameEntityLevel.fromJson(Map<String, dynamic> json) {
+    final fields = json['fields'];
+    return GameEntityLevel(
+      level: json['level']?.toString(),
+      sourceRowIndex: (json['source_row_index'] as num?)?.toInt() ?? 0,
+      fields: fields is Map
+          ? Map<String, dynamic>.unmodifiable(Map<String, dynamic>.from(fields))
+          : const {},
+    );
+  }
+}
+
+class GameEntitySummary {
+  const GameEntitySummary({
+    required this.category,
+    required this.name,
+    required this.globalId,
+    required this.tid,
+    required this.infoTid,
+    required this.villageType,
+    required this.buildingClass,
+    required this.productionBuilding,
+    required this.sourceTable,
+    required this.sourceFile,
+    required this.sourceRowIndex,
+    required this.levelCount,
+  });
+
+  final String category;
+  final String name;
+  final String? globalId;
+  final String? tid;
+  final String? infoTid;
+  final String? villageType;
+  final String? buildingClass;
+  final String? productionBuilding;
+  final String sourceTable;
+  final String sourceFile;
+  final int sourceRowIndex;
+  final int levelCount;
+
+  factory GameEntitySummary.fromJson(Map<String, dynamic> json) {
+    String? optionalString(String key) {
+      final value = json[key];
+      return value == null || value.toString().isEmpty ? null : value.toString();
+    }
+
+    return GameEntitySummary(
+      category: json['category']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      globalId: optionalString('global_id'),
+      tid: optionalString('tid'),
+      infoTid: optionalString('info_tid'),
+      villageType: optionalString('village_type'),
+      buildingClass: optionalString('building_class'),
+      productionBuilding: optionalString('production_building'),
+      sourceTable: json['source_table']?.toString() ?? '',
+      sourceFile: json['source_file']?.toString() ?? '',
+      sourceRowIndex: (json['source_row_index'] as num?)?.toInt() ?? 0,
+      levelCount: (json['level_count'] as num?)?.toInt() ?? 0,
+    );
+  }
+}
+
+class GameEntityProfile {
+  const GameEntityProfile({
+    required this.summary,
+    required this.levels,
+    required this.raw,
+  });
+
+  final GameEntitySummary summary;
+  final List<GameEntityLevel> levels;
+  final Map<String, dynamic> raw;
+
+  String get name => summary.name;
+  String get category => summary.category;
+  String? get globalId => summary.globalId;
+  String? get tid => summary.tid;
+  String? get infoTid => summary.infoTid;
+  String get sourceFile => summary.sourceFile;
+  String get sourceTable => summary.sourceTable;
+  int get sourceRowIndex => summary.sourceRowIndex;
+
+  factory GameEntityProfile.fromJson(Map<String, dynamic> json) {
+    final levelsJson = json['levels'];
+    final levels = levelsJson is List
+        ? levelsJson.whereType<Map>().map((item) {
+            return GameEntityLevel.fromJson(Map<String, dynamic>.from(item));
+          }).toList(growable: false)
+        : const <GameEntityLevel>[];
+    return GameEntityProfile(
+      summary: GameEntitySummary.fromJson(json),
+      levels: levels,
+      raw: Map<String, dynamic>.unmodifiable(json),
+    );
+  }
+}
+
+class GameEntitySearchResult {
+  const GameEntitySearchResult({
+    required this.catalog,
+    required this.query,
+    required this.category,
+    required this.totalMatches,
+    required this.results,
+    required this.raw,
+  });
+
+  final CatalogProvenance catalog;
+  final String query;
+  final String? category;
+  final int totalMatches;
+  final List<GameEntitySummary> results;
+  final Map<String, dynamic> raw;
+}
+
+class GameEntityLookupResult {
+  const GameEntityLookupResult({
+    required this.catalog,
+    required this.value,
+    required this.category,
+    required this.found,
+    required this.ambiguous,
+    required this.matchCount,
+    required this.matches,
+    required this.entity,
+    required this.raw,
+  });
+
+  final CatalogProvenance catalog;
+  final String value;
+  final String? category;
+  final bool found;
+  final bool ambiguous;
+  final int matchCount;
+  final List<GameEntitySummary> matches;
+  final GameEntityProfile? entity;
+  final Map<String, dynamic> raw;
+}
+
 class _DigestCollector implements Sink<Digest> {
   Digest? digest;
 
@@ -322,6 +474,109 @@ class CocIdArchiveClient {
               return GlobalIdRecord(Map<String, dynamic>.from(row));
             }).toList(growable: false)
           : const [],
+    );
+  }
+
+  static const _gameEntityCategories = {
+    'buildings',
+    'defenses',
+    'troops',
+    'heroes',
+    'spells',
+    'traps',
+    'pets',
+  };
+
+  void _validateGameEntityCategory(String? category) {
+    if (category != null && !_gameEntityCategories.contains(category.trim().toLowerCase())) {
+      throw ArgumentError.value(category, 'category', 'Unsupported game entity category.');
+    }
+  }
+
+  /// Search APK-derived game entities by name, GlobalID, TID or InfoTID.
+  ///
+  /// Omit [category] to search every category once. The defense view is
+  /// excluded from the unfiltered search because defenses are also buildings.
+  Future<GameEntitySearchResult> searchGameEntities(
+    String query, {
+    String? category,
+    int limit = 30,
+  }) async {
+    final normalized = query.trim();
+    final normalizedCategory = category?.trim().toLowerCase();
+    if (normalized.isEmpty || normalized.length > 100) {
+      throw ArgumentError.value(query, 'query', 'Expected 1–100 characters.');
+    }
+    if (limit < 1 || limit > 80) {
+      throw ArgumentError.value(limit, 'limit', 'Expected 1–80.');
+    }
+    _validateGameEntityCategory(normalizedCategory);
+
+    final params = <String, String>{
+      'q': normalized,
+      'limit': limit.toString(),
+      if (normalizedCategory != null) 'category': normalizedCategory,
+    };
+    final json = await _getJson('v1/search/game-entities', params);
+    Map<String, dynamic> asMap(dynamic value) =>
+        value is Map ? Map<String, dynamic>.from(value) : const {};
+    final rows = json['results'];
+    return GameEntitySearchResult(
+      catalog: CatalogProvenance(asMap(json['catalog'])),
+      query: json['query'] is Map
+          ? asMap(json['query'])['value']?.toString() ?? normalized
+          : normalized,
+      category: normalizedCategory,
+      totalMatches: (json['total_matches'] as num?)?.toInt() ?? 0,
+      results: rows is List
+          ? rows.whereType<Map>().map((row) {
+              return GameEntitySummary.fromJson(Map<String, dynamic>.from(row));
+            }).toList(growable: false)
+          : const [],
+      raw: Map<String, dynamic>.unmodifiable(json),
+    );
+  }
+
+  /// Resolve an exact GlobalID, name, TID or InfoTID to all source levels.
+  ///
+  /// When a name is shared by more than one category, [ambiguous] is true and
+  /// [matches] lists the choices; [entity] is populated only for one exact hit.
+  Future<GameEntityLookupResult> lookupGameEntity(
+    String value, {
+    String? category,
+  }) async {
+    final normalized = value.trim();
+    final normalizedCategory = category?.trim().toLowerCase();
+    if (normalized.isEmpty || normalized.length > 120) {
+      throw ArgumentError.value(value, 'value', 'Expected 1–120 characters.');
+    }
+    _validateGameEntityCategory(normalizedCategory);
+
+    final params = <String, String>{
+      'value': normalized,
+      if (normalizedCategory != null) 'category': normalizedCategory,
+    };
+    final json = await _getJson('v1/lookup/game-entity', params);
+    Map<String, dynamic> asMap(dynamic value) =>
+        value is Map ? Map<String, dynamic>.from(value) : const {};
+    final rows = json['matches'];
+    final entityJson = json['entity'];
+    return GameEntityLookupResult(
+      catalog: CatalogProvenance(asMap(json['catalog'])),
+      value: normalized,
+      category: normalizedCategory,
+      found: json['found'] == true,
+      ambiguous: json['ambiguous'] == true,
+      matchCount: (json['match_count'] as num?)?.toInt() ?? 0,
+      matches: rows is List
+          ? rows.whereType<Map>().map((row) {
+              return GameEntitySummary.fromJson(Map<String, dynamic>.from(row));
+            }).toList(growable: false)
+          : const [],
+      entity: entityJson is Map
+          ? GameEntityProfile.fromJson(Map<String, dynamic>.from(entityJson))
+          : null,
+      raw: Map<String, dynamic>.unmodifiable(json),
     );
   }
 

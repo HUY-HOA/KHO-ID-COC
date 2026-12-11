@@ -223,6 +223,98 @@ paths:
                       stored_asset_records: { type: integer }
         "400":
           description: Invalid GlobalID
+  /v1/search/game-entities:
+    get:
+      tags: [GameData]
+      summary: Search APK-derived buildings, defenses, troops, heroes, spells, traps and pets
+      operationId: searchGameEntities
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 100 }
+          example: Barbarian
+        - name: category
+          in: query
+          required: false
+          description: Omit to search all categories. The all-category view does not duplicate the defense-only subset.
+          schema:
+            type: string
+            enum: [buildings, defenses, troops, heroes, spells, traps, pets]
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 80, default: 30 }
+      responses:
+        "200":
+          description: Matching entity summaries with exact source provenance
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, catalog, query, total_matches, results]
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog: { $ref: '#/components/schemas/CatalogProvenance' }
+                  query:
+                    type: object
+                    properties:
+                      value: { type: string }
+                      category: { type: [string, "null"] }
+                  total_matches: { type: integer }
+                  results:
+                    type: array
+                    items: { $ref: '#/components/schemas/GameEntitySummary' }
+        "400":
+          description: Invalid query or category
+
+  /v1/lookup/game-entity:
+    get:
+      tags: [GameData]
+      summary: Retrieve a complete source-backed entity profile and all levels
+      operationId: lookupGameEntity
+      parameters:
+        - name: value
+          in: query
+          required: true
+          description: Exact GlobalID, entity name, TID or InfoTID.
+          schema: { type: string, minLength: 1, maxLength: 120 }
+          example: "4000000"
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [buildings, defenses, troops, heroes, spells, traps, pets]
+      responses:
+        "200":
+          description: Exact matches and full entity if one unique match exists
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, catalog, query, found, ambiguous, match_count, matches, entity]
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog: { $ref: '#/components/schemas/CatalogProvenance' }
+                  query:
+                    type: object
+                    properties:
+                      value: { type: string }
+                      category: { type: [string, "null"] }
+                  found: { type: boolean }
+                  ambiguous: { type: boolean }
+                  match_count: { type: integer }
+                  matches:
+                    type: array
+                    items: { $ref: '#/components/schemas/GameEntitySummary' }
+                  entity:
+                    oneOf:
+                      - $ref: '#/components/schemas/GameEntityProfile'
+                      - type: "null"
+        "400":
+          description: Invalid value or category
+
   /v1/lookup/localization:
     get:
       tags: [GlobalID]
@@ -360,6 +452,40 @@ components:
               name: { type: string }
               text_id: { type: string }
             additionalProperties: true
+    GameEntitySummary:
+      type: object
+      required: [category, name, source_table, source_file, source_row_index, level_count]
+      properties:
+        category: { type: string }
+        name: { type: string }
+        global_id: { type: [string, "null"] }
+        tid: { type: [string, "null"] }
+        info_tid: { type: [string, "null"] }
+        village_type: { type: [string, "null"] }
+        building_class: { type: [string, "null"] }
+        production_building: { type: [string, "null"] }
+        source_table: { type: string }
+        source_file: { type: string }
+        source_row_index: { type: integer }
+        level_count: { type: integer }
+    GameEntityLevel:
+      type: object
+      required: [source_row_index, fields]
+      properties:
+        level: { type: [string, "null"] }
+        source_row_index: { type: integer }
+        fields:
+          type: object
+          additionalProperties: { type: string }
+    GameEntityProfile:
+      allOf:
+        - $ref: '#/components/schemas/GameEntitySummary'
+        - type: object
+          required: [levels]
+          properties:
+            levels:
+              type: array
+              items: { $ref: '#/components/schemas/GameEntityLevel' }
     AssetRecord:
       type: object
       required: [asset_key, stored_in_repository]

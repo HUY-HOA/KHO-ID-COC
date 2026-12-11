@@ -1,0 +1,44 @@
+name: Build app entity profile index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/latest.json"
+      - "data/generated/**/tables/logic/*.json"
+      - "scripts/build-app-entity-index.py"
+      - ".github/workflows/build-app-entity-index.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-app-entity-index-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the active catalog entity index
+        run: python scripts/build-app-entity-index.py
+      - name: Commit generated index when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated/*/app-entity-index
+          if git diff --cached --quiet; then
+            echo "Entity index already matches the active logic tables."
+            exit 0
+          fi
+          git commit -m "data(entities): refresh active game entity profile index"
+          git push origin main

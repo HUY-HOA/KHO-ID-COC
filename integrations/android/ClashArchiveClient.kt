@@ -66,6 +66,52 @@ class ClashArchiveClient(
         val translations: List<JSONObject>
     )
 
+    data class GameEntityLevel(
+        val level: String?,
+        val sourceRowIndex: Int,
+        val fields: JSONObject
+    )
+
+    data class GameEntitySummary(
+        val category: String,
+        val name: String,
+        val globalId: String?,
+        val tid: String?,
+        val infoTid: String?,
+        val villageType: String?,
+        val buildingClass: String?,
+        val productionBuilding: String?,
+        val sourceTable: String,
+        val sourceFile: String,
+        val sourceRowIndex: Int,
+        val levelCount: Int
+    )
+
+    data class GameEntityProfile(
+        val summary: GameEntitySummary,
+        val levels: List<GameEntityLevel>,
+        val raw: JSONObject
+    )
+
+    data class GameEntitySearchResult(
+        val gameDataVersion: String,
+        val query: String,
+        val category: String?,
+        val totalMatches: Int,
+        val results: List<GameEntitySummary>
+    )
+
+    data class GameEntityLookupResult(
+        val gameDataVersion: String,
+        val value: String,
+        val category: String?,
+        val found: Boolean,
+        val ambiguous: Boolean,
+        val matchCount: Int,
+        val matches: List<GameEntitySummary>,
+        val entity: GameEntityProfile?
+    )
+
     @Volatile
     private var cachedLatestVersion: String? = null
 
@@ -107,6 +153,146 @@ class ClashArchiveClient(
             results = payload.optJSONArray("results") ?: JSONArray()
         )
     }
+
+    private val gameEntityCategories = setOf(
+        "buildings", "defenses", "troops", "heroes", "spells", "traps", "pets"
+    )
+
+    private fun normalizeGameEntityCategory(category: String?): String? {
+        if (category == null) return null
+        val normalized = category.trim().lowercase()
+        require(normalized in gameEntityCategories) {
+            "Category must be one of: " + gameEntityCategories.joinToString(", ")
+        }
+        return normalized
+    }
+
+    private fun parseGameEntitySummary(json: JSONObject): GameEntitySummary {
+        fun optional(key: String): String? {
+            if (json.isNull(key)) return null
+            return json.optString(key, "").takeIf { it.isNotEmpty() }
+        }
+        return GameEntitySummary(
+            category = json.optString("category", ""),
+            name = json.optString("name", ""),
+            globalId = optional("global_id"),
+            tid = optional("tid"),
+            infoTid = optional("info_tid"),
+            villageType = optional("village_type"),
+            buildingClass = optional("building_class"),
+            productionBuilding = optional("production_building"),
+            sourceTable = json.optString("source_table", ""),
+            sourceFile = json.optString("source_file", ""),
+            sourceRowIndex = json.optInt("source_row_index", 0),
+            levelCount = json.optInt("level_count", 0)
+        )
+    }
+
+    private fun parseGameEntityProfile(json: JSONObject): GameEntityProfile {
+        val levelArray = json.optJSONArray("levels") ?: JSONArray()
+        val levels = ArrayList<GameEntityLevel>(levelArray.length())
+        for (index in 0 until levelArray.length()) {
+            val row = levelArray.optJSONObject(index) ?: continue
+            val level = if (row.isNull("level")) null else row.optString("level", "")
+            levels += GameEntityLevel(
+                level = level,
+                sourceRowIndex = row.optInt("source_row_index", 0),
+                fields = row.optJSONObject("fields") ?: JSONObject()
+            )
+        }
+        return GameEntityProfile(
+            summary = parseGameEntitySummary(json),
+            levels = levels,
+            raw = json
+        )
+    }
+
+    /**
+     * Search APK-derived game entity profiles by exact GlobalID/TID or name.
+     * Omit category to search all views (the defense-only view is excluded
+     * because defenses are already included in buildings).
+     */
+    @Throws(IOException::class)
+    fun searchGameEntities(
+        query: String,
+        category: String? = null,
+        limit: Int = 30
+    ): GameEntitySearchResult {
+        val normalizedQuery = query.trim()
+        require(normalizedQuery.isNotEmpty() && normalizedQuery.length <= 100) {
+            "Search query must contain 1–100 characters."
+        }
+        require(limit in 1..80) { "Search limit must be between 1 and 80." }
+        val normalizedCategory = normalizeGameEntityCategory(category)
+        val params = mutableMapOf("q" to normalizedQuery, "limit" to limit.toString())
+        if (normalizedCategory != null) params["category"] = normalizedCategory
+
+        val payload = getJson("v1/search/game-entities", params)
+        val catalog = payload.optJSONObject("catalog") ?: JSONObject()
+        val queryObject = payload.optJSONObject("query") ?: JSONObject()
+        val rows = payload.optJSONArray("results") ?: JSONArray()
+        val results = ArrayList<GameEntitySummary>(rows.length())
+        for (index in 0 until rows.length()) {
+            rows.optJSONObject(index)?.let { results += parseGameEntitySummary(it) }
+        }
+        return GameEntitySearchResult(
+            gameDataVersion = catalog.optString("game_data_version", ""),
+            query = queryObject.optString("value", normalizedQuery),
+            category = normalizedCategory,
+            totalMatches = payload.optInt("total_matches", 0),
+            results = results
+        )
+    }
+
+    /**
+     * Exact profile lookup by GlobalID, entity name, TID or InfoTID.
+     * If a name is ambiguous across categories, entity is null and matches
+     * lists the available choices.
+     */
+    @Throws(IOException::class)
+    fun lookupGameEntity(value: String, category: String? = null): GameEntityLookupResult {
+        val normalizedValue = value.trim()
+        require(normalizedValue.isNotEmpty() && normalizedValue.length <= 120) {
+            "Entity lookup value must contain 1–120 characters."
+        }
+        val normalizedCategory = normalizeGameEntityCategory(category)
+        val params = mutableMapOf("value" to normalizedValue)
+        if (normalizedCategory != null) params["category"] = normalizedCategory
+
+        val payload = getJson("v1/lookup/game-entity", params)
+        val catalog = payload.optJSONObject("catalog") ?: JSONObject()
+        val matchArray = payload.optJSONArray("matches") ?: JSONArray()
+        val matches = ArrayList<GameEntitySummary>(matchArray.length())
+        for (index in 0 until matchArray.length()) {
+            matchArray.optJSONObject(index)?.let { matches += parseGameEntitySummary(it) }
+        }
+        val entityJson = payload.optJSONObject("entity")
+        return GameEntityLookupResult(
+            gameDataVersion = catalog.optString("game_data_version", ""),
+            value = normalizedValue,
+            category = normalizedCategory,
+            found = payload.optBoolean("found", false),
+            ambiguous = payload.optBoolean("ambiguous", false),
+            matchCount = payload.optInt("match_count", 0),
+            matches = matches,
+            entity = entityJson?.let(::parseGameEntityProfile)
+        )
+    }
+
+    fun lookupBuilding(value: String): GameEntityLookupResult =
+        lookupGameEntity(value, "buildings")
+
+    fun lookupDefense(value: String): GameEntityLookupResult =
+        lookupGameEntity(value, "defenses")
+
+    fun lookupTroop(value: String): GameEntityLookupResult =
+        lookupGameEntity(value, "troops")
+
+    fun lookupHero(value: String): GameEntityLookupResult =
+        lookupGameEntity(value, "heroes")
+
+    fun lookupSpell(value: String): GameEntityLookupResult =
+        lookupGameEntity(value, "spells")
 
     /**
      * One-call exact GlobalID lookup. The API resolves source rows and all exact

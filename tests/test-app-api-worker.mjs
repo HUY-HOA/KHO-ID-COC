@@ -124,6 +124,8 @@ test("health endpoint reports available KV and D1", async () => {
   assert.equal(body.d1, "ok");
   assert.ok(body.capabilities.includes("asset-identifier-lookup"));
   assert.ok(body.capabilities.includes("tid-localization-lookup"));
+  assert.ok(body.capabilities.includes("game-entity-search"));
+  assert.ok(body.capabilities.includes("game-entity-lookup"));
 });
 
 test("search finds Town Hall using the real versioned GlobalID catalog", async () => {
@@ -266,6 +268,128 @@ test("UUID asset lookup normalizes hexadecimal letter case", async () => {
   const body = await response.json();
   assert.equal(body.query.value, uuid.toLowerCase());
   assert.equal(body.found, true);
+});
+
+test("game entity search finds troop records by name and source identifiers", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/search/game-entities?q=Barbarian&category=troops&limit=10"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.catalog.game_data_version, "19.32.2");
+  assert.equal(body.query.category, "troops");
+  assert.ok(body.total_matches > 0);
+  assert.equal(body.results[0].name, "Barbarian");
+  assert.equal(body.results[0].global_id, "4000000");
+  assert.equal(body.results[0].tid, "TID_BARBARIAN");
+  assert.equal(body.results[0].level_count, 14);
+});
+
+test("game entity lookup returns every source level and exact combat statistics", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=4000000&category=troops"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.ambiguous, false);
+  assert.equal(body.entity.name, "Barbarian");
+  assert.equal(body.entity.source_file, "logic/characters.csv");
+  assert.equal(body.entity.source_row_index, 3);
+  assert.equal(body.entity.level_count, 14);
+  const level1 = body.entity.levels.find(level => level.level === "1");
+  assert.equal(level1.source_row_index, 3);
+  assert.equal(level1.fields.Hitpoints, "45");
+  assert.equal(level1.fields.DPS, "9");
+  assert.equal(level1.fields.AttackSpeed, "1000");
+  assert.equal(level1.fields.AttackRange, "40");
+  assert.equal(typeof level1.fields.AttackSpeed, "string");
+});
+
+test("game entity lookup resolves hero and spell profiles by exact TID", async () => {
+  const runtime = await createRuntime();
+  const heroResponse = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_BARBARIAN_KING&category=heroes"
+  );
+  assert.equal(heroResponse.status, 200);
+  const heroBody = await heroResponse.json();
+  assert.equal(heroBody.found, true, JSON.stringify(heroBody));
+  assert.equal(heroBody.match_count, 1, JSON.stringify(heroBody.matches));
+  assert.equal(heroBody.matches[0].name, "Barbarian King");
+  assert.equal(heroBody.entity.name, "Barbarian King");
+  assert.ok(heroBody.entity.level_count > 1);
+  assert.equal(heroBody.entity.levels[0].fields.TID, "TID_BARBARIAN_KING");
+
+  const spellResponse = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=26000000&category=spells"
+  );
+  assert.equal(spellResponse.status, 200);
+  const spellBody = await spellResponse.json();
+  assert.equal(spellBody.entity.name, "Lightning");
+  assert.equal(spellBody.entity.levels[0].fields.Damage, "150");
+});
+
+test("defense entity lookup returns defense class and all cannon levels", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=1000008&category=defenses"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.entity.name, "Cannon");
+  assert.equal(body.entity.global_id, "1000008");
+  assert.equal(body.entity.building_class, "Defense");
+  assert.equal(body.entity.level_count, 21);
+  assert.equal(body.entity.levels[0].fields.BuildingClass, "Defense");
+  assert.equal(body.entity.levels[0].fields.DPS, "7");
+  assert.equal(body.entity.levels[0].fields.AttackSpeed, "800");
+});
+
+test("duplicate defense TID is explicitly ambiguous and never selects an unused row", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_BUILDING_CANNON&category=defenses"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.ambiguous, true);
+  assert.ok(body.match_count > 1);
+  assert.equal(body.entity, null);
+  assert.ok(body.matches.some(item => item.global_id === "1000008" && item.name === "Cannon"));
+});
+
+test("reused Lightning TID is explicitly ambiguous across source spell rows", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_LIGHTNING_STORM&category=spells"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.ambiguous, true);
+  assert.ok(body.match_count > 1);
+  assert.equal(body.entity, null);
+  assert.ok(body.matches.some(item => item.global_id === "26000000" && item.name === "Lightning"));
+});
+
+test("game entity endpoints validate category and report missing entities", async () => {
+  const runtime = await createRuntime();
+  const invalid = await runtime.dispatch(
+    "/v1/search/game-entities?q=Barbarian&category=unknown"
+  );
+  assert.equal(invalid.status, 400);
+
+  const missing = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_DOES_NOT_EXIST&category=troops"
+  );
+  assert.equal(missing.status, 200);
+  const body = await missing.json();
+  assert.equal(body.found, false);
+  assert.equal(body.entity, null);
+  assert.equal(body.match_count, 0);
 });
 
 test("Vietnamese localization lookup returns the exact TID, text and source row", async () => {

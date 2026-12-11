@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static contract checks for the community browser, API Worker and Android client."""
 from pathlib import Path
+import json
 import struct
 import unittest
 
@@ -102,6 +103,9 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("/v1/lookup/global-id:", spec)
         self.assertIn("/v1/lookup/asset-identifier:", spec)
         self.assertIn("/v1/lookup/localization:", spec)
+        self.assertIn("/v1/search/game-entities:", spec)
+        self.assertIn("/v1/lookup/game-entity:", spec)
+        self.assertIn("GameEntityProfile", spec)
         self.assertIn("SHA-256", spec)
         self.assertIn("in one call", spec)
         self.assertIn("stored_in_repository=true", spec)
@@ -124,6 +128,10 @@ class CommunityIntegrationTests(unittest.TestCase):
             "lookupGlobalId",
             "lookupAssetIdentifier",
             "lookupLocalization",
+            "searchGameEntities",
+            "lookupGameEntity",
+            "app-entity-index",
+            "game-entity-search",
             '"/v1/lookup/asset-identifier"',
             "asset_key_index_path",
             "stored_in_repository",
@@ -146,6 +154,10 @@ class CommunityIntegrationTests(unittest.TestCase):
             "lookupAssetPath",
             "lookupLocalization",
             "lookupAssetIdentifier",
+            "searchGameEntities",
+            "lookupGameEntity",
+            "GameEntityProfile",
+            "GameEntityLevel",
             "downloadAsset",
             "storedInRepository",
             "sha256",
@@ -158,6 +170,22 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("lookupAssetPath", readme)
         self.assertIn("lookupLocalization", readme)
 
+    def test_app_entity_index_covers_core_categories_and_retains_source_rows(self):
+        manifest_path = ROOT / "data" / "generated" / "19.32.2" / "app-entity-index" / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["game_data_version"], "19.32.2")
+        for category in ("buildings", "defenses", "troops", "heroes", "spells", "traps", "pets"):
+            self.assertGreater(manifest["categories"][category]["entity_count"], 0)
+            self.assertGreater(len(manifest["categories"][category]["chunks"]), 0)
+        troop_chunk = ROOT / "data" / "generated" / "19.32.2" / "app-entity-index" / "troops" / "part-0001.json"
+        payload = json.loads(troop_chunk.read_text(encoding="utf-8"))
+        barbarian = next(item for item in payload["items"] if item["name"] == "Barbarian")
+        level_one = barbarian["levels"][0]
+        self.assertEqual(barbarian["global_id"], "4000000")
+        self.assertEqual(level_one["source_row_index"], 3)
+        self.assertEqual(level_one["fields"]["DPS"], "9")
+        self.assertEqual(level_one["fields"]["AttackSpeed"], "1000")
+
     def test_android_client_uses_single_call_endpoints_and_hash_checks(self):
         source = (ANDROID / "ClashArchiveClient.kt").read_text(encoding="utf-8")
         for token in (
@@ -168,6 +196,10 @@ class CommunityIntegrationTests(unittest.TestCase):
             "fun lookupUuid",
             "fun lookupAssetPath",
             "fun lookupLocalization",
+            "fun searchGameEntities",
+            "fun lookupGameEntity",
+            "fun lookupDefense",
+            "GameEntityProfile",
             "fun downloadAsset",
             "v1/search/global-ids",
             "v1/lookup/global-id",

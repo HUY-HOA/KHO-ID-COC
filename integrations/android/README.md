@@ -163,3 +163,20 @@ Use `refreshCatalog()` when the app deliberately needs the current version point
 The active catalog currently has partial coverage. The three ambiguous Town Hall Base export references remain unresolved; artwork approval/mapping is a separate process. SC/SCTX/SI/GLB files are delivered as raw binaries and still require compatible renderers. This client is the data/search/download integration layer, not a universal game asset renderer or a compiled APK.
 
 Never embed a personal GitHub access token or Cloudflare secret in the application. The API is public, read-only and uses Worker/KV caching.
+
+
+## Search and load game entity profiles
+
+```kotlin
+val found = archive.searchGameEntities("Barbarian", category = "troops")
+val profile = archive.lookupTroop("4000000").entity
+
+profile?.levels?.forEach { level ->
+    val hp = level.fields.optString("Hitpoints")
+    val dps = level.fields.optString("DPS")
+    val attackSpeedMs = level.fields.optString("AttackSpeed")
+    // Preserve source values; parse explicitly if calculations are needed.
+}
+```
+
+Generic methods: `searchGameEntities(query, category?, limit)` and `lookupGameEntity(value, category?)`. Convenience methods: `lookupBuilding()`, `lookupDefense()`, `lookupTroop()`, `lookupHero()` and `lookupSpell()`. Profiles include ordered levels, source table/file/row indices and raw source fields. Numeric-looking values remain strings as stored; the SDK does not invent conversions or fill blank data.

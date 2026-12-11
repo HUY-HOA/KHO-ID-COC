@@ -150,3 +150,41 @@ Call the client from your repository/ViewModel and publish results with Provider
 ## Scope
 
 This package covers transport, typed search/detail results and verified binary downloads. It does not decode proprietary SC/SCTX/SI formats or render GLB scenes; those handlers belong in the host app. The catalog's partial coverage and unresolved mapping states are preserved as returned by the API.
+
+
+## Search and load complete game entity profiles
+
+Search by category or across the main entity views:
+
+```dart
+final matches = await archive.searchGameEntities(
+  'Barbarian',
+  category: 'troops',
+  limit: 20,
+);
+
+for (final item in matches.results) {
+  print('${item.name}: ${item.globalId} · ${item.levelCount} levels');
+}
+```
+
+Load a complete source-backed profile by GlobalID, TID or exact name:
+
+```dart
+final result = await archive.lookupGameEntity(
+  '4000000',
+  category: 'troops',
+);
+
+if (result.found && result.entity != null) {
+  final barbarian = result.entity!;
+  for (final level in barbarian.levels) {
+    final hp = level.fields['Hitpoints'];
+    final dps = level.fields['DPS'];
+    final attackSpeedMs = level.fields['AttackSpeed'];
+    print('Level ${level.level}: HP=$hp DPS=$dps AttackSpeed=$attackSpeedMs ms');
+  }
+}
+```
+
+Supported categories: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets`. The response includes exact source table, CSV file and source row for every level. Original field values are returned as strings, without guessed unit conversions. When a name is ambiguous, inspect `result.matches`; `result.entity` is populated only for one unique exact match.
