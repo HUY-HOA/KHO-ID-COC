@@ -293,7 +293,7 @@ Language defaults to `vi`. `en` resolves the base `localization/texts.csv` table
 
 ## 15. Game entity search and profiles
 
-The current versioned entity index groups all level rows under their base object.
+The versioned entity index groups APK source rows under their base object and keeps rows that do not represent levels without mislabelling them.
 
 ```http
 GET /v1/search/game-entities?q=Barbarian&category=troops
@@ -301,6 +301,8 @@ GET /v1/lookup/game-entity?value=4000000&category=troops
 GET /v1/lookup/game-entity?value=TID_BUILDING_CANNON&category=defenses
 ```
 
-Search returns summaries. Lookup returns an entity profile with `levels[]`; every level includes raw source fields and the original CSV row index. Categories are `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps` and `pets`.
+Search returns summaries. Lookup returns an entity profile with `levels[]`; each entry includes raw source fields, the original CSV row index, `row_kind` (`level` or `source_row`) and the exact `level_field` when present. `level_count` counts rows with a recognized level value; `source_row_count` counts every retained source row. The index recognizes `BuildingLevel`, `TroopLevel`, `VisualLevel` and `Level` without renaming or recalculating source values.
+
+Supported categories are: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets`, `hero_equipment`, `guardians`, `squads`, `capital_buildings`, `capital_troops`, `capital_spells`, `capital_traps`, `capital_districts`, `capital_squads`, `obstacles`, `capital_obstacles`, `scenery`, `skins`, `village_objects`, `capital_village_objects`, `apprentices`, `seasonal_defenses`, `seasonal_defense_archetypes` and `mini_levels`.
 
 Both Android/Kotlin and Dart/Flutter clients expose typed search and lookup methods. The Kotlin implementation is blocking and must run on a background thread; Dart methods are asynchronous. Values such as `DPS`, `AttackSpeed`, `Hitpoints`, costs and upgrade times are returned as source strings. The API does not infer seconds, convert game ticks, calculate hidden stats or imply that every source field exists for every entity.
