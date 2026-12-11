@@ -394,8 +394,18 @@ def render_candidate(
     decode_sctx,
     decoded_textures: list[dict[str, Any]],
     texture_failures: list[dict[str, Any]],
+    catalog_root: Path,
 ) -> dict[str, Any]:
     source_sha_before = sha256_file(model_path)
+    dependency_paths = sorted({
+        str(item["storagePath"])
+        for item in candidate.get("linkedDependencies", [])
+        if item.get("verificationStatus") == STORED_STATUS and item.get("storagePath")
+    })
+    source_snapshot_before = {
+        storage_path: sha256_file(safe_catalog_path(catalog_root, storage_path))
+        for storage_path in dependency_paths
+    }
     request_start = len(texture_requests)
     decoded_start = len(decoded_textures)
     failure_start = len(texture_failures)
@@ -433,6 +443,12 @@ def render_candidate(
         source_sha_after = sha256_file(model_path)
         require(source_sha_before == source_sha_after,
                 f"Source GLB changed during preview: {candidate['storagePath']}")
+        source_snapshot_after = {
+            storage_path: sha256_file(safe_catalog_path(catalog_root, storage_path))
+            for storage_path in dependency_paths
+        }
+        require(source_snapshot_before == source_snapshot_after,
+                f"Source texture/material dependency changed during preview: {candidate['storagePath']}")
         mesh_count = len(mesh_objects)
         vertex_count = sum(len(obj.data.vertices) for obj in mesh_objects)
         polygon_count = sum(len(obj.data.polygons) for obj in mesh_objects)
@@ -464,6 +480,7 @@ def render_candidate(
             "previewSha256": sha256_file(output_path),
             "sourceSha256Before": source_sha_before,
             "sourceSha256After": source_sha_after,
+            "dependencySourceSha256": source_snapshot_after,
             "meshCount": mesh_count,
             "vertexCount": vertex_count,
             "polygonCount": polygon_count,
@@ -545,6 +562,9 @@ def run_blender(args) -> dict[str, Any]:
     selected = candidates[:args.max_models] if args.max_models > 0 else candidates
 
     decode_sctx, decoded_textures, texture_failures = load_sctx_preview_decoder(catalog_root)
+    # SC shader paths are authored relative to the 3d-assets root (for example
+    # sc3d/name.sctx); the add-on also checks each model's own directory.
+    os.chdir(catalog_root / "3d-assets")
     addon, texture_requests = setup_supercell_addon(Path(args.addon_root), decode_sctx)
     bpy.context.scene.render.engine = "CYCLES"
 
@@ -563,6 +583,7 @@ def run_blender(args) -> dict[str, Any]:
             decode_sctx=decode_sctx,
             decoded_textures=decoded_textures,
             texture_failures=texture_failures,
+            catalog_root=catalog_root,
         )
         candidate.update(rendered)
         results.append(candidate)
