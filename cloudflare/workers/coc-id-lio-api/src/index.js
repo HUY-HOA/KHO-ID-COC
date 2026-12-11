@@ -269,7 +269,8 @@ async function lookupGlobalId(url, env, ctx, method) {
 
 async function lookupAssetIdentifier(url, env, ctx, method) {
   const namespace = String(url.searchParams.get("namespace") || "").trim().toLowerCase();
-  const value = String(url.searchParams.get("value") || "").trim();
+  const rawValue = String(url.searchParams.get("value") || "").trim();
+  const value = namespace === "uuid" ? rawValue.toLowerCase() : rawValue;
   const definitions = {
     short_id: {
       chunkKey: "by_short_id",
