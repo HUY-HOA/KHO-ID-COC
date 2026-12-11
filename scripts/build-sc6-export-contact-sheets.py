@@ -81,21 +81,19 @@ def load_sctx_preview_helper():
     return module
 
 
-def load_sc_studio_runtime():
-    # Qt must select its offscreen backend before any PyQt module is imported.
-    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-    from PyQt6.QtWidgets import QApplication
-    from sc_studio.document import Document
-    import sc_studio.rendering as rendering
+def make_sctx_texture_decoder(
+    original_decode_texture: Callable[..., Any],
+    sctx_helper: Any,
+    sctx_audit: Any,
+    astc_decoder: Callable[..., Any],
+) -> Callable[..., Any]:
+    """Adapt exact external SCTX sidecars to SC-Studio's Pillow-image contract.
 
-    app = QApplication.instance() or QApplication(["sc6-archive-preview"])
-    app.setQuitOnLastWindowClosed(False)
-    original_decode_texture = rendering.decode_texture
-
-    sctx_helper = load_sctx_preview_helper()
-    sctx_audit = sctx_helper.load_sctx_audit_module()
-    astc_decoder = sctx_helper.load_astc_decoder()
-
+    SC-Studio's Renderer.atlas() calls qt_image() after decode_texture().
+    Therefore this adapter must return the Pillow image from the SCTX decoder,
+    not a QImage. Returning a QImage here would make qt_image() attempt a
+    second Pillow-style .convert("RGBA") call and fail every dependent export.
+    """
     def decode_texture_with_sctx(doc, texture_data):
         external = str(texture_data.get("external_texture") or "")
         if external.lower().endswith(".sctx"):
@@ -114,12 +112,34 @@ def load_sc_studio_runtime():
                 astc_decoder=astc_decoder,
                 zstd_decompressor=sctx_audit.decompress_zstd,
             )
-            return rendering.qt_image(image)
+            # Keep the return type as PIL.Image.Image. Renderer.atlas()
+            # performs the single PIL -> QImage conversion itself.
+            return image
         return original_decode_texture(doc, texture_data)
 
-    # Renderer.atlas calls this module-level function. Only external SCTX is
-    # overridden; embedded/KTX textures continue through SC-Studio's decoder.
-    rendering.decode_texture = decode_texture_with_sctx
+    return decode_texture_with_sctx
+
+
+def load_sc_studio_runtime():
+    # Qt must select its offscreen backend before any PyQt module is imported.
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PyQt6.QtWidgets import QApplication
+    from sc_studio.document import Document
+    import sc_studio.rendering as rendering
+
+    app = QApplication.instance() or QApplication(["sc6-archive-preview"])
+    app.setQuitOnLastWindowClosed(False)
+    original_decode_texture = rendering.decode_texture
+
+    sctx_helper = load_sctx_preview_helper()
+    sctx_audit = sctx_helper.load_sctx_audit_module()
+    astc_decoder = sctx_helper.load_astc_decoder()
+
+    # Renderer.atlas() performs the single Pillow -> QImage conversion.
+    # This adapter only substitutes verified SCTX sidecar decoding.
+    rendering.decode_texture = make_sctx_texture_decoder(
+        original_decode_texture, sctx_helper, sctx_audit, astc_decoder,
+    )
     return Document, rendering.Renderer, rendering.pil_image, app
 
 
