@@ -86,6 +86,7 @@ class CommunityIntegrationTests(unittest.TestCase):
             'path.startsWith("/data/")',
             "new URL(\"/\", window.location.href).toString()",
             '"no-cache"',
+            "docs/community/styles.css",
             "Access-Control-Allow-Origin",
             "Only GET, HEAD and OPTIONS are allowed.",
         ):
