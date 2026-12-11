@@ -23,7 +23,7 @@ No KV, D1 or R2 binding is required by this frontend Worker. It uses the API Wor
 
 ## Cache policy
 
-The HTML, app JS, manifest and service-worker script are served with `Cache-Control: no-cache` so a new PWA shell can be picked up promptly. Styles and icons use a longer max-age. When making a breaking app-shell change, increment the cache name in `docs/community/service-worker.js`.
+The HTML, app JS, styles, manifest and service-worker script are served with `Cache-Control: no-cache` so a new PWA shell and namespace controls can be picked up promptly. Icons use a longer max-age. When making a breaking app-shell change, increment the cache name in `docs/community/service-worker.js`.
 
 The Worker rewrites the browser app's GitHub raw-file base to the same-origin root. Therefore, app data requests use this Worker and flow through the API Worker rather than bypassing the cache.
 
