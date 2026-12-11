@@ -1,0 +1,142 @@
+name: Build APK-derived Odin 3D model previews
+
+on:
+  pull_request:
+    paths:
+      - "scripts/render-odin-model-previews.py"
+      - "scripts/build-sctx-contact-sheets.py"
+      - "scripts/audit-sctx-assets.py"
+      - "tests/test-render-odin-model-previews.py"
+      - ".github/workflows/preview-odin-models.yml"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+      - "data/generated/19.32.2/3d-assets/odin-model-decode-report.json"
+      - "data/generated/19.32.2/3d-assets/logic-3d-asset-links.json"
+  workflow_dispatch:
+    inputs:
+      max_models:
+        description: "Maximum models to render (0 = all exact stored candidates)"
+        required: false
+        default: "0"
+        type: string
+      render_size:
+        description: "Preview resolution (square pixels)"
+        required: false
+        default: "320"
+        type: choice
+        options: ["256", "320", "512"]
+
+permissions:
+  contents: read
+
+jobs:
+  render-odin-model-previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      BLENDER_VERSION: "5.2.5"
+      MAX_MODELS: ${{ github.event.inputs.max_models || '0' }}
+      RENDER_SIZE: ${{ github.event.inputs.render_size || '320' }}
+    steps:
+      - name: Check out APK archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python for archive regression tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile preview tooling and run exact-mapping tests
+        run: |
+          python3 -m py_compile scripts/render-odin-model-previews.py
+          python3 tests/test-render-odin-model-previews.py -v
+
+      - name: Cache Blender 5.2.5 LTS
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: /opt/blender-5.2.5
+          key: blender-linux-x64-5.2.5-lts
+
+      - name: Install official Blender 5.2.5 LTS
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p /opt/blender-5.2.5
+          archive="blender-5.2.5-linux-x64.tar.xz"
+          curl -fL --retry 3 "https://download.blender.org/release/Blender5.2/$archive" -o "/tmp/$archive"
+          curl -fL --retry 3 "https://download.blender.org/release/Blender5.2/blender-5.2.5.sha256" -o /tmp/blender-5.2.5.sha256
+          grep "$archive" /tmp/blender-5.2.5.sha256 | sed "s#  $archive#  /tmp/$archive#" | sha256sum --check --strict
+          tar -xJf "/tmp/$archive" --strip-components=1 -C /opt/blender-5.2.5
+          /opt/blender-5.2.5/blender --version
+
+      - name: Resolve Blender executable and embedded Python
+        id: blender-paths
+        run: |
+          set -euo pipefail
+          echo "BLENDER_BIN=/opt/blender-5.2.5/blender" >> "$GITHUB_ENV"
+          python_bin="$(find /opt/blender-5.2.5 -type f \( -name 'python3.11' -o -name 'python3.12' \) | head -n 1)"
+          test -n "$python_bin"
+          echo "BLENDER_PYTHON=$python_bin" >> "$GITHUB_ENV"
+          "$python_bin" --version
+
+      - name: Install pinned Blender Python preview dependencies
+        run: |
+          set -euo pipefail
+          "$BLENDER_PYTHON" -m ensurepip --upgrade
+          "$BLENDER_PYTHON" -m pip install --disable-pip-version-check \
+            "flatbuffers==25.9.23" "numpy<3" "Pillow" "zstandard==0.26.0" \
+            "texture2ddecoder==1.0.6" "httpx==0.28.1" "anyio==4.15.1" \
+            "attrs==26.1.0" "certifi==2026.6.17" "h11==0.16.0" \
+            "httpcore==1.0.9" "idna==3.20" "typing_extensions==4.16.0"
+
+      - name: Fetch pinned Supercell Odin Blender extension
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none https://github.com/Daniil-SV/gltf-Supercell-IO.git /tmp/gltf-Supercell-IO
+          git -C /tmp/gltf-Supercell-IO fetch --depth 1 origin b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4
+          git -C /tmp/gltf-Supercell-IO checkout --detach b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4
+          test -f /tmp/gltf-Supercell-IO/LICENSE
+          grep -q 'GPL-3.0' /tmp/gltf-Supercell-IO/gltf_supercell_io/blender_manifest.toml
+
+      - name: Render exact APK-linked Odin geometry candidates
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/odin-model-previews
+          "$BLENDER_BIN" --background --factory-startup \
+            --python scripts/render-odin-model-previews.py -- \
+            --catalog-root data/generated/19.32.2 \
+            --odin-report data/generated/19.32.2/3d-assets/odin-model-decode-report.json \
+            --logic-links data/generated/19.32.2/3d-assets/logic-3d-asset-links.json \
+            --addon-root /tmp/gltf-Supercell-IO \
+            --output-dir /tmp/odin-model-previews \
+            --report /tmp/odin-model-previews/report.json \
+            --max-models "$MAX_MODELS" \
+            --render-size "$RENDER_SIZE" \
+            --min-rendered 1
+
+      - name: Validate preview-only report contract
+        if: always()
+        run: |
+          if [ ! -f /tmp/odin-model-previews/report.json ]; then
+            echo "Preview report not created."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/odin-model-previews/report.json").read_text())
+          assert report.get("previewOnly") is True
+          assert report.get("sourceModified") is False
+          assert report.get("runtimeApprovalChanged") is False
+          assert report.get("artworkMappingsCreated") == 0
+          print(json.dumps(report.get("summary", {}), indent=2))
+          PY
+
+      - name: Upload Blender model previews and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-derived-odin-3d-previews
+          path: /tmp/odin-model-previews/
+          if-no-files-found: warn
+          retention-days: 7
