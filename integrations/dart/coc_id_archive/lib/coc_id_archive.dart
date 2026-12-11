@@ -118,7 +118,6 @@ class ThreeDAssetLookupResult {
   final int storedReferenceCount;
   final int uniqueStoredBinaryCount;
   final int metadataOnlyCount;
-  /// Direct source-field rows; metadata-only references are kept for traceability.
   final List<Map<String, dynamic>> references;
   final Map<String, dynamic> raw;
 }
@@ -619,15 +618,15 @@ class CocIdArchiveClient {
     );
   }
 
+  /// Resolve one GlobalID and all exact asset-map records in one API request.
   /// Resolve direct APK GLB/SCTX dependencies for one GlobalID.
   ///
-  /// Metadata-only references remain visible. Use [download3dAsset] only when
-  /// the selected reference has downloadable=true.
+  /// Metadata-only references remain visible. Only references with
+  /// downloadable=true can be passed to [download3dAsset].
   Future<ThreeDAssetLookupResult> lookup3dAssets(String globalId) async {
     _checkOpen();
     final id = globalId.trim();
-    if (!RegExp(r'^[0-9]{1,32}  Future<GlobalIdLookupResult> lookupGlobalId(String globalId) async {
-    final id = globalId.trim();
+    if (!RegExp(r'^[0-9]{1,32}    final id = globalId.trim();
     if (!RegExp(r'^[0-9]{1,32}$').hasMatch(id)) {
       throw ArgumentError.value(globalId, 'globalId', 'Expected 1–32 digits.');
     }
@@ -903,8 +902,8 @@ class CocIdArchiveClient {
     );
   }
 
-  /// Download a reference returned by lookup3dAssets(), pinned to its lookup version.
-  /// Metadata-only and unverified references fail closed before any network request.
+  /// Download a reference from lookup3dAssets(), pinned to the lookup version.
+  /// Metadata-only or unverified references fail closed before network access.
   Future<File> download3dAsset(
     Map<String, dynamic> reference, {
     required String gameDataVersion,
@@ -912,7 +911,9 @@ class CocIdArchiveClient {
   }) {
     _checkOpen();
     if (reference['downloadable'] != true) {
-      throw StateError('This 3D reference is metadata-only or has not passed binary verification.');
+      throw StateError(
+        'This 3D reference is metadata-only or has not passed binary verification.',
+      );
     }
     final asset = ArchiveAsset({
       'stored_in_repository': true,
@@ -928,7 +929,6 @@ class CocIdArchiveClient {
     );
   }
 
-  /// Resolve one GlobalID and all exact asset-map records in one API request.
   Future<GlobalIdLookupResult> lookupGlobalId(String globalId) async {
     final id = globalId.trim();
     if (!RegExp(r'^[0-9]{1,32}$').hasMatch(id)) {
