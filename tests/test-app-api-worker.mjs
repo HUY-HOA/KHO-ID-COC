@@ -237,3 +237,31 @@ test("asset identifier lookup rejects namespace confusion and unsafe paths", asy
   );
   assert.equal(invalidShortId.status, 400);
 });
+
+test("asset path lookup follows the exact by-path index to stored asset records", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/asset-identifier?namespace=path&value=sc%2Fbuildings.sc"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.query.namespace, "path");
+  assert.equal(body.query.value, "sc/buildings.sc");
+  assert.equal(body.found, true);
+  assert.equal(body.matched_index_record.path, "sc/buildings.sc");
+  assert.ok(body.assets.some(asset =>
+    asset.asset_key === "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
+  ));
+});
+
+test("UUID asset lookup normalizes hexadecimal letter case", async () => {
+  const runtime = await createRuntime();
+  const uuid = "1A94981F-0244-3A4C-C2AF-C19C01806ABD";
+  const response = await runtime.dispatch(
+    "/v1/lookup/asset-identifier?namespace=uuid&value=" + uuid
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.query.value, uuid.toLowerCase());
+  assert.equal(body.found, true);
+});
