@@ -96,6 +96,7 @@ class CommunityIntegrationTests(unittest.TestCase):
             "v1/catalog/latest",
             "v1/search/global-ids",
             "v1/lookup/global-id",
+            "v1/lookup/3d-assets",
             "stored_in_repository",
             "sha256",
         ):
@@ -127,6 +128,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("/v1/lookup/localization:", spec)
         self.assertIn("/v1/search/game-entities:", spec)
         self.assertIn("/v1/lookup/game-entity:", spec)
+        self.assertIn("/v1/lookup/3d-assets:", spec)
         self.assertIn("GameEntityProfile", spec)
         self.assertIn("SHA-256", spec)
         self.assertIn("in one call", spec)
@@ -152,6 +154,8 @@ class CommunityIntegrationTests(unittest.TestCase):
             "lookupLocalization",
             "searchGameEntities",
             "lookupGameEntity",
+            "lookup3dAssets",
+            "logic-3d-asset-links.json",
             "app-entity-index",
             "game-entity-search",
             '"/v1/lookup/asset-identifier"',
@@ -250,6 +254,8 @@ class CommunityIntegrationTests(unittest.TestCase):
             "fun lookupUuid",
             "fun lookupAssetPath",
             "fun lookupLocalization",
+            "fun lookup3dAssets",
+            "fun download3dAsset",
             "fun searchGameEntities",
             "fun lookupGameEntity",
             "fun lookupDefense",
@@ -275,6 +281,9 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("v1/search/global-ids", readme)
         self.assertIn("v1/lookup/global-id", readme)
         self.assertIn("lookupLocalization", readme)
+        self.assertIn("lookup3dAssets", readme)
+        self.assertIn("download3dAsset", readme)
+        self.assertIn("v1/lookup/3d-assets", readme)
         self.assertIn("gameDataVersion", readme)
 
 
