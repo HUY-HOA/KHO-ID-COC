@@ -126,7 +126,7 @@ jobs:
         run: |
           if [ ! -f /tmp/odin-model-previews/report.json ]; then
             echo "Preview report not created."
-            exit 0
+            exit 1
           fi
           python3 - <<'PY'
           import json
@@ -145,5 +145,5 @@ jobs:
         with:
           name: apk-derived-odin-3d-previews
           path: /tmp/odin-model-previews/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 7
