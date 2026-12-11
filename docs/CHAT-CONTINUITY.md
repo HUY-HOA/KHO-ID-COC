@@ -441,3 +441,50 @@ Continue from main after commit `89d63d7db916d2957031179fe28f440a45110370` (Dart
 - The API endpoint source is in GitHub. Cloudflare production deployment has not been performed in this pass; inspect the deployed Worker version and smoke-test only in a separately authorized rollout. Do not claim the new route is live until verified.
 - No APK build was produced. Do not build an APK unless the user explicitly says `BUILD APK`.
 - Preserve the owner-supplied APK as the only canonical ID source. Keep community/third-party IDs out of the canonical catalog; official artwork is a separate rights/provenance review.
+
+## 31. Textured Odin 3D previews and app lookup index — 11/12/2026
+
+Continue from the PR branch
+`feat/odin-3d-model-previews-20261211` and PR
+[#11](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/11). Do not assume the
+draft PR is merged. Read Section 39 of `docs/CURRENT-STATUS.md` and the
+"Blender preview pipeline and app lookup index" section of
+`docs/3D-DEPENDENCY-AUDIT.md` before modifying the 3D preview workflow.
+
+### What is now proven
+- CI run [48757842620](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48757842620) passed.
+- 37/37 exact, stored Geometry candidates were rendered to textured PNG previews.
+- 49 direct GlobalID source rows are represented by the 37 unique model files.
+- 125 local SCTX textures were decoded with zero decode failures.
+- 37/37 previewed models have `LOCAL_SCTX_TEXTURES_DECODED`.
+- Three contact sheets were generated and inspected.
+- The workflow committed `models/`, `contact-sheets/`, `index.json` and
+  `README.md` under
+  `data/generated/19.32.2/3d-assets/odin-previews/` on PR #11.
+- The index maps exact GlobalIDs to relative preview image paths and PNG
+  hashes. For example, `52000000` points to
+  `models/0008-barbking_default_geo.png`.
+
+### Non-negotiable status limits
+- All 37 records remain `UNREVIEWED_PREVIEW_CANDIDATE`; canonical artwork
+  mappings created: 0.
+- These are static Blender PNGs, not animated 3D playback or proof of Android
+  renderer parity.
+- Do not infer HOME/BUILDER Base, level, skin/form or art role from filenames.
+- Original GLB/SCTX files are read-only and SHA-256 checked before/after render.
+- Do not expose a metadata-only or unverified dependency as downloadable.
+- PR #10 (SC v6/SCTX contact-sheet return-type fix) is a separate draft; do not
+  assume it has been merged with PR #11.
+
+### Next implementation pass
+1. Add a typed Dart/Android reader for
+   `data/generated/19.32.2/3d-assets/odin-previews/index.json`, with a
+   `lookupByGlobalId` method and relative image resolution.
+2. Add an app preview card showing the PNG and its `UNREVIEWED_PREVIEW_CANDIDATE`
+   status; do not label it approved artwork.
+3. Keep extending the stored-asset subset only when exact Geometry and local
+   dependency evidence exists. Keep metadata-only references in lookup
+   responses but do not generate file links for them.
+4. Continue separate SC/SCTX/2D artwork review and rights/provenance checks.
+   The completed 37-model preview set does not mean the total APK visual asset
+   archive is complete.
