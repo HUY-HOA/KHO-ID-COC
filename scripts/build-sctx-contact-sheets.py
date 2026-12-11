@@ -190,11 +190,17 @@ def build_contact_sheets(
     *,
     columns: int = 4,
     rows: int = 5,
+    namespaces: set[str] | None = None,
     parser: Callable[[bytes], dict[str, Any]] | None = None,
     astc_decoder: Callable[[bytes, int, int, int, int], bytes] | None = None,
     zstd_decompressor: Callable[[bytes, int], bytes] | None = None,
 ) -> dict[str, Any]:
     require(columns >= 1 and rows >= 1, "columns and rows must be positive")
+    allowed_namespaces = {"2d-assets", "3d-assets", "attachment-assets"}
+    if namespaces is not None:
+        require(bool(namespaces), "namespace filter cannot be empty")
+        unknown = sorted(namespaces - allowed_namespaces)
+        require(not unknown, f"Unsupported namespace filter(s): {', '.join(unknown)}")
     root = catalog_root.resolve()
     registry = read_json(registry_path)
     assets = registry.get("assets")
@@ -205,7 +211,7 @@ def build_contact_sheets(
     zstd_decompressor = zstd_decompressor or audit_module.decompress_zstd
     astc_decoder = astc_decoder or load_astc_decoder()
 
-    sctx_assets: list[dict[str, Any]] = []
+    registry_sctx_assets: list[dict[str, Any]] = []
     for index, asset in enumerate(assets):
         require(isinstance(asset, dict), f"assets[{index}] is not an object")
         storage = str(asset.get("storagePath") or "")
@@ -215,8 +221,12 @@ def build_contact_sheets(
             continue
         require(storage.lower().endswith(".sctx") and mime == SCTX_MIME,
                 f"assets[{index}]: SCTX extension and MIME must agree")
-        sctx_assets.append(asset)
+        registry_sctx_assets.append(asset)
 
+    sctx_assets = [
+        asset for asset in registry_sctx_assets
+        if namespaces is None or PurePosixPath(str(asset["storagePath"])).parts[0] in namespaces
+    ]
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for asset in sctx_assets:
         namespace = PurePosixPath(str(asset["storagePath"])).parts[0]
@@ -318,7 +328,9 @@ def build_contact_sheets(
         "artworkMappingsCreated": 0,
         "counts": {
             "registryAssets": len(assets),
+            "registrySctxCandidates": len(registry_sctx_assets),
             "sctxCandidates": len(sctx_assets),
+            "namespaceFilters": sorted(namespaces) if namespaces is not None else sorted(allowed_namespaces),
             "integrityVerifiedBinaries": counts["integrityVerified"],
             "decodedMip0Previews": decoded,
             "decodeFailures": failed,
@@ -348,12 +360,19 @@ def main() -> int:
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--columns", type=int, default=4)
     parser.add_argument("--rows", type=int, default=5)
+    parser.add_argument(
+        "--namespace",
+        action="append",
+        choices=("2d-assets", "3d-assets", "attachment-assets"),
+        help="Limit previews to this storage namespace; repeat to select multiple.",
+    )
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
     try:
         report = build_contact_sheets(
             args.catalog_root, args.registry, args.output_dir,
             columns=args.columns, rows=args.rows,
+            namespaces=set(args.namespace) if args.namespace else None,
         )
     except PreviewError as exc:
         print(f"SCTX PREVIEW FAILED: {exc}", file=sys.stderr)
