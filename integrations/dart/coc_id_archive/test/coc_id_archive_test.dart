@@ -122,7 +122,9 @@ void main() {
               'found': true,
               'matched_index_record': requestedNamespace == 'short_id'
                   ? {'short_id': value, 'asset_keys': ['uuid:test']}
-                  : {'uuid': value, 'asset_keys': ['uuid:test']},
+                  : requestedNamespace == 'path'
+                      ? {'path': value, 'asset_keys': ['uuid:test']}
+                      : {'uuid': value.toLowerCase(), 'asset_keys': ['uuid:test']},
               'assets': [
                 {
                   'asset_key': 'uuid:test',
@@ -146,9 +148,13 @@ void main() {
       expect(shortId.assets.single.assetKey, 'uuid:test');
 
       final uuid = '1a94981f-0244-3a4c-c2af-c19c01806abd';
-      final uuidResult = await client.lookupUuid(uuid);
+      final uuidResult = await client.lookupUuid(uuid.toUpperCase());
       expect(requestedNamespace, 'uuid');
       expect(uuidResult.matchedIndexRecord!['uuid'], uuid);
+
+      final pathResult = await client.lookupAssetPath('sc/buildings.sc');
+      expect(requestedNamespace, 'path');
+      expect(pathResult.matchedIndexRecord!['path'], 'sc/buildings.sc');
 
       await expectLater(client.lookupUuid('not-a-uuid'), throwsArgumentError);
       await expectLater(client.lookupAssetPath('../secret.txt'), throwsArgumentError);
