@@ -1,0 +1,57 @@
+name: Test APK 3D dependency lookup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/query-3d-assets.py"
+      - "tests/test-query-3d-assets.py"
+      - ".github/workflows/test-query-3d-assets.yml"
+      - "data/generated/**/3d-assets/logic-3d-asset-links.json"
+  pull_request:
+    paths:
+      - "scripts/query-3d-assets.py"
+      - "tests/test-query-3d-assets.py"
+      - ".github/workflows/test-query-3d-assets.yml"
+      - "data/generated/**/3d-assets/logic-3d-asset-links.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-3d-lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile 3D lookup tool
+        run: python3 -m py_compile scripts/query-3d-assets.py
+
+      - name: Run 3D lookup regression tests
+        run: python3 tests/test-query-3d-assets.py -v
+
+      - name: Smoke-test the active APK dependency index
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/query-3d-assets.py --global-id 52000000 --limit 50 > /tmp/3d-assets.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          payload = json.loads(Path("/tmp/3d-assets.json").read_text(encoding="utf-8"))
+          assert payload["matched_references"] > 0, "Expected exact 3D asset references for GlobalID 52000000"
+          assert any(
+              item.get("sourceField") == "Geometry"
+              and item.get("binaryStatus") == "STORED_SIZE_SHA256_VERIFIED"
+              for item in payload["references"]
+          ), "Expected at least one stored, hash-verified geometry reference"
+          print("Active APK 3D dependency lookup smoke check passed.")
+          PY
