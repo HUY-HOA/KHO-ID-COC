@@ -98,6 +98,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("/v1/search/global-ids:", spec)
         self.assertIn("/v1/lookup/global-id:", spec)
         self.assertIn("/v1/lookup/asset-identifier:", spec)
+        self.assertIn("/v1/lookup/localization:", spec)
         self.assertIn("SHA-256", spec)
         self.assertIn("in one call", spec)
         self.assertIn("stored_in_repository=true", spec)
@@ -119,6 +120,7 @@ class CommunityIntegrationTests(unittest.TestCase):
             "searchGlobalIds",
             "lookupGlobalId",
             "lookupAssetIdentifier",
+            "lookupLocalization",
             '"/v1/lookup/asset-identifier"',
             "asset_key_index_path",
             "stored_in_repository",
@@ -139,6 +141,7 @@ class CommunityIntegrationTests(unittest.TestCase):
             "lookupShortId",
             "lookupUuid",
             "lookupAssetPath",
+            "lookupLocalization",
             "lookupAssetIdentifier",
             "downloadAsset",
             "storedInRepository",
