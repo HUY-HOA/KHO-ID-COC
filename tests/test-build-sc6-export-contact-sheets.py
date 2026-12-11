@@ -9,6 +9,7 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from PIL import Image
 
 MODULE_PATH=Path(__file__).resolve().parents[1]/"scripts"/"build-sc6-export-contact-sheets.py"
@@ -43,6 +44,57 @@ class FakeRenderer:
 
 
 class Sc6PreviewTests(unittest.TestCase):
+    def test_sctx_decoder_returns_pillow_image_for_renderer_atlas(self):
+        root, _registry, sc = self.fixture()
+        sidecar = sc.parent / "buildings_texture.sctx"
+        sidecar.write_bytes(b"decoded-by-fixture")
+        doc = SimpleNamespace(path=sc)
+        expected = Image.new("RGBA", (2, 2), (12, 34, 56, 255))
+        helper = SimpleNamespace(
+            decode_sctx_mip0=lambda binary, **kwargs: (expected.copy(), {"status": "OK"})
+        )
+        audit = SimpleNamespace(
+            parse_sctx=lambda binary: {"containerStatus": "STRUCTURE_VALID"},
+            decompress_zstd=lambda payload, maximum: payload,
+        )
+        embedded_image = Image.new("RGBA", (1, 1), (1, 2, 3, 255))
+        decoder = MODULE.make_sctx_texture_decoder(
+            lambda _doc, _texture: embedded_image,
+            helper,
+            audit,
+            lambda *_args: b"",
+        )
+
+        decoded = decoder(doc, {"external_texture": sidecar.name})
+        self.assertIsInstance(decoded, Image.Image)
+        self.assertEqual(decoded.getpixel((0, 0)), (12, 34, 56, 255))
+        self.assertIs(decoder(doc, {"external_texture": "embedded.ktx"}), embedded_image)
+
+    def test_sctx_decoder_rejects_missing_and_escaping_sidecars(self):
+        root, _registry, sc = self.fixture()
+        doc = SimpleNamespace(path=sc)
+        helper = SimpleNamespace(
+            decode_sctx_mip0=lambda binary, **kwargs: (
+                Image.new("RGBA", (1, 1), (0, 0, 0, 255)), {}
+            )
+        )
+        audit = SimpleNamespace(
+            parse_sctx=lambda binary: {},
+            decompress_zstd=lambda payload, maximum: payload,
+        )
+        decoder = MODULE.make_sctx_texture_decoder(
+            lambda _doc, _texture: Image.new("RGBA", (1, 1)),
+            helper,
+            audit,
+            lambda *_args: b"",
+        )
+
+        with self.assertRaisesRegex(MODULE.Sc6PreviewError, "sidecar missing"):
+            decoder(doc, {"external_texture": "missing.sctx"})
+        with self.assertRaises(MODULE.Sc6PreviewError):
+            decoder(doc, {"external_texture": "../outside.sctx"})
+
+
     def fixture(self,textures=None):
         root=Path(tempfile.mkdtemp())
         sc=root/"attachment-assets/files/sc/buildings.sc"
