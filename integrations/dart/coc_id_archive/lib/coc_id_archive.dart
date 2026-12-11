@@ -93,6 +93,28 @@ class GlobalIdLookupResult {
   final Map<String, dynamic> raw;
 }
 
+class AssetIdentifierLookupResult {
+  const AssetIdentifierLookupResult({
+    required this.catalog,
+    required this.namespace,
+    required this.value,
+    required this.found,
+    required this.matchedIndexRecord,
+    required this.assets,
+    required this.counts,
+    required this.raw,
+  });
+
+  final CatalogProvenance catalog;
+  final String namespace;
+  final String value;
+  final bool found;
+  final Map<String, dynamic>? matchedIndexRecord;
+  final List<ArchiveAsset> assets;
+  final Map<String, dynamic> counts;
+  final Map<String, dynamic> raw;
+}
+
 class _DigestCollector implements Sink<Digest> {
   Digest? digest;
 
@@ -283,6 +305,423 @@ class CocIdArchiveClient {
           : const [],
       raw: Map<String, dynamic>.unmodifiable(json),
     );
+  }
+
+  /// Resolve an exact ShortID, UUID or asset path through its own namespace.
+  ///
+  /// Namespaces are never converted into one another. Supported values are
+  /// `short_id`, `uuid` and `path`.
+  Future<AssetIdentifierLookupResult> lookupAssetIdentifier(
+    String namespace,
+    String value,
+  ) async {
+    final normalizedNamespace = namespace.trim().toLowerCase();
+    final normalizedValue = value.trim();
+    final valid = switch (normalizedNamespace) {
+      'short_id' => RegExp(r'^[0-9]{1,20}
+  /// matches the exact versioned catalog record.
+  Future<File> downloadAsset(
+    ArchiveAsset asset, {
+    required String gameDataVersion,
+    required Directory destinationDirectory,
+  }) async {
+    _checkOpen();
+    if (!asset.storedInRepository) {
+      throw StateError('This asset has metadata only; no binary is stored.');
+    }
+    if (!RegExp(r'^[0-9]+\.[0-9]+\.[0-9]+$').hasMatch(gameDataVersion)) {
+      throw ArgumentError.value(gameDataVersion, 'gameDataVersion', 'Invalid version.');
+    }
+    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(asset.sha256)) {
+      throw StateError('Asset has no valid SHA-256 checksum.');
+    }
+    final storagePath = _validateStoragePath(asset.storagePath);
+    await destinationDirectory.create(recursive: true);
+
+    final filename = storagePath.split('/').last.replaceAll(
+          RegExp(r'[^A-Za-z0-9._-]'),
+          '_',
+        );
+    final destination = File(
+      destinationDirectory.path +
+          Platform.pathSeparator +
+          asset.sha256 +
+          '_' +
+          filename,
+    );
+    if (await destination.exists()) {
+      if (await _sha256File(destination) == asset.sha256) return destination;
+      await destination.delete();
+    }
+
+    final uri = _buildUri('data/generated/' + gameDataVersion + '/' + storagePath);
+    final request = http.Request('GET', uri)
+      ..headers['Accept'] = 'application/octet-stream';
+    late http.StreamedResponse response;
+    try {
+      response = await _client.send(request).timeout(timeout);
+    } on TimeoutException {
+      throw CocIdApiException('Asset download timed out.', endpoint: uri);
+    } on SocketException catch (error) {
+      throw CocIdApiException('Network error: ' + error.message, endpoint: uri);
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      final body = await response.stream.bytesToString();
+      throw CocIdApiException(
+        _readError(body),
+        statusCode: response.statusCode,
+        endpoint: uri,
+      );
+    }
+
+    final tempDirectory = await destinationDirectory.createTemp('.coc-id-');
+    final temporary = File(tempDirectory.path + Platform.pathSeparator + 'download.part');
+    final output = temporary.openWrite();
+    final digestSink = _DigestCollector();
+    final hashSink = sha256.startChunkedConversion(digestSink);
+    var closed = false;
+
+    try {
+      await for (final chunk in response.stream) {
+        hashSink.add(chunk);
+        output.add(chunk);
+      }
+      hashSink.close();
+      await output.flush();
+      await output.close();
+      closed = true;
+
+      final actual = digestSink.digest!.toString();
+      if (actual != asset.sha256) {
+        throw StateError('SHA-256 mismatch. Expected ' + asset.sha256 + ', got ' + actual + '.');
+      }
+      if (await destination.exists()) await destination.delete();
+      return await temporary.rename(destination.path);
+    } finally {
+      if (!closed) await output.close();
+      if (await temporary.exists()) await temporary.delete();
+      if (await tempDirectory.exists()) {
+        await tempDirectory.delete(recursive: true);
+      }
+    }
+  }
+
+  String _validateStoragePath(String path) {
+    final normalized = path.replaceAll('\\', '/');
+    if (normalized.isEmpty ||
+        normalized.startsWith('/') ||
+        normalized.split('/').any((part) => part.isEmpty || part == '.' || part == '..') ||
+        !RegExp(r'^[A-Za-z0-9._/-]+$').hasMatch(normalized)) {
+      throw StateError('Missing or unsafe asset storage path.');
+    }
+    return normalized;
+  }
+
+  Future<String> _sha256File(File file) async {
+    final digestSink = _DigestCollector();
+    final hashSink = sha256.startChunkedConversion(digestSink);
+    await for (final chunk in file.openRead()) {
+      hashSink.add(chunk);
+    }
+    hashSink.close();
+    return digestSink.digest!.toString();
+  }
+
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    if (_ownsClient) _client.close();
+  }
+}
+).hasMatch(normalizedValue),
+      'uuid' => RegExp(
+          r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+  /// matches the exact versioned catalog record.
+  Future<File> downloadAsset(
+    ArchiveAsset asset, {
+    required String gameDataVersion,
+    required Directory destinationDirectory,
+  }) async {
+    _checkOpen();
+    if (!asset.storedInRepository) {
+      throw StateError('This asset has metadata only; no binary is stored.');
+    }
+    if (!RegExp(r'^[0-9]+\.[0-9]+\.[0-9]+$').hasMatch(gameDataVersion)) {
+      throw ArgumentError.value(gameDataVersion, 'gameDataVersion', 'Invalid version.');
+    }
+    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(asset.sha256)) {
+      throw StateError('Asset has no valid SHA-256 checksum.');
+    }
+    final storagePath = _validateStoragePath(asset.storagePath);
+    await destinationDirectory.create(recursive: true);
+
+    final filename = storagePath.split('/').last.replaceAll(
+          RegExp(r'[^A-Za-z0-9._-]'),
+          '_',
+        );
+    final destination = File(
+      destinationDirectory.path +
+          Platform.pathSeparator +
+          asset.sha256 +
+          '_' +
+          filename,
+    );
+    if (await destination.exists()) {
+      if (await _sha256File(destination) == asset.sha256) return destination;
+      await destination.delete();
+    }
+
+    final uri = _buildUri('data/generated/' + gameDataVersion + '/' + storagePath);
+    final request = http.Request('GET', uri)
+      ..headers['Accept'] = 'application/octet-stream';
+    late http.StreamedResponse response;
+    try {
+      response = await _client.send(request).timeout(timeout);
+    } on TimeoutException {
+      throw CocIdApiException('Asset download timed out.', endpoint: uri);
+    } on SocketException catch (error) {
+      throw CocIdApiException('Network error: ' + error.message, endpoint: uri);
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      final body = await response.stream.bytesToString();
+      throw CocIdApiException(
+        _readError(body),
+        statusCode: response.statusCode,
+        endpoint: uri,
+      );
+    }
+
+    final tempDirectory = await destinationDirectory.createTemp('.coc-id-');
+    final temporary = File(tempDirectory.path + Platform.pathSeparator + 'download.part');
+    final output = temporary.openWrite();
+    final digestSink = _DigestCollector();
+    final hashSink = sha256.startChunkedConversion(digestSink);
+    var closed = false;
+
+    try {
+      await for (final chunk in response.stream) {
+        hashSink.add(chunk);
+        output.add(chunk);
+      }
+      hashSink.close();
+      await output.flush();
+      await output.close();
+      closed = true;
+
+      final actual = digestSink.digest!.toString();
+      if (actual != asset.sha256) {
+        throw StateError('SHA-256 mismatch. Expected ' + asset.sha256 + ', got ' + actual + '.');
+      }
+      if (await destination.exists()) await destination.delete();
+      return await temporary.rename(destination.path);
+    } finally {
+      if (!closed) await output.close();
+      if (await temporary.exists()) await temporary.delete();
+      if (await tempDirectory.exists()) {
+        await tempDirectory.delete(recursive: true);
+      }
+    }
+  }
+
+  String _validateStoragePath(String path) {
+    final normalized = path.replaceAll('\\', '/');
+    if (normalized.isEmpty ||
+        normalized.startsWith('/') ||
+        normalized.split('/').any((part) => part.isEmpty || part == '.' || part == '..') ||
+        !RegExp(r'^[A-Za-z0-9._/-]+$').hasMatch(normalized)) {
+      throw StateError('Missing or unsafe asset storage path.');
+    }
+    return normalized;
+  }
+
+  Future<String> _sha256File(File file) async {
+    final digestSink = _DigestCollector();
+    final hashSink = sha256.startChunkedConversion(digestSink);
+    await for (final chunk in file.openRead()) {
+      hashSink.add(chunk);
+    }
+    hashSink.close();
+    return digestSink.digest!.toString();
+  }
+
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    if (_ownsClient) _client.close();
+  }
+}
+,
+          caseSensitive: false,
+        ).hasMatch(normalizedValue),
+      'path' => _isSafeAssetPath(normalizedValue),
+      _ => false,
+    };
+    if (!valid) {
+      throw ArgumentError.value(
+        value,
+        'value',
+        'Invalid value for asset identifier namespace ' + normalizedNamespace + '.',
+      );
+    }
+
+    final json = await _getJson(
+      'v1/lookup/asset-identifier',
+      {'namespace': normalizedNamespace, 'value': normalizedValue},
+    );
+    Map<String, dynamic> asMap(dynamic value) =>
+        value is Map ? Map<String, dynamic>.from(value) : const {};
+    final assetRows = json['assets'];
+    return AssetIdentifierLookupResult(
+      catalog: CatalogProvenance(asMap(json['catalog'])),
+      namespace: normalizedNamespace,
+      value: normalizedValue,
+      found: json['found'] == true,
+      matchedIndexRecord: json['matched_index_record'] is Map
+          ? asMap(json['matched_index_record'])
+          : null,
+      assets: assetRows is List
+          ? assetRows.whereType<Map>().map((asset) {
+              return ArchiveAsset(Map<String, dynamic>.from(asset));
+            }).toList(growable: false)
+          : const [],
+      counts: asMap(json['counts']),
+      raw: Map<String, dynamic>.unmodifiable(json),
+    );
+  }
+
+  Future<AssetIdentifierLookupResult> lookupShortId(String shortId) {
+    return lookupAssetIdentifier('short_id', shortId);
+  }
+
+  Future<AssetIdentifierLookupResult> lookupUuid(String uuid) {
+    return lookupAssetIdentifier('uuid', uuid);
+  }
+
+  Future<AssetIdentifierLookupResult> lookupAssetPath(String assetPath) {
+    return lookupAssetIdentifier('path', assetPath);
+  }
+
+  bool _isSafeAssetPath(String path) {
+    return path.isNotEmpty &&
+        path.length <= 180 &&
+        !path.startsWith('/') &&
+        !path.split('/').any((part) => part.isEmpty || part == '.' || part == '..') &&
+        RegExp(r'^[A-Za-z0-9._/-]+
+  /// matches the exact versioned catalog record.
+  Future<File> downloadAsset(
+    ArchiveAsset asset, {
+    required String gameDataVersion,
+    required Directory destinationDirectory,
+  }) async {
+    _checkOpen();
+    if (!asset.storedInRepository) {
+      throw StateError('This asset has metadata only; no binary is stored.');
+    }
+    if (!RegExp(r'^[0-9]+\.[0-9]+\.[0-9]+$').hasMatch(gameDataVersion)) {
+      throw ArgumentError.value(gameDataVersion, 'gameDataVersion', 'Invalid version.');
+    }
+    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(asset.sha256)) {
+      throw StateError('Asset has no valid SHA-256 checksum.');
+    }
+    final storagePath = _validateStoragePath(asset.storagePath);
+    await destinationDirectory.create(recursive: true);
+
+    final filename = storagePath.split('/').last.replaceAll(
+          RegExp(r'[^A-Za-z0-9._-]'),
+          '_',
+        );
+    final destination = File(
+      destinationDirectory.path +
+          Platform.pathSeparator +
+          asset.sha256 +
+          '_' +
+          filename,
+    );
+    if (await destination.exists()) {
+      if (await _sha256File(destination) == asset.sha256) return destination;
+      await destination.delete();
+    }
+
+    final uri = _buildUri('data/generated/' + gameDataVersion + '/' + storagePath);
+    final request = http.Request('GET', uri)
+      ..headers['Accept'] = 'application/octet-stream';
+    late http.StreamedResponse response;
+    try {
+      response = await _client.send(request).timeout(timeout);
+    } on TimeoutException {
+      throw CocIdApiException('Asset download timed out.', endpoint: uri);
+    } on SocketException catch (error) {
+      throw CocIdApiException('Network error: ' + error.message, endpoint: uri);
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      final body = await response.stream.bytesToString();
+      throw CocIdApiException(
+        _readError(body),
+        statusCode: response.statusCode,
+        endpoint: uri,
+      );
+    }
+
+    final tempDirectory = await destinationDirectory.createTemp('.coc-id-');
+    final temporary = File(tempDirectory.path + Platform.pathSeparator + 'download.part');
+    final output = temporary.openWrite();
+    final digestSink = _DigestCollector();
+    final hashSink = sha256.startChunkedConversion(digestSink);
+    var closed = false;
+
+    try {
+      await for (final chunk in response.stream) {
+        hashSink.add(chunk);
+        output.add(chunk);
+      }
+      hashSink.close();
+      await output.flush();
+      await output.close();
+      closed = true;
+
+      final actual = digestSink.digest!.toString();
+      if (actual != asset.sha256) {
+        throw StateError('SHA-256 mismatch. Expected ' + asset.sha256 + ', got ' + actual + '.');
+      }
+      if (await destination.exists()) await destination.delete();
+      return await temporary.rename(destination.path);
+    } finally {
+      if (!closed) await output.close();
+      if (await temporary.exists()) await temporary.delete();
+      if (await tempDirectory.exists()) {
+        await tempDirectory.delete(recursive: true);
+      }
+    }
+  }
+
+  String _validateStoragePath(String path) {
+    final normalized = path.replaceAll('\\', '/');
+    if (normalized.isEmpty ||
+        normalized.startsWith('/') ||
+        normalized.split('/').any((part) => part.isEmpty || part == '.' || part == '..') ||
+        !RegExp(r'^[A-Za-z0-9._/-]+$').hasMatch(normalized)) {
+      throw StateError('Missing or unsafe asset storage path.');
+    }
+    return normalized;
+  }
+
+  Future<String> _sha256File(File file) async {
+    final digestSink = _DigestCollector();
+    final hashSink = sha256.startChunkedConversion(digestSink);
+    await for (final chunk in file.openRead()) {
+      hashSink.add(chunk);
+    }
+    hashSink.close();
+    return digestSink.digest!.toString();
+  }
+
+  void close() {
+    if (_closed) return;
+    _closed = true;
+    if (_ownsClient) _client.close();
+  }
+}
+).hasMatch(path);
   }
 
   /// Stream a binary to a temporary file. Return it only if its SHA-256
