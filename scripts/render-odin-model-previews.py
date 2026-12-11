@@ -104,15 +104,80 @@ def verify_linked_binary(root: Path, reference: dict[str, Any]) -> dict[str, Any
     return result
 
 
+def validate_catalog_provenance(
+    catalog_root: Path,
+    odin_report: dict[str, Any],
+    logic_links: dict[str, Any],
+) -> dict[str, str]:
+    """Bind both generated reports to the active APK pointer and exact 3D manifest."""
+    try:
+        repository_root = catalog_root.parents[2]
+    except IndexError as exc:
+        raise PreviewError("Catalog root must be data/generated/<fingerprint>") from exc
+    latest = read_json(repository_root / "data/latest.json")
+    active = latest.get("active_catalog") or {}
+    expected_version = str(active.get("game_data_version") or "")
+    expected_build = str(active.get("source_apk_build_version") or "")
+    expected_apk_sha = str(active.get("source_apk_sha256") or "").lower()
+    require(expected_version and expected_build and expected_apk_sha,
+            "data/latest.json is missing active APK provenance")
+    require(catalog_root.name == expected_version,
+            f"Catalog path fingerprint {catalog_root.name} differs from active fingerprint {expected_version}")
+
+    link_catalog = logic_links.get("catalog") or {}
+    require(str(link_catalog.get("gameDataVersion") or "") == expected_version,
+            f"Fingerprint mismatch: active {expected_version}, logic links {link_catalog.get('gameDataVersion')}")
+    require(str(link_catalog.get("sourceApkBuildVersion") or "") == expected_build,
+            "Logic 3D links belong to a different APK build")
+    require(str(link_catalog.get("sourceApkSha256") or "").lower() == expected_apk_sha,
+            "Logic 3D links belong to a different source APK SHA-256")
+
+    manifest = read_json(catalog_root / "3d-assets/manifest.json")
+    manifest_models: dict[str, tuple[int, str]] = {}
+    for asset in manifest.get("assets", []):
+        stored = str(asset.get("stored_path") or "").replace("\\", "/")
+        if not stored.lower().endswith(".glb"):
+            continue
+        key = "3d-assets/" + stored
+        require(key not in manifest_models, f"Duplicate GLB path in 3D manifest: {key}")
+        manifest_models[key] = (
+            int(asset.get("size_bytes") or 0),
+            str(asset.get("sha256") or "").lower(),
+        )
+
+    report_models: dict[str, tuple[int, str]] = {}
+    for model in odin_report.get("models", []):
+        stored = str(model.get("storedPath") or "").replace("\\", "/")
+        if not stored:
+            continue
+        key = "3d-assets/" + stored
+        require(key not in report_models, f"Duplicate model path in Odin report: {key}")
+        report_models[key] = (
+            int(model.get("manifestSizeBytes") or 0),
+            str(model.get("manifestSha256") or "").lower(),
+        )
+
+    require(bool(manifest_models), "3D manifest contains no GLB models")
+    require(set(report_models) == set(manifest_models),
+            "Odin report GLB path inventory differs from the active 3D manifest")
+    for path, expected in manifest_models.items():
+        require(report_models[path] == expected,
+                f"Odin report size/SHA-256 differs from active 3D manifest: {path}")
+
+    return {
+        "gameDataVersion": expected_version,
+        "sourceApkBuildVersion": expected_build,
+        "sourceApkSha256": expected_apk_sha,
+        "verifiedGlbCount": str(len(manifest_models)),
+    }
+
+
 def build_candidates(
     catalog_root: Path,
     odin_report: dict[str, Any],
     logic_links: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    odin_version = str(odin_report.get("catalog", {}).get("gameDataVersion") or "")
-    links_version = str(logic_links.get("catalog", {}).get("gameDataVersion") or "")
-    require(odin_version and odin_version == links_version,
-            f"Fingerprint mismatch between Odin report ({odin_version}) and logic links ({links_version})")
+    provenance = validate_catalog_provenance(catalog_root, odin_report, logic_links)
 
     models_by_storage = {
         "3d-assets/" + str(model.get("storedPath") or "").replace("\\", "/"): model
@@ -209,6 +274,7 @@ def build_candidates(
 
     candidates.sort(key=lambda row: row["storagePath"])
     summary = {
+        "catalogProvenance": provenance,
         "directGeometryReferences": counts["directGeometryReferences"],
         "geometryMetadataOnly": counts["geometryMetadataOnly"],
         "geometryMissingOdinReport": counts["geometryMissingOdinReport"],
@@ -590,7 +656,9 @@ def run_blender(args) -> dict[str, Any]:
         write_json(report_path, {
             "schemaVersion": 1,
             "reportType": "APK_ODIN_3D_PREVIEW",
-            "catalogFingerprint": odin.get("catalog", {}).get("gameDataVersion"),
+            "catalogFingerprint": links.get("catalog", {}).get("gameDataVersion"),
+            "sourceApkBuildVersion": links.get("catalog", {}).get("sourceApkBuildVersion"),
+            "sourceApkSha256": links.get("catalog", {}).get("sourceApkSha256"),
             "previewOnly": True,
             "sourceModified": False,
             "runtimeApprovalChanged": False,
