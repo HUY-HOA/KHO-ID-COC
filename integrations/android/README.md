@@ -104,6 +104,16 @@ val pathResult = archive.lookupAssetPath("sc/buildings.sc")
 
 Each result carries its own namespace/value, catalog version, matched index record and asset records. A ShortID or UUID is never cast to a GlobalID.
 
+## Resolve TID / InfoTID localization
+
+```kotlin
+val translation = archive.lookupLocalization("TID_BUILDING_CANNON", language = "vi")
+val text = translation.translations.firstOrNull()?.optString("text")
+// English base text is available with language = "en".
+```
+
+The result includes the translated text and exact source table/file/row for audit. The default language is Vietnamese (`vi`); the English base table uses `en`. The API only accepts language tables present in the current catalog.
+
 ## Download a verified binary
 
 Only entries with `stored_in_repository=true` contain a stored binary. Pin the download to the version returned by the lookup:
