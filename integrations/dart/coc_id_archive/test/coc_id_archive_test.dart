@@ -105,6 +105,138 @@ void main() {
       client.close();
     });
 
+    test('game entity search parses typed summaries and category filters', () async {
+      Uri? requested;
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requested = request.url;
+          return http.Response(
+            jsonEncode({
+              'catalog': {'game_data_version': '19.32.2'},
+              'query': {'value': 'Barbarian', 'category': 'troops'},
+              'total_matches': 1,
+              'results': [
+                {
+                  'category': 'troops',
+                  'name': 'Barbarian',
+                  'global_id': '4000000',
+                  'tid': 'TID_BARBARIAN',
+                  'info_tid': 'TID_CHARACTER_INFO_BARBARIAN',
+                  'source_table': 'logic/characters',
+                  'source_file': 'logic/characters.csv',
+                  'source_row_index': 3,
+                  'level_count': 14,
+                }
+              ],
+            }),
+            200,
+          );
+        }),
+      );
+
+      final result = await client.searchGameEntities(
+        ' Barbarian ',
+        category: 'troops',
+        limit: 20,
+      );
+      expect(requested!.path, '/v1/search/game-entities');
+      expect(requested!.queryParameters, {
+        'q': 'Barbarian',
+        'category': 'troops',
+        'limit': '20',
+      });
+      expect(result.catalog.gameDataVersion, '19.32.2');
+      expect(result.totalMatches, 1);
+      expect(result.results.single.globalId, '4000000');
+      expect(result.results.single.levelCount, 14);
+      client.close();
+    });
+
+    test('game entity lookup parses every level and preserves raw stat values', () async {
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          expect(request.url.path, '/v1/lookup/game-entity');
+          expect(request.url.queryParameters['value'], '4000000');
+          expect(request.url.queryParameters['category'], 'troops');
+          final summary = {
+            'category': 'troops',
+            'name': 'Barbarian',
+            'global_id': '4000000',
+            'tid': 'TID_BARBARIAN',
+            'info_tid': 'TID_CHARACTER_INFO_BARBARIAN',
+            'source_table': 'logic/characters',
+            'source_file': 'logic/characters.csv',
+            'source_row_index': 3,
+            'level_count': 2,
+          };
+          return http.Response(
+            jsonEncode({
+              'catalog': {'game_data_version': '19.32.2'},
+              'query': {'value': '4000000', 'category': 'troops'},
+              'found': true,
+              'ambiguous': false,
+              'match_count': 1,
+              'matches': [summary],
+              'entity': {
+                ...summary,
+                'levels': [
+                  {
+                    'level': '1',
+                    'source_row_index': 3,
+                    'fields': {
+                      'Hitpoints': '45',
+                      'DPS': '9',
+                      'AttackSpeed': '1000',
+                    },
+                  },
+                  {
+                    'level': '2',
+                    'source_row_index': 4,
+                    'fields': {'Hitpoints': '54', 'DPS': '11'},
+                  }
+                ],
+              },
+            }),
+            200,
+          );
+        }),
+      );
+
+      final result = await client.lookupGameEntity(
+        '4000000',
+        category: 'troops',
+      );
+      expect(result.found, isTrue);
+      expect(result.ambiguous, isFalse);
+      expect(result.entity!.name, 'Barbarian');
+      expect(result.entity!.levels, hasLength(2));
+      expect(result.entity!.levels.first.sourceRowIndex, 3);
+      expect(result.entity!.levels.first.fields['DPS'], '9');
+      expect(result.entity!.levels.first.fields['AttackSpeed'], '1000');
+      expect(result.entity!.levels.first.fields['AttackSpeed'], isA<String>());
+      client.close();
+    });
+
+    test('game entity SDK rejects unsupported categories before network access', () async {
+      var requests = 0;
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requests++;
+          return http.Response('{}', 200);
+        }),
+      );
+      await expectLater(
+        client.searchGameEntities('Barbarian', category: 'unknown'),
+        throwsArgumentError,
+      );
+      await expectLater(
+        client.lookupGameEntity('4000000', category: 'unknown'),
+        throwsArgumentError,
+      );
+      expect(requests, 0);
+      client.close();
+    });
+
     test('asset identifier lookup keeps ShortID and UUID namespaces distinct', () async {
       var requestedNamespace = '';
       final client = CocIdArchiveClient(
