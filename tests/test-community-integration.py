@@ -196,17 +196,49 @@ class CommunityIntegrationTests(unittest.TestCase):
         manifest_path = ROOT / "data" / "generated" / "19.32.2" / "app-entity-index" / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(manifest["game_data_version"], "19.32.2")
-        for category in ("buildings", "defenses", "troops", "heroes", "spells", "traps", "pets"):
-            self.assertGreater(manifest["categories"][category]["entity_count"], 0)
-            self.assertGreater(len(manifest["categories"][category]["chunks"]), 0)
+        expected_categories = (
+            "buildings", "defenses", "troops", "heroes", "spells", "traps", "pets",
+            "hero_equipment", "guardians", "squads",
+            "capital_buildings", "capital_troops", "capital_spells", "capital_traps",
+            "capital_districts", "capital_squads", "obstacles", "capital_obstacles",
+            "scenery", "skins", "village_objects", "capital_village_objects",
+            "apprentices", "seasonal_defenses", "seasonal_defense_archetypes", "mini_levels",
+        )
+        for category in expected_categories:
+            self.assertGreater(manifest["categories"][category]["entity_count"], 0, category)
+            self.assertGreater(len(manifest["categories"][category]["chunks"]), 0, category)
+
         troop_chunk = ROOT / "data" / "generated" / "19.32.2" / "app-entity-index" / "troops" / "part-0001.json"
         payload = json.loads(troop_chunk.read_text(encoding="utf-8"))
         barbarian = next(item for item in payload["items"] if item["name"] == "Barbarian")
         level_one = barbarian["levels"][0]
         self.assertEqual(barbarian["global_id"], "4000000")
         self.assertEqual(level_one["source_row_index"], 3)
+        self.assertEqual(level_one["level_field"], "Level")
+        self.assertEqual(level_one["row_kind"], "level")
+        self.assertEqual(barbarian["source_row_count"], barbarian["level_count"])
         self.assertEqual(level_one["fields"]["DPS"], "9")
         self.assertEqual(level_one["fields"]["AttackSpeed"], "1000")
+
+        equipment_chunk = ROOT / "data" / "generated" / "19.32.2" / "app-entity-index" / "hero_equipment" / "part-0001.json"
+        equipment_payload = json.loads(equipment_chunk.read_text(encoding="utf-8"))
+        equipment = next(item for item in equipment_payload["items"] if item["name"] == "Barbarian Puppet")
+        self.assertEqual(equipment["source_table"], "logic/character_items")
+        self.assertEqual(equipment["levels"][0]["level_field"], "Level")
+        self.assertEqual(equipment["levels"][0]["fields"]["HitPoints"], "309")
+
+        capital_chunk = ROOT / "data" / "generated" / "19.32.2" / "app-entity-index" / "capital_troops" / "part-0001.json"
+        capital_payload = json.loads(capital_chunk.read_text(encoding="utf-8"))
+        capital_troop = next(item for item in capital_payload["items"] if item["name"] == "Super Barbarian Squad")
+        self.assertEqual(capital_troop["levels"][0]["level_field"], "TroopLevel")
+        self.assertEqual(capital_troop["levels"][0]["row_kind"], "level")
+
+        skins_chunk = ROOT / "data" / "generated" / "19.32.2" / "app-entity-index" / "skins" / "part-0001.json"
+        skins_payload = json.loads(skins_chunk.read_text(encoding="utf-8"))
+        default_skin = next(item for item in skins_payload["items"] if item["name"] == "BarbarianKingDefault")
+        self.assertEqual(default_skin["level_count"], 0)
+        self.assertEqual(default_skin["source_row_count"], 1)
+        self.assertEqual(default_skin["levels"][0]["row_kind"], "source_row")
 
     def test_android_client_uses_single_call_endpoints_and_hash_checks(self):
         source = (ANDROID / "ClashArchiveClient.kt").read_text(encoding="utf-8")
