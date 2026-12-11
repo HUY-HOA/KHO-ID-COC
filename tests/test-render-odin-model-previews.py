@@ -160,6 +160,100 @@ class OdinPreviewCandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(MODULE.PreviewError, "SHA-256 mismatch"):
             MODULE.build_candidates(root, odin, links)
 
+    def test_builds_app_ready_index_without_approving_mappings(self):
+        report = {
+            "catalogFingerprint": "19.32.2",
+            "sourceApkBuildVersion": "19.32.4",
+            "sourceApkSha256": "a" * 64,
+            "previewOnly": True,
+            "sourceModified": False,
+            "artworkMappingsCreated": 0,
+            "models": [{
+                "storagePath": "3d-assets/sc3d/test_model.glb",
+                "renderStatus": "RENDERED",
+                "previewRelativePath": "models/0001-test_model.png",
+                "previewSha256": "b" * 64,
+                "globalIds": ["52000000", "52000001"],
+                "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+                "meshCount": 2,
+                "vertexCount": 120,
+                "polygonCount": 64,
+                "sourceRows": [
+                    {
+                        "globalId": "52000000",
+                        "entityName": "TestHero",
+                        "tid": "TID_TEST_HERO",
+                        "sourceTable": "logic/skins",
+                        "sourceFile": "logic/skins.csv",
+                        "sourceRowIndex": 3,
+                    },
+                    {
+                        "globalId": "52000001",
+                        "entityName": "AnotherHero",
+                        "tid": "TID_ANOTHER_HERO",
+                        "sourceTable": "logic/skins",
+                        "sourceFile": "logic/skins.csv",
+                        "sourceRowIndex": 4,
+                    },
+                ],
+                "linkedDependencies": [{
+                    "sourceField": "Texture",
+                    "storagePath": "3d-assets/sc3d/test_texture.sctx",
+                    "assetUuid": "uuid-texture",
+                    "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+                    "actualSha256": "c" * 64,
+                }],
+            }, {
+                "storagePath": "3d-assets/sc3d/failed_model.glb",
+                "renderStatus": "FAILED",
+                "globalIds": ["52000002"],
+            }],
+        }
+
+        index = MODULE.build_preview_index(report)
+        self.assertEqual(index["indexType"], "APK_ODIN_3D_PREVIEW_INDEX")
+        self.assertTrue(index["previewOnly"])
+        self.assertEqual(index["artworkMappingsCreated"], 0)
+        self.assertEqual(index["approvalStatus"], "UNREVIEWED_PREVIEW_CANDIDATES")
+        self.assertEqual(index["summary"]["renderedModelCount"], 1)
+        self.assertEqual(index["summary"]["globalIdCount"], 2)
+        self.assertEqual(
+            index["lookupByGlobalId"]["52000000"][0]["previewImage"],
+            "models/0001-test_model.png",
+        )
+        self.assertEqual(
+            index["lookupByGlobalId"]["52000001"][0]["approvalStatus"],
+            "UNREVIEWED_PREVIEW_CANDIDATE",
+        )
+        self.assertNotIn("52000002", index["lookupByGlobalId"])
+
+    def test_preview_index_rejects_unsafe_path_or_unapproved_source_report(self):
+        report = {
+            "catalogFingerprint": "19.32.2",
+            "previewOnly": True,
+            "sourceModified": False,
+            "artworkMappingsCreated": 0,
+            "models": [{
+                "storagePath": "3d-assets/sc3d/test_model.glb",
+                "renderStatus": "RENDERED",
+                "previewRelativePath": "../outside.png",
+                "previewSha256": "b" * 64,
+                "globalIds": ["52000000"],
+            }],
+        }
+        with self.assertRaisesRegex(MODULE.PreviewError, "Unsafe relative preview path"):
+            MODULE.build_preview_index(report)
+
+        report["models"][0]["previewRelativePath"] = "models/test.png"
+        report["models"][0]["previewSha256"] = "not-a-hash"
+        with self.assertRaisesRegex(MODULE.PreviewError, "valid SHA-256"):
+            MODULE.build_preview_index(report)
+
+        report["models"][0]["previewSha256"] = "b" * 64
+        report["artworkMappingsCreated"] = 1
+        with self.assertRaisesRegex(MODULE.PreviewError, "cannot publish newly approved"):
+            MODULE.build_preview_index(report)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
