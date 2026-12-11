@@ -389,13 +389,9 @@ def install_offline_neko_api_stubs() -> None:
 
 def setup_supercell_addon(addon_root: Path, decode_sctx):
     import bpy
+    import addon_utils
 
-    """Enable the pinned Supercell extension as a real Blender add-on.
-
-    The Khronos glTF importer discovers custom ImportUserExtension classes from
-    bpy.context.preferences.addons. Importing the module alone is insufficient:
-    without addon_utils.enable(), SC_odin_format is rejected as unsupported.
-    """
+    """Enable the Khronos importer and explicitly inject Supercell's user extension."""
     addon_path = str(addon_root.resolve())
     if addon_path not in sys.path:
         sys.path.insert(0, addon_path)
@@ -404,11 +400,8 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
     image_converter.decode_sctx = decode_sctx
     image_converter.SUPPORTED_CONVERTER_EXTENSIONS = [".sctx"]
     sys.modules["gltf_image_converter"] = image_converter
-
     install_offline_neko_api_stubs()
 
-    import addon_utils
-    # Enable the bundled Khronos importer and require it to be active.
     addon_utils.enable("io_scene_gltf2", default_set=False, persistent=False)
     gltf_addon = sys.modules.get("io_scene_gltf2")
     require(gltf_addon is not None,
@@ -416,8 +409,6 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
     require("io_scene_gltf2" in bpy.context.preferences.addons,
             "Khronos io_scene_gltf2 is not enabled in Blender preferences")
 
-    # Import the Supercell add-on, replace its background worker before
-    # registration, and make all external texture services inert.
     import gltf_supercell_io
     gltf_supercell_io.start_asset_worker = lambda: None
 
@@ -438,14 +429,31 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
 
     texture_module.ShaderImporter.load_texture_image = tracked_load_texture
 
-    # This call runs gltf_supercell_io.register() and, importantly, records
-    # the module under Blender preferences so io_scene_gltf2 discovers the
-    # glTF2ImportUserExtension class and accepts SC_odin_format.
-    addon_utils.enable("gltf_supercell_io", default_set=False, persistent=False)
-    require("gltf_supercell_io" in bpy.context.preferences.addons,
-            "Supercell Odin add-on is not enabled in Blender preferences")
-    require(hasattr(gltf_supercell_io, "glTF2ImportUserExtension"),
-            "Pinned Supercell add-on has no glTF2ImportUserExtension")
+    # Register scene properties/classes and SC glTF patches, but do not depend
+    # on addon_utils treating this cloned extension directory as an installed add-on.
+    gltf_supercell_io.register()
+    import_extension = gltf_supercell_io.glTF2ImportUserExtension()
+    extension_names = {
+        item.name for item in getattr(import_extension, "extensions", [])
+    }
+    require("SC_odin_format" in extension_names,
+            "Supercell import extension does not declare SC_odin_format")
+
+    from io_scene_gltf2.io.imp.gltf2_io_gltf import glTFImporter
+    original_init = glTFImporter.__init__
+
+    def init_with_supercell_extension(self, filename, import_settings):
+        custom_extensions = import_settings.setdefault("import_user_extensions", [])
+        if not any(
+            isinstance(item, gltf_supercell_io.glTF2ImportUserExtension)
+            for item in custom_extensions
+        ):
+            custom_extensions.append(import_extension)
+        return original_init(self, filename, import_settings)
+
+    glTFImporter.__init__ = init_with_supercell_extension
+    require(glTFImporter.__init__ is init_with_supercell_extension,
+            "Failed to inject the Supercell importer user extension")
     return gltf_supercell_io, texture_requests
 
 
