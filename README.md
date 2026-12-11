@@ -341,5 +341,6 @@ The community browser/PWA is already served by Cloudflare Workers. The read-only
 - GlobalID search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/global-ids?q=Town%20Hall&limit=30`
 - One-call GlobalID detail: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/global-id?value=1000001`
 - ShortID/UUID/path lookup: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/asset-identifier?namespace=short_id&value=3788967`
+- TID localization: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` (returns exact source text, e.g. Đại bác, with row provenance)
 - OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
 - Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
