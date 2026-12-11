@@ -142,7 +142,18 @@ jobs:
           assert report.get("sourceModified") is False
           assert report.get("runtimeApprovalChanged") is False
           assert report.get("artworkMappingsCreated") == 0
-          print(json.dumps(report.get("summary", {}), indent=2))
+          summary = report.get("summary", {})
+          assert int(summary.get("renderedModels", 0)) >= 1, "No 3D model PNG was rendered"
+          assert int(summary.get("contactSheets", 0)) >= 1, "No 3D contact sheet was created"
+          models = report.get("models", [])
+          rendered = [row for row in models if row.get("renderStatus") == "RENDERED"]
+          assert rendered, "Report contains no rendered 3D model"
+          for row in rendered:
+              preview = Path(row["previewPath"])
+              assert preview.is_file() and preview.stat().st_size > 100, f"Missing/empty preview: {preview}"
+              assert row.get("previewSha256"), f"Missing preview SHA-256: {preview}"
+              assert row.get("sourceSha256Before") == row.get("sourceSha256After"), f"Source GLB changed: {row.get('storagePath')}"
+          print(json.dumps(summary, indent=2))
           PY
 
       - name: Upload Blender model previews and report
