@@ -388,6 +388,8 @@ def install_offline_neko_api_stubs() -> None:
 
 
 def setup_supercell_addon(addon_root: Path, decode_sctx):
+    import bpy
+
     """Enable the pinned Supercell extension as a real Blender add-on.
 
     The Khronos glTF importer discovers custom ImportUserExtension classes from
