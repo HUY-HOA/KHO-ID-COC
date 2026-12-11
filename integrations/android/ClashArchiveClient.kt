@@ -66,6 +66,23 @@ class ClashArchiveClient(
         val translations: List<JSONObject>
     )
 
+    data class ThreeDAssetLookupResult(
+        val gameDataVersion: String,
+        val sourceApkBuildVersion: String,
+        val sourceApkSha256: String,
+        val coverageStatus: String,
+        val globalId: String,
+        val found: Boolean,
+        val entityName: String?,
+        val tid: String?,
+        val totalReferences: Int,
+        val storedReferenceCount: Int,
+        val uniqueStoredBinaryCount: Int,
+        val metadataOnlyCount: Int,
+        /** Direct APK source-field references; metadata-only entries remain visible. */
+        val references: List<JSONObject>
+    )
+
     data class GameEntityLevel(
         val level: String?,
         val sourceRowIndex: Int,
@@ -423,6 +440,58 @@ class ClashArchiveClient(
     }
 
     /**
+     * Resolve exact APK-authored GLB/SCTX dependencies for one direct GlobalID.
+     * This includes metadata-only references; only downloadable references can
+     * be passed to download3dAsset().
+     */
+    @Throws(IOException::class)
+    fun lookup3dAssets(globalId: String): ThreeDAssetLookupResult {
+        val id = globalId.trim()
+        require(id.matches(Regex("^[0-9]{1,32}$"))) {
+            "GlobalID must contain 1–32 digits."
+        }
+
+        val payload = getJson("v1/lookup/3d-assets", mapOf("global_id" to id))
+        val catalog = payload.optJSONObject("catalog") ?: JSONObject()
+        val rows = payload.optJSONArray("references") ?: JSONArray()
+        val references = ArrayList<JSONObject>(rows.length())
+        for (index in 0 until rows.length()) {
+            rows.optJSONObject(index)?.let(references::add)
+        }
+        return ThreeDAssetLookupResult(
+            gameDataVersion = catalog.optString("game_data_version", ""),
+            sourceApkBuildVersion = catalog.optString("source_apk_build_version", "unknown"),
+            sourceApkSha256 = catalog.optString("source_apk_sha256", ""),
+            coverageStatus = catalog.optString("coverage_status", "unknown"),
+            globalId = id,
+            found = payload.optBoolean("found", false),
+            entityName = payload.optString("entity_name").takeIf { it.isNotBlank() && it != "null" },
+            tid = payload.optString("tid").takeIf { it.isNotBlank() && it != "null" },
+            totalReferences = payload.optInt("total_references", references.size),
+            storedReferenceCount = payload.optInt("stored_reference_count", 0),
+            uniqueStoredBinaryCount = payload.optInt("unique_stored_binary_count", 0),
+            metadataOnlyCount = payload.optInt("metadata_only_count", 0),
+            references = references
+        )
+    }
+
+    /**
+     * Download a 3D reference returned by lookup3dAssets(), pinned to that
+     * lookup's game-data version. Metadata-only or unverified references fail closed.
+     */
+    @Throws(IOException::class)
+    fun download3dAsset(reference: JSONObject, gameDataVersion: String): File {
+        if (!reference.optBoolean("downloadable", false)) {
+            throw IOException("This 3D reference is metadata-only or has not passed binary verification.")
+        }
+        val asset = JSONObject()
+            .put("stored_in_repository", true)
+            .put("storage_path", reference.optString("storage_path", ""))
+            .put("sha256", reference.optString("sha256", ""))
+        return downloadAsset(asset, gameDataVersion)
+    }
+
+    /**
      * Downloads a catalog asset to app cache and validates its SHA-256.
      *
      * Pass LookupResult.gameDataVersion to keep lookup and download pinned to the
@@ -516,6 +585,14 @@ class ClashArchiveClient(
         callback: (Result<LookupResult>) -> Unit
     ) {
         executor.execute { callback(runCatching { lookupGlobalId(globalId) }) }
+    }
+
+    fun lookup3dAssetsAsync(
+        globalId: String,
+        executor: Executor,
+        callback: (Result<ThreeDAssetLookupResult>) -> Unit
+    ) {
+        executor.execute { callback(runCatching { lookup3dAssets(globalId) }) }
     }
 
     fun searchGlobalIdsAsync(
