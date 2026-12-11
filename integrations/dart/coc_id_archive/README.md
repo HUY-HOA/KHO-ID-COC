@@ -130,12 +130,14 @@ print('Entity: ${dependencies.entityName}');
 print('Stored binaries: ${dependencies.storedReferenceCount}');
 print('Metadata-only: ${dependencies.metadataOnlyCount}');
 
-final geometry = dependencies.references.cast<Map<String, dynamic>?>().firstWhere(
-  (reference) =>
-      reference?['source_field'] == 'Geometry' &&
-      reference?['downloadable'] == true,
-  orElse: () => null,
-);
+Map<String, dynamic>? geometry;
+for (final reference in dependencies.references) {
+  if (reference['source_field'] == 'Geometry' &&
+      reference['downloadable'] == true) {
+    geometry = reference;
+    break;
+  }
+}
 
 if (geometry != null) {
   final model = await archive.download3dAsset(
