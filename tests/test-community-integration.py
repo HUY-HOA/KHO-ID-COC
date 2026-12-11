@@ -78,7 +78,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         self.assertIn('value="game_entity"', html)
         self.assertIn('id="entity-category"', html)
-        for category in ("buildings", "defenses", "troops", "heroes", "spells", "traps", "pets"):
+        for category in ("buildings", "defenses", "troops", "heroes", "spells", "traps", "pets", "hero_equipment", "guardians", "squads", "capital_buildings", "capital_troops", "capital_spells", "capital_traps", "capital_districts", "capital_squads", "obstacles", "capital_obstacles", "scenery", "skins", "village_objects", "capital_village_objects", "apprentices", "seasonal_defenses", "seasonal_defense_archetypes", "mini_levels"):
             self.assertIn('value="' + category + '"', html)
         for token in (
             "v1/search/game-entities",
