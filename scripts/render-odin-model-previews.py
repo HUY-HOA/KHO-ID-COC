@@ -416,9 +416,20 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
     texture_loader.convert_texture = lambda *args, **kwargs: None
     texture_loader.convert_user_texture = lambda *args, **kwargs: None
 
+    # The upstream converter loader only accepts an enabled Blender
+    # extension namespace. In this offline preview job we inject a small
+    # in-memory adapter backed by the archive's pinned SCTX/ASTC decoder;
+    # make the upstream loader return that exact adapter instead of silently
+    # treating every .sctx file as unsupported and creating 1x1 fallbacks.
+    image_converter_loader = importlib.import_module(
+        extension_module_name + ".com.external.image_converter"
+    )
+    image_converter_loader.load_image_converter = lambda: image_converter
+
     texture_module = importlib.import_module(
         extension_module_name + ".com.shader.importer"
     )
+    texture_module.load_image_converter = lambda: image_converter
     texture_requests: list[str] = []
     original_load_texture = texture_module.ShaderImporter.load_texture_image
 
