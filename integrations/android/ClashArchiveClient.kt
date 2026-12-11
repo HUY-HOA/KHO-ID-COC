@@ -69,7 +69,9 @@ class ClashArchiveClient(
     data class GameEntityLevel(
         val level: String?,
         val sourceRowIndex: Int,
-        val fields: JSONObject
+        val fields: JSONObject,
+        val levelField: String? = null,
+        val rowKind: String = "level"
     )
 
     data class GameEntitySummary(
@@ -84,7 +86,8 @@ class ClashArchiveClient(
         val sourceTable: String,
         val sourceFile: String,
         val sourceRowIndex: Int,
-        val levelCount: Int
+        val levelCount: Int,
+        val sourceRowCount: Int = levelCount
     )
 
     data class GameEntityProfile(
@@ -155,7 +158,12 @@ class ClashArchiveClient(
     }
 
     private val gameEntityCategories = setOf(
-        "buildings", "defenses", "troops", "heroes", "spells", "traps", "pets"
+        "buildings", "defenses", "troops", "heroes", "spells", "traps", "pets",
+        "hero_equipment", "guardians", "squads",
+        "capital_buildings", "capital_troops", "capital_spells", "capital_traps",
+        "capital_districts", "capital_squads", "obstacles", "capital_obstacles",
+        "scenery", "skins", "village_objects", "capital_village_objects",
+        "apprentices", "seasonal_defenses", "seasonal_defense_archetypes", "mini_levels"
     )
 
     private fun normalizeGameEntityCategory(category: String?): String? {
@@ -184,7 +192,8 @@ class ClashArchiveClient(
             sourceTable = json.optString("source_table", ""),
             sourceFile = json.optString("source_file", ""),
             sourceRowIndex = json.optInt("source_row_index", 0),
-            levelCount = json.optInt("level_count", 0)
+            levelCount = json.optInt("level_count", 0),
+            sourceRowCount = json.optInt("source_row_count", json.optInt("level_count", 0))
         )
     }
 
@@ -197,7 +206,9 @@ class ClashArchiveClient(
             levels += GameEntityLevel(
                 level = level,
                 sourceRowIndex = row.optInt("source_row_index", 0),
-                fields = row.optJSONObject("fields") ?: JSONObject()
+                fields = row.optJSONObject("fields") ?: JSONObject(),
+                levelField = if (row.isNull("level_field")) null else row.optString("level_field", ""),
+                rowKind = row.optString("row_kind", "level")
             )
         }
         return GameEntityProfile(
