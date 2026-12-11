@@ -205,7 +205,7 @@ class CocIdArchiveClient {
     } on FormatException {
       // Fall through to bounded response text.
     }
-    return body.isEmpty ? 'API request failed.' : body.substring(0, body.length.clamp(0, 500));
+    return body.isEmpty ? 'API request failed.' : body.substring(0, body.length.clamp(0, 500).toInt());
   }
 
   /// Search by GlobalID, source name, TID, source table or source file.
