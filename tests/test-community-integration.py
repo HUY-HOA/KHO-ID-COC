@@ -145,6 +145,10 @@ class CommunityIntegrationTests(unittest.TestCase):
         for token in (
             "fun searchGlobalIds",
             "fun lookupGlobalId",
+            "fun lookupAssetIdentifier",
+            "fun lookupShortId",
+            "fun lookupUuid",
+            "fun lookupAssetPath",
             "fun downloadAsset",
             "v1/search/global-ids",
             "v1/lookup/global-id",
