@@ -196,6 +196,7 @@ Use `refreshCatalog()` when the app deliberately needs the current version point
 - Latest catalog: `/v1/catalog/latest`
 - Search: `/v1/search/global-ids?q=Town%20Hall&limit=30`
 - Lookup: `/v1/lookup/global-id?value=1000001`
+- Exact 3D model/texture dependencies: `/v1/lookup/3d-assets?global_id=52000000`
 - Binary delivery: `/data/generated/{version}/{storage_path}`
 
 The active catalog currently has partial coverage. The three ambiguous Town Hall Base export references remain unresolved; artwork approval/mapping is a separate process. SC/SCTX/SI/GLB files are delivered as raw binaries and still require compatible renderers. This client is the data/search/download integration layer, not a universal game asset renderer or a compiled APK.
