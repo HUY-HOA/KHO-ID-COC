@@ -566,7 +566,7 @@ export default {
         kv,
         d1,
         r2: "disabled",
-        capabilities: ["catalog", "global-id-search", "global-id-lookup", "verified-asset-download"],
+        capabilities: ["catalog", "global-id-search", "global-id-lookup", "asset-identifier-lookup", "tid-localization-lookup", "verified-asset-download"],
         generated_at: new Date().toISOString()
       }, 200, {}, request.method);
     }
