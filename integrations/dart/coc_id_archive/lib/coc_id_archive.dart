@@ -660,7 +660,7 @@ class CocIdArchiveClient {
     Map<String, dynamic> reference, {
     required String gameDataVersion,
     required Directory destinationDirectory,
-  }) {
+  }) async {
     _checkOpen();
     if (reference['downloadable'] != true) {
       throw StateError(
