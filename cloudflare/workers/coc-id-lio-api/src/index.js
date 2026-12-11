@@ -401,6 +401,98 @@ async function lookupAssetIdentifier(url, env, ctx, method) {
   return reply(response, 200, { "Cache-Control": "public, max-age=60" }, method);
 }
 
+
+async function lookupLocalization(url, env, ctx, method) {
+  const tid = String(url.searchParams.get("tid") || "").trim();
+  const requestedLanguage = String(url.searchParams.get("language") || "vi")
+    .trim()
+    .toLowerCase();
+  if (!/^[A-Za-z0-9_]{1,120}$/.test(tid)) {
+    return reply({ error: "tid must contain 1–120 letters, numbers or underscores." }, 400, {}, method);
+  }
+  if (!/^[a-z]{2,3}$/.test(requestedLanguage)) {
+    return reply({ error: "language must be a supported 2–3 letter language code." }, 400, {}, method);
+  }
+
+  const catalog = await activeCatalog(env, ctx);
+  const cacheKey = "localization:v1:" + catalog.version + ":" + requestedLanguage + ":" + tid;
+  try {
+    const cached = await env.COC_ID_CACHE.get(cacheKey);
+    if (cached !== null) {
+      return reply(JSON.parse(cached), 200, { "Cache-Control": "public, max-age=60" }, method);
+    }
+  } catch {}
+
+  const indexManifest = await cachedJson(
+    versionPath(catalog.version, "id-index/manifest.json"),
+    env,
+    ctx
+  );
+  const localeTables = (Array.isArray(indexManifest.tables) ? indexManifest.tables : [])
+    .filter(item => {
+      const table = String(item.table || "");
+      return table.startsWith("localization/") &&
+        table !== "localization/texts_patch" &&
+        table !== "localization/texts";
+    });
+  const availableLanguages = localeTables
+    .map(item => String(item.table).slice("localization/".length))
+    .sort();
+  const tableKey = requestedLanguage === "en" ? "texts" : requestedLanguage;
+  const supported = requestedLanguage === "en"
+    ? (Array.isArray(indexManifest.tables) &&
+        indexManifest.tables.some(item => item.table === "localization/texts"))
+    : availableLanguages.includes(requestedLanguage);
+  if (!supported) {
+    return reply({
+      error: "Language is not present in this catalog.",
+      language: requestedLanguage,
+      available_languages: ["en", ...availableLanguages]
+    }, 400, {}, method);
+  }
+
+  const table = "localization/" + tableKey;
+  const payload = await cachedJson(
+    versionPath(catalog.version, "tables/" + table + ".json"),
+    env,
+    ctx
+  );
+  const headers = Array.isArray(payload.headers) ? payload.headers : [];
+  const textField = headers.find(header => String(header).toLowerCase() !== "tid") || null;
+  const rows = Array.isArray(payload.rows) ? payload.rows : [];
+  const matches = rows
+    .filter(row => String(row.TID || "") === tid)
+    .map(row => ({
+      tid,
+      language: requestedLanguage,
+      table,
+      source_file: payload.source_file || "localization/" + tableKey + ".csv",
+      source_row_index: row._row_index === undefined ? null : row._row_index,
+      text_field: textField,
+      text: textField ? row[textField] ?? null : null
+    }));
+
+  const response = {
+    schema_version: 1,
+    catalog: {
+      game_data_version: catalog.version,
+      source_apk_build_version: catalog.source_apk_build_version,
+      source_apk_sha256: catalog.source_apk_sha256,
+      coverage_status: catalog.coverage_status
+    },
+    query: { type: "TID", value: tid, language: requestedLanguage },
+    found: matches.some(item => item.text !== null && item.text !== undefined),
+    matched_records: matches.length,
+    translations: matches
+  };
+  ctx.waitUntil(env.COC_ID_CACHE.put(
+    cacheKey,
+    JSON.stringify(response),
+    { expirationTtl: 600 }
+  ).catch(() => {}));
+  return reply(response, 200, { "Cache-Control": "public, max-age=60" }, method);
+}
+
 async function proxy(path, request, env, ctx) {
   const isJson = path.endsWith(".json");
   const key = "gh:" + path;
@@ -499,6 +591,13 @@ export default {
       try { return await searchGlobalIds(url, env, ctx, request.method); }
       catch (error) {
         return reply({ error: "GlobalID search failed.", detail: String(error && error.message || error) },
+          502, {}, request.method);
+      }
+    }
+    if (path === "/v1/lookup/localization") {
+      try { return await lookupLocalization(url, env, ctx, request.method); }
+      catch (error) {
+        return reply({ error: "Localization lookup failed.", detail: String(error && error.message || error) },
           502, {}, request.method);
       }
     }
