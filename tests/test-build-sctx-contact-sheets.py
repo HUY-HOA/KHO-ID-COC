@@ -85,6 +85,48 @@ class SctxPreviewTests(unittest.TestCase):
             image.verify()
         self.assertEqual(result["assets"][0]["previewDecode"], "ASTC_MIP0_DECODED")
 
+    def test_namespace_filter_limits_preview_to_requested_storage_group(self):
+        root, registry = self.fixture()
+        second = root / "3d-assets/sc3d/test.sctx"
+        second.parent.mkdir(parents=True)
+        raw = b"HEAD" + bytes(range(16))
+        second.write_bytes(raw)
+        payload = json.loads(registry.read_text(encoding="utf-8"))
+        original = payload["assets"][0]
+        second_asset = {
+            **original,
+            "assetId": "apk:19.32.2:3d-assets/sc3d/test.sctx",
+            "assetTitle": "3D texture test",
+            "storagePath": "3d-assets/sc3d/test.sctx",
+        }
+        payload["assets"].append(second_asset)
+        write_json(registry, payload)
+
+        result = MODULE.build_contact_sheets(
+            root, registry, root / "filtered-out",
+            namespaces={"3d-assets"},
+            parser=fake_metadata,
+            astc_decoder=fake_decoder,
+            zstd_decompressor=lambda payload, maximum: payload,
+        )
+        self.assertEqual(result["counts"]["registrySctxCandidates"], 2)
+        self.assertEqual(result["counts"]["sctxCandidates"], 1)
+        self.assertEqual(result["counts"]["decodedMip0Previews"], 1)
+        self.assertEqual(result["counts"]["namespaceFilters"], ["3d-assets"])
+        self.assertEqual([sheet["namespace"] for sheet in result["sheets"]], ["3d-assets"])
+        self.assertTrue((root / "filtered-out/3d-assets/sctx-contact-sheet-001.png").is_file())
+
+    def test_unknown_namespace_filter_fails_closed(self):
+        root, registry = self.fixture()
+        with self.assertRaisesRegex(MODULE.PreviewError, "Unsupported namespace"):
+            MODULE.build_contact_sheets(
+                root, registry, root / "out",
+                namespaces={"external"},
+                parser=fake_metadata,
+                astc_decoder=fake_decoder,
+                zstd_decompressor=lambda payload, maximum: payload,
+            )
+
     def test_hash_mismatch_fails_closed(self):
         root, registry = self.fixture()
         payload = json.loads(registry.read_text())
