@@ -683,6 +683,102 @@ async function lookupGameEntity(url, env, ctx, method) {
   return reply(response, 200, { "Cache-Control": "public, max-age=60" }, method);
 }
 
+async function lookup3dAssets(url, env, ctx, method) {
+  const globalId = String(url.searchParams.get("global_id") || "").trim();
+  if (!/^[0-9]{1,32}$/.test(globalId)) {
+    return reply({ error: "global_id must be a numeric GlobalID (1–32 digits)." }, 400, {}, method);
+  }
+
+  const catalog = await activeCatalog(env, ctx);
+  const cacheKey = "game-3d-assets:v1:" + catalog.version + ":" + globalId;
+  try {
+    const cached = await env.COC_ID_CACHE.get(cacheKey);
+    if (cached !== null) {
+      return reply(JSON.parse(cached), 200, { "Cache-Control": "public, max-age=60" }, method);
+    }
+  } catch {}
+
+  const report = await cachedJson(
+    versionPath(catalog.version, "3d-assets/logic-3d-asset-links.json"),
+    env,
+    ctx
+  );
+  const sourceReferences = Array.isArray(report.references) ? report.references : [];
+  const matches = sourceReferences.filter(reference =>
+    String(reference.globalId || "") === globalId &&
+    reference.identityStatus === "DIRECT_GLOBAL_ID"
+  );
+
+  const references = matches.map(reference => {
+    let storagePath = null;
+    if (typeof reference.storagePath === "string" && reference.storagePath) {
+      try {
+        storagePath = safeRelative(reference.storagePath);
+      } catch {}
+    }
+    const sha256 = String(reference.manifestSha256 || "").toLowerCase();
+    const sizeBytes = Number(reference.manifestSizeBytes);
+    const downloadable =
+      reference.linkStatus === "EXACT_APK_LINK_AND_BINARY_VERIFIED" &&
+      reference.binaryStatus === "STORED_SIZE_SHA256_VERIFIED" &&
+      storagePath !== null &&
+      storagePath.startsWith("3d-assets/") &&
+      /^[0-9a-f]{64}$/.test(sha256) &&
+      Number.isSafeInteger(sizeBytes) && sizeBytes > 0;
+    return {
+      source_table: reference.sourceTable || null,
+      source_file: reference.sourceFile || null,
+      source_row_index: reference.sourceRowIndex ?? null,
+      source_field: reference.sourceField || null,
+      source_value: reference.sourceValue || null,
+      extension: reference.extension || null,
+      entity_name: reference.entityName || null,
+      tid: reference.tid || null,
+      asset_uuid: reference.assetUuid || null,
+      asset_type: reference.assetType || null,
+      asset_registry_status: reference.assetRegistryStatus || null,
+      binary_status: reference.binaryStatus || null,
+      link_status: reference.linkStatus || null,
+      downloadable,
+      storage_path: storagePath,
+      size_bytes: Number.isSafeInteger(sizeBytes) && sizeBytes > 0 ? sizeBytes : null,
+      sha256: /^[0-9a-f]{64}$/.test(sha256) ? sha256 : null,
+      download_url: downloadable
+        ? "/data/generated/" + catalog.version + "/" + storagePath
+        : null
+    };
+  });
+
+  const stored = references.filter(reference => reference.downloadable);
+  const metadataOnly = references.filter(reference =>
+    reference.binary_status === "EXACT_METADATA_ONLY"
+  );
+  const response = {
+    schema_version: 1,
+    catalog: {
+      game_data_version: catalog.version,
+      source_apk_build_version: catalog.source_apk_build_version,
+      source_apk_sha256: catalog.source_apk_sha256,
+      coverage_status: catalog.coverage_status
+    },
+    query: { global_id: globalId },
+    found: references.length > 0,
+    entity_name: references[0]?.entity_name || null,
+    tid: references[0]?.tid || null,
+    total_references: references.length,
+    stored_reference_count: stored.length,
+    unique_stored_binary_count: new Set(stored.map(reference => reference.storage_path)).size,
+    metadata_only_count: metadataOnly.length,
+    references
+  };
+  ctx.waitUntil(env.COC_ID_CACHE.put(
+    cacheKey,
+    JSON.stringify(response),
+    { expirationTtl: 300 }
+  ).catch(() => {}));
+  return reply(response, 200, { "Cache-Control": "public, max-age=60" }, method);
+}
+
 async function proxy(path, request, env, ctx) {
   const isJson = path.endsWith(".json");
   const key = "gh:" + path;
@@ -756,7 +852,7 @@ export default {
         kv,
         d1,
         r2: "disabled",
-        capabilities: ["catalog", "global-id-search", "global-id-lookup", "asset-identifier-lookup", "tid-localization-lookup", "game-entity-search", "game-entity-lookup", "verified-asset-download"],
+        capabilities: ["catalog", "global-id-search", "global-id-lookup", "asset-identifier-lookup", "tid-localization-lookup", "game-entity-search", "game-entity-lookup", "game-3d-asset-lookup", "verified-asset-download"],
         entity_categories: GAME_ENTITY_CATEGORIES,
         generated_at: new Date().toISOString()
       }, 200, {}, request.method);
@@ -796,6 +892,13 @@ export default {
       try { return await lookupGameEntity(url, env, ctx, request.method); }
       catch (error) {
         return reply({ error: "Game entity lookup failed.", detail: String(error && error.message || error) },
+          502, {}, request.method);
+      }
+    }
+    if (path === "/v1/lookup/3d-assets") {
+      try { return await lookup3dAssets(url, env, ctx, request.method); }
+      catch (error) {
+        return reply({ error: "3D asset lookup failed.", detail: String(error && error.message || error) },
           502, {}, request.method);
       }
     }
