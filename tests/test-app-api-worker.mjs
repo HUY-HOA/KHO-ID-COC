@@ -331,6 +331,61 @@ test("game entity lookup resolves hero and spell profiles by exact TID", async (
   assert.equal(spellBody.entity.levels[0].fields.Damage, "150");
 });
 
+test("extended entity categories resolve Hero Equipment and preserve exact level provenance", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_GEAR_TITLE_BARBARIAN_CROWN&category=hero_equipment"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.ambiguous, false);
+  assert.equal(body.entity.name, "Barbarian Puppet");
+  assert.equal(body.entity.source_table, "logic/character_items");
+  assert.equal(body.entity.source_file, "logic/character_items.csv");
+  assert.equal(body.entity.levels[0].level, "1");
+  assert.equal(body.entity.levels[0].level_field, "Level");
+  assert.equal(body.entity.levels[0].row_kind, "level");
+  assert.equal(body.entity.levels[0].fields.HitPoints, "309");
+  assert.equal(body.entity.level_count, body.entity.source_row_count);
+});
+
+test("capital troop profiles recognize TroopLevel instead of treating it as an unlevelled row", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_SUPER_BARBARIANS&category=capital_troops"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.entity.source_table, "logic/capital_characters");
+  assert.equal(body.entity.levels[0].level, "1");
+  assert.equal(body.entity.levels[0].level_field, "TroopLevel");
+  assert.equal(body.entity.levels[0].row_kind, "level");
+});
+
+test("skin and obstacle profiles remain distinct from levelled combat entities", async () => {
+  const runtime = await createRuntime();
+  const skinResponse = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=52000000&category=skins"
+  );
+  assert.equal(skinResponse.status, 200);
+  const skinBody = await skinResponse.json();
+  assert.equal(skinBody.entity.name, "BarbarianKingDefault");
+  assert.equal(skinBody.entity.level_count, 0);
+  assert.equal(skinBody.entity.source_row_count, 1);
+  assert.equal(skinBody.entity.levels[0].row_kind, "source_row");
+  assert.equal(skinBody.entity.levels[0].level_field, null);
+
+  const obstacleResponse = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=8000000&category=obstacles"
+  );
+  assert.equal(obstacleResponse.status, 200);
+  const obstacleBody = await obstacleResponse.json();
+  assert.equal(obstacleBody.entity.name, "Pine Tree");
+  assert.equal(obstacleBody.entity.source_table, "logic/obstacles");
+});
+
 test("defense entity lookup returns defense class and all cannon levels", async () => {
   const runtime = await createRuntime();
   const response = await runtime.dispatch(
