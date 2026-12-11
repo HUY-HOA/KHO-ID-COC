@@ -611,3 +611,22 @@ Validation:
 - Main Dart SDK workflow [48710322424](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710322424): success; formatting, analysis and tests all passed.
 
 The localization client is ready for app integration. It returns source-backed strings; it does not add an automatic translation engine or replace localization tables embedded in the official game client.
+
+
+## 34. PWA localization search mode — 2026-12-11
+
+The community PWA now also includes a dedicated `Dịch TID / InfoTID` mode with a language picker for Vietnamese (`vi`) and English (`en`). It calls `/v1/lookup/localization` and displays:
+- exact localized text from the active APK-derived catalog;
+- selected language and catalog version;
+- source localization table and CSV file;
+- original source row index and text column.
+
+This mode is separate from GlobalID search and ShortID/UUID/path reverse-index lookup. It does not translate text or substitute another language when a key is missing. The app shell cache was bumped to `coc-id-community-shell-v4` so installed PWA clients evict the prior shell and receive the language picker.
+
+Community Worker remains at 100% traffic on deployment `b7d50262-3048-471f-9587-0a26ac6ce175`, version `b0a7df1b-438c-48fc-a775-b12a67f53dfc`. The active Worker source was checked to confirm `index.html`, `app.js`, `styles.css`, manifest and service-worker script use `Cache-Control: no-cache`; therefore the newly fetched PWA files are not held behind a stale Worker browser cache.
+
+Validation:
+- Main Community/API integration [48710653463](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710653463): success; PWA namespace options, localization endpoint usage, language control, app JS syntax, service-worker syntax, API Worker runtime fixtures and contract tests.
+- Main ID lookup suite [48710653342](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710653342): success.
+
+The PWA remains a browser-based reference client; Kotlin and Dart/Flutter SDKs remain the preferred in-app integration interfaces.
