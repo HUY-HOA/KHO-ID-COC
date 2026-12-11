@@ -1,0 +1,2557 @@
+{
+  "schemaVersion": 1,
+  "indexType": "APK_ODIN_3D_PREVIEW_INDEX",
+  "catalog": {
+    "gameDataVersion": "19.32.2",
+    "sourceApkBuildVersion": "19.32.4",
+    "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"
+  },
+  "previewOnly": true,
+  "sourceModified": false,
+  "runtimeApprovalChanged": false,
+  "artworkMappingsCreated": 0,
+  "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATES",
+  "lookupByGlobalId": {
+    "52000000": [
+      {
+        "modelPath": "3d-assets/sc3d/barbking_default_geo.glb",
+        "previewImage": "models/0008-barbking_default_geo.png",
+        "previewSha256": "e20af75e37bcb4967b311301ea4d930a2741dd1897b2d885d832ebb8fa11c074",
+        "entityName": "BarbarianKingDefault",
+        "tid": "TID_BARBARIAN_KING",
+        "sourceRowIndex": 3,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000002": [
+      {
+        "modelPath": "3d-assets/sc3d/archerqueen_default_geo.glb",
+        "previewImage": "models/0007-archerqueen_default_geo.png",
+        "previewSha256": "ba11b471ec6700fc7eefca127f20e0d1ac74cdcd9769a8f6f97a45b16a749ecd",
+        "entityName": "ArcherQueenDefault",
+        "tid": "TID_ARCHER_QUEEN",
+        "sourceRowIndex": 5,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000003": [
+      {
+        "modelPath": "3d-assets/sc3d/rig_gw_default_26_ig.glb",
+        "previewImage": "models/0032-rig_gw_default_26_ig.png",
+        "previewSha256": "d28ca2e5428ab797691104ab5dd88c5c575535584b8c3cc4f2f2235d2dff1345",
+        "entityName": "GrandWardenDefault",
+        "tid": "TID_GRAND_WARDEN26",
+        "sourceRowIndex": 7,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000028": [
+      {
+        "modelPath": "3d-assets/sc3d/royalchampion_default_geo.glb",
+        "previewImage": "models/0035-royalchampion_default_geo.png",
+        "previewSha256": "6d589e18fc7e7f6d4831acc425c271ab7db232c09f67dd61bfb65140ccc55d14",
+        "entityName": "WarriorPrincessDefault",
+        "tid": "TID_HERO_ROYAL_CHAMPION",
+        "sourceRowIndex": 36,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000081": [
+      {
+        "modelPath": "3d-assets/sc3d/lassi_default_geo.glb",
+        "previewImage": "models/0024-lassi_default_geo.png",
+        "previewSha256": "eb2da912b3197ca0556a98368d58cc71d699d69acfe27bf9576ca50810b5f028",
+        "entityName": "PetLassiDefault",
+        "tid": "",
+        "sourceRowIndex": 92,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000082": [
+      {
+        "modelPath": "3d-assets/sc3d/yak_default_geo.glb",
+        "previewImage": "models/0037-yak_default_geo.png",
+        "previewSha256": "91db0875b38a588a34d16c32ea914bcc7ac994a4a0d157cecb282363e6d09816",
+        "entityName": "PetYakDefault",
+        "tid": "",
+        "sourceRowIndex": 93,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000083": [
+      {
+        "modelPath": "3d-assets/sc3d/electro_owl_default_geo.glb",
+        "previewImage": "models/0016-electro_owl_default_geo.png",
+        "previewSha256": "171b11ce9369ba1c593814f05c5e8e6e0ae45c2a4d1511f878c6b7b13fe8a8b1",
+        "entityName": "PetEowlDefault",
+        "tid": "",
+        "sourceRowIndex": 94,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000084": [
+      {
+        "modelPath": "3d-assets/sc3d/unicorn_default_geo.glb",
+        "previewImage": "models/0036-unicorn_default_geo.png",
+        "previewSha256": "ffd2680afb497e83ab98bfe98a6ea76d3ff4be28b0db84f0d0be1f691cdc6b92",
+        "entityName": "PetUnicornDefault",
+        "tid": "",
+        "sourceRowIndex": 95,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000085": [
+      {
+        "modelPath": "3d-assets/sc3d/flyingfortress_geo.glb",
+        "previewImage": "models/0018-flyingfortress_geo.png",
+        "previewSha256": "db25cbca500ea28bf92f044846d78e6d56d7e0d0eb5ccec44c072d9c0994e1c7",
+        "entityName": "CapitalFlyingFortressDefault",
+        "tid": "",
+        "sourceRowIndex": 96,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000086": [
+      {
+        "modelPath": "3d-assets/sc3d/megagolem_geo.glb",
+        "previewImage": "models/0025-megagolem_geo.png",
+        "previewSha256": "25505bf7867933f9d2113259c800ed653de6960b634fa6c3910427d5b834f997",
+        "entityName": "CapitalMountainGolemDefault",
+        "tid": "",
+        "sourceRowIndex": 97,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000107": [
+      {
+        "modelPath": "3d-assets/sc3d/frosty_default_geo.glb",
+        "previewImage": "models/0019-frosty_default_geo.png",
+        "previewSha256": "ba729abdc68d35df72e838e1c57483aa84badce7dbbc5b5acf387aa34bd345d4",
+        "entityName": "PetFrostyDefault",
+        "tid": "",
+        "sourceRowIndex": 118,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000108": [
+      {
+        "modelPath": "3d-assets/sc3d/poisoniguana_default_geo.glb",
+        "previewImage": "models/0027-poisoniguana_default_geo.png",
+        "previewSha256": "66d6f5b78c5358488af4ecc4f8423a1f8a7c72e5b0a1f6844a94694baa848659",
+        "entityName": "PetPoisonIguanaDefault",
+        "tid": "",
+        "sourceRowIndex": 119,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000109": [
+      {
+        "modelPath": "3d-assets/sc3d/pheonix_default_geo.glb",
+        "previewImage": "models/0026-pheonix_default_geo.png",
+        "previewSha256": "f677a1ce74a3cf60eb24ac68f713e1e0540dfef9646b5eddaf16b9dc84388cfe",
+        "entityName": "PetPhoenixDefault",
+        "tid": "",
+        "sourceRowIndex": 120,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000110": [
+      {
+        "modelPath": "3d-assets/sc3d/diggy_default_geo.glb",
+        "previewImage": "models/0014-diggy_default_geo.png",
+        "previewSha256": "b27d64fafbe5c235b82188d93e17264004c8f0ce9f2a28c1d542ad8fe8577b6b",
+        "entityName": "PetDiggyDefault",
+        "tid": "",
+        "sourceRowIndex": 121,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000111": [
+      {
+        "modelPath": "3d-assets/sc3d/pheonix_default_geo.glb",
+        "previewImage": "models/0026-pheonix_default_geo.png",
+        "previewSha256": "f677a1ce74a3cf60eb24ac68f713e1e0540dfef9646b5eddaf16b9dc84388cfe",
+        "entityName": "PetPhoenixEggDefault",
+        "tid": "",
+        "sourceRowIndex": 122,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000140": [
+      {
+        "modelPath": "3d-assets/sc3d/apprenticebuilder_default_geo.glb",
+        "previewImage": "models/0002-apprenticebuilder_default_geo.png",
+        "previewSha256": "dabdb98e811bb721d6126f51e1949256e791dc2b5cac41336d69ce572b50e92c",
+        "entityName": "BuilderApprentice",
+        "tid": "TID_BUILDER_APPRENTICE",
+        "sourceRowIndex": 152,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000152": [
+      {
+        "modelPath": "3d-assets/sc3d/buildermachine_default_geo.glb",
+        "previewImage": "models/0012-buildermachine_default_geo.png",
+        "previewSha256": "52278e3133b3d5f4cecebf8ab91e7e1e618191bdb33b7b19d3008024a1ced482",
+        "entityName": "WarmachineDefault",
+        "tid": "TID_WARMACHINE",
+        "sourceRowIndex": 165,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000163": [
+      {
+        "modelPath": "3d-assets/sc3d/battlecopter_default_geo.glb",
+        "previewImage": "models/0011-battlecopter_default_geo.png",
+        "previewSha256": "fc8c4c90b9f8018a027b7eb1c31933e643812287d87c2403fcc7d8988827ec6c",
+        "entityName": "BattleCopterDefault",
+        "tid": "TID_HERO_BATTLE_COPTER",
+        "sourceRowIndex": 176,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000188": [
+      {
+        "modelPath": "3d-assets/sc3d/fennec_default_geo.glb",
+        "previewImage": "models/0017-fennec_default_geo.png",
+        "previewSha256": "bf8b2da2a56e1795b7623d1740d7b5f36f555d84002c175e10b8ca852f7b96f2",
+        "entityName": "PetFennecDefault",
+        "tid": "",
+        "sourceRowIndex": 202,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000189": [
+      {
+        "modelPath": "3d-assets/sc3d/ragejelly_default_geo.glb",
+        "previewImage": "models/0030-ragejelly_default_geo.png",
+        "previewSha256": "5ecc4e6d8575a5890f07218e81a38cfc4a8a7cf3e2114b78865e1b9882387444",
+        "entityName": "RageJellyDefault",
+        "tid": "",
+        "sourceRowIndex": 203,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000190": [
+      {
+        "modelPath": "3d-assets/sc3d/apprenticebuilder_default_geo.glb",
+        "previewImage": "models/0002-apprenticebuilder_default_geo.png",
+        "previewSha256": "dabdb98e811bb721d6126f51e1949256e791dc2b5cac41336d69ce572b50e92c",
+        "entityName": "BuilderApprenticeMenu",
+        "tid": "TID_BUILDER_APPRENTICE",
+        "sourceRowIndex": 204,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000250": [
+      {
+        "modelPath": "3d-assets/sc3d/princeminion_default_geo.glb",
+        "previewImage": "models/0028-princeminion_default_geo.png",
+        "previewSha256": "9752023592a9cb59a75fbfe3f16ece575f5c3e2985898bd087804775c1409815",
+        "entityName": "MinionHeroDefault",
+        "tid": "TID_MINION_HERO",
+        "sourceRowIndex": 265,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000271": [
+      {
+        "modelPath": "3d-assets/sc3d/research_default_geo.glb",
+        "previewImage": "models/0031-research_default_geo.png",
+        "previewSha256": "a476b02993f8d00cffaa6088e20bad3831b561efa881dc22588a6400a6836ee1",
+        "entityName": "LabAssistant",
+        "tid": "TID_RESEARCHER_APPRENTICE",
+        "sourceRowIndex": 286,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000272": [
+      {
+        "modelPath": "3d-assets/sc3d/research_default_geo.glb",
+        "previewImage": "models/0031-research_default_geo.png",
+        "previewSha256": "a476b02993f8d00cffaa6088e20bad3831b561efa881dc22588a6400a6836ee1",
+        "entityName": "LabAssistantMenu",
+        "tid": "TID_RESEARCHER_APPRENTICE",
+        "sourceRowIndex": 287,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000273": [
+      {
+        "modelPath": "3d-assets/sc3d/alchemist_default_geo.glb",
+        "previewImage": "models/0001-alchemist_default_geo.png",
+        "previewSha256": "2672b1d7d69de8e8c7cd2bb6c549ea70c07d715ba3745aa4abc82fdd0302943f",
+        "entityName": "Alchemist",
+        "tid": "TID_ALCHEMIST_APPRENTICE",
+        "sourceRowIndex": 288,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000274": [
+      {
+        "modelPath": "3d-assets/sc3d/alchemist_default_geo.glb",
+        "previewImage": "models/0001-alchemist_default_geo.png",
+        "previewSha256": "2672b1d7d69de8e8c7cd2bb6c549ea70c07d715ba3745aa4abc82fdd0302943f",
+        "entityName": "AlchemistMenu",
+        "tid": "TID_ALCHEMIST_APPRENTICE",
+        "sourceRowIndex": 289,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000275": [
+      {
+        "modelPath": "3d-assets/sc3d/bat_default_geo.glb",
+        "previewImage": "models/0009-bat_default_geo.png",
+        "previewSha256": "44d56e04ec4b9ecfada6dd5b094772837105086a9c7cf57d524a4afef94edc9e",
+        "entityName": "PetBatDefault",
+        "tid": "",
+        "sourceRowIndex": 290,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000276": [
+      {
+        "modelPath": "3d-assets/sc3d/batbubble_default_geo.glb",
+        "previewImage": "models/0010-batbubble_default_geo.png",
+        "previewSha256": "54c20f9bb72ff24b5dd2bf9116ef136eedbbdc305725bfbe0839676d9f5fea75",
+        "entityName": "PetBatBubbleDefault",
+        "tid": "",
+        "sourceRowIndex": 291,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000277": [
+      {
+        "modelPath": "3d-assets/sc3d/april25_tbrm_geo.glb",
+        "previewImage": "models/0006-april25_tbrm_geo.png",
+        "previewSha256": "66303b83611e5c90a1af301964e2b67920b7bd0cc4a263e30ad3490c8a698068",
+        "entityName": "KANE",
+        "tid": "TID_CHARACTER_APRIL25TBRM",
+        "sourceRowIndex": 292,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000278": [
+      {
+        "modelPath": "3d-assets/sc3d/april25_tbrm2_geo.glb",
+        "previewImage": "models/0005-april25_tbrm2_geo.png",
+        "previewSha256": "355e989ee2b1604c3961dbf8a2e58054aa1be0ef30a6caacee0e66dbdcb2ad71",
+        "entityName": "Reborn KANE",
+        "tid": "TID_CHARACTER_APRIL25TBRM",
+        "sourceRowIndex": 293,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000279": [
+      {
+        "modelPath": "3d-assets/sc3d/april25_bltm_geo.glb",
+        "previewImage": "models/0003-april25_bltm_geo.png",
+        "previewSha256": "6126b9cd45d4b8c7a09fa2d57b4d3af477259c5efd9ad3ab0302645d9c1ad2c5",
+        "entityName": "Disarmer",
+        "tid": "TID_CHARACTER_APRIL25BLTM",
+        "sourceRowIndex": 294,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000280": [
+      {
+        "modelPath": "3d-assets/sc3d/april25_bltm_geo.glb",
+        "previewImage": "models/0003-april25_bltm_geo.png",
+        "previewSha256": "6126b9cd45d4b8c7a09fa2d57b4d3af477259c5efd9ad3ab0302645d9c1ad2c5",
+        "entityName": "Defensive Disarmer",
+        "tid": "TID_CHARACTER_APRIL25BLTM",
+        "sourceRowIndex": 295,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000281": [
+      {
+        "modelPath": "3d-assets/sc3d/april25_rrlb_geo.glb",
+        "previewImage": "models/0004-april25_rrlb_geo.png",
+        "previewSha256": "06abfaee646f634bfd50227266b098a91406e7b1d550ab1c4e10ac41f959efe7",
+        "entityName": "Defensive YEETer",
+        "tid": "TID_CHARACTER_APRIL25RRBL",
+        "sourceRowIndex": 296,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000282": [
+      {
+        "modelPath": "3d-assets/sc3d/april25_rrlb_geo.glb",
+        "previewImage": "models/0004-april25_rrlb_geo.png",
+        "previewSha256": "06abfaee646f634bfd50227266b098a91406e7b1d550ab1c4e10ac41f959efe7",
+        "entityName": "YEETer",
+        "tid": "TID_CHARACTER_APRIL25RRBL",
+        "sourceRowIndex": 297,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000283": [
+      {
+        "modelPath": "3d-assets/sc3d/april25_rrlb_geo.glb",
+        "previewImage": "models/0004-april25_rrlb_geo.png",
+        "previewSha256": "06abfaee646f634bfd50227266b098a91406e7b1d550ab1c4e10ac41f959efe7",
+        "entityName": "Tribal Tag Team",
+        "tid": "TID_CHARACTER_APRIL25RRBL",
+        "sourceRowIndex": 298,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000284": [
+      {
+        "modelPath": "3d-assets/sc3d/april25_rrlb_geo.glb",
+        "previewImage": "models/0004-april25_rrlb_geo.png",
+        "previewSha256": "06abfaee646f634bfd50227266b098a91406e7b1d550ab1c4e10ac41f959efe7",
+        "entityName": "Defensive Tribal Tag Team",
+        "tid": "TID_CHARACTER_APRIL25RRBL",
+        "sourceRowIndex": 299,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000305": [
+      {
+        "modelPath": "3d-assets/sc3d/hvbuilder_default_geo.glb",
+        "previewImage": "models/0023-hvbuilder_default_geo.png",
+        "previewSha256": "37a5be184c7508d6109d93829953318f56f852b604555c2e9e58accf90bb4b18",
+        "entityName": "DefaultBuilderSkin",
+        "tid": "TID_DEFAULT_BUILDER_SKIN",
+        "sourceRowIndex": 320,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000307": [
+      {
+        "modelPath": "3d-assets/sc3d/guardianmelee_default_geo.glb",
+        "previewImage": "models/0021-guardianmelee_default_geo.png",
+        "previewSha256": "904dfb707dc9ec4d5e2bae38eb333538193b59452d96a7031b95ef5da2171169",
+        "entityName": "MeleeGuardian",
+        "tid": "TID_MELEE_AREA_GUARDIAN",
+        "sourceRowIndex": 322,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000308": [
+      {
+        "modelPath": "3d-assets/sc3d/guardianranged_default_geo.glb",
+        "previewImage": "models/0022-guardianranged_default_geo.png",
+        "previewSha256": "b8b38f3880c5033deb25b4b4b6132bc2f375347c6647af50199b4c818a473935",
+        "entityName": "RangedGuardian",
+        "tid": "TID_INFERNO_GUARDIAN",
+        "sourceRowIndex": 323,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000339": [
+      {
+        "modelPath": "3d-assets/sc3d/prospector_default_geo.glb",
+        "previewImage": "models/0029-prospector_default_geo.png",
+        "previewSha256": "2154991d687f518d873c88a51a933f8274d59754b9e97cd577046cdbe98ecfa4",
+        "entityName": "Prospector",
+        "tid": "TID_PROSPECTOR_APPRENTICE",
+        "sourceRowIndex": 354,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000340": [
+      {
+        "modelPath": "3d-assets/sc3d/prospector_default_geo.glb",
+        "previewImage": "models/0029-prospector_default_geo.png",
+        "previewSha256": "2154991d687f518d873c88a51a933f8274d59754b9e97cd577046cdbe98ecfa4",
+        "entityName": "ProspectorMenu",
+        "tid": "TID_PROSPECTOR_APPRENTICE",
+        "sourceRowIndex": 355,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000341": [
+      {
+        "modelPath": "3d-assets/sc3d/crow_default_geo.glb",
+        "previewImage": "models/0013-crow_default_geo.png",
+        "previewSha256": "d5efd8ea11fb88c35ba3d1a6a170dde9e48ff8e0afef7d5fa39b5f643054107e",
+        "entityName": "CrowDefault",
+        "tid": "",
+        "sourceRowIndex": 356,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000342": [
+      {
+        "modelPath": "3d-assets/sc3d/dragonduke_default_geo.glb",
+        "previewImage": "models/0015-dragonduke_default_geo.png",
+        "previewSha256": "f60a30d488c31827d579bd5e3d4d58f7d3f9f7033a4a28fdfdb15cb72f03c669",
+        "entityName": "DragonDukeDefault",
+        "tid": "TID_DRAGON_DUKE",
+        "sourceRowIndex": 357,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000363": [
+      {
+        "modelPath": "3d-assets/sc3d/guardianranged_default_geo.glb",
+        "previewImage": "models/0022-guardianranged_default_geo.png",
+        "previewSha256": "b8b38f3880c5033deb25b4b4b6132bc2f375347c6647af50199b4c818a473935",
+        "entityName": "SnifferGuardian",
+        "tid": "TID_SNIFFER_GUARDIAN",
+        "sourceRowIndex": 378,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000364": [
+      {
+        "modelPath": "3d-assets/sc3d/hvbuilder_default_geo.glb",
+        "previewImage": "models/0023-hvbuilder_default_geo.png",
+        "previewSha256": "37a5be184c7508d6109d93829953318f56f852b604555c2e9e58accf90bb4b18",
+        "entityName": "BuilderGuardian",
+        "tid": "TID_BUILDER_GUARDIAN",
+        "sourceRowIndex": 379,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000365": [
+      {
+        "modelPath": "3d-assets/sc3d/guardianlogger_default_geo.glb",
+        "previewImage": "models/0020-guardianlogger_default_geo.png",
+        "previewSha256": "c97132092f43d3e38e0e8789e11f55d679d83e10a404ca1211542e589e225b0c",
+        "entityName": "LoggerGuardian",
+        "tid": "TID_LOGGER_GUARDIAN",
+        "sourceRowIndex": 380,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000366": [
+      {
+        "modelPath": "3d-assets/sc3d/guardianranged_default_geo.glb",
+        "previewImage": "models/0022-guardianranged_default_geo.png",
+        "previewSha256": "b8b38f3880c5033deb25b4b4b6132bc2f375347c6647af50199b4c818a473935",
+        "entityName": "ReturnerGuardian",
+        "tid": "TID_RETURNER_GUARDIAN",
+        "sourceRowIndex": 381,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000367": [
+      {
+        "modelPath": "3d-assets/sc3d/rig_undeadwrestler_26_ig.glb",
+        "previewImage": "models/0034-rig_undeadwrestler_26_ig.png",
+        "previewSha256": "98e1b7a54c9c63c9b64aa8780808e0c9f140cb6cbbb4a16779e215cab6495010",
+        "entityName": "UndeadWrestler",
+        "tid": "TID_CHARACTER_APRIL25TBRM",
+        "sourceRowIndex": 382,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ],
+    "52000398": [
+      {
+        "modelPath": "3d-assets/sc3d/rig_skeleton_wwe_26_ig.glb",
+        "previewImage": "models/0033-rig_skeleton_wwe_26_ig.png",
+        "previewSha256": "ad16c9d7f14dbde28c8f44d55fa693442c4be610d0c55c00d565bda4ccfd955b",
+        "entityName": "UndeadGiantSkeleton",
+        "tid": "TID_CHARACTER_UNDEAD_WRESTLER_BIG_BOY",
+        "sourceRowIndex": 413,
+        "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE"
+      }
+    ]
+  },
+  "models": [
+    {
+      "modelPath": "3d-assets/sc3d/alchemist_default_geo.glb",
+      "previewImage": "models/0001-alchemist_default_geo.png",
+      "previewSha256": "2672b1d7d69de8e8c7cd2bb6c549ea70c07d715ba3745aa4abc82fdd0302943f",
+      "globalIds": [
+        "52000273",
+        "52000274"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 14,
+      "vertexCount": 6744,
+      "polygonCount": 11565,
+      "sourceRows": [
+        {
+          "globalId": "52000273",
+          "entityName": "Alchemist",
+          "tid": "TID_ALCHEMIST_APPRENTICE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 288
+        },
+        {
+          "globalId": "52000274",
+          "entityName": "AlchemistMenu",
+          "tid": "TID_ALCHEMIST_APPRENTICE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 289
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/alchemist_default_e.sctx",
+          "assetUuid": "7e654e71-efec-bfe2-cf44-656d6413a1aa",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "f9c2e88c0d05a3335f93cd11fee755f79a7e27b7e18627f1c1b79f5fd23c4239"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/alchemist_default_m.sctx",
+          "assetUuid": "7e654e71-bb95-b109-5b98-99de1a06c17f",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "2e7f8e8734c0542561d2ddb823e1a98eb6e74a513303f8deb81e1c04c7ca248d"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/alchemist_default_n.sctx",
+          "assetUuid": "7e654e71-7a3c-7b49-1a26-272d7731542d",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "82a8e721ae2767c9ba810a8e9d7e8f167a16c13bd87dc505a154cbd14768b6f1"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/alchemist_default_a.sctx",
+          "assetUuid": "7e654e71-ce7c-35f9-8e29-341567d5e630",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "109c443ce1c092db06c63e54aaa74f775cef8e3635238e56db3052bb8953c111"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/apprenticebuilder_default_geo.glb",
+      "previewImage": "models/0002-apprenticebuilder_default_geo.png",
+      "previewSha256": "dabdb98e811bb721d6126f51e1949256e791dc2b5cac41336d69ce572b50e92c",
+      "globalIds": [
+        "52000140",
+        "52000190"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 14,
+      "vertexCount": 3889,
+      "polygonCount": 7070,
+      "sourceRows": [
+        {
+          "globalId": "52000140",
+          "entityName": "BuilderApprentice",
+          "tid": "TID_BUILDER_APPRENTICE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 152
+        },
+        {
+          "globalId": "52000190",
+          "entityName": "BuilderApprenticeMenu",
+          "tid": "TID_BUILDER_APPRENTICE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 204
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/apprenticebuilder_default_m.sctx",
+          "assetUuid": "7e654e71-b5f5-3f86-15bc-97a14ad8065d",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "5d353a73bd7621da617c61ec789588f0fc36da4cd430f8f119f3280e9c2496e2"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/apprenticebuilder_default_n.sctx",
+          "assetUuid": "7e654e71-854f-65a5-a518-4c38db24b925",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "247a25555077a89914848c149ed480fcde5ab970e6eea975535dbaf6cc803575"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/apprenticebuilder_default_a.sctx",
+          "assetUuid": "7e654e71-833a-2be6-e306-1e921b6907a8",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "cd670e4b2f4cea11c2f6eec1184905cb9f22c78b6af43b3077c1689b2567a13e"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/april25_bltm_geo.glb",
+      "previewImage": "models/0003-april25_bltm_geo.png",
+      "previewSha256": "6126b9cd45d4b8c7a09fa2d57b4d3af477259c5efd9ad3ab0302645d9c1ad2c5",
+      "globalIds": [
+        "52000279",
+        "52000280"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 24,
+      "vertexCount": 7006,
+      "polygonCount": 12492,
+      "sourceRows": [
+        {
+          "globalId": "52000279",
+          "entityName": "Disarmer",
+          "tid": "TID_CHARACTER_APRIL25BLTM",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 294
+        },
+        {
+          "globalId": "52000280",
+          "entityName": "Defensive Disarmer",
+          "tid": "TID_CHARACTER_APRIL25BLTM",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 295
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/april25_bltm_m.sctx",
+          "assetUuid": "7e654e71-f47e-68c6-1474-cc812b0bd86a",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "c72cd58bcff91d8b66ed47bf4906fa2a98d0c1f6d7ec31551be81af0d4dbd272"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/april25_bltm_n.sctx",
+          "assetUuid": "7e654e71-dac6-6bd9-7ab6-01a75701b494",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "ee82abd99c5dc149828592e878a7a9a47e9caba8f404defd84dd0959e79b1440"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/april25_bltm_a.sctx",
+          "assetUuid": "7e654e71-9645-f249-f6a0-f287f6f54388",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "c7a96adb2cec8fa04f4c31fc657a5ab045c3e053a5cf4486bb6b68358e689293"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/april25_rrlb_geo.glb",
+      "previewImage": "models/0004-april25_rrlb_geo.png",
+      "previewSha256": "06abfaee646f634bfd50227266b098a91406e7b1d550ab1c4e10ac41f959efe7",
+      "globalIds": [
+        "52000281",
+        "52000282",
+        "52000283",
+        "52000284"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 12,
+      "vertexCount": 7996,
+      "polygonCount": 14596,
+      "sourceRows": [
+        {
+          "globalId": "52000281",
+          "entityName": "Defensive YEETer",
+          "tid": "TID_CHARACTER_APRIL25RRBL",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 296
+        },
+        {
+          "globalId": "52000282",
+          "entityName": "YEETer",
+          "tid": "TID_CHARACTER_APRIL25RRBL",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 297
+        },
+        {
+          "globalId": "52000283",
+          "entityName": "Tribal Tag Team",
+          "tid": "TID_CHARACTER_APRIL25RRBL",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 298
+        },
+        {
+          "globalId": "52000284",
+          "entityName": "Defensive Tribal Tag Team",
+          "tid": "TID_CHARACTER_APRIL25RRBL",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 299
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/april25_rrlb_m.sctx",
+          "assetUuid": "7e654e71-48ab-bd5c-6844-d5da0b6a6b50",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "be00205ee5590218b6cdc368c16ec2b69654e63a0ee714b1d87c07ac811df338"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/april25_rrlb_n.sctx",
+          "assetUuid": "7e654e71-b7c9-6c82-777b-24012b684999",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "99691d8a76fbe59c27c84401383f3c1d172fbde22efd77009f7aa4263ae44d60"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/april25_rrlb_a.sctx",
+          "assetUuid": "7e654e71-c0fd-e281-c019-55655db836ec",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "79e4f201126448a8a0c9eea4a03382fa5e0f79ede727d77c2340757ebd628bad"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/april25_tbrm2_geo.glb",
+      "previewImage": "models/0005-april25_tbrm2_geo.png",
+      "previewSha256": "355e989ee2b1604c3961dbf8a2e58054aa1be0ef30a6caacee0e66dbdcb2ad71",
+      "globalIds": [
+        "52000278"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 8,
+      "vertexCount": 7052,
+      "polygonCount": 10976,
+      "sourceRows": [
+        {
+          "globalId": "52000278",
+          "entityName": "Reborn KANE",
+          "tid": "TID_CHARACTER_APRIL25TBRM",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 293
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/april25_tbrm2_m.sctx",
+          "assetUuid": "7e654e71-925d-3aa0-52dd-ba3a4e436432",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "b1b0bf9f22b16b8dc84536fa9f4271c2b0962bfa723fac0ac55545f3b69209c9"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/april25_tbrm2_n.sctx",
+          "assetUuid": "7e654e71-bc7c-715e-dc95-aacefb26f934",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "5a11905b6be62c9e9c07a102366a24c0e625669d7f127e31e0b453f31f77e63c"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/april25_tbrm2_a.sctx",
+          "assetUuid": "7e654e71-c917-6249-c903-23c580d6823f",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "5e24f8f921713b62db1fa4670e24a0cb42d199f670dbe46b53ce9be6338d4814"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/april25_tbrm_geo.glb",
+      "previewImage": "models/0006-april25_tbrm_geo.png",
+      "previewSha256": "66303b83611e5c90a1af301964e2b67920b7bd0cc4a263e30ad3490c8a698068",
+      "globalIds": [
+        "52000277"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 8,
+      "vertexCount": 7052,
+      "polygonCount": 10976,
+      "sourceRows": [
+        {
+          "globalId": "52000277",
+          "entityName": "KANE",
+          "tid": "TID_CHARACTER_APRIL25TBRM",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 292
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/april25_tbrm_m.sctx",
+          "assetUuid": "7e654e71-d717-fd01-17c9-6d0a875b3b7e",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "88f1a1ade64331eaeccd59b57ca282c5dfcb24f747f746c8f46ed6fc970b2952"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/april25_tbrm_n.sctx",
+          "assetUuid": "7e654e71-d3fd-b6be-9375-858e5d6d67e1",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "08a6961915c1a8fef388f0eeaf3a6a45ce0e40660a892c22f441515619009881"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/april25_tbrm_a.sctx",
+          "assetUuid": "7e654e71-f1a5-382c-5159-0bb0edb77ded",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "a56648ca055013e58f267c6f6f0077b063f11f05be9c48840ae024e178e6a9b0"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/archerqueen_default_geo.glb",
+      "previewImage": "models/0007-archerqueen_default_geo.png",
+      "previewSha256": "ba11b471ec6700fc7eefca127f20e0d1ac74cdcd9769a8f6f97a45b16a749ecd",
+      "globalIds": [
+        "52000002"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 17,
+      "vertexCount": 6573,
+      "polygonCount": 9020,
+      "sourceRows": [
+        {
+          "globalId": "52000002",
+          "entityName": "ArcherQueenDefault",
+          "tid": "TID_ARCHER_QUEEN",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 5
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/archerqueen_default_m.sctx",
+          "assetUuid": "7e654e71-e841-2312-e846-4f1c19f22f31",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "cd0d5167a544ddb0397295bf6a2d2181bbe3202c737efb0214c6979d038f83e5"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/archerqueen_default_n.sctx",
+          "assetUuid": "7e654e71-828f-6913-22b2-c1f40dc7ce36",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "c8ce32acbe3d34579b1821fe271e567216fe96ceb4e4efd41f3426f148d3a2e8"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/archerqueen_default_a.sctx",
+          "assetUuid": "7e654e71-8ffa-e11a-2fa8-55f884afd922",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "2b8080d56cee382543c7fb77ed9c4434fe86088cdbeced39b65fbe38e1f60902"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/barbking_default_geo.glb",
+      "previewImage": "models/0008-barbking_default_geo.png",
+      "previewSha256": "e20af75e37bcb4967b311301ea4d930a2741dd1897b2d885d832ebb8fa11c074",
+      "globalIds": [
+        "52000000"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 14,
+      "vertexCount": 6352,
+      "polygonCount": 8372,
+      "sourceRows": [
+        {
+          "globalId": "52000000",
+          "entityName": "BarbarianKingDefault",
+          "tid": "TID_BARBARIAN_KING",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 3
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/barbking_default2_01_material.sctx",
+          "assetUuid": "7e654e71-f44f-b102-1421-38bd44d8ebde",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "3aaafa3f53541da8984eaffe2cf681dda8eb9e122fb1d9d1c3474a04929e5071"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/barbking_default2_01_normal.sctx",
+          "assetUuid": "7e654e71-9b0c-3538-7bc6-2a2cbbbd6e78",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "ec6c3c5535a6f355b58c8062736ec2c6a965c4bee288f1a95a748c3922324183"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/barbking_default2_01.sctx",
+          "assetUuid": "7e654e71-3699-7fea-f6b7-c2bb0ab672b8",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "c1536bdad98ce1a44515345477345dbeb7aaadea88e4cbccb12988d10abb1fcb"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/bat_default_geo.glb",
+      "previewImage": "models/0009-bat_default_geo.png",
+      "previewSha256": "44d56e04ec4b9ecfada6dd5b094772837105086a9c7cf57d524a4afef94edc9e",
+      "globalIds": [
+        "52000275"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 5,
+      "vertexCount": 3886,
+      "polygonCount": 7510,
+      "sourceRows": [
+        {
+          "globalId": "52000275",
+          "entityName": "PetBatDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 290
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/bat_default_m.sctx",
+          "assetUuid": "7e654e71-35e8-abcc-75ac-9299b7f23d14",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "d7337ec7ba83a3af418c0fe2bb809654da155b930d4cffd2a2bb0837ee8f9120"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/bat_default_n.sctx",
+          "assetUuid": "7e654e71-ded6-e6c4-1e0d-9555cea07b03",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "d22d51759b1a13af66de2ad028d3a4b6fb2fd48f1e887f5957de0ea605779335"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/bat_default_a.sctx",
+          "assetUuid": "7e654e71-6597-7af7-05bd-fdc14dfd984c",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "e2f7de7ded89c465628cffb8baf987e4d7fac0ff3e8f56794353133300cde230"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/batbubble_default_geo.glb",
+      "previewImage": "models/0010-batbubble_default_geo.png",
+      "previewSha256": "54c20f9bb72ff24b5dd2bf9116ef136eedbbdc305725bfbe0839676d9f5fea75",
+      "globalIds": [
+        "52000276"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 2,
+      "vertexCount": 1613,
+      "polygonCount": 3170,
+      "sourceRows": [
+        {
+          "globalId": "52000276",
+          "entityName": "PetBatBubbleDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 291
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/batbubble_default_m.sctx",
+          "assetUuid": "7e654e71-6fbd-320b-6f0b-8addf5ffb4ce",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "9b6b174d86346685f4e3903b14a0cf77d936faf21113eed8e319ae0c747e4cef"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/batbubble_default_n.sctx",
+          "assetUuid": "7e654e71-6e18-b3c9-ceca-c47a65472607",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "f636271efa263d67c22b91d4714cf48a09ab5d387f7a96c01b59ca58c34ea132"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/batbubble_default_a.sctx",
+          "assetUuid": "7e654e71-246b-26c4-2460-1ddeab2dd8cb",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "6a2711940a16275306aec3c8bfb44e9a8cbcdc619cd530a4eb9382e9e353bc97"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/battlecopter_default_geo.glb",
+      "previewImage": "models/0011-battlecopter_default_geo.png",
+      "previewSha256": "fc8c4c90b9f8018a027b7eb1c31933e643812287d87c2403fcc7d8988827ec6c",
+      "globalIds": [
+        "52000163"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 6,
+      "vertexCount": 13991,
+      "polygonCount": 16721,
+      "sourceRows": [
+        {
+          "globalId": "52000163",
+          "entityName": "BattleCopterDefault",
+          "tid": "TID_HERO_BATTLE_COPTER",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 176
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/battlecopter_default_m.sctx",
+          "assetUuid": "7e654e71-215c-a8c2-4193-d152b98a6212",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "49258c07074e45fdf45a3115adbb934460af71548bfe8b5ab885964583ef5b0d"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/battlecopter_default_n.sctx",
+          "assetUuid": "7e654e71-a739-687b-c75c-b793dc339067",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "aada9e9d4f6aff339c81a9ea8feb6b456ac123e553822e1752952d0dcd4cf090"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/battlecopter_default_a.sctx",
+          "assetUuid": "7e654e71-ba7a-2162-3aaf-2c907e39e9a1",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "2ba20003b9afc44e0abaf1227ce36c750ebbb01f2f960a73497a51cd2c5960b2"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/buildermachine_default_geo.glb",
+      "previewImage": "models/0012-buildermachine_default_geo.png",
+      "previewSha256": "52278e3133b3d5f4cecebf8ab91e7e1e618191bdb33b7b19d3008024a1ced482",
+      "globalIds": [
+        "52000152"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 6,
+      "vertexCount": 9110,
+      "polygonCount": 15973,
+      "sourceRows": [
+        {
+          "globalId": "52000152",
+          "entityName": "WarmachineDefault",
+          "tid": "TID_WARMACHINE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 165
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/buildermachine_default_m.sctx",
+          "assetUuid": "7e654e71-292c-2436-a92a-21652e9f7b0d",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "ec0f815fbbf75d8c092cd4067c4568d88d9f9b65d3cca6b714d4f349e0d263a7"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/buildermachine_default_n.sctx",
+          "assetUuid": "7e654e71-0c00-72dd-6cdb-a4e1cfeb0b74",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "50d8053fe94389ba3174d0e396202fd8c369538d55f951a9e91eaba92e6f2af8"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/buildermachine_default_a.sctx",
+          "assetUuid": "7e654e71-70d5-a1d9-70fa-d9aaeddf8d8d",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "d4fd427306300e7230f9ab6f8a4c3534418f68cd7d1747afc4ebc21afff9f49b"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/crow_default_geo.glb",
+      "previewImage": "models/0013-crow_default_geo.png",
+      "previewSha256": "d5efd8ea11fb88c35ba3d1a6a170dde9e48ff8e0afef7d5fa39b5f643054107e",
+      "globalIds": [
+        "52000341"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 10,
+      "vertexCount": 5362,
+      "polygonCount": 7794,
+      "sourceRows": [
+        {
+          "globalId": "52000341",
+          "entityName": "CrowDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 356
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/crow_default_m.sctx",
+          "assetUuid": "7e654e71-7759-2b90-f7ab-3150335d5863",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "88f89f792efd64d747ed05e804daa29f3dc9c21ace83855b1e2dd4b9d72b09b7"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/crow_default_n.sctx",
+          "assetUuid": "7e654e71-190d-6f6a-b9c9-de18afbceae2",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "4f163750d2904ff3762007c606eb0fe154ba7288713c95783227ecfaceb8ec83"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/crow_default_a.sctx",
+          "assetUuid": "7e654e71-1c98-b242-3c62-6b32c77f20a0",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "9cb427387aeb7115ff12d2671e0a6c05f608594c3ca747a3366fd3c78f6e6a40"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/diggy_default_geo.glb",
+      "previewImage": "models/0014-diggy_default_geo.png",
+      "previewSha256": "b27d64fafbe5c235b82188d93e17264004c8f0ce9f2a28c1d542ad8fe8577b6b",
+      "globalIds": [
+        "52000110"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 4,
+      "vertexCount": 3570,
+      "polygonCount": 5368,
+      "sourceRows": [
+        {
+          "globalId": "52000110",
+          "entityName": "PetDiggyDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 121
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/diggy_default_m.sctx",
+          "assetUuid": "7e654e71-9958-b62e-5935-eb24e4955d49",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "034c53884bc549523e34f406662601511f18fb8ef40068eadb230edd474922fe"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/diggy_default_n.sctx",
+          "assetUuid": "7e654e71-18e4-b760-b890-f42bbfa62933",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "969d97fe540cf2b05e12f2c00044f5a6e34f14a1e815556ae9d60e78fc794522"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/diggy_default_a.sctx",
+          "assetUuid": "7e654e71-5b55-a281-5bca-6bbd1e3fbfe7",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "c9b08c4737c8aa85ad6ff0bfc008086c4c28e3105ab3819f3a9180bf2191de79"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/dragonduke_default_geo.glb",
+      "previewImage": "models/0015-dragonduke_default_geo.png",
+      "previewSha256": "f60a30d488c31827d579bd5e3d4d58f7d3f9f7033a4a28fdfdb15cb72f03c669",
+      "globalIds": [
+        "52000342"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 9,
+      "vertexCount": 14524,
+      "polygonCount": 19229,
+      "sourceRows": [
+        {
+          "globalId": "52000342",
+          "entityName": "DragonDukeDefault",
+          "tid": "TID_DRAGON_DUKE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 357
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/dragonduke_default_m.sctx",
+          "assetUuid": "7e654e71-42d7-6634-8284-877d6eaf9e6e",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "74abf30f9700b6ec6e36d7c71ddb6cda54b905c00996d33c59ac519f4c4c3445"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/dragonduke_default_n.sctx",
+          "assetUuid": "7e654e71-25c8-66dd-e535-77982fce9e9d",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "688d6c73742afa000c3fe50647556e79581df2c787eb5999d9b7157aa7cb6c40"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/dragonduke_default_a.sctx",
+          "assetUuid": "7e654e71-c907-a7d1-09d0-4cd7be427ba7",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "b86bfeaf3e92e316570714f542835b2dfc5a48bba90556b02e27076818932316"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/electro_owl_default_geo.glb",
+      "previewImage": "models/0016-electro_owl_default_geo.png",
+      "previewSha256": "171b11ce9369ba1c593814f05c5e8e6e0ae45c2a4d1511f878c6b7b13fe8a8b1",
+      "globalIds": [
+        "52000083"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 5,
+      "vertexCount": 3029,
+      "polygonCount": 4458,
+      "sourceRows": [
+        {
+          "globalId": "52000083",
+          "entityName": "PetEowlDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 94
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/electro_owl_default_e.sctx",
+          "assetUuid": "7e654e71-a03c-b6a7-a047-e187dec120bc",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "bee9f50e8bbf668e8eb3b201fbcf3b2dc3127339bdc8b6c755686d2ec1a85ed7"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/electro_owl_default_m.sctx",
+          "assetUuid": "7e654e71-d516-2f88-55d3-35603e520a7e",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "3e90e018b805af7d57d3b12e3cf9e0415cc69d50579cec9eab19e8f0a14a12b5"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/electro_owl_default_n.sctx",
+          "assetUuid": "7e654e71-abef-3b17-cb33-0d91743d024d",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "6b59a1a2ec966cbbcdf3700793d0b9b3a7ae3fbd36b71178c9b71dea4b0215d6"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/electro_owl_default_a.sctx",
+          "assetUuid": "7e654e71-422c-fe5b-4262-59c6cacc412c",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "cb60546c6d43f20ba990b791ba1823f39e7d4baa2e6e09e58e0603492b7f51f2"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/fennec_default_geo.glb",
+      "previewImage": "models/0017-fennec_default_geo.png",
+      "previewSha256": "bf8b2da2a56e1795b7623d1740d7b5f36f555d84002c175e10b8ca852f7b96f2",
+      "globalIds": [
+        "52000188"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 7,
+      "vertexCount": 3967,
+      "polygonCount": 7698,
+      "sourceRows": [
+        {
+          "globalId": "52000188",
+          "entityName": "PetFennecDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 202
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/fennec_default_m.sctx",
+          "assetUuid": "7e654e71-4706-b64e-87fe-8a31f4b83c15",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "a3e3cfca5460f7e8fb66e3476f36d87cc7612196b6c5021dcf8a7958ecc4e482"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/fennec_default_n.sctx",
+          "assetUuid": "7e654e71-06ce-2d23-4677-6f4d3f12585a",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "6c39be61751d0d5b56a6456617650a31afd717d0740e46045bb83df80e0e361f"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/fennec_default_a.sctx",
+          "assetUuid": "7e654e71-9c43-b243-fcf3-7123f75ec555",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "eab9087238ee49558ced12b78a1fe92c647bc13b13a9e5f8a48385a3f7cd09ca"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/flyingfortress_geo.glb",
+      "previewImage": "models/0018-flyingfortress_geo.png",
+      "previewSha256": "db25cbca500ea28bf92f044846d78e6d56d7e0d0eb5ccec44c072d9c0994e1c7",
+      "globalIds": [
+        "52000085"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 7,
+      "vertexCount": 6031,
+      "polygonCount": 6389,
+      "sourceRows": [
+        {
+          "globalId": "52000085",
+          "entityName": "CapitalFlyingFortressDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 96
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/flyingfortress_default_01_m.sctx",
+          "assetUuid": "7e654e71-922f-f509-92ee-71511cfe5429",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "c8f3f5e9974047fdaf21763dd9d5cf34ea13d2d4dec4cd28ebb5bf653531b9f3"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/flyingfortress_default_01_n.sctx",
+          "assetUuid": "7e654e71-66a5-2845-e6d9-9fbb83095d81",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "eb95bded52bc32806c403ef970a6520a60b3026ce01b77957f7a9994968197ab"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/flyingfortress_default_01_a.sctx",
+          "assetUuid": "7e654e71-65ea-30d5-85ad-e78fc5c16daa",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "1ef2a914ce16bd8b8dbb4d342753d760a8defa84c5c27288ed77ca499c3c29f3"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/frosty_default_geo.glb",
+      "previewImage": "models/0019-frosty_default_geo.png",
+      "previewSha256": "ba729abdc68d35df72e838e1c57483aa84badce7dbbc5b5acf387aa34bd345d4",
+      "globalIds": [
+        "52000107"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 7,
+      "vertexCount": 2802,
+      "polygonCount": 3904,
+      "sourceRows": [
+        {
+          "globalId": "52000107",
+          "entityName": "PetFrostyDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 118
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/frosty_default_m.sctx",
+          "assetUuid": "7e654e71-c721-613a-e7f5-a6a62c39bb65",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "69c5c2123897f2b29290d87c22039006e34cd6ae16c93f8636cf74a600ebdeb7"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/frosty_default_n.sctx",
+          "assetUuid": "7e654e71-9c98-a4d2-1c90-d7a2be21d541",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "601b9979a94739582b853fe785b4be84f11600ba4292440a68119fb842cafbd4"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/frosty_default_a.sctx",
+          "assetUuid": "7e654e71-712a-34c7-b1fc-9705bd055471",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "7f3e09e710840d57d955c0ce2030b1e646a67d53ec193e2d0a3a34a04794c3f0"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/guardianlogger_default_geo.glb",
+      "previewImage": "models/0020-guardianlogger_default_geo.png",
+      "previewSha256": "c97132092f43d3e38e0e8789e11f55d679d83e10a404ca1211542e589e225b0c",
+      "globalIds": [
+        "52000365"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 12,
+      "vertexCount": 5553,
+      "polygonCount": 7768,
+      "sourceRows": [
+        {
+          "globalId": "52000365",
+          "entityName": "LoggerGuardian",
+          "tid": "TID_LOGGER_GUARDIAN",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 380
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/guardianlogger_default_e.sctx",
+          "assetUuid": "7e654e71-7dea-3127-3d6f-391c6b26fdbd",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "b38337a3aff26461901c150406382b8a02af08b41b77cdddb8a3d436d10a1c5c"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/guardianlogger_default_m.sctx",
+          "assetUuid": "7e654e71-6665-6035-86c4-bee4d4c7166e",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "713f0243c98a538dbab0cf3a6433e6e8f8fde59518daa39f888a1f087b6921b8"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/guardianlogger_default_n.sctx",
+          "assetUuid": "7e654e71-b0de-2c36-b00a-425840f3fcc2",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "6bd386d6045807e7f5e251ddad9c6558ce14589f85b21921d4942718005e3767"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/guardianlogger_default_a.sctx",
+          "assetUuid": "7e654e71-1b17-a8da-3bc9-2e08f00cb7bf",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "87badbd7c616ea94da7e1a0d38dbabc113aaa3334778c6a41bfee4286621a9c5"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/guardianmelee_default_geo.glb",
+      "previewImage": "models/0021-guardianmelee_default_geo.png",
+      "previewSha256": "904dfb707dc9ec4d5e2bae38eb333538193b59452d96a7031b95ef5da2171169",
+      "globalIds": [
+        "52000307"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 7,
+      "vertexCount": 4961,
+      "polygonCount": 6987,
+      "sourceRows": [
+        {
+          "globalId": "52000307",
+          "entityName": "MeleeGuardian",
+          "tid": "TID_MELEE_AREA_GUARDIAN",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 322
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/guardianmelee_default_e.sctx",
+          "assetUuid": "7e654e71-36c4-6890-b6ff-ba838bc17f8d",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "00aaaa527988386608abf0fe25d54e44fcaec1a5c860a330239bf8e2de6ad1ba"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/guardianmelee_default_m.sctx",
+          "assetUuid": "7e654e71-3ea1-28b0-be5b-bd510456b9da",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "62a4ca483361eb10b1c5e20bc2a977d5ccf6b5770938cf4937a2417435f74686"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/guardianmelee_default_n.sctx",
+          "assetUuid": "7e654e71-95a5-bd7b-3547-ef7daf51c303",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "830d2f3b3435667d66eb9ec208b543ea35123ea7a45571138c107b2ac6fd102c"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/guardianmelee_default_a.sctx",
+          "assetUuid": "7e654e71-f01d-ff64-d00e-aec1c9cec235",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "9efb58e75e0083074af2b0ae2c0e1d9a9f6b6094b03703090aa6a04921a0ef9e"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/guardianranged_default_geo.glb",
+      "previewImage": "models/0022-guardianranged_default_geo.png",
+      "previewSha256": "b8b38f3880c5033deb25b4b4b6132bc2f375347c6647af50199b4c818a473935",
+      "globalIds": [
+        "52000308",
+        "52000363",
+        "52000366"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 10,
+      "vertexCount": 5129,
+      "polygonCount": 8271,
+      "sourceRows": [
+        {
+          "globalId": "52000308",
+          "entityName": "RangedGuardian",
+          "tid": "TID_INFERNO_GUARDIAN",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 323
+        },
+        {
+          "globalId": "52000363",
+          "entityName": "SnifferGuardian",
+          "tid": "TID_SNIFFER_GUARDIAN",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 378
+        },
+        {
+          "globalId": "52000366",
+          "entityName": "ReturnerGuardian",
+          "tid": "TID_RETURNER_GUARDIAN",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 381
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/guardianranged_default_e.sctx",
+          "assetUuid": "7e654e71-66aa-bbbc-2692-d4e2bec85289",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "6d16ee18b57906d5ddd701614aa66db869b82fb285aa64242e795967e0d236f0"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/guardianranged_default_m.sctx",
+          "assetUuid": "7e654e71-ed36-fe4a-8d07-6c2dc997b8fd",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "dc804f1ceca3a7b069719b022a8d6b658a28ceaea3f42e32890d9ac02d9dc56c"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/guardianranged_default_n.sctx",
+          "assetUuid": "7e654e71-5ac9-38f9-da54-a006a2853930",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "953f99c43e24ec64d950d1e78dd315db69cc9882f840d89a1d8314ee7928bf99"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/guardianranged_default_a.sctx",
+          "assetUuid": "7e654e71-9918-a574-19f5-da513056bbf1",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "8198c2c04cbd3b8cfe9cb55b60c2d4dfb2db655a4a5b7ce5aa003ba90eb4ee4e"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/hvbuilder_default_geo.glb",
+      "previewImage": "models/0023-hvbuilder_default_geo.png",
+      "previewSha256": "37a5be184c7508d6109d93829953318f56f852b604555c2e9e58accf90bb4b18",
+      "globalIds": [
+        "52000305",
+        "52000364"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 10,
+      "vertexCount": 7485,
+      "polygonCount": 14739,
+      "sourceRows": [
+        {
+          "globalId": "52000305",
+          "entityName": "DefaultBuilderSkin",
+          "tid": "TID_DEFAULT_BUILDER_SKIN",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 320
+        },
+        {
+          "globalId": "52000364",
+          "entityName": "BuilderGuardian",
+          "tid": "TID_BUILDER_GUARDIAN",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 379
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/builder_default_m.sctx",
+          "assetUuid": "7e654e71-708f-63ce-50ec-9caa1e3568d0",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "292425d3a5ed1fbb17bc2fd30384bf0677251e58faee715ef271d518f452522f"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/builder_default_n.sctx",
+          "assetUuid": "7e654e71-8e4b-b8cd-ae46-02e17708f3b4",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "eea796ff580e0db9710c50040b8c3153c00c7e3f5731ebe3a429c59e821696d3"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/builder_default_a.sctx",
+          "assetUuid": "7e654e71-947f-7333-94d3-2daa0d0f1c2c",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "31c59f890521183b85fd5a81e236412a0305fde9e54bcabc9f5dcbb868f193d7"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/lassi_default_geo.glb",
+      "previewImage": "models/0024-lassi_default_geo.png",
+      "previewSha256": "eb2da912b3197ca0556a98368d58cc71d699d69acfe27bf9576ca50810b5f028",
+      "globalIds": [
+        "52000081"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 9,
+      "vertexCount": 3875,
+      "polygonCount": 3612,
+      "sourceRows": [
+        {
+          "globalId": "52000081",
+          "entityName": "PetLassiDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 92
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/lassi_01_e.sctx",
+          "assetUuid": "7e654e71-9364-ba5f-93ff-0c991d5d5cf5",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "17bf7a7a3d5f8ee200988d90d141189efebadc62169d3c43741e5db277990440"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/lassi_01_m.sctx",
+          "assetUuid": "7e654e71-3a91-b82a-ba4a-c605488ceaa7",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "4cddff3da4db9e6f74ce54b2f8a2cbf9778d45d6b12aa6a3d5eca47d0fcd2582"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/lassi_01_n.sctx",
+          "assetUuid": "7e654e71-2c80-7e56-cc9d-029af873b3ba",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "83635ec92c97af79bc1c9a7809108cf965e382898529c71a2d27655c227c399c"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/lassi_01_a.sctx",
+          "assetUuid": "7e654e71-8588-eaaf-a577-cd653891a4b6",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "f8b3b07a9595c2771f4368efd98feb3c2b2c6afe1ebe339d53a12d55e66dfe34"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/megagolem_geo.glb",
+      "previewImage": "models/0025-megagolem_geo.png",
+      "previewSha256": "25505bf7867933f9d2113259c800ed653de6960b634fa6c3910427d5b834f997",
+      "globalIds": [
+        "52000086"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 11,
+      "vertexCount": 6837,
+      "polygonCount": 11133,
+      "sourceRows": [
+        {
+          "globalId": "52000086",
+          "entityName": "CapitalMountainGolemDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 97
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/megagolem_default_01_e.sctx",
+          "assetUuid": "7e654e71-bc1f-7028-3c38-f35fc702e601",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "3387984f5758392b61ef5066dc4035f56309853fd4e60510c3c6366420a563d2"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/megagolem_default_01_m.sctx",
+          "assetUuid": "7e654e71-aed2-ef1d-2e06-9b31cc874dd1",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "eadf87793e7b5635ee9373bb278f842bc885607aefb37b9257c18ef0e44ba639"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/megagolem_default_01_n.sctx",
+          "assetUuid": "7e654e71-0bcc-beee-6b25-479f5e03036b",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "5b147931b0738728d9f29c215ae31d82153b2d1ad63d852c84c20c129e8aab6c"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/megagolem_default_01_a.sctx",
+          "assetUuid": "7e654e71-44f3-f761-244e-b4b9f8cad2aa",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "c2ed253a214184132f33a847b3397de8cf432051b7cc1ba05ed6064c260f7b77"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/pheonix_default_geo.glb",
+      "previewImage": "models/0026-pheonix_default_geo.png",
+      "previewSha256": "f677a1ce74a3cf60eb24ac68f713e1e0540dfef9646b5eddaf16b9dc84388cfe",
+      "globalIds": [
+        "52000109",
+        "52000111"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 8,
+      "vertexCount": 3382,
+      "polygonCount": 3988,
+      "sourceRows": [
+        {
+          "globalId": "52000109",
+          "entityName": "PetPhoenixDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 120
+        },
+        {
+          "globalId": "52000111",
+          "entityName": "PetPhoenixEggDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 122
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/pheonix_default_m.sctx",
+          "assetUuid": "7e654e71-aa9c-e803-ca5a-64f557800984",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "dabc017e0d1f88fdbfbcc711b0d690bc59cfdb899cd8d84d6a25e50f9dacec31"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/pheonix_default_n.sctx",
+          "assetUuid": "7e654e71-d742-fcac-3772-2870f9ea1e3a",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "a74233ca55615e96f488970319718adeb54495231ff160063683cc4278f702bd"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/pheonix_default_a.sctx",
+          "assetUuid": "7e654e71-fdf9-3d78-ddec-20ee6e560f98",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "2988b1d9a577b29371898c75eb7d2f3ed06408cc54456e39d90e906c780a3c89"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/poisoniguana_default_geo.glb",
+      "previewImage": "models/0027-poisoniguana_default_geo.png",
+      "previewSha256": "66d6f5b78c5358488af4ecc4f8423a1f8a7c72e5b0a1f6844a94694baa848659",
+      "globalIds": [
+        "52000108"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 3,
+      "vertexCount": 2872,
+      "polygonCount": 4846,
+      "sourceRows": [
+        {
+          "globalId": "52000108",
+          "entityName": "PetPoisonIguanaDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 119
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/poisoniguana_default_m.sctx",
+          "assetUuid": "7e654e71-edb8-3a1d-edeb-fb3835919bd3",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "55b05ea508cd929208bec59cd678138ff6d6793cce5bfd09d72ba6b057b9548a"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/poisoniguana_default_n.sctx",
+          "assetUuid": "7e654e71-87dc-e294-07ac-fbd90448a20f",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "8b1e3853031cde5672b5d9523e9087f370e882a52e84fb9823d2e61928932fb3"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/poisoniguana_default_a.sctx",
+          "assetUuid": "7e654e71-b86c-790f-b8c6-8896ae99a72a",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "fac5079aa6a2e73c446183e03d71dc9a35214aa0df349c21db3f079c715101de"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/princeminion_default_geo.glb",
+      "previewImage": "models/0028-princeminion_default_geo.png",
+      "previewSha256": "9752023592a9cb59a75fbfe3f16ece575f5c3e2985898bd087804775c1409815",
+      "globalIds": [
+        "52000250"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 11,
+      "vertexCount": 8094,
+      "polygonCount": 14460,
+      "sourceRows": [
+        {
+          "globalId": "52000250",
+          "entityName": "MinionHeroDefault",
+          "tid": "TID_MINION_HERO",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 265
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/princeminion_default_e.sctx",
+          "assetUuid": "7e654e71-b3ec-27dc-d3ec-384398813a16",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "38793d41d46fce195bf0346106e4ee0df23a48be25d023a75b039919f38d23c7"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/princeminion_default_m.sctx",
+          "assetUuid": "7e654e71-857f-e1db-256a-ab568feee376",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "3dc55027301701b941886c085f6d369dfa03ce38cfad22a9a3f56b3ddf7c683b"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/princeminion_default_n.sctx",
+          "assetUuid": "7e654e71-8291-a8a4-8281-1f65dc7a5282",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "a6f798a92d01bdafc759596090a44d31dc44ab0839e128634584592e5563f28b"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/princeminion_default_a.sctx",
+          "assetUuid": "7e654e71-4fd5-b226-cfe4-2d25f4fb151f",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "0c1b05ae993afbc2322df83c473106447c05cad681e7852a46aaa2c4333e99f3"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/prospector_default_geo.glb",
+      "previewImage": "models/0029-prospector_default_geo.png",
+      "previewSha256": "2154991d687f518d873c88a51a933f8274d59754b9e97cd577046cdbe98ecfa4",
+      "globalIds": [
+        "52000339",
+        "52000340"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 14,
+      "vertexCount": 10206,
+      "polygonCount": 13496,
+      "sourceRows": [
+        {
+          "globalId": "52000339",
+          "entityName": "Prospector",
+          "tid": "TID_PROSPECTOR_APPRENTICE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 354
+        },
+        {
+          "globalId": "52000340",
+          "entityName": "ProspectorMenu",
+          "tid": "TID_PROSPECTOR_APPRENTICE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 355
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/prospector_default_e.sctx",
+          "assetUuid": "7e654e71-7841-2868-b899-874916fc8ad7",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "a8ff6f5818056cfe2e36410e6e7c045874436cc4b80f2bb49e53fed531d891eb"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/prospector_default_m.sctx",
+          "assetUuid": "7e654e71-9bd6-2e0e-fb4d-c540474d5713",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "9e5ee3e3dc2640df34a8a6ebf158da42f7262a38427a0cc58873f9a93c7a897c"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/prospector_default_n.sctx",
+          "assetUuid": "7e654e71-40da-e360-801a-c3e489198a5b",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "097f4e2305f29a06bb499b48f74dffa1951bfe4affea6179d5d6541160e32805"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/prospector_default_a.sctx",
+          "assetUuid": "7e654e71-7445-62f9-b413-10a576db0863",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "cf1d5957cf969e41a4e7c271aed7c3af9c03144e81e4eabe2ec606bc22dcecb3"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/ragejelly_default_geo.glb",
+      "previewImage": "models/0030-ragejelly_default_geo.png",
+      "previewSha256": "5ecc4e6d8575a5890f07218e81a38cfc4a8a7cf3e2114b78865e1b9882387444",
+      "globalIds": [
+        "52000189"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 6,
+      "vertexCount": 1888,
+      "polygonCount": 3612,
+      "sourceRows": [
+        {
+          "globalId": "52000189",
+          "entityName": "RageJellyDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 203
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/ragejelly_default_m.sctx",
+          "assetUuid": "7e654e71-bdb2-b96a-5d55-882da27209fc",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "7cde7a21e4ddd4c17d50da140182386ff27d775f9d6b755590b2b90d1b53a919"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/ragejelly_default_n.sctx",
+          "assetUuid": "7e654e71-c9f0-77ef-098a-05df86e585c8",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "0971ee66dbf4543336addf566a1709205ba26ce2c2507d2c6111a362c87e5bcd"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/ragejelly_default_a.sctx",
+          "assetUuid": "7e654e71-df08-b755-9f09-8ae1a1ebc391",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "62b78f0026df0e9db1912dcf2d5b9bb5ccb6224b58352677baae59ae6408faec"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/research_default_geo.glb",
+      "previewImage": "models/0031-research_default_geo.png",
+      "previewSha256": "a476b02993f8d00cffaa6088e20bad3831b561efa881dc22588a6400a6836ee1",
+      "globalIds": [
+        "52000271",
+        "52000272"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 15,
+      "vertexCount": 7086,
+      "polygonCount": 12013,
+      "sourceRows": [
+        {
+          "globalId": "52000271",
+          "entityName": "LabAssistant",
+          "tid": "TID_RESEARCHER_APPRENTICE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 286
+        },
+        {
+          "globalId": "52000272",
+          "entityName": "LabAssistantMenu",
+          "tid": "TID_RESEARCHER_APPRENTICE",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 287
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/research_default_e.sctx",
+          "assetUuid": "7e654e71-076f-6b71-67d5-0626375933e7",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "50f564cd4f5a0f1041b47b6bbf7260ffbf9ee314f112fba8b65eab41dde40241"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/research_default_m.sctx",
+          "assetUuid": "7e654e71-3bd6-2b17-5b83-fba12e43eab0",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "2d3de1ce1e49b33df43e1d1a36a55b27fdf449ddb510f0fdb690fc32fb2b73c8"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/research_default_n.sctx",
+          "assetUuid": "7e654e71-0b27-37ea-cb10-122dab5d534a",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "7bcbbb727855c057d402bd9efe885be2e0aefd0fa3b70c7fc1acdf5f657650f9"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/research_default_a.sctx",
+          "assetUuid": "7e654e71-5b87-a5a2-7bf2-898d70eca429",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "cc1f5801b0ad55203d40f452eec3d9857aeb807e894c62c53cd7b615a0b8b481"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/rig_gw_default_26_ig.glb",
+      "previewImage": "models/0032-rig_gw_default_26_ig.png",
+      "previewSha256": "d28ca2e5428ab797691104ab5dd88c5c575535584b8c3cc4f2f2235d2dff1345",
+      "globalIds": [
+        "52000003"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 18,
+      "vertexCount": 9937,
+      "polygonCount": 15216,
+      "sourceRows": [
+        {
+          "globalId": "52000003",
+          "entityName": "GrandWardenDefault",
+          "tid": "TID_GRAND_WARDEN26",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 7
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/tex_gw_default_26_ig_e.sctx",
+          "assetUuid": "7e654e71-a704-7749-a7dc-3246e4889bef",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "5724bbc237edb321dfb2c761644f24d3918fda53079cd686ade84b789ad908e0"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/tex_gw_default_26_ig_m.sctx",
+          "assetUuid": "7e654e71-1634-f1b2-b6b8-316cbdaa5017",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "270f66031faac3ef880eaf86fc2b52e1b409ce0472f40cd506154a2d3eda3acb"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/tex_gw_default_26_ig_n.sctx",
+          "assetUuid": "7e654e71-f2d7-33cf-3273-e11e80b51757",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "f557645a20a17b86cc83682846e5d07074dc9161fe0e2d1f61632df4a37fa309"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/tex_gw_default_26_ig_d.sctx",
+          "assetUuid": "7e654e71-2c93-f069-6c34-a91d9033fc34",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "7df1533a55df00a75931d55e41fe0d1e2d3347418d53159e8274b8e9a90031ae"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/rig_skeleton_wwe_26_ig.glb",
+      "previewImage": "models/0033-rig_skeleton_wwe_26_ig.png",
+      "previewSha256": "ad16c9d7f14dbde28c8f44d55fa693442c4be610d0c55c00d565bda4ccfd955b",
+      "globalIds": [
+        "52000398"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 6,
+      "vertexCount": 5928,
+      "polygonCount": 9844,
+      "sourceRows": [
+        {
+          "globalId": "52000398",
+          "entityName": "UndeadGiantSkeleton",
+          "tid": "TID_CHARACTER_UNDEAD_WRESTLER_BIG_BOY",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 413
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/tex_skeleton_wwe_26_ig_e.sctx",
+          "assetUuid": "7e654e71-05b2-7cdf-652b-4719a1b75374",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "afde9ee03c7b065e167a4b4759badc84a6feea58ed70fb6caeea26660fe6d9f7"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/tex_skeleton_wwe_26_ig_m.sctx",
+          "assetUuid": "7e654e71-428d-708a-c23f-3ec712e0eba8",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "5aefa58fa4702f9216078648a3e979a9fb8b1736648822f5981c5440d2931718"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/tex_skeleton_wwe_26_ig_n.sctx",
+          "assetUuid": "7e654e71-f9f3-280f-99e7-d609265d0067",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "34b789b86760e488dd7c12f20005ca3f70562ab34928541ff0a1a669a11e04a7"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/tex_skeleton_wwe_26_ig_d.sctx",
+          "assetUuid": "7e654e71-f41a-ada2-d426-f073e16ea976",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "fe2ec256bdb9f5565e3ff29521aa9665f3ed6b2dd87dcae398a8d13058809aba"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/rig_undeadwrestler_26_ig.glb",
+      "previewImage": "models/0034-rig_undeadwrestler_26_ig.png",
+      "previewSha256": "98e1b7a54c9c63c9b64aa8780808e0c9f140cb6cbbb4a16779e215cab6495010",
+      "globalIds": [
+        "52000367"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 10,
+      "vertexCount": 8670,
+      "polygonCount": 16018,
+      "sourceRows": [
+        {
+          "globalId": "52000367",
+          "entityName": "UndeadWrestler",
+          "tid": "TID_CHARACTER_APRIL25TBRM",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 382
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/tex_undeadwrestler_26_ig_e.sctx",
+          "assetUuid": "7e654e71-f226-a493-12c5-8d6d4f46e67f",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "f1b22559ad8da918af6fe6c8d10e4d9355e2a72debe97876981a1b682fbc2a10"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/tex_undeadwrestler_26_ig_m.sctx",
+          "assetUuid": "7e654e71-bc61-3235-3ce8-127a953dd94f",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "37d24c786e2b21f27e206ea20e52575a925cc07ccb9f7eb1617f39eaf87c2564"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/tex_undeadwrestler_26_ig_n.sctx",
+          "assetUuid": "7e654e71-680e-7a95-68fb-e6ba7a670df0",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "8ce882314e4c76d46898cfc6a4ccd59b0698b0b9fb381901f25f5afa08fc16b4"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/tex_undeadwrestler_26_ig_d.sctx",
+          "assetUuid": "7e654e71-d6e6-7522-f6f7-457d6d84e63f",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "b00360b7485edcc38d90fc29df92ca6b7c5faba297938039195d445b51885859"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/royalchampion_default_geo.glb",
+      "previewImage": "models/0035-royalchampion_default_geo.png",
+      "previewSha256": "6d589e18fc7e7f6d4831acc425c271ab7db232c09f67dd61bfb65140ccc55d14",
+      "globalIds": [
+        "52000028"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 15,
+      "vertexCount": 5924,
+      "polygonCount": 8368,
+      "sourceRows": [
+        {
+          "globalId": "52000028",
+          "entityName": "WarriorPrincessDefault",
+          "tid": "TID_HERO_ROYAL_CHAMPION",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 36
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/royalchampion_default_m.sctx",
+          "assetUuid": "7e654e71-deb4-68ae-5e5c-f76f6b4bd3d5",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "9a156170976746dcf0e0f76dee24b0629dade0bca0a83f611e136f823c5b4f78"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/royalchampion_default_n.sctx",
+          "assetUuid": "7e654e71-9138-28e2-b1f2-963ed27a403b",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "2f93a06ad9c68a0137df4530ec8f5b082bfa52f2456c503ff685c3c3bd4ef7c0"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/royalchampion_default_a.sctx",
+          "assetUuid": "7e654e71-c2b2-35d5-2257-99f9313c1c8e",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "95101221cd8f23a9d88482345a093ab3b27b325f15d0715dfe8a818f5ac19c58"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/unicorn_default_geo.glb",
+      "previewImage": "models/0036-unicorn_default_geo.png",
+      "previewSha256": "ffd2680afb497e83ab98bfe98a6ea76d3ff4be28b0db84f0d0be1f691cdc6b92",
+      "globalIds": [
+        "52000084"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 7,
+      "vertexCount": 5651,
+      "polygonCount": 7684,
+      "sourceRows": [
+        {
+          "globalId": "52000084",
+          "entityName": "PetUnicornDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 95
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "EmissionMap",
+          "storagePath": "3d-assets/sc3d/unicorn_default_e.sctx",
+          "assetUuid": "7e654e71-95a3-304f-75fc-00ce85ab0598",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "c2bbe6fc2f0e18054dbb2e572a93f1fe38aff4dc6ec0c1726e087eb3c2544f43"
+        },
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/unicorn_default_m.sctx",
+          "assetUuid": "7e654e71-6a50-feb8-6a4b-42120fba9170",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "6d030dc20e68cb432bdbdddeb42957b8835c3f25705bf38db9cb7dfeaf92c45d"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/unicorn_default_n.sctx",
+          "assetUuid": "7e654e71-2360-a491-6360-b41c80deef9c",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "5fa0f46a69939de93e70cf7c8c57ef4ca31d9db2903bafb778d5c8a1b244f460"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/unicorn_default_a.sctx",
+          "assetUuid": "7e654e71-1f23-25b6-5f76-6267907e9dbb",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "2d10fee27b9e9114299a35ea14b25332290114f12e8a5683b15c673c936f4d49"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    },
+    {
+      "modelPath": "3d-assets/sc3d/yak_default_geo.glb",
+      "previewImage": "models/0037-yak_default_geo.png",
+      "previewSha256": "91db0875b38a588a34d16c32ea914bcc7ac994a4a0d157cecb282363e6d09816",
+      "globalIds": [
+        "52000082"
+      ],
+      "textureStatus": "LOCAL_SCTX_TEXTURES_DECODED",
+      "meshCount": 6,
+      "vertexCount": 3654,
+      "polygonCount": 5720,
+      "sourceRows": [
+        {
+          "globalId": "52000082",
+          "entityName": "PetYakDefault",
+          "tid": "",
+          "sourceTable": "logic/skins",
+          "sourceFile": "logic/skins.csv",
+          "sourceRowIndex": 93
+        }
+      ],
+      "linkedDependencies": [
+        {
+          "sourceField": "MaterialMap",
+          "storagePath": "3d-assets/sc3d/yak_default_m.sctx",
+          "assetUuid": "7e654e71-3761-e651-b7b0-42db2f6d6969",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "ecdac6eb9b27e741dd18d6cd2aaece999a9f6ceb079dc1fa0940f2624e7994ce"
+        },
+        {
+          "sourceField": "NormalMap",
+          "storagePath": "3d-assets/sc3d/yak_default_n.sctx",
+          "assetUuid": "7e654e71-cf0d-6fcb-4fb0-3ec054c1adc6",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "5cd9fea87767129181ecc8dc93be183b0ccc0583e0202e0836dfbfd87c7dc640"
+        },
+        {
+          "sourceField": "Texture",
+          "storagePath": "3d-assets/sc3d/yak_default_a.sctx",
+          "assetUuid": "7e654e71-661f-ad4c-66c5-a09460dfb1f7",
+          "verificationStatus": "STORED_SIZE_SHA256_VERIFIED",
+          "sha256": "24546bf0f3dc351c3a809aaecc4988da339ecc3373951f8730a9903c6421ce3b"
+        }
+      ],
+      "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+      "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK"
+    }
+  ],
+  "summary": {
+    "renderedModelCount": 37,
+    "globalIdCount": 49,
+    "localTextureModelCount": 37,
+    "unreviewedModelCount": 37
+  }
+}

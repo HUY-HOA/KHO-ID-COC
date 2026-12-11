@@ -784,3 +784,43 @@ The separate GLB structural audit still reports 422/422 container/integrity chec
 - No Cloudflare production Worker was deployed or traffic shifted. The endpoint/client source is committed and validated in GitHub; the live API must be checked and deployed as a separate, explicitly authorized phase.
 - No new APK fingerprint or new game-data version was introduced.
 - No ID was imported from a community source, and no artwork mapping was approved from filename similarity.
+
+## 39. Textured Odin 3D previews and GlobalID index — 2026-12-11
+
+### Verified output
+The draft PR [#11 — Add exact APK-linked Supercell Odin 3D preview pipeline](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/11) now contains the renderer, regression tests, workflow, generated PNG preview set, contact sheets, and app-facing index.
+
+Successful validation:
+- Workflow run [48757842620](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48757842620): success.
+- The existing ID lookup test workflow paired with this commit: success.
+- 37/37 eligible stored Geometry models rendered to PNG.
+- 49 exact GlobalID source rows across those 37 unique models.
+- 125 local APK SCTX textures decoded; zero SCTX decode failures.
+- 37/37 models report `LOCAL_SCTX_TEXTURES_DECODED`.
+- Three contact sheets were generated and visually inspected.
+- Original GLB and linked texture/material hashes are checked before and after each render.
+
+### Persistent preview location on PR branch
+`data/generated/19.32.2/3d-assets/odin-previews/`
+
+- `index.json`: app-consumable GlobalID-to-preview index.
+- `models/`: PNG model preview images.
+- `contact-sheets/`: review sheets.
+- `README.md`: directory and provenance notes.
+
+Example: GlobalID `52000000` resolves to
+`models/0008-barbking_default_geo.png`, with image SHA-256 and its exact
+`logic/skins` source row in `index.json`.
+
+### Mapping and runtime limits
+- Every index entry is `UNREVIEWED_PREVIEW_CANDIDATE`; artwork mappings created: 0.
+- The index is exact source-derived candidate evidence, not proof of HOME/BUILDER Base, level, skin/form, or ownership of a visual variant.
+- The PNGs are static Blender preview renders. They are not animated 3D playback and are not validated against the Android game's renderer.
+- The full GLB/SCTX source assets remain in the catalog and were not modified.
+- PR #11 is draft and not merged into `main`.
+
+### Next work
+1. Add a typed Dart/Android preview-index reader that resolves GlobalID entries and joins the relative PNG path against the versioned `odin-previews/` root.
+2. Add a small UI preview card to the app while keeping the `UNREVIEWED_PREVIEW_CANDIDATE` status visible and separate from canonical artwork.
+3. Extend preview coverage only when exact stored Geometry and texture dependencies exist; keep metadata-only rows visible but do not invent download links.
+4. Continue separate 2D artwork mapping review and additional SC/SI export work. Do not merge or approve a preview as canonical artwork without source-row and rights review.

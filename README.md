@@ -363,3 +363,19 @@ The community browser/PWA is already served by Cloudflare Workers. The read-only
 - Game entity groups: 26 APK-backed category views are present in the GitHub-generated index and API source. The deployed Cloudflare Worker remains on the previous category set until the separate Cloudflare rollout is completed.
 - OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
 - Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
+
+## Latest APK-derived Odin 3D preview set — 11/12/2026
+
+PR [#11](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/11) contains
+37 textured static PNG previews linked to 49 exact GlobalID source rows.
+The pinned Blender pipeline decoded 125 local SCTX textures with zero
+decode failures. The app lookup file is
+`data/generated/19.32.2/3d-assets/odin-previews/index.json`; preview
+images are under the adjacent `models/` directory and contact sheets under
+`contact-sheets/`.
+
+The index uses relative image paths and includes SHA-256, source-row context
+and dependency status. These records are still
+`UNREVIEWED_PREVIEW_CANDIDATE`, not approved canonical artwork. The output
+is a static Blender preview, not an Android runtime render or animated 3D
+playback. Original GLB/SCTX source files remain unchanged.
