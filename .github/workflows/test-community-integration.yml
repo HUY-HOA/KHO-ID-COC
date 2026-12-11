@@ -26,6 +26,9 @@ on:
       - "cloudflare/workers/coc-id-lio-community/**"
       - "tests/test-community-integration.py"
       - "tests/test-app-api-worker.mjs"
+      - "scripts/build-app-entity-index.py"
+      - "data/generated/**/app-entity-index/**"
+      - ".github/workflows/build-app-entity-index.yml"
       - ".github/workflows/test-community-integration.yml"
 
 permissions:
@@ -49,7 +52,9 @@ jobs:
         run: node --check cloudflare/workers/coc-id-lio-api/src/index.js
       - name: Check community Worker JavaScript syntax
         run: node --check cloudflare/workers/coc-id-lio-community/src/index.js
-      - name: Exercise API Worker against the checked-in catalog
+      - name: Generate the active APK-backed entity index for tests
+        run: python scripts/build-app-entity-index.py
+      - name: Exercise API Worker against the generated APK catalog
         run: node --test tests/test-app-api-worker.mjs
       - name: Check browser JavaScript syntax
         run: node --check docs/community/app.js
