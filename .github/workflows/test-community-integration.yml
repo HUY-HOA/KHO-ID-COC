@@ -20,6 +20,7 @@ on:
       - "integrations/android/**"
       - "integrations/openapi.yaml"
       - "cloudflare/workers/coc-id-lio-api/**"
+      - "cloudflare/workers/coc-id-lio-community/**"
       - "tests/test-community-integration.py"
       - "tests/test-app-api-worker.mjs"
       - ".github/workflows/test-community-integration.yml"
