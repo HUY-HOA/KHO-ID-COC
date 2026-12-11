@@ -214,7 +214,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         level_one = barbarian["levels"][0]
         self.assertEqual(barbarian["global_id"], "4000000")
         self.assertEqual(level_one["source_row_index"], 3)
-        self.assertEqual(level_one["level_field"], "Level")
+        self.assertEqual(level_one["level_field"], "VisualLevel")
         self.assertEqual(level_one["row_kind"], "level")
         self.assertEqual(barbarian["source_row_count"], barbarian["level_count"])
         self.assertEqual(level_one["fields"]["DPS"], "9")
