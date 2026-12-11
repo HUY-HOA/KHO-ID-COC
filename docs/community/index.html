@@ -38,6 +38,18 @@
           <option value="uuid">UUID</option>
           <option value="path">Đường dẫn asset</option>
           <option value="tid_localization">Dịch TID / InfoTID</option>
+          <option value="game_entity">Hồ sơ đối tượng trong game</option>
+        </select>
+        <label class="sr-only" for="entity-category">Nhóm đối tượng</label>
+        <select id="entity-category" aria-label="Nhóm đối tượng" hidden>
+          <option value="">Tất cả nhóm</option>
+          <option value="buildings">Công trình</option>
+          <option value="defenses">Phòng thủ</option>
+          <option value="troops">Quân / đơn vị</option>
+          <option value="heroes">Anh hùng</option>
+          <option value="spells">Phép thuật</option>
+          <option value="traps">Bẫy</option>
+          <option value="pets">Thú cưng</option>
         </select>
         <label class="sr-only" for="localization-language">Ngôn ngữ bản dịch</label>
         <select id="localization-language" aria-label="Ngôn ngữ bản dịch" hidden>
