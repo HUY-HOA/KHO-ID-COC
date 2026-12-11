@@ -166,8 +166,8 @@ void main() {
       final client = CocIdArchiveClient(
         httpClient: MockClient((request) async {
           requested = request.url;
-          return http.Response(
-            jsonEncode({
+          return http.Response.bytes(
+            utf8.encode(jsonEncode({
               'schema_version': 1,
               'catalog': {
                 'game_data_version': '19.32.2',
@@ -193,8 +193,9 @@ void main() {
                   'text': 'Đại bác',
                 }
               ],
-            }),
+            })),
             200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
           );
         }),
       );
