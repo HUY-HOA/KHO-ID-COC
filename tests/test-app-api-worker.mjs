@@ -360,7 +360,7 @@ test("Hero Equipment profiles preserve source levels and reused TIDs stay explic
   assert.equal(body.entity.level_count, body.entity.source_row_count);
 });
 
-test("capital troop profiles recognize TroopLevel while duplicate TIDs remain ambiguous", async () => {
+test("capital troop profiles recognize TroopLevel and resolve their exact source TID", async () => {
   const runtime = await createRuntime();
   const ambiguousResponse = await runtime.dispatch(
     "/v1/lookup/game-entity?value=TID_SUPER_BARBARIANS&category=capital_troops"
@@ -368,8 +368,9 @@ test("capital troop profiles recognize TroopLevel while duplicate TIDs remain am
   assert.equal(ambiguousResponse.status, 200);
   const ambiguousBody = await ambiguousResponse.json();
   assert.equal(ambiguousBody.found, true);
-  assert.equal(ambiguousBody.ambiguous, true);
-  assert.equal(ambiguousBody.entity, null);
+  assert.equal(ambiguousBody.ambiguous, false);
+  assert.equal(ambiguousBody.entity.name, "Super Barbarian Squad");
+  assert.equal(ambiguousBody.entity.levels[0].level_field, "TroopLevel");
 
   const response = await runtime.dispatch(
     "/v1/lookup/game-entity?value=Super%20Barbarian&category=capital_troops"
