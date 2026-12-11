@@ -1,0 +1,221 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:coc_id_archive/coc_id_archive.dart';
+import 'package:crypto/crypto.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:test/test.dart';
+
+void main() {
+  group('CocIdArchiveClient', () {
+    test('search parses typed GlobalID rows and query parameters', () async {
+      Uri? requested;
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requested = request.url;
+          return http.Response(
+            jsonEncode({
+              'catalog': {
+                'game_data_version': '19.32.2',
+                'source_apk_build_version': '19.32.4',
+                'source_apk_sha256': 'a' * 64,
+                'coverage_status': 'partial',
+              },
+              'query': 'Town Hall',
+              'total_matches': 1,
+              'results': [
+                {
+                  'global_id': '1000001',
+                  'references': [
+                    {
+                      'name': 'Town Hall',
+                      'table': 'logic/buildings',
+                      'text_id': 'TID_BUILDING_TOWN_HALL',
+                    }
+                  ],
+                }
+              ],
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+
+      final result = await client.searchGlobalIds(' Town Hall ', limit: 20);
+      expect(requested!.path, '/v1/search/global-ids');
+      expect(requested!.queryParameters, {'q': 'Town Hall', 'limit': '20'});
+      expect(result.catalog.gameDataVersion, '19.32.2');
+      expect(result.totalMatches, 1);
+      expect(result.results.single.globalId, '1000001');
+      expect(result.results.single.references.single.name, 'Town Hall');
+      client.close();
+    });
+
+    test('lookup retains unresolved references and exact stored assets', () async {
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          expect(request.url.path, '/v1/lookup/global-id');
+          expect(request.url.queryParameters['value'], '1000001');
+          return http.Response(
+            jsonEncode({
+              'catalog': {
+                'game_data_version': '19.32.2',
+                'source_apk_build_version': '19.32.4',
+                'source_apk_sha256': 'a' * 64,
+                'coverage_status': 'partial',
+              },
+              'found': true,
+              'global_id_record': {
+                'global_id': '1000001',
+                'references': [
+                  {'name': 'Town Hall', 'table': 'logic/buildings'}
+                ],
+              },
+              'references': [
+                {'field': 'SWF', 'status': 'matched', 'asset_keys': ['uuid:abc']}
+              ],
+              'unresolved_references': [
+                {'field': 'OverrideExportNameBase', 'status': 'unresolved'}
+              ],
+              'assets': [
+                {
+                  'asset_key': 'uuid:abc',
+                  'asset_filename': 'sc/buildings.sc',
+                  'asset_type': 'SWF',
+                  'stored_in_repository': true,
+                  'storage_path': 'attachment-assets/files/sc/buildings.sc',
+                  'sha256': 'b' * 64,
+                }
+              ],
+              'counts': {'asset_records': 1, 'stored_asset_records': 1},
+            }),
+            200,
+          );
+        }),
+      );
+
+      final result = await client.lookupGlobalId('1000001');
+      expect(result.found, isTrue);
+      expect(result.globalIdRecord!.references.single.name, 'Town Hall');
+      expect(result.unresolvedReferences.single['field'], 'OverrideExportNameBase');
+      expect(result.assets.single.storedInRepository, isTrue);
+      expect(result.assets.single.sha256, 'b' * 64);
+      client.close();
+    });
+
+    test('download streams to cache and verifies SHA-256', () async {
+      final bytes = utf8.encode('COC-ID-LIO Dart SDK test asset');
+      final checksum = sha256.convert(bytes).toString();
+      Uri? requested;
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requested = request.url;
+          return http.Response.bytes(bytes, 200);
+        }),
+      );
+      final directory = await Directory.systemTemp.createTemp('coc-id-dart-test-');
+      addTearDown(() async => directory.delete(recursive: true));
+      final asset = ArchiveAsset({
+        'asset_key': 'uuid:test',
+        'asset_filename': 'example.bin',
+        'asset_type': 'test',
+        'stored_in_repository': true,
+        'storage_path': 'support-assets/files/example.bin',
+        'sha256': checksum,
+      });
+
+      final file = await client.downloadAsset(
+        asset,
+        gameDataVersion: '19.32.2',
+        destinationDirectory: directory,
+      );
+      expect(requested!.path,
+          '/data/generated/19.32.2/support-assets/files/example.bin');
+      expect(await file.readAsBytes(), bytes);
+
+      final cached = await client.downloadAsset(
+        asset,
+        gameDataVersion: '19.32.2',
+        destinationDirectory: directory,
+      );
+      expect(cached.path, file.path);
+      client.close();
+    });
+
+    test('rejects metadata-only and unsafe assets before network access', () async {
+      var requests = 0;
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requests++;
+          return http.Response('', 404);
+        }),
+      );
+      final directory = await Directory.systemTemp.createTemp('coc-id-dart-test-');
+      addTearDown(() async => directory.delete(recursive: true));
+
+      final metadataOnly = ArchiveAsset({
+        'asset_key': 'uuid:metadata',
+        'stored_in_repository': false,
+      });
+      await expectLater(
+        client.downloadAsset(
+          metadataOnly,
+          gameDataVersion: '19.32.2',
+          destinationDirectory: directory,
+        ),
+        throwsStateError,
+      );
+
+      final unsafe = ArchiveAsset({
+        'asset_key': 'uuid:unsafe',
+        'stored_in_repository': true,
+        'storage_path': '../private.txt',
+        'sha256': 'c' * 64,
+      });
+      await expectLater(
+        client.downloadAsset(
+          unsafe,
+          gameDataVersion: '19.32.2',
+          destinationDirectory: directory,
+        ),
+        throwsStateError,
+      );
+      expect(requests, 0);
+      client.close();
+    });
+
+    test('rejects invalid GlobalIDs and insecure base URLs', () async {
+      expect(
+        () => CocIdArchiveClient(baseUri: Uri.parse('http://example.com')),
+        throwsArgumentError,
+      );
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async => http.Response('{}', 200)),
+      );
+      await expectLater(client.lookupGlobalId('abc'), throwsArgumentError);
+      client.close();
+    });
+
+    test('decodes structured API errors', () async {
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          return http.Response(
+            jsonEncode({'error': 'Invalid GlobalID.'}),
+            400,
+          );
+        }),
+      );
+      await expectLater(
+        client.lookupGlobalId('123456'),
+        throwsA(
+          isA<CocIdApiException>()
+              .having((error) => error.statusCode, 'statusCode', 400)
+              .having((error) => error.message, 'message', 'Invalid GlobalID.'),
+        ),
+      );
+      client.close();
+    });
+  });
+}

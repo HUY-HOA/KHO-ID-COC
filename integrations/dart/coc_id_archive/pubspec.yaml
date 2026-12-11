@@ -1,0 +1,16 @@
+name: coc_id_archive
+description: Typed Dart client for the COC-ID-LIO Clash of Clans ID and asset archive.
+version: 1.0.0
+publish_to: none
+repository: https://github.com/HUY-HOA/Clash-of-Clans-ID
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  crypto: ^3.0.3
+  http: ^1.2.0
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0
