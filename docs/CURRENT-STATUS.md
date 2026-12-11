@@ -745,3 +745,42 @@ Validation on `main`:
 - [App entity index build 48721037170](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48721037170): success; the generated versioned index was published to the repository.
 
 **Cloudflare rollout remains a separate phase.** The existing deployed `coc-id-lio-api` is still on version `c422f41a-ac3f-46f5-91f9-41bdc594c02d` with 100% traffic and its D1/KV bindings intact. The 26-category API changes and the new health capability discovery are validated in GitHub source but have not yet been uploaded to that live Worker. The GitHub API source's `/v1/health` response now advertises the full `entity_categories` array so clients can discover supported filters. Do not describe these additional categories as live until the Cloudflare deployment is updated and smoke-tested.
+
+
+## 38. Exact 3D dependency lookup across CLI, API, community PWA and SDKs — 11/12/2026
+
+The APK-derived 3D dependency report is now accessible through a version-aware query tool and app-facing clients. The implementation is additive; it does not change the APK ID index, 3D binary inventory, canonical artwork mappings or asset approval states.
+
+### Implemented
+- Added `scripts/query-3d-assets.py` with active-catalog discovery, summary output, exact GlobalID/name/TID/path/field filters, free-text search, bounded result limits and a `--stored-only` mode. Metadata-only links remain visible by default. The CLI never treats a source path or filename similarity as proof of a different mapping.
+- Added `tests/test-query-3d-assets.py` and `.github/workflows/test-query-3d-assets.yml`. The workflow compiles the CLI, runs seven regression tests and smoke-tests the active APK report for a hash-verified Geometry reference.
+- The API contract and source expose `GET /v1/lookup/3d-assets?global_id=<GlobalID>`. The response retains source table/file/row/field, path, UUID/type, binary status, size and SHA-256. A `download_url` is returned only when the exact APK link is backed by an archive file whose manifest size and SHA-256 were verified.
+- `docs/community/app.js` renders the 3D dependency section inside a GlobalID detail view. The UI shows metadata-only entries but creates a download link only for a same-origin archive URL explicitly marked `downloadable=true`. The PWA shell cache is now `coc-id-community-shell-v6`.
+- Android/Kotlin `ClashArchiveClient` now provides `lookup3dAssets()`, `download3dAsset()` and `lookup3dAssetsAsync()`. Dart/Flutter provides typed `ThreeDAssetLookupResult`, asynchronous `lookup3dAssets()` and `download3dAsset()`. Both clients refuse metadata-only downloads, retain the lookup catalog version and reuse the existing SHA-256-checked binary downloader.
+- Updated root README, `docs/INTEGRATION.md`, Android and Dart integration guides, and static integration tests.
+
+### Current source coverage (unchanged APK snapshot)
+The existing builder scans 5,284 source rows in the 93 populated logic tables. It finds 1,472 exact `sc3d/` references in `logic/skins`, linked to 339 direct GlobalIDs; no additional direct `sc3d/` logic references were found in the other scanned tables. This is an exact source-field crosswalk, not proof that every game entity has a 3D model.
+
+| Metric | Current report |
+|---|---:|
+| Exact `sc3d` references | 1,472 |
+| Direct GlobalIDs | 339 |
+| Unique source paths | 1,415 |
+| Unique stored binary paths | 162 |
+| Exact links with stored binary + size/SHA-256 verified | 215 |
+| Exact metadata-only links | 1,257 |
+| Fields | Geometry 339; Texture 336; NormalMap 310; MaterialMap 322; EmissionMap 165 |
+
+The separate GLB structural audit still reports 422/422 container/integrity checks passed and zero missing local dependency paths. However, 0 standard glTF JSON documents were parsed; all 422 are preserved Supercell Odin FLA2 containers. They are not yet validated as render-ready standard glTF files. No renderer-ready or artwork-verified status has been assigned. Canonical artwork mappings remain 0 and the existing 1,904 visual candidates remain `NEEDS_REVIEW`.
+
+### Validation on main
+- [3D dependency CLI workflow 48724172293](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48724172293): success; Python compile, seven regression tests and active-catalog smoke test passed.
+- [Community archive integration 48723872714](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48723872714): success; community UI, API route/static integration contracts and PWA checks passed.
+- [Dart archive SDK 48724261997](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48724261997): success; format, analyze and package tests passed.
+
+### Explicitly not done
+- No APK was built.
+- No Cloudflare production Worker was deployed or traffic shifted. The endpoint/client source is committed and validated in GitHub; the live API must be checked and deployed as a separate, explicitly authorized phase.
+- No new APK fingerprint or new game-data version was introduced.
+- No ID was imported from a community source, and no artwork mapping was approved from filename similarity.
