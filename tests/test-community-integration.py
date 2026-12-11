@@ -31,7 +31,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         self.assertIn('"start_url": "/community/"', manifest)
         self.assertIn("serviceWorker", app_source)
-        self.assertIn("coc-id-community-shell-v5", worker)
+        self.assertRegex(worker, r'CACHE_NAME\\s*=\\s*["\\']coc-id-community-shell-v[0-9]+["\\']')
         self.assertIn("addEventListener", worker)
         self.assertIn("<svg", icon)
         self.assertIn("192x192", manifest)
