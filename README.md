@@ -249,6 +249,22 @@ python3 scripts/query-logic-assets.py --storage-path attachment-assets/files/sc/
 By default, `--global-id` returns rows whose own source record contains that GlobalID. Add `--include-continuation-candidates` to include contiguous level rows whose GlobalID field is blank; those rows retain an explicit candidate status and are not silently relabelled as direct GlobalID rows.
 
 
+## Exact APK 3D dependency lookup
+
+The 3D dependency index records exact source-row links from logic/skins to model geometry and companion textures. It is separate from the artwork approval registry: an exact dependency is traceable, but is not automatically a verified item/Base/role/level artwork mapping.
+
+Query the active catalog:
+```bash
+python3 scripts/query-3d-assets.py --summary
+python3 scripts/query-3d-assets.py --global-id 52000000
+python3 scripts/query-3d-assets.py --global-id 52000000 --field Geometry --stored-only
+python3 scripts/query-3d-assets.py --search barbarian --limit 100
+```
+
+Only the stored-only result set contains binaries that passed repository size/SHA-256 verification. Metadata-only references remain visible by default. The current source report covers 1,472 exact sc3d references for 339 direct GlobalIDs from logic/skins; it is not a complete 3D index for every game category.
+
+The API endpoint is GET /v1/lookup/3d-assets?global_id=52000000. Android/Kotlin and Dart clients expose lookup3dAssets() and guarded download3dAsset(); the community browser shows the same source references and only offers a binary link when the API marks it downloadable.
+
 ## Canonical artwork item registry — APK identity seed
 
 The current APK-derived item-identity registry is versioned at:
@@ -326,7 +342,7 @@ The APK-backed numeric VillageType selector is now decoded from the same-build \
 
 - Static community browser/PWA: [docs/community](docs/community/) — explicit modes for GlobalID, ShortID, UUID, asset path, TID localization (`vi`/`en`) and full game entity profiles across 26 category views with per-level source fields.
 - Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file with GlobalID search/detail, ShortID/UUID/path lookup and version-pinned SHA-256-verified downloads.
-- Flutter/Dart SDK: [integrations/dart/coc_id_archive/README.md](integrations/dart/coc_id_archive/README.md) — typed async client for GlobalID, asset namespaces, full game-entity profiles, localization and SHA-256-verified downloads.
+- Flutter/Dart SDK: [integrations/dart/coc_id_archive/README.md](integrations/dart/coc_id_archive/README.md) — typed async client for GlobalID, asset namespaces, full game-entity profiles, localization, exact 3D dependency lookup and SHA-256-verified downloads.
 - Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
 - Current exact asset references on the working catalog branch: **14,167 matched / 3 unresolved** out of 14,170. The three Town Hall base exports remain unresolved until their exact container is proven.
 
