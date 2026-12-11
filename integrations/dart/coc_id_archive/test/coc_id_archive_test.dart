@@ -105,6 +105,56 @@ void main() {
       client.close();
     });
 
+    test('asset identifier lookup keeps ShortID and UUID namespaces distinct', () async {
+      var requestedNamespace = '';
+      final client = CocIdArchiveClient(
+        httpClient: MockClient((request) async {
+          requestedNamespace = request.url.queryParameters['namespace'] ?? '';
+          final value = request.url.queryParameters['value'] ?? '';
+          return http.Response(
+            jsonEncode({
+              'catalog': {
+                'game_data_version': '19.32.2',
+                'source_apk_build_version': '19.32.4',
+                'coverage_status': 'partial',
+              },
+              'query': {'namespace': requestedNamespace, 'value': value},
+              'found': true,
+              'matched_index_record': requestedNamespace == 'short_id'
+                  ? {'short_id': value, 'asset_keys': ['uuid:test']}
+                  : {'uuid': value, 'asset_keys': ['uuid:test']},
+              'assets': [
+                {
+                  'asset_key': 'uuid:test',
+                  'asset_filename': 'test.sctx',
+                  'stored_in_repository': true,
+                  'storage_path': '2d-assets/files/test.sctx',
+                  'sha256': 'b' * 64,
+                }
+              ],
+              'counts': {'asset_records': 1, 'stored_asset_records': 1},
+            }),
+            200,
+          );
+        }),
+      );
+
+      final shortId = await client.lookupShortId('3788967');
+      expect(requestedNamespace, 'short_id');
+      expect(shortId.found, isTrue);
+      expect(shortId.matchedIndexRecord!['short_id'], '3788967');
+      expect(shortId.assets.single.assetKey, 'uuid:test');
+
+      final uuid = '1a94981f-0244-3a4c-c2af-c19c01806abd';
+      final uuidResult = await client.lookupUuid(uuid);
+      expect(requestedNamespace, 'uuid');
+      expect(uuidResult.matchedIndexRecord!['uuid'], uuid);
+
+      await expectLater(client.lookupUuid('not-a-uuid'), throwsArgumentError);
+      await expectLater(client.lookupAssetPath('../secret.txt'), throwsArgumentError);
+      client.close();
+    });
+
     test('download streams to cache and verifies SHA-256', () async {
       final bytes = utf8.encode('COC-ID-LIO Dart SDK test asset');
       final checksum = sha256.convert(bytes).toString();

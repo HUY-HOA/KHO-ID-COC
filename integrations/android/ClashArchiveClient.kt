@@ -48,6 +48,15 @@ class ClashArchiveClient(
         val assetRecords: List<JSONObject>
     )
 
+    data class AssetIdentifierResult(
+        val gameDataVersion: String,
+        val namespace: String,
+        val value: String,
+        val found: Boolean,
+        val matchedIndexRecord: JSONObject?,
+        val assetRecords: List<JSONObject>
+    )
+
     @Volatile
     private var cachedLatestVersion: String? = null
 
@@ -123,6 +132,54 @@ class ClashArchiveClient(
             assetRecords = assets
         )
     }
+
+    /**
+     * Resolve an exact ShortID, UUID or asset path in its original namespace.
+     * These identifiers are never converted into GlobalIDs or each other.
+     */
+    @Throws(IOException::class)
+    fun lookupAssetIdentifier(namespace: String, value: String): AssetIdentifierResult {
+        val normalizedNamespace = namespace.trim().lowercase()
+        val normalizedValue = value.trim()
+        when (normalizedNamespace) {
+            "short_id" -> require(normalizedValue.matches(Regex("^[0-9]{1,20}$"))) {
+                "ShortID must contain 1–20 digits."
+            }
+            "uuid" -> require(normalizedValue.matches(
+                Regex("(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            )) { "UUID must use the canonical 8-4-4-4-12 format." }
+            "path" -> safeRelative(normalizedValue)
+            else -> throw IllegalArgumentException("Namespace must be short_id, uuid or path.")
+        }
+
+        val payload = getJson(
+            "v1/lookup/asset-identifier",
+            mapOf("namespace" to normalizedNamespace, "value" to normalizedValue)
+        )
+        val catalog = payload.optJSONObject("catalog") ?: JSONObject()
+        val assetArray = payload.optJSONArray("assets") ?: JSONArray()
+        val assets = ArrayList<JSONObject>(assetArray.length())
+        for (index in 0 until assetArray.length()) {
+            assetArray.optJSONObject(index)?.let(assets::add)
+        }
+        return AssetIdentifierResult(
+            gameDataVersion = catalog.optString("game_data_version", ""),
+            namespace = normalizedNamespace,
+            value = normalizedValue,
+            found = payload.optBoolean("found", false),
+            matchedIndexRecord = payload.optJSONObject("matched_index_record"),
+            assetRecords = assets
+        )
+    }
+
+    fun lookupShortId(shortId: String): AssetIdentifierResult =
+        lookupAssetIdentifier("short_id", shortId)
+
+    fun lookupUuid(uuid: String): AssetIdentifierResult =
+        lookupAssetIdentifier("uuid", uuid)
+
+    fun lookupAssetPath(assetPath: String): AssetIdentifierResult =
+        lookupAssetIdentifier("path", assetPath)
 
     /**
      * Downloads a catalog asset to app cache and validates its SHA-256.

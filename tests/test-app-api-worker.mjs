@@ -189,3 +189,51 @@ test("OPTIONS and path traversal behavior follow the read-only contract", async 
   const invalidPath = await runtime.dispatch("/data/generated/19.32.2/../../README.md");
   assert.equal(invalidPath.status, 400);
 });
+
+test("ShortID lookup resolves the exact asset-map record and binary metadata", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/asset-identifier?namespace=short_id&value=3788967"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.query.namespace, "short_id");
+  assert.equal(body.query.value, "3788967");
+  assert.equal(body.found, true);
+  assert.equal(body.matched_index_record.short_id, "3788967");
+  assert.ok(body.assets.length > 0);
+  assert.ok(body.assets.every(asset => asset.asset_key));
+});
+
+test("UUID lookup resolves only the exact UUID namespace", async () => {
+  const runtime = await createRuntime();
+  const uuid = "1a94981f-0244-3a4c-c2af-c19c01806abd";
+  const response = await runtime.dispatch(
+    "/v1/lookup/asset-identifier?namespace=uuid&value=" + uuid
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.query.namespace, "uuid");
+  assert.equal(body.query.value, uuid);
+  assert.equal(body.found, true);
+  assert.equal(body.matched_index_record.uuid, uuid);
+  assert.ok(body.assets.some(asset => asset.asset_key === "uuid:" + uuid));
+});
+
+test("asset identifier lookup rejects namespace confusion and unsafe paths", async () => {
+  const runtime = await createRuntime();
+  const wrongNamespace = await runtime.dispatch(
+    "/v1/lookup/asset-identifier?namespace=global_id&value=1000001"
+  );
+  assert.equal(wrongNamespace.status, 400);
+
+  const unsafePath = await runtime.dispatch(
+    "/v1/lookup/asset-identifier?namespace=path&value=..%2Fprivate.txt"
+  );
+  assert.equal(unsafePath.status, 400);
+
+  const invalidShortId = await runtime.dispatch(
+    "/v1/lookup/asset-identifier?namespace=short_id&value=not-a-number"
+  );
+  assert.equal(invalidShortId.status, 400);
+});

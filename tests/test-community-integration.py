@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 COMMUNITY = ROOT / "docs" / "community"
 ANDROID = ROOT / "integrations" / "android"
+DART = ROOT / "integrations" / "dart" / "coc_id_archive"
 API_WORKER = ROOT / "cloudflare" / "workers" / "coc-id-lio-api" / "src" / "index.js"
 COMMUNITY_WORKER = ROOT / "cloudflare" / "workers" / "coc-id-lio-community" / "src" / "index.js"
 
@@ -85,6 +86,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("openapi: 3.1.0", spec)
         self.assertIn("/v1/search/global-ids:", spec)
         self.assertIn("/v1/lookup/global-id:", spec)
+        self.assertIn("/v1/lookup/asset-identifier:", spec)
         self.assertIn("SHA-256", spec)
         self.assertIn("in one call", spec)
         self.assertIn("stored_in_repository=true", spec)
@@ -105,6 +107,8 @@ class CommunityIntegrationTests(unittest.TestCase):
             '"/v1/lookup/global-id"',
             "searchGlobalIds",
             "lookupGlobalId",
+            "lookupAssetIdentifier",
+            '"/v1/lookup/asset-identifier"',
             "asset_key_index_path",
             "stored_in_repository",
             "sha256",
@@ -116,11 +120,35 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn('if (!["GET", "HEAD"].includes(request.method))', source)
         self.assertNotIn("github_pat_", source.lower())
 
+    def test_dart_sdk_exposes_global_and_asset_identifier_lookups(self):
+        source = (DART / "lib" / "coc_id_archive.dart").read_text(encoding="utf-8")
+        for token in (
+            "searchGlobalIds",
+            "lookupGlobalId",
+            "lookupShortId",
+            "lookupUuid",
+            "lookupAssetPath",
+            "lookupAssetIdentifier",
+            "downloadAsset",
+            "storedInRepository",
+            "sha256",
+            "startChunkedConversion",
+        ):
+            self.assertIn(token, source)
+        readme = (DART / "README.md").read_text(encoding="utf-8")
+        self.assertIn("lookupShortId", readme)
+        self.assertIn("lookupUuid", readme)
+        self.assertIn("lookupAssetPath", readme)
+
     def test_android_client_uses_single_call_endpoints_and_hash_checks(self):
         source = (ANDROID / "ClashArchiveClient.kt").read_text(encoding="utf-8")
         for token in (
             "fun searchGlobalIds",
             "fun lookupGlobalId",
+            "fun lookupAssetIdentifier",
+            "fun lookupShortId",
+            "fun lookupUuid",
+            "fun lookupAssetPath",
             "fun downloadAsset",
             "v1/search/global-ids",
             "v1/lookup/global-id",

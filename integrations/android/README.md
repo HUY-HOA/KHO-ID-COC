@@ -92,6 +92,18 @@ lifecycleScope.launch {
 
 The API performs the exact ID lookup and follows the matching asset keys on the server. The app receives source provenance, matched/unresolved asset references, binary metadata, checksums and the exact catalog version.
 
+## Lookup ShortID, UUID or asset path
+
+The client supports separate exact reverse indexes for these namespaces:
+
+```kotlin
+val shortIdResult = archive.lookupShortId("3788967")
+val uuidResult = archive.lookupUuid("1a94981f-0244-3a4c-c2af-c19c01806abd")
+val pathResult = archive.lookupAssetPath("sc/buildings.sc")
+```
+
+Each result carries its own namespace/value, catalog version, matched index record and asset records. A ShortID or UUID is never cast to a GlobalID.
+
 ## Download a verified binary
 
 Only entries with `stored_in_repository=true` contain a stored binary. Pin the download to the version returned by the lookup:

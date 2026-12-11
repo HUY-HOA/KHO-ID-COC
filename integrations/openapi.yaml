@@ -223,6 +223,58 @@ paths:
                       stored_asset_records: { type: integer }
         "400":
           description: Invalid GlobalID
+  /v1/lookup/asset-identifier:
+    get:
+      tags: [GlobalID, Files]
+      summary: Resolve an exact ShortID, UUID or asset path without mixing namespaces
+      operationId: lookupAssetIdentifier
+      parameters:
+        - name: namespace
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [short_id, uuid, path]
+        - name: value
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 180
+      responses:
+        "200":
+          description: Exact identifier-index record and matching asset records
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, catalog, query, found, matched_index_record, assets, counts]
+                properties:
+                  schema_version: { type: integer, example: 1 }
+                  catalog:
+                    $ref: '#/components/schemas/CatalogProvenance'
+                  query:
+                    type: object
+                    properties:
+                      namespace: { type: string, enum: [short_id, uuid, path] }
+                      value: { type: string }
+                  found: { type: boolean }
+                  matched_index_record:
+                    type: [object, "null"]
+                    additionalProperties: true
+                  assets:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AssetRecord'
+                  counts:
+                    type: object
+                    properties:
+                      asset_keys: { type: integer }
+                      asset_records: { type: integer }
+                      stored_asset_records: { type: integer }
+        "400":
+          description: Unsupported namespace or invalid identifier value
   /data/{path}:
     get:
       tags: [Files]

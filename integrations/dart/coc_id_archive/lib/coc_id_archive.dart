@@ -93,6 +93,27 @@ class GlobalIdLookupResult {
   final Map<String, dynamic> raw;
 }
 
+class AssetIdentifierLookupResult {
+  const AssetIdentifierLookupResult({
+    required this.catalog,
+    required this.namespace,
+    required this.value,
+    required this.found,
+    required this.matchedIndexRecord,
+    required this.assets,
+    required this.counts,
+    required this.raw,
+  });
+
+  final CatalogProvenance catalog;
+  final String namespace;
+  final String value;
+  final bool found;
+  final Map<String, dynamic>? matchedIndexRecord;
+  final List<ArchiveAsset> assets;
+  final Map<String, dynamic> counts;
+  final Map<String, dynamic> raw;
+}
 class _DigestCollector implements Sink<Digest> {
   Digest? digest;
 
@@ -287,6 +308,69 @@ class CocIdArchiveClient {
 
   /// Stream a binary to a temporary file. Return it only if its SHA-256
   /// matches the exact versioned catalog record.
+  /// Resolve an exact ShortID, UUID or asset path through its own namespace.
+  ///
+  /// Namespace types are kept separate and exact-matched.
+  Future<AssetIdentifierLookupResult> lookupAssetIdentifier(
+    String namespace,
+    String value,
+  ) async {
+    final normalizedNamespace = namespace.trim().toLowerCase();
+    final normalizedValue = value.trim();
+    final valid = switch (normalizedNamespace) {
+      'short_id' => RegExp(r'^[0-9]{1,20}$').hasMatch(normalizedValue),
+      'uuid' => RegExp(
+          r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+          caseSensitive: false,
+        ).hasMatch(normalizedValue),
+      'path' => _isSafeAssetPath(normalizedValue),
+      _ => false,
+    };
+    if (!valid) {
+      throw ArgumentError.value(value, 'value', 'Invalid asset identifier for ' + normalizedNamespace + '.');
+    }
+    final json = await _getJson('v1/lookup/asset-identifier', {
+      'namespace': normalizedNamespace,
+      'value': normalizedValue,
+    });
+    Map<String, dynamic> asMap(dynamic value) =>
+        value is Map ? Map<String, dynamic>.from(value) : const {};
+    final assetRows = json['assets'];
+    return AssetIdentifierLookupResult(
+      catalog: CatalogProvenance(asMap(json['catalog'])),
+      namespace: normalizedNamespace,
+      value: normalizedValue,
+      found: json['found'] == true,
+      matchedIndexRecord: json['matched_index_record'] is Map
+          ? asMap(json['matched_index_record'])
+          : null,
+      assets: assetRows is List
+          ? assetRows.whereType<Map>().map((asset) {
+              return ArchiveAsset(Map<String, dynamic>.from(asset));
+            }).toList(growable: false)
+          : const [],
+      counts: asMap(json['counts']),
+      raw: Map<String, dynamic>.unmodifiable(json),
+    );
+  }
+
+  Future<AssetIdentifierLookupResult> lookupShortId(String shortId) =>
+      lookupAssetIdentifier('short_id', shortId);
+
+  Future<AssetIdentifierLookupResult> lookupUuid(String uuid) =>
+      lookupAssetIdentifier('uuid', uuid);
+
+  Future<AssetIdentifierLookupResult> lookupAssetPath(String assetPath) =>
+      lookupAssetIdentifier('path', assetPath);
+
+  bool _isSafeAssetPath(String path) {
+    return path.isNotEmpty &&
+        path.length <= 180 &&
+        !path.startsWith('/') &&
+        !path.split('/').any((part) => part.isEmpty || part == '.' || part == '..') &&
+        RegExp(r'^[A-Za-z0-9._/-]+$').hasMatch(path);
+  }
+
   Future<File> downloadAsset(
     ArchiveAsset asset, {
     required String gameDataVersion,

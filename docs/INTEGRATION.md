@@ -262,3 +262,18 @@ const detail = id == null ? null : await fetch(
 ```
 
 The Kotlin copy-in client wraps these endpoints in `searchGlobalIds()` and `lookupGlobalId()`; see [Android quick-start](../integrations/android/README.md). The raw JSON/chunk algorithm remains documented above for offline or custom clients.
+
+
+## 13. Exact lookup by ShortID, UUID or asset path
+
+The API also supports reverse asset-namespace lookup without requiring a GlobalID:
+
+```http
+GET /v1/lookup/asset-identifier?namespace=short_id&value=3788967
+GET /v1/lookup/asset-identifier?namespace=uuid&value=1a94981f-0244-3a4c-c2af-c19c01806abd
+GET /v1/lookup/asset-identifier?namespace=path&value=sc/buildings.sc
+```
+
+The `namespace` parameter must be `short_id`, `uuid` or `path`. The endpoint searches the corresponding exact reverse index, follows the returned asset keys, and returns the matching metadata records and stored-binary status. It never treats a GlobalID as a ShortID or UUID. Binary downloads still require `stored_in_repository=true`, the exact `storage_path`, the matching `game_data_version` and SHA-256 verification.
+
+The Dart SDK exposes `lookupShortId()`, `lookupUuid()` and `lookupAssetPath()` for this operation.
