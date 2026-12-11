@@ -672,19 +672,19 @@ Catalog `19.32.2` now includes a generated `app-entity-index` with 26 category v
 | Seasonal defense archetypes | 17 |
 | Mini levels | 19 |
 
-Each object stores its base identity, category, GlobalID where present, TID, InfoTID, source table/file/row and ordered `levels[]`. Each level preserves the original source row index and all non-empty fields as strings. No DPS/AttackSpeed unit conversion, derived-stat calculation, missing-value filling or inferred mapping is performed. Some source rows intentionally have no GlobalID. The PWA labels the raw `AttackSpeed` and `AltAttackSpeed` fields without appending a unit; their unit semantics remain unverified and no ms/seconds/tick conversion is applied. Reused TIDs (for example the Cannon and Lightning source entries) are returned as ambiguous; callers can use GlobalID to select the exact object.
+Each object stores its base identity, category, GlobalID where present, TID, InfoTID, source table/file/row and ordered `levels[]`. Each source row preserves the original row index and all non-empty fields as strings. `level_field` records the exact APK column used (`BuildingLevel`, `TroopLevel`, `VisualLevel` or `Level`); `row_kind` distinguishes a level row from a non-level source row. `level_count` counts only rows with a real level value, while `source_row_count` counts all retained rows. This avoids inventing levels for skins, obstacles and scenery. No DPS/AttackSpeed unit conversion, derived-stat calculation, missing-value filling or inferred mapping is performed. Some source rows intentionally have no GlobalID. The PWA labels the raw `AttackSpeed` and `AltAttackSpeed` fields without appending a unit; their unit semantics remain unverified and no ms/seconds/tick conversion is applied. Reused TIDs (for example the Cannon and Lightning source entries) are returned as ambiguous; callers can use GlobalID to select the exact object.
 
 ### App-facing API
 
 - `GET /v1/search/game-entities?q=Barbarian&category=troops` — search by name, GlobalID, TID or InfoTID; returns source-backed summaries.
 - `GET /v1/lookup/game-entity?value=4000000&category=troops` — full object profile with all source level rows.
-- Supported category filters: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets`.
+- Supported category filters: all 26 categories listed in the versioned index table above, including Hero Equipment, Guardians, Squads, Clan Capital entities, obstacles, scenery, skins, village objects, apprentices and seasonal defense data.
 - If a query matches multiple records, the API returns `ambiguous=true`, the exact match list, and `entity=null`; it never silently picks one.
 
 ### SDKs and PWA
 
-- Dart/Flutter: `searchGameEntities()`, `lookupGameEntity()`, typed summary/profile/level models.
-- Android/Kotlin: same generic methods plus `lookupBuilding()`, `lookupDefense()`, `lookupTroop()`, `lookupHero()` and `lookupSpell()`.
+- Dart/Flutter: `searchGameEntities()`, `lookupGameEntity()`, all 26 category filters, typed summary/profile/level models with `levelField`, `rowKind` and `sourceRowCount`.
+- Android/Kotlin: same generic methods and all 26 category filters, plus `lookupBuilding()`, `lookupDefense()`, `lookupTroop()`, `lookupHero()` and `lookupSpell()`; level models preserve `levelField`, `rowKind` and `sourceRowCount`.
 - Community PWA: a dedicated `Hồ sơ đối tượng trong game` mode, group selector, searchable result cards, per-level statistics table and expandable raw source JSON.
 
 ### Reproducible generation
@@ -726,3 +726,22 @@ The PWA shell cache was bumped to `coc-id-community-shell-v5`. Community Worker 
 Validation:
 - Main Community/API integration [48720536303](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720536303): success, including browser JS, service worker, API runtime, entity-index reproducibility and static PWA contracts.
 - Main ID lookup [48720536358](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720536358): success.
+## 37. Expanded APK entity profiles and GitHub validation — 2026-12-11
+
+The app-facing entity catalogue and API source now expose all 26 APK-backed category views in the table in section 35. The generated manifest for fingerprint `19.32.2` contains 1,662 grouped view records across those categories; the Defense view is a subset of Buildings, so this is not 1,662 unique game objects.
+
+The grouping logic now retains the original level-column name and source row kind. Verified examples from the APK source tables include:
+- `logic/characters.csv`: Barbarian uses `VisualLevel`.
+- `logic/character_items.csv`: Hero Equipment uses `Level`.
+- `logic/capital_characters.csv`: Clan Capital units use `TroopLevel`.
+- Skins and obstacles remain source rows with no invented level value.
+
+TIDs that resolve to multiple source entities remain ambiguous; exact-name lookup or another unique identifier is required. The source data is not rewritten or augmented with third-party IDs.
+
+Validation on `main`:
+- [Community/API integration 48721404806](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48721404806): success; generator, API runtime tests, Worker/browser/service-worker syntax, deterministic index check and community integration contracts passed.
+- [ID lookup tools 48721404829](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48721404829): success.
+- [Dart archive SDK 48721312208](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48721312208): success; formatting, analysis and package tests passed.
+- [App entity index build 48721037170](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48721037170): success; the generated versioned index was published to the repository.
+
+**Cloudflare rollout remains a separate phase.** The existing deployed `coc-id-lio-api` is still on version `c422f41a-ac3f-46f5-91f9-41bdc594c02d` with 100% traffic and its D1/KV bindings intact. The 26-category API changes are validated in GitHub source but have not yet been uploaded to that live Worker. Do not describe the additional categories as live until the Cloudflare deployment is updated and smoke-tested.
