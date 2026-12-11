@@ -597,8 +597,9 @@ Both app SDKs expose `lookupLocalization()`:
 - Dart/Flutter: `integrations/dart/coc_id_archive/lib/coc_id_archive.dart`, with typed `LocalizationLookupResult` / `LocalizationEntry`.
 
 The API Worker was redeployed on 2026-12-11:
-- Worker deployment ID: `626391a6-26f1-4688-a5cc-54b4923a9ae6`.
-- Worker version ID: `59ed712e-ec3c-4762-b6b1-cadfe38987ee`.
+- Worker deployment ID: `256f2a5f-c8dd-452a-886b-f461f3ef44c6`.
+- Worker version ID: `bba632f8-83b5-405c-9c6f-0a6832ce6108`.
+- Latest deployment also advertises `asset-identifier-lookup` and `tid-localization-lookup` in `/v1/health` for capability discovery.
 - Traffic allocation: 100%.
 - Existing KV `COC_ID_CACHE`, D1 `DB`, observability and workers.dev subdomain were retained.
 
@@ -609,6 +610,8 @@ Validation:
 - Main integration workflow [48710322352](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710322352): success.
 - Main ID lookup workflow [48710322395](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710322395): success.
 - Main Dart SDK workflow [48710322424](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710322424): success; formatting, analysis and tests all passed.
+- Final health capability regression / main integration workflow [48710904564](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710904564): success; also confirms the Worker advertises both new lookup capabilities.
+- Final ID lookup workflow [48710904806](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710904806): success.
 
 The localization client is ready for app integration. It returns source-backed strings; it does not add an automatic translation engine or replace localization tables embedded in the official game client.
 
