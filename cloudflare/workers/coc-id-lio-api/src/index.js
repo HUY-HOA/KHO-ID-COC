@@ -757,6 +757,7 @@ export default {
         d1,
         r2: "disabled",
         capabilities: ["catalog", "global-id-search", "global-id-lookup", "asset-identifier-lookup", "tid-localization-lookup", "game-entity-search", "game-entity-lookup", "verified-asset-download"],
+        entity_categories: GAME_ENTITY_CATEGORIES,
         generated_at: new Date().toISOString()
       }, 200, {}, request.method);
     }
