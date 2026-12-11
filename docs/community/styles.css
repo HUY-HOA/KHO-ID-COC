@@ -29,8 +29,9 @@ main { max-width: 1320px; margin: auto; padding: 40px 28px 64px; }
 .install-button { margin-top: 16px; min-height: 42px; }
 .install-button[hidden] { display: none; }
 .search-form { display: flex; gap: 10px; margin-top: 26px; }
-.search-form input { flex: 1; min-width: 0; border: 1px solid #465874; background: #0e1729; color: var(--text); border-radius: 12px; padding: 16px 18px; font-size: 1rem; outline: none; }
-.search-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #f1b84b22; }
+.search-form input, .search-form select { flex: 1; min-width: 0; border: 1px solid #465874; background: #0e1729; color: var(--text); border-radius: 12px; padding: 16px 18px; font-size: 1rem; outline: none; }
+.search-form input:focus, .search-form select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #f1b84b22; }
+.search-form select { flex: 0 0 250px; appearance: none; border: 1px solid #465874; background: #0e1729; color: var(--text); border-radius: 12px; padding: 0 14px; font-size: .9rem; outline: none; }
 button { cursor: pointer; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); padding: 0 22px; font-size: .95rem; font-weight: 800; }
 button:hover { filter: brightness(1.06); }
 button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -74,6 +75,7 @@ footer p { margin: 0; }
   .topbar { align-items: flex-start; }
   .source-link { font-size: .78rem; }
   .search-form { flex-direction: column; }
+  .search-form select { flex: 1; min-height: 46px; }
   .search-form button { min-height: 48px; }
   .panel { padding: 15px; }
   footer { padding-left: 16px; padding-right: 16px; }
