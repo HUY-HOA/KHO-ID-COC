@@ -641,7 +641,7 @@ PR [#9](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/9) merged to `main` at
 
 ### Versioned entity index
 
-Catalog `19.32.2` now includes a generated `app-entity-index` with the following named-object groups:
+Catalog `19.32.2` now includes a generated `app-entity-index` with 26 category views and 1,662 grouped view records (the Defense view is a subset of Buildings):
 
 | Category | Grouped entities |
 |---|---:|
@@ -652,6 +652,25 @@ Catalog `19.32.2` now includes a generated `app-entity-index` with the following
 | Spells | 155 |
 | Traps | 21 |
 | Pets | 18 |
+| Hero equipment | 64 |
+| Guardians | 10 |
+| Squads | 12 |
+| Capital buildings | 62 |
+| Capital troops | 41 |
+| Capital spells | 16 |
+| Capital traps | 5 |
+| Capital districts | 9 |
+| Capital squads | 9 |
+| Obstacles | 142 |
+| Capital obstacles | 82 |
+| Scenery | 106 |
+| Skins | 449 |
+| Village objects | 44 |
+| Capital village objects | 1 |
+| Apprentices | 4 |
+| Seasonal defenses | 5 |
+| Seasonal defense archetypes | 17 |
+| Mini levels | 19 |
 
 Each object stores its base identity, category, GlobalID where present, TID, InfoTID, source table/file/row and ordered `levels[]`. Each level preserves the original source row index and all non-empty fields as strings. No DPS/AttackSpeed unit conversion, derived-stat calculation, missing-value filling or inferred mapping is performed. Some source rows intentionally have no GlobalID. The PWA labels the raw `AttackSpeed` and `AltAttackSpeed` fields without appending a unit; their unit semantics remain unverified and no ms/seconds/tick conversion is applied. Reused TIDs (for example the Cannon and Lightning source entries) are returned as ambiguous; callers can use GlobalID to select the exact object.
 
