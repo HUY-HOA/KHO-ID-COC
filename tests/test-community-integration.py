@@ -108,7 +108,7 @@ class CommunityIntegrationTests(unittest.TestCase):
             "searchGlobalIds",
             "lookupGlobalId",
             "lookupAssetIdentifier",
-            \"/v1/lookup/asset-identifier\",
+            '"/v1/lookup/asset-identifier"',
             "asset_key_index_path",
             "stored_in_repository",
             "sha256",
