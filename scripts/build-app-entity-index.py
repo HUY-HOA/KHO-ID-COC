@@ -22,15 +22,33 @@ TABLES = (
     ("spells", "spells"),
     ("traps", "traps"),
     ("pets", "pets"),
+    ("hero_equipment", "character_items"),
+    ("guardians", "guardians"),
+    ("squads", "squads"),
+    ("capital_buildings", "capital_buildings"),
+    ("capital_troops", "capital_characters"),
+    ("capital_spells", "capital_spells"),
+    ("capital_traps", "capital_traps"),
+    ("capital_districts", "capital_districts"),
+    ("capital_squads", "capital_squads"),
+    ("obstacles", "obstacles"),
+    ("capital_obstacles", "capital_obstacles"),
+    ("scenery", "village_backgrounds"),
+    ("skins", "skins"),
+    ("village_objects", "village_objects"),
+    ("capital_village_objects", "capital_village_objects"),
+    ("apprentices", "villager_apprentices"),
+    ("seasonal_defenses", "seasonal_defense"),
+    ("seasonal_defense_archetypes", "seasonal_defense_archetypes"),
+    ("mini_levels", "mini_levels"),
 )
 ALL_CATEGORIES = (
-    "buildings",
-    "troops",
-    "heroes",
-    "spells",
-    "traps",
-    "pets",
-    "defenses",
+    "buildings", "troops", "heroes", "spells", "traps", "pets", "defenses",
+    "hero_equipment", "guardians", "squads",
+    "capital_buildings", "capital_troops", "capital_spells", "capital_traps",
+    "capital_districts", "capital_squads", "obstacles", "capital_obstacles",
+    "scenery", "skins", "village_objects", "capital_village_objects",
+    "apprentices", "seasonal_defenses", "seasonal_defense_archetypes", "mini_levels",
 )
 
 
@@ -65,7 +83,7 @@ def grouped_entities(version: str, category: str, table: str) -> list[dict[str, 
                 "global_id": str(row.get("GlobalID") or "").strip(),
                 "tid": str(row.get("TID") or "").strip(),
                 "info_tid": str(row.get("InfoTID") or "").strip(),
-                "village_type": str(row.get("VillageType") or "").strip(),
+                "village_type": str(row.get("VillageType") or row.get("HomeType") or "").strip(),
                 "building_class": str(row.get("BuildingClass") or "").strip(),
                 "production_building": str(row.get("ProductionBuilding") or "").strip(),
                 "source_table": f"logic/{table}",
@@ -83,19 +101,32 @@ def grouped_entities(version: str, category: str, table: str) -> list[dict[str, 
             for key, value in row.items()
             if key != "_row_index" and value is not None and value != ""
         }
-        raw_level = row.get("BuildingLevel") or row.get("VisualLevel") or row.get("Level")
+        level_field = next(
+            (
+                field
+                for field in ("BuildingLevel", "TroopLevel", "VisualLevel", "Level")
+                if row.get(field) not in (None, "")
+            ),
+            None,
+        )
+        raw_level = None if level_field is None else str(row[level_field])
         raw_index = row.get("_row_index")
         source_row_index = int(raw_index) if raw_index is not None else row_number
         current["levels"].append(
             {
-                "level": None if raw_level in (None, "") else str(raw_level),
+                "level": raw_level,
+                "level_field": level_field,
+                "row_kind": "level" if raw_level is not None else "source_row",
                 "source_row_index": source_row_index,
                 "fields": fields,
             }
         )
 
     for entity in entities:
-        entity["level_count"] = len(entity["levels"])
+        entity["source_row_count"] = len(entity["levels"])
+        entity["level_count"] = sum(
+            1 for source_row in entity["levels"] if source_row["level"] is not None
+        )
     return entities
 
 
@@ -115,14 +146,9 @@ def build_files(version: str, chunk_size: int) -> dict[Path, str]:
     ]
 
     table_by_category = {
-        "buildings": "logic/buildings",
-        "troops": "logic/characters",
-        "heroes": "logic/heroes",
-        "spells": "logic/spells",
-        "traps": "logic/traps",
-        "pets": "logic/pets",
-        "defenses": "logic/buildings",
+        category: f"logic/{table}" for category, table in TABLES
     }
+    table_by_category["defenses"] = "logic/buildings"
     manifest: dict[str, Any] = {
         "schema_version": 1,
         "game_data_version": version,
