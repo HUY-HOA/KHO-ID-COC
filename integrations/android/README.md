@@ -180,3 +180,8 @@ profile?.levels?.forEach { level ->
 ```
 
 Generic methods: `searchGameEntities(query, category?, limit)` and `lookupGameEntity(value, category?)`. Convenience methods: `lookupBuilding()`, `lookupDefense()`, `lookupTroop()`, `lookupHero()` and `lookupSpell()`. Profiles include ordered levels, source table/file/row indices and raw source fields. Numeric-looking values remain strings as stored; the SDK does not invent conversions or fill blank data, and does not assign a time unit to the source `AttackSpeed` field.
+
+
+### All supported categories
+
+The same generic search and lookup methods accept 26 category views: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets`, `hero_equipment`, `guardians`, `squads`, `capital_buildings`, `capital_troops`, `capital_spells`, `capital_traps`, `capital_districts`, `capital_squads`, `obstacles`, `capital_obstacles`, `scenery`, `skins`, `village_objects`, `capital_village_objects`, `apprentices`, `seasonal_defenses`, `seasonal_defense_archetypes`, and `mini_levels`. The `defenses` view is a subset of `buildings`.
