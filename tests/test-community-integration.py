@@ -30,7 +30,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         self.assertIn('"start_url": "/community/"', manifest)
         self.assertIn("serviceWorker", app_source)
-        self.assertIn("coc-id-community-shell-v3", worker)
+        self.assertIn("coc-id-community-shell-v4", worker)
         self.assertIn("addEventListener", worker)
         self.assertIn("<svg", icon)
         self.assertIn("192x192", manifest)
@@ -58,10 +58,13 @@ class CommunityIntegrationTests(unittest.TestCase):
         html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
         self.assertIn('id="search-namespace"', html)
-        for namespace in ("global_id", "short_id", "uuid", "path"):
+        for namespace in ("global_id", "short_id", "uuid", "path", "tid_localization"):
             self.assertIn('value="' + namespace + '"', html)
         self.assertIn("v1/lookup/asset-identifier", app_source)
         self.assertIn("v1/lookup/asset-identifier", app_source)
+        self.assertIn("v1/lookup/localization", app_source)
+        self.assertIn("localization-language", app_source)
+        self.assertIn("renderLocalizationDetail", app_source)
         self.assertIn("updateSearchPlaceholder", app_source)
 
     def test_community_uses_app_facing_api_not_full_asset_map_boot(self):
