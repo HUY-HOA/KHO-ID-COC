@@ -12,6 +12,9 @@ on:
       - "cloudflare/workers/coc-id-lio-community/**"
       - "tests/test-community-integration.py"
       - "tests/test-app-api-worker.mjs"
+      - "scripts/build-app-entity-index.py"
+      - "data/generated/**/app-entity-index/**"
+      - ".github/workflows/build-app-entity-index.yml"
       - ".github/workflows/test-community-integration.yml"
   pull_request:
     paths:
@@ -52,5 +55,7 @@ jobs:
         run: node --check docs/community/app.js
       - name: Check community service worker syntax
         run: node --check docs/community/service-worker.js
+      - name: Verify generated entity index matches source tables
+        run: python scripts/build-app-entity-index.py --check
       - name: Run archive integration contract tests
         run: python3 tests/test-community-integration.py -v
