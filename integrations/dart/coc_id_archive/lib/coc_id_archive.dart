@@ -93,6 +93,16 @@ class GlobalIdLookupResult {
   final Map<String, dynamic> raw;
 }
 
+class _DigestCollector implements Sink<Digest> {
+  Digest? digest;
+
+  @override
+  void add(Digest value) { digest = value; }
+
+  @override
+  void close() {}
+}
+
 class CocIdApiException implements Exception {
   const CocIdApiException(this.message, {this.statusCode, this.endpoint});
 
@@ -334,7 +344,7 @@ class CocIdArchiveClient {
     final tempDirectory = await destinationDirectory.createTemp('.coc-id-');
     final temporary = File(tempDirectory.path + Platform.pathSeparator + 'download.part');
     final output = temporary.openWrite();
-    final digestSink = AccumulatorSink<Digest>();
+    final digestSink = _DigestCollector();
     final hashSink = sha256.startChunkedConversion(digestSink);
     var closed = false;
 
@@ -348,7 +358,7 @@ class CocIdArchiveClient {
       await output.close();
       closed = true;
 
-      final actual = digestSink.events.single.toString();
+      final actual = digestSink.digest!.toString();
       if (actual != asset.sha256) {
         throw StateError('SHA-256 mismatch. Expected ' + asset.sha256 + ', got ' + actual + '.');
       }
@@ -375,13 +385,13 @@ class CocIdArchiveClient {
   }
 
   Future<String> _sha256File(File file) async {
-    final digestSink = AccumulatorSink<Digest>();
+    final digestSink = _DigestCollector();
     final hashSink = sha256.startChunkedConversion(digestSink);
     await for (final chunk in file.openRead()) {
       hashSink.add(chunk);
     }
     hashSink.close();
-    return digestSink.events.single.toString();
+    return digestSink.digest!.toString();
   }
 
   void close() {
