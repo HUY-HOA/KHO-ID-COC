@@ -126,6 +126,7 @@ test("health endpoint reports available KV and D1", async () => {
   assert.ok(body.capabilities.includes("tid-localization-lookup"));
   assert.ok(body.capabilities.includes("game-entity-search"));
   assert.ok(body.capabilities.includes("game-entity-lookup"));
+  assert.ok(body.capabilities.includes("game-3d-asset-lookup"));
   assert.deepEqual(body.entity_categories, [
     "buildings", "defenses", "troops", "heroes", "spells", "traps", "pets",
     "hero_equipment", "guardians", "squads",
@@ -539,6 +540,50 @@ test("game entity endpoints validate category and report missing entities", asyn
   assert.equal(body.found, false);
   assert.equal(body.entity, null);
   assert.equal(body.match_count, 0);
+});
+
+test("3D dependency lookup returns exact verified model and texture files for a GlobalID", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch("/v1/lookup/3d-assets?global_id=52000000");
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.entity_name, "BarbarianKingDefault");
+  assert.equal(body.tid, "TID_BARBARIAN_KING");
+  assert.equal(body.total_references, 4);
+  assert.equal(body.stored_reference_count, 4);
+  assert.equal(body.unique_stored_binary_count, 4);
+  assert.equal(body.metadata_only_count, 0);
+  assert.ok(body.references.some(item =>
+    item.source_field === "Geometry" &&
+    item.extension === ".glb" &&
+    item.downloadable === true &&
+    item.download_url === "/data/generated/19.32.2/3d-assets/sc3d/barbking_default_geo.glb" &&
+    /^[0-9a-f]{64}$/.test(item.sha256)
+  ));
+  assert.ok(body.references.some(item => item.source_field === "NormalMap" && item.extension === ".sctx"));
+});
+
+test("3D dependency lookup keeps exact metadata-only links non-downloadable", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch("/v1/lookup/3d-assets?global_id=52000001");
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.entity_name, "BarbarianKingGladiator");
+  assert.equal(body.metadata_only_count, 3);
+  assert.equal(body.stored_reference_count, 0);
+  assert.ok(body.references.every(item =>
+    item.binary_status === "EXACT_METADATA_ONLY" &&
+    item.downloadable === false &&
+    item.download_url === null
+  ));
+});
+
+test("3D dependency lookup validates numeric GlobalID input", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch("/v1/lookup/3d-assets?global_id=52000000x");
+  assert.equal(response.status, 400);
 });
 
 test("Vietnamese localization lookup returns the exact TID, text and source row", async () => {
