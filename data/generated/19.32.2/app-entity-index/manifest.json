@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "game_data_version": "19.32.2",
+  "source": "APK-derived generated logic tables",
+  "description": "Grouped entity profiles. Each entity preserves its exact base identity and ordered source rows/levels; values are raw source CSV strings.",
+  "categories": {
+    "buildings": {
+      "entity_count": 109,
+      "chunk_count": 4,
+      "chunk_size": 30,
+      "chunks": [
+        {
+          "path": "app-entity-index/buildings/part-0001.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/buildings/part-0002.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/buildings/part-0003.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/buildings/part-0004.json",
+          "count": 19
+        }
+      ]
+    },
+    "troops": {
+      "entity_count": 213,
+      "chunk_count": 8,
+      "chunk_size": 30,
+      "chunks": [
+        {
+          "path": "app-entity-index/troops/part-0001.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/troops/part-0002.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/troops/part-0003.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/troops/part-0004.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/troops/part-0005.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/troops/part-0006.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/troops/part-0007.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/troops/part-0008.json",
+          "count": 3
+        }
+      ]
+    },
+    "heroes": {
+      "entity_count": 8,
+      "chunk_count": 1,
+      "chunk_size": 30,
+      "chunks": [
+        {
+          "path": "app-entity-index/heroes/part-0001.json",
+          "count": 8
+        }
+      ]
+    },
+    "spells": {
+      "entity_count": 155,
+      "chunk_count": 6,
+      "chunk_size": 30,
+      "chunks": [
+        {
+          "path": "app-entity-index/spells/part-0001.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/spells/part-0002.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/spells/part-0003.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/spells/part-0004.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/spells/part-0005.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/spells/part-0006.json",
+          "count": 5
+        }
+      ]
+    },
+    "traps": {
+      "entity_count": 21,
+      "chunk_count": 1,
+      "chunk_size": 30,
+      "chunks": [
+        {
+          "path": "app-entity-index/traps/part-0001.json",
+          "count": 21
+        }
+      ]
+    },
+    "pets": {
+      "entity_count": 18,
+      "chunk_count": 1,
+      "chunk_size": 30,
+      "chunks": [
+        {
+          "path": "app-entity-index/pets/part-0001.json",
+          "count": 18
+        }
+      ]
+    },
+    "defenses": {
+      "entity_count": 41,
+      "chunk_count": 2,
+      "chunk_size": 30,
+      "chunks": [
+        {
+          "path": "app-entity-index/defenses/part-0001.json",
+          "count": 30
+        },
+        {
+          "path": "app-entity-index/defenses/part-0002.json",
+          "count": 11
+        }
+      ]
+    }
+  }
+}
