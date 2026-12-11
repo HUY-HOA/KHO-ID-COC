@@ -328,6 +328,65 @@ def load_sctx_preview_decoder(catalog_root: Path):
     return decode_sctx, decoded, failures
 
 
+def install_offline_neko_api_stubs() -> None:
+    """Satisfy optional add-on imports without installing or calling its network client."""
+    package = ModuleType("neko_web_api_client")
+    package.__path__ = []
+
+    class Client:
+        def __init__(self, *args, **kwargs):
+            self.disabled = True
+
+    class AssetDescribeType:
+        DATABASE = "DATABASE"
+        USER_FILES = "USER_FILES"
+
+    class ImageConverterLoaders:
+        AUTO = "AUTO"
+
+    class AssetsInputBody(list):
+        pass
+
+    class AssetsReferenceResponse:
+        pass
+
+    class ErrorResponse:
+        pass
+
+    class File:
+        pass
+
+    package.Client = Client
+
+    api_package = ModuleType("neko_web_api_client.api")
+    api_package.__path__ = []
+    assets_module = ModuleType("neko_web_api_client.api.assets")
+    assets_module.post_v1_texture_png = type(
+        "OfflineEndpoint", (), {"sync": staticmethod(lambda **_kwargs: None)}
+    )
+    default_module = ModuleType("neko_web_api_client.api.default")
+    default_module.post_v1_cdn = type(
+        "OfflineEndpoint", (), {"sync": staticmethod(lambda **_kwargs: None)}
+    )
+    models_module = ModuleType("neko_web_api_client.models")
+    models_module.AssetDescribeType = AssetDescribeType
+    models_module.AssetsInputBody = AssetsInputBody
+    models_module.AssetsReferenceResponse = AssetsReferenceResponse
+    models_module.ErrorResponse = ErrorResponse
+    models_module.ImageConverterLoaders = ImageConverterLoaders
+    types_module = ModuleType("neko_web_api_client.types")
+    types_module.File = File
+
+    sys.modules.update({
+        "neko_web_api_client": package,
+        "neko_web_api_client.api": api_package,
+        "neko_web_api_client.api.assets": assets_module,
+        "neko_web_api_client.api.default": default_module,
+        "neko_web_api_client.models": models_module,
+        "neko_web_api_client.types": types_module,
+    })
+
+
 def setup_supercell_addon(addon_root: Path, decode_sctx):
     """Enable the pinned transient Blender extension and disable all remote texture fallbacks."""
     addon_path = str(addon_root.resolve())
@@ -346,6 +405,10 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
         # Blender distributions may already have the bundled glTF importer enabled.
         pass
 
+    # The extension imports the optional Neko client at module load time.
+    # Provide inert symbols only; all network entry points are then explicitly
+    # replaced below, so no request can leave this preview workflow.
+    install_offline_neko_api_stubs()
     import gltf_supercell_io
     gltf_supercell_io.start_asset_worker = lambda: None
 
