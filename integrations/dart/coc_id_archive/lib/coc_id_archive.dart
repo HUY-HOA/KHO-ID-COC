@@ -618,6 +618,68 @@ class CocIdArchiveClient {
   }
 
   /// Resolve one GlobalID and all exact asset-map records in one API request.
+  /// Resolve direct APK GLB/SCTX dependencies for one GlobalID.
+  ///
+  /// Metadata-only references remain visible. Only references with
+  /// downloadable=true can be passed to [download3dAsset].
+  Future<ThreeDAssetLookupResult> lookup3dAssets(String globalId) async {
+    _checkOpen();
+    final id = globalId.trim();
+    if (!RegExp(r'^[0-9]{1,32}$').hasMatch(id)) {
+      throw ArgumentError.value(globalId, 'globalId', 'Expected 1–32 digits.');
+    }
+
+    final json = await _getJson('v1/lookup/3d-assets', {'global_id': id});
+    final catalogJson = json['catalog'];
+    final rows = json['references'];
+    return ThreeDAssetLookupResult(
+      catalog: CatalogProvenance(
+        catalogJson is Map ? Map<String, dynamic>.from(catalogJson) : const {},
+      ),
+      globalId: id,
+      found: json['found'] == true,
+      entityName: json['entity_name']?.toString(),
+      tid: json['tid']?.toString(),
+      totalReferences: (json['total_references'] as num?)?.toInt() ?? 0,
+      storedReferenceCount: (json['stored_reference_count'] as num?)?.toInt() ?? 0,
+      uniqueStoredBinaryCount:
+          (json['unique_stored_binary_count'] as num?)?.toInt() ?? 0,
+      metadataOnlyCount: (json['metadata_only_count'] as num?)?.toInt() ?? 0,
+      references: rows is List
+          ? rows.whereType<Map>().map((row) {
+              return Map<String, dynamic>.from(row);
+            }).toList(growable: false)
+          : const [],
+      raw: Map<String, dynamic>.unmodifiable(json),
+    );
+  }
+
+  /// Download a reference returned by lookup3dAssets(), pinned to the lookup version.
+  /// Metadata-only and unverified references fail closed before network access.
+  Future<File> download3dAsset(
+    Map<String, dynamic> reference, {
+    required String gameDataVersion,
+    required Directory destinationDirectory,
+  }) {
+    _checkOpen();
+    if (reference['downloadable'] != true) {
+      throw StateError(
+        'This 3D reference is metadata-only or has not passed binary verification.',
+      );
+    }
+    final asset = ArchiveAsset({
+      'stored_in_repository': true,
+      'storage_path': reference['storage_path']?.toString() ?? '',
+      'sha256': reference['sha256']?.toString().toLowerCase() ?? '',
+      'asset_filename': reference['source_value']?.toString() ?? '',
+      'asset_type': reference['asset_type']?.toString() ?? 'unknown',
+    });
+    return downloadAsset(
+      asset,
+      gameDataVersion: gameDataVersion,
+      destinationDirectory: destinationDirectory,
+    );
+  }
   Future<GlobalIdLookupResult> lookupGlobalId(String globalId) async {
     final id = globalId.trim();
     if (!RegExp(r'^[0-9]{1,32}$').hasMatch(id)) {
