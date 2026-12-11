@@ -573,8 +573,8 @@
     const displayFields = [
       ["Hitpoints", "HP"],
       ["DPS", "DPS"],
-      ["AttackSpeed", "AttackSpeed (ms)"],
-      ["AltAttackSpeed", "AltAttackSpeed (ms)"],
+      ["AttackSpeed", "AttackSpeed"],
+      ["AltAttackSpeed", "AltAttackSpeed"],
       ["AttackRange", "AttackRange"],
       ["Speed", "Speed"],
       ["HousingSpace", "HousingSpace"],
