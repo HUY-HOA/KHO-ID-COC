@@ -412,3 +412,32 @@ The generated file is only a review index. It does not create or update canonica
 ## 29. SC v6 preview allowlist refinement — 11/12/2026
 
 The SC v6 preview builder now derives an exact allowlist from `logic-asset-links`: only direct GlobalID source rows with a matched `(SWF path, ExportName)` tuple and the same stored SC asset are rendered. Continuation-level rows stay context-only and are excluded from direct-item rendering. This prevents redundant rendering of unrelated exports and avoids visually promoting an inherited level row to its own item.
+
+
+## 30. Exact 3D dependency lookup integration — 11/12/2026
+
+Continue from main after commit `89d63d7db916d2957031179fe28f440a45110370` (Dart SDK CI success) and the immediately following status-document commit. Read `docs/CURRENT-STATUS.md` Section 38 for the validated metrics and CI links before further edits.
+
+### Files added/updated in this development pass
+- Added `scripts/query-3d-assets.py`: summary and exact APK source-row lookup for GlobalID/name/TID/path/field, search and stored-only filtering.
+- Added `tests/test-query-3d-assets.py` (seven regression tests) and `.github/workflows/test-query-3d-assets.yml` (compile, tests and active catalog smoke test).
+- Updated `docs/community/app.js` to show exact 3D field references in the GlobalID detail panel. Only API-marked downloadable assets with a same-origin archive URL receive a link. Metadata-only references remain visible.
+- Bumped `docs/community/service-worker.js` shell to `coc-id-community-shell-v6`.
+- Updated `integrations/android/ClashArchiveClient.kt` and Android README: `lookup3dAssets`, guarded `download3dAsset`, and `lookup3dAssetsAsync`.
+- Updated `integrations/dart/coc_id_archive/lib/coc_id_archive.dart`, Dart tests and Dart README: typed 3D lookup response, async lookup and guarded checksum-verified download.
+- Updated `tests/test-community-integration.py`, root README and `docs/INTEGRATION.md`.
+- Updated this file and `docs/CURRENT-STATUS.md` to preserve the exact progress and validation.
+
+### Passing CI
+- CLI 3D: run 48724172293 — success.
+- Community/API integration: run 48723872714 — success.
+- Dart SDK: run 48724261997 — success, including format, static analysis and tests.
+
+### Source limits and next safe work
+- The existing logic 3D builder already scans 5,284 rows across 93 populated logic tables; the current exact `sc3d/` links all come from `logic/skins` (1,472 refs, 339 direct GlobalIDs). Do not claim wider direct-ID coverage unless a fresh APK/source index provides new exact references.
+- 215 links have stored binaries verified by exact size/SHA-256; 1,257 are exact metadata-only links. Do not expose metadata-only downloads.
+- GLB structural audit: all 422 containers/integrity checks pass, but standard glTF JSON parsing count is 0; all are preserved Supercell Odin FLA2 payloads. A compatible decoder/renderer and runtime render test remain outstanding.
+- Canonical artwork mappings remain 0; 1,904 binary visual candidates remain `NEEDS_REVIEW`. Do not infer Base, role, level, form, or identity from filenames.
+- The API endpoint source is in GitHub. Cloudflare production deployment has not been performed in this pass; inspect the deployed Worker version and smoke-test only in a separately authorized rollout. Do not claim the new route is live until verified.
+- No APK build was produced. Do not build an APK unless the user explicitly says `BUILD APK`.
+- Preserve the owner-supplied APK as the only canonical ID source. Keep community/third-party IDs out of the canonical catalog; official artwork is a separate rights/provenance review.
