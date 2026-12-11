@@ -37,6 +37,12 @@
           <option value="short_id">ShortID</option>
           <option value="uuid">UUID</option>
           <option value="path">Đường dẫn asset</option>
+          <option value="tid_localization">Dịch TID / InfoTID</option>
+        </select>
+        <label class="sr-only" for="localization-language">Ngôn ngữ bản dịch</label>
+        <select id="localization-language" aria-label="Ngôn ngữ bản dịch" hidden>
+          <option value="vi">Tiếng Việt · vi</option>
+          <option value="en">English · en</option>
         </select>
         <label class="sr-only" for="search-input">Giá trị cần tra cứu</label>
         <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Nhập GlobalID, Town Hall, TID_BUILDING...">
