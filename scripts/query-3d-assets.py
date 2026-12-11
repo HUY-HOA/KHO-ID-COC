@@ -161,7 +161,8 @@ def main() -> int:
         "report_scope": report.get("scope"),
     }
     if args.summary:
-        payload["summary"] = report.get("summary", build_summary(records))
+        payload["summary"] = build_summary(records)
+        payload["source_summary"] = report.get("summary", {})
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0
 
