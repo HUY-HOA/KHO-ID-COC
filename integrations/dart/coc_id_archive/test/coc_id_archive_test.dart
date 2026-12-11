@@ -120,10 +120,9 @@ void main() {
               },
               'query': {'namespace': requestedNamespace, 'value': value},
               'found': true,
-              'matched_index_record': {
-                requestedNamespace == 'short_id' ? 'short_id' : 'uuid': value,
-                'asset_keys': ['uuid:test'],
-              },
+              'matched_index_record': requestedNamespace == 'short_id'
+                  ? {'short_id': value, 'asset_keys': ['uuid:test']}
+                  : {'uuid': value, 'asset_keys': ['uuid:test']},
               'assets': [
                 {
                   'asset_key': 'uuid:test',
