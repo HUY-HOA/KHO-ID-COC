@@ -73,6 +73,18 @@ if (!detail.found) {
 
 The result includes the source row references, exact asset records, unresolved mappings and the catalog version. It does not silently infer missing IDs or artwork.
 
+## Look up ShortID, UUID or asset path
+
+The Dart SDK keeps these namespaces separate:
+
+```dart
+final byShortId = await archive.lookupShortId('3788967');
+final byUuid = await archive.lookupUuid('1a94981f-0244-3a4c-c2af-c19c01806abd');
+final byPath = await archive.lookupAssetPath('sc/buildings.sc');
+```
+
+Each lookup returns the exact matched reverse-index record and asset metadata. It does not convert the supplied value into another identifier type.
+
 ## Download and verify an asset
 
 ```dart
