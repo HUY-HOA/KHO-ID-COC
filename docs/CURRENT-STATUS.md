@@ -576,3 +576,38 @@ Validation:
 - API Worker remains deployed at 100% traffic with the asset-identifier route; see section 31 for deployment/version IDs.
 
 The browser continues to distinguish metadata-only records from stored binaries and only displays a binary link when `stored_in_repository=true` with an exact storage path.
+
+
+## 33. Source-backed TID/InfoTID localization for apps — 2026-12-11
+
+PR [#8](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/8) merged to `main` at commit `6665c9a52f009723d0b9f3b1491a1f921dabed35`.
+
+The public read-only API now exposes:
+- `GET /v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi`
+- `GET /v1/lookup/localization?tid=TID_BUILDING_CANNON&language=en`
+
+The endpoint uses the exact versioned APK-derived localization table for the requested language. Default language is `vi`; `en` maps to `localization/texts.csv`. It does not machine-translate, silently substitute another locale, or invent missing text. Invalid TID values and locale codes not present in the active catalog are rejected. Results preserve TID, language, table, source CSV, source row index, text column and exact text. KV caching is keyed by game-data version, language and TID.
+
+Verified against the checked-in catalog:
+- `TID_BUILDING_CANNON`, `vi` → `Đại bác`, source `localization/vi.csv`, row 18.
+- `TID_BUILDING_CANNON`, `en` → `Cannon`, source `localization/texts.csv`, row 18.
+
+Both app SDKs expose `lookupLocalization()`:
+- Kotlin: `integrations/android/ClashArchiveClient.kt`, default language `vi`.
+- Dart/Flutter: `integrations/dart/coc_id_archive/lib/coc_id_archive.dart`, with typed `LocalizationLookupResult` / `LocalizationEntry`.
+
+The API Worker was redeployed on 2026-12-11:
+- Worker deployment ID: `626391a6-26f1-4688-a5cc-54b4923a9ae6`.
+- Worker version ID: `59ed712e-ec3c-4762-b6b1-cadfe38987ee`.
+- Traffic allocation: 100%.
+- Existing KV `COC_ID_CACHE`, D1 `DB`, observability and workers.dev subdomain were retained.
+
+Validation:
+- PR integration/runtime workflow [48710172341](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710172341): success; real catalog returns both localized strings and source row provenance; validates unsupported-language behavior and the overall API/PWA contracts.
+- PR ID lookup workflow [48710172357](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710172357): success.
+- PR Dart SDK workflow [48710172351](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710172351): success after changing the Vietnamese HTTP mock to UTF-8 bytes; `dart format`, `dart analyze` and all 10 unit tests passed.
+- Main integration workflow [48710322352](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710322352): success.
+- Main ID lookup workflow [48710322395](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710322395): success.
+- Main Dart SDK workflow [48710322424](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710322424): success; formatting, analysis and tests all passed.
+
+The localization client is ready for app integration. It returns source-backed strings; it does not add an automatic translation engine or replace localization tables embedded in the official game client.
