@@ -324,7 +324,7 @@ The APK-backed numeric VillageType selector is now decoded from the same-build \
 
 ## Community browser and app integration clients
 
-- Static community browser/PWA: [docs/community](docs/community/) — explicit selector for GlobalID/name/TID, ShortID, UUID or asset path; uses the same app-facing API and loads details on demand.
+- Static community browser/PWA: [docs/community](docs/community/) — explicit selector for GlobalID/name/TID, ShortID, UUID, asset path or TID/InfoTID localization (`vi`/`en`); shows translated text with source CSV/row provenance.
 - Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file with GlobalID search/detail, ShortID/UUID/path lookup and version-pinned SHA-256-verified downloads.
 - Flutter/Dart SDK: [integrations/dart/coc_id_archive/README.md](integrations/dart/coc_id_archive/README.md) — typed async client for GlobalID and asset-namespace lookups, streamed downloads and SHA-256 verification.
 - Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
