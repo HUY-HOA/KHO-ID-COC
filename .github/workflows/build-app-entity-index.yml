@@ -41,4 +41,15 @@ jobs:
             exit 0
           fi
           git commit -m "data(entities): refresh active game entity profile index"
-          git push origin main
+          # The generated catalog can race with source/docs commits on main.
+          # Rebase only this generated-data commit; never force-push over user changes.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main update (attempt $attempt); retrying."
+          done
+          echo "Could not publish the generated index after three safe retries." >&2
+          exit 1
