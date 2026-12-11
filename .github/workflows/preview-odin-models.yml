@@ -104,6 +104,12 @@ jobs:
           git -C /tmp/gltf-Supercell-IO checkout --detach b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4
           test -f /tmp/gltf-Supercell-IO/LICENSE
           grep -q 'GPL-3.0' /tmp/gltf-Supercell-IO/gltf_supercell_io/blender_manifest.toml
+          extension_dir="$HOME/.config/blender/5.2/extensions/user_default"
+          mkdir -p "$extension_dir"
+          rm -rf "$extension_dir/gltf_supercell_io"
+          cp -a /tmp/gltf-Supercell-IO/gltf_supercell_io "$extension_dir/gltf_supercell_io"
+          test -f "$extension_dir/gltf_supercell_io/blender_manifest.toml"
+          test -f "$extension_dir/gltf_supercell_io/__init__.py"
 
       - name: Render exact APK-linked Odin geometry candidates
         run: |
