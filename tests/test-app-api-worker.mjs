@@ -331,10 +331,20 @@ test("game entity lookup resolves hero and spell profiles by exact TID", async (
   assert.equal(spellBody.entity.levels[0].fields.Damage, "150");
 });
 
-test("extended entity categories resolve Hero Equipment and preserve exact level provenance", async () => {
+test("Hero Equipment profiles preserve source levels and reused TIDs stay explicitly ambiguous", async () => {
   const runtime = await createRuntime();
-  const response = await runtime.dispatch(
+  const ambiguousResponse = await runtime.dispatch(
     "/v1/lookup/game-entity?value=TID_GEAR_TITLE_BARBARIAN_CROWN&category=hero_equipment"
+  );
+  assert.equal(ambiguousResponse.status, 200);
+  const ambiguousBody = await ambiguousResponse.json();
+  assert.equal(ambiguousBody.found, true);
+  assert.equal(ambiguousBody.ambiguous, true);
+  assert.ok(ambiguousBody.match_count > 1);
+  assert.equal(ambiguousBody.entity, null);
+
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=Barbarian%20Puppet&category=hero_equipment"
   );
   assert.equal(response.status, 200);
   const body = await response.json();
@@ -350,14 +360,24 @@ test("extended entity categories resolve Hero Equipment and preserve exact level
   assert.equal(body.entity.level_count, body.entity.source_row_count);
 });
 
-test("capital troop profiles recognize TroopLevel instead of treating it as an unlevelled row", async () => {
+test("capital troop profiles recognize TroopLevel while duplicate TIDs remain ambiguous", async () => {
   const runtime = await createRuntime();
-  const response = await runtime.dispatch(
+  const ambiguousResponse = await runtime.dispatch(
     "/v1/lookup/game-entity?value=TID_SUPER_BARBARIANS&category=capital_troops"
+  );
+  assert.equal(ambiguousResponse.status, 200);
+  const ambiguousBody = await ambiguousResponse.json();
+  assert.equal(ambiguousBody.found, true);
+  assert.equal(ambiguousBody.ambiguous, true);
+  assert.equal(ambiguousBody.entity, null);
+
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=Super%20Barbarian&category=capital_troops"
   );
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.found, true);
+  assert.equal(body.ambiguous, false);
   assert.equal(body.entity.source_table, "logic/capital_characters");
   assert.equal(body.entity.levels[0].level, "1");
   assert.equal(body.entity.levels[0].level_field, "TroopLevel");
