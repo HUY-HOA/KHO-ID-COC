@@ -462,8 +462,18 @@ test("reused Lightning TID is explicitly ambiguous across source spell rows", as
 test("extended profiles resolve hero equipment, Capital Hall and mini-level records", async () => {
   const runtime = await createRuntime();
 
-  const equipmentResponse = await runtime.dispatch(
+  const ambiguousEquipmentResponse = await runtime.dispatch(
     "/v1/lookup/game-entity?value=TID_GEAR_TITLE_BARBARIAN_CROWN&category=hero_equipment"
+  );
+  assert.equal(ambiguousEquipmentResponse.status, 200);
+  const ambiguousEquipmentBody = await ambiguousEquipmentResponse.json();
+  assert.equal(ambiguousEquipmentBody.found, true);
+  assert.equal(ambiguousEquipmentBody.ambiguous, true);
+  assert.ok(ambiguousEquipmentBody.match_count > 1);
+  assert.equal(ambiguousEquipmentBody.entity, null);
+
+  const equipmentResponse = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=Barbarian%20Puppet&category=hero_equipment"
   );
   assert.equal(equipmentResponse.status, 200);
   const equipmentBody = await equipmentResponse.json();
