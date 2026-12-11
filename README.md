@@ -344,6 +344,6 @@ The community browser/PWA is already served by Cloudflare Workers. The read-only
 - TID localization: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` (returns exact source text, e.g. Đại bác, with row provenance)
 - Game entity search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/game-entities?q=Barbarian&category=troops`
 - Game entity profile: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/game-entity?value=4000000&category=troops` (all levels with source row provenance)
-- Game entity groups: 26 categories including core village, hero equipment, Clan Capital, obstacles, scenery, skins, apprentices and seasonal defenses (all source rows preserved)
+- Game entity groups: 26 APK-backed category views are present in the GitHub-generated index and API source. The deployed Cloudflare Worker remains on the previous category set until the separate Cloudflare rollout is completed.
 - OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
 - Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
