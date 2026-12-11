@@ -74,8 +74,15 @@ jobs:
         run: |
           set -euo pipefail
           echo "BLENDER_BIN=/opt/blender-5.2.5/blender" >> "$GITHUB_ENV"
-          python_bin="$(find /opt/blender-5.2.5 -type f \( -name 'python3.11' -o -name 'python3.12' \) | head -n 1)"
-          test -n "$python_bin"
+          python_bin="$(find -L /opt/blender-5.2.5 -type f \( -name 'python3.11' -o -name 'python3.12' \) | head -n 1)"
+          if [ -z "$python_bin" ]; then
+            python_bin="$(find -L /opt/blender-5.2.5 -type f -name 'python3.*' | head -n 1)"
+          fi
+          if [ -z "$python_bin" ]; then
+            echo "Could not find Blender's embedded Python interpreter:"
+            find /opt/blender-5.2.5 -maxdepth 6 \( -type f -o -type l \) -path '*/python/bin/*' -print | head -n 80
+            exit 1
+          fi
           echo "BLENDER_PYTHON=$python_bin" >> "$GITHUB_ENV"
           "$python_bin" --version
 
