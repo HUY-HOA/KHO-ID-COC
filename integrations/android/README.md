@@ -114,6 +114,44 @@ val text = translation.translations.firstOrNull()?.optString("text")
 
 The result includes the translated text and exact source table/file/row for audit. The default language is Vietnamese (`vi`); the English base table uses `en`. The API only accepts language tables present in the current catalog.
 
+## Exact 3D model and texture dependencies
+
+Resolve the direct APK source-field links for a GlobalID. The result includes geometry, texture, normal map, material map and emission map references; metadata-only links remain visible.
+
+```kotlin
+lifecycleScope.launch {
+    try {
+        val dependencies = withContext(Dispatchers.IO) {
+            archive.lookup3dAssets("52000000")
+        }
+
+        render3dDependencyRows(
+            entityName = dependencies.entityName,
+            references = dependencies.references,
+            gameDataVersion = dependencies.gameDataVersion
+        )
+
+        val geometry = dependencies.references.firstOrNull {
+            it.optString("source_field") == "Geometry" &&
+                it.optBoolean("downloadable", false)
+        }
+
+        if (geometry != null) {
+            val modelFile = withContext(Dispatchers.IO) {
+                archive.download3dAsset(geometry, dependencies.gameDataVersion)
+            }
+            // Pass the verified GLB file to a compatible renderer.
+        }
+    } catch (error: Exception) {
+        showError(error.message ?: "3D dependency lookup failed")
+    }
+}
+```
+
+Use `downloadable=true` as the gate. The client also validates SHA-256 during download and pins the transfer to the lookup's catalog version. Metadata-only records are not downloadable. A successful download does not prove the 3D model is renderer-ready: the app must still handle the actual GLB/Odin format and its exact material/texture dependencies.
+
+The blocking methods are `lookup3dAssets()` and `download3dAsset()`; network calls must run on a background thread. An Executor wrapper, `lookup3dAssetsAsync()`, is also available.
+
 ## Download a verified binary
 
 Only entries with `stored_in_repository=true` contain a stored binary. Pin the download to the version returned by the lookup:
