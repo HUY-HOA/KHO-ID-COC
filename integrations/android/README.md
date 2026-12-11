@@ -174,9 +174,9 @@ val profile = archive.lookupTroop("4000000").entity
 profile?.levels?.forEach { level ->
     val hp = level.fields.optString("Hitpoints")
     val dps = level.fields.optString("DPS")
-    val attackSpeedMs = level.fields.optString("AttackSpeed")
+    val attackSpeedValue = level.fields.optString("AttackSpeed")
     // Preserve source values; parse explicitly if calculations are needed.
 }
 ```
 
-Generic methods: `searchGameEntities(query, category?, limit)` and `lookupGameEntity(value, category?)`. Convenience methods: `lookupBuilding()`, `lookupDefense()`, `lookupTroop()`, `lookupHero()` and `lookupSpell()`. Profiles include ordered levels, source table/file/row indices and raw source fields. Numeric-looking values remain strings as stored; the SDK does not invent conversions or fill blank data.
+Generic methods: `searchGameEntities(query, category?, limit)` and `lookupGameEntity(value, category?)`. Convenience methods: `lookupBuilding()`, `lookupDefense()`, `lookupTroop()`, `lookupHero()` and `lookupSpell()`. Profiles include ordered levels, source table/file/row indices and raw source fields. Numeric-looking values remain strings as stored; the SDK does not invent conversions or fill blank data, and does not assign a time unit to the source `AttackSpeed` field.
