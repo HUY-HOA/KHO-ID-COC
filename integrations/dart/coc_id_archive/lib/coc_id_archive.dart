@@ -172,9 +172,13 @@ class GameEntityLevel {
     required this.level,
     required this.sourceRowIndex,
     required this.fields,
+    this.levelField,
+    this.rowKind = 'level',
   });
 
   final String? level;
+  final String? levelField;
+  final String rowKind;
   final int sourceRowIndex;
   final Map<String, dynamic> fields;
 
@@ -182,6 +186,8 @@ class GameEntityLevel {
     final fields = json['fields'];
     return GameEntityLevel(
       level: json['level']?.toString(),
+      levelField: json['level_field']?.toString(),
+      rowKind: json['row_kind']?.toString() ?? 'level',
       sourceRowIndex: (json['source_row_index'] as num?)?.toInt() ?? 0,
       fields: fields is Map
           ? Map<String, dynamic>.unmodifiable(Map<String, dynamic>.from(fields))
@@ -204,6 +210,7 @@ class GameEntitySummary {
     required this.sourceFile,
     required this.sourceRowIndex,
     required this.levelCount,
+    required this.sourceRowCount,
   });
 
   final String category;
@@ -218,6 +225,7 @@ class GameEntitySummary {
   final String sourceFile;
   final int sourceRowIndex;
   final int levelCount;
+  final int sourceRowCount;
 
   factory GameEntitySummary.fromJson(Map<String, dynamic> json) {
     String? optionalString(String key) {
@@ -238,6 +246,8 @@ class GameEntitySummary {
       sourceFile: json['source_file']?.toString() ?? '',
       sourceRowIndex: (json['source_row_index'] as num?)?.toInt() ?? 0,
       levelCount: (json['level_count'] as num?)?.toInt() ?? 0,
+      sourceRowCount: (json['source_row_count'] as num?)?.toInt() ??
+          (json['level_count'] as num?)?.toInt() ?? 0,
     );
   }
 }
@@ -478,13 +488,12 @@ class CocIdArchiveClient {
   }
 
   static const _gameEntityCategories = {
-    'buildings',
-    'defenses',
-    'troops',
-    'heroes',
-    'spells',
-    'traps',
-    'pets',
+    'buildings', 'defenses', 'troops', 'heroes', 'spells', 'traps', 'pets',
+    'hero_equipment', 'guardians', 'squads',
+    'capital_buildings', 'capital_troops', 'capital_spells', 'capital_traps',
+    'capital_districts', 'capital_squads', 'obstacles', 'capital_obstacles',
+    'scenery', 'skins', 'village_objects', 'capital_village_objects',
+    'apprentices', 'seasonal_defenses', 'seasonal_defense_archetypes', 'mini_levels'
   };
 
   void _validateGameEntityCategory(String? category) {
