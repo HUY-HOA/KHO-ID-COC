@@ -279,13 +279,97 @@
 
       renderSourceReferences(payload.global_id_record);
       renderAssets(Array.isArray(payload.assets) ? payload.assets : []);
-      setStatus("Đã tải chi tiết GlobalID " + globalId + ".", false);
+      await append3dDependencies(globalId, state.gameVersion, requestId);
+      setStatus("Đã tải chi tiết GlobalID " + globalId + " và trạng thái phụ thuộc 3D.", false);
     } catch (error) {
       if (requestId !== detailSequence) return;
       ui.detailSummary.replaceChildren(makeElement("p",
         error.message || String(error), "empty-state"));
       ui.assetResults.replaceChildren(makeElement("p",
         "Không tải được asset map. Thử lại khi kết nối ổn định.", "empty-state"));
+    }
+  }
+
+  async function append3dDependencies(globalId, version, requestId) {
+    const section = makeElement("section", undefined, "reference-list");
+    section.appendChild(makeElement("h3", "Model 3D và texture từ APK"));
+    section.appendChild(makeElement("p",
+      "Đang kiểm tra Geometry, Texture, NormalMap, MaterialMap và EmissionMap…",
+      "muted"));
+    ui.assetResults.appendChild(section);
+
+    try {
+      const payload = await getApiJson("v1/lookup/3d-assets", { global_id: globalId });
+      if (requestId !== detailSequence) return;
+      section.replaceChildren();
+      section.appendChild(makeElement("h3", "Model 3D và texture từ APK"));
+
+      const catalog = payload.catalog || {};
+      const references = Array.isArray(payload.references) ? payload.references : [];
+      const counts = [
+        formatCount(payload.total_references) + " tham chiếu",
+        formatCount(payload.stored_reference_count) + " binary đã lưu",
+        formatCount(payload.metadata_only_count) + " chỉ metadata"
+      ];
+      section.appendChild(makeElement("p",
+        counts.join(" · ") + " · fingerprint " + (catalog.game_data_version || version),
+        "muted"));
+
+      if (!references.length) {
+        section.appendChild(makeElement("p",
+          "Chưa có tham chiếu 3D trực tiếp theo GlobalID này trong các bảng logic đã lập chỉ mục.",
+          "empty-state"));
+        return;
+      }
+
+      for (const reference of references) {
+        const card = makeElement("article", undefined, "reference-card");
+        const field = String(reference.source_field || "3D asset");
+        const sourcePath = String(reference.source_value || "—");
+        card.appendChild(makeElement("strong", field + " · " + sourcePath));
+
+        const binaryStatus = String(reference.binary_status || "UNKNOWN");
+        const statusText = reference.downloadable === true
+          ? "Binary có trong kho và đã xác minh size/SHA-256"
+          : binaryStatus === "EXACT_METADATA_ONLY"
+            ? "Có metadata chính xác nhưng APK snapshot không lưu binary"
+            : "Chưa đủ điều kiện tải binary";
+        card.appendChild(makeElement("div",
+          statusText + " · " + String(reference.asset_type || "unknown type"),
+          "reference-meta"));
+
+        if (reference.downloadable === true && typeof reference.download_url === "string") {
+          const downloadUrl = new URL(reference.download_url, window.location.origin);
+          if (downloadUrl.origin === window.location.origin &&
+              downloadUrl.pathname.startsWith("/data/generated/")) {
+            const link = makeElement("a", "Mở / tải binary đã xác minh ↗", "asset-link");
+            link.href = downloadUrl.toString();
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            card.appendChild(link);
+          }
+        }
+
+        if (reference.sha256) {
+          card.appendChild(makeElement("div",
+            "SHA-256: " + reference.sha256, "reference-meta"));
+        }
+        if (reference.source_file || reference.source_row_index !== undefined) {
+          card.appendChild(makeElement("div",
+            "Nguồn: " + (reference.source_file || reference.source_table || "APK") +
+              " · dòng " + (reference.source_row_index ?? "—"),
+            "reference-meta"));
+        }
+        section.appendChild(card);
+      }
+    } catch (error) {
+      if (requestId !== detailSequence) return;
+      section.replaceChildren(
+        makeElement("h3", "Model 3D và texture từ APK"),
+        makeElement("p",
+          "Không tải được danh mục phụ thuộc 3D: " + (error.message || String(error)),
+          "muted")
+      );
     }
   }
 
