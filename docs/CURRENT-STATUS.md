@@ -633,3 +633,77 @@ Validation:
 - Main ID lookup suite [48710653342](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48710653342): success.
 
 The PWA remains a browser-based reference client; Kotlin and Dart/Flutter SDKs remain the preferred in-app integration interfaces.
+
+
+## 35. Source-backed game entity profiles — 2026-12-11
+
+PR [#9](https://github.com/HUY-HOA/Clash-of-Clans-ID/pull/9) merged to `main` at commit `0a8b2c07d32bb72cc86f92128768d529c09a3329`.
+
+### Versioned entity index
+
+Catalog `19.32.2` now includes a generated `app-entity-index` with the following named-object groups:
+
+| Category | Grouped entities |
+|---|---:|
+| Buildings | 109 |
+| Defenses (subset of buildings) | 41 |
+| Troops / units | 213 |
+| Heroes | 8 |
+| Spells | 155 |
+| Traps | 21 |
+| Pets | 18 |
+
+Each object stores its base identity, category, GlobalID where present, TID, InfoTID, source table/file/row and ordered `levels[]`. Each level preserves the original source row index and all non-empty fields as strings. No DPS/AttackSpeed unit conversion, derived-stat calculation, missing-value filling or inferred mapping is performed. Some source rows intentionally have no GlobalID. Reused TIDs (for example the Cannon and Lightning source entries) are returned as ambiguous; callers can use GlobalID to select the exact object.
+
+### App-facing API
+
+- `GET /v1/search/game-entities?q=Barbarian&category=troops` — search by name, GlobalID, TID or InfoTID; returns source-backed summaries.
+- `GET /v1/lookup/game-entity?value=4000000&category=troops` — full object profile with all source level rows.
+- Supported category filters: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets`.
+- If a query matches multiple records, the API returns `ambiguous=true`, the exact match list, and `entity=null`; it never silently picks one.
+
+### SDKs and PWA
+
+- Dart/Flutter: `searchGameEntities()`, `lookupGameEntity()`, typed summary/profile/level models.
+- Android/Kotlin: same generic methods plus `lookupBuilding()`, `lookupDefense()`, `lookupTroop()`, `lookupHero()` and `lookupSpell()`.
+- Community PWA: a dedicated `Hồ sơ đối tượng trong game` mode, group selector, searchable result cards, per-level statistics table and expandable raw source JSON.
+
+### Reproducible generation
+
+`scripts/build-app-entity-index.py` builds the index from the active catalog in `data/latest.json`. Workflow `Build app entity profile index` refreshes it when the active pointer or logic source tables change. The integration pipeline also runs `python scripts/build-app-entity-index.py --check` to ensure the committed files exactly match generated source data.
+
+### Cloudflare deployment
+
+API Worker `coc-id-lio-api` was redeployed on 2026-12-11:
+- Deployment ID: `c9625fc8-7f27-4348-b806-7aa67fcb0d8b`.
+- Worker version ID: `c422f41a-ac3f-46f5-91f9-41bdc594c02d`.
+- Traffic allocation: 100%.
+- Existing KV `COC_ID_CACHE`, D1 `DB`, observability and workers.dev domain retained.
+- Health capabilities now include `game-entity-search` and `game-entity-lookup`.
+
+### Final validation
+
+- PR Community/API integration [48720124685](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720124685): success; 22 API runtime tests, generated index `--check`, OpenAPI and integration contract tests.
+- PR Dart SDK [48720124664](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720124664): success; format, analyze and unit tests.
+- PR ID tools [48720124710](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720124710): success.
+- Main Community/API integration [48720270290](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720270290): success.
+- Main Dart SDK [48720270311](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720270311): success.
+- Main ID tools [48720270342](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720270342): success.
+- Main index refresh [48720270393](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720270393): success.
+- PWA game-entity UI integration [48720536303](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720536303): success.
+- PWA ID/API lookup [48720536358](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720536358): success.
+
+## 36. PWA game entity profile mode — 2026-12-11
+
+The public community browser now offers `Hồ sơ đối tượng trong game` as a separate search mode:
+- Search all categories or filter to buildings, defenses, troops, heroes, spells, traps or pets.
+- Result cards show name, available GlobalID/TID, category, level count and source file.
+- Selecting a result loads the exact API profile; GlobalID is preferred, otherwise the selected category's TID/name is used.
+- Profiles display a per-level table (HP, DPS, AttackSpeed, range, speed, housing space, cost, resource and other available fields) and expandable raw JSON.
+- Ambiguous TIDs display their match list instead of selecting one.
+
+The PWA shell cache was bumped to `coc-id-community-shell-v5`. Community Worker already serves mutable app-shell files with `Cache-Control: no-cache` and dynamically proxies the GitHub main source, so the UI change uses the existing 100%-traffic Community Worker deployment without replacing its routing or API proxy.
+
+Validation:
+- Main Community/API integration [48720536303](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720536303): success, including browser JS, service worker, API runtime, entity-index reproducibility and static PWA contracts.
+- Main ID lookup [48720536358](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48720536358): success.
