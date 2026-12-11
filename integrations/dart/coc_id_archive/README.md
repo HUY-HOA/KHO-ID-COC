@@ -119,6 +119,38 @@ if (storedAssets.isNotEmpty) {
 
 Downloads are streamed to a temporary file. The SDK calculates SHA-256 while writing and only moves the file into the cache when the checksum matches. Existing cache entries are re-hashed before reuse. The lookup's catalog version is required so a catalog update cannot mix metadata and binary files.
 
+## Exact 3D model and texture dependencies
+
+Resolve the exact APK source-field links for a GlobalID. The lookup keeps geometry, texture, normal map, material map and emission map references separate, including metadata-only entries.
+
+```dart
+final dependencies = await archive.lookup3dAssets('52000000');
+
+print('Entity: ${dependencies.entityName}');
+print('Stored binaries: ${dependencies.storedReferenceCount}');
+print('Metadata-only: ${dependencies.metadataOnlyCount}');
+
+final geometry = dependencies.references.cast<Map<String, dynamic>?>().firstWhere(
+  (reference) =>
+      reference?['source_field'] == 'Geometry' &&
+      reference?['downloadable'] == true,
+  orElse: () => null,
+);
+
+if (geometry != null) {
+  final model = await archive.download3dAsset(
+    geometry,
+    gameDataVersion: dependencies.catalog.gameDataVersion,
+    destinationDirectory: Directory(appCacheDirectory),
+  );
+  // Pass the checksum-verified raw GLB to a compatible renderer.
+}
+```
+
+Only references with `downloadable=true` are accepted by `download3dAsset()`. The SDK pins the binary download to the lookup's catalog version and verifies SHA-256 before exposing the file. Metadata-only references remain queryable but are not downloadable. This transport layer does not decode the proprietary Odin/GLB material pipeline or render SC/SCTX/SI assets.
+
+The endpoint is `GET /v1/lookup/3d-assets?global_id=52000000`. Source rows currently cover the exact `logic/skins` 3D references; absence of a result does not mean the game has no 3D assets for an entity.
+
 ## Flutter repository example
 
 ```dart
