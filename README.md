@@ -324,7 +324,7 @@ The APK-backed numeric VillageType selector is now decoded from the same-build \
 
 ## Community browser and app integration clients
 
-- Static community browser/PWA: [docs/community](docs/community/) — explicit modes for GlobalID, ShortID, UUID, asset path, TID localization (`vi`/`en`) and full game entity profiles across 7 categories with per-level source fields.
+- Static community browser/PWA: [docs/community](docs/community/) — explicit modes for GlobalID, ShortID, UUID, asset path, TID localization (`vi`/`en`) and full game entity profiles across 26 category views with per-level source fields.
 - Android starter client: [integrations/android/README.md](integrations/android/README.md) — one Kotlin file with GlobalID search/detail, ShortID/UUID/path lookup and version-pinned SHA-256-verified downloads.
 - Flutter/Dart SDK: [integrations/dart/coc_id_archive/README.md](integrations/dart/coc_id_archive/README.md) — typed async client for GlobalID, asset namespaces, full game-entity profiles, localization and SHA-256-verified downloads.
 - Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
@@ -344,6 +344,6 @@ The community browser/PWA is already served by Cloudflare Workers. The read-only
 - TID localization: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` (returns exact source text, e.g. Đại bác, with row provenance)
 - Game entity search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/game-entities?q=Barbarian&category=troops`
 - Game entity profile: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/game-entity?value=4000000&category=troops` (all levels with source row provenance)
-- Game entity groups: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets` (all level rows preserved from the source tables)
+- Game entity groups: 26 categories including core village, hero equipment, Clan Capital, obstacles, scenery, skins, apprentices and seasonal defenses (all source rows preserved)
 - OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
 - Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
