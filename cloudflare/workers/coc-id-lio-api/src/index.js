@@ -494,7 +494,14 @@ async function lookupLocalization(url, env, ctx, method) {
 }
 
 
-const GAME_ENTITY_CATEGORIES = ["buildings", "defenses", "troops", "heroes", "spells", "traps", "pets"];
+const GAME_ENTITY_CATEGORIES = [
+  "buildings", "defenses", "troops", "heroes", "spells", "traps", "pets",
+  "hero_equipment", "guardians", "squads",
+  "capital_buildings", "capital_troops", "capital_spells", "capital_traps",
+  "capital_districts", "capital_squads", "obstacles", "capital_obstacles",
+  "scenery", "skins", "village_objects", "capital_village_objects",
+  "apprentices", "seasonal_defenses", "seasonal_defense_archetypes", "mini_levels"
+];
 
 function gameEntitySummary(entity) {
   return {
@@ -509,7 +516,8 @@ function gameEntitySummary(entity) {
     source_table: entity.source_table,
     source_file: entity.source_file,
     source_row_index: entity.source_row_index,
-    level_count: entity.level_count
+    level_count: entity.level_count,
+    source_row_count: entity.source_row_count ?? entity.level_count ?? 0
   };
 }
 
