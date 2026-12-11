@@ -21,6 +21,7 @@
   const ui = {
     form: document.getElementById("search-form"),
     input: document.getElementById("search-input"),
+    namespace: document.getElementById("search-namespace"),
     status: document.getElementById("status"),
     stats: document.getElementById("stats"),
     results: document.getElementById("results"),
@@ -286,30 +287,136 @@
     }
   }
 
-  ui.form.addEventListener("submit", async event => {
-    event.preventDefault();
-    const query = ui.input.value.trim();
-    const requestId = ++searchSequence;
-    if (!query) {
-      renderSearchResults([]);
-      ui.detail.hidden = true;
-      setStatus("Nhập GlobalID, tên, TID hoặc bảng nguồn để tra cứu.", false);
+  function renderAssetIdentifierResult(payload) {
+    ui.results.replaceChildren();
+    const record = payload.matched_index_record || {};
+    const namespace = payload.query && payload.query.namespace || "asset";
+    const value = payload.query && payload.query.value || "";
+    ui.resultCount.textContent = payload.found ? "1" : "0";
+    if (!payload.found) {
+      ui.results.appendChild(makeElement("p",
+        "Không tìm thấy định danh chính xác trong namespace " + namespace + ".",
+        "empty-state"));
       return;
     }
 
-    setStatus("Đang tìm trong catalog…", false);
+    const button = makeElement("button", undefined, "result-button");
+    button.type = "button";
+    button.dataset.identifierNamespace = namespace;
+    button.dataset.identifierValue = value;
+    const display = record[namespace] || value;
+    const linked = Array.isArray(record.asset_filenames)
+      ? record.asset_filenames.join(" · ")
+      : Array.isArray(record.asset_keys)
+        ? record.asset_keys.join(" · ")
+        : "Exact reverse-index match";
+    button.appendChild(makeElement("span",
+      namespace.toUpperCase() + " · " + display, "result-id"));
+    button.appendChild(makeElement("span", linked, "result-name"));
+    button.addEventListener("click", () => renderAssetIdentifierDetail(payload));
+    ui.results.appendChild(button);
+  }
+
+  function renderAssetIdentifierDetail(payload) {
+    const namespace = payload.query && payload.query.namespace || "asset";
+    const value = payload.query && payload.query.value || "";
+    const record = payload.matched_index_record || {};
+    const catalog = payload.catalog || {};
+    const counts = payload.counts || {};
+    state.selectedId = namespace + ":" + value;
+    state.gameVersion = String(catalog.game_data_version || state.gameVersion);
+    state.versionRoot = "data/generated/" + encodeURIComponent(state.gameVersion) + "/";
+    ui.detail.hidden = false;
+    ui.detailTitle.textContent = namespace.toUpperCase() + " · " + value;
+    ui.detailVersion.textContent = state.gameVersion;
+    ui.detailSummary.replaceChildren();
+    ui.detailSummary.appendChild(makeElement("p",
+      "Exact " + namespace + " match · Game data " + state.gameVersion +
+      " · APK build " + (catalog.source_apk_build_version || "unknown"), "muted"));
+    const summary = makeElement("div", undefined, "summary-row");
+    addPill(summary, formatCount(counts.asset_keys) + " exact asset keys");
+    addPill(summary, formatCount(counts.asset_records) + " asset records");
+    addPill(summary, formatCount(counts.stored_asset_records) + " stored binaries");
+    ui.detailSummary.appendChild(summary);
+
+    ui.sourceReferences.replaceChildren();
+    const card = makeElement("article", undefined, "reference-card");
+    card.appendChild(makeElement("strong", "Reverse-index record"));
+    const fields = [];
+    for (const key of ["short_id", "uuid", "path", "asset_path"]) {
+      if (record[key] !== undefined && record[key] !== null) {
+        fields.push(key + ": " + String(record[key]));
+      }
+    }
+    if (Array.isArray(record.asset_keys)) {
+      fields.push("Asset keys: " + record.asset_keys.join(", "));
+    }
+    if (Array.isArray(record.asset_filenames)) {
+      fields.push("Asset files: " + record.asset_filenames.join(", "));
+    }
+    card.appendChild(makeElement("div", fields.join(" · ") || "Không có thêm metadata.", "reference-meta"));
+    ui.sourceReferences.appendChild(card);
+
+    renderAssets(Array.isArray(payload.assets) ? payload.assets : []);
+    setStatus("Đã tra cứu exact " + namespace + " " + value + ".", false);
+  }
+
+  function updateSearchPlaceholder() {
+    const placeholders = {
+      global_id: "Nhập GlobalID, Town Hall, TID_BUILDING...",
+      short_id: "Nhập ShortID, ví dụ 3788967",
+      uuid: "Nhập UUID, ví dụ 1a94981f-0244-3a4c-c2af-c19c01806abd",
+      path: "Nhập đường dẫn asset, ví dụ sc/buildings.sc"
+    };
+    if (ui.input) {
+      ui.input.placeholder = placeholders[ui.namespace.value] || placeholders.global_id;
+    }
+  }
+
+  ui.namespace.addEventListener("change", updateSearchPlaceholder);
+  updateSearchPlaceholder();
+
+  ui.form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const query = ui.input.value.trim();
+    const namespace = ui.namespace.value || "global_id";
+    const requestId = ++searchSequence;
+    detailSequence++;
+    if (!query) {
+      renderSearchResults([]);
+      ui.detail.hidden = true;
+      setStatus("Nhập giá trị cần tra cứu.", false);
+      return;
+    }
+
+    setStatus("Đang tìm trong namespace " + namespace + "…", false);
     ui.results.replaceChildren(makeElement("p", "Đang tìm kiếm…", "empty-state"));
     try {
-      const results = await searchRecords(query);
-      if (requestId !== searchSequence) return;
-      renderSearchResults(results);
-      if (results.length === 1) {
-        await showDetail(String(results[0].global_id));
+      if (namespace === "global_id") {
+        const results = await searchRecords(query);
+        if (requestId !== searchSequence) return;
+        renderSearchResults(results);
+        if (results.length === 1) {
+          await showDetail(String(results[0].global_id));
+        } else {
+          ui.detail.hidden = true;
+          setStatus(results.length
+            ? "Tìm thấy " + formatCount(results.length) + " kết quả (tối đa 80)."
+            : "Không có kết quả phù hợp.", false);
+        }
       } else {
-        ui.detail.hidden = true;
-        setStatus(results.length
-          ? "Tìm thấy " + formatCount(results.length) + " kết quả (tối đa 80)."
-          : "Không có kết quả phù hợp.", false);
+        const payload = await getApiJson("v1/lookup/asset-identifier", {
+          namespace,
+          value: query
+        });
+        if (requestId !== searchSequence) return;
+        renderAssetIdentifierResult(payload);
+        if (payload.found) {
+          renderAssetIdentifierDetail(payload);
+        } else {
+          ui.detail.hidden = true;
+          setStatus("Không tìm thấy định danh chính xác trong namespace " + namespace + ".", false);
+        }
       }
     } catch (error) {
       if (requestId !== searchSequence) return;
