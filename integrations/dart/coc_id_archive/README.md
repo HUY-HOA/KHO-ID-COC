@@ -181,10 +181,10 @@ if (result.found && result.entity != null) {
   for (final level in barbarian.levels) {
     final hp = level.fields['Hitpoints'];
     final dps = level.fields['DPS'];
-    final attackSpeedMs = level.fields['AttackSpeed'];
-    print('Level ${level.level}: HP=$hp DPS=$dps AttackSpeed=$attackSpeedMs ms');
+    final attackSpeedValue = level.fields['AttackSpeed'];
+    print('Level ${level.level}: HP=$hp DPS=$dps AttackSpeed=$attackSpeedValue');
   }
 }
 ```
 
-Supported categories: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets`. The response includes exact source table, CSV file and source row for every level. Original field values are returned as strings, without guessed unit conversions. When a name is ambiguous, inspect `result.matches`; `result.entity` is populated only for one unique exact match.
+Supported categories: `buildings`, `defenses`, `troops`, `heroes`, `spells`, `traps`, `pets`. The response includes exact source table, CSV file and source row for every level. Original field values are returned as strings. The SDK does not assign a time unit to `AttackSpeed` or convert it; interpret that field only after independently verifying the game mechanic and source schema. When a name is ambiguous, inspect `result.matches`; `result.entity` is populated only for one unique exact match.
