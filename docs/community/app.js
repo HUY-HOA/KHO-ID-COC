@@ -23,6 +23,7 @@
     input: document.getElementById("search-input"),
     namespace: document.getElementById("search-namespace"),
     language: document.getElementById("localization-language"),
+    entityCategory: document.getElementById("entity-category"),
     status: document.getElementById("status"),
     stats: document.getElementById("stats"),
     results: document.getElementById("results"),
@@ -438,6 +439,226 @@
     setStatus("Đã tải bản dịch chính xác cho " + tid + " (" + language + ").", false);
   }
 
+  function renderGameEntitySearchResults(payload) {
+    ui.results.replaceChildren();
+    const results = Array.isArray(payload.results) ? payload.results : [];
+    ui.resultCount.textContent = formatCount(payload.total_matches || results.length);
+    if (!results.length) {
+      ui.results.appendChild(makeElement("p",
+        "Không tìm thấy đối tượng phù hợp trong catalog hiện hành.",
+        "empty-state"));
+      return;
+    }
+
+    for (const entity of results) {
+      const button = makeElement("button", undefined, "result-button");
+      button.type = "button";
+      button.dataset.entityCategory = String(entity.category || "");
+      button.dataset.entityValue = String(entity.global_id || entity.tid || entity.name || "");
+      const levelLabel = formatCount(entity.level_count) + " cấp";
+      const identity = [
+        entity.global_id ? "GlobalID " + entity.global_id : null,
+        entity.tid || entity.info_tid || null,
+        entity.building_class || entity.production_building || null
+      ].filter(Boolean).join(" · ");
+      button.appendChild(makeElement(
+        "span",
+        String(entity.name || "Không có tên") + " · " + String(entity.category || ""),
+        "result-id"
+      ));
+      button.appendChild(makeElement(
+        "span",
+        (identity || "Không có định danh hiển thị") + " · " + levelLabel +
+          " · " + String(entity.source_file || ""),
+        "result-name"
+      ));
+      button.addEventListener("click", () => loadGameEntityProfile(entity));
+      ui.results.appendChild(button);
+    }
+  }
+
+  function renderGameEntityMatches(result) {
+    ui.results.replaceChildren();
+    const matches = Array.isArray(result.matches) ? result.matches : [];
+    ui.resultCount.textContent = formatCount(matches.length);
+    if (!matches.length) {
+      ui.results.appendChild(makeElement("p",
+        "Không tìm thấy hồ sơ đối tượng.", "empty-state"));
+      return;
+    }
+    for (const entity of matches) {
+      const button = makeElement("button", undefined, "result-button");
+      button.type = "button";
+      button.appendChild(makeElement("span",
+        entity.name + " · " + entity.category, "result-id"));
+      button.appendChild(makeElement("span",
+        [
+          entity.global_id ? "GlobalID " + entity.global_id : null,
+          entity.tid || entity.info_tid || null,
+          formatCount(entity.level_count) + " cấp",
+          entity.source_file
+        ].filter(Boolean).join(" · "),
+        "result-name"));
+      button.addEventListener("click", () => loadGameEntityProfile(entity));
+      ui.results.appendChild(button);
+    }
+  }
+
+  function appendEntityFieldRow(container, label, value) {
+    if (value === null || value === undefined || value === "") return;
+    const row = makeElement("div", undefined, "entity-meta-row");
+    row.appendChild(makeElement("span", label, "entity-meta-label"));
+    row.appendChild(makeElement("strong", String(value), "entity-meta-value"));
+    container.appendChild(row);
+  }
+
+  function renderGameEntityProfile(payload) {
+    if (payload.ambiguous || !payload.entity) {
+      ui.detail.hidden = false;
+      ui.detailTitle.textContent = "Định danh có nhiều kết quả";
+      ui.detailVersion.textContent = payload.catalog?.game_data_version || state.gameVersion;
+      ui.detailSummary.replaceChildren(makeElement("p",
+        "Có " + formatCount(payload.match_count) +
+        " bản ghi cùng khớp. Chọn đúng nhóm hoặc dùng GlobalID để xác định chính xác.",
+        "muted"));
+      ui.sourceReferences.replaceChildren();
+      ui.assetResults.replaceChildren(makeElement("p",
+        "Chưa chọn hồ sơ duy nhất; không tự ghép các bản ghi trùng TID.",
+        "empty-state"));
+      renderGameEntityMatches(payload);
+      setStatus("Định danh bị trùng trong bảng nguồn; cần chọn bản ghi chính xác.", true);
+      return;
+    }
+
+    const entity = payload.entity;
+    const catalog = payload.catalog || {};
+    const levels = Array.isArray(entity.levels) ? entity.levels : [];
+    state.selectedId = String(entity.global_id || entity.tid || entity.name);
+    state.gameVersion = String(catalog.game_data_version || state.gameVersion);
+    state.versionRoot = "data/generated/" + encodeURIComponent(state.gameVersion) + "/";
+    ui.detail.hidden = false;
+    ui.detailTitle.textContent = entity.name + " · " + entity.category;
+    ui.detailVersion.textContent = state.gameVersion;
+    ui.detailSummary.replaceChildren();
+
+    ui.detailSummary.appendChild(makeElement("p",
+      "Nguồn APK · " + (entity.source_table || "—") +
+      " · " + (entity.source_file || "—") +
+      " · Base row " + (entity.source_row_index ?? "—"),
+      "muted"));
+
+    const summary = makeElement("div", undefined, "summary-row");
+    addPill(summary, formatCount(levels.length) + " cấp dữ liệu nguồn");
+    if (entity.global_id) addPill(summary, "GlobalID " + entity.global_id);
+    if (entity.tid) addPill(summary, entity.tid);
+    if (entity.info_tid) addPill(summary, entity.info_tid);
+    if (entity.building_class) addPill(summary, entity.building_class);
+    if (entity.production_building) addPill(summary, entity.production_building);
+    ui.detailSummary.appendChild(summary);
+
+    ui.sourceReferences.replaceChildren();
+    const identity = makeElement("article", undefined, "reference-card");
+    identity.appendChild(makeElement("strong", "Định danh và nguồn"));
+    const identityRows = [
+      ["Category", entity.category],
+      ["VillageType", entity.village_type],
+      ["Source table", entity.source_table],
+      ["Source file", entity.source_file],
+      ["Source row", entity.source_row_index],
+      ["Số cấp", levels.length]
+    ];
+    for (const [label, value] of identityRows) appendEntityFieldRow(identity, label, value);
+    ui.sourceReferences.appendChild(identity);
+
+    const displayFields = [
+      ["Hitpoints", "HP"],
+      ["DPS", "DPS"],
+      ["AttackSpeed", "AttackSpeed (ms)"],
+      ["AltAttackSpeed", "AltAttackSpeed (ms)"],
+      ["AttackRange", "AttackRange"],
+      ["Speed", "Speed"],
+      ["HousingSpace", "HousingSpace"],
+      ["Damage", "Damage"],
+      ["Radius", "Radius"],
+      ["UpgradeCost", "UpgradeCost"],
+      ["UpgradeResource", "UpgradeResource"],
+      ["UpgradeTimeH", "UpgradeTimeH"],
+      ["TownHallLevel", "TownHallLevel"],
+      ["RequiredTownHallLevel", "RequiredTownHallLevel"],
+      ["LaboratoryLevel", "LaboratoryLevel"]
+    ];
+
+    ui.assetResults.replaceChildren();
+    if (!levels.length) {
+      ui.assetResults.appendChild(makeElement("p",
+        "Không có cấp độ nào được lưu cho hồ sơ này.", "empty-state"));
+    } else {
+      const wrap = makeElement("div", undefined, "entity-level-table-wrap");
+      const table = makeElement("table", undefined, "entity-level-table");
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      const columns = [
+        ["Level", "Cấp"],
+        ...displayFields.filter(([key]) => levels.some(level =>
+          level.fields && level.fields[key] !== undefined && level.fields[key] !== ""
+        ))
+      ];
+      for (const [, label] of columns) headRow.appendChild(makeElement("th", label));
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      for (const level of levels) {
+        const row = document.createElement("tr");
+        const cells = [level.level ?? "—",
+          ...columns.slice(1).map(([key]) => level.fields?.[key] ?? "—")];
+        for (const value of cells) row.appendChild(makeElement("td", String(value)));
+        tbody.appendChild(row);
+      }
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      ui.assetResults.appendChild(wrap);
+
+      const note = makeElement("p",
+        "Giá trị được giữ nguyên như bảng nguồn APK; các trường số vẫn là chuỗi. " +
+        "Đơn vị và công thức không được tự suy diễn.",
+        "muted");
+      ui.assetResults.appendChild(note);
+
+      const fieldCard = makeElement("article", undefined, "reference-card");
+      fieldCard.appendChild(makeElement("strong", "Toàn bộ trường nguồn theo từng cấp"));
+      const details = document.createElement("details");
+      const summaryNode = makeElement("summary", "Xem JSON chi tiết từng cấp");
+      details.appendChild(summaryNode);
+      const pre = document.createElement("pre");
+      pre.className = "entity-source-json";
+      pre.textContent = JSON.stringify(levels, null, 2);
+      details.appendChild(pre);
+      fieldCard.appendChild(details);
+      ui.assetResults.appendChild(fieldCard);
+    }
+
+    setStatus("Đã tải hồ sơ " + entity.name + " với " +
+      formatCount(levels.length) + " cấp nguồn.", false);
+  }
+
+  async function loadGameEntityProfile(summary) {
+    const category = String(summary.category || "");
+    const value = String(summary.global_id || summary.tid || summary.name || "");
+    if (!value) return;
+    setStatus("Đang tải hồ sơ " + (summary.name || value) + "…", false);
+    ui.detail.hidden = true;
+    try {
+      const payload = await getApiJson("v1/lookup/game-entity", {
+        value,
+        category
+      });
+      renderGameEntityProfile(payload);
+    } catch (error) {
+      setStatus(error.message || String(error), true);
+    }
+  }
+
   function updateSearchPlaceholder() {
     const placeholders = {
       global_id: "Nhập GlobalID, Town Hall, TID_BUILDING...",
@@ -450,6 +671,7 @@
       ui.input.placeholder = placeholders[ui.namespace.value] || placeholders.global_id;
     }
     if (ui.language) ui.language.hidden = ui.namespace.value !== "tid_localization";
+    if (ui.entityCategory) ui.entityCategory.hidden = ui.namespace.value !== "game_entity";
   }
 
   ui.namespace.addEventListener("change", updateSearchPlaceholder);
@@ -483,6 +705,20 @@
             ? "Tìm thấy " + formatCount(results.length) + " kết quả (tối đa 80)."
             : "Không có kết quả phù hợp.", false);
         }
+      } else if (namespace === "game_entity") {
+        const category = ui.entityCategory.value || "";
+        const payload = await getApiJson("v1/search/game-entities", {
+          q: query,
+          category,
+          limit: 50
+        });
+        if (requestId !== searchSequence) return;
+        renderGameEntitySearchResults(payload);
+        ui.detail.hidden = true;
+        setStatus(payload.total_matches
+          ? "Tìm thấy " + formatCount(payload.total_matches) +
+            " đối tượng trong catalog " + (payload.catalog?.game_data_version || "") + "."
+          : "Không tìm thấy đối tượng phù hợp.", false);
       } else if (namespace === "tid_localization") {
         const payload = await getApiJson("v1/lookup/localization", {
           tid: query,
