@@ -323,7 +323,7 @@ test("game entity lookup resolves hero and spell profiles by exact TID", async (
   assert.equal(heroBody.entity.levels[0].fields.TID, "TID_BARBARIAN_KING");
 
   const spellResponse = await runtime.dispatch(
-    "/v1/lookup/game-entity?value=TID_LIGHTNING_STORM&category=spells"
+    "/v1/lookup/game-entity?value=26000000&category=spells"
   );
   assert.equal(spellResponse.status, 200);
   const spellBody = await spellResponse.json();
@@ -359,6 +359,20 @@ test("duplicate defense TID is explicitly ambiguous and never selects an unused 
   assert.ok(body.match_count > 1);
   assert.equal(body.entity, null);
   assert.ok(body.matches.some(item => item.global_id === "1000008" && item.name === "Cannon"));
+});
+
+test("reused Lightning TID is explicitly ambiguous across source spell rows", async () => {
+  const runtime = await createRuntime();
+  const response = await runtime.dispatch(
+    "/v1/lookup/game-entity?value=TID_LIGHTNING_STORM&category=spells"
+  );
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.found, true);
+  assert.equal(body.ambiguous, true);
+  assert.ok(body.match_count > 1);
+  assert.equal(body.entity, null);
+  assert.ok(body.matches.some(item => item.global_id === "26000000" && item.name === "Lightning"));
 });
 
 test("game entity endpoints validate category and report missing entities", async () => {
