@@ -553,3 +553,26 @@ Validation:
 - Final main Dart SDK workflow [48708500208](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708500208): success; `dart format`, `dart analyze` and all unit tests, including ShortID, UUID and positive asset-path lookup.
 
 The new API deployment was confirmed through Cloudflare's account control plane and deployment traffic allocation. A direct external HTTP smoke test from this execution environment remains unavailable; public endpoint behaviour is runtime-tested against the checked-in APK catalog in GitHub Actions.
+
+
+## 32. Multi-namespace community browser — 2026-12-11
+
+The community PWA search form now has an explicit namespace selector:
+- GlobalID / source name / TID / source table / source file.
+- ShortID.
+- UUID.
+- Asset path.
+
+For ShortID, UUID and path, the browser calls `/v1/lookup/asset-identifier` and displays the exact reverse-index record plus related asset metadata. The GlobalID flow remains on `/v1/search/global-ids` and `/v1/lookup/global-id`. Namespace selection is explicit; the browser does not guess identifier types.
+
+The PWA shell cache was bumped to `coc-id-community-shell-v3`. Community Worker mutable frontend routes, including CSS, now use `Cache-Control: no-cache` to avoid retaining the old search form. Cloudflare community Worker deployment is active at 100% traffic:
+- Deployment ID: `b7d50262-3048-471f-9587-0a26ac6ce175`.
+- Version ID: `b0a7df1b-438c-48fc-a775-b12a67f53dfc`.
+- Public app: `https://coc-id-lio-community.coc-id-lio.workers.dev/community/`.
+
+Validation:
+- Community/API integration run [48708984554](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708984554): success; PWA namespace selector, API route usage, Worker cache policy, JS syntax and runtime contract.
+- ID lookup run [48708984655](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions/runs/48708984655): success.
+- API Worker remains deployed at 100% traffic with the asset-identifier route; see section 31 for deployment/version IDs.
+
+The browser continues to distinguish metadata-only records from stored binaries and only displays a binary link when `stored_in_repository=true` with an exact storage path.
