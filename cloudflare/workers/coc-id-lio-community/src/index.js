@@ -110,7 +110,7 @@ async function fetchGitHubFile(path, request) {
     responseType = "text/javascript; charset=utf-8";
   }
   return makeResponse(body, upstream.status, responseType, {
-    "Cache-Control": ["docs/community/index.html", "docs/community/app.js", "docs/community/service-worker.js", "docs/community/manifest.webmanifest"].includes(path) ? "no-cache" : "public, max-age=86400",
+    "Cache-Control": ["docs/community/index.html", "docs/community/app.js", "docs/community/service-worker.js", "docs/community/manifest.webmanifest", "docs/community/styles.css"].includes(path) ? "no-cache" : "public, max-age=86400",
     "X-COC-ID-Source": "GitHub main"
   });
 }
