@@ -69,3 +69,57 @@ This is metadata decoding, not an Android render test. The asset registry still 
 ## Exact APK source references to 3D assets
 
 The separate \`logic-3d-asset-links.json\` report records exact source-row references from \`logic/skins\` to GLB Geometry and SCTX Texture/NormalMap/MaterialMap/EmissionMap files. It scans all populated logic asset-link chunks and verifies stored binaries against the exact 3D manifest. Current result: 1,472 references from 339 direct GlobalIDs, 215 stored binary links verified and 1,257 exact metadata-only links. Shared asset paths are not automatically approved for multiple items. This link report complements Odin metadata decoding; it does not replace Base/role/level review or Android render testing.
+
+## Blender preview pipeline and app lookup index — 11/12/2026
+
+The archive now includes a reproducible, preview-only Blender pipeline at
+`scripts/render-odin-model-previews.py`, driven by
+`.github/workflows/preview-odin-models.yml`. It runs Blender 5.2.5 LTS and a
+transient, commit-pinned checkout of Daniil-SV/gltf-Supercell-IO
+(`b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4`, GPL-3.0-or-later). The extension
+is not copied into this repository and network texture lookups are disabled.
+SCTX companions are decoded from the versioned APK catalog using the archive's
+own SCTX parser and ASTC decoder.
+
+The successful CI run produced:
+- 37/37 unique stored geometry candidates rendered as PNG.
+- 49 exact direct GlobalID source rows represented by those models.
+- 125 local SCTX texture decodes, with zero decode failures.
+- 37/37 rendered models used local SCTX textures.
+- Three contact sheets for visual review.
+
+Persistent derived previews are stored at
+`data/generated/19.32.2/3d-assets/odin-previews/`:
+- `index.json`: app-consumable GlobalID lookup index.
+- `models/`: derived PNG model previews.
+- `contact-sheets/`: visual review sheets.
+
+The index is deliberately separate from the canonical artwork registry. Each
+entry carries `approvalStatus: UNREVIEWED_PREVIEW_CANDIDATE` and
+`evidenceType: EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK`. It does not
+create or approve an artwork mapping, nor does it infer HOME/BUILDER Base,
+level, skin/form, or renderer parity.
+
+### App lookup contract
+
+The index root contains `lookupByGlobalId`. Each GlobalID maps to one or more
+preview entries with:
+- `previewImage`: path relative to the `odin-previews/` directory, for
+  example `models/0008-barbking_default_geo.png`.
+- `previewSha256`: SHA-256 of the derived PNG.
+- `modelPath`: exact catalog path of the source GLB.
+- `entityName`, `tid`, and `sourceRowIndex`: source identity context.
+- `textureStatus`: whether local SCTX textures were decoded.
+- `approvalStatus`: always unreviewed until a separate artwork review.
+
+Example: `lookupByGlobalId["52000000"][0].previewImage` resolves to the
+Barbarian King preview. The app should resolve the image path relative to the
+directory containing `index.json`, then verify the PNG against
+`previewSha256` when loading from an untrusted cache.
+
+These PNGs are static preview renders. They are not the original GLB files,
+not animated 3D playback, and not proof that the Android game renderer will
+produce identical output. The full model and its exact texture/material
+dependencies remain available separately in the catalog. All original
+GLB/SCTX source hashes are checked before and after rendering; the source
+payloads remain unchanged.
