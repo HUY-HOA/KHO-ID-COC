@@ -153,6 +153,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("lookupShortId", readme)
         self.assertIn("lookupUuid", readme)
         self.assertIn("lookupAssetPath", readme)
+        self.assertIn("lookupLocalization", readme)
 
     def test_android_client_uses_single_call_endpoints_and_hash_checks(self):
         source = (ANDROID / "ClashArchiveClient.kt").read_text(encoding="utf-8")
@@ -163,6 +164,7 @@ class CommunityIntegrationTests(unittest.TestCase):
             "fun lookupShortId",
             "fun lookupUuid",
             "fun lookupAssetPath",
+            "fun lookupLocalization",
             "fun downloadAsset",
             "v1/search/global-ids",
             "v1/lookup/global-id",
@@ -183,6 +185,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("SHA-256", readme)
         self.assertIn("v1/search/global-ids", readme)
         self.assertIn("v1/lookup/global-id", readme)
+        self.assertIn("lookupLocalization", readme)
         self.assertIn("gameDataVersion", readme)
 
 
