@@ -711,6 +711,111 @@ def build_contact_sheets(results: list[dict[str, Any]], output_dir: Path) -> lis
     return sheets
 
 
+def build_preview_index(report: dict[str, Any]) -> dict[str, Any]:
+    """Build a compact, app-consumable GlobalID -> preview index.
+
+    These are exact source-derived preview candidates, not canonical or
+    approved artwork mappings. The image paths are relative to this index.
+    """
+    require(report.get("previewOnly") is True,
+            "Preview index may only be built from a preview-only report")
+    require(report.get("sourceModified") is False,
+            "Preview index source must be read-only")
+    require(report.get("artworkMappingsCreated") == 0,
+            "Preview index cannot publish newly approved artwork mappings")
+
+    models: list[dict[str, Any]] = []
+    lookup: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in report.get("models", []):
+        if row.get("renderStatus") != "RENDERED":
+            continue
+        relative = str(row.get("previewRelativePath") or "").replace("\\", "/")
+        path = PurePosixPath(relative)
+        require(bool(relative) and not path.is_absolute() and ".." not in path.parts,
+                f"Unsafe relative preview path: {relative!r}")
+        preview_sha = str(row.get("previewSha256") or "").lower()
+        require(len(preview_sha) == 64 and all(ch in "0123456789abcdef" for ch in preview_sha),
+                f"Rendered preview has no valid SHA-256: {row.get('storagePath')}")
+
+        model_record = {
+            "modelPath": row.get("storagePath"),
+            "previewImage": path.as_posix(),
+            "previewSha256": preview_sha,
+            "globalIds": sorted(set(str(gid) for gid in row.get("globalIds", []) if gid)),
+            "textureStatus": row.get("textureStatus"),
+            "meshCount": row.get("meshCount"),
+            "vertexCount": row.get("vertexCount"),
+            "polygonCount": row.get("polygonCount"),
+            "sourceRows": [
+                {
+                    "globalId": source.get("globalId"),
+                    "entityName": source.get("entityName"),
+                    "tid": source.get("tid"),
+                    "sourceTable": source.get("sourceTable"),
+                    "sourceFile": source.get("sourceFile"),
+                    "sourceRowIndex": source.get("sourceRowIndex"),
+                }
+                for source in row.get("sourceRows", [])
+            ],
+            "linkedDependencies": [
+                {
+                    "sourceField": dependency.get("sourceField"),
+                    "storagePath": dependency.get("storagePath"),
+                    "assetUuid": dependency.get("assetUuid"),
+                    "verificationStatus": dependency.get("verificationStatus"),
+                    "sha256": dependency.get("actualSha256"),
+                }
+                for dependency in row.get("linkedDependencies", [])
+            ],
+            "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATE",
+            "evidenceType": "EXACT_DIRECT_LOGIC_SKINS_GEOMETRY_SOURCE_LINK",
+        }
+        models.append(model_record)
+        for source in model_record["sourceRows"]:
+            gid = str(source.get("globalId") or "")
+            if not gid:
+                continue
+            lookup[gid].append({
+                "modelPath": model_record["modelPath"],
+                "previewImage": model_record["previewImage"],
+                "previewSha256": model_record["previewSha256"],
+                "entityName": source.get("entityName"),
+                "tid": source.get("tid"),
+                "sourceRowIndex": source.get("sourceRowIndex"),
+                "textureStatus": model_record["textureStatus"],
+                "approvalStatus": model_record["approvalStatus"],
+            })
+
+    for gid in lookup:
+        lookup[gid].sort(key=lambda item: (str(item.get("modelPath")), int(item.get("sourceRowIndex") or 0)))
+
+    return {
+        "schemaVersion": 1,
+        "indexType": "APK_ODIN_3D_PREVIEW_INDEX",
+        "catalog": {
+            "gameDataVersion": report.get("catalogFingerprint"),
+            "sourceApkBuildVersion": report.get("sourceApkBuildVersion"),
+            "sourceApkSha256": report.get("sourceApkSha256"),
+        },
+        "previewOnly": True,
+        "sourceModified": False,
+        "runtimeApprovalChanged": False,
+        "artworkMappingsCreated": 0,
+        "approvalStatus": "UNREVIEWED_PREVIEW_CANDIDATES",
+        "lookupByGlobalId": dict(sorted(lookup.items())),
+        "models": models,
+        "summary": {
+            "renderedModelCount": len(models),
+            "globalIdCount": len(lookup),
+            "localTextureModelCount": sum(
+                model.get("textureStatus") == "LOCAL_SCTX_TEXTURES_DECODED"
+                for model in models
+            ),
+            "unreviewedModelCount": len(models),
+        },
+    }
+
+
 def run_blender(args) -> dict[str, Any]:
     import bpy
 
@@ -749,6 +854,8 @@ def run_blender(args) -> dict[str, Any]:
             catalog_root=catalog_root,
         )
         candidate.update(rendered)
+        if candidate.get("renderStatus") == "RENDERED":
+            candidate["previewRelativePath"] = output_path.relative_to(output_dir).as_posix()
         results.append(candidate)
         write_json(report_path, {
             "schemaVersion": 1,
@@ -824,6 +931,9 @@ def run_blender(args) -> dict[str, Any]:
             "No canonical artwork registry mapping or runtime approval is created.",
         ],
     }
+    preview_index = build_preview_index(report)
+    write_json(output_dir / "index.json", preview_index)
+    report["previewIndexPath"] = "index.json"
     write_json(report_path, report)
     return report
 
