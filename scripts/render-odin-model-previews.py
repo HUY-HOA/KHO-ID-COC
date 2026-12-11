@@ -433,7 +433,13 @@ def setup_supercell_addon(addon_root: Path, decode_sctx):
     # Enable only after replacing the worker and every network texture entry
     # point. Blender now registers AddonPreferences and exposes local texture
     # lookup preferences, while io_scene_gltf2 discovers the import extension.
-    addon_utils.enable(extension_module_name, default_set=False, persistent=False)
+    # default_set=True creates the transient AddonPreferences entry used by
+    # get_prefs() and by the glTF import extension registry. The runner uses a
+    # fresh --factory-startup profile, so this cannot change a user's settings.
+    addon_utils.enable(extension_module_name, default_set=True, persistent=False)
+    loaded, enabled = addon_utils.check(extension_module_name)
+    require(loaded and enabled,
+            "Pinned Supercell extension did not become active in Blender")
     require(extension_module_name in bpy.context.preferences.addons,
             "Pinned Supercell extension is not enabled in Blender preferences")
 
