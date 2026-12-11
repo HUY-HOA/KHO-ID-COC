@@ -266,6 +266,140 @@ async function lookupGlobalId(url, env, ctx, method) {
   return reply(payload, 200, { "Cache-Control": "public, max-age=60" }, method);
 }
 
+
+async function lookupAssetIdentifier(url, env, ctx, method) {
+  const namespace = String(url.searchParams.get("namespace") || "").trim().toLowerCase();
+  const value = String(url.searchParams.get("value") || "").trim();
+  const definitions = {
+    short_id: {
+      chunkKey: "by_short_id",
+      field: "short_id",
+      valid: candidate => /^[0-9]{1,20}$/.test(candidate)
+    },
+    uuid: {
+      chunkKey: "by_uuid",
+      field: "uuid",
+      valid: candidate => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(candidate)
+    },
+    path: {
+      chunkKey: "by_path",
+      field: "path",
+      valid: candidate => {
+        try {
+          return candidate.length <= 180 &&
+            safeRelative(candidate) === candidate &&
+            /^[A-Za-z0-9._/-]+$/.test(candidate);
+        } catch {
+          return false;
+        }
+      }
+    }
+  };
+  const definition = definitions[namespace];
+  if (!definition) {
+    return reply({
+      error: "Invalid namespace.",
+      allowed_namespaces: ["short_id", "uuid", "path"]
+    }, 400, {}, method);
+  }
+  if (!value || !definition.valid(value)) {
+    return reply({ error: "Invalid value for namespace " + namespace + "." }, 400, {}, method);
+  }
+
+  const catalog = await activeCatalog(env, ctx);
+  const cacheKey = "asset-id:v1:" + catalog.version + ":" + namespace + ":" + value;
+  try {
+    const cached = await env.COC_ID_CACHE.get(cacheKey);
+    if (cached !== null) {
+      return reply(JSON.parse(cached), 200, { "Cache-Control": "public, max-age=60" }, method);
+    }
+  } catch {}
+
+  const version = catalog.version;
+  const manifest = await cachedJson(
+    versionPath(version, "asset-map/manifest.json"),
+    env,
+    ctx
+  );
+  const chunks = manifest.chunks && Array.isArray(manifest.chunks[definition.chunkKey])
+    ? manifest.chunks[definition.chunkKey]
+    : [];
+  const payloads = await Promise.all(chunks.map(chunk =>
+    cachedJson(versionPath(version, "asset-map/" + chunk.path), env, ctx)
+  ));
+
+  let matchedIndexRecord = null;
+  for (const payload of payloads) {
+    matchedIndexRecord = (Array.isArray(payload.items) ? payload.items : [])
+      .find(item => String(item[definition.field] || "") === value) || null;
+    if (matchedIndexRecord) break;
+  }
+
+  const assetKeys = new Set(
+    matchedIndexRecord && Array.isArray(matchedIndexRecord.asset_keys)
+      ? matchedIndexRecord.asset_keys.filter(key => typeof key === "string" && key)
+      : []
+  );
+  const assets = [];
+  if (assetKeys.size > 0) {
+    const indexPath = manifest.asset_key_index_path;
+    const keyIndex = await cachedJson(
+      versionPath(version, "asset-map/" + safeRelative(indexPath)),
+      env,
+      ctx
+    );
+    const locationsByChunk = new Map();
+    for (const key of assetKeys) {
+      const location = keyIndex.items && keyIndex.items[key];
+      if (!location || !location.chunk_path ||
+          !Number.isInteger(location.record_index) || location.record_index < 0) continue;
+      const chunkPath = safeRelative(location.chunk_path);
+      if (!locationsByChunk.has(chunkPath)) locationsByChunk.set(chunkPath, []);
+      locationsByChunk.get(chunkPath).push({
+        key,
+        record_index: location.record_index
+      });
+    }
+
+    const chunkNames = Array.from(locationsByChunk.keys());
+    const resolvedChunks = await Promise.all(chunkNames.map(path =>
+      cachedJson(versionPath(version, "asset-map/" + path), env, ctx)
+    ));
+    for (let i = 0; i < chunkNames.length; i++) {
+      const rows = Array.isArray(resolvedChunks[i].assets) ? resolvedChunks[i].assets : [];
+      for (const location of locationsByChunk.get(chunkNames[i])) {
+        const asset = rows[location.record_index];
+        if (asset && String(asset.asset_key) === location.key) assets.push(asset);
+      }
+    }
+  }
+
+  const response = {
+    schema_version: 1,
+    catalog: {
+      game_data_version: catalog.version,
+      source_apk_build_version: catalog.source_apk_build_version,
+      source_apk_sha256: catalog.source_apk_sha256,
+      coverage_status: catalog.coverage_status
+    },
+    query: { namespace, value },
+    found: Boolean(matchedIndexRecord),
+    matched_index_record: matchedIndexRecord,
+    assets,
+    counts: {
+      asset_keys: assetKeys.size,
+      asset_records: assets.length,
+      stored_asset_records: assets.filter(asset => asset.stored_in_repository === true).length
+    }
+  };
+  ctx.waitUntil(env.COC_ID_CACHE.put(
+    cacheKey,
+    JSON.stringify(response),
+    { expirationTtl: 300 }
+  ).catch(() => {}));
+  return reply(response, 200, { "Cache-Control": "public, max-age=60" }, method);
+}
+
 async function proxy(path, request, env, ctx) {
   const isJson = path.endsWith(".json");
   const key = "gh:" + path;
@@ -364,6 +498,13 @@ export default {
       try { return await searchGlobalIds(url, env, ctx, request.method); }
       catch (error) {
         return reply({ error: "GlobalID search failed.", detail: String(error && error.message || error) },
+          502, {}, request.method);
+      }
+    }
+    if (path === "/v1/lookup/asset-identifier") {
+      try { return await lookupAssetIdentifier(url, env, ctx, request.method); }
+      catch (error) {
+        return reply({ error: "Asset identifier lookup failed.", detail: String(error && error.message || error) },
           502, {}, request.method);
       }
     }
