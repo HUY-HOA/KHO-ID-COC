@@ -100,7 +100,7 @@ def grouped_entities(version: str, category: str, table: str) -> list[dict[str, 
 
 
 def compact_json(value: Any) -> str:
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n"
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
 def build_files(version: str, chunk_size: int) -> dict[Path, str]:
@@ -169,7 +169,7 @@ def build_files(version: str, chunk_size: int) -> dict[Path, str]:
         }
 
     files[output_root / "manifest.json"] = (
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+        json.dumps(manifest, ensure_ascii=False, indent=2)
     )
     return files
 
