@@ -126,6 +126,14 @@ test("health endpoint reports available KV and D1", async () => {
   assert.ok(body.capabilities.includes("tid-localization-lookup"));
   assert.ok(body.capabilities.includes("game-entity-search"));
   assert.ok(body.capabilities.includes("game-entity-lookup"));
+  assert.deepEqual(body.entity_categories, [
+    "buildings", "defenses", "troops", "heroes", "spells", "traps", "pets",
+    "hero_equipment", "guardians", "squads",
+    "capital_buildings", "capital_troops", "capital_spells", "capital_traps",
+    "capital_districts", "capital_squads", "obstacles", "capital_obstacles",
+    "scenery", "skins", "village_objects", "capital_village_objects",
+    "apprentices", "seasonal_defenses", "seasonal_defense_archetypes", "mini_levels"
+  ]);
 });
 
 test("search finds Town Hall using the real versioned GlobalID catalog", async () => {
