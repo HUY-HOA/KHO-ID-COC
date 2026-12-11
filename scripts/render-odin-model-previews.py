@@ -688,7 +688,9 @@ def run_blender(args) -> dict[str, Any]:
     report = {
         "schemaVersion": 1,
         "reportType": "APK_ODIN_3D_PREVIEW",
-        "catalogFingerprint": odin.get("catalog", {}).get("gameDataVersion"),
+        "catalogFingerprint": links.get("catalog", {}).get("gameDataVersion"),
+        "sourceApkBuildVersion": links.get("catalog", {}).get("sourceApkBuildVersion"),
+        "sourceApkSha256": links.get("catalog", {}).get("sourceApkSha256"),
         "previewOnly": True,
         "sourceModified": False,
         "runtimeApprovalChanged": False,
