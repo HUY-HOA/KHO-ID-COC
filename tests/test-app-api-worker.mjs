@@ -122,6 +122,8 @@ test("health endpoint reports available KV and D1", async () => {
   assert.equal(body.status, "ok");
   assert.equal(body.kv, "ok");
   assert.equal(body.d1, "ok");
+  assert.ok(body.capabilities.includes("asset-identifier-lookup"));
+  assert.ok(body.capabilities.includes("tid-localization-lookup"));
 });
 
 test("search finds Town Hall using the real versioned GlobalID catalog", async () => {
