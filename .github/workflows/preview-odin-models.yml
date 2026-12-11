@@ -26,7 +26,7 @@ on:
         options: ["256", "320", "512"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   render-odin-model-previews:
@@ -39,6 +39,9 @@ jobs:
     steps:
       - name: Check out APK archive
         uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.head_ref || github.ref }}
 
       - name: Set up Python for archive regression tests
         uses: actions/setup-python@v5
@@ -145,6 +148,7 @@ jobs:
           summary = report.get("summary", {})
           assert int(summary.get("renderedModels", 0)) >= 1, "No 3D model PNG was rendered"
           assert int(summary.get("contactSheets", 0)) >= 1, "No 3D contact sheet was created"
+          assert int(summary.get("localSctxDecodes", 0)) >= 1, "No APK SCTX texture was decoded"
           models = report.get("models", [])
           rendered = [row for row in models if row.get("renderStatus") == "RENDERED"]
           assert rendered, "Report contains no rendered 3D model"
@@ -153,8 +157,49 @@ jobs:
               assert preview.is_file() and preview.stat().st_size > 100, f"Missing/empty preview: {preview}"
               assert row.get("previewSha256"), f"Missing preview SHA-256: {preview}"
               assert row.get("sourceSha256Before") == row.get("sourceSha256After"), f"Source GLB changed: {row.get('storagePath')}"
-          print(json.dumps(summary, indent=2))
+          index_path = Path("/tmp/odin-model-previews/index.json")
+          assert index_path.is_file(), "App-ready GlobalID preview index is missing"
+          index = json.loads(index_path.read_text())
+          assert index.get("indexType") == "APK_ODIN_3D_PREVIEW_INDEX"
+          assert index.get("previewOnly") is True
+          assert index.get("artworkMappingsCreated") == 0
+          assert index.get("summary", {}).get("renderedModelCount") == summary.get("renderedModels")
+          assert index.get("summary", {}).get("globalIdCount") >= 1
+          assert all(row.get("approvalStatus") == "UNREVIEWED_PREVIEW_CANDIDATE" for row in index.get("models", []))
+          print(json.dumps({"render": summary, "index": index.get("summary")}, indent=2))
           PY
+
+      - name: Publish verified preview PNGs and GlobalID index to the branch
+        if: success() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          target="data/generated/19.32.2/3d-assets/odin-previews"
+          rm -rf "$target"
+          mkdir -p "$target"
+          cp -a /tmp/odin-model-previews/models "$target/models"
+          cp -a /tmp/odin-model-previews/contact-sheets "$target/contact-sheets"
+          cp /tmp/odin-model-previews/index.json "$target/index.json"
+          cat > "$target/README.md" <<'EOF'
+          # APK-derived Odin 3D preview set
+
+          - index.json is the app-consumable GlobalID-to-preview index.
+          - models/ contains derived PNG renders.
+          - contact-sheets/ contains visual review sheets.
+          - These are unreviewed preview candidates, not approved canonical artwork mappings.
+          - Original GLB/SCTX binaries are read-only and are not modified by the renderer.
+          - See the PR and docs/3D-DEPENDENCY-AUDIT.md for provenance and renderer details.
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$target"
+          if git diff --cached --quiet; then
+            echo "Verified 3D preview set is unchanged."
+          else
+            git commit -m "data: publish preview-only Odin 3D renders and GlobalID index"
+            git push origin "HEAD:$TARGET_BRANCH"
+          fi
 
       - name: Upload Blender model previews and report
         if: always()
