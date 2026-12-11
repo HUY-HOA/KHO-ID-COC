@@ -27,6 +27,8 @@ The config binds the existing KV namespace `COC_ID_CACHE` and D1 database `DB`. 
 | GET | `/v1/lookup/global-id?value=1000001` | One-call GlobalID + exact asset-map lookup |
 | GET | `/v1/lookup/asset-identifier?namespace=short_id&value=3788967` | Exact ShortID, UUID or asset-path lookup |
 | GET | `/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` | Exact TID/InfoTID localized text with source row |
+| GET | `/v1/search/game-entities?q=Barbarian&category=troops` | Search buildings, defenses, troops, heroes, spells, traps or pets |
+| GET | `/v1/lookup/game-entity?value=4000000&category=troops` | Full object profile with all source levels and stats |
 | GET/HEAD | `/data/...` | Versioned JSON and stored binaries |
 
 ### Search response
@@ -56,3 +58,25 @@ Use `GET /v1/lookup/asset-identifier?namespace=short_id&value=3788967`, where `n
 ### Localization lookup
 
 Use `GET /v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` to retrieve the exact translation row from the current APK-derived localization table. The default language is `vi`; `en` maps to the base `localization/texts.csv` table. The response includes the translated text, language code, exact localization table, source CSV and row index. Unsupported languages and malformed TID values are rejected.
+
+
+### Game entity profiles
+
+The versioned app entity index currently covers seven views: buildings, defenses, troops/units, heroes, spells, traps and pets. Search is available through:
+
+```http
+GET /v1/search/game-entities?q=Barbarian&category=troops
+GET /v1/search/game-entities?q=Cannon&category=defenses
+```
+
+Retrieve one exact profile by GlobalID, name, TID or InfoTID:
+
+```http
+GET /v1/lookup/game-entity?value=4000000&category=troops
+GET /v1/lookup/game-entity?value=TID_BARBARIAN_KING&category=heroes
+GET /v1/lookup/game-entity?value=TID_BUILDING_CANNON&category=defenses
+```
+
+A profile contains the base identity, source table/file/row index and the ordered `levels` array. Each level retains its original source row index and non-empty source fields. Numeric-looking source values remain strings exactly as stored in the APK-derived table; clients should parse them explicitly where arithmetic is needed. For ambiguous names, the response returns `matches` and sets `ambiguous=true`; it only supplies `entity` when exactly one record matched.
+
+The current 19.32.2 index groups 109 buildings, 41 defenses, 213 troops/units, 8 heroes, 155 spells, 21 traps and 18 pets. Counts reflect named entities in the generated source tables, not a claim that all game objects or levels are complete.
