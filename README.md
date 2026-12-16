@@ -131,7 +131,7 @@ Lệnh tự đọc data/latest.json; có thể chỉ định `--version-root dat
 
 ## Chạy quy trình và kiểm tra
 
-Workflow APK chính tự động chạy khi các script liên quan thay đổi hoặc khi được kích hoạt thủ công trong GitHub Actions. Quy trình gồm:
+Workflow xử lý catalog chỉ chạy thủ công từ nhánh `main`, sau khi hoàn tất một đợt thay đổi. Website CoC ID LIO không nhận APK game tải lên và không phân phối APK gốc; GitHub Actions lấy APK nguồn từ GitHub Release, xử lý và công bố catalog đã kiểm tra vào `data/generated/` cùng `data/latest.json`. Website đọc dữ liệu đã công bố qua Cloudflare Worker. Quy trình gồm:
 1. Tải đúng APK theo release và xác minh SHA.
 2. Lập inventory toàn bộ APK.
 3. Giải nén bảng CSV, SCINDEX và assets.scdb.

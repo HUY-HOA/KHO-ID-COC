@@ -91,6 +91,8 @@ By default it reads data/latest.json. To query an older catalog, pass --version-
 
 ## 4. Public GitHub delivery
 
+The original game APK is kept as a source artifact in a GitHub Release and is processed only by the manual GitHub Actions workflow. The CoC ID LIO website does not accept APK uploads or distribute APK/AAB/APKS/XAPK/OBB packages. After a successful catalog build, GitHub Actions publishes the versioned catalog and updates `data/latest.json` on `main`; Cloudflare Workers then serve only the published catalog and its individual assets. The API rejects Android package file extensions on its `/data/*` route. The web app is pinned to the repository's `main` branch and does not allow a URL query to select an unfinished branch.
+
 For the current public repository, raw file URLs follow this pattern:
 
     https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main/data/generated/<version>/<storage_path>

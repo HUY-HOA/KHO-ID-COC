@@ -1,11 +1,7 @@
 (() => {
   "use strict";
 
-  const OWNER = "HUY-HOA";
-  const REPOSITORY = "Clash-of-Clans-ID";
-  const requestedRef = new URLSearchParams(window.location.search).get("ref") || "main";
-  const encodedRef = requestedRef.split("/").map(encodeURIComponent).join("/");
-  const RAW_BASE = "https://raw.githubusercontent.com/" + OWNER + "/" + REPOSITORY + "/" + encodedRef + "/";
+  const RAW_BASE = "https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main/";
 
   const state = {
     versionRoot: "",
@@ -267,7 +263,7 @@
       const counts = payload.counts || {};
       ui.detailSummary.replaceChildren();
       ui.detailSummary.appendChild(makeElement("p",
-        "Game data " + state.gameVersion + " · APK build " +
+        "Game data " + state.gameVersion + " · source build " +
         (catalog.source_apk_build_version || "unknown"), "muted"));
       const summary = makeElement("div", undefined, "summary-row");
       addPill(summary, formatCount(counts.source_references) + " source refs");
@@ -292,7 +288,7 @@
 
   async function append3dDependencies(globalId, version, requestId) {
     const section = makeElement("section", undefined, "reference-list");
-    section.appendChild(makeElement("h3", "Model 3D và texture từ APK"));
+    section.appendChild(makeElement("h3", "Model 3D và texture trong catalog"));
     section.appendChild(makeElement("p",
       "Đang kiểm tra Geometry, Texture, NormalMap, MaterialMap và EmissionMap…",
       "muted"));
@@ -302,7 +298,7 @@
       const payload = await getApiJson("v1/lookup/3d-assets", { global_id: globalId });
       if (requestId !== detailSequence) return;
       section.replaceChildren();
-      section.appendChild(makeElement("h3", "Model 3D và texture từ APK"));
+      section.appendChild(makeElement("h3", "Model 3D và texture trong catalog"));
 
       const catalog = payload.catalog || {};
       const references = Array.isArray(payload.references) ? payload.references : [];
@@ -332,7 +328,7 @@
         const statusText = reference.downloadable === true
           ? "Binary có trong kho và đã xác minh size/SHA-256"
           : binaryStatus === "EXACT_METADATA_ONLY"
-            ? "Có metadata chính xác nhưng APK snapshot không lưu binary"
+            ? "Có metadata chính xác nhưng catalog không lưu binary"
             : "Chưa đủ điều kiện tải binary";
         card.appendChild(makeElement("div",
           statusText + " · " + String(reference.asset_type || "unknown type"),
@@ -356,7 +352,7 @@
         }
         if (reference.source_file || reference.source_row_index !== undefined) {
           card.appendChild(makeElement("div",
-            "Nguồn: " + (reference.source_file || reference.source_table || "APK") +
+            "Nguồn: " + (reference.source_file || reference.source_table || "catalog") +
               " · dòng " + (reference.source_row_index ?? "—"),
             "reference-meta"));
         }
@@ -365,7 +361,7 @@
     } catch (error) {
       if (requestId !== detailSequence) return;
       section.replaceChildren(
-        makeElement("h3", "Model 3D và texture từ APK"),
+        makeElement("h3", "Model 3D và texture trong catalog"),
         makeElement("p",
           "Không tải được danh mục phụ thuộc 3D: " + (error.message || String(error)),
           "muted")
@@ -418,7 +414,7 @@
     ui.detailSummary.replaceChildren();
     ui.detailSummary.appendChild(makeElement("p",
       "Exact " + namespace + " match · Game data " + state.gameVersion +
-      " · APK build " + (catalog.source_apk_build_version || "unknown"), "muted"));
+      " · source build " + (catalog.source_apk_build_version || "unknown"), "muted"));
     const summary = makeElement("div", undefined, "summary-row");
     addPill(summary, formatCount(counts.asset_keys) + " exact asset keys");
     addPill(summary, formatCount(counts.asset_records) + " asset records");
@@ -488,8 +484,8 @@
     ui.detailVersion.textContent = state.gameVersion;
     ui.detailSummary.replaceChildren();
     ui.detailSummary.appendChild(makeElement("p",
-      "Localization từ APK · " + language + " · Game data " + state.gameVersion +
-      " · APK build " + (catalog.source_apk_build_version || "unknown"),
+      "Localization trong catalog · " + language + " · Game data " + state.gameVersion +
+      " · source build " + (catalog.source_apk_build_version || "unknown"),
       "muted"));
     for (const translation of translations) {
       const card = makeElement("article", undefined, "reference-card");
@@ -626,7 +622,7 @@
     ui.detailSummary.replaceChildren();
 
     ui.detailSummary.appendChild(makeElement("p",
-      "Nguồn APK · " + (entity.source_table || "—") +
+      "Bảng nguồn · " + (entity.source_table || "—") +
       " · " + (entity.source_file || "—") +
       " · Base row " + (entity.source_row_index ?? "—"),
       "muted"));
@@ -704,7 +700,7 @@
       ui.assetResults.appendChild(wrap);
 
       const note = makeElement("p",
-        "Giá trị được giữ nguyên như bảng nguồn APK; các trường số vẫn là chuỗi. " +
+        "Giá trị được giữ nguyên như bảng nguồn; các trường số vẫn là chuỗi. " +
         "Đơn vị và công thức không được tự suy diễn.",
         "muted");
       ui.assetResults.appendChild(note);

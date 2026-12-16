@@ -36,6 +36,7 @@ function validDataPath(path) {
     !decoded.includes("\\") &&
     !decoded.split("/").includes("..") &&
     /^\/data\/[A-Za-z0-9._/-]+$/.test(decoded) &&
+    !/\.(?:apk|aab|apks|xapk|obb)$/i.test(decoded) &&
     (decoded.endsWith(".json") || decoded.startsWith("/data/generated/"));
 }
 

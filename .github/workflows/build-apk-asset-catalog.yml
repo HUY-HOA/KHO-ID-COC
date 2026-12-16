@@ -1,25 +1,7 @@
 name: Build APK-derived Clash of Clans ID catalog (2D + 3D)
 
+# Manual batch processing only: the website reads the published catalog from main.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/build-catalog.mjs"
-      - "scripts/prepare-scindex.mjs"
-      - "scripts/extract-assets-scdb.py"
-      - "scripts/index-apk-assets.py"
-      - "scripts/build-asset-map.py"
-      - "scripts/extract-registered-assets.py"
-      - "scripts/extract-base-attachments.py"
-      - "scripts/write-catalog-pointer.py"
-      - "scripts/validate-catalog.py"
-      - "scripts/extract-media-assets.py"
-      - "scripts/extract-support-assets.py"
-      - "scripts/extract-apk-resource-assets.py"
-      - "scripts/decode-multitable-scindex.py"
-      - "scripts/build-assetdata-link-map.py"
-      - "scripts/build-logic-asset-links.py"
-      - ".github/workflows/build-apk-asset-catalog.yml"
   workflow_dispatch:
 
 permissions:
@@ -28,10 +10,11 @@ permissions:
 # Only one APK extraction may publish this versioned directory at a time.
 concurrency:
   group: clash-of-clans-apk-asset-catalog
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-apk-catalog:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -53,7 +36,7 @@ jobs:
       - name: Install decoder
         run: npm install --no-audit --no-fund
 
-      - name: Download the official game APK uploaded by the user
+      - name: Download the source game APK from the GitHub release
         shell: bash
         run: |
           set -euo pipefail

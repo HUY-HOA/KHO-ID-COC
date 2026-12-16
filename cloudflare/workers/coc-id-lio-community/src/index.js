@@ -103,7 +103,7 @@ async function fetchGitHubFile(path, request) {
   if (path === "docs/community/app.js" && request.method !== "HEAD") {
     let source = await upstream.text();
     source = source.replace(
-      'const RAW_BASE = "https://raw.githubusercontent.com/" + OWNER + "/" + REPOSITORY + "/" + encodedRef + "/";',
+      'const RAW_BASE = "https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main/";',
       'const RAW_BASE = new URL("/", window.location.href).toString();'
     );
     body = source;
