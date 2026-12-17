@@ -262,6 +262,15 @@ jobs:
               --report "$version_root/asset-map/export-resolution-report.json"
             python3 scripts/populate-artwork-asset-inventory.py --catalog-root "$version_root"
             python3 scripts/build-artwork-mapping-candidates.py --catalog-root "$version_root"
+            # Seed same-fingerprint SIG-decoded deeplinks evidence required to validate VillageType.
+            sig_seed="data/generated/$(basename "$version_root")/sig-csv-decoded"
+            if [ -f "$sig_seed/report.json" ] && [ -f "$sig_seed/csv/deeplinks.csv" ]; then
+              mkdir -p "$version_root/sig-csv-decoded"
+              cp -a "$sig_seed/." "$version_root/sig-csv-decoded/"
+            else
+              echo "Missing same-fingerprint SIG deeplinks evidence; refusing to guess VillageType."
+              exit 1
+            fi
             python3 scripts/validate-artwork-registry.py \
               --registry "$version_root/artwork-registry/registry.json" \
               --catalog-root "$version_root" --check-files
