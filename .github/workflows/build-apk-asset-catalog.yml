@@ -240,6 +240,7 @@ jobs:
           python3 scripts/extract-media-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/extract-support-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/extract-apk-resource-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
+          python3 scripts/copy-structured-source-assets.py .work/apk-source "$version_root"
           python3 scripts/inspect-opaque-apk-assets.py "$version_root"
           python3 scripts/build-asset-map.py "$version_root"
           if [ -f "$version_root/scindex-catalog/data__assetdata.multitable/manifest.json" ] \

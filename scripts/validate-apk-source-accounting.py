@@ -2,6 +2,7 @@
 """Prove every APK ZIP entry is stored, separately processed, or explicitly excluded."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -67,12 +68,29 @@ manifest_specs = [
     ("registry-assets/manifest.json", "files", "registered-assets"),
     ("support-assets/manifest.json", "files", "support-assets"),
     ("apk-resource-assets/manifest.json", "files", "apk-resource-assets"),
+    ("structured-source-assets/manifest.json", "files", "structured-source-assets"),
     ("opaque-assets/manifest.json", "files", "opaque-assets"),
     ("excluded-assets/manifest.json", "files", "excluded-metadata"),
 ]
 for rel, list_key, label in manifest_specs:
     manifest = load(rel)
     for item in manifest.get(list_key, []):
+        if label == "structured-source-assets":
+            stored = str(item.get("stored_path") or "")
+            safe = Path(stored)
+            if not stored or safe.is_absolute() or ".." in safe.parts:
+                raise SystemExit("Unsafe structured source storage path: " + stored)
+            payload_path = (root / safe).resolve()
+            if not payload_path.is_relative_to(root) or not payload_path.is_file():
+                raise SystemExit("Structured source payload missing: " + stored)
+            if payload_path.stat().st_size != int(item.get("size_bytes", -1)):
+                raise SystemExit("Structured source payload size mismatch: " + stored)
+            digest = hashlib.sha256()
+            with payload_path.open("rb") as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(block)
+            if digest.hexdigest() != str(item.get("sha256") or "").lower():
+                raise SystemExit("Structured source payload SHA-256 mismatch: " + stored)
         add(item.get("archive_path"), label)
 
 # These two sources are handled by their own database/index decoding pipelines.
@@ -110,6 +128,9 @@ if package_total != len(package_items):
 if expected_total != asset_total + package_total:
     raise SystemExit(f"APK ZIP total mismatch: {expected_total} != {asset_total} + {package_total}")
 
+structured = load("structured-source-assets/manifest.json")
+if structured.get("failure_count", 0) or int(structured.get("stored_source_file_count", -1)) != int(structured.get("selected_source_count", -2)):
+    raise SystemExit("Structured-source extraction reports missing files or failures")
 excluded = load("excluded-assets/manifest.json")
 opaque = load("opaque-assets/manifest.json")
 if excluded.get("failure_count", 0) or opaque.get("failure_count", 0):
@@ -126,6 +147,8 @@ report = {
     "assets_res_accounted_for": len(expected_assets) - len(unaccounted),
     "excluded_metadata_only_count": int(excluded.get("file_count", 0)),
     "opaque_payload_preserved_count": int(opaque.get("stored_file_count", 0)),
+    "structured_source_files_stored": int(structured.get("stored_source_file_count", 0)),
+    "structured_source_bytes_stored": int(structured.get("stored_payload_bytes", 0)),
     "unaccounted_asset_res_entries": len(unaccounted),
     "status": status,
     "unaccounted": unaccounted,
@@ -142,6 +165,8 @@ print(json.dumps({
     "assets_res_accounted_for": len(expected_assets) - len(unaccounted),
     "excluded_metadata_only_count": int(excluded.get("file_count", 0)),
     "opaque_payload_preserved_count": int(opaque.get("stored_file_count", 0)),
+    "structured_source_files_stored": int(structured.get("stored_source_file_count", 0)),
+    "structured_source_bytes_stored": int(structured.get("stored_payload_bytes", 0)),
     "unaccounted_asset_res_entries": len(unaccounted),
     "unaccounted_sample": unaccounted[:50],
     "accounting_report": str(out),

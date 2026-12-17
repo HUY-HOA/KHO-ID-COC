@@ -364,3 +364,8 @@ The community browser/PWA is already served by Cloudflare Workers. The read-only
 - Game entity groups: 26 APK-backed category views are present in the GitHub-generated index and API source. The deployed Cloudflare Worker remains on the previous category set until the separate Cloudflare rollout is completed.
 - OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
 - Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
+
+
+## Bảo toàn nguồn cấu trúc raw
+
+Workflow giữ nguyên byte của toàn bộ nguồn cấu trúc đã trích từ APK (CSV, SCINDEX, `assets.scdb`, `fingerprint.json`) trong `structured-source-assets/files/`, bên cạnh các bảng và index đã giải mã. Manifest ghi archive path, kích thước, CRC32 và SHA-256 cho từng file; validator kiểm tra hash trước khi publish.

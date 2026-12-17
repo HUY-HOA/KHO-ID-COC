@@ -89,3 +89,8 @@ The rebuild still uses the pinned SCINDEX decoder as a technical parser only. No
 This archive describes only bytes present in the supplied APK. It cannot reconstruct content that is server-delivered after login, fetched dynamically from Supercell services, absent from the APK release, or hidden behind a runtime dependency that is not packaged in the source. Those gaps must remain `not_in_apk`, `metadata_only` or `unresolved`; no values or files should be fabricated to make coverage appear complete.
 
 A successful rebuild updates the version manifests and `data/latest.json`. Coverage remains `partial` while unresolved references, missing standalone bundles, opaque texture keys or unreviewed artwork candidates remain.
+
+
+## Raw structured source preservation
+
+A further accounting pass identified five 3D-bucket CSV/SCINDEX entries that were decoded through the structured-source pipeline but were not referenced by a payload manifest. The workflow now preserves the exact bytes of all selected structured sources (CSV, SCINDEX, assets.scdb and fingerprint.json; 167 files in the current APK) in `structured-source-assets/files/`, with size, ZIP CRC32 and SHA-256. The accounting validator independently recomputes every stored source hash before treating its APK path as accounted.
