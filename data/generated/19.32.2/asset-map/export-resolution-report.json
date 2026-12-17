@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "catalogFingerprint": "19.32.2",
+  "resolvedCount": 131,
+  "ambiguousRemaining": 3,
+  "noExactMatchRemaining": 0,
+  "matchedReferencesAfter": 14167,
+  "unresolvedReferencesAfter": 3,
+  "topLevelReferencesUpdated": 131,
+  "gameEntityReferencesUpdated": 131,
+  "globalIdReferencesUpdated": 4,
+  "globalIdReferencesExpected": 4,
+  "writeApplied": true,
+  "changedFilePaths": [
+    "asset-map/by-global-id/part-0002.json",
+    "asset-map/game-entities/part-0001.json",
+    "asset-map/game-entities/part-0004.json",
+    "asset-map/game-entities/part-0005.json",
+    "asset-map/game-entities/part-0007.json",
+    "asset-map/manifest.json",
+    "asset-map/mapping-rules.json",
+    "asset-map/references/part-0001.json",
+    "asset-map/references/part-0006.json",
+    "asset-map/references/part-0011.json",
+    "asset-map/references/part-0012.json"
+  ],
+  "unresolvedAmbiguousKeys": [
+    [
+      "logic/special_abilities",
+      "logic/special_abilities.csv",
+      1964,
+      "OverrideExportNameBase",
+      "townhall_base"
+    ],
+    [
+      "logic/special_abilities",
+      "logic/special_abilities.csv",
+      1966,
+      "OverrideExportNameBase",
+      "townhall_lvl10_base"
+    ],
+    [
+      "logic/special_abilities",
+      "logic/special_abilities.csv",
+      1968,
+      "OverrideExportNameBase",
+      "townhall_base"
+    ]
+  ]
+}

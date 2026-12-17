@@ -52,6 +52,8 @@
       "com/",
       "helpshift/"
     ],
+    "excluded_manifest": "excluded-assets/manifest.json",
+    "excluded_file_count": 13,
     "reason": "Excluded authentication/service config, telemetry/marketing bridges, platform binaries and app optimization files. Unknown opaque payloads are retained separately under opaque-assets/ with preserved_unparsed status."
   },
   "failures": [],

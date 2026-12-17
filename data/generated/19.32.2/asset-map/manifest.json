@@ -17,8 +17,8 @@
   "game_entity_rows_indexed": 8896,
   "distinct_global_ids_with_entity_rows": 1826,
   "game_asset_reference_count": 14170,
-  "game_asset_reference_matched_count": 14036,
-  "game_asset_reference_unresolved_count": 134,
+  "game_asset_reference_matched_count": 14167,
+  "game_asset_reference_unresolved_count": 3,
   "chunks": {
     "assets": [
       {
@@ -323,6 +323,7 @@
     "Useful Flutter, Android, game-logic, CSV and localization resources are preserved under apk-resource-assets/files; authentication config and telemetry bridge files are excluded.",
     "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
     "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
-    "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package."
+    "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package.",
+    "131 unresolved export references resolved using exact unique assetdata.scindex/movie-clip export_name + dual SWF path evidence + stored assets.scdb binary. Three multi-container Town Hall base exports remain unresolved."
   ]
 }
