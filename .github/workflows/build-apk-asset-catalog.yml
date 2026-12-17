@@ -248,6 +248,15 @@ jobs:
             python3 scripts/build-assetdata-link-map.py "$version_root"
             python3 scripts/build-logic-asset-links.py "$version_root"
             python3 scripts/build-logic-3d-asset-links.py --catalog-root "$version_root"
+            # Reuse the same-fingerprint canonical registry seed, then refresh its APK-derived binary inventory.
+            registry_seed="data/generated/$(basename "$version_root")/artwork-registry/registry.json"
+            if [ -f "$registry_seed" ]; then
+              mkdir -p "$version_root/artwork-registry"
+              cp "$registry_seed" "$version_root/artwork-registry/registry.json"
+            else
+              echo "No canonical artwork registry seed exists for this fingerprint; refusing to fabricate item identities."
+              exit 1
+            fi
             python3 scripts/apply-unique-export-name-resolutions.py \
               --version-root "$version_root" \
               --report "$version_root/asset-map/export-resolution-report.json"

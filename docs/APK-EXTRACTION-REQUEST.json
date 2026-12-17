@@ -1,5 +1,5 @@
 {
-  "request_id": "apk-audit-completeness-pass-2-2026-12-17",
+  "request_id": "apk-audit-completeness-pass-3-2026-12-17",
   "requested_at_utc": "2026-12-17",
   "action": "one-shot-apk-catalog-rebuild",
   "source": {
@@ -22,6 +22,7 @@
     "build_3d_logic_dependency_crosswalk": true,
     "populate_and_validate_artwork_candidate_index": true,
     "audit_every_zip_entry_against_storage_or_exclusion_manifest": true,
-    "inspect_opaque_payloads_with_bounded_standard_compression_checks": true
+    "inspect_opaque_payloads_with_bounded_standard_compression_checks": true,
+    "seed_artwork_registry_from_same_fingerprint_before_refresh": true
   }
 }
