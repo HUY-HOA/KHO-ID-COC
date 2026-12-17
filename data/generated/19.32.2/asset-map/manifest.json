@@ -4,21 +4,21 @@
   "source_apk_sha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
   "status": "generated_with_unresolved_references",
   "assets_scdb_meta_rows": 6515,
-  "asset_records": 10295,
-  "asset_records_present_in_apk": 4992,
-  "asset_records_stored_in_repository": 4992,
+  "asset_records": 11187,
+  "asset_records_present_in_apk": 5884,
+  "asset_records_stored_in_repository": 5884,
   "asset_key_index_path": "asset-key-index.json",
-  "asset_key_index_record_count": 10295,
-  "apk_only_asset_records": 3780,
-  "apk_only_visual_asset_records": 893,
+  "asset_key_index_record_count": 11187,
+  "apk_only_asset_records": 4672,
+  "apk_only_visual_asset_records": 1150,
   "apk_only_media_asset_records": 1683,
   "unique_short_ids": 357,
   "unique_asset_uuids": 6515,
   "game_entity_rows_indexed": 8896,
   "distinct_global_ids_with_entity_rows": 1826,
   "game_asset_reference_count": 14170,
-  "game_asset_reference_matched_count": 14167,
-  "game_asset_reference_unresolved_count": 3,
+  "game_asset_reference_matched_count": 14036,
+  "game_asset_reference_unresolved_count": 134,
   "chunks": {
     "assets": [
       {
@@ -63,7 +63,11 @@
       },
       {
         "path": "assets/part-0011.json",
-        "record_count": 295
+        "record_count": 1000
+      },
+      {
+        "path": "assets/part-0012.json",
+        "record_count": 187
       }
     ],
     "apk_only_assets": [
@@ -81,7 +85,11 @@
       },
       {
         "path": "apk-only-assets/part-0004.json",
-        "record_count": 780
+        "record_count": 1000
+      },
+      {
+        "path": "apk-only-assets/part-0005.json",
+        "record_count": 672
       }
     ],
     "by_short_id": [
@@ -157,7 +165,11 @@
       },
       {
         "path": "by-path/part-0017.json",
-        "record_count": 810
+        "record_count": 1000
+      },
+      {
+        "path": "by-path/part-0018.json",
+        "record_count": 702
       }
     ],
     "by_uuid": [
@@ -311,8 +323,6 @@
     "Useful Flutter, Android, game-logic, CSV and localization resources are preserved under apk-resource-assets/files; authentication config and telemetry bridge files are excluded.",
     "Audio and runtime data resources (OGG, MP3, SPE, SPG, ZFLEX) are kept under registry-assets rather than being mislabeled as image/model files.",
     "2D container/texture attachment payloads are stored separately under attachment-assets/files/ using their embedded source_asset_path, not their hashed .scattachment filename.",
-    "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package.",
-    "131 unresolved export references resolved using exact unique assetdata.scindex/movie-clip export_name + dual SWF path evidence + stored assets.scdb binary. Three multi-container Town Hall base exports remain unresolved.",
-    "No additional unresolved export references were resolved beyond the 131 exact matches; three Town Hall base exports remain unresolved because both building and builder-base containers are valid exact candidates."
+    "The map indexes decoded logic tables, assets.scdb metadata, stored visual files, and extracted audio/video files in this APK-derived package."
   ]
 }

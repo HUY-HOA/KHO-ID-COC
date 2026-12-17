@@ -23416,44 +23416,18 @@
         {
           "field": "CounterExportName",
           "value": "card_counter_equipment_common",
-          "relation": "export_inside_asset_container",
-          "match_method": "exact_unique_export_name_from_assetdata_scindex",
-          "asset_keys": [
-            "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf"
-          ],
-          "matched_asset_filenames": [
-            "sc/event_card_collection.sc"
-          ],
+          "relation": "asset_export_or_file_stem",
+          "match_method": null,
+          "asset_keys": [],
+          "matched_asset_filenames": [],
           "export_name": "card_counter_equipment_common",
-          "status": "matched",
+          "status": "unresolved",
           "table": "logic/collection_rarities",
           "source_file": "logic/collection_rarities.csv",
           "source_row_index": 7,
           "global_id": "127000004",
           "entity_name": "CommonEquipment",
-          "text_id": "TID_COMMON_EQUIPMENT_CARDS",
-          "container_reference": "sc/event_card_collection.sc",
-          "resolution_evidence": {
-            "source": "data/assetdata.scindex",
-            "source_table": "movie-clip",
-            "source_row_index": 11981,
-            "source_key_index": 12616,
-            "source_key_hex": "550ce44325564641ae6885de0b3c55a6",
-            "payload_sha256": "7e7d09b1fb5debafb7547ae4fc12b65ab9df4b10a8ddd8654837840de333a4be",
-            "payload_offset": 1892008,
-            "payload_size": 76,
-            "path_evidence": {
-              "value_index_path": "sc/event_card_collection.sc",
-              "flatbuffer_swf_path": "sc/event_card_collection.sc",
-              "paths_match": true
-            },
-            "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
-            "asset_uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
-            "asset_type": "SWF",
-            "asset_filename": "sc/event_card_collection.sc",
-            "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
-            "asset_sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
-          }
+          "text_id": "TID_COMMON_EQUIPMENT_CARDS"
         }
       ]
     },
@@ -23470,44 +23444,18 @@
         {
           "field": "CounterExportName",
           "value": "card_counter_equipment_epic",
-          "relation": "export_inside_asset_container",
-          "match_method": "exact_unique_export_name_from_assetdata_scindex",
-          "asset_keys": [
-            "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf"
-          ],
-          "matched_asset_filenames": [
-            "sc/event_card_collection.sc"
-          ],
+          "relation": "asset_export_or_file_stem",
+          "match_method": null,
+          "asset_keys": [],
+          "matched_asset_filenames": [],
           "export_name": "card_counter_equipment_epic",
-          "status": "matched",
+          "status": "unresolved",
           "table": "logic/collection_rarities",
           "source_file": "logic/collection_rarities.csv",
           "source_row_index": 8,
           "global_id": "127000005",
           "entity_name": "EpicEquipment",
-          "text_id": "TID_EPIC_EQUIPMENT_CARDS",
-          "container_reference": "sc/event_card_collection.sc",
-          "resolution_evidence": {
-            "source": "data/assetdata.scindex",
-            "source_table": "movie-clip",
-            "source_row_index": 11982,
-            "source_key_index": 12617,
-            "source_key_hex": "53a77849d93e42ecaf0ba4298b1b6fd6",
-            "payload_sha256": "eb29917f36a21825405afb2ac17c7d70a22aaf371a987bf0a8b1ae6ba7fddd1f",
-            "payload_offset": 1892100,
-            "payload_size": 68,
-            "path_evidence": {
-              "value_index_path": "sc/event_card_collection.sc",
-              "flatbuffer_swf_path": "sc/event_card_collection.sc",
-              "paths_match": true
-            },
-            "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
-            "asset_uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
-            "asset_type": "SWF",
-            "asset_filename": "sc/event_card_collection.sc",
-            "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
-            "asset_sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
-          }
+          "text_id": "TID_EPIC_EQUIPMENT_CARDS"
         }
       ]
     },
@@ -23524,44 +23472,18 @@
         {
           "field": "CounterExportName",
           "value": "card_counter_pets",
-          "relation": "export_inside_asset_container",
-          "match_method": "exact_unique_export_name_from_assetdata_scindex",
-          "asset_keys": [
-            "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf"
-          ],
-          "matched_asset_filenames": [
-            "sc/event_card_collection.sc"
-          ],
+          "relation": "asset_export_or_file_stem",
+          "match_method": null,
+          "asset_keys": [],
+          "matched_asset_filenames": [],
           "export_name": "card_counter_pets",
-          "status": "matched",
+          "status": "unresolved",
           "table": "logic/collection_rarities",
           "source_file": "logic/collection_rarities.csv",
           "source_row_index": 9,
           "global_id": "127000006",
           "entity_name": "Pets",
-          "text_id": "TID_PETS_CARDS",
-          "container_reference": "sc/event_card_collection.sc",
-          "resolution_evidence": {
-            "source": "data/assetdata.scindex",
-            "source_table": "movie-clip",
-            "source_row_index": 11984,
-            "source_key_index": 12619,
-            "source_key_hex": "b9772ace4e0e41c1812ab8c57868fdaa",
-            "payload_sha256": "980fbe8b9db07267605bc9fe42b6c1151ab9c4acc337dc0e45562b1c950bf2ac",
-            "payload_offset": 1892264,
-            "payload_size": 64,
-            "path_evidence": {
-              "value_index_path": "sc/event_card_collection.sc",
-              "flatbuffer_swf_path": "sc/event_card_collection.sc",
-              "paths_match": true
-            },
-            "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
-            "asset_uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
-            "asset_type": "SWF",
-            "asset_filename": "sc/event_card_collection.sc",
-            "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
-            "asset_sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
-          }
+          "text_id": "TID_PETS_CARDS"
         }
       ]
     },
@@ -23578,44 +23500,18 @@
         {
           "field": "CounterExportName",
           "value": "card_counter_heroes",
-          "relation": "export_inside_asset_container",
-          "match_method": "exact_unique_export_name_from_assetdata_scindex",
-          "asset_keys": [
-            "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf"
-          ],
-          "matched_asset_filenames": [
-            "sc/event_card_collection.sc"
-          ],
+          "relation": "asset_export_or_file_stem",
+          "match_method": null,
+          "asset_keys": [],
+          "matched_asset_filenames": [],
           "export_name": "card_counter_heroes",
-          "status": "matched",
+          "status": "unresolved",
           "table": "logic/collection_rarities",
           "source_file": "logic/collection_rarities.csv",
           "source_row_index": 10,
           "global_id": "127000007",
           "entity_name": "Heroes",
-          "text_id": "TID_HEROES_CARDS",
-          "container_reference": "sc/event_card_collection.sc",
-          "resolution_evidence": {
-            "source": "data/assetdata.scindex",
-            "source_table": "movie-clip",
-            "source_row_index": 11983,
-            "source_key_index": 12618,
-            "source_key_hex": "459527366b2d4f88b2d51e2550ddef02",
-            "payload_sha256": "5c12043e82065272853ee2ccec4c50c46d5bdea71e8f445896cbbe46712932cb",
-            "payload_offset": 1892184,
-            "payload_size": 64,
-            "path_evidence": {
-              "value_index_path": "sc/event_card_collection.sc",
-              "flatbuffer_swf_path": "sc/event_card_collection.sc",
-              "paths_match": true
-            },
-            "asset_key": "uuid:4b18244b-021b-e89a-c2c6-1f4b988a28cf",
-            "asset_uuid": "4b18244b-021b-e89a-c2c6-1f4b988a28cf",
-            "asset_type": "SWF",
-            "asset_filename": "sc/event_card_collection.sc",
-            "storage_path": "attachment-assets/files/sc/event_card_collection.sc",
-            "asset_sha256": "7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a"
-          }
+          "text_id": "TID_HEROES_CARDS"
         }
       ]
     },

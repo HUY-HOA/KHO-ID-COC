@@ -5,590 +5,226 @@
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t1",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t1",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1413,
       "global_id": null,
       "entity_name": "DebrisTowerTier1",
-      "text_id": "TID_REVENGE_TOWER_ABILITY",
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2884,
-        "source_key_index": 2985,
-        "source_key_hex": "aa71e561fd504d3fa54f87207609cce3",
-        "payload_sha256": "e0d84474585f7823c26f28d9bd9f21a17e4df5a98dddde85bc1b8fa58ee8a20b",
-        "payload_offset": 1138204,
-        "payload_size": 64,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": "TID_REVENGE_TOWER_ABILITY"
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl1_t2",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl1_t2",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1414,
       "global_id": null,
       "entity_name": "DebrisTowerTier2",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2877,
-        "source_key_index": 2978,
-        "source_key_hex": "95dad35d85074568957e0406677e7cb6",
-        "payload_sha256": "16c73f799ffa9ec16f4b4d5d3f9cb4e65b7daba785010647b03daeb8a8ca4300",
-        "payload_offset": 1137624,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t2",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t2",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1415,
       "global_id": null,
       "entity_name": "DebrisTowerTier2",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2886,
-        "source_key_index": 2987,
-        "source_key_hex": "20e9f2d091b244adbaae02aba8d7af9c",
-        "payload_sha256": "dbb399a0309f4a33c2243306fac93a11fc917994d2274aad6946c1d5aad4c2e8",
-        "payload_offset": 1138368,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t2",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t2",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1416,
       "global_id": null,
       "entity_name": "DebrisTowerTier2",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2886,
-        "source_key_index": 2987,
-        "source_key_hex": "20e9f2d091b244adbaae02aba8d7af9c",
-        "payload_sha256": "dbb399a0309f4a33c2243306fac93a11fc917994d2274aad6946c1d5aad4c2e8",
-        "payload_offset": 1138368,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl1_t3",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl1_t3",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1417,
       "global_id": null,
       "entity_name": "DebrisTowerTier3",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2879,
-        "source_key_index": 2980,
-        "source_key_hex": "a49c243f7b794875ab404d0524b4ebf1",
-        "payload_sha256": "6366053e845efee30bc286569a59f73c4a05a9c8d1ebf4030f093364e684380b",
-        "payload_offset": 1137792,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t3",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t3",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1418,
       "global_id": null,
       "entity_name": "DebrisTowerTier3",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2888,
-        "source_key_index": 2989,
-        "source_key_hex": "68056975e9c74b6bbaa5aae137a5e4e9",
-        "payload_sha256": "e9f9def7ef8e03275d7ce7f47e76ab0b73066400a77f607f3aa3560d246c0106",
-        "payload_offset": 1138536,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t3",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t3",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1419,
       "global_id": null,
       "entity_name": "DebrisTowerTier3",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2888,
-        "source_key_index": 2989,
-        "source_key_hex": "68056975e9c74b6bbaa5aae137a5e4e9",
-        "payload_sha256": "e9f9def7ef8e03275d7ce7f47e76ab0b73066400a77f607f3aa3560d246c0106",
-        "payload_offset": 1138536,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl1_t4",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl1_t4",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1420,
       "global_id": null,
       "entity_name": "DebrisTowerTier4",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2881,
-        "source_key_index": 2982,
-        "source_key_hex": "af91a2c9e10349849ae078e429287638",
-        "payload_sha256": "4290e0d8c18e2dd0cd06bb08d61e080b739832b5213042f2d4bcfc24e46eb8a0",
-        "payload_offset": 1137960,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t4",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t4",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1421,
       "global_id": null,
       "entity_name": "DebrisTowerTier4",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2890,
-        "source_key_index": 2991,
-        "source_key_hex": "ad60d0d02b0c4e949e9256b40b3c1f7d",
-        "payload_sha256": "035f9b3a77b9c04e4e4f665c9e9cc95088dda7e939feb111f82b734b4f86e2ff",
-        "payload_offset": 1138704,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t4",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t4",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1422,
       "global_id": null,
       "entity_name": "DebrisTowerTier4",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2890,
-        "source_key_index": 2991,
-        "source_key_hex": "ad60d0d02b0c4e949e9256b40b3c1f7d",
-        "payload_sha256": "035f9b3a77b9c04e4e4f665c9e9cc95088dda7e939feb111f82b734b4f86e2ff",
-        "payload_offset": 1138704,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t1",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t1",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1423,
       "global_id": null,
       "entity_name": "UnusedAbility2",
-      "text_id": "TID_REVENGE_TOWER_ABILITY",
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2884,
-        "source_key_index": 2985,
-        "source_key_hex": "aa71e561fd504d3fa54f87207609cce3",
-        "payload_sha256": "e0d84474585f7823c26f28d9bd9f21a17e4df5a98dddde85bc1b8fa58ee8a20b",
-        "payload_offset": 1138204,
-        "payload_size": 64,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": "TID_REVENGE_TOWER_ABILITY"
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t2",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t2",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1425,
       "global_id": null,
       "entity_name": "UnusedAbility3",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2886,
-        "source_key_index": 2987,
-        "source_key_hex": "20e9f2d091b244adbaae02aba8d7af9c",
-        "payload_sha256": "dbb399a0309f4a33c2243306fac93a11fc917994d2274aad6946c1d5aad4c2e8",
-        "payload_offset": 1138368,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t3",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t3",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1427,
       "global_id": null,
       "entity_name": "UnusedAbility4",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2888,
-        "source_key_index": 2989,
-        "source_key_hex": "68056975e9c74b6bbaa5aae137a5e4e9",
-        "payload_sha256": "e9f9def7ef8e03275d7ce7f47e76ab0b73066400a77f607f3aa3560d246c0106",
-        "payload_offset": 1138536,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportName",
       "value": "revenge_tower_lvl2_t4",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "revenge_tower_lvl2_t4",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1429,
       "global_id": null,
       "entity_name": "UnusedAbility5",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2890,
-        "source_key_index": 2991,
-        "source_key_hex": "ad60d0d02b0c4e949e9256b40b3c1f7d",
-        "payload_sha256": "035f9b3a77b9c04e4e4f665c9e9cc95088dda7e939feb111f82b734b4f86e2ff",
-        "payload_offset": 1138704,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideSWF",
@@ -2473,44 +2109,18 @@
     {
       "field": "IconExportName",
       "value": "icon_unit_siege_machine_AirTroopLauncher_ability",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731"
-      ],
-      "matched_asset_filenames": [
-        "sc/ui.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "icon_unit_siege_machine_AirTroopLauncher_ability",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1784,
       "global_id": null,
       "entity_name": "SiegeMachineAirTroopLauncherSelfDestruct",
-      "text_id": null,
-      "container_reference": "sc/ui.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 24001,
-        "source_key_index": 25314,
-        "source_key_hex": "402a00b1df1d43b7b3bd0a26122f7e95",
-        "payload_sha256": "a764abfff1ae046e51c2400b8a2923b12068aa344ab011ea98675adbc13bd98d",
-        "payload_offset": 2919752,
-        "payload_size": 96,
-        "path_evidence": {
-          "value_index_path": "sc/ui.sc",
-          "flatbuffer_swf_path": "sc/ui.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-a6ab-e17d-c661-81e88a5ff731",
-        "asset_uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
-        "asset_type": "SWF",
-        "asset_filename": "sc/ui.sc",
-        "storage_path": "attachment-assets/files/sc/ui.sc",
-        "asset_sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideSWF",
@@ -3879,44 +3489,18 @@
     {
       "field": "OverrideExportName",
       "value": "town_hall_lvl19_archer",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_lvl19_archer",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1964,
       "global_id": null,
       "entity_name": "ArcherTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3250,
-        "source_key_index": 3351,
-        "source_key_hex": "3fc3a01c778243e09db07368e2044975",
-        "payload_sha256": "c2176b601b16e9617d8188f5fb45ec7ba192f96adfd64327ef9de81f4da72480",
-        "payload_offset": 1166792,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportNameBase",
@@ -3937,86 +3521,34 @@
     {
       "field": "OverrideConstructionExportName",
       "value": "town_hall_const",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_const",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1964,
       "global_id": null,
       "entity_name": "ArcherTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3235,
-        "source_key_index": 3336,
-        "source_key_hex": "1f9151a576144aa8ae772d1dc99a3b54",
-        "payload_sha256": "5930ddd040a9d417442a4fb68d07819fa0fa97e69ea965ac3cbb59dd69ae1f03",
-        "payload_offset": 1165600,
-        "payload_size": 60,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideDamagedExportName",
       "value": "town_hall_lvl19_archer_destroyed",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_lvl19_archer_destroyed",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1964,
       "global_id": null,
       "entity_name": "ArcherTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3252,
-        "source_key_index": 3353,
-        "source_key_hex": "f4198dbbdd874258b17162955672a076",
-        "payload_sha256": "3685754252981f1f2ee5019d23eb24057f80192876a81ea55ff52087f5092a72",
-        "payload_offset": 1166964,
-        "payload_size": 76,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "ActivationEffect",
@@ -4041,44 +3573,18 @@
     {
       "field": "OverrideExportName",
       "value": "town_hall_lvl19_barbarian",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_lvl19_barbarian",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1966,
       "global_id": null,
       "entity_name": "BarbarianTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3254,
-        "source_key_index": 3355,
-        "source_key_hex": "0e852a011f4945eb9bb753bf02a24ce3",
-        "payload_sha256": "c0e6a03513e7b9d9c85db042158f6c7c08a0b96eb50da95809d2f5a7b094aaea",
-        "payload_offset": 1167148,
-        "payload_size": 68,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportNameBase",
@@ -4099,86 +3605,34 @@
     {
       "field": "OverrideConstructionExportName",
       "value": "town_hall_const",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_const",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1966,
       "global_id": null,
       "entity_name": "BarbarianTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3235,
-        "source_key_index": 3336,
-        "source_key_hex": "1f9151a576144aa8ae772d1dc99a3b54",
-        "payload_sha256": "5930ddd040a9d417442a4fb68d07819fa0fa97e69ea965ac3cbb59dd69ae1f03",
-        "payload_offset": 1165600,
-        "payload_size": 60,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideDamagedExportName",
       "value": "town_hall_lvl19_barbarian_destroyed",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_lvl19_barbarian_destroyed",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1966,
       "global_id": null,
       "entity_name": "BarbarianTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3256,
-        "source_key_index": 3357,
-        "source_key_hex": "7267d063534049cbbd9c4b5ed4321668",
-        "payload_sha256": "419f771199b02913abb6906a591d8bcfd8ae4815f08b2acee781aec597f83e3c",
-        "payload_offset": 1167328,
-        "payload_size": 80,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "ActivationEffect",
@@ -4203,44 +3657,18 @@
     {
       "field": "OverrideExportName",
       "value": "town_hall_lvl19_wizard",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_lvl19_wizard",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1968,
       "global_id": null,
       "entity_name": "WizardTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3262,
-        "source_key_index": 3363,
-        "source_key_hex": "27fe263a0dc84cb0938a14f7fa3a54da",
-        "payload_sha256": "99248583a7a035e1852f483638a2c78bedf8c313394a4e8407d35689c8e8b055",
-        "payload_offset": 1167876,
-        "payload_size": 64,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideExportNameBase",
@@ -4261,86 +3689,34 @@
     {
       "field": "OverrideConstructionExportName",
       "value": "town_hall_const",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_const",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1968,
       "global_id": null,
       "entity_name": "WizardTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3235,
-        "source_key_index": 3336,
-        "source_key_hex": "1f9151a576144aa8ae772d1dc99a3b54",
-        "payload_sha256": "5930ddd040a9d417442a4fb68d07819fa0fa97e69ea965ac3cbb59dd69ae1f03",
-        "payload_offset": 1165600,
-        "payload_size": 60,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "OverrideDamagedExportName",
       "value": "town_hall_lvl19_wizard_destroyed",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "town_hall_lvl19_wizard_destroyed",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 1968,
       "global_id": null,
       "entity_name": "WizardTownHallVariantAbility",
-      "text_id": null,
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 3264,
-        "source_key_index": 3365,
-        "source_key_hex": "fbd799bcd28f478b96b354ee4dfb907e",
-        "payload_sha256": "379014b1439eeea80a4681a1a9803caa63c8927ab4791ffb0f9e4bb4bd141ecf",
-        "payload_offset": 1168044,
-        "payload_size": 76,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": null
     },
     {
       "field": "ActivationEffect",
@@ -5109,86 +4485,34 @@
     {
       "field": "OverrideExportName",
       "value": "log_spinner_lvl1",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "log_spinner_lvl1",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 2097,
       "global_id": null,
       "entity_name": "SpikyTowerBattleClip",
-      "text_id": "TID_SPIKY_TOWER_ABILITY",
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2459,
-        "source_key_index": 2560,
-        "source_key_hex": "69eb5487910d408380cd831592d4bc9b",
-        "payload_sha256": "5644f92d75d4bb92bf9be812ca933854491aba85a28dcddd7dd49d0dd4fd88ec",
-        "payload_offset": 1103544,
-        "payload_size": 64,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": "TID_SPIKY_TOWER_ABILITY"
     },
     {
       "field": "OverrideExportName",
       "value": "log_spinner_lvl2",
-      "relation": "export_inside_asset_container",
-      "match_method": "exact_unique_export_name_from_assetdata_scindex",
-      "asset_keys": [
-        "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8"
-      ],
-      "matched_asset_filenames": [
-        "sc/buildings.sc"
-      ],
+      "relation": "asset_export_or_file_stem",
+      "match_method": null,
+      "asset_keys": [],
+      "matched_asset_filenames": [],
       "export_name": "log_spinner_lvl2",
-      "status": "matched",
+      "status": "unresolved",
       "table": "logic/special_abilities",
       "source_file": "logic/special_abilities.csv",
       "source_row_index": 2098,
       "global_id": null,
       "entity_name": "SpikyTowerBattleClip",
-      "text_id": "TID_SPIKY_TOWER_ABILITY",
-      "container_reference": "sc/buildings.sc",
-      "resolution_evidence": {
-        "source": "data/assetdata.scindex",
-        "source_table": "movie-clip",
-        "source_row_index": 2461,
-        "source_key_index": 2562,
-        "source_key_hex": "23ebb5103958421eb08a5f7d758fbf6a",
-        "payload_sha256": "7cc92f3462315bafa6baf7ef39e2075fe1057faa0bc4064d1451dc5d04e933a8",
-        "payload_offset": 1103708,
-        "payload_size": 60,
-        "path_evidence": {
-          "value_index_path": "sc/buildings.sc",
-          "flatbuffer_swf_path": "sc/buildings.sc",
-          "paths_match": true
-        },
-        "asset_key": "uuid:4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
-        "asset_type": "SWF",
-        "asset_filename": "sc/buildings.sc",
-        "storage_path": "attachment-assets/files/sc/buildings.sc",
-        "asset_sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a"
-      }
+      "text_id": "TID_SPIKY_TOWER_ABILITY"
     },
     {
       "field": "IconSWF",
