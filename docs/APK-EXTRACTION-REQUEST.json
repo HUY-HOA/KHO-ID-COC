@@ -1,5 +1,5 @@
 {
-  "request_id": "apk-audit-rebuild-2026-12-17",
+  "request_id": "apk-audit-completeness-pass-2-2026-12-17",
   "requested_at_utc": "2026-12-17",
   "action": "one-shot-apk-catalog-rebuild",
   "source": {
@@ -17,6 +17,11 @@
     "inventory_non_asset_package_entries_without_copying_executables": true,
     "preserve_unknown_khbieklakjmh_dat_as_unparsed_quarantine_payload": true,
     "exclude_authentication_telemetry_sdk_and_platform_payloads_from_game_data": true,
-    "validate_payload_size_and_sha256_before_publish": true
+    "validate_payload_size_and_sha256_before_publish": true,
+    "apply_exact_unique_export_resolutions_after_asset_map_rebuild": true,
+    "build_3d_logic_dependency_crosswalk": true,
+    "populate_and_validate_artwork_candidate_index": true,
+    "audit_every_zip_entry_against_storage_or_exclusion_manifest": true,
+    "inspect_opaque_payloads_with_bounded_standard_compression_checks": true
   }
 }

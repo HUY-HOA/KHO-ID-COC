@@ -60,6 +60,7 @@ def safe_path(value):
 
 selected = {}
 quarantined = {}
+excluded = {}
 for chunk_path in sorted(inventory_root.glob("part-*.json")):
     payload = json.loads(chunk_path.read_text(encoding="utf-8"))
     for item in payload.get("entries", []):
@@ -68,9 +69,8 @@ for chunk_path in sorted(inventory_root.glob("part-*.json")):
         if lower in QUARANTINED_EXACT_PATHS:
             quarantined[source_path] = item
             continue
-        if lower in EXCLUDED_EXACT_PATHS:
-            continue
-        if any(lower.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
+        if lower in EXCLUDED_EXACT_PATHS or any(lower.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
+            excluded[source_path] = item
             continue
         if source_path in SELECTED_EXACT_PATHS or any(source_path.startswith(prefix) for prefix in SELECTED_PREFIXES):
             selected[source_path] = item
@@ -185,6 +185,75 @@ opaque_manifest_path = root / "opaque-assets" / "manifest.json"
 opaque_manifest_path.parent.mkdir(parents=True, exist_ok=True)
 opaque_manifest_path.write_text(json.dumps(opaque_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+
+# Account for excluded SDK/auth/telemetry/optimization paths with checksums.
+def exclusion_reason(source_path):
+    lower = source_path.casefold()
+    if lower == "supercell_id_config.json":
+        return "authentication/service configuration; metadata only"
+    if lower.startswith("sentry-"):
+        return "telemetry SDK metadata; metadata only"
+    if lower.startswith("braze-"):
+        return "marketing/in-app-message SDK bridge; metadata only"
+    if lower.startswith("com/"):
+        return "third-party SDK implementation payload; metadata only"
+    if lower.startswith("dexopt/"):
+        return "Android runtime optimization profile; metadata only"
+    if lower.startswith("helpshift/"):
+        return "support-service SDK web client; metadata only"
+    return "excluded by APK resource policy; metadata only"
+
+excluded_records = []
+excluded_failures = []
+with zipfile.ZipFile(apk_path, "r") as archive:
+    for source_path, item in sorted(excluded.items()):
+        archive_path = item.get("archive_path")
+        try:
+            digest = hashlib.sha256()
+            total = 0
+            with archive.open(archive_path, "r") as source:
+                while True:
+                    block = source.read(1024 * 1024)
+                    if not block:
+                        break
+                    digest.update(block)
+                    total += len(block)
+            expected_size = item.get("size_bytes")
+            if expected_size is not None and int(expected_size) != total:
+                raise ValueError("excluded APK entry size differs from inventory")
+            excluded_records.append({
+                "asset_path": source_path,
+                "archive_path": archive_path,
+                "extension": Path(source_path).suffix.lower(),
+                "status": "metadata_only_excluded",
+                "reason": exclusion_reason(source_path),
+                "size_bytes": total,
+                "sha256": digest.hexdigest(),
+                "crc32": item.get("crc32"),
+                "payload_copied": False,
+                "source_preserved_in_apk_release": True,
+            })
+        except Exception as error:
+            excluded_failures.append({
+                "asset_path": source_path,
+                "archive_path": archive_path,
+                "error": str(error),
+            })
+
+excluded_manifest = {
+    "game_data_version": root.name,
+    "source_apk_name": apk_path.name,
+    "status": "metadata_only_excluded" if excluded_records and not excluded_failures else ("failed" if excluded_failures else "none_found"),
+    "file_count": len(excluded_records),
+    "failure_count": len(excluded_failures),
+    "files": excluded_records,
+    "failures": excluded_failures,
+    "policy": "Authentication, telemetry/marketing, third-party SDK and Android optimization entries are accounted for by exact APK path, size, CRC32 and SHA-256, but their payloads are not copied into the public game-data catalog. The complete original APK remains the immutable source.",
+}
+excluded_manifest_path = root / "excluded-assets" / "manifest.json"
+excluded_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+excluded_manifest_path.write_text(json.dumps(excluded_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 manifest = {
     "game_data_version": root.name,
     "source_apk_name": apk_path.name,
@@ -198,6 +267,8 @@ manifest = {
         "exact_paths": sorted(EXCLUDED_EXACT_PATHS),
         "quarantined_exact_paths": sorted(QUARANTINED_EXACT_PATHS),
         "prefixes": list(EXCLUDED_PREFIXES),
+        "excluded_manifest": "excluded-assets/manifest.json",
+        "excluded_file_count": len(excluded_records),
         "reason": "Excluded authentication/service config, telemetry/marketing bridges, platform binaries and app optimization files. Unknown opaque payloads are retained separately under opaque-assets/ with preserved_unparsed status.",
     },
     "failures": failures,
@@ -217,7 +288,9 @@ print(json.dumps({
     "opaque_payload_count": len(opaque_records),
     "opaque_payload_bytes": sum(item["size_bytes"] for item in opaque_records),
     "opaque_failure_count": len(opaque_failures),
+    "excluded_file_count": len(excluded_records),
+    "excluded_failure_count": len(excluded_failures),
     "manifest": str(manifest_path),
 }, ensure_ascii=False, indent=2))
-if failures or opaque_failures:
+if failures or opaque_failures or excluded_failures:
     raise SystemExit(1)

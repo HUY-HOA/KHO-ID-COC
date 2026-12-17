@@ -240,13 +240,24 @@ jobs:
           python3 scripts/extract-media-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/extract-support-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
           python3 scripts/extract-apk-resource-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
+          python3 scripts/inspect-opaque-apk-assets.py "$version_root"
           python3 scripts/build-asset-map.py "$version_root"
           if [ -f "$version_root/scindex-catalog/data__assetdata.multitable/manifest.json" ] \
              && [ -f "$version_root/assets-scdb/tables-manifest.json" ] \
              && [ -f "$version_root/asset-map/asset-key-index.json" ]; then
             python3 scripts/build-assetdata-link-map.py "$version_root"
             python3 scripts/build-logic-asset-links.py "$version_root"
+            python3 scripts/build-logic-3d-asset-links.py --catalog-root "$version_root"
+            python3 scripts/apply-unique-export-name-resolutions.py \
+              --version-root "$version_root" \
+              --report "$version_root/asset-map/export-resolution-report.json"
+            python3 scripts/populate-artwork-asset-inventory.py --catalog-root "$version_root"
+            python3 scripts/build-artwork-mapping-candidates.py --catalog-root "$version_root"
+            python3 scripts/validate-artwork-registry.py \
+              --registry "$version_root/artwork-registry/registry.json" \
+              --catalog-root "$version_root" --check-files
           fi
+          python3 scripts/validate-apk-source-accounting.py "$version_root"
           python3 scripts/validate-catalog.py "$version_root" --hash
           # Rebase conflicts are common when a long APK extraction overlaps README/docs commits
           # or another data publication. Keep the build output in .work, refresh main first,
