@@ -143,6 +143,7 @@ print(json.dumps({
     "excluded_metadata_only_count": int(excluded.get("file_count", 0)),
     "opaque_payload_preserved_count": int(opaque.get("stored_file_count", 0)),
     "unaccounted_asset_res_entries": len(unaccounted),
+    "unaccounted_sample": unaccounted[:50],
     "accounting_report": str(out),
 }, ensure_ascii=False, indent=2))
 if status != "all_zip_entries_accounted_for":
