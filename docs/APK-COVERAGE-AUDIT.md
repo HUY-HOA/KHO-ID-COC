@@ -1,96 +1,143 @@
 # APK coverage audit — fingerprint 19.32.2
 
-**Audit baseline:** published catalog referenced by `data/latest.json` (last publication recorded at 2026-12-10T18:27:42Z).  
-**Source APK:** build 19.32.4, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`, 1,077,437,731 bytes.  
-**Source:** [owner-supplied APK release](https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets).  
-**Policy:** APK-derived data only; third-party decoders are tools, not game-data sources.
+**Snapshot đã publish:** 17/12/2026 04:08 UTC.  
+**GitHub Actions:** [run #54 — success](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/49973071399).  
+**Publication commit:** [de3d63f](https://github.com/HUY-HOA/KHO-ID-COC/commit/de3d63f3ba2077557f3561e7abf78ef91b983dc2).  
+**Source APK:** build 19.32.4, fingerprint 19.32.2, 1,077,437,731 bytes, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.  
+**Source release:** [HUY-HOA/COC-LIO — coc-apk-assets](https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets).  
+**Policy:** APK-derived data only; third-party decoders are technical parsers, not game-data sources.
 
-> This document separates the *published baseline* from the next one-shot rebuild requested on 2026-12-17. Do not treat the rebuild as complete until its GitHub Actions run succeeds and the new manifests and checksums are present.
+## 1. Kết quả accounting — 100% file entries trong APK ZIP
 
-## 1. What the published baseline already contains
-
-| Layer | Published baseline |
+| Hạng mục | Kết quả run #54 |
 |---|---:|
-| APK central-directory file entries | 6,136 |
-| Indexed entries under `assets/` and selected Android resource roots | 5,014 |
-| Direct 2D/UI payloads | 317 files |
-| 3D bucket entries | 636 (631 raw files plus 5 structured CSV/SCINDEX sources) |
-| Base attachments | 2,803 (1,122 visual/container + 1,681 audio) |
-| CSV tables | 144/144 decoded |
-| CSV/logic/localization rows preserved | 297,727 |
-| SCINDEX | 21/21 decoded; 45,069 rows |
+| Tổng file entries trong ZIP | **6.136** |
+| Entries trong `assets/` + `res/` | **5.906** |
+| Entries ngoài `assets/` + `res/` | **230** |
+| `assets/` + `res/` được hạch toán | **5.906/5.906** |
+| Package entries được lập inventory metadata | **230/230** |
+| Unaccounted entries | **0** |
+| Kết luận | `all_zip_entries_accounted_for` |
+
+Accounting report: `data/generated/19.32.2/apk-assets/accounting-report.json`.
+
+100% trong báo cáo này có nghĩa mọi file entry trong đúng APK ZIP nguồn đều được phân loại/giải trình bằng payload đã lưu, structured-source manifest, dedicated SCDB/SCINDEX pipeline, opaque quarantine hoặc excluded metadata. Nó **không** có nghĩa mọi binary đã được giải mã ngữ nghĩa, mọi item đã được ghép artwork, hoặc dữ liệu tải từ máy chủ Supercell đã có trong APK.
+
+### Nhóm dữ liệu đã lưu
+
+| Namespace | Số lượng |
+|---|---:|
+| Direct 2D/UI files | 574 |
+| Direct 3D raw files | 631 |
+| 3D bucket entries | 636 (631 raw + 5 CSV/SCINDEX) |
+| Visual base attachments | 1.122 (341 SC + 781 SCTX) |
+| Audio attachments | 1.681 |
+| Direct MP4 | 2 |
+| Registered extra assets | 36 |
+| Support files | 117 |
+| APK resource files | 1.728 |
+| Raw structured source files | **167/167** |
+
+Direct raw 3D includes 422 GLB, 138 SCTX and 71 PNG. The five structured 3D-bucket sources are preserved in the raw structured-source namespace rather than being mistaken for 3D binary models.
+
+### Raw structured sources
+
+`structured-source-assets/manifest.json` reports 167 selected and 167 stored files, zero failures, 19,659,541 bytes:
+
+- 144 CSV
+- 21 SCINDEX
+- 1 `assets.scdb`
+- 1 `fingerprint.json`
+
+Each stored source has exact APK archive path, byte count, ZIP CRC32 and SHA-256. The accounting validator independently recomputes these raw-source SHA-256 hashes. Decoded tables/indexes remain in separate namespaces.
+
+### Package-level files
+
+The 230 entries outside `assets/` and `res/` are preserved as path/size/compressed-size/CRC32 inventory metadata in `apk-assets/package-files/`. They include DEX, 42 native libraries, package signatures and SDK/library metadata. Their original bytes remain in the supplied APK release. These executable/platform/package files are not copied into game-asset payload directories.
+
+## 2. Opaque and excluded APK entries
+
+### Preserved unknown payload
+
+- APK path: `assets/khbieklakjmh.dat`
+- Stored path: `opaque-assets/files/khbieklakjmh.dat`
+- Size: 529,137 bytes
+- SHA-256: `5077bd8f07c11e7a6b63bd67c7a6babba2ee4a9ed72cc09bd38b3a5081d4c2c3`
+- Status: `preserved_unparsed`
+
+The bounded inspection records entropy, prefix bytes and printable strings. It finds no recognized common magic signature and no standard zlib/gzip/raw-deflate stream. Its semantic format remains unknown; it is not inserted into ID indexes or runtime lookup. No decryption, DRM bypass or proprietary key recovery is attempted.
+
+### Metadata-only excluded entries
+
+13 entries are recorded individually in `excluded-assets/manifest.json` with source path, size, CRC32, SHA-256 and exclusion reason:
+- Two Braze marketing/in-app-message bridge scripts.
+- Four AppsFlyer SDK internal payloads.
+- Two Android dexopt profiles.
+- Two Helpshift support-client scripts.
+- Two Sentry telemetry metadata files.
+- One Supercell ID authentication/service configuration.
+
+Their bytes remain inside the immutable APK release; the public game-data archive keeps metadata/provenance only for these non-game SDK/service files.
+
+## 3. Decoded data and stored catalog coverage
+
+| Dataset | Latest verified state |
+|---|---:|
+| CSV sources | 144/144 decoded |
+| CSV/logic/localization rows retained | 297,727 |
+| SCINDEX | 21/21 decoded; 0 failed |
+| Total SCINDEX parsed rows | 45,069 |
 | Multi-table `assetdata.scindex` | 31,679 rows in four tables |
 | Asset registry | 6,515 metadata rows / UUIDs; 357 ShortIDs |
-| Asset records | 10,295; 4,992 with stored file mapping |
-| Game asset references | 14,170; 14,167 exact matched; 3 unresolved |
-| Binary payload integrity | 4,999/4,999 file-size/hash checks at the published validation snapshot |
-| Resource/support outputs | 1,093 APK resources; 117 fonts/shaders/fingerprint files; 36 extra registry files; 2 MP4 |
+| Asset records | 11,187 |
+| Asset records with stored file | 5,884 |
+| Game asset references | 14,170 |
+| Exact matched references | 14,167 |
+| Unresolved references | 3 |
+| Validator payload files | 5,892/5,892 SHA-256 checked |
 
-The 3D bucket count is not the same as the number of raw model files: five entries are structured source data, already routed through the CSV/SCINDEX pipeline. Direct raw 3D files are 422 GLB, 138 SCTX and 71 PNG.
+### Three references intentionally unresolved
 
-## 2. Confirmed gaps in the published baseline
+All three are `logic/special_abilities.OverrideExportNameBase` references (rows 1964, 1966 and 1968). Each exact export name has two valid container candidates, `sc/building_bases.sc` and `sc/buildings.sc`; the source row does not identify which is correct. Do not guess or promote either candidate to a resolved runtime mapping.
 
-### Binary paths not stored as payloads
+### Remaining assetdata/3D gaps
 
-A crosswalk of the 4,061 `other` inventory entries against the currently published payload manifests left 16 paths unmatched. Two are structured source files stored through their dedicated pipelines rather than the generic resource manifest:
+- 781 SWF-texture rows still contain opaque keys without an exact path/UUID join.
+- Of 803 SWF bundle metadata rows, 341 source binaries are stored and 462 are referenced but absent as standalone binaries in this supplied APK snapshot.
+- Of 26,675 movie-clip rows, 17,872 point to a stored SWF bundle; 8,803 depend on bundle binaries absent from this APK snapshot.
+- Of 3,420 sound rows, 1,681 match stored APK paths; 1,739 do not have an asset-map record in this snapshot.
+- The 3D logic crosswalk records 1,472 SC3D references across 339 GlobalIDs: 215 binary references are stored/hash-verified and 1,257 are metadata-only.
+- The `assets.scdb` list of 5,643 records not embedded as standalone ZIP entries is a registry metadata count, **not** a count of missing game files. Some entries resolve through attachments or shared/container paths; 340 exact links into base attachments have been identified.
 
-- `assets/assets.scdb` — extracted and represented under `assets-scdb/`.
-- `assets/data/assetdata.scindex` — retained under `binary-indexes/` and decoded by the multi-table SCINDEX parser.
+## 4. Artwork registry — candidate is not verified mapping
 
-The remaining **14 paths** were not stored as payloads in the published baseline:
+Latest artwork registry validation succeeds: `valid=true`, `errors=[]`.
 
-| APK path | Bytes | Treatment |
-|---|---:|---|
-| `assets/braze-html-bridge.js` | 4,647 | Braze SDK bridge; metadata only |
-| `assets/braze-html-in-app-message-bridge.js` | 4,677 | Braze in-app-message bridge; metadata only |
-| `assets/com/appsflyer/internal/28445207a6f5af97c-` | 6,609 | AppsFlyer SDK payload; metadata only |
-| `assets/com/appsflyer/internal/2b7867f15e66c02ea-` | 7,308 | AppsFlyer SDK payload; metadata only |
-| `assets/com/appsflyer/internal/d1bb394ba89138f2d-` | 3,489 | AppsFlyer SDK payload; metadata only |
-| `assets/com/appsflyer/internal/eebc3677933725bab-` | 13,452 | AppsFlyer SDK payload; metadata only |
-| `assets/dexopt/baseline.prof` | 12,588 | Android runtime optimization profile; metadata only |
-| `assets/dexopt/baseline.profm` | 1,317 | Android runtime optimization metadata; metadata only |
-| `assets/helpshift/Helpcenter.js` | 600 | Helpshift support web client; metadata only |
-| `assets/helpshift/Webchat.js` | 4,711 | Helpshift support web client; metadata only |
-| `assets/khbieklakjmh.dat` | 529,137 | Unknown opaque payload; preserve separately, do not decode/label yet |
-| `assets/sentry-debug-meta.properties` | 133 | Sentry telemetry metadata; metadata only |
-| `assets/sentry-external-modules.txt` | 11,723 | Sentry telemetry metadata; metadata only |
-| `assets/supercell_id_config.json` | 414 | Supercell ID/authentication service configuration; metadata only |
+- 1,826 canonical item identities.
+- 2,161 APK-derived asset records.
+- 3,529 direct candidate links across 969 items.
+- 1,631 exact SC-export candidate links.
+- 1,576 continuation-context candidate links.
+- 857 item identities have no candidate links.
+- **0 VERIFIED item-to-artwork mappings**.
 
-The rebuild adds a dedicated quarantine namespace for the unknown `.dat` file. It will be copied byte-for-byte to `opaque-assets/files/`, recorded as `preserved_unparsed`, and checked by the catalog SHA-256 validator. It will **not** be interpreted as an ID table or included in runtime lookup until its format and purpose are established.
+Candidates stay in review status. Base/role/level/form must be grounded by exact source evidence and review; no fuzzy match, nearby level or first available image is promoted as a verified mapping.
 
-The 13 SDK/authentication/telemetry/optimization entries remain path/size/CRC metadata only. Their binaries are not game-content records and are intentionally not copied into the public game-data catalog.
+## 5. What the APK cannot provide
 
-### Asset-reference and mapping gaps
+This archive is limited to bytes present in the specified APK. It cannot reconstruct:
+- Content fetched dynamically from Supercell servers after login or during runtime.
+- SWF bundles, sound files or 3D binaries referenced by metadata but absent from this APK release.
+- Semantics of undocumented opaque payloads until a legitimate decoder/specification is available.
+- Exact container selection when the APK source rows do not disambiguate multiple valid candidates.
 
-- Three `logic/special_abilities.OverrideExportNameBase` references remain unresolved because each exact export name exists in both `sc/building_bases.sc` and `sc/buildings.sc`; the source row does not identify which container is correct.
-- The multi-table `assetdata.scindex` contains 781 SWF-texture rows that still have opaque keys without an exact path/UUID join.
-- Of 803 SWF bundle metadata rows, 341 source binaries are stored and 462 are referenced but absent as standalone binaries from this APK snapshot.
-- Of 26,675 movie-clip rows, 17,872 point to a stored SWF bundle; 8,803 depend on a bundle binary not present in this APK snapshot.
-- Of 3,420 sound rows, 1,681 join to stored APK paths; 1,739 have no asset-map record in this APK snapshot.
-- The canonical artwork registry has 1,826 item identities and 1,904 binary candidates, but candidates remain `NEEDS_REVIEW`; canonical verified mappings are still zero. This is a mapping/review gap, not evidence that the raw APK files were omitted.
-- The 3D logic crosswalk records 1,472 SC3D references across 339 GlobalIDs; 215 binary references are stored and hash-verified, while 1,257 remain metadata-only. Do not infer that missing binaries can be downloaded from an external community source.
+Such cases remain `not_in_apk`, `metadata_only`, `preserved_unparsed` or `unresolved`. No external Wiki, Fandom, community repo, private server or third-party game-data dump is imported into the canonical APK catalog.
 
-The asset registry's `not_in_apk` list contains 5,643 metadata rows not embedded as standalone ZIP entries. This number must not be described as 5,643 missing game files: some records may resolve through attachments or shared/container paths. For example, exact path cross-checks found 340 links into base attachments.
+## 6. Integrity and reproducibility
 
-## 3. Scope of the one-shot rebuild
+Run #54 completed successfully. Its logs record:
+- Artwork registry validator: `valid=true`, no errors.
+- Source accounting: `all_zip_entries_accounted_for`, zero unaccounted assets/resources.
+- Catalog validator: `checked_payload_files=5892`, `hashed_payload_files=5892`, `errors=[]`.
 
-The request marker `docs/APK-EXTRACTION-REQUEST.json` triggers one build on `main`; ordinary commits do not trigger repeated APK extraction. The build will:
-
-1. Re-index every non-directory APK entry. All `assets/` and `res/` paths are kept in the asset inventory; files outside those roots are listed in `apk-assets/package-files/` with path, size, compressed size and CRC32 metadata only.
-2. Keep compiled code, native libraries, package signatures and other platform/package entries out of the game-data payload directories.
-3. Preserve the unknown `khbieklakjmh.dat` payload in `opaque-assets/` as `preserved_unparsed`.
-4. Re-extract the 2D, 3D, SC/SCTX attachments, audio/video, fonts, shaders, fingerprint, logic, CSV, localization and Android resources from the same owner-supplied APK.
-5. Rebuild ID and asset indexes, then run size/SHA-256 validation before publishing.
-
-The rebuild still uses the pinned SCINDEX decoder as a technical parser only. No Wiki, Fandom, community IDs, private-server dumps or third-party game assets are imported.
-
-## 4. What cannot be obtained from this APK alone
-
-This archive describes only bytes present in the supplied APK. It cannot reconstruct content that is server-delivered after login, fetched dynamically from Supercell services, absent from the APK release, or hidden behind a runtime dependency that is not packaged in the source. Those gaps must remain `not_in_apk`, `metadata_only` or `unresolved`; no values or files should be fabricated to make coverage appear complete.
-
-A successful rebuild updates the version manifests and `data/latest.json`. Coverage remains `partial` while unresolved references, missing standalone bundles, opaque texture keys or unreviewed artwork candidates remain.
-
-
-## Raw structured source preservation
-
-A further accounting pass identified five 3D-bucket CSV/SCINDEX entries that were decoded through the structured-source pipeline but were not referenced by a payload manifest. The workflow now preserves the exact bytes of all selected structured sources (CSV, SCINDEX, assets.scdb and fingerprint.json; 167 files in the current APK) in `structured-source-assets/files/`, with size, ZIP CRC32 and SHA-256. The accounting validator independently recomputes every stored source hash before treating its APK path as accounted.
+The latest published pointer is `data/latest.json`. Binary storage counts refer to actual stored files and verified hashes; metadata rows, reference rows and asset records are separate measures and must not be added together.

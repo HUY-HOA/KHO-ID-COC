@@ -46,29 +46,41 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 
 Hai số phiên bản trên không đồng nghĩa: 19.32.4 là build APK, còn 19.32.2 là fingerprint dữ liệu game nằm trong APK. Catalog được lưu theo fingerprint để có thể giữ nhiều phiên bản song song.
 
-## Số liệu kiểm kê APK
+## Số liệu kiểm kê APK — snapshot 17/12/2026
 
-Kết quả đã kiểm tra từ manifest của APK nguồn:
+Nguồn dữ liệu duy nhất của catalog là APK do chủ dự án cung cấp, build **19.32.4**, fingerprint dữ liệu **19.32.2**, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`. GitHub Actions [run #54](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/49973071399) đã hoàn tất và publish catalog.
 
-| Nhóm | Số lượng đã kiểm kê |
+| Hạng mục | Kết quả hiện tại |
 |---|---:|
-| File trực tiếp trong bucket 2D/UI | 317 |
-| File trực tiếp trong bucket 3D | 631 |
-| Payload SC/SCTX tách từ base-attachments | 1.122 |
-| File trực tiếp trong nhóm 3D | 422 GLB, 138 SCTX, 71 PNG |
-| Payload visual attachments | 341 SC, 781 SCTX |
-| Base-attachments tổng cộng | 2.803 |
-| Audio OGG trong base-attachments | 1.681 |
-| Video trực tiếp trong APK | 2 MP4 |
-| File đăng ký bổ sung từ assets.scdb | 36 |
-| Font và font atlas | 24 |
-| Shader | 92 |
-| Fingerprint gốc | 1 |
-| JSON/XML/CSV, Flutter, Android resources, logic và localization | 1.093 |
+| File entries trong APK ZIP | **6.136** |
+| File thuộc `assets/` và `res/` | **5.906** |
+| File ngoài hai vùng trên, lập inventory metadata | **230** |
+| Đường dẫn ZIP chưa được hạch toán | **0** |
+| File 2D/UI trực tiếp đã lưu | **574** |
+| File 3D trực tiếp đã lưu | **631** |
+| Bucket 3D tổng | **636** (631 file raw + 5 nguồn CSV/SCINDEX) |
+| Visual attachments | **1.122** (341 SC + 781 SCTX) |
+| Audio attachments | **1.681** |
+| Video trực tiếp | **2 MP4** |
+| Tài nguyên đăng ký thêm từ assets.scdb | **36** |
+| Support files | **117** (24 font, 92 shader, 1 fingerprint) |
+| APK resource files | **1.728** |
+| Raw structured sources được lưu | **167** |
+| Payload files đã kiểm tra và tính lại SHA-256 | **5.892/5.892** |
 
-Đây là số liệu kiểm kê nguồn APK. Tài nguyên được coi là **đã lưu trong kho** chỉ khi manifest có storage_path, file thực tồn tại và validator xác nhận kích thước/hash. Workflow đã trích xuất tệp thật cho cả 1.681 audio attachment, 2 video, 24 font, 92 shader, fingerprint.json và 1.093 resource bổ sung (645 Flutter, 283 Android, 104 logic, 32 CSV, 23 localization và 6 metadata/runtime/support khác). Nhóm này gồm 635 JSON, 278 XML, 142 CSV và 17 SCINDEX cùng các định dạng hỗ trợ khác. Tất cả được ghi trong manifest có SHA-256.
+**Kiểm kê APK đạt 100% theo phạm vi file entries:** `apk-assets/accounting-report.json` có `status=all_zip_entries_accounted_for`, 5.906/5.906 mục `assets/` và `res/` được đối soát, 230 mục cấp package được lập danh mục, không còn đường dẫn chưa giải trình. 230 mục package-level (bao gồm DEX, native libraries, chữ ký và metadata thư viện) được giữ dưới dạng path/size/CRC metadata; bytes gốc vẫn nằm trong APK release, không bị chép nhầm vào thư mục game assets.
 
-Bản catalog đã xuất bản hiện ghi nhận **10.295 bản ghi asset**, trong đó **4.992 bản ghi có file thực được nối vào asset map**; có 357 ShortID và 6.515 UUID. Bản đồ hiện ghi nhận **14.170 tham chiếu tài nguyên**, trong đó **14.167 khớp chính xác** và **3 unresolved**. 131 export references được giải quyết bằng exact `assetdata.scindex/movie-clip` evidence; 3 Town Hall base exports còn mơ hồ giữa hai container. Validator snapshot đã xác minh **4.999/4.999 payload files** về kích thước/SHA-256; số payload files được kiểm tra không đồng nghĩa với số asset records có binary. CSV đã giải mã 144/144; SCINDEX hiện đã giải mã 21/21, tổng 45.069 parsed rows (bao gồm multi-table assetdata 31.679 rows), không còn SCINDEX failed ở catalog hiện tại. Coverage tổng thể vẫn là `partial` vì còn 3 references ambiguous, 1.826 item chưa có artwork mapping, 1.904 binary candidates chưa review và các gap binary/dependency khác. Báo cáo exact-export audit giữ evidence container và SCINDEX row/key; không đoán mapping cho các tên xuất hiện ở nhiều container. Xem [trạng thái kỹ thuật và phân tích unresolved đầy đủ](docs/CURRENT-STATUS.md). Các tệp cấu hình dịch vụ/đăng nhập và telemetry không cần thiết, thư viện nền tảng và dữ liệu opaque chưa xác định không được tự động đánh dấu là public resource.
+**Nguồn cấu trúc raw:** `structured-source-assets/` giữ nguyên 167 file với source path, byte count, CRC32 và SHA-256: 144 CSV, 21 SCINDEX, 1 `assets.scdb`, 1 `fingerprint.json`. Các bản đã giải mã nằm riêng ở `tables/`, `scindex-catalog/`, `assets-scdb/` và các chỉ mục tương ứng.
+
+**Các mục được cách ly có chủ đích:** 13 tệp SDK/đăng nhập/telemetry/tối ưu Android có hash và lý do loại trong `excluded-assets/manifest.json`; binary của chúng không được trộn vào catalog game công khai. Một tệp chưa rõ định dạng `assets/khbieklakjmh.dat` (529.137 byte) đã được lưu nguyên byte ở `opaque-assets/files/`, SHA-256 được xác minh, trạng thái `preserved_unparsed`; chưa tuyên bố giải mã được nội dung.
+
+CSV đã giải mã **144/144**, giữ **297.727** dòng. SCINDEX **21/21** đã giải mã, tổng **45.069** rows; riêng multi-table `assetdata.scindex` có **31.679** rows thuộc bốn bảng.
+
+Asset map hiện có **11.187 asset records**, trong đó **5.884** records có file thực được lưu; **14.170** tham chiếu tài nguyên, **14.167 exact matched** và **3 unresolved**. Ba tham chiếu còn lại là các Town Hall base exports cùng khớp hai container; không chọn ngẫu nhiên khi source row không chứng minh được container đúng.
+
+Registry artwork có **1.826 item identities** và **2.161 asset records**. Candidate index ghi nhận 3.529 direct candidate links và 1.631 exact SC-export candidate links; hiện chưa có mapping artwork nào được duyệt VERIFIED. 857 identities chưa có candidate link. Đây là khoảng trống review/mapping, không phải mục ZIP bị bỏ khỏi inventory.
+
+**Không đồng nghĩa với 100% giải mã ý nghĩa game:** coverage tổng vẫn là `partial`. APK không chứa một số SWF bundles/binary được metadata tham chiếu, 781 SWF-texture keys chưa có exact path/UUID join, 1.739 sound rows chưa có asset-map path, 1.257 tham chiếu 3D chỉ có metadata; dữ liệu server-delivered hoặc định dạng opaque không thể tự suy ra từ APK. Xem [audit coverage chi tiết](docs/APK-COVERAGE-AUDIT.md) và [trạng thái kỹ thuật](docs/CURRENT-STATUS.md).
 
 ## Cấu trúc dữ liệu
 
@@ -87,7 +99,8 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 | media-assets/files/ | Audio/video đã trích từ APK và attachment |
 | registry-assets/files/ | Tài nguyên bổ sung được đăng ký trong assets.scdb |
 | support-assets/files/ | Font, shader và fingerprint.json gốc để xác định phiên bản dữ liệu |
-| apk-resource-assets/files/ | JSON/XML/CSV, Flutter/Android resources, logic, localization và cấu hình hỗ trợ |
+| apk-resource-assets/files/ | JSON/XML, Flutter/Android resources, logic, localization và runtime support |
+| structured-source-assets/files/ | 167 nguồn CSV/SCINDEX/SCDB/fingerprint raw; có CRC32 và SHA-256 |
 | asset-map/ | Ánh xạ GlobalID, ShortID, UUID, path và asset thực |
 | artwork-registry/mapping-candidates.json | Candidate liên kết GlobalID → source field → binary/container/export theo exact APK evidence; không phải mapping đã duyệt |
 | apk-assets/ | Kiểm kê đường dẫn APK, bao gồm tệp chưa giải nén |
@@ -125,23 +138,24 @@ python3 scripts/audit-unresolved-asset-refs.py --version-root data/generated/19.
 python3 scripts/validate-artwork-registry.py --registry data/generated/19.32.2/artwork-registry/registry.json --catalog-root data/generated/19.32.2 --check-files
 ```
 
-Canonical artwork registry hiện đã được populate với 1.826 item identities và 1.904 binary candidates; toàn bộ binary vẫn `NEEDS_REVIEW` và canonical `mappings` hiện có 0 quan hệ. `artwork-registry/mapping-candidates.json` là lớp liên kết exact để ưu tiên review; nó không tự gán Base/role/level và không thay thế mapping đã được phê duyệt. Không có mapping nào được đánh dấu `VERIFIED` chỉ vì schema, parser hoặc preview đã chạy.
+Canonical artwork registry hiện có 1.826 item identities, 2.161 asset records, 3.529 direct candidate links và 1.631 exact SC-export candidate links; canonical `mappings` vẫn có 0 quan hệ VERIFIED. 857 identities chưa có candidate link; mọi candidate vẫn cần review về Base/role/level/form. `artwork-registry/mapping-candidates.json` là lớp liên kết exact để ưu tiên review; nó không tự gán Base/role/level và không thay thế mapping đã được phê duyệt. Không có mapping nào được đánh dấu `VERIFIED` chỉ vì schema, parser hoặc preview đã chạy.
 
 
 Lệnh tự đọc data/latest.json; có thể chỉ định `--version-root data/generated/19.32.2` để truy vấn một phiên bản cũ.
 
 ## Chạy quy trình và kiểm tra
 
-Workflow xử lý catalog chỉ chạy thủ công từ nhánh `main`, sau khi hoàn tất một đợt thay đổi. Website CoC ID LIO không nhận APK game tải lên và không phân phối APK gốc; GitHub Actions lấy APK nguồn từ GitHub Release, xử lý và công bố catalog đã kiểm tra vào `data/generated/` cùng `data/latest.json`. Website đọc dữ liệu đã công bố qua Cloudflare Worker. Quy trình gồm:
+Workflow xử lý catalog có thể chạy thủ công từ nhánh `main`; ngoài ra có trigger push chỉ theo dõi `docs/APK-EXTRACTION-REQUEST.json` để thực hiện một lượt rebuild có chủ đích. Commit tài liệu/code thông thường không tự chạy trích xuất APK. Website CoC ID LIO không nhận APK game tải lên và không phân phối APK gốc; GitHub Actions lấy APK nguồn từ GitHub Release, xử lý và công bố catalog đã kiểm tra vào `data/generated/` cùng `data/latest.json`. Website đọc dữ liệu đã công bố qua Cloudflare Worker. Quy trình gồm:
 1. Tải đúng APK theo release và xác minh SHA.
 2. Lập inventory toàn bộ APK.
 3. Giải nén bảng CSV, SCINDEX và assets.scdb.
 4. Giữ dữ liệu 2D + 3D với COC_INCLUDE_3D=1.
 5. Trích xuất tệp 2D, 3D, SC/SCTX attachments, audio/video, font, shader, fingerprint, resource Flutter/Android, logic, CSV, localization và tài nguyên đăng ký.
 6. Tạo asset map, kiểm tra đường dẫn, kích thước và SHA-256.
-7. Xuất bản phiên bản trong data/generated/ và cập nhật data/latest.json.
+7. Đối chiếu toàn bộ ZIP entries với payload/structured-source/excluded manifests; tính lại SHA-256.
+8. Xuất bản phiên bản trong data/generated/ và cập nhật data/latest.json.
 
-Không coi quy trình là thành công chỉ vì có commit script. Xem trạng thái [GitHub Actions](https://github.com/HUY-HOA/Clash-of-Clans-ID/actions) và coverage.json, asset-map/manifest.json, data/latest.json của phiên bản mới.
+Không coi quy trình là thành công chỉ vì có commit script. Chỉ xác nhận hoàn tất khi run Actions success, `apk-assets/accounting-report.json` là `all_zip_entries_accounted_for`, `validate-catalog.py --hash` không có lỗi và `data/latest.json` trỏ tới fingerprint vừa publish. Xem [GitHub Actions run #54](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/49973071399).
 
 ## Nguyên tắc dữ liệu
 
