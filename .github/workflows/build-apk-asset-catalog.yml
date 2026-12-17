@@ -253,6 +253,13 @@ jobs:
             if [ -f "$registry_seed" ]; then
               mkdir -p "$version_root/artwork-registry"
               cp "$registry_seed" "$version_root/artwork-registry/registry.json"
+              inventory_seed="data/generated/$(basename "$version_root")/artwork-registry/item-inventory.candidates.json"
+              if [ -f "$inventory_seed" ]; then
+                cp "$inventory_seed" "$version_root/artwork-registry/item-inventory.candidates.json"
+              else
+                echo "Missing same-fingerprint artwork item inventory; refusing to fabricate source identities."
+                exit 1
+              fi
             else
               echo "No canonical artwork registry seed exists for this fingerprint; refusing to fabricate item identities."
               exit 1
