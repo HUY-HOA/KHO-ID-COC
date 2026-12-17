@@ -71,6 +71,10 @@ base_attachment_categories = collections.Counter()
 base_attachment_header_failures = []
 apk_entries = 0
 asset_entries = 0
+apk_package_entries = []
+package_entry_bytes = 0
+package_extension_counts = collections.Counter()
+package_top_level_counts = collections.Counter()
 selected_bytes = 0
 model_bytes = 0
 two_d_bytes = 0
@@ -132,9 +136,24 @@ with zipfile.ZipFile(apk_path, "r") as zf:
         # but do not index Android dex/native libraries as visual assets.
         if archive_path.startswith("assets/"):
             asset_path = archive_path[len("assets/"):]
-        elif archive_path.startswith(("res/raw/", "res/drawable/", "res/mipmap/")):
+        elif archive_path.startswith("res/"):
             asset_path = archive_path
         else:
+            top_level = archive_path.split("/", 1)[0]
+            package_extension = Path(archive_path.lower()).suffix or "[no extension]"
+            apk_package_entries.append({
+                "archive_path": archive_path,
+                "filename": Path(archive_path).name,
+                "extension": package_extension,
+                "top_level": top_level,
+                "size_bytes": info.file_size,
+                "compressed_bytes": info.compress_size,
+                "crc32": format(info.CRC, "08x"),
+                "classification": "outside assets/ and res/ roots; inventory metadata only, not copied as game data"
+            })
+            package_entry_bytes += info.file_size
+            package_extension_counts[package_extension] += 1
+            package_top_level_counts[top_level] += 1
             continue
         asset_entries += 1
         category, reason = classify(asset_path)
@@ -253,6 +272,14 @@ for category, records in buckets.items():
         "total_bytes": sum(x["size_bytes"] for x in records),
         "chunks": write_chunks(category, records)
     }
+package_file_manifest = {
+    "entry_count": len(apk_package_entries),
+    "total_bytes": package_entry_bytes,
+    "extension_counts": dict(sorted(package_extension_counts.items())),
+    "top_level_directory_counts": dict(sorted(package_top_level_counts.items())),
+    "storage_policy": "Complete path/size/CRC inventory only for APK files outside assets/ and res/. Executable code, native libraries, signatures and platform/package metadata are not copied as game data.",
+    "chunks": write_chunks("package-files", apk_package_entries)
+}
 
 sha256 = os.environ.get("SOURCE_APK_SHA256")
 apk_bytes = apk_path.stat().st_size
@@ -269,6 +296,9 @@ manifest = {
     "status": "apk_scanned",
     "apk_file_entry_count": apk_entries,
     "asset_entry_count": asset_entries,
+    "apk_package_entry_count": len(apk_package_entries),
+    "apk_package_entry_bytes": package_entry_bytes,
+    "package_files": package_file_manifest,
     "asset_categories": category_manifest,
     "two_d_asset_bytes": two_d_bytes,
     "three_d_asset_bytes": model_bytes,
@@ -300,7 +330,7 @@ manifest = {
     },
     "extension_counts": dict(sorted(extension_counts.items())),
     "top_level_directory_counts": dict(sorted(top_level_counts.items())),
-    "classification_note": "All 2D/UI bucket files and all files under assets/sc3d/ are extracted with SHA-256 checksums. The APK base-attachments directory is independently indexed by its embedded source_asset_path; those attachment payloads are not yet extracted by this scanner.",
+    "classification_note": "All files under assets/ and res/ are inventoried. 2D/UI bucket files and all files under assets/sc3d/ are extracted with SHA-256 checksums. Base attachments are indexed by their embedded source_asset_path and extracted by dedicated attachment/media steps. APK files outside assets/ and res/ are retained in package-files/ as path/size/CRC metadata only.",
     "index_layout": {
         "2d": "2D/UI image and texture paths",
         "3d": "3D model, mesh, material/texture, and other files under 3D asset paths",
@@ -313,6 +343,8 @@ write_json(out_root / "manifest.json", manifest)
 summary = {
     "game_version": VERSION,
     "asset_entry_count": asset_entries,
+    "apk_package_entry_count": len(apk_package_entries),
+    "apk_package_entry_bytes": package_entry_bytes,
     "two_d_entry_count": len(buckets["2d"]),
     "three_d_entry_count": len(buckets["3d"]),
     "other_entry_count": len(buckets["other"]),

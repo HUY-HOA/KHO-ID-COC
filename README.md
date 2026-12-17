@@ -33,6 +33,7 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 10. [Artwork registry schema](schemas/artwork-registry.schema.json)
 11. [Audit phạm vi và provenance của toàn bộ GlobalID](docs/GLOBAL-ID-REFERENCE-AUDIT.md)
 12. [Thông báo giấy phép và dependency bên thứ ba](THIRD-PARTY-NOTICES.md)
+13. [Audit coverage và các mục APK còn thiếu](docs/APK-COVERAGE-AUDIT.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |

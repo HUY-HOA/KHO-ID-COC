@@ -1,0 +1,22 @@
+{
+  "request_id": "apk-audit-rebuild-2026-12-17",
+  "requested_at_utc": "2026-12-17",
+  "action": "one-shot-apk-catalog-rebuild",
+  "source": {
+    "repository": "HUY-HOA/COC-LIO",
+    "release": "coc-apk-assets",
+    "asset": "com.supercell.clashofclans_19.32.4.apk",
+    "sha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+    "size_bytes": 1077437731,
+    "game_data_fingerprint": "19.32.2"
+  },
+  "requirements": {
+    "apk_only_game_data": true,
+    "import_external_game_data": false,
+    "include_all_assets_and_res_paths_in_inventory": true,
+    "inventory_non_asset_package_entries_without_copying_executables": true,
+    "preserve_unknown_khbieklakjmh_dat_as_unparsed_quarantine_payload": true,
+    "exclude_authentication_telemetry_sdk_and_platform_payloads_from_game_data": true,
+    "validate_payload_size_and_sha256_before_publish": true
+  }
+}

@@ -41,6 +41,8 @@ EXCLUDED_EXACT_PATHS = {
     "sentry-external-modules.txt",
     "braze-html-bridge.js",
     "braze-html-in-app-message-bridge.js",
+}
+QUARANTINED_EXACT_PATHS = {
     "khbieklakjmh.dat",
 }
 EXCLUDED_PREFIXES = (
@@ -57,11 +59,15 @@ def safe_path(value):
     return raw
 
 selected = {}
+quarantined = {}
 for chunk_path in sorted(inventory_root.glob("part-*.json")):
     payload = json.loads(chunk_path.read_text(encoding="utf-8"))
     for item in payload.get("entries", []):
         source_path = safe_path(item.get("asset_path"))
         lower = source_path.casefold()
+        if lower in QUARANTINED_EXACT_PATHS:
+            quarantined[source_path] = item
+            continue
         if lower in EXCLUDED_EXACT_PATHS:
             continue
         if any(lower.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
@@ -122,6 +128,63 @@ with zipfile.ZipFile(apk_path, "r") as archive:
                 "error": str(error),
             })
 
+opaque_root = root / "opaque-assets" / "files"
+opaque_records = []
+opaque_failures = []
+with zipfile.ZipFile(apk_path, "r") as archive:
+    for source_path, item in sorted(quarantined.items()):
+        archive_path = item.get("archive_path")
+        try:
+            destination = opaque_root / source_path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            digest = hashlib.sha256()
+            total = 0
+            with archive.open(archive_path, "r") as source, destination.open("wb") as target:
+                while True:
+                    block = source.read(1024 * 1024)
+                    if not block:
+                        break
+                    target.write(block)
+                    digest.update(block)
+                    total += len(block)
+            expected_size = item.get("size_bytes")
+            if expected_size is not None and int(expected_size) != total:
+                raise ValueError("quarantined payload size does not match APK inventory")
+            opaque_records.append({
+                "asset_path": source_path,
+                "archive_path": archive_path,
+                "stored_path": "opaque-assets/files/" + source_path,
+                "extension": Path(source_path).suffix.lower(),
+                "category": "unclassified-apk-payload",
+                "status": "preserved_unparsed",
+                "decoded": False,
+                "size_bytes": total,
+                "sha256": digest.hexdigest(),
+                "crc32": item.get("crc32"),
+            })
+        except Exception as error:
+            opaque_failures.append({
+                "asset_path": source_path,
+                "archive_path": archive_path,
+                "error": str(error),
+            })
+
+opaque_manifest = {
+    "game_data_version": root.name,
+    "source_apk_name": apk_path.name,
+    "status": "preserved_unparsed" if opaque_records and not opaque_failures else ("failed" if opaque_failures else "none_found"),
+    "interpretation": "The payload is preserved byte-for-byte from the supplied APK. Its format and game semantics are not yet identified. It is isolated from decoded ID indexes and runtime asset mappings.",
+    "selected_file_count": len(quarantined),
+    "stored_file_count": len(opaque_records),
+    "extracted_payload_bytes": sum(item["size_bytes"] for item in opaque_records),
+    "failure_count": len(opaque_failures),
+    "failures": opaque_failures,
+    "files": opaque_records,
+}
+opaque_manifest_path = root / "opaque-assets" / "manifest.json"
+opaque_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+opaque_manifest_path.write_text(json.dumps(opaque_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 manifest = {
     "game_data_version": root.name,
     "source_apk_name": apk_path.name,
@@ -133,8 +196,9 @@ manifest = {
     "failure_count": len(failures),
     "excluded_policy": {
         "exact_paths": sorted(EXCLUDED_EXACT_PATHS),
+        "quarantined_exact_paths": sorted(QUARANTINED_EXACT_PATHS),
         "prefixes": list(EXCLUDED_PREFIXES),
-        "reason": "Excluded authentication/service config, telemetry/marketing bridge scripts, platform binaries, and unvalidated opaque app files.",
+        "reason": "Excluded authentication/service config, telemetry/marketing bridges, platform binaries and app optimization files. Unknown opaque payloads are retained separately under opaque-assets/ with preserved_unparsed status.",
     },
     "failures": failures,
     "files": records,
@@ -150,7 +214,10 @@ print(json.dumps({
     "category_counts": manifest["category_counts"],
     "extension_counts": manifest["extension_counts"],
     "failure_count": len(failures),
+    "opaque_payload_count": len(opaque_records),
+    "opaque_payload_bytes": sum(item["size_bytes"] for item in opaque_records),
+    "opaque_failure_count": len(opaque_failures),
     "manifest": str(manifest_path),
 }, ensure_ascii=False, indent=2))
-if failures:
+if failures or opaque_failures:
     raise SystemExit(1)

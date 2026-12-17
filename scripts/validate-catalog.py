@@ -109,6 +109,11 @@ if resource_manifest.is_file():
     results["apk_resource_assets"] = verify_records(
         resource_manifest, "files", lambda item, stored: safe_file(stored), "APK resource asset"
     )
+opaque_manifest = ROOT / "opaque-assets" / "manifest.json"
+if opaque_manifest.is_file():
+    results["opaque_assets"] = verify_records(
+        opaque_manifest, "files", lambda item, stored: safe_file(stored), "Opaque APK asset"
+    )
 fingerprint_summary = load_json(ROOT / "support-assets" / "fingerprint-summary.json")
 if fingerprint_summary:
     apk_fingerprint = load_json(ROOT / "support-assets" / "files" / "fingerprint.json", required=True)
