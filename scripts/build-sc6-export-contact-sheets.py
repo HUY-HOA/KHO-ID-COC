@@ -94,6 +94,30 @@ def has_size_prefixed_sctx_header(raw: bytes) -> bool:
     )
 
 
+def select_info_sc_candidates(
+    candidates: list[dict[str, Any]],
+    *,
+    expected_count: int = 115,
+) -> list[dict[str, Any]]:
+    """Select only exact canonical attachment-assets/files/sc/info_*.sc assets."""
+    selected = []
+    for asset in candidates:
+        storage = str(asset.get("storagePath") or "")
+        path = PurePosixPath(storage)
+        if (
+            path.parts[:3] == ("attachment-assets", "files", "sc")
+            and path.name.startswith("info_")
+            and path.suffix.lower() == ".sc"
+        ):
+            selected.append(asset)
+    selected.sort(key=lambda asset: str(asset.get("storagePath") or ""))
+    require(
+        len(selected) == expected_count,
+        f"Expected exactly {expected_count} canonical info_*.sc containers, found {len(selected)}",
+    )
+    return selected
+
+
 def raw_texture_buffer_diagnostics(texture_data: dict[str, Any], raw: bytes) -> dict[str, Any]:
     """Describe an embedded raw texture buffer without copying its pixel data."""
     pixel_types = {
@@ -472,7 +496,10 @@ def build_sc6_previews(
     columns: int = 5,
     rows: int = 6,
     only_storage_path: str | None = None,
+    all_info_containers: bool = False,
 ) -> dict[str, Any]:
+    require(not (only_storage_path is not None and all_info_containers),
+            "single-container and all-info-container filters cannot be combined")
     require(0 < scale <= 2, "scale must be in (0, 2]")
     require(max_animation_samples >= 1, "max_animation_samples must be positive")
     require(columns >= 1 and rows >= 1, "contact sheet columns/rows must be positive")
@@ -493,6 +520,8 @@ def build_sc6_previews(
              or str(item.get("mimeType") or "").lower() == SC_MIME)
     ]
 
+    if all_info_containers:
+        sc_candidates = select_info_sc_candidates(sc_candidates)
     if only_storage_path is not None:
         selected_storage = safe_relative(
             only_storage_path, "single-container SC filter"
@@ -706,8 +735,15 @@ def build_sc6_previews(
         "previewOnly": True,
         "sourceModified": False,
         "selection": {
-            "scope": "single-container" if only_storage_path is not None else "all-eligible-containers",
+            "scope": (
+                "info-containers-batch" if all_info_containers
+                else "single-container" if only_storage_path is not None
+                else "all-eligible-containers"
+            ),
             "storagePath": only_storage_path,
+            "storagePathPattern": (
+                "attachment-assets/files/sc/info_*.sc" if all_info_containers else None
+            ),
         },
         "runtimeApprovalChanged": False,
         "artworkMappingsCreated": 0,
@@ -775,6 +811,11 @@ def main() -> int:
         default=None,
         help="Process exactly one canonical SC storagePath for focused diagnosis.",
     )
+    parser.add_argument(
+        "--all-info-containers",
+        action="store_true",
+        help="Process exactly the 115 canonical attachment-assets/files/sc/info_*.sc containers.",
+    )
     args = parser.parse_args()
     try:
         report = build_sc6_previews(
@@ -784,6 +825,7 @@ def main() -> int:
             columns=args.columns,
             rows=args.rows,
             only_storage_path=args.only_storage_path,
+            all_info_containers=args.all_info_containers,
         )
     except Sc6PreviewError as exc:
         print(f"SC6 PREVIEW AUDIT FAILED: {exc}", file=sys.stderr)

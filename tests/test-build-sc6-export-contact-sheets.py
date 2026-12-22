@@ -61,6 +61,26 @@ class Sc6PreviewTests(unittest.TestCase):
             (56).to_bytes(4,"little") + (0).to_bytes(4,"little") + b"SCTX" + bytes(56)
         ))
 
+    def test_info_container_filter_selects_only_exact_canonical_info_sc_paths(self):
+        candidates=[
+            {"storagePath":"attachment-assets/files/sc/info_apprentice.sc"},
+            {"storagePath":"attachment-assets/files/sc/info_witch.sc"},
+            {"storagePath":"attachment-assets/files/sc/buildings.sc"},
+            {"storagePath":"attachment-assets/files/sc/info_ui.sctx"},
+            {"storagePath":"other/files/sc/info_other.sc"},
+            {"storagePath":"attachment-assets/files/sc/nested/info_nested.sc"},
+        ]
+        selected=MODULE.select_info_sc_candidates(candidates,expected_count=2)
+        self.assertEqual(
+            [row["storagePath"] for row in selected],
+            [
+                "attachment-assets/files/sc/info_apprentice.sc",
+                "attachment-assets/files/sc/info_witch.sc",
+            ],
+        )
+        with self.assertRaisesRegex(MODULE.Sc6PreviewError,"Expected exactly 3"):
+            MODULE.select_info_sc_candidates(candidates,expected_count=3)
+
     def test_raw_texture_buffer_diagnostics_reports_expected_length_without_pixels(self):
         details=MODULE.raw_texture_buffer_diagnostics(
             {"texture_format":0,"pixel_type":10,"width":4,"height":3,
@@ -176,6 +196,18 @@ class Sc6PreviewTests(unittest.TestCase):
         )
         self.assertEqual(result["summary"]["noDirectItemExportCandidates"],1)
         self.assertEqual(result["summary"]["parsedV6Containers"],0)
+
+    def test_single_and_batch_filters_cannot_be_combined(self):
+        root,registry,sc=self.fixture()
+        with self.assertRaisesRegex(MODULE.Sc6PreviewError,"cannot be combined"):
+            MODULE.build_sc6_previews(
+                root,registry,root/"out",
+                document_loader=lambda path:FakeDoc(),
+                renderer_factory=FakeRenderer,
+                image_converter=lambda image:image,
+                only_storage_path=sc.relative_to(root).as_posix(),
+                all_info_containers=True,
+            )
 
     def test_single_container_filter_requires_one_exact_canonical_path(self):
         root,registry,sc=self.fixture()

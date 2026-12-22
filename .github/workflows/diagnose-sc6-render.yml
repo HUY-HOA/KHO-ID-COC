@@ -1,12 +1,6 @@
 name: Diagnose one SC v6 render failure
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/diagnose-sc6-render.yml"
-      - "scripts/build-sc6-export-contact-sheets.py"
-      - "tests/test-build-sc6-export-contact-sheets.py"
   workflow_dispatch:
     inputs:
       storage_path:
