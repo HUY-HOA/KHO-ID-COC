@@ -1,0 +1,55 @@
+name: Preview canonical APK PNG artwork candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/preview-png-artwork-contact-sheets.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  preview-png-artwork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned PNG preview dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow
+
+      - name: Compile preview tool and run regression tests
+        run: |
+          python3 -m py_compile scripts/build-artwork-contact-sheets.py
+          python3 tests/test-build-artwork-contact-sheets.py -v
+
+      - name: Verify PNG candidates and build contact sheets
+        run: |
+          python3 scripts/build-artwork-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/png-artwork-contact-sheets \
+            --report artifacts/png-artwork-contact-sheets-report.json
+
+      - name: Upload PNG contact sheets and integrity report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-png-artwork-contact-sheets-${{ github.sha }}
+          path: |
+            artifacts/png-artwork-contact-sheets/
+            artifacts/png-artwork-contact-sheets-report.json
+          if-no-files-found: error
+          retention-days: 14
