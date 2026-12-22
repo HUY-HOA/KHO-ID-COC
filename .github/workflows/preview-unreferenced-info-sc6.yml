@@ -1,0 +1,91 @@
+name: Preview four unreferenced SC v6 info containers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/preview-unreferenced-info-sc6.yml"
+      - "scripts/preview-unreferenced-info-sc6.py"
+      - "tests/test-preview-unreferenced-info-sc6.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-unreferenced-info-visual-audit
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out committed APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile and run target-selection regression tests
+        run: |
+          python3 -m py_compile scripts/preview-unreferenced-info-sc6.py
+          python3 tests/test-preview-unreferenced-info-sc6.py
+
+      - name: Render all named exports from exactly four SC containers
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/preview-unreferenced-info-sc6.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir /tmp/sc6-four-info-review
+
+      - name: Validate integrity, scope and read-only evidence gates
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/sc6-four-info-review/sc6-four-info-visual-evidence-report.json").read_text())
+          summary = report["summary"]
+          checks = {
+              "exactly_four_target_containers": summary["targetContainers"] == 4,
+              "all_four_integrity_verified": summary["integrityVerifiedContainers"] == 4,
+              "all_four_parsed_as_sc_v6": summary["parsedScV6Containers"] == 4,
+              "all_five_expected_export_names_present": sum(
+                  len(row["expectedNamesFound"]) for row in report["containers"]
+              ) == 5,
+              "all_named_resources_rendered": summary["renderFailures"] == 0 and
+                  summary["renderedResources"] == summary["namedResources"],
+              "no_direct_logic_path_references": summary["logicPathReferenceRows"] == 0,
+              "no_globalids_assigned": summary["globalIdsAssigned"] == 0,
+              "no_artwork_mappings_created": summary["artworkMappingsCreated"] == 0,
+              "runtime_approval_unchanged": summary["runtimeApprovalChanged"] is False,
+              "source_not_modified": summary["sourceModified"] is False,
+          }
+          print(json.dumps({"checks": checks, "summary": summary}, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Four-info visual audit did not pass all strict checks")
+          PY
+
+      - name: Upload read-only previews and evidence report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sc6-four-unreferenced-info-visual-review
+          path: /tmp/sc6-four-info-review/
+          if-no-files-found: warn
+          retention-days: 14
