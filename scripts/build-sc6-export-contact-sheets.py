@@ -97,9 +97,10 @@ def has_size_prefixed_sctx_header(raw: bytes) -> bool:
 def select_info_sc_candidates(
     candidates: list[dict[str, Any]],
     *,
+    eligible_storage_paths: set[str],
     expected_count: int = 115,
 ) -> list[dict[str, Any]]:
-    """Select only exact canonical attachment-assets/files/sc/info_*.sc assets."""
+    """Select exact info_*.sc assets that have direct GlobalID export evidence."""
     selected = []
     for asset in candidates:
         storage = str(asset.get("storagePath") or "")
@@ -109,6 +110,7 @@ def select_info_sc_candidates(
             and path.parts[:3] == ("attachment-assets", "files", "sc")
             and path.name.startswith("info_")
             and path.suffix.lower() == ".sc"
+            and storage in eligible_storage_paths
         ):
             selected.append(asset)
     selected.sort(key=lambda asset: str(asset.get("storagePath") or ""))
@@ -521,24 +523,33 @@ def build_sc6_previews(
              or str(item.get("mimeType") or "").lower() == SC_MIME)
     ]
 
-    if all_info_containers:
-        sc_candidates = select_info_sc_candidates(sc_candidates)
-    if only_storage_path is not None:
-        selected_storage = safe_relative(
-            only_storage_path, "single-container SC filter"
-        ).as_posix()
-        selected_candidates = [
-            item for item in sc_candidates
-            if str(item.get("storagePath") or "") == selected_storage
-        ]
-        require(
-            len(selected_candidates) == 1,
-            f"Single-container filter must match exactly one canonical SC asset: {selected_storage}",
-        )
-        sc_candidates = selected_candidates
-
     header_auditor = load_header_auditor()
-    exports_by_storage = load_direct_global_id_export_candidates(root, sc_candidates)
+    if all_info_containers:
+        all_direct_exports = load_direct_global_id_export_candidates(root, sc_candidates)
+        eligible_storage_paths = set(all_direct_exports)
+        sc_candidates = select_info_sc_candidates(
+            sc_candidates,
+            eligible_storage_paths=eligible_storage_paths,
+        )
+        exports_by_storage = {
+            str(asset["storagePath"]): all_direct_exports[str(asset["storagePath"])]
+            for asset in sc_candidates
+        }
+    else:
+        if only_storage_path is not None:
+            selected_storage = safe_relative(
+                only_storage_path, "single-container SC filter"
+            ).as_posix()
+            selected_candidates = [
+                item for item in sc_candidates
+                if str(item.get("storagePath") or "") == selected_storage
+            ]
+            require(
+                len(selected_candidates) == 1,
+                f"Single-container filter must match exactly one canonical SC asset: {selected_storage}",
+            )
+            sc_candidates = selected_candidates
+        exports_by_storage = load_direct_global_id_export_candidates(root, sc_candidates)
     if document_loader is None or renderer_factory is None or image_converter is None:
         Document, Renderer, pil_image, _app = load_sc_studio_runtime()
         document_loader = document_loader or Document.load
@@ -745,6 +756,7 @@ def build_sc6_previews(
             "storagePathPattern": (
                 "attachment-assets/files/sc/info_*.sc" if all_info_containers else None
             ),
+            "selectionRequiresDirectGlobalIdExportEvidence": all_info_containers,
         },
         "runtimeApprovalChanged": False,
         "artworkMappingsCreated": 0,

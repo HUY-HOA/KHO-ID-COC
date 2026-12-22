@@ -70,7 +70,14 @@ class Sc6PreviewTests(unittest.TestCase):
             {"storagePath":"other/files/sc/info_other.sc"},
             {"storagePath":"attachment-assets/files/sc/nested/info_nested.sc"},
         ]
-        selected=MODULE.select_info_sc_candidates(candidates,expected_count=2)
+        eligible={
+            "attachment-assets/files/sc/info_apprentice.sc",
+            "attachment-assets/files/sc/info_witch.sc",
+            "attachment-assets/files/sc/nested/info_nested.sc",
+        }
+        selected=MODULE.select_info_sc_candidates(
+            candidates,eligible_storage_paths=eligible,expected_count=2
+        )
         self.assertEqual(
             [row["storagePath"] for row in selected],
             [
@@ -79,7 +86,9 @@ class Sc6PreviewTests(unittest.TestCase):
             ],
         )
         with self.assertRaisesRegex(MODULE.Sc6PreviewError,"Expected exactly 3"):
-            MODULE.select_info_sc_candidates(candidates,expected_count=3)
+            MODULE.select_info_sc_candidates(
+                candidates,eligible_storage_paths=eligible,expected_count=3
+            )
 
     def test_raw_texture_buffer_diagnostics_reports_expected_length_without_pixels(self):
         details=MODULE.raw_texture_buffer_diagnostics(
