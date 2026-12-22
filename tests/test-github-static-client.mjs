@@ -78,6 +78,51 @@ function fixtureFetch() {
         asset_filename: "sc/buildings.sc",
       }],
     }],
+    [BASE + `data/generated/${VERSION}/tables/localization/vi.json`, {
+      table: "localization/vi",
+      source_file: "localization/vi.csv",
+      headers: ["TID", "VI"],
+      rows: [
+        { _row_index: 18, TID: "TID_BUILDING_CANNON", VI: "Đại bác" },
+      ],
+    }],
+    [BASE + `data/generated/${VERSION}/3d-assets/logic-3d-asset-links.json`, {
+      catalog: { gameDataVersion: VERSION, sourceApkBuildVersion: "19.32.4" },
+      references: [
+        {
+          identityStatus: "DIRECT_GLOBAL_ID",
+          globalId: "1000001",
+          entityName: "Town Hall",
+          sourceTable: "logic/skins",
+          sourceFile: "logic/skins.csv",
+          sourceRowIndex: 3,
+          sourceField: "Geometry",
+          sourceValue: "sc3d/townhall.glb",
+          assetUuid: "11111111-2222-3333-4444-555555555555",
+          assetType: "SCW",
+          assetFilename: "townhall.glb",
+          storagePath: "3d-assets/sc3d/townhall.glb",
+          manifestSha256: "c".repeat(64),
+          manifestSizeBytes: 1024,
+          binaryStatus: "STORED_SIZE_SHA256_VERIFIED",
+          linkStatus: "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        },
+        {
+          identityStatus: "DIRECT_GLOBAL_ID",
+          globalId: "1000001",
+          entityName: "Town Hall",
+          sourceField: "NormalMap",
+          sourceValue: "sc3d/townhall.sctx",
+          binaryStatus: "EXACT_METADATA_ONLY",
+          linkStatus: "EXACT_APK_METADATA_LINK",
+        },
+        {
+          identityStatus: "CONTEXT_ONLY",
+          globalId: "1000002",
+          sourceField: "Geometry",
+        },
+      ],
+    }],
     [BASE + `data/generated/${VERSION}/app-entity-index/manifest.json`, {
       categories: {
         buildings: {
@@ -156,6 +201,30 @@ test("searches one app entity category without loading other categories", async 
   assert.equal(results.totalMatches, 1);
   assert.equal(results.results[0].global_id, "1000001");
   assert.equal(results.results[0].name, "Town Hall");
+});
+
+test("returns exact APK localization without fallback", async () => {
+  const client = new GitHubStaticArchiveClient({ fetchImpl: fixtureFetch() });
+  const result = await client.lookupLocalization("TID_BUILDING_CANNON", "vi");
+
+  assert.equal(result.found, true);
+  assert.equal(result.translations.length, 1);
+  assert.equal(result.translations[0].text, "Đại bác");
+  assert.equal(result.translations[0].source_row_index, 18);
+  assert.equal(result.translations[0].source_file, "localization/vi.csv");
+});
+
+test("returns only direct GlobalID 3D references and preserves metadata-only status", async () => {
+  const client = new GitHubStaticArchiveClient({ fetchImpl: fixtureFetch() });
+  const result = await client.lookup3dAssets("1000001");
+
+  assert.equal(result.total_references, 2);
+  assert.equal(result.stored_reference_count, 1);
+  assert.equal(result.metadata_only_count, 1);
+  assert.equal(result.references[0].downloadable, true);
+  assert.match(result.references[0].download_url, /3d-assets%2Fsc3d/);
+  assert.equal(result.references[1].downloadable, false);
+  assert.equal(result.references[1].download_url, null);
 });
 
 test("uses a separate ShortID namespace for asset reverse lookup", async () => {
