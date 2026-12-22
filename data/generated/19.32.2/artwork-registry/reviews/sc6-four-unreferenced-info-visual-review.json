@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "reportType": "sc6-four-unreferenced-info-visual-and-source-evidence-review",
+  "catalogFingerprint": "19.32.2",
+  "sourceApkBuild": "19.32.4",
+  "workflow": {
+    "runId": 51159628807,
+    "url": "https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51159628807",
+    "conclusion": "success"
+  },
+  "summary": {
+    "targetContainers": 4,
+    "integrityVerifiedContainers": 4,
+    "parsedScV6Containers": 4,
+    "namedExportNames": 5,
+    "namedResources": 5,
+    "renderedResources": 5,
+    "renderedFrames": 5,
+    "renderFailures": 0,
+    "assetdataMovieClipRowsForTargetPaths": 5,
+    "logicPathReferenceRows": 0,
+    "logicKeywordMatches": 37,
+    "fullyTransparentOnePixelExports": 4,
+    "visibleArtworkExports": 1,
+    "globalIdsAssigned": 0,
+    "artworkMappingsCreated": 0,
+    "runtimeApprovalChanged": false,
+    "sourceModified": false
+  },
+  "containers": [
+    {
+      "sourcePath": "sc/info_elprimo.sc",
+      "storagePath": "attachment-assets/files/sc/info_elprimo.sc",
+      "sizeBytes": 284,
+      "sha256": "dc801b50c1b77fc68bc5c1241603758c0ffdcc37d8fc3e69ed15377cf04aee8e",
+      "exports": [
+        {
+          "name": "temp_dummya3",
+          "png": {
+            "width": 1,
+            "height": 1,
+            "bytes": 70,
+            "sha256": "f2bb5bbaca678ecad746b1fa5ecfa2c8a81dd18817be19f0187c036d25326317",
+            "fullyTransparent": true
+          }
+        }
+      ]
+    },
+    {
+      "sourcePath": "sc/info_jolly_ram_rider.sc",
+      "storagePath": "attachment-assets/files/sc/info_jolly_ram_rider.sc",
+      "sizeBytes": 47292,
+      "sha256": "4d14dc4365d601eff964654ca723b2dcf555ae040c535242b21a18ea5250e31f",
+      "exports": [
+        {
+          "name": "unit_ramRider_big",
+          "png": {
+            "width": 218,
+            "height": 254,
+            "bytes": 75904,
+            "sha256": "f557ca4dc63617f233916882d70e6ed1bf8bfb179ab42a138e3099dcada00616",
+            "fullyTransparent": false
+          },
+          "visualObservation": "Rider on a ram with winter/holiday-style decoration; visual observation only, not an entity/skin mapping."
+        }
+      ]
+    },
+    {
+      "sourcePath": "sc/info_pumpkin_barbarian.sc",
+      "storagePath": "attachment-assets/files/sc/info_pumpkin_barbarian.sc",
+      "sizeBytes": 416,
+      "sha256": "b3be2181371b30ef6cc7f513770aeb042f85a261f5eacfda49c58a8b10c30b64",
+      "exports": [
+        {
+          "name": "temp_dummya2",
+          "png": {
+            "width": 1,
+            "height": 1,
+            "bytes": 70,
+            "sha256": "f2bb5bbaca678ecad746b1fa5ecfa2c8a81dd18817be19f0187c036d25326317",
+            "fullyTransparent": true
+          }
+        },
+        {
+          "name": "unit_pumpkin_barbarian_big",
+          "png": {
+            "width": 1,
+            "height": 1,
+            "bytes": 70,
+            "sha256": "f2bb5bbaca678ecad746b1fa5ecfa2c8a81dd18817be19f0187c036d25326317",
+            "fullyTransparent": true
+          }
+        }
+      ]
+    },
+    {
+      "sourcePath": "sc/info_rocketeer.sc",
+      "storagePath": "attachment-assets/files/sc/info_rocketeer.sc",
+      "sizeBytes": 280,
+      "sha256": "7ef022106c6ad6d175dc7c607dd864cdf6b2c0ad531dac3643ab05aa8bef2564",
+      "exports": [
+        {
+          "name": "temp_dummy6",
+          "png": {
+            "width": 1,
+            "height": 1,
+            "bytes": 70,
+            "sha256": "f2bb5bbaca678ecad746b1fa5ecfa2c8a81dd18817be19f0187c036d25326317",
+            "fullyTransparent": true
+          }
+        }
+      ]
+    }
+  ],
+  "assetdataMovieClipExactPairs": [
+    {
+      "storagePath": "attachment-assets/files/sc/info_elprimo.sc",
+      "swfPath": "sc/info_elprimo.sc",
+      "exportName": "temp_dummya3",
+      "sourceRowIndex": 19275,
+      "assetdataKeyHex": "b404371ca38c4bbfb5cd37b3b0f6ee71",
+      "bundleUuid": "4b18244b-6083-b049-20e9-af1febcf8925",
+      "bundleStored": true
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/info_jolly_ram_rider.sc",
+      "swfPath": "sc/info_jolly_ram_rider.sc",
+      "exportName": "unit_ramRider_big",
+      "sourceRowIndex": 19319,
+      "assetdataKeyHex": "13befe8b22cf414d9423c4c8d014debb",
+      "bundleUuid": "4b18244b-9459-61fd-1496-b8da3ef88fe4",
+      "bundleStored": true
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/info_pumpkin_barbarian.sc",
+      "swfPath": "sc/info_pumpkin_barbarian.sc",
+      "exportName": "temp_dummya2",
+      "sourceRowIndex": 19372,
+      "assetdataKeyHex": "a688fd7c6b2d46dbba914d87b52ec44d",
+      "bundleUuid": "4b18244b-4e17-eda1-2e5b-08e7da2e0b4b",
+      "bundleStored": true
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/info_pumpkin_barbarian.sc",
+      "swfPath": "sc/info_pumpkin_barbarian.sc",
+      "exportName": "unit_pumpkin_barbarian_big",
+      "sourceRowIndex": 19373,
+      "assetdataKeyHex": "3df7bb2090614fe98cd63aa6759790ea",
+      "bundleUuid": "4b18244b-4e17-eda1-2e5b-08e7da2e0b4b",
+      "bundleStored": true
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/info_rocketeer.sc",
+      "swfPath": "sc/info_rocketeer.sc",
+      "exportName": "temp_dummy6",
+      "sourceRowIndex": 19378,
+      "assetdataKeyHex": "88fa5e4bc500447e9769a6567e2a69d5",
+      "bundleUuid": "4b18244b-e832-38c9-a833-e3679829eb2b",
+      "bundleStored": true
+    }
+  ],
+  "relatedLogicContext": [
+    {
+      "sourceTable": "logic/characters",
+      "sourceRowIndex": 765,
+      "name": "Pumpkin Barbarian Armored",
+      "globalId": "4000048",
+      "tid": "TID_PUMPKIN_BARBARIAN",
+      "bigPictureSwf": "sc/info_barbarian.sc",
+      "bigPictureExportName": "unit_barbarian_big",
+      "conclusion": "Direct artwork reference points to a different container."
+    },
+    {
+      "sourceTable": "logic/expendable_combat_items",
+      "sourceRowIndex": 52,
+      "name": "Pumpkin Barbarian Armored",
+      "globalId": "124000049",
+      "tid": "TID_PUMPKIN_BARBARIAN",
+      "bigPictureSwf": null,
+      "bigPictureExportName": null,
+      "conclusion": "Context only; no art path/export on row."
+    },
+    {
+      "sourceTable": "logic/characters",
+      "sourceRowIndex": 843,
+      "name": "Ram Rider",
+      "globalId": "4000094",
+      "tid": "TID_CHARACTER_RAM_RIDER",
+      "bigPictureSwf": "sc/info_cookie_ramrider.sc",
+      "bigPictureExportName": "unit_cookie_ramrider_big",
+      "conclusion": "Direct artwork reference points to a different container."
+    },
+    {
+      "sourceTable": "logic/expendable_combat_items",
+      "sourceRowIndex": 53,
+      "name": "Ram Rider",
+      "globalId": "124000050",
+      "tid": "TID_CHARACTER_RAM_RIDER",
+      "bigPictureSwf": null,
+      "bigPictureExportName": null,
+      "conclusion": "Context only; no art path/export on row."
+    },
+    {
+      "sourceTable": "logic/special_abilities",
+      "sourceRowIndex": 1291,
+      "name": "ElPrimoPlaceholderAbility",
+      "globalId": null,
+      "tid": "TID_SUPER_GIANT_ABILITY_NAME",
+      "isPlaceholder": true,
+      "bigPicture": null,
+      "bigPictureSwf": null,
+      "conclusion": "Placeholder row; no direct GlobalID or asset pair."
+    },
+    {
+      "sourceTable": "logic/*",
+      "sourceRowIndex": null,
+      "name": "Rocketeer",
+      "globalId": null,
+      "tid": null,
+      "bigPictureSwf": null,
+      "bigPictureExportName": null,
+      "conclusion": "No matching Rocketeer entity/logic row found."
+    }
+  ],
+  "limitations": [
+    "Exact assetdata movie-clip tuples establish named exports within specific SWF bundles; they do not independently establish entity GlobalID ownership.",
+    "The visible Jolly Ram Rider art is not linked to GlobalID 4000094 by a logic source path in this catalog.",
+    "Transparent 1x1 offline previews are not proof of runtime non-use.",
+    "SC-Studio output is approximate offline rendering, not Titan Engine output.",
+    "No GlobalID, canonical artwork mapping, Base/role/level assignment or runtime approval was created."
+  ],
+  "readOnly": true
+}
