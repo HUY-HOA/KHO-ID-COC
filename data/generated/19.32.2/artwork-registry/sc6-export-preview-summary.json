@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "reportType": "sc6-direct-global-id-export-preview-summary",
+  "catalogFingerprint": "19.32.2",
+  "provenance": {
+    "repository": "HUY-HOA/KHO-ID-COC",
+    "workflowRunId": 48731836905,
+    "workflowRunUrl": "https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/48731836905",
+    "workflowHeadSha": "d371706b7678c38de99db4ea152625a02aaa088d",
+    "artifactId": 16495223083,
+    "artifactName": "active-catalog-consistency-audit",
+    "fullReportPathInArtifact": "tmp/sc6-export-preview-report.json",
+    "currentMainRegistryBlobSha": "f80fa1d00f9cbf183aa7c34b1cdc94533d9ffc4b",
+    "scSourceIdentityCheck": {
+      "workflowCommitScAssets": 342,
+      "currentMainScAssets": 342,
+      "changed": 0,
+      "added": 0,
+      "removed": 0
+    },
+    "unchangedSourceManifestBlobShas": {
+      "logic-asset-links/manifest.json": "1773ac33cf29d1555545b63d66455e9cd97bcae8",
+      "assetdata-links/manifest.json": "b23820022bd3d1017cd209df79d4e69f1c098d55"
+    }
+  },
+  "method": {
+    "itemEvidence": "Direct GlobalID references joined by exact (SC path, ExportName) tuples from logic-asset-links and assetdata.scindex movie-clip records.",
+    "preview": "Read-only SC v6 parse, exact external texture path/size/SHA-256 verification, then approximate SC-Studio rendering. Animated outputs sample at most three frames.",
+    "continuationRows": "Excluded from direct GlobalID preview targets.",
+    "renderer": "rawnullbyte/SC-Studio 0.6.2, pinned commit be656dcd12ac88d1ca7986c8985dacb812bf9506; GPL-3.0-or-later; approximate output, not Titan Engine."
+  },
+  "summary": {
+    "scCandidates": 342,
+    "integrityVerifiedBinaries": 342,
+    "scV6Candidates": 342,
+    "directItemExportCandidateContainers": 124,
+    "noDirectItemExportCandidates": 218,
+    "parsedV6Containers": 124,
+    "v6ParseFailures": 0,
+    "dependencyBlockedContainers": 0,
+    "uniqueDirectExportNames": 651,
+    "matchedDirectExportNames": 651,
+    "missingDirectExportNames": 0,
+    "previewBuiltContainers": 9,
+    "partialRenderContainers": 115,
+    "containersWithNoDirectItemExportCandidatesSkipped": 218,
+    "renderedResources": 508,
+    "renderedFrames": 785,
+    "resourceRenderFailures": 143,
+    "contactSheets": 33,
+    "renderFailureError": "ValueError: not enough image data",
+    "renderFailureContainersAreInfoSc": true,
+    "failedInfoExportsRendered": 0,
+    "artworkMappingsCreated": 0,
+    "runtimeApprovalChanged": false,
+    "sourceModified": false
+  },
+  "fullyPreviewedContainers": [
+    {
+      "storagePath": "attachment-assets/files/sc/april25.sc",
+      "directExportNames": 2,
+      "renderedResources": 2,
+      "contactSheets": 1,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0002-april25/contact-sheets/sc6-contact-sheet-001.png"
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/building_bases.sc",
+      "directExportNames": 1,
+      "renderedResources": 1,
+      "contactSheets": 1,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0017-building_bases/contact-sheets/sc6-contact-sheet-001.png"
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/buildings.sc",
+      "directExportNames": 180,
+      "renderedResources": 180,
+      "contactSheets": 12,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0018-buildings/contact-sheets/sc6-contact-sheet-001.png"
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/buildings2.sc",
+      "directExportNames": 27,
+      "renderedResources": 27,
+      "contactSheets": 2,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0019-buildings2/contact-sheets/sc6-contact-sheet-001.png"
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/decos2.sc",
+      "directExportNames": 28,
+      "renderedResources": 28,
+      "contactSheets": 3,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0143-decos2/contact-sheets/sc6-contact-sheet-001.png"
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/decos_cc.sc",
+      "directExportNames": 82,
+      "renderedResources": 82,
+      "contactSheets": 3,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0144-decos_cc/contact-sheets/sc6-contact-sheet-001.png"
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/emotes.sc",
+      "directExportNames": 35,
+      "renderedResources": 35,
+      "contactSheets": 4,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0145-emotes/contact-sheets/sc6-contact-sheet-001.png"
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/ui.sc",
+      "directExportNames": 152,
+      "renderedResources": 152,
+      "contactSheets": 6,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0321-ui/contact-sheets/sc6-contact-sheet-001.png"
+    },
+    {
+      "storagePath": "attachment-assets/files/sc/ui_cc.sc",
+      "directExportNames": 1,
+      "renderedResources": 1,
+      "contactSheets": 1,
+      "exampleSheet": "tmp/sc6-export-previews/sc6-0323-ui_cc/contact-sheets/sc6-contact-sheet-001.png"
+    }
+  ],
+  "failedContainerFinding": {
+    "storagePathPattern": "attachment-assets/files/sc/info_*.sc",
+    "containerCount": 115,
+    "failedResourceCount": 143,
+    "renderedResourceCount": 0,
+    "error": "ValueError: not enough image data",
+    "interpretation": "The exact export names and external dependencies were found and validated, but the approximate SC-Studio renderer failed while producing the image. This is a renderer/output failure, not evidence that the source SC/SCTX binary is missing or corrupt."
+  },
+  "skippedContainerFinding": {
+    "containerCount": 218,
+    "reason": "No direct GlobalID-to-ExportName candidate was found for the container in the exact source crosswalk; the preview workflow intentionally skipped it."
+  },
+  "notes": [
+    "The current main branch still has the same 342 SC candidate paths, sizes and SHA-256 values as the workflow commit; no SC candidate was added, removed or changed.",
+    "The logic-asset-links and assetdata-links manifests are unchanged between the workflow commit and current main.",
+    "A successful preview is visual inspection evidence only. It does not approve Base, artwork role, level, form, or runtime use.",
+    "No source SC/SCTX binaries, canonical mappings or runtime approval states were modified."
+  ]
+}
