@@ -119,22 +119,22 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertNotIn("api.github.com", app_source)
         self.assertNotIn("github_pat_", app_source.lower())
 
-    def test_community_worker_routes_and_pwa_cache_policy(self):
+    def test_community_worker_is_static_shell_only_and_reads_canonical_github(self):
         source = COMMUNITY_WORKER.read_text(encoding="utf-8")
         for token in (
-            "coc-id-lio-api.coc-id-lio.workers.dev",
-            'path.startsWith("/v1/")',
-            'path.startsWith("/data/")',
-            "new URL(\"/\", window.location.href).toString()",
+            'const GH_BASE = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main";',
+            '"static-shell-only"',
             '"no-cache"',
             "docs/community/styles.css",
             "Access-Control-Allow-Origin",
             "Only GET, HEAD and OPTIONS are allowed.",
             '"github-static-client.mjs"',
             '".mjs": "text/javascript; charset=utf-8"',
-            'https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main',
         ):
             self.assertIn(token, source)
+        self.assertNotIn("API_BASE", source)
+        self.assertNotIn('path.startsWith("/v1/")', source)
+        self.assertNotIn('path.startsWith("/data/")', source)
 
     def test_openapi_contract_lists_app_facing_endpoints(self):
         spec = (ROOT / "integrations" / "openapi.yaml").read_text(encoding="utf-8")
