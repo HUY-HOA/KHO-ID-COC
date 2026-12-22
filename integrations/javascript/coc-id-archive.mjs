@@ -1,14 +1,14 @@
 const DEFAULT_OWNER = "HUY-HOA";
 const DEFAULT_REPOSITORY = "KHO-ID-COC";
 const DEFAULT_REF = "main";
-const VERSION_PATTERN = /^[0-9]+\\.[0-9]+\\.[0-9]+$/;
+const VERSION_PATTERN = /^[0-9]+\.[0-9]+\.[0-9]+$/;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/i;
 
 function safeRelativePath(value) {
   if (typeof value !== "string" || value.length === 0) {
     throw new TypeError("Catalog path must be a non-empty string.");
   }
-  const normalized = value.replace(/\\\\/g, "/").replace(/^\\/+/, "");
+  const normalized = value.replace(/\\/g, "/").replace(/^\/+/, "");
   const segments = normalized.split("/");
   if (
     segments.some((segment) => !segment || segment === "." || segment === "..") ||
@@ -27,10 +27,10 @@ function normalizeText(value) {
 function normalizeAssetPath(value) {
   return String(value ?? "")
     .trim()
-    .replace(/\\\\/g, "/")
-    .replace(/^\\/+/, "")
-    .replace(/^assets\\//i, "")
-    .replace(/\\/+/g, "/")
+    .replace(/\\/g, "/")
+    .replace(/^\/+/, "")
+    .replace(/^assets\//i, "")
+    .replace(/\/+/g, "/")
     .toLocaleLowerCase("en-US");
 }
 
@@ -275,7 +275,7 @@ export class GitHubStaticArchiveClient {
    */
   async lookupGlobalId(value, { version = this.version } = {}) {
     const globalId = String(value ?? "").trim();
-    if (!/^\\d+$/.test(globalId)) throw new TypeError("GlobalID must contain decimal digits only.");
+    if (!/^\d+$/.test(globalId)) throw new TypeError("GlobalID must contain decimal digits only.");
 
     const catalog = await this._catalog(version);
     const index = await this._globalIdIndex(catalog);
