@@ -413,6 +413,110 @@ export class GitHubStaticArchiveClient {
     };
   }
 
+  /**
+   * Resolve exact APK localization text for one TID and one language.
+   * English maps to localization/texts.csv; other language codes map to their
+   * same-named localization table. No machine translation or fallback occurs.
+   */
+  async lookupLocalization(tidValue, language = "vi", { version = this.version } = {}) {
+    const tid = String(tidValue ?? "").trim();
+    const lang = String(language ?? "vi").trim().toLowerCase();
+    if (!/^TID_[A-Z0-9_]+$/.test(tid)) {
+      throw new TypeError("TID must be an exact TID_* identifier.");
+    }
+    if (!/^[a-z]{2,3}$/.test(lang)) {
+      throw new TypeError("Language must be a two- or three-letter catalog language code.");
+    }
+
+    const catalog = await this._catalog(version);
+    const table = lang === "en" ? "texts" : lang;
+    const source = await this._json(
+      catalog.versionRoot + "tables/localization/" + table + ".json"
+    );
+    const textField = (source.headers ?? []).find((header) =>
+      normalizeText(header) !== "tid"
+    ) ?? null;
+    const rows = (source.rows ?? []).filter((row) => String(row.TID ?? "") === tid);
+    const translations = rows.map((row) => ({
+      tid,
+      language: lang,
+      table: source.table ?? ("localization/" + table),
+      source_file: source.source_file ?? ("localization/" + table + ".csv"),
+      source_row_index: row._row_index ?? null,
+      text_field: textField,
+      text: textField ? (row[textField] ?? null) : null,
+    }));
+
+    return {
+      gameDataVersion: catalog.version,
+      sourceApkBuildVersion: catalog.active.source_apk_build_version ?? null,
+      query: { tid, language: lang },
+      found: translations.length > 0,
+      matchedRecords: translations.length,
+      translations,
+    };
+  }
+
+  /**
+   * Read the APK-derived 3D dependency crosswalk and return only direct exact
+   * GlobalID rows. Candidate/context-only references are not promoted here.
+   */
+  async lookup3dAssets(globalIdValue, { version = this.version } = {}) {
+    const globalId = String(globalIdValue ?? "").trim();
+    if (!/^\d+$/.test(globalId)) {
+      throw new TypeError("GlobalID must contain decimal digits only.");
+    }
+    const catalog = await this._catalog(version);
+    const report = await this._json(
+      catalog.versionRoot + "3d-assets/logic-3d-asset-links.json"
+    );
+    const sourceReferences = (report.references ?? []).filter((item) =>
+      String(item.globalId ?? "") === globalId &&
+      item.identityStatus === "DIRECT_GLOBAL_ID"
+    );
+    const references = sourceReferences.map((item) => {
+      const downloadable =
+        item.binaryStatus === "STORED_SIZE_SHA256_VERIFIED" &&
+        typeof item.storagePath === "string" &&
+        SHA256_PATTERN.test(String(item.manifestSha256 ?? ""));
+      return {
+        global_id: String(item.globalId),
+        entity_name: item.entityName ?? null,
+        tid: item.tid ?? null,
+        source_table: item.sourceTable ?? null,
+        source_file: item.sourceFile ?? null,
+        source_row_index: item.sourceRowIndex ?? null,
+        source_field: item.sourceField ?? null,
+        source_value: item.sourceValue ?? null,
+        asset_uuid: item.assetUuid ?? null,
+        asset_type: item.assetType ?? null,
+        asset_filename: item.assetFilename ?? null,
+        storage_path: item.storagePath ?? null,
+        sha256: item.manifestSha256 ?? null,
+        size_bytes: item.manifestSizeBytes ?? null,
+        binary_status: item.binaryStatus ?? "UNKNOWN",
+        link_status: item.linkStatus ?? "UNKNOWN",
+        downloadable,
+        download_url: downloadable
+          ? this.assetUrl(item.storagePath, catalog.version)
+          : null,
+      };
+    });
+    const stored = references.filter((item) => item.downloadable).length;
+    return {
+      gameDataVersion: catalog.version,
+      catalog: {
+        game_data_version: catalog.version,
+        source_apk_build_version: catalog.active.source_apk_build_version ?? null,
+      },
+      globalId,
+      total_references: references.length,
+      stored_reference_count: stored,
+      metadata_only_count: references.length - stored,
+      references,
+    };
+  }
+
   /** Download one catalog binary and verify its SHA-256 before returning bytes. */
   async downloadAsset(asset, { version } = {}) {
     if (!asset || asset.stored_in_repository !== true) {

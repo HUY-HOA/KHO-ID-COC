@@ -29,7 +29,8 @@ class CommunityIntegrationTests(unittest.TestCase):
         worker = (COMMUNITY / "service-worker.js").read_text(encoding="utf-8")
         icon = (COMMUNITY / "icon.svg").read_text(encoding="utf-8")
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
-        self.assertIn('"start_url": "/community/"', manifest)
+        self.assertIn('"start_url": "./"', manifest)
+        self.assertIn('"scope": "./"', manifest)
         self.assertIn("serviceWorker", app_source)
         self.assertRegex(worker, r"CACHE_NAME\s*=\s*['\"]coc-id-community-shell-v[0-9]+['\"]")
         self.assertIn("addEventListener", worker)
@@ -61,13 +62,13 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn('id="search-namespace"', html)
         for namespace in ("global_id", "short_id", "uuid", "path", "tid_localization", "game_entity"):
             self.assertIn('value="' + namespace + '"', html)
-        self.assertIn("v1/lookup/asset-identifier", app_source)
-        self.assertIn("v1/lookup/asset-identifier", app_source)
-        self.assertIn("v1/lookup/localization", app_source)
+        self.assertIn("archive.lookupAssetIdentifier", app_source)
+        self.assertNotIn("v1/lookup/asset-identifier", app_source)
+        self.assertIn("archive.lookupLocalization", app_source)
         self.assertIn("localization-language", app_source)
         self.assertIn("renderLocalizationDetail", app_source)
-        self.assertIn("v1/search/game-entities", app_source)
-        self.assertIn("v1/lookup/game-entity", app_source)
+        self.assertIn("archive.searchCategory", app_source)
+        self.assertIn("loadGameEntityProfile", app_source)
         self.assertIn("renderGameEntityProfile", app_source)
         self.assertIn("entity-level-table", app_source)
         self.assertIn("entity-category", html)
@@ -81,8 +82,8 @@ class CommunityIntegrationTests(unittest.TestCase):
         for category in ("buildings", "defenses", "troops", "heroes", "spells", "traps", "pets", "hero_equipment", "guardians", "squads", "capital_buildings", "capital_troops", "capital_spells", "capital_traps", "capital_districts", "capital_squads", "obstacles", "capital_obstacles", "scenery", "skins", "village_objects", "capital_village_objects", "apprentices", "seasonal_defenses", "seasonal_defense_archetypes", "mini_levels"):
             self.assertIn('value="' + category + '"', html)
         for token in (
-            "v1/search/game-entities",
-            "v1/lookup/game-entity",
+            "archive.searchCategory",
+            "loadGameEntityProfile",
             "renderGameEntityProfile",
             "entity.levels",
             "source_row_index",
@@ -90,34 +91,58 @@ class CommunityIntegrationTests(unittest.TestCase):
         ):
             self.assertIn(token, app_source)
 
-    def test_community_uses_app_facing_api_not_full_asset_map_boot(self):
+    def test_community_reads_data_directly_from_canonical_github_catalog(self):
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        html_source = (COMMUNITY / "index.html").read_text(encoding="utf-8")
+        service_worker = (COMMUNITY / "service-worker.js").read_text(encoding="utf-8")
+        client_source = (COMMUNITY / "github-static-client.mjs").read_text(encoding="utf-8")
         for token in (
-            "v1/catalog/latest",
-            "v1/search/global-ids",
-            "v1/lookup/global-id",
-            "v1/lookup/3d-assets",
-            "stored_in_repository",
-            "sha256",
+            'import { GitHubStaticArchiveClient }',
+            "new GitHubStaticArchiveClient()",
+            "archive.getCatalogInfo()",
+            "archive.searchGlobalIds",
+            "archive.lookupGlobalId",
+            "archive.lookup3dAssets",
+            "archive.lookupAssetIdentifier",
+            "archive.lookupLocalization",
+            "archive.searchCategory",
+            "raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/",
         ):
             self.assertIn(token, app_source)
-        self.assertNotIn("asset_key_index_path", app_source)
+        self.assertIn('type="module"', html_source)
+        self.assertIn('register("./service-worker.js"', app_source)
+        self.assertIn('scope: "./"', app_source)
+        self.assertIn("APP_BASE_PATH", service_worker)
+        self.assertNotIn('"/community/"', service_worker)
+        manifest = json.loads((COMMUNITY / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["start_url"], "./")
+        self.assertEqual(manifest["scope"], "./")
+        self.assertIn("github-static-client.mjs", service_worker)
+        self.assertIn("class GitHubStaticArchiveClient", client_source)
+        canonical_client = (ROOT / "integrations" / "javascript" / "coc-id-archive.mjs").read_text(encoding="utf-8")
+        self.assertEqual(client_source, canonical_client)
+        self.assertNotIn("getApiJson(", app_source)
+        self.assertNotIn('"/v1/', app_source)
+        self.assertNotIn("Clash-of-Clans-ID", app_source)
         self.assertNotIn("api.github.com", app_source)
         self.assertNotIn("github_pat_", app_source.lower())
 
-    def test_community_worker_routes_and_pwa_cache_policy(self):
+    def test_community_worker_is_static_shell_only_and_reads_canonical_github(self):
         source = COMMUNITY_WORKER.read_text(encoding="utf-8")
         for token in (
-            "coc-id-lio-api.coc-id-lio.workers.dev",
-            'path.startsWith("/v1/")',
-            'path.startsWith("/data/")',
-            "new URL(\"/\", window.location.href).toString()",
+            'const GH_BASE = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main";',
+            '"static-shell-only"',
             '"no-cache"',
             "docs/community/styles.css",
             "Access-Control-Allow-Origin",
             "Only GET, HEAD and OPTIONS are allowed.",
+            '"github-static-client.mjs"',
+            '".mjs": "text/javascript; charset=utf-8"',
         ):
             self.assertIn(token, source)
+        self.assertNotIn("API_BASE", source)
+        self.assertNotIn('path.startsWith("/v1/")', source)
+        self.assertNotIn('path.startsWith("/data/")', source)
 
     def test_openapi_contract_lists_app_facing_endpoints(self):
         spec = (ROOT / "integrations" / "openapi.yaml").read_text(encoding="utf-8")
@@ -292,6 +317,9 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn("searchCategory", readme)
         self.assertIn("downloadAssetRecordToFile", readme)
         self.assertIn("lookupAssetIdentifier", client)
+        self.assertIn("lookupLocalization", client)
+        self.assertIn("lookup3dAssets", client)
+        self.assertIn("download3dReferenceToFile", client)
         self.assertIn("downloadAssetRecordToFile", client)
         self.assertNotIn("workers.dev", readme)
         self.assertNotIn("github_pat_", readme.lower())

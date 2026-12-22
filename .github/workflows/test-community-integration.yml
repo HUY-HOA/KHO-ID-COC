@@ -56,8 +56,10 @@ jobs:
         run: python scripts/build-app-entity-index.py
       - name: Exercise API Worker against the generated APK catalog
         run: node --test tests/test-app-api-worker.mjs
-      - name: Check browser JavaScript syntax
-        run: node --check docs/community/app.js
+      - name: Check browser JavaScript module syntax
+        run: node --input-type=module --check < docs/community/app.js
+      - name: Check bundled GitHub catalog module syntax
+        run: node --check docs/community/github-static-client.mjs
       - name: Check community service worker syntax
         run: node --check docs/community/service-worker.js
       - name: Verify generated entity index matches source tables

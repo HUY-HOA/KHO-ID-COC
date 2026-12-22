@@ -1,6 +1,6 @@
 # Clash of Clans — ID & Asset Archive
 
-Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp tài nguyên Clash of Clans vào COC-LIO hoặc ứng dụng khác.
+Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp tài nguyên Clash of Clans vào CoC ID LIO hoặc ứng dụng khác.
 
 > **Bắt buộc đọc trước khi làm việc:** [PROJECT-REQUIREMENTS.md](PROJECT-REQUIREMENTS.md), [docs/CHAT-CONTINUITY.md](docs/CHAT-CONTINUITY.md), [docs/CURRENT-STATUS.md](docs/CURRENT-STATUS.md) và [docs/ARTWORK-AND-3D-SPEC.md](docs/ARTWORK-AND-3D-SPEC.md). Những tài liệu này ghi các quyết định đã chốt qua nhiều cuộc trò chuyện, bao gồm ID chỉ từ APK do chủ dự án cung cấp, không trộn ID cộng đồng, và phạm vi cuối cùng có cả tài nguyên 2D + 3D với dependencies cần thiết.
 
@@ -125,14 +125,14 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 
 Đọc theo thứ tự:
 1. [Hướng dẫn lưu trữ và tra cứu asset](docs/ASSET-ARCHIVE.md)
-2. [Hướng dẫn tích hợp Android/COC-LIO](docs/INTEGRATION.md)
+2. [Hướng dẫn tích hợp Android/CoC ID LIO](docs/INTEGRATION.md)
 3. [Giải thích định dạng tệp](docs/ASSET-FORMATS.md)
 4. [Schema ID và metadata](docs/ID-SCHEMA.md)
 5. [Chính sách nguồn và độ tin cậy](docs/SOURCE-POLICY.md)
 
-**Đường tích hợp ưu tiên cho app:** gọi API `GET /v1/search/global-ids?q=...` để tìm, sau đó `GET /v1/lookup/global-id?value=...` để lấy chi tiết ID và asset liên quan trong một request. Tải binary qua `/data/generated/<version>/<storage_path>` và xác minh SHA-256. App không cần tự đọc manifest, dò chunk hoặc giữ GitHub token. Chỉ khi cần chạy offline/custom parser mới nên đọc trực tiếp `data/latest.json` và `asset-map/`.
+**Đường tích hợp ưu tiên cho app, website và bot Discord:** dùng JavaScript client \`integrations/javascript/coc-id-archive.mjs\` hoặc Android client \`integrations/android/GitHubStaticArchiveClient.kt\`. Các client đọc \`data/latest.json\`, index và binary trực tiếp từ \`raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/\`; không gọi Worker/API proxy, không cần GitHub token khi repository public. PWA ở \`docs/community/\` dùng cùng client tĩnh và cùng nguồn GitHub. Hướng dẫn chi tiết ở [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
-Hiện GitHub là nguồn dữ liệu gốc; kho đã có **API Worker chỉ đọc + KV cache + D1 lịch sử phiên bản** cùng trang cộng đồng/PWA trên Cloudflare Workers. R2 chưa bật; binary vẫn lấy từ các file đã lưu trong GitHub. Xem URL hoạt động trong INTEGRATION.md.
+Dữ liệu tải về được pin theo fingerprint. Binary chỉ được nhận khi có record \`stored_in_repository=true\`, có đường dẫn và SHA-256 hợp lệ; Android client xác minh hash trước khi đưa vào cache. Tài nguyên SC/SCTX/SI/GLB vẫn cần renderer tương thích; metadata hoặc mapping unresolved không được trình bày như artwork đã xác minh.
 
 Tra cứu trực tiếp trên bản catalog đã tải về:
 

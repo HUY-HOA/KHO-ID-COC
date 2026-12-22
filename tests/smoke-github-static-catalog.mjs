@@ -42,8 +42,19 @@ const client = new GitHubStaticArchiveClient();
 const catalog = await client.getCatalogInfo();
 assert.equal(catalog.gameDataVersion, active.game_data_version);
 
+const namedSearch = await client.searchGlobalIds("Town Hall", { limit: 10 });
+assert.ok(namedSearch.results.some((item) => item.references.some((reference) => /town hall/i.test(reference.name || ""))));
+const entitySearch = await client.searchCategory("buildings", "Town Hall", { limit: 10 });
+assert.ok(entitySearch.results.length > 0);
 const search = await client.searchGlobalIds("1000001", { limit: 5 });
 assert.ok(search.results.some((item) => item.globalId === "1000001"));
+
+const shortIdLookup = await client.lookupAssetIdentifier("short_id", "3788967");
+assert.equal(shortIdLookup.found, true);
+const uuidLookup = await client.lookupAssetIdentifier("uuid", "1a94981f-0244-3a4c-c2af-c19c01806abd");
+assert.equal(uuidLookup.found, true);
+const pathLookup = await client.lookupAssetIdentifier("path", "sc/buildings.sc");
+assert.equal(pathLookup.found, true);
 
 const detail = await client.lookupGlobalId("1000001");
 assert.equal(detail.found, true);
@@ -51,6 +62,12 @@ assert.equal(detail.globalId, "1000001");
 assert.ok(detail.globalIdRecord.references.length > 0);
 
 assert.ok(detail.assets.length > 0, "Town Hall lookup should resolve its real asset-map records");
+const localization = await client.lookupLocalization("TID_BUILDING_CANNON", "vi");
+assert.equal(localization.found, true);
+assert.equal(localization.translations[0]?.text, "Đại bác");
+const threeD = await client.lookup3dAssets("52000000");
+assert.ok(threeD.total_references > 0, "3D report should contain exact direct refs for GlobalID 52000000");
+assert.ok(threeD.references.every((reference) => reference.global_id === "52000000"));
 const stored = detail.assets.filter((asset) => asset.stored_in_repository === true);
 assert.ok(stored.length > 0, "Town Hall bundle should resolve to at least one stored, hash-verified asset record");
 for (const asset of stored) {
@@ -69,6 +86,13 @@ console.log(JSON.stringify({
   unresolvedReferences: assetMap.game_asset_reference_unresolved_count,
   cors: "PASS",
   liveGlobalIdSearch: "PASS",
+  liveNameSearch: "PASS",
+  liveEntityProfileSearch: "PASS",
   liveGlobalIdLookup: "PASS",
+  liveShortIdLookup: "PASS",
+  liveUuidLookup: "PASS",
+  liveAssetPathLookup: "PASS",
+  liveLocalizationLookup: "PASS",
+  live3dLookup: "PASS",
   storedAssetsWithSha256: stored.length
 }, null, 2));

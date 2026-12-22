@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b1020">
-  <link rel="manifest" href="/community/manifest.webmanifest">
-  <link rel="icon" href="/community/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <meta name="description" content="Tra cứu GlobalID và catalog tài nguyên Clash of Clans đã được công bố trên GitHub.">
-  <title>Clash of Clans — Community ID Archive</title>
+  <title>CoC ID LIO — ID & Asset Archive</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -18,10 +18,10 @@
       <div class="brand-mark">COC</div>
       <div>
         <p class="eyebrow">INDEPENDENT COMMUNITY DATA ARCHIVE</p>
-        <h1>Clash of Clans ID Archive</h1>
+        <h1>CoC ID LIO · ID & Asset Archive</h1>
       </div>
     </div>
-    <a class="source-link" href="https://github.com/HUY-HOA/Clash-of-Clans-ID" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+    <a class="source-link" href="https://github.com/HUY-HOA/KHO-ID-COC" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
   </header>
 
   <main>
@@ -29,7 +29,7 @@
       <p class="eyebrow">GITHUB-PUBLISHED · VERSIONED · TRACEABLE</p>
       <h2>Tra cứu ID và tài nguyên từ một nơi</h2>
       <p class="intro-copy">Tìm GlobalID, tên nội bộ, TID, bảng nguồn và những file asset có liên kết chính xác trong catalog đã hoàn tất.</p>
-      <p class="intro-copy">Website chỉ đọc dữ liệu đã được xử lý và công bố trên GitHub. Website không nhận tải lên và không phân phối file APK game gốc.</p>
+      <p class="intro-copy">Website đọc trực tiếp catalog và tài nguyên đã công bố từ GitHub. Website không gọi API Worker làm trung gian và không nhận tải lên hoặc phân phối APK game gốc.</p>
       <button id="install-app" class="install-button" type="button" hidden>Cài kho cộng đồng</button>
       <form id="search-form" class="search-form">
         <label class="sr-only" for="search-namespace">Loại định danh cần tra cứu</label>

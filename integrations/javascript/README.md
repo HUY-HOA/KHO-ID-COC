@@ -15,6 +15,9 @@ const townHall = await archive.lookupGlobalId("1000001");
 console.log(catalog.gameDataVersion);
 console.log(results.results);
 console.log(townHall.references, townHall.unresolvedReferences);
+const vietnamese = await archive.lookupLocalization("TID_BUILDING_CANNON", "vi");
+const threeD = await archive.lookup3dAssets("52000000");
+console.log(vietnamese.translations, threeD.references);
 ~~~
 
 ## Node.js / Discord bot
@@ -46,6 +49,8 @@ Gọi các hàm này từ slash-command hoặc message handler sẵn có của b
 - readCatalogJson(relativePath, { version }): đọc JSON trong catalog version đã chọn.
 - downloadAsset(asset, { version }): tải file đã lưu và kiểm tra SHA-256 trước khi trả bytes.
 - assetUrl(storagePath, version): tạo raw URL có version pinning sau khi kiểm tra path.
+- lookupLocalization(tid, language, options): đọc TID chính xác từ bảng localization APK; không tự chuyển ngôn ngữ.
+- lookup3dAssets(globalId, options): trả tham chiếu 3D chỉ khi có direct GlobalID, phân biệt binary đã xác minh và metadata-only.
 
 JSON index được cache trong client instance. GlobalID search tải ba chunk hiện tại (14.014 ID) một lần; category search chỉ tải các chunk của category được chọn.
 

@@ -1,35 +1,45 @@
-# COC-ID-LIO Community Worker
+# CoC ID LIO Community Shell (optional)
 
-This Worker serves the community archive/PWA and forwards API and catalog requests to the API Worker.
+This Worker is now an **optional static-shell host only** for the community PWA. The browser app reads all catalog JSON, localization tables and binary assets directly from the public GitHub repository:
 
-## Deploy
+https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/
 
-From this directory, with Wrangler authenticated to the COC-ID-LIO Cloudflare account:
+It does not forward /v1/* or /data/* requests, does not call the old API Worker, and has no KV, D1 or R2 bindings. The PWA does not depend on Cloudflare as a data cache or data store.
 
-```sh
+## Hosting choices
+
+Preferred static hosting is GitHub Pages using the repository docs/ directory. The PWA paths and service-worker scope are relative so the app works under a project-site path such as /KHO-ID-COC/community/ as well as a root custom domain.
+
+This Worker may still be used as an optional static front-end host. It is not necessary for catalog lookup and it must never be treated as a data API.
+
+## Optional deploy
+
+A production deployment is a separate action and is not performed by catalog/integration changes. Only deploy this Worker after the owner explicitly authorizes a production rollout.
+
+From this directory, in the correct Cloudflare account:
+
+~~~sh
 npx wrangler deploy
-```
-
-No KV, D1 or R2 binding is required by this frontend Worker. It uses the API Worker as the only catalog/data delivery backend. Keep it read-only.
+~~~
 
 ## Public routes
 
-- `/` → redirect to `/community/`
-- `/health` → Worker service metadata
-- `/community/` → PWA page
-- `/community/*` → PWA JS/CSS/manifest/service-worker/icons
-- `/v1/*` → forwarded to `https://coc-id-lio-api.coc-id-lio.workers.dev`
-- `/data/*` → forwarded through the API Worker (KV cache + GitHub source)
+- / redirects to /community/.
+- /health reports static-shell mode and the canonical GitHub data source.
+- /community/ serves the PWA shell.
+- /community/* serves the PWA HTML, JavaScript modules, CSS, manifest, service worker and icons.
+- /v1/* and /data/* are not proxied by this Worker.
 
 ## Cache policy
 
-The HTML, app JS, styles, manifest and service-worker script are served with `Cache-Control: no-cache` so a new PWA shell and namespace controls can be picked up promptly. Icons use a longer max-age. When making a breaking app-shell change, increment the cache name in `docs/community/service-worker.js`.
+HTML, app JS, bundled static GitHub client, styles, manifest and service-worker script use Cache-Control: no-cache. When changing the shell, increment the cache name in docs/community/service-worker.js.
 
-The Worker rewrites the browser app's GitHub raw-file base to the same-origin root. Therefore, app data requests use this Worker and flow through the API Worker rather than bypassing the cache.
+The browser's actual catalog requests and asset URLs go directly to raw.githubusercontent.com. Keep the repository public for anonymous access. Never embed a GitHub PAT, personal credential or Discord bot token in the PWA.
 
 ## Security
 
 - Only GET, HEAD and OPTIONS are allowed.
-- No write endpoints or credentials are embedded in the Worker.
-- Relative paths are checked before the file proxy.
-- API and data requests are served through the dedicated read-only API Worker.
+- No write endpoints or credentials are embedded.
+- The Worker serves only an allow-list of static shell files from the canonical GitHub main branch.
+- No user APK upload or private game-data storage is provided.
+- This static shell is not a substitute for the GitHub source repository.
