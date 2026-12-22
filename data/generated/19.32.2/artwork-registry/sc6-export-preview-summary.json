@@ -53,7 +53,11 @@
     "failedInfoExportsRendered": 0,
     "artworkMappingsCreated": 0,
     "runtimeApprovalChanged": false,
-    "sourceModified": false
+    "sourceModified": false,
+    "sourceEvidenceRows": 843,
+    "uniqueGlobalIdsWithDirectExportEvidence": 644,
+    "directGlobalIdEvidenceRowsWithPreviewOutputs": 637,
+    "directGlobalIdEvidenceRowsWithRenderFailures": 206
   },
   "fullyPreviewedContainers": [
     {
@@ -136,6 +140,7 @@
     "The current main branch still has the same 342 SC candidate paths, sizes and SHA-256 values as the workflow commit; no SC candidate was added, removed or changed.",
     "The logic-asset-links and assetdata-links manifests are unchanged between the workflow commit and current main.",
     "A successful preview is visual inspection evidence only. It does not approve Base, artwork role, level, form, or runtime use.",
-    "No source SC/SCTX binaries, canonical mappings or runtime approval states were modified."
+    "No source SC/SCTX binaries, canonical mappings or runtime approval states were modified.",
+    "Evidence-row totals are larger than rendered-resource totals because exact SC export tuples may be shared by multiple direct GlobalIDs. The detailed per-source-row preview crosswalk is supplied separately as a review CSV; it does not approve canonical artwork mappings."
   ]
 }
