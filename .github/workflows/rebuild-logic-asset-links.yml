@@ -1,0 +1,55 @@
+name: Rebuild APK logic-to-asset crosswalk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rebuild-logic-asset-links.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-logic-asset-links-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out committed APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile builder, validator and regression tests
+        run: |
+          python3 -m py_compile scripts/build-logic-asset-links.py scripts/validate-logic-asset-links-rebuild.py
+          python3 tests/test-build-logic-asset-links.py -v
+
+      - name: Rebuild only logic-to-asset crosswalk from the committed APK catalog
+        run: |
+          python3 scripts/build-logic-asset-links.py data/generated/19.32.2
+
+      - name: Validate all info SC references and the six hero source rows
+        run: |
+          python3 scripts/validate-logic-asset-links-rebuild.py \
+            --catalog-root data/generated/19.32.2 \
+            --output-json /tmp/logic-asset-links-rebuild-report.json \
+            --output-csv /tmp/logic-asset-links-ability-pairs.csv
+
+      - name: Upload rebuilt crosswalk and validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: logic-asset-links-rebuilt
+          path: |
+            data/generated/19.32.2/logic-asset-links/
+            /tmp/logic-asset-links-rebuild-report.json
+            /tmp/logic-asset-links-ability-pairs.csv
+          if-no-files-found: error
+          retention-days: 14
