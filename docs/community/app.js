@@ -886,7 +886,7 @@ import { GitHubStaticArchiveClient } from "./github-static-client.mjs";
   }
 
   if ("serviceWorker" in navigator && window.location.protocol === "https:") {
-    navigator.serviceWorker.register("/community/service-worker.js", { scope: "/community/" })
+    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
       .catch(() => {});
   }
 
