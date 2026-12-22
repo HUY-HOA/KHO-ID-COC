@@ -47,16 +47,6 @@ import { GitHubStaticArchiveClient } from "./github-static-client.mjs";
     return RAW_BASE + safePath(path).split("/").map(encodeURIComponent).join("/");
   }
 
-  async function getJson(path) {
-    const response = await fetch(rawUrl(path), {
-      headers: { "Accept": "application/json" }
-    });
-    if (!response.ok) {
-      throw new Error("Không tải được " + path + " (HTTP " + response.status + ").");
-    }
-    return response.json();
-  }
-
   function makeElement(tag, text, className) {
     const node = document.createElement(tag);
     if (text !== undefined && text !== null) node.textContent = String(text);
