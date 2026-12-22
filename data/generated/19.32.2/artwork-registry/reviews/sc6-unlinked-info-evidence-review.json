@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "reportType": "sc6-unlinked-info-export-evidence-review",
+  "catalogFingerprint": "19.32.2",
+  "sourceApkBuild": "19.32.4",
+  "readOnly": true,
+  "summary": {
+    "unlinkedExportNamesReviewed": 12,
+    "sameRowAbilityExportPairs": 5,
+    "sameRowAbilitySourceRows": 6,
+    "abilityExportsWithNoDirectGlobalId": 5,
+    "petSneezyNameReferencedInDifferentContainer": 1,
+    "globalIdContextOnlyCandidates": 2,
+    "placeholderOrUnreferencedExports": 4,
+    "unreferencedInfoContainersReviewed": 4,
+    "unreferencedInfoContainersIntegrityVerified": 4,
+    "unreferencedInfoContainersParsed": 4,
+    "globalIdsAssigned": 0,
+    "artworkMappingsCreated": 0,
+    "runtimeApprovalChanged": false,
+    "sourceModified": false
+  },
+  "abilitySourcePairs": [
+    {
+      "sourceTable": "logic/heroes",
+      "sourceRowIndex": 233,
+      "name": "Grand Warden",
+      "tid": "TID_GRAND_WARDEN",
+      "swfPath": "sc/info_ancientelder.sc",
+      "exportName": "unit_elder_ability_big",
+      "globalId": null,
+      "evidence": "same-row BigPictureSWF + AbilityBigPictureExportName"
+    },
+    {
+      "sourceTable": "logic/heroes",
+      "sourceRowIndex": 418,
+      "name": "BB Battle Copter",
+      "tid": "TID_HERO_BATTLE_COPTER",
+      "swfPath": "sc/info_battlecopter.sc",
+      "exportName": "unit_battlecopter_ability_big",
+      "globalId": null,
+      "evidence": "same-row BigPictureSWF + AbilityBigPictureExportName"
+    },
+    {
+      "sourceTable": "logic/heroes",
+      "sourceRowIndex": 539,
+      "name": "Dragon Duke",
+      "tid": "TID_DRAGON_DUKE",
+      "swfPath": "sc/info_battlecopter.sc",
+      "exportName": "unit_battlecopter_ability_big",
+      "globalId": null,
+      "evidence": "same-row BigPictureSWF + AbilityBigPictureExportName; same export/path reused"
+    },
+    {
+      "sourceTable": "logic/heroes",
+      "sourceRowIndex": 439,
+      "name": "Minion Prince",
+      "tid": "TID_MINION_HERO",
+      "swfPath": "sc/info_minion_prince.sc",
+      "exportName": "unit_minion_prince_ability_big",
+      "globalId": null,
+      "evidence": "same-row BigPictureSWF + AbilityBigPictureExportName"
+    },
+    {
+      "sourceTable": "logic/heroes",
+      "sourceRowIndex": 358,
+      "name": "Royal Champion",
+      "tid": "TID_HERO_ROYAL_CHAMPION",
+      "swfPath": "sc/info_royal_champion.sc",
+      "exportName": "unit_royal_champion_ability_big",
+      "globalId": null,
+      "evidence": "same-row BigPictureSWF + AbilityBigPictureExportName"
+    },
+    {
+      "sourceTable": "logic/heroes",
+      "sourceRowIndex": 323,
+      "name": "BB Battle Machine",
+      "tid": "TID_WARMACHINE",
+      "swfPath": "sc/info_warmachine.sc",
+      "exportName": "unit_warmachine_ability_big",
+      "globalId": null,
+      "evidence": "same-row BigPictureSWF + AbilityBigPictureExportName"
+    }
+  ],
+  "unlinkedExports": [
+    {
+      "exportName": "unit_elder_ability_big",
+      "container": "info_ancientelder.sc",
+      "classification": "DIRECT_SAME_ROW_BIGPICTURESWF_ABILITY_EXPORT_PAIR_NO_GLOBALID"
+    },
+    {
+      "exportName": "unit_battlecopter_ability_big",
+      "container": "info_battlecopter.sc",
+      "classification": "DIRECT_SAME_ROW_BIGPICTURESWF_ABILITY_EXPORT_PAIR_NO_GLOBALID"
+    },
+    {
+      "exportName": "temp_dummya3",
+      "container": "info_elprimo.sc",
+      "classification": "PLACEHOLDER_NAME_CONTEXT_ONLY_NO_ASSET_PAIR"
+    },
+    {
+      "exportName": "unit_ramRider_big",
+      "container": "info_jolly_ram_rider.sc",
+      "classification": "ENTITY_GLOBALID_CONTEXT_ONLY_NO_SOURCE_ASSET_PAIR"
+    },
+    {
+      "exportName": "unit_minion_prince_ability_big",
+      "container": "info_minion_prince.sc",
+      "classification": "DIRECT_SAME_ROW_BIGPICTURESWF_ABILITY_EXPORT_PAIR_NO_GLOBALID"
+    },
+    {
+      "exportName": "unit_pet_sneezy_big",
+      "container": "info_pet_raven.sc",
+      "classification": "EXACT_REFERENCE_TO_DIFFERENT_CONTAINER_DUPLICATE_IN_INFO_RAVEN",
+      "actualSourceContainer": "info_pet_sneezy.sc"
+    },
+    {
+      "exportName": "unit_pet_bubble_spirit_big",
+      "container": "info_pet_raven.sc",
+      "classification": "NO_EXACT_LOGIC_OR_ASSETDATA_REFERENCE_FOUND"
+    },
+    {
+      "exportName": "temp_dummya2",
+      "container": "info_pumpkin_barbarian.sc",
+      "classification": "NO_EXACT_LOGIC_EXPORT_REFERENCE_FOUND"
+    },
+    {
+      "exportName": "unit_pumpkin_barbarian_big",
+      "container": "info_pumpkin_barbarian.sc",
+      "classification": "ENTITY_GLOBALID_CONTEXT_ONLY_NO_SOURCE_ASSET_PAIR"
+    },
+    {
+      "exportName": "temp_dummy6",
+      "container": "info_rocketeer.sc",
+      "classification": "NO_LOGIC_REFERENCE_OR_ENTITY_ID_FOUND"
+    },
+    {
+      "exportName": "unit_royal_champion_ability_big",
+      "container": "info_royal_champion.sc",
+      "classification": "DIRECT_SAME_ROW_BIGPICTURESWF_ABILITY_EXPORT_PAIR_NO_GLOBALID"
+    },
+    {
+      "exportName": "unit_warmachine_ability_big",
+      "container": "info_warmachine.sc",
+      "classification": "DIRECT_SAME_ROW_BIGPICTURESWF_ABILITY_EXPORT_PAIR_NO_GLOBALID"
+    }
+  ],
+  "infoContainersWithoutLogicPathReferences": [
+    {
+      "file": "info_elprimo.sc",
+      "bytes": 284,
+      "sha256": "dc801b50c1b77fc68bc5c1241603758c0ffdcc37d8fc3e69ed15377cf04aee8e",
+      "exports": [
+        "temp_dummya3"
+      ],
+      "integrity": "PASS",
+      "parseStatus": "OK"
+    },
+    {
+      "file": "info_jolly_ram_rider.sc",
+      "bytes": 47292,
+      "sha256": "4d14dc4365d601eff964654ca723b2dcf555ae040c535242b21a18ea5250e31f",
+      "exports": [
+        "unit_ramRider_big"
+      ],
+      "integrity": "PASS",
+      "parseStatus": "OK"
+    },
+    {
+      "file": "info_pumpkin_barbarian.sc",
+      "bytes": 416,
+      "sha256": "b3be2181371b30ef6cc7f513770aeb042f85a261f5eacfda49c58a8b10c30b64",
+      "exports": [
+        "temp_dummya2",
+        "unit_pumpkin_barbarian_big"
+      ],
+      "integrity": "PASS",
+      "parseStatus": "OK"
+    },
+    {
+      "file": "info_rocketeer.sc",
+      "bytes": 280,
+      "sha256": "7ef022106c6ad6d175dc7c607dd864cdf6b2c0ad531dac3643ab05aa8bef2564",
+      "exports": [
+        "temp_dummy6"
+      ],
+      "integrity": "PASS",
+      "parseStatus": "OK"
+    }
+  ],
+  "globalIdContextOnly": [
+    {
+      "globalId": "124000050",
+      "name": "Ram Rider",
+      "tid": "TID_CHARACTER_RAM_RIDER",
+      "sourceTable": "logic/expendable_combat_items",
+      "sourceRowIndex": 53,
+      "assetPairPresent": false,
+      "classification": "CONTEXT_ONLY_NO_SC_PATH_OR_EXPORT"
+    },
+    {
+      "globalId": "124000049",
+      "name": "Pumpkin Barbarian Armored",
+      "tid": "TID_PUMPKIN_BARBARIAN",
+      "sourceTable": "logic/expendable_combat_items",
+      "sourceRowIndex": 52,
+      "assetPairPresent": false,
+      "classification": "CONTEXT_ONLY_NO_SC_PATH_OR_EXPORT"
+    }
+  ],
+  "specialAbilityPlaceholderContext": {
+    "sourceTable": "logic/special_abilities",
+    "sourceRowIndex": 1291,
+    "name": "ElPrimoPlaceholderAbility",
+    "tid": "TID_SUPER_GIANT_ABILITY_NAME",
+    "isPlaceholder": true,
+    "bigPicture": "",
+    "bigPictureSwf": "",
+    "conclusion": "No evidence linking info_elprimo.sc to this placeholder row."
+  },
+  "implementationChange": {
+    "file": "scripts/build-logic-asset-links.py",
+    "commit": "e49ad04f5379e6b5447a73b7b17b7b2588834845",
+    "change": "BigPictureSWF pairing now includes both BigPicture and AbilityBigPictureExportName.",
+    "testFile": "tests/test-build-logic-asset-links.py",
+    "testCommit": "ac74e6a49e43cc76200974c72950d6fe7a1ac02a",
+    "testRuns": [
+      {
+        "id": 51155998815,
+        "status": "success"
+      },
+      {
+        "id": 51156045330,
+        "status": "success"
+      },
+      {
+        "id": 51156045349,
+        "status": "success"
+      }
+    ]
+  },
+  "limitations": [
+    "The committed generated logic-asset-links crosswalk has not yet been rebuilt with the updated ability export pairing rule.",
+    "The six heroes table source rows do not expose a GlobalID column; no GlobalID is inferred.",
+    "Exact assetdata movie-clip matching remains required; absent matches stay export_not_found_exact.",
+    "No canonical artwork mapping, runtime approval, SC/SCTX/APK source bytes or production site were changed."
+  ]
+}
