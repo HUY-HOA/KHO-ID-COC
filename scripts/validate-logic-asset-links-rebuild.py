@@ -10,6 +10,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 EXPECTED_ABILITY_PAIRS = [
+    (3, "Barbarian King", "TID_BARBARIAN_KING", "sc/info_barbarian.sc", "unit_barbarianKing_ability_big"),
+    (118, "Archer Queen", "TID_ARCHER_QUEEN", "sc/info_archer.sc", "unit_archerQueen_ability1_big"),
     (233, "Grand Warden", "TID_GRAND_WARDEN", "sc/info_ancientelder.sc", "unit_elder_ability_big"),
     (418, "BB Battle Copter", "TID_HERO_BATTLE_COPTER", "sc/info_battlecopter.sc", "unit_battlecopter_ability_big"),
     (539, "Dragon Duke", "TID_DRAGON_DUKE", "sc/info_battlecopter.sc", "unit_battlecopter_ability_big"),
