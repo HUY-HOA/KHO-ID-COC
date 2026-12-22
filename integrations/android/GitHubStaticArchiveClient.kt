@@ -260,7 +260,7 @@ class GitHubStaticArchiveClient(
                     output.fd.sync()
                 }
             }
-            val actual = digest.digest().joinToString("") { "%02x".format(it) }
+            val actual = digest.digest().joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
             if (actual != expected) {
                 temporary.delete()
                 throw IOException("SHA-256 mismatch for $path: expected $expected, got $actual")
@@ -383,7 +383,7 @@ class GitHubStaticArchiveClient(
     }
 
     private fun safePath(value: String): String {
-        val path = value.replace('\\\\', '/').trimStart('/')
+        val path = value.replace(92.toChar(), '/').trimStart('/')
         require(path.isNotBlank()) { "Catalog path is empty." }
         require(path.split('/').none { it.isBlank() || it == "." || it == ".." }) {
             "Unsafe catalog path: $value"
