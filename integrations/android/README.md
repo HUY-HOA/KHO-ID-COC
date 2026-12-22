@@ -34,6 +34,14 @@ val detail = withContext(Dispatchers.IO) {
 val buildings = withContext(Dispatchers.IO) {
     archive.searchCategory("buildings", "Town Hall", limit = 20)
 }
+
+val cannonVietnamese = withContext(Dispatchers.IO) {
+    archive.lookupLocalization("TID_BUILDING_CANNON", "vi")
+}
+
+val king3d = withContext(Dispatchers.IO) {
+    archive.lookup3dAssets("52000000")
+}
 ~~~
 
 Client đọc data/latest.json để biết version đang hoạt động; không hard-code fingerprint. Chỉ mục GlobalID được tải từ ba chunk hiện tại và cache theo vòng đời client. Tìm kiếm hỗ trợ GlobalID, Name, TID/InfoTID, bảng và file nguồn. Tra cứu trả lại source provenance, matched/unresolved references và asset metadata riêng biệt.
@@ -53,6 +61,35 @@ val path = withContext(Dispatchers.IO) {
 ~~~
 
 Mỗi lần lookup trả danh sách exact matches và asset records; không tự đổi ShortID/UUID thành GlobalID.
+
+## Dịch TID và tham chiếu 3D
+
+~~~kotlin
+val translations = withContext(Dispatchers.IO) {
+    archive.lookupLocalization("TID_BUILDING_CANNON", "vi")
+}
+
+val threeD = withContext(Dispatchers.IO) {
+    archive.lookup3dAssets("52000000")
+}
+
+val stored3dReference = (0 until threeD.getJSONArray("references").length())
+    .mapNotNull { threeD.getJSONArray("references").optJSONObject(it) }
+    .firstOrNull { it.optBoolean("downloadable") }
+
+if (stored3dReference != null) {
+    val file = withContext(Dispatchers.IO) {
+        archive.download3dReferenceToFile(
+            reference = stored3dReference,
+            gameDataVersion = catalog.gameDataVersion,
+            destination = File(cacheDir, "coc-3d/" + stored3dReference.getString("manifestSha256"))
+        )
+    }
+}
+~~~
+
+3D lookup chỉ nhận hàng có identityStatus DIRECT_GLOBAL_ID. Candidate/context-only rows bị loại khỏi danh sách GlobalID; metadata-only rows vẫn được trả nhưng không có quyền tải. Tải 3D chỉ hợp lệ khi binaryStatus là STORED_SIZE_SHA256_VERIFIED và SHA-256 khớp.
+
 
 
 ## Tải binary đã xác minh
