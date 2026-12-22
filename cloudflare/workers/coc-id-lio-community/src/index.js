@@ -1,4 +1,4 @@
-const GH_BASE = "https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main";
+const GH_BASE = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main";
 const API_BASE = "https://coc-id-lio-api.coc-id-lio.workers.dev";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -32,7 +32,7 @@ function mapStaticPath(path) {
   if (path.startsWith("/community/")) {
     const name = path.slice("/community/".length);
     if (["index.html", "styles.css", "app.js", "manifest.webmanifest", "service-worker.js",
-         "icon.svg", "icon-192.png", "icon-512.png"].includes(name)) {
+         "github-static-client.mjs", "icon.svg", "icon-192.png", "icon-512.png"].includes(name)) {
       return "docs/community/" + name;
     }
   }
