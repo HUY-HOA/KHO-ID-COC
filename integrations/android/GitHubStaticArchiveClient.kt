@@ -281,6 +281,134 @@ class GitHubStaticArchiveClient(
     }
 
     /**
+     * Resolve one exact TID from the APK's selected localization table.
+     * English uses localization/texts.csv; other supported language codes use
+     * their same-named localization tables. No fallback or machine translation.
+     */
+    @Throws(IOException::class)
+    fun lookupLocalization(
+        tidValue: String,
+        language: String = "vi",
+        version: String? = null
+    ): JSONObject {
+        val tid = tidValue.trim()
+        val lang = language.trim().lowercase(Locale.ROOT)
+        require(tid.matches(Regex("^TID_[A-Z0-9_]+$"))) {
+            "TID must be an exact TID_* identifier."
+        }
+        require(lang.matches(Regex("^[a-z]{2,3}$"))) {
+            "Language must be a two- or three-letter catalog language code."
+        }
+
+        val catalog = catalogFor(version)
+        val table = if (lang == "en") "texts" else lang
+        val source = getJson(
+            "data/generated/\${catalog.gameDataVersion}/tables/localization/$table.json"
+        )
+        val headers = source.optJSONArray("headers") ?: JSONArray()
+        var textField: String? = null
+        for (index in 0 until headers.length()) {
+            val field = headers.optString(index)
+            if (!field.equals("TID", ignoreCase = true)) {
+                textField = field
+                break
+            }
+        }
+
+        val rows = source.optJSONArray("rows") ?: JSONArray()
+        val translations = JSONArray()
+        for (index in 0 until rows.length()) {
+            val row = rows.optJSONObject(index) ?: continue
+            if (row.optString("TID") != tid) continue
+            translations.put(
+                JSONObject()
+                    .put("tid", tid)
+                    .put("language", lang)
+                    .put("table", source.optString("table", "localization/$table"))
+                    .put("source_file", source.optString("source_file", "localization/$table.csv"))
+                    .put("source_row_index", row.opt("_row_index") ?: JSONObject.NULL)
+                    .put("text_field", textField ?: JSONObject.NULL)
+                    .put(
+                        "text",
+                        if (textField == null || row.isNull(textField)) JSONObject.NULL
+                        else row.opt(textField)
+                    )
+            )
+        }
+
+        return JSONObject()
+            .put("game_data_version", catalog.gameDataVersion)
+            .put("source_apk_build_version", catalog.sourceApkBuildVersion)
+            .put("query", JSONObject().put("tid", tid).put("language", lang))
+            .put("found", translations.length() > 0)
+            .put("matched_records", translations.length())
+            .put("translations", translations)
+    }
+
+    /**
+     * Return only exact direct GlobalID rows from the APK-derived 3D crosswalk.
+     * Context-only and candidate references are deliberately excluded.
+     */
+    @Throws(IOException::class)
+    fun lookup3dAssets(
+        globalIdValue: String,
+        version: String? = null
+    ): JSONObject {
+        val globalId = globalIdValue.trim()
+        require(globalId.matches(Regex("^[0-9]+$"))) {
+            "GlobalID must contain decimal digits only."
+        }
+        val catalog = catalogFor(version)
+        val report = getJson(
+            "data/generated/\${catalog.gameDataVersion}/3d-assets/logic-3d-asset-links.json"
+        )
+        val sourceReferences = report.optJSONArray("references") ?: JSONArray()
+        val references = JSONArray()
+        var storedCount = 0
+
+        for (index in 0 until sourceReferences.length()) {
+            val reference = sourceReferences.optJSONObject(index) ?: continue
+            if (reference.optString("globalId") != globalId ||
+                reference.optString("identityStatus") != "DIRECT_GLOBAL_ID") continue
+            val binaryStored =
+                reference.optString("binaryStatus") == "STORED_SIZE_SHA256_VERIFIED" &&
+                reference.optString("storagePath").isNotBlank() &&
+                reference.optString("manifestSha256").matches(Regex("^[a-fA-F0-9]{64}$"))
+            if (binaryStored) storedCount++
+            references.put(JSONObject(reference.toString()).put("downloadable", binaryStored))
+        }
+
+        return JSONObject()
+            .put("game_data_version", catalog.gameDataVersion)
+            .put("catalog", report.optJSONObject("catalog") ?: JSONObject())
+            .put("global_id", globalId)
+            .put("total_references", references.length())
+            .put("stored_reference_count", storedCount)
+            .put("metadata_only_count", references.length() - storedCount)
+            .put("references", references)
+    }
+
+    /**
+     * Download an exact 3D crosswalk row only when the catalog marks the binary
+     * as stored and its manifest SHA-256 has been verified.
+     */
+    @Throws(IOException::class)
+    fun download3dReferenceToFile(
+        reference: JSONObject,
+        gameDataVersion: String,
+        destination: File
+    ): File {
+        if (reference.optString("identityStatus") != "DIRECT_GLOBAL_ID" ||
+            reference.optString("binaryStatus") != "STORED_SIZE_SHA256_VERIFIED") {
+            throw IOException("3D reference is not a verified, direct-GlobalID stored binary.")
+        }
+        val path = reference.optString("storagePath", "")
+        val sha = reference.optString("manifestSha256", "")
+        if (path.isBlank()) throw IOException("3D reference has no storagePath.")
+        return downloadAssetToFile(gameDataVersion, path, sha, destination)
+    }
+
+    /**
      * Search one APK-derived app-entity category without loading other categories.
      * Category names are read from app-entity-index/manifest.json.
      */
