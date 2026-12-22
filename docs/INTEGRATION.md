@@ -166,6 +166,9 @@ val found = withContext(Dispatchers.IO) {
 val townHall = withContext(Dispatchers.IO) {
     archive.lookupGlobalId("1000001")
 }
+val buildings = withContext(Dispatchers.IO) {
+    archive.searchCategory("buildings", "Town Hall", limit = 20)
+}
 ~~~
 
 Tất cả network methods blocking; luôn chạy trong Dispatchers.IO hoặc background executor.
