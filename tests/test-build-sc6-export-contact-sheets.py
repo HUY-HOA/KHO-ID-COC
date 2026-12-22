@@ -50,6 +50,19 @@ class FailingRenderer:
 
 
 class Sc6PreviewTests(unittest.TestCase):
+    def test_raw_texture_buffer_diagnostics_reports_expected_length_without_pixels(self):
+        details=MODULE.raw_texture_buffer_diagnostics(
+            {"texture_format":0,"pixel_type":10,"width":4,"height":3,
+             "data":b"abcdefgh"},
+            b"abcdefgh",
+        )
+        self.assertEqual(details["pillowRawMode"],"L")
+        self.assertEqual(details["expectedPixelBufferBytes"],12)
+        self.assertEqual(details["decodedPixelBufferBytes"],8)
+        self.assertFalse(details["pixelBufferLengthMatchesExpected"])
+        self.assertEqual(details["externalTexture"],None)
+        self.assertNotIn("pixels",details)
+
     def fixture(self,textures=None):
         root=Path(tempfile.mkdtemp())
         sc=root/"attachment-assets/files/sc/buildings.sc"

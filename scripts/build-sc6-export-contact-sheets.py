@@ -82,6 +82,52 @@ def load_sctx_preview_helper():
     return module
 
 
+def raw_texture_buffer_diagnostics(texture_data: dict[str, Any], raw: bytes) -> dict[str, Any]:
+    """Describe an embedded raw texture buffer without copying its pixel data."""
+    pixel_types = {
+        0: ("RGBA", 4),
+        1: ("RGBA", 4),
+        2: ("RGBA;4B", 2),
+        3: ("RGBA;15", 2),
+        4: ("BGR;16", 2),
+        6: ("LA", 2),
+        10: ("L", 1),
+    }
+    result: dict[str, Any] = {}
+    for key in ("texture_format", "pixel_type", "width", "height"):
+        try:
+            if texture_data.get(key) is not None:
+                result[key] = int(texture_data[key])
+        except (TypeError, ValueError):
+            result[key] = str(texture_data.get(key))
+    stored = texture_data.get("data")
+    try:
+        result["storedPayloadBytes"] = len(stored) if stored is not None else None
+    except TypeError:
+        result["storedPayloadBytes"] = None
+    result["decodedPixelBufferBytes"] = len(raw)
+    result["decodedPixelBufferSha256"] = hashlib.sha256(raw).hexdigest()
+    pixel_type = texture_data.get("pixel_type")
+    width, height = texture_data.get("width"), texture_data.get("height")
+    try:
+        pixel_type, width, height = int(pixel_type), int(width), int(height)
+        mode = pixel_types.get(pixel_type)
+        if mode is not None and width >= 0 and height >= 0:
+            result["pillowRawMode"] = mode[0]
+            result["expectedPixelBufferBytes"] = width * height * mode[1]
+            result["pixelBufferLengthMatchesExpected"] = (
+                len(raw) == width * height * mode[1]
+            )
+        else:
+            result["pillowRawMode"] = None
+            result["expectedPixelBufferBytes"] = None
+    except (TypeError, ValueError):
+        result["expectedPixelBufferBytes"] = None
+    external = texture_data.get("external_texture")
+    result["externalTexture"] = str(external) if external else None
+    return result
+
+
 def load_sc_studio_runtime():
     # Qt must select its offscreen backend before any PyQt module is imported.
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -92,6 +138,7 @@ def load_sc_studio_runtime():
     app = QApplication.instance() or QApplication(["sc6-archive-preview"])
     app.setQuitOnLastWindowClosed(False)
     original_decode_texture = rendering.decode_texture
+    from sc_studio import textures as sc_studio_textures
 
     sctx_helper = load_sctx_preview_helper()
     sctx_audit = sctx_helper.load_sctx_audit_module()
@@ -116,7 +163,24 @@ def load_sc_studio_runtime():
                 zstd_decompressor=sctx_audit.decompress_zstd,
             )
             return rendering.qt_image(image)
-        return original_decode_texture(doc, texture_data)
+        try:
+            return original_decode_texture(doc, texture_data)
+        except Exception as exc:
+            if not external:
+                try:
+                    raw = sc_studio_textures.texture_bytes(
+                        texture_data, doc.path.parent if doc.path else Path(".")
+                    )
+                    diagnostics = raw_texture_buffer_diagnostics(texture_data, raw)
+                except Exception as diagnostic_exc:
+                    diagnostics = {
+                        "diagnosticError": f"{type(diagnostic_exc).__name__}: {diagnostic_exc}"
+                    }
+                raise ValueError(
+                    f"{type(exc).__name__}: {exc}; embedded_texture_diagnostics="
+                    + json.dumps(diagnostics, ensure_ascii=False, sort_keys=True)
+                ) from exc
+            raise
 
     # Renderer.atlas calls this module-level function. Only external SCTX is
     # overridden; embedded/KTX textures continue through SC-Studio's decoder.
