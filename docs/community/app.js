@@ -841,6 +841,11 @@ import { GitHubStaticArchiveClient } from "./github-static-client.mjs";
           found: result.found,
           matched_index_record: result.matches[0] || null,
           matches: result.matches,
+          counts: {
+            asset_keys: new Set(result.matches.flatMap(item => item.asset_keys || [])).size,
+            asset_records: result.assets.length,
+            stored_asset_records: result.assets.filter(asset => asset.stored_in_repository === true).length
+          },
           assets: result.assets
         };
         if (requestId !== searchSequence) return;
