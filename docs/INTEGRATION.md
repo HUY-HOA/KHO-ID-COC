@@ -133,6 +133,10 @@ Các method:
 - readCatalogJson(path, options) — đọc JSON theo version root.
 - downloadAsset(asset, options) — tải binary và xác minh SHA-256.
 - assetUrl(path, version) — tạo URL raw version-pinned sau khi kiểm tra path.
+- lookupLocalization(tid, language, options) — đọc chính xác TID trong bảng localization theo ngôn ngữ, không fallback.
+- lookup3dAssets(globalId, options) — truy xuất 3D crosswalk chỉ với direct GlobalID; tách binary đã xác minh khỏi metadata-only.
+
+PWA tại docs/community/ dùng cùng JavaScript client được đặt trong docs/community/github-static-client.mjs để chạy trên GitHub Pages/static hosting. Trang đọc catalog, localization, app entity profiles, asset map và 3D crosswalk trực tiếp từ raw GitHub; không gọi endpoint /v1 của Worker.
 
 GlobalID search tải ba chunk index và cache JSON trong client instance. Website nên tạo một client dùng chung, không khởi tạo lại cho từng ký tự nhập. Với binary lớn, không dùng downloadAsset() vì method này giữ toàn bộ file trong memory; dùng stream download do host app triển khai từ assetUrl() và xác minh SHA-256 sau khi lưu.
 
