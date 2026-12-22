@@ -70,7 +70,7 @@ function fixtureFetch() {
       items: { [key]: { chunk_path: "assets/part-0001.json", record_index: 0 } },
     }],
     [BASE + `data/generated/${VERSION}/asset-map/assets/part-0001.json`, {
-      items: [{
+      assets: [{
         asset_key: key,
         stored_in_repository: true,
         storage_path: "attachment-assets/files/sc/buildings.sc",
