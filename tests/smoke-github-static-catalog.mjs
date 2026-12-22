@@ -51,6 +51,12 @@ assert.equal(detail.globalId, "1000001");
 assert.ok(detail.globalIdRecord.references.length > 0);
 
 assert.ok(detail.assets.length > 0, "Town Hall lookup should resolve its real asset-map records");
+const localization = await client.lookupLocalization("TID_BUILDING_CANNON", "vi");
+assert.equal(localization.found, true);
+assert.equal(localization.translations[0]?.text, "Đại bác");
+const threeD = await client.lookup3dAssets("52000000");
+assert.ok(threeD.total_references > 0, "3D report should contain exact direct refs for GlobalID 52000000");
+assert.ok(threeD.references.every((reference) => reference.global_id === "52000000"));
 const stored = detail.assets.filter((asset) => asset.stored_in_repository === true);
 assert.ok(stored.length > 0, "Town Hall bundle should resolve to at least one stored, hash-verified asset record");
 for (const asset of stored) {
