@@ -1,8 +1,9 @@
-const CACHE_NAME = "coc-id-community-shell-v7";
+const CACHE_NAME = "coc-id-community-shell-v8";
 const APP_SHELL = [
   "/community/",
   "/community/styles.css",
   "/community/app.js",
+  "/community/github-static-client.mjs",
   "/community/manifest.webmanifest",
   "/community/icon.svg",
   "/community/icon-192.png",
