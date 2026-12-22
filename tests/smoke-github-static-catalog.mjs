@@ -42,6 +42,10 @@ const client = new GitHubStaticArchiveClient();
 const catalog = await client.getCatalogInfo();
 assert.equal(catalog.gameDataVersion, active.game_data_version);
 
+const namedSearch = await client.searchGlobalIds("Town Hall", { limit: 10 });
+assert.ok(namedSearch.results.some((item) => item.references.some((reference) => /town hall/i.test(reference.name || ""))));
+const entitySearch = await client.searchCategory("buildings", "Town Hall", { limit: 10 });
+assert.ok(entitySearch.results.length > 0);
 const search = await client.searchGlobalIds("1000001", { limit: 5 });
 assert.ok(search.results.some((item) => item.globalId === "1000001"));
 
@@ -82,6 +86,8 @@ console.log(JSON.stringify({
   unresolvedReferences: assetMap.game_asset_reference_unresolved_count,
   cors: "PASS",
   liveGlobalIdSearch: "PASS",
+  liveNameSearch: "PASS",
+  liveEntityProfileSearch: "PASS",
   liveGlobalIdLookup: "PASS",
   liveShortIdLookup: "PASS",
   liveUuidLookup: "PASS",
