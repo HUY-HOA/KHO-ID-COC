@@ -30,6 +30,10 @@ val matches = withContext(Dispatchers.IO) {
 val detail = withContext(Dispatchers.IO) {
     archive.lookupGlobalId("1000001")
 }
+
+val buildings = withContext(Dispatchers.IO) {
+    archive.searchCategory("buildings", "Town Hall", limit = 20)
+}
 ~~~
 
 Client đọc data/latest.json để biết version đang hoạt động; không hard-code fingerprint. Chỉ mục GlobalID được tải từ ba chunk hiện tại và cache theo vòng đời client. Tìm kiếm hỗ trợ GlobalID, Name, TID/InfoTID, bảng và file nguồn. Tra cứu trả lại source provenance, matched/unresolved references và asset metadata riêng biệt.
@@ -45,10 +49,9 @@ val asset = (0 until detail.assets.length())
 
 if (asset != null) {
     val verifiedFile = withContext(Dispatchers.IO) {
-        archive.downloadAssetToFile(
+        archive.downloadAssetRecordToFile(
+            asset = asset,
             gameDataVersion = detail.catalog.gameDataVersion,
-            storagePath = asset.getString("storage_path"),
-            expectedSha256 = asset.getString("sha256"),
             destination = File(cacheDir, "coc-assets/" + asset.getString("sha256"))
         )
     }
