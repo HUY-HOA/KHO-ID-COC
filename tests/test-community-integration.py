@@ -109,6 +109,13 @@ class CommunityIntegrationTests(unittest.TestCase):
         ):
             self.assertIn(token, app_source)
         self.assertIn('type="module"', html_source)
+        self.assertIn('register("./service-worker.js"', app_source)
+        self.assertIn('scope: "./"', app_source)
+        self.assertIn("APP_BASE_PATH", service_worker)
+        self.assertNotIn('"/community/"', service_worker)
+        manifest = json.loads((COMMUNITY / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["start_url"], "./")
+        self.assertEqual(manifest["scope"], "./")
         self.assertIn("github-static-client.mjs", service_worker)
         self.assertIn("class GitHubStaticArchiveClient", client_source)
         canonical_client = (ROOT / "integrations" / "javascript" / "coc-id-archive.mjs").read_text(encoding="utf-8")
