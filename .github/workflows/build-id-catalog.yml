@@ -6,6 +6,11 @@ on:
 permissions:
   contents: write
 
+# Serialize heavy data jobs and avoid overlapping publication runs.
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
 jobs:
   build-id-catalog:
     runs-on: ubuntu-latest

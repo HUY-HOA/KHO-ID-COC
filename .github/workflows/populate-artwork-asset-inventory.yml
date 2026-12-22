@@ -1,33 +1,15 @@
 name: Populate APK artwork binary candidate inventory
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/populate-artwork-asset-inventory.py"
-      - "tests/test-populate-artwork-asset-inventory.py"
-      - ".github/workflows/populate-artwork-asset-inventory.yml"
-      - "schemas/artwork-registry.schema.json"
-      - "scripts/validate-artwork-registry.py"
-      - "data/generated/19.32.2/artwork-registry/registry.json"
-      - "data/generated/19.32.2/2d-assets/manifest.json"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
-      - "data/generated/19.32.2/attachment-assets/manifest.json"
-  pull_request:
-    paths:
-      - "scripts/populate-artwork-asset-inventory.py"
-      - "tests/test-populate-artwork-asset-inventory.py"
-      - ".github/workflows/populate-artwork-asset-inventory.yml"
-      - "schemas/artwork-registry.schema.json"
-      - "scripts/validate-artwork-registry.py"
-      - "data/generated/19.32.2/artwork-registry/registry.json"
-      - "data/generated/19.32.2/2d-assets/manifest.json"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
-      - "data/generated/19.32.2/attachment-assets/manifest.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Serialize heavy data jobs and avoid overlapping publication runs.
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
 
 jobs:
   populate-candidates:

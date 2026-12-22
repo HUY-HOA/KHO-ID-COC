@@ -1,27 +1,15 @@
 name: Audit APK-derived SCTX texture containers
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/audit-sctx-assets.py"
-      - "tests/test-audit-sctx-assets.py"
-      - ".github/workflows/audit-sctx-assets.yml"
-      - "data/generated/19.32.2/attachment-assets/manifest.json"
-      - "data/generated/19.32.2/2d-assets/manifest.json"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
-  pull_request:
-    paths:
-      - "scripts/audit-sctx-assets.py"
-      - "tests/test-audit-sctx-assets.py"
-      - ".github/workflows/audit-sctx-assets.yml"
-      - "data/generated/19.32.2/attachment-assets/manifest.json"
-      - "data/generated/19.32.2/2d-assets/manifest.json"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Serialize heavy data jobs and avoid overlapping publication runs.
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
 
 jobs:
   audit-sctx:

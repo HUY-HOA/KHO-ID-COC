@@ -1,69 +1,6 @@
 name: Audit active catalog consistency
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/audit-catalog-consistency.py"
-      - "scripts/audit-unresolved-export-candidates.py"
-      - "scripts/apply-unique-export-name-resolutions.py"
-      - "scripts/build-artwork-contact-sheets.py"
-      - "scripts/build-sctx-contact-sheets.py"
-      - "scripts/audit-sc-container-versions.py"
-      - "scripts/audit-sc5-parser-compatibility.py"
-      - "scripts/build-sc-export-contact-sheets.py"
-      - "scripts/build-sc6-export-contact-sheets.py"
-      - "scripts/build-artwork-mapping-candidates.py"
-      - "tests/test-audit-catalog-consistency.py"
-      - "tests/test-audit-unresolved-export-candidates.py"
-      - "tests/test-apply-unique-export-name-resolutions.py"
-      - "tests/test-build-artwork-contact-sheets.py"
-      - "tests/test-build-sctx-contact-sheets.py"
-      - "tests/test-audit-sc-container-versions.py"
-      - "tests/test-audit-sc5-parser-compatibility.py"
-      - "tests/test-build-sc-export-contact-sheets.py"
-      - "tests/test-build-sc6-export-contact-sheets.py"
-      - "tests/test-build-artwork-mapping-candidates.py"
-      - ".github/workflows/audit-catalog-consistency.yml"
-      - "data/latest.json"
-      - "data/generated/**/coverage.json"
-      - "data/generated/**/global-id-index/manifest.json"
-      - "data/generated/**/id-index/manifest.json"
-      - "data/generated/**/scindex-catalog/manifest.json"
-      - "data/generated/**/asset-map/manifest.json"
-      - "data/generated/**/artwork-registry/registry.json"
-      - "data/generated/**/artwork-registry/item-inventory.candidates.json"
-  pull_request:
-    paths:
-      - "scripts/audit-catalog-consistency.py"
-      - "scripts/audit-unresolved-export-candidates.py"
-      - "scripts/apply-unique-export-name-resolutions.py"
-      - "scripts/build-artwork-contact-sheets.py"
-      - "scripts/build-sctx-contact-sheets.py"
-      - "scripts/audit-sc-container-versions.py"
-      - "scripts/audit-sc5-parser-compatibility.py"
-      - "scripts/build-sc-export-contact-sheets.py"
-      - "scripts/build-sc6-export-contact-sheets.py"
-      - "scripts/build-artwork-mapping-candidates.py"
-      - "tests/test-audit-catalog-consistency.py"
-      - "tests/test-audit-unresolved-export-candidates.py"
-      - "tests/test-apply-unique-export-name-resolutions.py"
-      - "tests/test-build-artwork-contact-sheets.py"
-      - "tests/test-build-sctx-contact-sheets.py"
-      - "tests/test-audit-sc-container-versions.py"
-      - "tests/test-audit-sc5-parser-compatibility.py"
-      - "tests/test-build-sc-export-contact-sheets.py"
-      - "tests/test-build-sc6-export-contact-sheets.py"
-      - "tests/test-build-artwork-mapping-candidates.py"
-      - ".github/workflows/audit-catalog-consistency.yml"
-      - "data/latest.json"
-      - "data/generated/**/coverage.json"
-      - "data/generated/**/global-id-index/manifest.json"
-      - "data/generated/**/id-index/manifest.json"
-      - "data/generated/**/scindex-catalog/manifest.json"
-      - "data/generated/**/asset-map/manifest.json"
-      - "data/generated/**/artwork-registry/registry.json"
-      - "data/generated/**/artwork-registry/item-inventory.candidates.json"
   workflow_dispatch:
 
 permissions:
@@ -71,9 +8,10 @@ permissions:
 
 # This workflow may commit generated asset-map updates to the PR branch.
 # Serialize runs for the same PR/ref to avoid non-fast-forward push races.
+# Serialize heavy data jobs and avoid overlapping publication runs.
 concurrency:
-  group: archive-catalog-resolution-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
 
 jobs:
   catalog-consistency:

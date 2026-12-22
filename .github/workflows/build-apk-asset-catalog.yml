@@ -3,18 +3,14 @@ name: Build APK-derived Clash of Clans ID catalog (2D + 3D)
 # Manual batch processing only: the website reads the published catalog from main.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - docs/APK-EXTRACTION-REQUEST.json
 
 permissions:
   contents: write
 
 # Only one APK extraction may publish this versioned directory at a time.
+# Serialize heavy data jobs and avoid overlapping publication runs.
 concurrency:
-  group: clash-of-clans-apk-asset-catalog
+  group: coc-id-lio-heavy-data-jobs
   cancel-in-progress: false
 
 jobs:

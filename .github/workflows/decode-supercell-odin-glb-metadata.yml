@@ -1,23 +1,15 @@
 name: Decode APK-derived Supercell Odin GLB metadata
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/decode-supercell-odin-glb-metadata.py"
-      - "tests/test-decode-supercell-odin-glb-metadata.py"
-      - ".github/workflows/decode-supercell-odin-glb-metadata.yml"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
-  pull_request:
-    paths:
-      - "scripts/decode-supercell-odin-glb-metadata.py"
-      - "tests/test-decode-supercell-odin-glb-metadata.py"
-      - ".github/workflows/decode-supercell-odin-glb-metadata.yml"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Serialize heavy data jobs and avoid overlapping publication runs.
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
 
 jobs:
   decode-odin-metadata:

@@ -1,25 +1,15 @@
 name: Build exact APK logic to 3D asset links
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/build-logic-3d-asset-links.py"
-      - "tests/test-build-logic-3d-asset-links.py"
-      - ".github/workflows/build-logic-3d-asset-links.yml"
-      - "data/generated/19.32.2/logic-asset-links/**"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
-  pull_request:
-    paths:
-      - "scripts/build-logic-3d-asset-links.py"
-      - "tests/test-build-logic-3d-asset-links.py"
-      - ".github/workflows/build-logic-3d-asset-links.yml"
-      - "data/generated/19.32.2/logic-asset-links/**"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Serialize heavy data jobs and avoid overlapping publication runs.
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
 
 jobs:
   build-3d-links:

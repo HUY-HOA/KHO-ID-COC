@@ -1,27 +1,15 @@
 name: Audit full GlobalID reference coverage
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/audit-global-id-reference-coverage.py"
-      - "tests/test-audit-global-id-reference-coverage.py"
-      - ".github/workflows/audit-global-id-reference-coverage.yml"
-      - "data/generated/19.32.2/global-id-index/**"
-      - "data/generated/19.32.2/tables/logic/**"
-      - "data/generated/19.32.2/tables/csv/**"
-  pull_request:
-    paths:
-      - "scripts/audit-global-id-reference-coverage.py"
-      - "tests/test-audit-global-id-reference-coverage.py"
-      - ".github/workflows/audit-global-id-reference-coverage.yml"
-      - "data/generated/19.32.2/global-id-index/**"
-      - "data/generated/19.32.2/tables/logic/**"
-      - "data/generated/19.32.2/tables/csv/**"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Serialize heavy data jobs and avoid overlapping publication runs.
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
 
 jobs:
   audit-global-id-references:

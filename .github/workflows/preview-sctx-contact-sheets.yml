@@ -1,34 +1,15 @@
 name: Preview APK-derived SCTX texture candidates
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/build-sctx-contact-sheets.py"
-      - "scripts/audit-sctx-assets.py"
-      - "tests/test-build-sctx-contact-sheets.py"
-      - ".github/workflows/preview-sctx-contact-sheets.yml"
-      - "data/generated/19.32.2/artwork-registry/registry.json"
-      - "data/generated/19.32.2/attachment-assets/manifest.json"
-      - "data/generated/19.32.2/2d-assets/manifest.json"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
-      - "data/generated/19.32.2/attachment-assets/files/**"
-      - "data/generated/19.32.2/2d-assets/files/**"
-      - "data/generated/19.32.2/3d-assets/sc3d/**"
-  pull_request:
-    paths:
-      - "scripts/build-sctx-contact-sheets.py"
-      - "scripts/audit-sctx-assets.py"
-      - "tests/test-build-sctx-contact-sheets.py"
-      - ".github/workflows/preview-sctx-contact-sheets.yml"
-      - "data/generated/19.32.2/artwork-registry/registry.json"
-      - "data/generated/19.32.2/attachment-assets/manifest.json"
-      - "data/generated/19.32.2/2d-assets/manifest.json"
-      - "data/generated/19.32.2/3d-assets/manifest.json"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Serialize heavy data jobs and avoid overlapping publication runs.
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
 
 jobs:
   preview-sctx:

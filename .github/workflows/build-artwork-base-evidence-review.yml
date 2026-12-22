@@ -1,25 +1,15 @@
 name: Build APK artwork Base evidence review
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/build-artwork-base-evidence-review.py"
-      - "tests/test-build-artwork-base-evidence-review.py"
-      - ".github/workflows/build-artwork-base-evidence-review.yml"
-      - "data/generated/19.32.2/artwork-registry/item-inventory.candidates.json"
-      - "data/generated/19.32.2/tables/logic/**"
-  pull_request:
-    paths:
-      - "scripts/build-artwork-base-evidence-review.py"
-      - "tests/test-build-artwork-base-evidence-review.py"
-      - ".github/workflows/build-artwork-base-evidence-review.yml"
-      - "data/generated/19.32.2/artwork-registry/item-inventory.candidates.json"
-      - "data/generated/19.32.2/tables/logic/**"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Serialize heavy data jobs and avoid overlapping publication runs.
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
 
 jobs:
   review:
