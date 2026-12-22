@@ -509,7 +509,7 @@ class GitHubStaticArchiveClient(
 
         for ((chunkPath, locations) in groups) {
             val chunk = getJson(versionRoot + "asset-map/" + chunkPath)
-            val items = chunk.optJSONArray("items") ?: JSONArray()
+            val items = chunk.optJSONArray("assets") ?: chunk.optJSONArray("items") ?: JSONArray()
             for ((key, index) in locations) {
                 val record = items.optJSONObject(index) ?: continue
                 if (record.optString("asset_key") == key) result.put(record)
