@@ -19,6 +19,16 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 - **Media/support:** audio/video, fonts, shaders, fingerprint, Flutter/Android resources và localization trong namespace riêng.
 - **Ánh xạ:** entity → ID → asset key → file/container/export, giữ source row và trạng thái mapping.
 
+## Đường tích hợp dữ liệu hiện hành
+
+Kho dữ liệu gốc là GitHub repository HUY-HOA/KHO-ID-COC, branch main. Website, ứng dụng Android và bot Discord đọc catalog versioned trực tiếp từ GitHub raw; không dùng Cloudflare Worker/KV/D1/R2 làm lớp trung gian.
+
+- JavaScript client cho website và Discord: integrations/javascript/coc-id-archive.mjs
+- Android client: integrations/android/GitHubStaticArchiveClient.kt
+- Hướng dẫn tích hợp: docs/INTEGRATION.md
+
+Client đọc data/latest.json để xác định fingerprint đang hoạt động, tra GlobalID/asset-map theo manifest, giữ unresolved riêng và kiểm tra SHA-256 trước khi đưa binary vào cache. Repository phải public để dùng raw anonymous URLs; không nhúng GitHub PAT/token vào frontend hoặc APK.
+
 ## Tài liệu quan trọng
 
 1. [Yêu cầu gốc và quy tắc tiếp tục](PROJECT-REQUIREMENTS.md)
