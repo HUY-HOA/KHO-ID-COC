@@ -171,6 +171,12 @@ val buildings = withContext(Dispatchers.IO) {
 }
 ~~~
 
+Android client methods bổ sung:
+- searchCategory(category, query, limit) — tải riêng các chunk của category cần dùng.
+- lookupCategoryEntity(category, value) — exact lookup, giữ mọi kết quả nếu tên/TID bị trùng.
+- lookupAssetIdentifier(namespace, value) — exact reverse lookup cho short_id, uuid hoặc path.
+- downloadAssetRecordToFile(asset, version, destination) — chỉ tải asset record có stored_in_repository=true và kiểm tra SHA-256.
+
 Tất cả network methods blocking; luôn chạy trong Dispatchers.IO hoặc background executor.
 
 Binary được tải vào file tạm, stream SHA-256 trong quá trình ghi và chỉ đưa vào cache sau khi checksum trùng với catalog. Cache key cần chứa version + asset key + SHA-256.
