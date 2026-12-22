@@ -50,7 +50,9 @@ assert.equal(detail.found, true);
 assert.equal(detail.globalId, "1000001");
 assert.ok(detail.globalIdRecord.references.length > 0);
 
+assert.ok(detail.assets.length > 0, "Town Hall lookup should resolve its real asset-map records");
 const stored = detail.assets.filter((asset) => asset.stored_in_repository === true);
+assert.ok(stored.length > 0, "Town Hall bundle should resolve to at least one stored, hash-verified asset record");
 for (const asset of stored) {
   assert.match(String(asset.sha256 ?? "").toLowerCase(), shaPattern);
   assert.ok(typeof asset.storage_path === "string" && asset.storage_path.length > 0);
