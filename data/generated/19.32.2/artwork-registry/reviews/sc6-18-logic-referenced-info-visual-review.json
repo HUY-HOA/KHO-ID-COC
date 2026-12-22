@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "reportType": "sc6-logic-referenced-info-containers-visual-evidence-review",
+  "catalogFingerprint": "19.32.2",
+  "sourceApkBuild": "19.32.4",
+  "workflow": {
+    "runId": 51162828376,
+    "url": "https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51162828376",
+    "conclusion": "success"
+  },
+  "summary": {
+    "targetContainers": 18,
+    "integrityVerifiedContainers": 18,
+    "parsedScV6Containers": 18,
+    "containersWithDependenciesReady": 18,
+    "logicReferenceRows": 38,
+    "logicAssetdataExportPairs": 44,
+    "namedExportNames": 39,
+    "renderedResources": 39,
+    "renderedFrames": 39,
+    "renderFailures": 0,
+    "contactSheets": 3,
+    "globalIdsAssigned": 0,
+    "artworkMappingsCreated": 0,
+    "runtimeApprovalChanged": false,
+    "sourceModified": false,
+    "visualReviewStatus": "all_39_exports_reviewed",
+    "unlinkedNamedExportsWithinLogicReferencedContainers": 2,
+    "sourceTablesWithoutGlobalIDColumns": 4,
+    "ambiguousSkeletonTidCandidateRows": 6,
+    "repeatedPetTidGroups": 2
+  },
+  "containers": [
+    {
+      "container": "info_ancientelder.sc",
+      "logicReferenceRows": 1,
+      "sourceTables": [
+        "heroes"
+      ],
+      "namedExports": [
+        "unit_elder_ability_big",
+        "unit_elder_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_battlecopter.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "heroes"
+      ],
+      "namedExports": [
+        "unit_battlecopter_ability_big",
+        "unit_battlecopter_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_flying_fortress.sc",
+      "logicReferenceRows": 3,
+      "sourceTables": [
+        "capital_characters"
+      ],
+      "namedExports": [
+        "unit_flying_fortress",
+        "unit_skeleton_glider",
+        "unit_skeleton_single"
+      ],
+      "rendered": 3,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_minion_prince.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "heroes"
+      ],
+      "namedExports": [
+        "card_minion_prince_big",
+        "unit_minion_prince_ability_big",
+        "unit_minion_prince_big"
+      ],
+      "rendered": 3,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_mountain_golem.sc",
+      "logicReferenceRows": 1,
+      "sourceTables": [
+        "capital_characters"
+      ],
+      "namedExports": [
+        "unit_mountain_golem"
+      ],
+      "rendered": 1,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_diggy.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_diggy_big",
+        "unit_pet_diggy_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_electro_owl.sc",
+      "logicReferenceRows": 4,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_electro_owl_big",
+        "unit_pet_electro_owl_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_lassi.sc",
+      "logicReferenceRows": 4,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_lassi_big",
+        "unit_pet_lassi_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_mightyyak.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_mightyyak_big",
+        "unit_pet_mightyyak_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_phasefennec.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_phasefennec_big",
+        "unit_pet_phasefennec_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_phoenix.sc",
+      "logicReferenceRows": 3,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_phoenix_big",
+        "unit_pet_phoenix_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_poison_lizard.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_poison_lizard_big",
+        "unit_pet_poison_lizard_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_rage_jelly.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_rage_jelly_big",
+        "unit_pet_rage_jelly_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_raven.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_raven_big",
+        "unit_pet_raven_big",
+        "unit_pet_sneezy_big",
+        "unit_pet_bubble_spirit_big"
+      ],
+      "rendered": 4,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_pet_unicorn.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "pets"
+      ],
+      "namedExports": [
+        "card_pet_unicorn_big",
+        "unit_pet_unicorn_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_royal_champion.sc",
+      "logicReferenceRows": 2,
+      "sourceTables": [
+        "collection_items",
+        "heroes"
+      ],
+      "namedExports": [
+        "card_royal_champion_big",
+        "unit_royal_champion_ability_big",
+        "unit_royal_champion_big"
+      ],
+      "rendered": 3,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_warmachine.sc",
+      "logicReferenceRows": 1,
+      "sourceTables": [
+        "heroes"
+      ],
+      "namedExports": [
+        "unit_warmachine_ability_big",
+        "unit_warmachine_big"
+      ],
+      "rendered": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    },
+    {
+      "container": "info_zappywagon.sc",
+      "logicReferenceRows": 1,
+      "sourceTables": [
+        "capital_characters"
+      ],
+      "namedExports": [
+        "unit_zappywagon_big"
+      ],
+      "rendered": 1,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW"
+    }
+  ],
+  "sourceTableSchemas": [
+    {
+      "table": "logic/heroes",
+      "rows": 566,
+      "hasGlobalID": false
+    },
+    {
+      "table": "logic/capital_characters",
+      "rows": 165,
+      "hasGlobalID": false
+    },
+    {
+      "table": "logic/pets",
+      "rows": 175,
+      "hasGlobalID": false
+    },
+    {
+      "table": "logic/collection_items",
+      "rows": 121,
+      "hasGlobalID": false
+    }
+  ],
+  "ambiguousTIDCandidates": [
+    {
+      "sourceRow": 320,
+      "name": "Skeleton",
+      "globalId": "4000016"
+    },
+    {
+      "sourceRow": 882,
+      "name": "Witch Golem Skeleton",
+      "globalId": "4000116"
+    },
+    {
+      "sourceRow": 1254,
+      "name": "Spell Shielded Skeleton",
+      "globalId": "4000073"
+    },
+    {
+      "sourceRow": 1255,
+      "name": "Spell Unshielded Skeleton",
+      "globalId": "4000074"
+    },
+    {
+      "sourceRow": 1264,
+      "name": "Trap Skeleton",
+      "globalId": "4000019"
+    },
+    {
+      "sourceRow": 1497,
+      "name": "BB Drop Ship Skeleton",
+      "globalId": "4000040"
+    }
+  ],
+  "repeatedPetTids": [
+    {
+      "tid": "TID_PET_MELEEJUMPER",
+      "rows": [
+        3,
+        154,
+        156
+      ],
+      "names": [
+        "LASSI",
+        "JumpAuraPet",
+        "Turtle"
+      ]
+    },
+    {
+      "tid": "TID_PET_RANGEDATTACKER",
+      "rows": [
+        33,
+        155,
+        157
+      ],
+      "names": [
+        "Electro Owl",
+        "SpeedupPet",
+        "AirSplitPetSpawnRemoved"
+      ]
+    }
+  ],
+  "unlinkedRavenExports": [
+    {
+      "exportName": "unit_pet_sneezy_big",
+      "status": "wrong_container_duplicate",
+      "actualLogicSource": "sc/info_pet_sneezy.sc"
+    },
+    {
+      "exportName": "unit_pet_bubble_spirit_big",
+      "status": "no_exact_logic_or_assetdata_reference_found"
+    }
+  ],
+  "duplicatePreviewGroups": [
+    [
+      "info_ancientelder.sc",
+      "unit_elder_ability_big",
+      "unit_elder_big"
+    ],
+    [
+      "info_minion_prince.sc",
+      "unit_minion_prince_ability_big",
+      "unit_minion_prince_big"
+    ],
+    [
+      "info_royal_champion.sc",
+      "unit_royal_champion_ability_big",
+      "unit_royal_champion_big"
+    ]
+  ],
+  "limitations": [
+    "All 38 logic source rows lack direct GlobalID identity evidence.",
+    "All four source logic tables have no GlobalID column.",
+    "Name/TID/InfoTID/ExportName and visual similarity are not a unique GlobalID join.",
+    "Exact assetdata tuples establish exports in bundles, not GlobalID ownership.",
+    "SC-Studio output is approximate offline rendering, not Titan Engine output.",
+    "No GlobalID, artwork mapping, Base/role/level assignment or runtime approval was created."
+  ]
+}
