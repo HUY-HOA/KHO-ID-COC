@@ -185,7 +185,7 @@ def load_sc_studio_runtime():
                 astc_decoder=astc_decoder,
                 zstd_decompressor=sctx_audit.decompress_zstd,
             )
-            return rendering.qt_image(image)
+            return image
         if not external:
             raw = sc_studio_textures.texture_bytes(
                 texture_data, doc.path.parent if doc.path else Path(".")
@@ -206,7 +206,7 @@ def load_sc_studio_runtime():
                     "Embedded SCTX dimensions disagree with the SC TextureData record: "
                     f"SCTX={image.size}, SC={expected_size}",
                 )
-                return rendering.qt_image(image)
+                return image
         try:
             return original_decode_texture(doc, texture_data)
         except Exception as exc:
