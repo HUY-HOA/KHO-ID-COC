@@ -82,6 +82,18 @@ def load_sctx_preview_helper():
     return module
 
 
+def has_size_prefixed_sctx_header(raw: bytes) -> bool:
+    """Recognize a size-prefixed FlatBuffer carrying the SCTX file identifier."""
+    if len(raw) < 12 or raw[8:12] != b"SCTX":
+        return False
+    header_length = int.from_bytes(raw[0:4], "little")
+    root_offset = int.from_bytes(raw[4:8], "little")
+    return (
+        8 <= header_length <= len(raw) - 8
+        and 4 <= root_offset < header_length
+    )
+
+
 def raw_texture_buffer_diagnostics(texture_data: dict[str, Any], raw: bytes) -> dict[str, Any]:
     """Describe an embedded raw texture buffer without copying its pixel data."""
     pixel_types = {
@@ -174,6 +186,27 @@ def load_sc_studio_runtime():
                 zstd_decompressor=sctx_audit.decompress_zstd,
             )
             return rendering.qt_image(image)
+        if not external:
+            raw = sc_studio_textures.texture_bytes(
+                texture_data, doc.path.parent if doc.path else Path(".")
+            )
+            if has_size_prefixed_sctx_header(raw):
+                image, evidence = sctx_helper.decode_sctx_mip0(
+                    raw,
+                    parser=sctx_audit.parse_sctx,
+                    astc_decoder=astc_decoder,
+                    zstd_decompressor=sctx_audit.decompress_zstd,
+                )
+                expected_size = (
+                    int(texture_data.get("width") or 0),
+                    int(texture_data.get("height") or 0),
+                )
+                require(
+                    image.size == expected_size,
+                    "Embedded SCTX dimensions disagree with the SC TextureData record: "
+                    f"SCTX={image.size}, SC={expected_size}",
+                )
+                return rendering.qt_image(image)
         try:
             return original_decode_texture(doc, texture_data)
         except Exception as exc:

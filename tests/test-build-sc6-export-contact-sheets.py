@@ -50,6 +50,17 @@ class FailingRenderer:
 
 
 class Sc6PreviewTests(unittest.TestCase):
+    def test_size_prefixed_sctx_header_is_recognized_exactly(self):
+        valid = (56).to_bytes(4,"little") + (32).to_bytes(4,"little") + b"SCTX" + bytes(56)
+        self.assertTrue(MODULE.has_size_prefixed_sctx_header(valid))
+        self.assertFalse(MODULE.has_size_prefixed_sctx_header(b"12345678SCTX"))
+        self.assertFalse(MODULE.has_size_prefixed_sctx_header(
+            (999).to_bytes(4,"little") + (32).to_bytes(4,"little") + b"SCTX"
+        ))
+        self.assertFalse(MODULE.has_size_prefixed_sctx_header(
+            (56).to_bytes(4,"little") + (0).to_bytes(4,"little") + b"SCTX" + bytes(56)
+        ))
+
     def test_raw_texture_buffer_diagnostics_reports_expected_length_without_pixels(self):
         details=MODULE.raw_texture_buffer_diagnostics(
             {"texture_format":0,"pixel_type":10,"width":4,"height":3,
