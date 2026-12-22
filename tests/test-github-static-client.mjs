@@ -222,7 +222,7 @@ test("returns only direct GlobalID 3D references and preserves metadata-only sta
   assert.equal(result.stored_reference_count, 1);
   assert.equal(result.metadata_only_count, 1);
   assert.equal(result.references[0].downloadable, true);
-  assert.match(result.references[0].download_url, /data\\/generated\\/.*3d-assets\\/sc3d/);
+  assert.match(result.references[0].download_url, /data\/generated\/.*3d-assets\/sc3d/);
   assert.equal(result.references[1].downloadable, false);
   assert.equal(result.references[1].download_url, null);
 });
