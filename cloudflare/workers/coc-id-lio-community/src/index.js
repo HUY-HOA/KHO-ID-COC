@@ -1,5 +1,4 @@
 const GH_BASE = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main";
-const API_BASE = "https://coc-id-lio-api.coc-id-lio.workers.dev";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
@@ -16,15 +15,6 @@ function makeResponse(body, status, type, extra = {}) {
   return new Response(body, { status: status || 200, headers });
 }
 
-function safeRelativePath(path) {
-  let decoded;
-  try { decoded = decodeURIComponent(path); } catch { return null; }
-  if (!decoded.startsWith("/") || decoded.includes("\\") ||
-      decoded.split("/").some(part => part === "." || part === "..") ||
-      !/^\/[A-Za-z0-9._/-]+$/.test(decoded)) return null;
-  return decoded.slice(1);
-}
-
 function mapStaticPath(path) {
   if (path === "/community" || path === "/community/") return "docs/community/index.html";
   if (path === "/INTEGRATION.md") return "docs/INTEGRATION.md";
@@ -36,7 +26,6 @@ function mapStaticPath(path) {
       return "docs/community/" + name;
     }
   }
-  if (path.startsWith("/data/")) return safeRelativePath(path);
   return null;
 }
 
@@ -65,26 +54,6 @@ function typeFor(path, upstreamType) {
   return known[extension] || upstreamType || "application/octet-stream";
 }
 
-async function fetchCatalogData(path, request) {
-  const headers = new Headers();
-  const accept = request.headers.get("Accept");
-  const range = request.headers.get("Range");
-  if (accept) headers.set("Accept", accept);
-  if (range) headers.set("Range", range);
-  const upstream = await fetch(API_BASE + "/" + path, {
-    method: request.method === "HEAD" ? "HEAD" : "GET",
-    headers
-  });
-  const responseHeaders = new Headers(upstream.headers);
-  for (const [key, value] of Object.entries(CORS)) responseHeaders.set(key, value);
-  responseHeaders.set("X-COC-ID-Delivery", "API Worker + KV");
-  return new Response(request.method === "HEAD" ? null : upstream.body, {
-    status: upstream.status,
-    statusText: upstream.statusText,
-    headers: responseHeaders
-  });
-}
-
 async function fetchGitHubFile(path, request) {
   const upstream = await fetch(GH_BASE + "/" + path, {
     method: request.method === "HEAD" ? "HEAD" : "GET",
@@ -101,17 +70,8 @@ async function fetchGitHubFile(path, request) {
   }
   let body = request.method === "HEAD" ? null : upstream.body;
   let responseType = typeFor(path, upstream.headers.get("Content-Type"));
-  if (path === "docs/community/app.js" && request.method !== "HEAD") {
-    let source = await upstream.text();
-    source = source.replace(
-      'const RAW_BASE = "https://raw.githubusercontent.com/HUY-HOA/Clash-of-Clans-ID/main/";',
-      'const RAW_BASE = new URL("/", window.location.href).toString();'
-    );
-    body = source;
-    responseType = "text/javascript; charset=utf-8";
-  }
   return makeResponse(body, upstream.status, responseType, {
-    "Cache-Control": ["docs/community/index.html", "docs/community/app.js", "docs/community/service-worker.js", "docs/community/manifest.webmanifest", "docs/community/styles.css"].includes(path) ? "no-cache" : "public, max-age=86400",
+    "Cache-Control": ["docs/community/index.html", "docs/community/app.js", "docs/community/github-static-client.mjs", "docs/community/service-worker.js", "docs/community/manifest.webmanifest", "docs/community/styles.css"].includes(path) ? "no-cache" : "public, max-age=86400",
     "X-COC-ID-Source": "GitHub main"
   });
 }
@@ -134,34 +94,10 @@ export default {
         status: "ok",
         service: "coc-id-lio-community",
         frontend: "/community/",
-        api: API_BASE,
-        source: "github-public",
+        data_source: "raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main",
+        mode: "static-shell-only",
         generated_at: new Date().toISOString()
       }), 200, "application/json; charset=utf-8", { "Cache-Control": "no-store" });
-    }
-    if (path.startsWith("/v1/")) {
-      const upstream = await fetch(API_BASE + path + url.search, {
-        method: request.method,
-        headers: { "Accept": request.headers.get("Accept") || "*/*" }
-      });
-      const headers = new Headers(upstream.headers);
-      for (const [key, value] of Object.entries(CORS)) headers.set(key, value);
-      headers.set("X-COC-ID-Delivery", "API Worker");
-      return new Response(request.method === "HEAD" ? null : upstream.body, {
-        status: upstream.status,
-        statusText: upstream.statusText,
-        headers
-      });
-    }
-    if (path.startsWith("/data/")) {
-      const relativeDataPath = safeRelativePath(path);
-      if (!relativeDataPath) return makeResponse(JSON.stringify({ error: "Path not allowed" }),
-        400, "application/json; charset=utf-8", { "Cache-Control": "no-store" });
-      try { return await fetchCatalogData(relativeDataPath, request); }
-      catch (error) {
-        return makeResponse(JSON.stringify({ error: "Catalog API unavailable", message: String(error) }),
-          502, "application/json; charset=utf-8", { "Cache-Control": "no-store" });
-      }
     }
     const relative = mapStaticPath(path);
     if (!relative) return makeResponse(JSON.stringify({ error: "Not found", path }),
