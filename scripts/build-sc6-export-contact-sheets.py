@@ -107,6 +107,17 @@ def raw_texture_buffer_diagnostics(texture_data: dict[str, Any], raw: bytes) -> 
         result["storedPayloadBytes"] = None
     result["decodedPixelBufferBytes"] = len(raw)
     result["decodedPixelBufferSha256"] = hashlib.sha256(raw).hexdigest()
+    result["rawPrefixHex32"] = raw[:32].hex()
+    signatures = {
+        "ktx1": b"\\xabKTX 11\\xbb\\r\\n\\x1a\\n",
+        "ktx2": b"\\xabKTX 20\\xbb\\r\\n\\x1a\\n",
+        "zstd": b"\\x28\\xb5\\x2f\\xfd",
+        "astc": b"\\x13\\xab\\xa1\\x5c",
+    }
+    result["signatureChecks"] = {
+        name: {"atStart": raw.startswith(magic), "firstOffsetWithin256": raw.find(magic, 0, 256)}
+        for name, magic in signatures.items()
+    }
     pixel_type = texture_data.get("pixel_type")
     width, height = texture_data.get("width"), texture_data.get("height")
     try:
