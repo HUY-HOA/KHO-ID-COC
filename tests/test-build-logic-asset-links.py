@@ -1,9 +1,18 @@
+import importlib.util
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+from collections import defaultdict
 from pathlib import Path
+
+SPEC = importlib.util.spec_from_file_location(
+    "build_logic_asset_links",
+    Path(__file__).resolve().parents[1] / "scripts" / "build-logic-asset-links.py",
+)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build-logic-asset-links.py"
 
@@ -162,6 +171,41 @@ class BuildLogicAssetLinksTests(unittest.TestCase):
     def rows(self):
         path = self.root / "logic-asset-links" / "tables" / "logic_buildings" / "part-0001.json"
         return json.loads(path.read_text(encoding="utf-8"))["records"]
+
+    def test_bigpicture_swf_includes_same_row_ability_big_picture_export(self):
+        headers = ["BigPictureExportName", "AbilityBigPictureExportName"]
+        self.assertEqual(
+            MODULE.export_fields_for_swf("BigPictureSWF", headers),
+            ["BigPictureExportName", "AbilityBigPictureExportName"],
+        )
+
+        movie_clip_index = {
+            ("sc/info_warden.sc", "unit_warden_big"): [{
+                "source_table": "movie-clip",
+                "source_row_index": 101,
+                "source_key_hex": "1" * 32,
+                "swf_asset": {"asset_map": {"stored_in_repository": True}},
+            }]
+        }
+        aggregate = defaultdict(int)
+        refs = MODULE.resolve_movie_exports(
+            "sc/info_warden.sc",
+            {
+                "BigPictureExportName": "unit_warden_big",
+                "AbilityBigPictureExportName": "unit_warden_ability_big",
+            },
+            "BigPictureSWF",
+            headers,
+            movie_clip_index,
+            aggregate,
+        )
+        self.assertEqual(
+            [(row["export_field"], row["export_name"], row["mapping_status"]) for row in refs],
+            [
+                ("BigPictureExportName", "unit_warden_big", "matched_exact"),
+                ("AbilityBigPictureExportName", "unit_warden_ability_big", "export_not_found_exact"),
+            ],
+        )
 
     def test_exact_swf_export_and_glb_asset_path(self):
         result = self.build()
