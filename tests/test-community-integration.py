@@ -280,18 +280,21 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertNotIn("github_pat_", source.lower())
         self.assertNotIn("ghp_", source.lower())
 
-    def test_android_readme_documents_fast_path_and_worker_thread(self):
+    def test_android_readme_documents_direct_github_static_client(self):
         readme = (ANDROID / "README.md").read_text(encoding="utf-8")
+        client = (ANDROID / "GitHubStaticArchiveClient.kt").read_text(encoding="utf-8")
         self.assertIn("Dispatchers.IO", readme)
         self.assertIn("android.permission.INTERNET", readme)
         self.assertIn("SHA-256", readme)
-        self.assertIn("v1/search/global-ids", readme)
-        self.assertIn("v1/lookup/global-id", readme)
-        self.assertIn("lookupLocalization", readme)
-        self.assertIn("lookup3dAssets", readme)
-        self.assertIn("download3dAsset", readme)
-        self.assertIn("v1/lookup/3d-assets", readme)
-        self.assertIn("gameDataVersion", readme)
+        self.assertIn("raw.githubusercontent.com", readme)
+        self.assertIn("searchGlobalIds", readme)
+        self.assertIn("lookupGlobalId", readme)
+        self.assertIn("searchCategory", readme)
+        self.assertIn("downloadAssetRecordToFile", readme)
+        self.assertIn("lookupAssetIdentifier", client)
+        self.assertIn("downloadAssetRecordToFile", client)
+        self.assertNotIn("workers.dev", readme)
+        self.assertNotIn("github_pat_", readme.lower())
 
 
 if __name__ == "__main__":
