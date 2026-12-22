@@ -82,7 +82,11 @@ def export_fields_for_swf(field: str, headers: list[str]) -> list[str]:
     else:
         candidates.append("ExportName")
     special = {
-        "bigpicture": ["BigPicture"],
+        # Heroes store the large ability portrait in the same row as BigPictureSWF.
+        # The ability export is a sibling of BigPictureExportName, not a separate
+        # SWF-path field; retain the same-row source evidence and exact assetdata
+        # lookup status rather than treating it as an inferred or approved mapping.
+        "bigpicture": ["BigPicture", "AbilityBigPictureExportName"],
         "icon": ["IconExportName"],
         "wardrobebackground": ["WardrobeBackgroundExportName"],
         "heroflag": ["HeroFlagExportName", "HeroFlagBaseExportName"],
