@@ -12,7 +12,7 @@ on:
       storage_path:
         description: "Exact canonical path of one info_*.sc file"
         required: true
-        default: "attachment-assets/files/sc/info_apprentice.sc"
+        default: "attachment-assets/files/sc/info_witch.sc"
         type: string
 
 permissions:
@@ -54,7 +54,7 @@ jobs:
       - name: Render one selected info SC container with traceback capture
         env:
           QT_QPA_PLATFORM: offscreen
-          TARGET_SC: ${{ github.event.inputs.storage_path || 'attachment-assets/files/sc/info_apprentice.sc' }}
+          TARGET_SC: ${{ github.event.inputs.storage_path || 'attachment-assets/files/sc/info_witch.sc' }}
         run: |
           case "$TARGET_SC" in
             attachment-assets/files/sc/info_*.sc) ;;
