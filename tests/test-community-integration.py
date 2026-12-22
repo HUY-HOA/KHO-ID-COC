@@ -90,18 +90,30 @@ class CommunityIntegrationTests(unittest.TestCase):
         ):
             self.assertIn(token, app_source)
 
-    def test_community_uses_app_facing_api_not_full_asset_map_boot(self):
+    def test_community_reads_data_directly_from_canonical_github_catalog(self):
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        html_source = (COMMUNITY / "index.html").read_text(encoding="utf-8")
+        service_worker = (COMMUNITY / "service-worker.js").read_text(encoding="utf-8")
+        client_source = (COMMUNITY / "github-static-client.mjs").read_text(encoding="utf-8")
         for token in (
-            "v1/catalog/latest",
-            "v1/search/global-ids",
-            "v1/lookup/global-id",
-            "v1/lookup/3d-assets",
-            "stored_in_repository",
-            "sha256",
+            'import { GitHubStaticArchiveClient }',
+            "new GitHubStaticArchiveClient()",
+            "archive.getCatalogInfo()",
+            "archive.searchGlobalIds",
+            "archive.lookupGlobalId",
+            "archive.lookup3dAssets",
+            "archive.lookupAssetIdentifier",
+            "archive.lookupLocalization",
+            "archive.searchCategory",
+            "raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/",
         ):
             self.assertIn(token, app_source)
-        self.assertNotIn("asset_key_index_path", app_source)
+        self.assertIn('type="module"', html_source)
+        self.assertIn("github-static-client.mjs", service_worker)
+        self.assertIn("class GitHubStaticArchiveClient", client_source)
+        self.assertNotIn("getApiJson(", app_source)
+        self.assertNotIn('"/v1/', app_source)
+        self.assertNotIn("Clash-of-Clans-ID", app_source)
         self.assertNotIn("api.github.com", app_source)
         self.assertNotIn("github_pat_", app_source.lower())
 
