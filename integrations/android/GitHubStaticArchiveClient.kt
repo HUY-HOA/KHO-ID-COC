@@ -208,6 +208,79 @@ class GitHubStaticArchiveClient(
     }
 
     /**
+     * Exact reverse lookup for the separate ShortID, UUID or asset-path namespaces.
+     * The returned JSON contains every exact index match and its resolved asset records.
+     */
+    @Throws(IOException::class)
+    fun lookupAssetIdentifier(
+        namespace: String,
+        value: String,
+        version: String? = null
+    ): JSONObject {
+        val config = when (namespace) {
+            "short_id" -> "by_short_id" to "short_id"
+            "uuid" -> "by_uuid" to "uuid"
+            "path" -> "by_path" to "path"
+            else -> throw IllegalArgumentException("namespace must be short_id, uuid or path.")
+        }
+        val rawValue = value.trim()
+        require(rawValue.isNotEmpty()) { "Asset identifier must not be empty." }
+        val expected = if (namespace == "path") {
+            normalizeAssetPath(rawValue)
+        } else {
+            rawValue.lowercase(Locale.ROOT)
+        }
+
+        val catalog = catalogFor(version)
+        val root = "data/generated/\${catalog.gameDataVersion}/"
+        val mapManifest = getJson(root + "asset-map/manifest.json")
+        val chunkList = mapManifest.optJSONObject("chunks")
+            ?.optJSONArray(config.first) ?: JSONArray()
+        val matches = JSONArray()
+        val keys = LinkedHashSet<String>()
+
+        for (chunkIndex in 0 until chunkList.length()) {
+            val chunkInfo = chunkList.optJSONObject(chunkIndex) ?: continue
+            val payload = getJson(root + "asset-map/" + safePath(chunkInfo.optString("path")))
+            val items = payload.optJSONArray("items") ?: JSONArray()
+            for (itemIndex in 0 until items.length()) {
+                val item = items.optJSONObject(itemIndex) ?: continue
+                val actualValue = item.optString(config.second)
+                val actual = if (namespace == "path") {
+                    normalizeAssetPath(actualValue)
+                } else {
+                    actualValue.lowercase(Locale.ROOT)
+                }
+                if (actual == expected) {
+                    matches.put(item)
+                    val assetKeys = item.optJSONArray("asset_keys") ?: JSONArray()
+                    for (keyIndex in 0 until assetKeys.length()) {
+                        assetKeys.optString(keyIndex).takeIf { it.isNotBlank() }?.let(keys::add)
+                    }
+                }
+            }
+        }
+
+        val assets = resolveAssetRecords(root, mapManifest, keys)
+        return JSONObject()
+            .put("game_data_version", catalog.gameDataVersion)
+            .put("namespace", namespace)
+            .put("value", rawValue)
+            .put("found", matches.length() > 0)
+            .put("matches", matches)
+            .put("assets", assets)
+    }
+
+    private fun normalizeAssetPath(value: String): String {
+        return value.trim()
+            .replace(92.toChar(), '/')
+            .trimStart('/')
+            .replace(Regex("^assets/"), "")
+            .replace(Regex("/+"), "/")
+            .lowercase(Locale.ROOT)
+    }
+
+    /**
      * Search one APK-derived app-entity category without loading other categories.
      * Category names are read from app-entity-index/manifest.json.
      */
