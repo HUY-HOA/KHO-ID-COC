@@ -49,6 +49,8 @@ function fixtureFetch() {
       chunks: {
         by_global_id: [{ path: "by-global-id/part-0001.json", record_count: 1 }],
         by_short_id: [{ path: "by-short-id/part-0001.json", record_count: 1 }],
+        by_uuid: [{ path: "by-uuid/part-0001.json", record_count: 1 }],
+        by_path: [{ path: "by-path/part-0001.json", record_count: 1 }],
       },
     }],
     [BASE + `data/generated/${VERSION}/asset-map/by-global-id/part-0001.json`, {
@@ -122,6 +124,12 @@ function fixtureFetch() {
           sourceField: "Geometry",
         },
       ],
+    }],
+    [BASE + `data/generated/${VERSION}/asset-map/by-uuid/part-0001.json`, {
+      items: [{ uuid: "11111111-2222-3333-4444-555555555555", asset_keys: [key] }],
+    }],
+    [BASE + `data/generated/${VERSION}/asset-map/by-path/part-0001.json`, {
+      items: [{ path: "sc/buildings.sc", asset_keys: [key] }],
     }],
     [BASE + `data/generated/${VERSION}/app-entity-index/manifest.json`, {
       categories: {
@@ -234,6 +242,17 @@ test("uses a separate ShortID namespace for asset reverse lookup", async () => {
   assert.equal(result.found, true);
   assert.equal(result.matches[0].short_id, "3788967");
   assert.equal(result.assets[0].asset_key, key);
+});
+
+test("uses exact independent UUID and asset-path indexes", async () => {
+  const client = new GitHubStaticArchiveClient({ fetchImpl: fixtureFetch() });
+  const uuid = await client.lookupAssetIdentifier("uuid", "11111111-2222-3333-4444-555555555555");
+  const path = await client.lookupAssetIdentifier("path", "sc/buildings.sc");
+
+  assert.equal(uuid.found, true);
+  assert.equal(uuid.matches[0].uuid, "11111111-2222-3333-4444-555555555555");
+  assert.equal(path.found, true);
+  assert.equal(path.matches[0].path, "sc/buildings.sc");
 });
 
 test("rejects unsafe paths and invalid identifier namespaces", async () => {
