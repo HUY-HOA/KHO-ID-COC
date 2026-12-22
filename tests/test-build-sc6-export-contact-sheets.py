@@ -42,6 +42,13 @@ class FakeRenderer:
         return Image.new("RGBA",(8,8),(frame*60,0,0,255)), None
 
 
+class FailingRenderer:
+    def __init__(self,doc):
+        self.doc=doc
+    def render(self,resource_id,frame=0,scale=0.5):
+        raise ValueError("not enough image data")
+
+
 class Sc6PreviewTests(unittest.TestCase):
     def fixture(self,textures=None):
         root=Path(tempfile.mkdtemp())
@@ -145,6 +152,42 @@ class Sc6PreviewTests(unittest.TestCase):
         )
         self.assertEqual(result["summary"]["noDirectItemExportCandidates"],1)
         self.assertEqual(result["summary"]["parsedV6Containers"],0)
+
+    def test_single_container_filter_requires_one_exact_canonical_path(self):
+        root,registry,sc=self.fixture()
+        selected=sc.relative_to(root).as_posix()
+        result=MODULE.build_sc6_previews(
+            root,registry,root/"out",
+            document_loader=lambda path:FakeDoc(),
+            renderer_factory=FakeRenderer,
+            image_converter=lambda image:image,
+            only_storage_path=selected,
+        )
+        self.assertEqual(result["selection"]["scope"],"single-container")
+        self.assertEqual(result["selection"]["storagePath"],selected)
+        self.assertEqual(result["summary"]["scCandidates"],1)
+        self.assertEqual(len(result["containers"]),1)
+        with self.assertRaisesRegex(MODULE.Sc6PreviewError,"must match exactly one"):
+            MODULE.build_sc6_previews(
+                root,registry,root/"out-missing",
+                document_loader=lambda path:FakeDoc(),
+                renderer_factory=FakeRenderer,
+                image_converter=lambda image:image,
+                only_storage_path="attachment-assets/files/sc/info_missing.sc",
+            )
+
+    def test_render_failure_keeps_stage_and_traceback_for_diagnosis(self):
+        root,registry,_sc=self.fixture()
+        result=MODULE.build_sc6_previews(
+            root,registry,root/"out",
+            document_loader=lambda path:FakeDoc(),
+            renderer_factory=FailingRenderer,
+            image_converter=lambda image:image,
+        )
+        failure=result["containers"][0]["renderFailures"][0]
+        self.assertEqual(failure["failureStage"],"renderer.render frame=0")
+        self.assertIn("ValueError: not enough image data",failure["traceback"])
+        self.assertEqual(failure["error"],"ValueError: not enough image data")
 
     def test_non_v6_header_is_skipped(self):
         root,registry,sc=self.fixture()

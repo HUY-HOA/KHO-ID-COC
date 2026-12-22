@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import traceback
 from collections import Counter
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable
@@ -327,6 +328,28 @@ def load_direct_global_id_export_candidates(
     return by_storage
 
 
+def qimage_diagnostics(image: Any | None) -> dict[str, Any]:
+    """Capture safe QImage metadata when Pillow rejects the rendered pixel buffer."""
+    if image is None:
+        return {}
+    details: dict[str, Any] = {}
+    for name in ("width", "height", "bytesPerLine", "sizeInBytes", "format"):
+        try:
+            value = getattr(image, name)
+            value = value() if callable(value) else value
+            details[name] = str(value) if name == "format" else int(value)
+        except Exception:
+            continue
+    try:
+        bits = image.constBits()
+        size = getattr(bits, "size", None)
+        if callable(size):
+            details["constBitsSizeBytes"] = int(size())
+    except Exception:
+        pass
+    return details
+
+
 def build_sc6_previews(
     catalog_root: Path,
     registry_path: Path,
@@ -340,6 +363,7 @@ def build_sc6_previews(
     app_factory: Callable[[], Any] | None = None,
     columns: int = 5,
     rows: int = 6,
+    only_storage_path: str | None = None,
 ) -> dict[str, Any]:
     require(0 < scale <= 2, "scale must be in (0, 2]")
     require(max_animation_samples >= 1, "max_animation_samples must be positive")
@@ -360,6 +384,20 @@ def build_sc6_previews(
         and (str(item.get("storagePath") or "").lower().endswith(".sc")
              or str(item.get("mimeType") or "").lower() == SC_MIME)
     ]
+
+    if only_storage_path is not None:
+        selected_storage = safe_relative(
+            only_storage_path, "single-container SC filter"
+        ).as_posix()
+        selected_candidates = [
+            item for item in sc_candidates
+            if str(item.get("storagePath") or "") == selected_storage
+        ]
+        require(
+            len(selected_candidates) == 1,
+            f"Single-container filter must match exactly one canonical SC asset: {selected_storage}",
+        )
+        sc_candidates = selected_candidates
 
     header_auditor = load_header_auditor()
     exports_by_storage = load_direct_global_id_export_candidates(root, sc_candidates)
@@ -484,6 +522,8 @@ def build_sc6_previews(
                 if not matched_names:
                     continue
                 primary_name = matched_names[0].strip()
+                stage = "load_resource"
+                last_qimage = None
                 try:
                     resource = doc.resource(resource_id)
                     frame_count = (
@@ -493,10 +533,15 @@ def build_sc6_previews(
                     frame_indices = sample_frame_indices(frame_count, max_animation_samples)
                     rendered = 0
                     for frame_index in frame_indices:
+                        last_qimage = None
+                        stage = f"renderer.render frame={frame_index}"
                         qimage, _bounds = renderer.render(
                             resource_id, frame=frame_index, scale=scale,
                         )
+                        last_qimage = qimage
+                        stage = f"image_converter frame={frame_index}"
                         image = image_converter(qimage)
+                        stage = f"write_png frame={frame_index}"
                         filename = f"{primary_name[:90]}__id{resource_id}__f{frame_index:04d}.png"
                         image_path = container_out / filename
                         image.save(image_path, format="PNG", optimize=True)
@@ -511,8 +556,12 @@ def build_sc6_previews(
                         "resourceId": int(resource_id),
                         "kind": kind,
                         "exportNames": export_names,
+                        "failureStage": stage,
                         "error": f"{type(exc).__name__}: {exc}",
+                        "traceback": traceback.format_exc(limit=20),
                     }
+                    if last_qimage is not None:
+                        failure["qimageDiagnostics"] = qimage_diagnostics(last_qimage)
                     row["renderFailures"].append(failure)
                     counts["resourceRenderFailures"] += 1
 
@@ -548,6 +597,10 @@ def build_sc6_previews(
         "reportType": "sc2-v6-container-read-and-export-preview-audit",
         "previewOnly": True,
         "sourceModified": False,
+        "selection": {
+            "scope": "single-container" if only_storage_path is not None else "all-eligible-containers",
+            "storagePath": only_storage_path,
+        },
         "runtimeApprovalChanged": False,
         "artworkMappingsCreated": 0,
         "parser": {
@@ -609,6 +662,11 @@ def main() -> int:
     parser.add_argument("--max-animation-samples", type=int, default=3)
     parser.add_argument("--columns", type=int, default=5)
     parser.add_argument("--rows", type=int, default=6)
+    parser.add_argument(
+        "--only-storage-path",
+        default=None,
+        help="Process exactly one canonical SC storagePath for focused diagnosis.",
+    )
     args = parser.parse_args()
     try:
         report = build_sc6_previews(
@@ -617,6 +675,7 @@ def main() -> int:
             max_animation_samples=args.max_animation_samples,
             columns=args.columns,
             rows=args.rows,
+            only_storage_path=args.only_storage_path,
         )
     except Sc6PreviewError as exc:
         print(f"SC6 PREVIEW AUDIT FAILED: {exc}", file=sys.stderr)

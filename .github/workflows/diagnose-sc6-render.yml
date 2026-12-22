@@ -1,0 +1,80 @@
+name: Diagnose one SC v6 render failure
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/diagnose-sc6-render.yml"
+      - "scripts/build-sc6-export-contact-sheets.py"
+      - "tests/test-build-sc6-export-contact-sheets.py"
+  workflow_dispatch:
+    inputs:
+      storage_path:
+        description: "Exact canonical path of one info_*.sc file"
+        required: true
+        default: "attachment-assets/files/sc/info_apprentice.sc"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-sc6-single-render-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  diagnose-one-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile and run focused regression tests
+        run: |
+          python3 -m py_compile scripts/build-sc6-export-contact-sheets.py
+          python3 tests/test-build-sc6-export-contact-sheets.py
+
+      - name: Render one selected info SC container with traceback capture
+        env:
+          QT_QPA_PLATFORM: offscreen
+          TARGET_SC: ${{ github.event.inputs.storage_path || 'attachment-assets/files/sc/info_apprentice.sc' }}
+        run: |
+          case "$TARGET_SC" in
+            attachment-assets/files/sc/info_*.sc) ;;
+            *) echo "Only exact info_*.sc paths are allowed" >&2; exit 2 ;;
+          esac
+          mkdir -p /tmp/sc6-single-render
+          python3 scripts/build-sc6-export-contact-sheets.py \
+            --catalog-root "data/generated/19.32.2" \
+            --registry "data/generated/19.32.2/artwork-registry/registry.json" \
+            --output-dir /tmp/sc6-single-render/previews \
+            --report /tmp/sc6-single-render/sc6-single-render-report.json \
+            --scale 0.5 \
+            --max-animation-samples 1 \
+            --only-storage-path "$TARGET_SC"
+
+      - name: Upload one-container diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sc6-single-render-diagnostic-${{ github.run_number }}
+          path: /tmp/sc6-single-render/
+          if-no-files-found: warn
+          retention-days: 14
