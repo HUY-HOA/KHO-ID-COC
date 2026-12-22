@@ -1,6 +1,6 @@
 # Clash of Clans — ID & Asset Archive
 
-Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp tài nguyên Clash of Clans vào COC-LIO hoặc ứng dụng khác.
+Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp tài nguyên Clash of Clans vào CoC ID LIO hoặc ứng dụng khác.
 
 > **Bắt buộc đọc trước khi làm việc:** [PROJECT-REQUIREMENTS.md](PROJECT-REQUIREMENTS.md), [docs/CHAT-CONTINUITY.md](docs/CHAT-CONTINUITY.md), [docs/CURRENT-STATUS.md](docs/CURRENT-STATUS.md) và [docs/ARTWORK-AND-3D-SPEC.md](docs/ARTWORK-AND-3D-SPEC.md). Những tài liệu này ghi các quyết định đã chốt qua nhiều cuộc trò chuyện, bao gồm ID chỉ từ APK do chủ dự án cung cấp, không trộn ID cộng đồng, và phạm vi cuối cùng có cả tài nguyên 2D + 3D với dependencies cần thiết.
 
@@ -125,7 +125,7 @@ Tất cả dữ liệu được phân vùng theo phiên bản trong data/generat
 
 Đọc theo thứ tự:
 1. [Hướng dẫn lưu trữ và tra cứu asset](docs/ASSET-ARCHIVE.md)
-2. [Hướng dẫn tích hợp Android/COC-LIO](docs/INTEGRATION.md)
+2. [Hướng dẫn tích hợp Android/CoC ID LIO](docs/INTEGRATION.md)
 3. [Giải thích định dạng tệp](docs/ASSET-FORMATS.md)
 4. [Schema ID và metadata](docs/ID-SCHEMA.md)
 5. [Chính sách nguồn và độ tin cậy](docs/SOURCE-POLICY.md)
