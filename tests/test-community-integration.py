@@ -111,6 +111,8 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn('type="module"', html_source)
         self.assertIn("github-static-client.mjs", service_worker)
         self.assertIn("class GitHubStaticArchiveClient", client_source)
+        canonical_client = (ROOT / "integrations" / "javascript" / "coc-id-archive.mjs").read_text(encoding="utf-8")
+        self.assertEqual(client_source, canonical_client)
         self.assertNotIn("getApiJson(", app_source)
         self.assertNotIn('"/v1/', app_source)
         self.assertNotIn("Clash-of-Clans-ID", app_source)
@@ -128,6 +130,9 @@ class CommunityIntegrationTests(unittest.TestCase):
             "docs/community/styles.css",
             "Access-Control-Allow-Origin",
             "Only GET, HEAD and OPTIONS are allowed.",
+            '"github-static-client.mjs"',
+            '".mjs": "text/javascript; charset=utf-8"',
+            'https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main',
         ):
             self.assertIn(token, source)
 
