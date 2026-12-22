@@ -207,6 +207,113 @@ class GitHubStaticArchiveClient(
         )
     }
 
+    /**
+     * Search one APK-derived app-entity category without loading other categories.
+     * Category names are read from app-entity-index/manifest.json.
+     */
+    @Throws(IOException::class)
+    fun searchCategory(
+        category: String,
+        query: String,
+        limit: Int = 30,
+        version: String? = null
+    ): JSONArray {
+        val categoryName = category.trim()
+        val term = query.trim().lowercase(Locale.ROOT)
+        require(categoryName.matches(Regex("^[a-z][a-z0-9_]*$"))) {
+            "Invalid app-entity category."
+        }
+        require(term.isNotEmpty()) { "Search query must not be empty." }
+        require(limit in 1..100) { "limit must be between 1 and 100." }
+
+        val catalog = catalogFor(version)
+        val root = "data/generated/\${catalog.gameDataVersion}/"
+        val manifest = getJson(root + "app-entity-index/manifest.json")
+        val categoryInfo = manifest.optJSONObject("categories")
+            ?.optJSONObject(categoryName)
+            ?: throw IllegalArgumentException("Unknown app-entity category: $categoryName")
+        val chunks = categoryInfo.optJSONArray("chunks") ?: JSONArray()
+        val matches = JSONArray()
+
+        for (chunkIndex in 0 until chunks.length()) {
+            val chunk = chunks.optJSONObject(chunkIndex) ?: continue
+            val path = safePath(chunk.optString("path"))
+            val payload = getJson(root + path)
+            val items = payload.optJSONArray("items") ?: JSONArray()
+            for (itemIndex in 0 until items.length()) {
+                val item = items.optJSONObject(itemIndex) ?: continue
+                val fields = listOf(
+                    item.optString("name"),
+                    item.optString("global_id"),
+                    item.optString("tid"),
+                    item.optString("info_tid"),
+                    item.optString("source_table"),
+                    item.optString("source_file")
+                )
+                if (fields.any { it.lowercase(Locale.ROOT).contains(term) }) {
+                    matches.put(item)
+                }
+            }
+        }
+
+        val limited = JSONArray()
+        for (index in 0 until minOf(matches.length(), limit)) {
+            limited.put(matches.getJSONObject(index))
+        }
+        return limited
+    }
+
+    /**
+     * Exact lookup within one named category. Returns all exact matches so
+     * duplicate names/TIDs are not silently collapsed into a guessed entity.
+     */
+    @Throws(IOException::class)
+    fun lookupCategoryEntity(
+        category: String,
+        value: String,
+        version: String? = null
+    ): JSONArray {
+        val expected = value.trim().lowercase(Locale.ROOT)
+        require(expected.isNotEmpty()) { "Entity lookup value must not be empty." }
+        val candidates = searchCategory(category, value, limit = 100, version = version)
+        val exact = JSONArray()
+        for (index in 0 until candidates.length()) {
+            val item = candidates.optJSONObject(index) ?: continue
+            val fields = listOf(
+                item.optString("name"),
+                item.optString("global_id"),
+                item.optString("tid"),
+                item.optString("info_tid")
+            )
+            if (fields.any { it.lowercase(Locale.ROOT) == expected }) exact.put(item)
+        }
+        return exact
+    }
+
+    /**
+     * Download only an asset-map record explicitly marked as stored.
+     * This wrapper prevents callers from accidentally requesting metadata-only assets.
+     */
+    @Throws(IOException::class)
+    fun downloadAssetRecordToFile(
+        asset: JSONObject,
+        gameDataVersion: String,
+        destination: File
+    ): File {
+        if (!asset.optBoolean("stored_in_repository", false)) {
+            throw IOException("Asset is not stored in the repository.")
+        }
+        val storagePath = asset.optString("storage_path", "")
+        val expectedSha256 = asset.optString("sha256", "")
+        if (storagePath.isBlank()) throw IOException("Stored asset has no storage_path.")
+        return downloadAssetToFile(
+            gameDataVersion = gameDataVersion,
+            storagePath = storagePath,
+            expectedSha256 = expectedSha256,
+            destination = destination
+        )
+    }
+
     /** Read a catalog JSON file beneath the selected version root. */
     @Throws(IOException::class)
     fun readCatalogJson(relativePath: String, version: String? = null): JSONObject {
