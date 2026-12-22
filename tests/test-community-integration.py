@@ -63,7 +63,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         for namespace in ("global_id", "short_id", "uuid", "path", "tid_localization", "game_entity"):
             self.assertIn('value="' + namespace + '"', html)
         self.assertIn("archive.lookupAssetIdentifier", app_source)
-        self.assertIn("v1/lookup/asset-identifier", app_source)
+        self.assertNotIn("v1/lookup/asset-identifier", app_source)
         self.assertIn("archive.lookupLocalization", app_source)
         self.assertIn("localization-language", app_source)
         self.assertIn("renderLocalizationDetail", app_source)
