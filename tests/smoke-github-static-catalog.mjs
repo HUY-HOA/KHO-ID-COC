@@ -45,6 +45,13 @@ assert.equal(catalog.gameDataVersion, active.game_data_version);
 const search = await client.searchGlobalIds("1000001", { limit: 5 });
 assert.ok(search.results.some((item) => item.globalId === "1000001"));
 
+const shortIdLookup = await client.lookupAssetIdentifier("short_id", "3788967");
+assert.equal(shortIdLookup.found, true);
+const uuidLookup = await client.lookupAssetIdentifier("uuid", "1a94981f-0244-3a4c-c2af-c19c01806abd");
+assert.equal(uuidLookup.found, true);
+const pathLookup = await client.lookupAssetIdentifier("path", "sc/buildings.sc");
+assert.equal(pathLookup.found, true);
+
 const detail = await client.lookupGlobalId("1000001");
 assert.equal(detail.found, true);
 assert.equal(detail.globalId, "1000001");
@@ -76,5 +83,10 @@ console.log(JSON.stringify({
   cors: "PASS",
   liveGlobalIdSearch: "PASS",
   liveGlobalIdLookup: "PASS",
+  liveShortIdLookup: "PASS",
+  liveUuidLookup: "PASS",
+  liveAssetPathLookup: "PASS",
+  liveLocalizationLookup: "PASS",
+  live3dLookup: "PASS",
   storedAssetsWithSha256: stored.length
 }, null, 2));
