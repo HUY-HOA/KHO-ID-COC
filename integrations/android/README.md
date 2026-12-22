@@ -38,6 +38,23 @@ val buildings = withContext(Dispatchers.IO) {
 
 Client đọc data/latest.json để biết version đang hoạt động; không hard-code fingerprint. Chỉ mục GlobalID được tải từ ba chunk hiện tại và cache theo vòng đời client. Tìm kiếm hỗ trợ GlobalID, Name, TID/InfoTID, bảng và file nguồn. Tra cứu trả lại source provenance, matched/unresolved references và asset metadata riêng biệt.
 
+Có thể tra ngược các namespace riêng bằng exact lookup:
+
+~~~kotlin
+val shortId = withContext(Dispatchers.IO) {
+    archive.lookupAssetIdentifier("short_id", "3788967")
+}
+val uuid = withContext(Dispatchers.IO) {
+    archive.lookupAssetIdentifier("uuid", "1a94981f-0244-3a4c-c2af-c19c01806abd")
+}
+val path = withContext(Dispatchers.IO) {
+    archive.lookupAssetIdentifier("path", "sc/buildings.sc")
+}
+~~~
+
+Mỗi lần lookup trả danh sách exact matches và asset records; không tự đổi ShortID/UUID thành GlobalID.
+
+
 ## Tải binary đã xác minh
 
 Chỉ tải asset record có stored_in_repository=true, storage_path và SHA-256 hợp lệ:
