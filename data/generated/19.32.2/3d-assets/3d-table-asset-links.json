@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 1,
+  "reportType": "3d-csv-projectile-and-effect-asset-links",
+  "catalog": {
+    "gameDataVersion": "19.32.2",
+    "sourceApkBuildVersion": "19.32.4"
+  },
+  "source": {
+    "tablePath": "tables/csv/3d.json",
+    "tableBlobSha": "7340abc4207766f3cdb76a2ce97c05df2608ce4d",
+    "manifestPath": "3d-assets/manifest.json",
+    "manifestBlobSha": "330cbccfb151469718d282f792bc777a0a300cdf",
+    "matchingPolicy": "Exact case-sensitive equality between non-empty source fields and manifest.assets[].asset_path. No basename or fuzzy matching."
+  },
+  "summary": {
+    "sourceRows": 6,
+    "directGlobalIds": 6,
+    "sourceAssetReferences": 24,
+    "uniqueAssetPaths": 19,
+    "exactResolvedReferences": 24,
+    "unresolvedOrAmbiguousReferences": 0,
+    "verifiedApkBinaries": 19,
+    "sharedReferenceReuse": 5,
+    "runtimeApprovedAssets": 0,
+    "artworkMappingsApproved": 0,
+    "modelsRenderTested": 0,
+    "fields": {
+      "Geometry": {
+        "references": 6,
+        "uniqueGlobalIds": 6,
+        "uniqueAssets": 6
+      },
+      "Texture": {
+        "references": 6,
+        "uniqueGlobalIds": 6,
+        "uniqueAssets": 5
+      },
+      "NormalMap": {
+        "references": 6,
+        "uniqueGlobalIds": 6,
+        "uniqueAssets": 4
+      },
+      "MaterialMap": {
+        "references": 6,
+        "uniqueGlobalIds": 6,
+        "uniqueAssets": 4
+      }
+    }
+  },
+  "references": [
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 3,
+      "globalId": "69000000",
+      "entityName": "Mortar Rocket",
+      "sourceField": "Geometry",
+      "semanticRole": "projectile_or_effect_geometry",
+      "sourceValue": "sc3d/mortar_rocket_01.glb",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_01.glb",
+        "assetPath": "sc3d/mortar_rocket_01.glb",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_01.glb",
+        "extension": ".glb",
+        "sizeBytes": 8372,
+        "sha256": "e89cd0a17a5a3f08a5b4681e1e8f8bfb5a27537eb4d9f991b0ef6732bb4a3a05",
+        "crc32": "83d04492",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 3,
+      "globalId": "69000000",
+      "entityName": "Mortar Rocket",
+      "sourceField": "Texture",
+      "semanticRole": "diffuse_texture",
+      "sourceValue": "sc3d/mortar_rocket_01_tex.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_01_tex.sctx",
+        "assetPath": "sc3d/mortar_rocket_01_tex.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_01_tex.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 15706,
+        "sha256": "5436d9544273eadbca6f6a347366629327b9145e5c9e93f9279f9cd7b1854cb6",
+        "crc32": "b4ee7834",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 3,
+      "globalId": "69000000",
+      "entityName": "Mortar Rocket",
+      "sourceField": "NormalMap",
+      "semanticRole": "normal_map",
+      "sourceValue": "sc3d/mortar_rocket_01_normal.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_01_normal.sctx",
+        "assetPath": "sc3d/mortar_rocket_01_normal.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_01_normal.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 23942,
+        "sha256": "7b05f466f2f1d31c7798aab1d7eee77e43eb55529d4a379248248302714e4cd8",
+        "crc32": "f43ffd64",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 3,
+      "globalId": "69000000",
+      "entityName": "Mortar Rocket",
+      "sourceField": "MaterialMap",
+      "semanticRole": "material_map",
+      "sourceValue": "sc3d/mortar_rocket_01_material.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_01_material.sctx",
+        "assetPath": "sc3d/mortar_rocket_01_material.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_01_material.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 14125,
+        "sha256": "f905b92cb3b2848d95c32c1fe1259ee88637813c0271ba158079d886252240e9",
+        "crc32": "ad8dc993",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 4,
+      "globalId": "69000001",
+      "entityName": "Mortar Rocket 2",
+      "sourceField": "Geometry",
+      "semanticRole": "projectile_or_effect_geometry",
+      "sourceValue": "sc3d/mortar_rocket_02.glb",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_02.glb",
+        "assetPath": "sc3d/mortar_rocket_02.glb",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_02.glb",
+        "extension": ".glb",
+        "sizeBytes": 8372,
+        "sha256": "79fd78de5435b8d924170c73bef49eb43597b6fe0ab360ad90d1be3962f9e266",
+        "crc32": "83fdd1a8",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 4,
+      "globalId": "69000001",
+      "entityName": "Mortar Rocket 2",
+      "sourceField": "Texture",
+      "semanticRole": "diffuse_texture",
+      "sourceValue": "sc3d/mortar_rocket_02_tex.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_02_tex.sctx",
+        "assetPath": "sc3d/mortar_rocket_02_tex.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_02_tex.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 13388,
+        "sha256": "c2d959a6dc143f81b888e05827f947d8bdd9c4e37ca7bd5914ea39b1e79c6091",
+        "crc32": "cdfa5b4e",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 4,
+      "globalId": "69000001",
+      "entityName": "Mortar Rocket 2",
+      "sourceField": "NormalMap",
+      "semanticRole": "normal_map",
+      "sourceValue": "sc3d/mortar_rocket_01_normal.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_01_normal.sctx",
+        "assetPath": "sc3d/mortar_rocket_01_normal.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_01_normal.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 23942,
+        "sha256": "7b05f466f2f1d31c7798aab1d7eee77e43eb55529d4a379248248302714e4cd8",
+        "crc32": "f43ffd64",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 4,
+      "globalId": "69000001",
+      "entityName": "Mortar Rocket 2",
+      "sourceField": "MaterialMap",
+      "semanticRole": "material_map",
+      "sourceValue": "sc3d/mortar_rocket_01_material.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_01_material.sctx",
+        "assetPath": "sc3d/mortar_rocket_01_material.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_01_material.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 14125,
+        "sha256": "f905b92cb3b2848d95c32c1fe1259ee88637813c0271ba158079d886252240e9",
+        "crc32": "ad8dc993",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 5,
+      "globalId": "69000002",
+      "entityName": "Mortar Rocket 5",
+      "sourceField": "Geometry",
+      "semanticRole": "projectile_or_effect_geometry",
+      "sourceValue": "sc3d/mortar_rocket_05.glb",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_05.glb",
+        "assetPath": "sc3d/mortar_rocket_05.glb",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_05.glb",
+        "extension": ".glb",
+        "sizeBytes": 29732,
+        "sha256": "808eeec381a3fba833b87b725d1a1f1911e18f44487efa2a8c0f59f210dc462f",
+        "crc32": "d176c529",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 5,
+      "globalId": "69000002",
+      "entityName": "Mortar Rocket 5",
+      "sourceField": "Texture",
+      "semanticRole": "diffuse_texture",
+      "sourceValue": "sc3d/mortar_rocket_05_tex.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_05_tex.sctx",
+        "assetPath": "sc3d/mortar_rocket_05_tex.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_05_tex.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 13879,
+        "sha256": "195fb55cc7e62a547396d8ee6921e4314567d9a0891609cd377190d7f63f6ffe",
+        "crc32": "37b20f02",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 5,
+      "globalId": "69000002",
+      "entityName": "Mortar Rocket 5",
+      "sourceField": "NormalMap",
+      "semanticRole": "normal_map",
+      "sourceValue": "sc3d/mortar_rocket_05_normal.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_05_normal.sctx",
+        "assetPath": "sc3d/mortar_rocket_05_normal.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_05_normal.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 32397,
+        "sha256": "b12e31fa81bd6d31756a3b26943244e097b96b099552e55f6638f0310817b353",
+        "crc32": "2288b2cc",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 5,
+      "globalId": "69000002",
+      "entityName": "Mortar Rocket 5",
+      "sourceField": "MaterialMap",
+      "semanticRole": "material_map",
+      "sourceValue": "sc3d/mortar_rocket_05_material.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/mortar_rocket_05_material.sctx",
+        "assetPath": "sc3d/mortar_rocket_05_material.sctx",
+        "storagePath": "3d-assets/sc3d/mortar_rocket_05_material.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 12256,
+        "sha256": "568a19afd5794e8137be0cac4903c3b70cb1fdd57ec84dcc0d5d2fa8d989b5f6",
+        "crc32": "7bb11782",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 6,
+      "globalId": "69000003",
+      "entityName": "April25_RRAltProjectile",
+      "sourceField": "Geometry",
+      "semanticRole": "projectile_or_effect_geometry",
+      "sourceValue": "sc3d/april25_rrlb_altprojectile_geo.glb",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/april25_rrlb_altprojectile_geo.glb",
+        "assetPath": "sc3d/april25_rrlb_altprojectile_geo.glb",
+        "storagePath": "3d-assets/sc3d/april25_rrlb_altprojectile_geo.glb",
+        "extension": ".glb",
+        "sizeBytes": 413324,
+        "sha256": "576834cf74249768be81d5b25baa9048e7a146ce380e016fb1c5169174686fd6",
+        "crc32": "cfdba05b",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 6,
+      "globalId": "69000003",
+      "entityName": "April25_RRAltProjectile",
+      "sourceField": "Texture",
+      "semanticRole": "diffuse_texture",
+      "sourceValue": "sc3d/april25_rrlb_a.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/april25_rrlb_a.sctx",
+        "assetPath": "sc3d/april25_rrlb_a.sctx",
+        "storagePath": "3d-assets/sc3d/april25_rrlb_a.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 274521,
+        "sha256": "79e4f201126448a8a0c9eea4a03382fa5e0f79ede727d77c2340757ebd628bad",
+        "crc32": "751c28d0",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 6,
+      "globalId": "69000003",
+      "entityName": "April25_RRAltProjectile",
+      "sourceField": "NormalMap",
+      "semanticRole": "normal_map",
+      "sourceValue": "sc3d/april25_rrlb_n.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/april25_rrlb_n.sctx",
+        "assetPath": "sc3d/april25_rrlb_n.sctx",
+        "storagePath": "3d-assets/sc3d/april25_rrlb_n.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 601032,
+        "sha256": "99691d8a76fbe59c27c84401383f3c1d172fbde22efd77009f7aa4263ae44d60",
+        "crc32": "851b4387",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 6,
+      "globalId": "69000003",
+      "entityName": "April25_RRAltProjectile",
+      "sourceField": "MaterialMap",
+      "semanticRole": "material_map",
+      "sourceValue": "sc3d/april25_rrlb_m.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/april25_rrlb_m.sctx",
+        "assetPath": "sc3d/april25_rrlb_m.sctx",
+        "storagePath": "3d-assets/sc3d/april25_rrlb_m.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 268950,
+        "sha256": "be00205ee5590218b6cdc368c16ec2b69654e63a0ee714b1d87c07ac811df338",
+        "crc32": "94b1869d",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 7,
+      "globalId": "69000004",
+      "entityName": "April25_RRProjectile",
+      "sourceField": "Geometry",
+      "semanticRole": "projectile_or_effect_geometry",
+      "sourceValue": "sc3d/april25_rrlb_spear_geo.glb",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/april25_rrlb_spear_geo.glb",
+        "assetPath": "sc3d/april25_rrlb_spear_geo.glb",
+        "storagePath": "3d-assets/sc3d/april25_rrlb_spear_geo.glb",
+        "extension": ".glb",
+        "sizeBytes": 11956,
+        "sha256": "936d27fb56d9ded3673933b848292042b83be922587ef20afe5969344bbe8952",
+        "crc32": "6c5d9a15",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 7,
+      "globalId": "69000004",
+      "entityName": "April25_RRProjectile",
+      "sourceField": "Texture",
+      "semanticRole": "diffuse_texture",
+      "sourceValue": "sc3d/april25_rrlb_a.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/april25_rrlb_a.sctx",
+        "assetPath": "sc3d/april25_rrlb_a.sctx",
+        "storagePath": "3d-assets/sc3d/april25_rrlb_a.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 274521,
+        "sha256": "79e4f201126448a8a0c9eea4a03382fa5e0f79ede727d77c2340757ebd628bad",
+        "crc32": "751c28d0",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 7,
+      "globalId": "69000004",
+      "entityName": "April25_RRProjectile",
+      "sourceField": "NormalMap",
+      "semanticRole": "normal_map",
+      "sourceValue": "sc3d/april25_rrlb_n.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/april25_rrlb_n.sctx",
+        "assetPath": "sc3d/april25_rrlb_n.sctx",
+        "storagePath": "3d-assets/sc3d/april25_rrlb_n.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 601032,
+        "sha256": "99691d8a76fbe59c27c84401383f3c1d172fbde22efd77009f7aa4263ae44d60",
+        "crc32": "851b4387",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 7,
+      "globalId": "69000004",
+      "entityName": "April25_RRProjectile",
+      "sourceField": "MaterialMap",
+      "semanticRole": "material_map",
+      "sourceValue": "sc3d/april25_rrlb_m.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/april25_rrlb_m.sctx",
+        "assetPath": "sc3d/april25_rrlb_m.sctx",
+        "storagePath": "3d-assets/sc3d/april25_rrlb_m.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 268950,
+        "sha256": "be00205ee5590218b6cdc368c16ec2b69654e63a0ee714b1d87c07ac811df338",
+        "crc32": "94b1869d",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 8,
+      "globalId": "69000005",
+      "entityName": "Firecracker Tower Projectile lvl1",
+      "sourceField": "Geometry",
+      "semanticRole": "projectile_or_effect_geometry",
+      "sourceValue": "sc3d/merged_archer_scattershot_projectile_lvl1.glb",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/merged_archer_scattershot_projectile_lvl1.glb",
+        "assetPath": "sc3d/merged_archer_scattershot_projectile_lvl1.glb",
+        "storagePath": "3d-assets/sc3d/merged_archer_scattershot_projectile_lvl1.glb",
+        "extension": ".glb",
+        "sizeBytes": 6948,
+        "sha256": "9f08c534fb8e9b3d17fdfa5ab8133d13e2b0d564cb22ab6e2bd26688e2e2b352",
+        "crc32": "de331265",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 8,
+      "globalId": "69000005",
+      "entityName": "Firecracker Tower Projectile lvl1",
+      "sourceField": "Texture",
+      "semanticRole": "diffuse_texture",
+      "sourceValue": "sc3d/merged_archer_scattershot_projectile_lvl1_tex.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/merged_archer_scattershot_projectile_lvl1_tex.sctx",
+        "assetPath": "sc3d/merged_archer_scattershot_projectile_lvl1_tex.sctx",
+        "storagePath": "3d-assets/sc3d/merged_archer_scattershot_projectile_lvl1_tex.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 12671,
+        "sha256": "050372ffa2636b00d3135f7c1c7ba75b6f79be4896edd1d5a913e5cdd6997055",
+        "crc32": "d507872d",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 8,
+      "globalId": "69000005",
+      "entityName": "Firecracker Tower Projectile lvl1",
+      "sourceField": "NormalMap",
+      "semanticRole": "normal_map",
+      "sourceValue": "sc3d/merged_archer_scattershot_projectile_lvl1_normal.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/merged_archer_scattershot_projectile_lvl1_normal.sctx",
+        "assetPath": "sc3d/merged_archer_scattershot_projectile_lvl1_normal.sctx",
+        "storagePath": "3d-assets/sc3d/merged_archer_scattershot_projectile_lvl1_normal.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 6714,
+        "sha256": "5ad61bac04d987cd22a588df5cea8f2b1f8b81bd99a8bb8296a0ce833abea0dd",
+        "crc32": "1abc8551",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    },
+    {
+      "sourceTable": "csv/3d",
+      "sourceFile": "3d.csv",
+      "sourceRowIndex": 8,
+      "globalId": "69000005",
+      "entityName": "Firecracker Tower Projectile lvl1",
+      "sourceField": "MaterialMap",
+      "semanticRole": "material_map",
+      "sourceValue": "sc3d/merged_archer_scattershot_projectile_lvl1_material.sctx",
+      "matchMethod": "EXACT_CASE_SENSITIVE_SOURCE_PATH_TO_APK_3D_MANIFEST",
+      "asset": {
+        "archivePath": "assets/sc3d/merged_archer_scattershot_projectile_lvl1_material.sctx",
+        "assetPath": "sc3d/merged_archer_scattershot_projectile_lvl1_material.sctx",
+        "storagePath": "3d-assets/sc3d/merged_archer_scattershot_projectile_lvl1_material.sctx",
+        "extension": ".sctx",
+        "sizeBytes": 10317,
+        "sha256": "f9270e504d290a57164d53eb1ac68d392cef53bd002e120cdead73fa2d427ece",
+        "crc32": "bc46abf3",
+        "presentInApk": true,
+        "storedInRepository": true
+      }
+    }
+  ],
+  "unresolved": []
+}
