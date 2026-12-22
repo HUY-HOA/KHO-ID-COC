@@ -259,7 +259,7 @@ export class GitHubStaticArchiveClient {
     const assets = [];
     for (const [chunkPath, locations] of groups) {
       const payload = await this._json(versionRoot + "asset-map/" + chunkPath);
-      const records = payload.items ?? [];
+      const records = payload.assets ?? payload.items ?? [];
       for (const location of locations) {
         const record = records[location.index];
         if (record && record.asset_key === location.key) assets.push(record);
