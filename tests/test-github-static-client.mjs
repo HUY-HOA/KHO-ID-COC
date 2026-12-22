@@ -78,6 +78,21 @@ function fixtureFetch() {
         asset_filename: "sc/buildings.sc",
       }],
     }],
+    [BASE + `data/generated/${VERSION}/app-entity-index/manifest.json`, {
+      categories: {
+        buildings: {
+          chunks: [{ path: "app-entity-index/buildings/part-0001.json", count: 1 }],
+        },
+      },
+    }],
+    [BASE + `data/generated/${VERSION}/app-entity-index/buildings/part-0001.json`, {
+      items: [{
+        category: "buildings",
+        name: "Town Hall",
+        global_id: "1000001",
+        tid: "TID_BUILDING_TOWN_HALL",
+      }],
+    }],
     [BASE + `data/generated/${VERSION}/asset-map/by-short-id/part-0001.json`, {
       items: [{
         short_id: "3788967",
@@ -133,6 +148,14 @@ test("resolves an exact GlobalID and retains unresolved asset references", async
   assert.equal(result.assets[0].asset_key, key);
   assert.equal(result.assets[0].stored_in_repository, true);
   assert.ok(fetchImpl.calls.every((url) => !url.includes("workers.dev")));
+});
+
+test("searches one app entity category without loading other categories", async () => {
+  const client = new GitHubStaticArchiveClient({ fetchImpl: fixtureFetch() });
+  const results = await client.searchCategory("buildings", "Town Hall");
+  assert.equal(results.totalMatches, 1);
+  assert.equal(results.results[0].global_id, "1000001");
+  assert.equal(results.results[0].name, "Town Hall");
 });
 
 test("uses a separate ShortID namespace for asset reverse lookup", async () => {
