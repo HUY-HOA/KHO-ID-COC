@@ -1,0 +1,33 @@
+name: Test GitHub static catalog client
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "integrations/javascript/**"
+      - "tests/test-github-static-client.mjs"
+      - ".github/workflows/test-github-static-client.yml"
+  pull_request:
+    paths:
+      - "integrations/javascript/**"
+      - "tests/test-github-static-client.mjs"
+      - ".github/workflows/test-github-static-client.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-static-client:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check module syntax
+        run: node --check integrations/javascript/coc-id-archive.mjs
+      - name: Run static catalog client tests
+        run: node --test tests/test-github-static-client.mjs
