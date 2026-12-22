@@ -29,7 +29,8 @@ class CommunityIntegrationTests(unittest.TestCase):
         worker = (COMMUNITY / "service-worker.js").read_text(encoding="utf-8")
         icon = (COMMUNITY / "icon.svg").read_text(encoding="utf-8")
         app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
-        self.assertIn('"start_url": "/community/"', manifest)
+        self.assertIn('"start_url": "./"', manifest)
+        self.assertIn('"scope": "./"', manifest)
         self.assertIn("serviceWorker", app_source)
         self.assertRegex(worker, r"CACHE_NAME\s*=\s*['\"]coc-id-community-shell-v[0-9]+['\"]")
         self.assertIn("addEventListener", worker)
@@ -61,13 +62,13 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertIn('id="search-namespace"', html)
         for namespace in ("global_id", "short_id", "uuid", "path", "tid_localization", "game_entity"):
             self.assertIn('value="' + namespace + '"', html)
+        self.assertIn("archive.lookupAssetIdentifier", app_source)
         self.assertIn("v1/lookup/asset-identifier", app_source)
-        self.assertIn("v1/lookup/asset-identifier", app_source)
-        self.assertIn("v1/lookup/localization", app_source)
+        self.assertIn("archive.lookupLocalization", app_source)
         self.assertIn("localization-language", app_source)
         self.assertIn("renderLocalizationDetail", app_source)
-        self.assertIn("v1/search/game-entities", app_source)
-        self.assertIn("v1/lookup/game-entity", app_source)
+        self.assertIn("archive.searchCategory", app_source)
+        self.assertIn("loadGameEntityProfile", app_source)
         self.assertIn("renderGameEntityProfile", app_source)
         self.assertIn("entity-level-table", app_source)
         self.assertIn("entity-category", html)
@@ -81,8 +82,8 @@ class CommunityIntegrationTests(unittest.TestCase):
         for category in ("buildings", "defenses", "troops", "heroes", "spells", "traps", "pets", "hero_equipment", "guardians", "squads", "capital_buildings", "capital_troops", "capital_spells", "capital_traps", "capital_districts", "capital_squads", "obstacles", "capital_obstacles", "scenery", "skins", "village_objects", "capital_village_objects", "apprentices", "seasonal_defenses", "seasonal_defense_archetypes", "mini_levels"):
             self.assertIn('value="' + category + '"', html)
         for token in (
-            "v1/search/game-entities",
-            "v1/lookup/game-entity",
+            "archive.searchCategory",
+            "loadGameEntityProfile",
             "renderGameEntityProfile",
             "entity.levels",
             "source_row_index",
