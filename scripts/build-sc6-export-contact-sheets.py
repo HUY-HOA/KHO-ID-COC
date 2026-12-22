@@ -105,7 +105,8 @@ def select_info_sc_candidates(
         storage = str(asset.get("storagePath") or "")
         path = PurePosixPath(storage)
         if (
-            path.parts[:3] == ("attachment-assets", "files", "sc")
+            len(path.parts) == 4
+            and path.parts[:3] == ("attachment-assets", "files", "sc")
             and path.name.startswith("info_")
             and path.suffix.lower() == ".sc"
         ):
