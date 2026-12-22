@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "reportType": "townhall-override-export-base-source-evidence-review",
+  "catalogFingerprint": "19.32.2",
+  "sourceApkBuild": "19.32.4",
+  "readOnly": true,
+  "conclusion": {
+    "strongestContextualCandidate": "sc/buildings.sc",
+    "candidateStatus": "CONTEXT_SUPPORTED_NOT_UNIQUE",
+    "canonicalMappingStatus": "unresolved",
+    "resolutionApplied": false,
+    "runtimeChanged": false,
+    "artworkApprovalChanged": false,
+    "sourceModified": false
+  },
+  "sourceRows": {
+    "specialAbilities": [
+      {
+        "row": 1964,
+        "name": "ArcherTownHallVariantAbility",
+        "overrideExportName": "town_hall_lvl19_archer",
+        "overrideExportNameBase": "townhall_base",
+        "overrideSWF": null
+      },
+      {
+        "row": 1966,
+        "name": "BarbarianTownHallVariantAbility",
+        "overrideExportName": "town_hall_lvl19_barbarian",
+        "overrideExportNameBase": "townhall_lvl10_base",
+        "overrideSWF": null
+      },
+      {
+        "row": 1968,
+        "name": "WizardTownHallVariantAbility",
+        "overrideExportName": "town_hall_lvl19_wizard",
+        "overrideExportNameBase": "townhall_base",
+        "overrideSWF": null
+      }
+    ],
+    "buildingVariants": [
+      {
+        "row": 3,
+        "name": "Wizard Town Hall",
+        "building": "Town Hall",
+        "specialAbilities": "WizardTownHallVariantAbility",
+        "iconSWF": "sc/buildings.sc",
+        "iconExportName": "town_hall_lvl19_wizard"
+      },
+      {
+        "row": 5,
+        "name": "Archer Town Hall",
+        "building": "Town Hall",
+        "specialAbilities": "ArcherTownHallVariantAbility",
+        "iconSWF": "sc/buildings.sc",
+        "iconExportName": "town_hall_lvl19_archer"
+      },
+      {
+        "row": 7,
+        "name": "Barbarian Town Hall",
+        "building": "Town Hall",
+        "specialAbilities": "BarbarianTownHallVariantAbility",
+        "iconSWF": "sc/buildings.sc",
+        "iconExportName": "town_hall_lvl19_barbarian"
+      }
+    ],
+    "buildings": [
+      {
+        "row": 3,
+        "name": "Town Hall",
+        "globalId": "1000001",
+        "buildingLevel": "1",
+        "swf": "sc/buildings.sc",
+        "exportNameBase": "townhall_base",
+        "pathOrigin": "direct_source_field"
+      },
+      {
+        "row": 12,
+        "name": null,
+        "globalId": null,
+        "buildingLevel": "10",
+        "swf": "sc/buildings.sc",
+        "exportNameBase": "townhall_lvl10_base",
+        "pathOrigin": "continuation_row_candidate",
+        "pathOriginSourceRow": 3,
+        "identityAnchorGlobalId": "1000001"
+      }
+    ]
+  },
+  "exactAssetdataCandidates": [
+    {
+      "exportName": "townhall_base",
+      "swfPath": "sc/building_bases.sc",
+      "movieClipSourceRow": 459,
+      "keyHex": "6c939eb53d514d43a2eb560ac4074f15",
+      "payloadSha256": "584fc2622ac9fcb67eb0283145f821507e2dec0ac69fbf568f5d1de38314cc5f",
+      "assetUuid": "4b18244b-6f50-75d6-afbd-cecae55f9a3c",
+      "assetStoragePath": "attachment-assets/files/sc/building_bases.sc",
+      "assetSha256": "6c80a63cec32993169e1f5c3d9380fe11e38e3d6f21b4b9c0253a65c69965c8c",
+      "pathsMatch": true,
+      "binaryStored": true
+    },
+    {
+      "exportName": "townhall_lvl10_base",
+      "swfPath": "sc/building_bases.sc",
+      "movieClipSourceRow": 461,
+      "keyHex": "bf25c6c033134d4983542b37885bfc29",
+      "payloadSha256": "e52e8a1086031b3210d27b3aa46b5704f089f3e2c667f4d0ccfc80af7c4968fd",
+      "assetUuid": "4b18244b-6f50-75d6-afbd-cecae55f9a3c",
+      "assetStoragePath": "attachment-assets/files/sc/building_bases.sc",
+      "assetSha256": "6c80a63cec32993169e1f5c3d9380fe11e38e3d6f21b4b9c0253a65c69965c8c",
+      "pathsMatch": true,
+      "binaryStored": true
+    },
+    {
+      "exportName": "townhall_base",
+      "swfPath": "sc/buildings.sc",
+      "movieClipSourceRow": 3275,
+      "keyHex": "f0a38eeaf73c45869b67a4b3ba668a9a",
+      "payloadSha256": "4a20f4b5f45c23ba8ce7e0f361e451b958d48d2ee4e2107db59c18e96310ddfd",
+      "assetUuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+      "assetStoragePath": "attachment-assets/files/sc/buildings.sc",
+      "assetSha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a",
+      "pathsMatch": true,
+      "binaryStored": true
+    },
+    {
+      "exportName": "townhall_lvl10_base",
+      "swfPath": "sc/buildings.sc",
+      "movieClipSourceRow": 3276,
+      "keyHex": "d05af8dbbce942df9c326bbe7a61c790",
+      "payloadSha256": "c2b9913579dffc7cdc196632489f2e4aa4a9beee17fdc044fdacd11472e64bfd",
+      "assetUuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+      "assetStoragePath": "attachment-assets/files/sc/buildings.sc",
+      "assetSha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a",
+      "pathsMatch": true,
+      "binaryStored": true
+    }
+  ],
+  "counts": {
+    "referencesReviewed": 3,
+    "abilityRows": 3,
+    "variantRows": 3,
+    "buildingRows": 2,
+    "exactMovieClipRows": 4,
+    "distinctCandidateContainers": 2,
+    "resolutions": 0
+  },
+  "whyUnresolved": [
+    "All three special_abilities.OverrideSWF fields are blank.",
+    "building_variants IconSWF is directly paired with IconExportName, which matches OverrideExportName, not OverrideExportNameBase.",
+    "The Town Hall building rows provide a strong contextual relation but not an explicit OverrideExportNameBase SWF field.",
+    "Both SWF containers contain the exact export names and both binaries are stored with size/hash provenance."
+  ],
+  "nextEvidenceNeeded": "An APK-side source relation or decoded runtime/schema metadata explicitly binding OverrideExportNameBase to a SWF container; no external/community mapping accepted."
+}
