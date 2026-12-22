@@ -1,14 +1,16 @@
-const CACHE_NAME = "coc-id-community-shell-v8";
+const CACHE_NAME = "coc-id-community-shell-v9";
+const APP_BASE_URL = new URL(".", self.location.href);
+const APP_BASE_PATH = APP_BASE_URL.pathname;
 const APP_SHELL = [
-  "/community/",
-  "/community/styles.css",
-  "/community/app.js",
-  "/community/github-static-client.mjs",
-  "/community/manifest.webmanifest",
-  "/community/icon.svg",
-  "/community/icon-192.png",
-  "/community/icon-512.png"
-];
+  "",
+  "styles.css",
+  "app.js",
+  "github-static-client.mjs",
+  "manifest.webmanifest",
+  "icon.svg",
+  "icon-192.png",
+  "icon-512.png"
+].map(path => new URL(path, APP_BASE_URL).pathname);
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -33,7 +35,7 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (!url.pathname.startsWith("/community/")) return;
+  if (!url.pathname.startsWith(APP_BASE_PATH)) return;
 
   event.respondWith(
     caches.match(request).then(cached => {
