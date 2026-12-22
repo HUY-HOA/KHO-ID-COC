@@ -1,0 +1,266 @@
+# Danh mục dữ liệu đã trích xuất từ APK Clash of Clans
+
+> Tài liệu này liệt kê bằng tiếng Việt những nhóm dữ liệu và tài nguyên hiện có trong kho `HUY-HOA/KHO-ID-COC`. Đây là dữ liệu được trích xuất hoặc lập chỉ mục từ APK do chủ dự án cung cấp; không ghép thêm dữ liệu ID từ Wiki hay kho cộng đồng khác.
+
+## 1. Phiên bản APK đang được kiểm kê
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Tên APK nguồn | `clash-of-clans-19.32.4.apk` |
+| Phiên bản APK | **19.32.4** |
+| Phiên bản dữ liệu game bên trong APK | **19.32.2** |
+| SHA-256 APK | `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0` |
+| Tình trạng bao phủ tổng thể | **Một phần (partial)** |
+| Snapshot số liệu | Catalog publish ngày **17/12/2026**, theo `data/latest.json` |
+
+**Lưu ý:** 19.32.4 là phiên bản bản cài APK; 19.32.2 là dấu phiên bản dữ liệu game được dùng để đặt tên thư mục catalog. Hai số này không thay thế cho nhau.
+
+## 2. Danh mục tổng quan
+
+| Nhóm dữ liệu | Đã trích xuất / lập chỉ mục | Dùng để làm gì |
+|---|---:|---|
+| Mã ID đối tượng (GlobalID) | **14.014 ID** | Nhận diện công trình, quân, phép, vật phẩm và các đối tượng nội bộ |
+| Dòng tham chiếu nguồn của GlobalID | **17.080 dòng** | Truy ngược ID về bảng và vị trí trong APK |
+| Hồ sơ đối tượng theo nhóm | **1.662 hồ sơ / 26 nhóm** | Tra cứu thông tin đối tượng và các dòng cấp độ có trong bảng nguồn |
+| Hồ sơ tài nguyên | **11.187 bản ghi** | Liên kết ID, đường dẫn, UUID, loại tài nguyên |
+| Tệp tài nguyên đã lưu trong kho | **5.884 bản ghi tài nguyên** | Tệp nhị phân có thể được ứng dụng tải khi cần |
+| Tài nguyên được logic game tham chiếu | **14.170 liên kết** | Nối dữ liệu đối tượng với tệp tài nguyên |
+| Liên kết khớp chính xác / chưa giải quyết | **14.167 / 3** | Trạng thái nối tài nguyên, không phải số lượng file |
+| Nhóm tệp 2D/UI trực tiếp | **574 tệp** | Ảnh, biểu tượng, texture và dữ liệu bố cục giao diện |
+| Tệp đồ họa đính kèm | **1.122 tệp** | Container hình ảnh và texture của game |
+| Tệp tài nguyên 3D trực tiếp | **631 tệp** | Mô hình, chuyển động và texture 3D |
+| Tệp âm thanh | **1.712 tệp** | Âm thanh hiệu ứng, nhạc và âm thanh được đăng ký trong game |
+| Video | **2 tệp MP4** | Video nâng cấp Nhà chính được đóng gói trong APK |
+| Phông chữ | **24 tệp** | Chữ hiển thị trong giao diện |
+| Bộ đổ bóng đồ họa (shader) | **92 tệp** | Hiệu ứng hiển thị hình ảnh |
+| Tệp nguồn có cấu trúc | **167 tệp** | CSV, SCINDEX và cơ sở dữ liệu tài nguyên nguồn |
+
+**Cách đọc số liệu:** các dòng trên thuộc những nhóm kiểm kê khác nhau. Không cộng tất cả thành một con số tổng, vì một số nhóm là bản ghi/chỉ mục, một số là file thật, còn một số là quan hệ tham chiếu tới file.
+
+## 3. Dữ liệu ID và thông tin đối tượng trong game
+
+### 3.1. Các loại mã đã lập chỉ mục
+
+- **GlobalID:** 14.014 mã duy nhất, dùng để nhận diện đối tượng trong dữ liệu logic.
+- **ShortID:** 357 mã duy nhất, là một namespace riêng của hệ thống tài nguyên.
+- **UUID:** 6.515 mã duy nhất trong dữ liệu đăng ký tài nguyên.
+- **Tên nội bộ, TID/InfoTID, tên bảng, tên trường, đường dẫn và ExportName:** được giữ làm thông tin tra cứu hoặc bằng chứng nguồn khi xuất hiện trong APK.
+
+Không được coi GlobalID, ShortID và UUID là cùng một loại mã hoặc tự chuyển đổi chúng cho nhau.
+
+### 3.2. Các nhóm đối tượng có hồ sơ tra cứu
+
+Hiện có 1.662 hồ sơ chia thành 26 nhóm:
+
+| Nhóm dễ hiểu | Số hồ sơ |
+|---|---:|
+| Công trình | 109 |
+| Quân đội | 213 |
+| Anh hùng | 8 |
+| Phép thuật | 155 |
+| Bẫy | 21 |
+| Thú cưng | 18 |
+| Công trình phòng thủ | 41 |
+| Trang bị anh hùng | 64 |
+| Hộ vệ | 10 |
+| Đội hình | 12 |
+| Công trình Thủ đô Clan | 62 |
+| Quân Thủ đô Clan | 41 |
+| Phép Thủ đô Clan | 16 |
+| Bẫy Thủ đô Clan | 5 |
+| Khu vực Thủ đô Clan | 9 |
+| Đội hình Thủ đô Clan | 9 |
+| Chướng ngại vật | 142 |
+| Chướng ngại vật Thủ đô Clan | 82 |
+| Cảnh quan | 106 |
+| Trang phục | 449 |
+| Đồ vật trong làng | 44 |
+| Đồ vật trong làng Thủ đô | 1 |
+| Thợ học việc | 4 |
+| Phòng thủ theo mùa | 5 |
+| Mẫu phòng thủ theo mùa | 17 |
+| Cấp độ phụ / mini-level | 19 |
+
+Các hồ sơ giữ định danh và các dòng dữ liệu cấp độ theo bảng nguồn. Đây là hồ sơ được gom từ dữ liệu APK, không có nghĩa mọi đối tượng đều đã có đủ ảnh hoặc mọi chỉ số đã được diễn giải thành câu tiếng Việt.
+
+### 3.3. Bảng dữ liệu và tên hiển thị
+
+- **144 bảng CSV** đã giải mã, tổng cộng **297.727 dòng**.
+- **21 bảng SCINDEX** đã giải mã, tổng cộng **45.069 dòng**.
+- Có dữ liệu định danh, thông số logic, bảng cấu hình, dữ liệu hoạt ảnh, dữ liệu tài nguyên và nguồn bản địa hóa.
+- Có thể tra cứu TID để lấy chuỗi dịch đúng ngôn ngữ khi chuỗi đó tồn tại trong bảng nguồn tương ứng.
+
+## 4. Hình ảnh 2D và giao diện
+
+### 4.1. Nhóm tệp 2D/UI trực tiếp — 574 tệp
+
+| Định dạng | Số tệp | Giải thích |
+|---|---:|---|
+| PNG | **269** | Ảnh raster có thể xem trực tiếp |
+| SI | **112** | Tệp biểu tượng / hình vector của giao diện |
+| SCTX | **26** | Tệp texture hoặc vùng chứa texture |
+| SC | **1** | Tệp container giao diện/đồ họa |
+| JSON | **166** | Bố cục, mô tả hoặc cấu hình giao diện; không phải toàn bộ đều là ảnh |
+
+Đường dẫn: `data/generated/19.32.2/2d-assets/files/`
+
+### 4.2. Nhóm tệp hình ảnh đính kèm — 1.122 tệp
+
+| Định dạng | Số tệp | Giải thích |
+|---|---:|---|
+| SC | **341** | Container đồ họa/hoạt ảnh của Supercell |
+| SCTX | **781** | Container texture/hình ảnh |
+
+Nhóm này có đường dẫn mẫu như `ui/sc/`, `sc/` và các thư mục nhân vật. Các tệp đã được trích xuất và lưu, nhưng **không đồng nghĩa cả 1.122 tệp đã được chuyển thành PNG xem trước**. Muốn hiển thị đúng cần bộ đọc/giải mã định dạng tương ứng.
+
+Đường dẫn: `data/generated/19.32.2/attachment-assets/files/`
+
+### 4.3. Danh mục artwork
+
+Kho đã lập danh sách **1.826 danh tính artwork** và **2.161 bản ghi tài nguyên ứng viên**. Tuy nhiên, hiện có **0 mapping artwork được xác nhận VERIFIED**. Vì vậy không được tự gắn một ảnh vào công trình, quân, skin hoặc cấp độ chỉ dựa trên tên gần giống.
+
+## 5. Mô hình và tài nguyên 3D
+
+### 5.1. Tệp 3D đã lưu — 631 tệp
+
+| Định dạng | Số tệp | Giải thích |
+|---|---:|---|
+| GLB | **422** | Mô hình hình học 3D và các đoạn chuyển động |
+| PNG | **71** | Ảnh texture dùng cho mô hình |
+| SCTX | **138** | Texture hoặc dữ liệu texture của mô hình |
+
+Đường dẫn: `data/generated/19.32.2/3d-assets/sc3d/`
+
+### 5.2. Liên kết từ dữ liệu logic sang 3D
+
+Báo cáo liên kết 3D hiện ghi nhận:
+
+- **1.472** tham chiếu tới tài nguyên trong thư mục 3D.
+- **339** GlobalID trực tiếp có bằng chứng trong bảng nguồn.
+- **215** liên kết có file nhị phân đã lưu và xác minh kích thước/SHA-256.
+- **1.257** liên kết mới có metadata, chưa có file nhị phân tương ứng được xác minh trong báo cáo liên kết.
+
+Đây là hai cách đếm khác nhau: **631** là số tệp trong kho 3D; **1.472** là số dòng tham chiếu từ bảng logic. Không được hiểu 1.472 là 1.472 mô hình 3D đã tải đủ.
+
+## 6. Âm thanh, nhạc và video
+
+### 6.1. Âm thanh — 1.712 tệp
+
+| Nguồn/định dạng | Số tệp | Nội dung |
+|---|---:|---|
+| Âm thanh đính kèm OGG | **1.681** | Tiếng đánh, tiếng quân, thao tác giao diện và các hiệu ứng âm thanh |
+| Âm thanh đăng ký bổ sung OGG | **17** | Nhạc hoặc âm thanh được khai báo trong danh mục tài nguyên |
+| Âm thanh đăng ký bổ sung MP3 | **14** | Nhạc/âm thanh MP3 được khai báo trong danh mục tài nguyên |
+| **Tổng** | **1.712** | Tệp âm thanh đã trích xuất |
+
+Đường dẫn chính:
+- `data/generated/19.32.2/media-assets/files/sfx/`
+- `data/generated/19.32.2/registry-assets/files/music/`
+
+Tên file cho biết một phần ngữ cảnh, ví dụ âm thanh giao diện, tiếng tấn công, nhạc trận đấu hoặc âm thanh nhân vật. Tên file không thay thế cho việc nghe và xác minh nội dung.
+
+### 6.2. Video — 2 tệp MP4
+
+- `video/TH17Upgrade.mp4`
+- `video/th18upgrade.mp4`
+
+Đường dẫn: `data/generated/19.32.2/media-assets/files/video/`
+
+## 7. Hiệu ứng, chuyển động và dữ liệu đồ họa kỹ thuật
+
+Có **5 tệp tài nguyên bổ sung** thuộc nhóm hiệu ứng/dữ liệu chạy trong game:
+
+| Định dạng | Số tệp | Vai trò |
+|---|---:|---|
+| ZFLEX | 1 | Dữ liệu hiệu ứng, có tệp phát hạt 3D |
+| SPE | 2 | Dữ liệu hiệu ứng |
+| SPG | 2 | Dữ liệu hiệu ứng |
+
+Ví dụ: `data/particle_emitters_3d.zflex`.
+
+Ngoài các file này, dữ liệu chuyển động còn xuất hiện trong bảng hoạt ảnh và các file GLB. Chưa phải mọi hiệu ứng đều đã được dựng thành bản xem trước trực quan.
+
+## 8. Phông chữ, shader và tài nguyên giao diện ứng dụng
+
+### 8.1. Phông chữ — 24 tệp
+
+- 21 tệp TTF.
+- 1 tệp OTF.
+- 2 tệp FNT.
+
+Dùng để hiển thị kiểu chữ và giao diện.
+
+### 8.2. Shader — 92 tệp
+
+Shader là chương trình đồ họa nhỏ dùng để tạo cách hiển thị bề mặt, ánh sáng và hiệu ứng hình ảnh. Đây không phải ảnh tĩnh.
+
+### 8.3. Tài nguyên Android/Flutter — 1.728 tệp
+
+Nhóm này gồm:
+
+- **918** tài nguyên Android: XML, chuỗi, cấu hình và tài nguyên hệ thống của ứng dụng.
+- **645** tài nguyên giao diện được đóng gói kèm ứng dụng.
+- **104** tệp nguồn logic game.
+- **32** tệp nguồn CSV logic.
+- **23** nguồn bản địa hóa.
+- **3** tệp metadata game.
+- **1** tệp dữ liệu chạy trong game.
+- **1** trang hỗ trợ.
+- **1** cấu hình thiết bị đồ họa.
+
+Đường dẫn: `data/generated/19.32.2/apk-resource-assets/files/`
+
+## 9. Tệp nguồn thô và dữ liệu kỹ thuật
+
+Có **167 tệp nguồn có cấu trúc** đã lưu, trong đó có bảng CSV, chỉ mục SCINDEX và cơ sở dữ liệu tài nguyên `assets.scdb`. Đây là nguồn để tạo chỉ mục ID, bảng logic và liên kết tài nguyên.
+
+Các thư mục quan trọng:
+
+| Thư mục | Nội dung |
+|---|---|
+| `tables/` | Bảng JSON đã chuẩn hóa từ CSV |
+| `sig-csv-decoded/` | Bảng CSV sau giải mã |
+| `scindex-catalog/` | Các bảng được giải mã từ SCINDEX |
+| `global-id-index/` | Chỉ mục GlobalID |
+| `id-index/` | Chỉ mục các loại ID/tên/khóa khác |
+| `asset-map/` | Bản đồ nối ID với tài nguyên |
+| `app-entity-index/` | Hồ sơ đối tượng theo nhóm |
+| `logic-asset-links/` | Liên kết từ trường logic tới container/ExportName |
+| `assetdata-links/` | Liên kết dữ liệu SWF, movie-clip, sound và texture |
+
+## 10. Những gì đã kiểm kê nhưng chưa được giải mã hoặc chưa thể xác nhận
+
+Để tránh nhầm lẫn, kho có phân biệt rõ các trường hợp sau:
+
+1. **Đã trích xuất và lưu:** có file trong kho, có đường dẫn và thông tin kiểm tra toàn vẹn.
+2. **Có metadata/tham chiếu:** biết tên, ID, UUID hoặc đường dẫn, nhưng chưa có file nhị phân tương ứng được xác minh.
+3. **Chưa giải quyết:** chưa thể nối chính xác dữ liệu logic với tài nguyên; hiện asset map còn **3 liên kết** như vậy.
+4. **Chưa xác minh artwork:** đã có danh sách ứng viên nhưng chưa được duyệt ghép vào đối tượng.
+5. **Payload chưa rõ định dạng:** có **1 tệp DAT (529.137 byte)** được giữ nguyên từ APK, chưa giải mã và không đưa vào chỉ mục ID.
+6. **Tệp bị loại có chủ đích:** 13 mục cấu hình/xác thực/dịch vụ/telemetry/tối ưu nền tảng được ghi lại metadata và lý do loại, không đưa vào thư mục tài nguyên game.
+
+### Mức độ hoàn tất APK
+
+- Đã hạch toán **6.136/6.136** mục trong APK ZIP, không còn mục ZIP chưa được hạch toán.
+- Trong đó **5.906** mục thuộc `assets/` và `res/`; **230** mục cấp gói ứng dụng chỉ lưu thông tin metadata.
+- **5.892** tệp payload đã được kiểm tra lại SHA-256, không có lỗi theo snapshot kỹ thuật.
+- Tuy vậy, trạng thái bao phủ ý nghĩa dữ liệu vẫn là **partial**: hạch toán đủ mục trong APK ZIP không có nghĩa đã giải mã được mọi định dạng, xác minh mọi artwork hoặc thu thập dữ liệu được tải từ máy chủ game.
+
+## 11. Cách các ứng dụng sử dụng kho
+
+Website, APK CoC ID LIO và bot Discord dùng chung kho GitHub, nhưng chỉ tải nhóm cần thiết:
+
+- Tra cứu đối tượng: dùng GlobalID và hồ sơ theo nhóm.
+- Tìm ảnh 2D: dùng asset map và tệp hình ảnh đã lưu; định dạng SC/SCTX cần bộ đọc phù hợp.
+- Hiển thị 3D: chỉ dùng mô hình/texture có tệp thực và liên kết đã xác minh; cần bộ dựng 3D.
+- Phát nhạc/hiệu ứng: dùng tệp OGG/MP3 đã trích xuất.
+- Phát video: dùng MP4.
+- Cập nhật phiên bản: đọc `data/latest.json` trước để biết catalog đang hoạt động.
+
+Kho GitHub là nguồn dữ liệu gốc. Không cần Cloudflare làm kho trung gian. Ứng dụng phải giữ cache theo phiên bản dữ liệu và không tự suy đoán liên kết còn thiếu.
+
+---
+
+**Đường dẫn dữ liệu gốc:** `data/generated/19.32.2/`  
+**Manifest phiên bản:** `data/latest.json`  
+**Nguồn thống kê:** các manifest trong từng nhóm tài nguyên và `docs/CURRENT-STATUS.md`.
