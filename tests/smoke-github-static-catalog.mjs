@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import { GitHubStaticArchiveClient } from "../integrations/javascript/coc-id-archive.mjs";
+
+const origin = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/";
+const shaPattern = /^[a-f0-9]{64}$/i;
+
+async function fetchJson(path) {
+  const url = origin + path.split("/").map(encodeURIComponent).join("/");
+  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  assert.equal(response.status, 200, "GitHub raw request failed for " + path);
+  const allowOrigin = response.headers.get("access-control-allow-origin");
+  assert.ok(
+    allowOrigin === "*" || allowOrigin === "https://example.com",
+    "GitHub raw response did not allow cross-origin browser reads for " + path
+  );
+  return response.json();
+}
+
+const latest = await fetchJson("data/latest.json");
+const active = latest.active_catalog;
+assert.ok(active, "latest pointer must contain active_catalog");
+assert.match(active.game_data_version, /^[0-9]+\.[0-9]+\.[0-9]+$/);
+
+const root = "data/generated/" + active.game_data_version + "/";
+const [globalManifest, assetMap] = await Promise.all([
+  fetchJson(root + "global-id-index/manifest.json"),
+  fetchJson(root + "asset-map/manifest.json"),
+]);
+
+assert.equal(globalManifest.game_version, active.game_data_version);
+assert.equal(assetMap.game_data_version, active.game_data_version);
+assert.ok(globalManifest.unique_global_id_count > 0);
+assert.ok(assetMap.asset_key_index_path);
+assert.ok(assetMap.chunks.by_global_id.length > 0);
+assert.equal(
+  assetMap.game_asset_reference_matched_count +
+    assetMap.game_asset_reference_unresolved_count,
+  assetMap.game_asset_reference_count
+);
+
+const client = new GitHubStaticArchiveClient();
+const catalog = await client.getCatalogInfo();
+assert.equal(catalog.gameDataVersion, active.game_data_version);
+
+const search = await client.searchGlobalIds("1000001", { limit: 5 });
+assert.ok(search.results.some((item) => item.globalId === "1000001"));
+
+const detail = await client.lookupGlobalId("1000001");
+assert.equal(detail.found, true);
+assert.equal(detail.globalId, "1000001");
+assert.ok(detail.globalIdRecord.references.length > 0);
+
+assert.ok(detail.assets.length > 0, "Town Hall lookup should resolve its real asset-map records");
+const stored = detail.assets.filter((asset) => asset.stored_in_repository === true);
+assert.ok(stored.length > 0, "Town Hall bundle should resolve to at least one stored, hash-verified asset record");
+for (const asset of stored) {
+  assert.match(String(asset.sha256 ?? "").toLowerCase(), shaPattern);
+  assert.ok(typeof asset.storage_path === "string" && asset.storage_path.length > 0);
+}
+
+console.log(JSON.stringify({
+  result: "PASS",
+  gameDataVersion: catalog.gameDataVersion,
+  sourceApkBuildVersion: catalog.sourceApkBuildVersion,
+  coverageStatus: catalog.coverageStatus,
+  uniqueGlobalIds: globalManifest.unique_global_id_count,
+  assetReferences: assetMap.game_asset_reference_count,
+  matchedReferences: assetMap.game_asset_reference_matched_count,
+  unresolvedReferences: assetMap.game_asset_reference_unresolved_count,
+  cors: "PASS",
+  liveGlobalIdSearch: "PASS",
+  liveGlobalIdLookup: "PASS",
+  storedAssetsWithSha256: stored.length
+}, null, 2));
