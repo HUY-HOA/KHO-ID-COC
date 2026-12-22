@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: coc-id-lio-logic-asset-links-rebuild
@@ -43,6 +43,26 @@ jobs:
             --catalog-root data/generated/19.32.2 \
             --output-json /tmp/logic-asset-links-rebuild-report.json \
             --output-csv /tmp/logic-asset-links-ability-pairs.csv
+
+      - name: Commit only the regenerated logic-asset-links directory to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git add -A data/generated/19.32.2/logic-asset-links
+          if ! git diff --cached --quiet; then
+            unexpected="$(git diff --cached --name-only | grep -v '^data/generated/19.32.2/logic-asset-links/' || true)"
+            test -z "$unexpected"
+            git diff --cached --check
+            git diff --cached --stat
+            git commit -m "data: rebuild APK logic asset crosswalk"
+            git push origin HEAD:refs/heads/main
+          else
+            echo "Regenerated crosswalk matches the committed output; no data commit needed."
+          fi
 
       - name: Upload rebuilt crosswalk and validation report
         uses: actions/upload-artifact@v4
