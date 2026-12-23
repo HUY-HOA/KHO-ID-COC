@@ -211,7 +211,7 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
         asset_map = link.get("asset_map") if isinstance(link.get("asset_map"), dict) else {}
         exact_map = (
             status == "matched_exact"
-            and str(asset_map.get("asset_path") or "") == str(candidate.get("asset_path") or "")
+            and canonical_audio_key(str(asset_map.get("asset_path") or asset_map.get("asset_filename") or "")) == key
             and bool(asset_map.get("stored_in_repository"))
             and str(asset_map.get("storage_path") or "") == str(candidate.get("stored_path") or "")
             and str(asset_map.get("sha256") or "").lower() == str(candidate.get("sha256") or "").lower()
