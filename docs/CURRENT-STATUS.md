@@ -826,3 +826,12 @@ The separate GLB structural audit still reports 422/422 container/integrity chec
 - Excluded metadata: 13 tệp SDK/authentication/telemetry/optimization được liệt kê trong `excluded-assets/manifest.json` cùng size/CRC32/SHA-256 và reason. Binary không được chép vào catalog public vì không phải nội dung game cần cho ID/artwork lookup.
 - Package-level metadata-only: 230 file entries gồm DEX/native libraries, signatures, package/library metadata. Bytes gốc vẫn nằm trong APK release nguồn; catalog không chép executable/platform payload vào thư mục game assets.
 - Catalog validator: 5.892/5.892 payload files được tính lại SHA-256, không lỗi. Artwork validator: `valid=true`, không errors. Overall coverage vẫn `partial` do binary không có trong APK, opaque references, 3 refs ambiguous và artwork mapping chưa được duyệt.
+
+## Bổ sung đánh giá phần còn thiếu — 23/12/2026
+
+Đợt rà soát tiếp theo được theo dõi tại [docs/REMAINING-APK-EXTRACTION.md](REMAINING-APK-EXTRACTION.md). Catalog nền vẫn là APK 19.32.4 / fingerprint 19.32.2; không thay đổi các binary nguồn hoặc trạng thái canonical chỉ để làm đẹp số liệu.
+
+- Âm thanh: 3.420 SCINDEX sound rows; 1.681 đã nối chính xác tới audio file lưu trong kho; 1.739 không tìm thấy exact path trong 1.681 audio attachments và 31 audio registry files hiện có. Công cụ audit mới kiểm tra cả exact path và size/SHA-256.
+- Texture SWF: phép nối exact 128-bit key hex với 6.515 UUID chuẩn hóa cho 0 match; 781 keys tiếp tục giữ opaque_unmapped để chờ schema/source relation.
+- Các gap đã xác nhận khác vẫn giữ nguyên: 462 SWF binary không có trong APK snapshot; 8.803 movie-clip rows phụ thuộc bundle chưa stored; 1.257 3D references metadata-only; 3 Town Hall base refs unresolved; artwork registry 0 VERIFIED mappings; 1 DAT payload preserved_unparsed.
+- Các con số “không có trong APK snapshot” chỉ áp dụng đúng APK/hash nêu trên. Không lấy dữ liệu cộng đồng hoặc server-side làm thay thế và không suy luận file bị thiếu từ tên.
