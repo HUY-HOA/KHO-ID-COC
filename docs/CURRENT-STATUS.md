@@ -835,3 +835,18 @@ The separate GLB structural audit still reports 422/422 container/integrity chec
 - Texture SWF: phép nối exact 128-bit key hex với 6.515 UUID chuẩn hóa cho 0 match; 781 keys tiếp tục giữ opaque_unmapped để chờ schema/source relation.
 - Các gap đã xác nhận khác vẫn giữ nguyên: 462 SWF binary không có trong APK snapshot; 8.803 movie-clip rows phụ thuộc bundle chưa stored; 1.257 3D references metadata-only; 3 Town Hall base refs unresolved; artwork registry 0 VERIFIED mappings; 1 DAT payload preserved_unparsed.
 - Các con số “không có trong APK snapshot” chỉ áp dụng đúng APK/hash nêu trên. Không lấy dữ liệu cộng đồng hoặc server-side làm thay thế và không suy luận file bị thiếu từ tên.
+
+## Trạng thái hoàn tất truy xuất APK — kiểm chứng 23/12/2026
+
+Chi tiết theo từng nhóm được lưu tại [docs/REMAINING-APK-EXTRACTION.md](REMAINING-APK-EXTRACTION.md). Kết quả mới nhất dưới đây được ưu tiên hơn các ghi chú điều tra cũ trong tài liệu này.
+
+- **Âm thanh:** workflow audit [51261172709](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51261172709) PASS. 3.420 sound rows; 1.681 asset-map key/storage pointers khớp chính xác tới audio binary; 1.739 refs chưa có asset-map và không có file exact trong audio inventory; 1.712 tệp audio đã được kiểm tra kích thước/SHA-256, 0 lỗi; 0 storage mismatch.
+- **SWF-texture:** 781 key rows đã được thử nối exact với SCINDEX value path, 6.515 UUID, 781 attachment IDs và 772 giá trị FNV mipmap khác nhau; 0 exact match ở các phép thử đó. Giữ `opaque_unmapped`; không gán SCTX theo số lượng trùng.
+- **SWF/movie-clip:** 803 SWF rows exact-linked; 341 binary lưu trong APK, 462 metadata-only/not present in APK. Movie-clip 26.675 rows; 17.872 thuộc bundle đã lưu, 8.803 thuộc bundle chưa lưu.
+- **3D:** 1.472 direct references trên 339 GlobalID; 215 binary đã lưu/hash-verified (49 GLB + 166 SCTX); 1.257 exact metadata-only (290 GLB + 967 SCTX), có UUID/path nhưng không có binary trong APK.
+- **Artwork:** 1.826 identities, 2.161 asset records, 0 VERIFIED mappings; 857 identities không có candidate link. Có 50 skin-icon direct refs và 42 scenery icon/thumbnail refs trong SCTX source-link report; đây là bằng chứng để review, chưa phải mappings được duyệt.
+- **Town Hall base exports:** 3 rows 1964/1966/1968 thiếu `OverrideSWF`; hai container candidates cùng exact match. Giữ unresolved vì source row không chọn container.
+- **Opaque DAT:** `assets/khbieklakjmh.dat`, 529.137 bytes, entropy cao, không có magic signature/standard-deflate candidate được xác minh. Đã bảo toàn nguyên bytes, chưa giải mã.
+- **Renderer:** 945/945 SCTX structure/payload checked, 422/422 GLB metadata decoded, 137 SC v6 info containers previewed (115 + 22); không đồng nghĩa mọi asset đã render trong Android hoặc được map artwork.
+
+**Kết luận phạm vi:** phần ID/bảng nguồn và phần payload có thật trong APK đã được kiểm kê/giải mã theo baseline. Các nhóm binary vắng trong APK hiện tại (1.739 sound files, 462 SWF, 8.803 movie-clip rows phụ thuộc bundle, 1.257 3D binaries) không thể được tạo bằng cách chạy lại cùng APK. Chỉ tiếp tục tìm quan hệ schema/decoder có bằng chứng, review artwork, và kiểm thử renderer; không lấy binary từ nguồn ngoài hoặc suy đoán mapping.
