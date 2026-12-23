@@ -482,3 +482,11 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - All 7 contact sheets were inspected. The mip-0 images are texture atlases/data maps, not assembled model materials. No UV/shader dependency is proven by the preview alone; no Android render test occurred.
 - All 138 binary candidates remain NEEDS_REVIEW. No artwork mapping, Base/role/level/form or runtime approval changed. Source binaries remain untouched.
 - Artifact `3d-companion-sctx-review-feabe9125fe2267bf2f052f124dd8dcb2971a886` contains 7 PNG contact sheets + JSON report; 14-day retention.
+### 3D SCTX cross-table link reconciliation — 23/12/2026
+
+
+### 3D SCTX cross-table link reconciliation — 23/12/2026
+
+- Refined the earlier “13 SCTX files outside logic/skins” finding by checking `3d-assets/3d-table-asset-links.json`.
+- Ten of the 13 paths have exact direct source-field links in `csv/3d`, covered by 24 refs, 6 GlobalIDs and 19 unique stored/verified assets (6 GLB +13 SCTX). IDs: 69000000 Mortar Rocket, 69000001 Mortar Rocket 2, 69000002 Mortar Rocket 5, 69000003 April25_RRAltProjectile, 69000004 April25_RRProjectile, 69000005 Firecracker Tower Projectile lvl1.
+- Three paths remain without exact source-field links across the two inspected tables: `grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`. They have asset-map path/UUID metadata only. Do not infer GlobalID/role from filename.
