@@ -292,3 +292,25 @@ All 340 files passed byte-integrity and PNG decode checks. All remain `NEEDS_REV
 No visual corruption or Pillow decoding error was observed in the contact sheets. Tiny 1x1 and small Android density variants are legitimate inventory entries; they must not be discarded simply because they are not useful as user-facing illustrations.
 
 Artifact `all-apk-png-review-f036605143aff16fdb8b1820ab1dd32248df2169` contains all 12 sheets and the integrity report; retention is 14 days. The preview does not approve item/Base/role/level/form mappings and does not prove Android runtime rendering.
+### 14. Kiểm toán header cho toàn bộ SC container — PASS
+
+
+### 14. Kiểm toán header cho toàn bộ SC container — PASS (23/12/2026)
+
+Workflow [51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51266755816) PASS; regression tests cho parser header SC cũng PASS.
+
+| Kiểm tra | Kết quả |
+|---|---:|
+| SC trong canonical artwork registry | 342 |
+| SC từ visual attachment | 341 |
+| SC trực tiếp trong nhóm 2D/UI | 1 (`supercell_id.sc`) |
+| Size + SHA-256 đúng | 342/342 |
+| Header SC v6 có descriptor range hợp lệ | 342/342 |
+| SC v5 candidate | 0 |
+| Header không hợp lệ/không xác định | 0 |
+
+Tất cả 342 tệp có magic `SC`, version field = 6, descriptor range nằm trong file. Kết quả này chỉ xác minh header và tính toàn vẹn; chưa đọc toàn bộ bảng/export, chưa chứng minh dependency sẵn sàng hoặc ảnh có thể render.
+
+Trong 342 container, **137 file `info_*.sc`** thuộc các nhóm đã được preview theo hai batch trước (115 + 22). Còn **205 SC container không phải info** (204 attachment + `2d-assets/files/sc/supercell_id.sc`) cần inventory/preview theo các nhóm nhân vật, công trình, nền cảnh, UI, hiệu ứng và sự kiện. Chưa render toàn bộ 205 file trong bước này.
+
+Artifact `apk-sc-container-header-audit-b1cdc3fb620d7ea2ab2527691f284188b09578ee` chứa báo cáo 342 header; retention 14 ngày. Không sửa SC source bytes hoặc artwork approval.
