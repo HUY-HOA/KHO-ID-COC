@@ -78,7 +78,7 @@ jobs:
               "all_15_source_evidence_rows_retained": len(evidence) == 15,
               "no_globalids_in_evidence": bool(evidence) and all(item.get("globalId") is None and item.get("identityContextStatus") == "no_direct_global_id" for item in evidence),
               "all_evidence_from_direct_source_fields": all(item.get("referenceOrigin") == "direct_source_field" for item in evidence),
-              "village_object_name_preserved": any(item.get("entityName") == "TraderCharacter" for item in evidence),
+              "village_ship_tid_preserved": any(item.get("tid") == "TID_VILLAGE_OBJECT_SHIP" and item.get("entityName") in {"Shipyard", "Shipyard2", "StageGateNext", "StageGatePrev"} for item in evidence),
               "capital_village_object_source_preserved": any(item.get("sourceTable") == "logic/capital_village_objects" for item in evidence),
               "all_12_source_exports_found": summary["matchedNoGlobalIdSourceExports"] == 12 and summary["missingNoGlobalIdSourceExports"] == 0,
               "no_dependency_blocked_container": summary["dependencyBlockedContainers"] == 0,
