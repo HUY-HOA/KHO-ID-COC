@@ -1233,3 +1233,17 @@ Workflow [51418189463](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514181
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-FIRECRACKER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-FIRECRACKER-SOURCE-LINKED-REVIEW.md).
+
+
+## Headhunter card `chr_headhunter.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51418806173](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51418806173) PASS; [artifact 17699910911](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51418806173/artifacts/17699910911), retained until 06/01/2027.
+
+- One SC v6 container: 23,760 bytes; SHA-256 `2c0834b7573e8c5fb2c622e0dbfb3fd0ca97d19461c5cd527f95caeff83df109`; parse OK.
+- Five direct-source-field rows from `logic/projectiles` (Headhunter_Card_lvl1–4 and tower backup), all preserve `globalId=null`; one exact ExportName `card_lvl1` found and rendered.
+- One rendered resource, three samples, one contact sheet.
+- 6/6 external SCTX dependencies verified by exact path/size/SHA-256 (370,285 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet opened; PNG samples are 14×14 px with non-empty alpha. The sprite is very small and still needs semantic review before approved card-image use.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-HEADHUNTER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-HEADHUNTER-SOURCE-LINKED-REVIEW.md).
