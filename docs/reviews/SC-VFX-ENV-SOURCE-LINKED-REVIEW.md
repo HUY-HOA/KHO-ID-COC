@@ -9,17 +9,17 @@
 
 ## Source evidence
 
-Five exact direct-source-field rows in `logic/projectiles` have `identity_context.status=no_direct_global_id`. They map to five unique exact movie-clip ExportNames:
+Five exact direct-source-field rows from `logic/projectiles` point to `sc/vfx_env.sc`. All five have `identity_context.status=no_direct_global_id`, and the preview evidence preserves `globalId: null`, original source row, projectile name, `SWF` field and exact assetdata movie-clip tuple.
 
-| Logic source row | Source Name | Exact ExportName | assetdata row |
-|---:|---|---|---:|
-| 466 | `RevengeTowerProjectile1` | `vfx_revengetower_Projectile` | 26098 |
-| 467 | `RevengeTowerProjectile2` | `vfx_revengetower_Projectile_02` | 26099 |
-| 468 | `RevengeTowerProjectile3` | `vfx_revengetower_Projectile_03` | 26100 |
-| 496 | `Inferno Candle Projectile` | `vfx_hotcandle_fire_02` | 26078 |
-| 543 | `SpikyTowerProjectile` | `vfx_env_building_logspinner_Projectile` | 26050 |
+| Logic source row | Projectile | Exact ExportName |
+|---:|---|---|
+| 466 | `RevengeTowerProjectile1` | `vfx_revengetower_Projectile` |
+| 467 | `RevengeTowerProjectile2` | `vfx_revengetower_Projectile_02` |
+| 468 | `RevengeTowerProjectile3` | `vfx_revengetower_Projectile_03` |
+| 496 | `Inferno Candle Projectile` | `vfx_hotcandle_fire_02` |
+| 543 | `SpikyTowerProjectile` | `vfx_env_building_logspinner_Projectile` |
 
-All rows preserve `globalId: null`, `identityContextStatus=no_direct_global_id`, direct source-field provenance, and the exact assetdata key. No GlobalID was inferred.
+No GlobalID was inferred or borrowed.
 
 ## Workflow and binary verification
 
@@ -32,28 +32,28 @@ Workflow [51410043771](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514100
 | SC header / parse | v6 / OK |
 | Exact no-GlobalID source exports | 5/5 |
 | Source evidence rows retained | 5/5 |
-| GlobalIDs assigned to these rows | 0 |
+| GlobalIDs assigned | 0 |
 | Rendered resources / sampled frames | 5 / 15 |
 | Contact sheets | 1 |
 | External SCTX dependencies | 9/9 verified |
-| Dependency bytes | 2,367,417 |
+| Dependency bytes | 2,366,417 |
 | Missing / unsupported dependencies | 0 / 0 |
 | Parse / render failures | 0 / 0 |
 | Source modified / artwork mappings created / runtime approval changed | No / 0 / No |
 
-All nine external SCTX entries passed exact canonical path, size and SHA-256 verification.
+All nine external texture records passed exact catalog path, size and SHA-256 checks.
 
-## Visual preview review
+## Visual review
 
-The contact sheet was opened. Visible previews include the three Revenge Tower projectile effects, Inferno Candle flame and Log Spinner projectile. Animation samples show multiple states of the same export. No blank tile or batch-wide rendering failure was observed.
+The one contact sheet was opened. It shows the hot-candle projectile/fire, the three Revenge Tower projectile variants and the Log Spinner projectile. The VFX sprites are small and/or highly transparent in the approximate offline renderer, but all five requested exports produced visible samples and the renderer reported no failure.
 
-The renderer is SC-Studio 0.6.2 approximate offline preview, not Titan Engine or Android game rendering. Visual appearance does not certify final in-game shader, blend mode, animation timing or exact gameplay behavior.
+This is SC-Studio 0.6.2 approximate offline preview, not Titan Engine or Android game rendering. No judgment is made about exact in-game brightness, shader, blend mode or animation behavior.
 
 ## Integrity and limits
 
-- All five direct source rows retain `globalId=null`.
+- All five source rows retain `globalId=null` and direct-source-field provenance.
 - All five exact ExportNames were found and rendered.
-- The canonical registry entry remains `NEEDS_REVIEW` with Base and role UNKNOWN.
-- No artwork mapping was promoted to VERIFIED; source SC/SCTX bytes and runtime approvals were unchanged.
+- The canonical asset record remains `NEEDS_REVIEW`, with Base/role UNKNOWN. No artwork mapping was promoted to VERIFIED.
+- Source SC/SCTX binaries, manifests and runtime approval were not changed.
 
-**Conclusion:** `vfx_env.sc` has a successful read-only preview for five exact environmental VFX exports, preserving all five source rows and verifying all nine external SCTX dependencies. This closes the targeted preview for this one container only; overall catalog coverage remains `partial`.
+**Conclusion:** `vfx_env.sc` has a successful read-only preview for five environment/projectile VFX exports with all nine external texture dependencies verified. The faintness of several sprites is a renderer/visual-review caveat, not a parse or render failure. Overall catalog coverage remains `partial`.

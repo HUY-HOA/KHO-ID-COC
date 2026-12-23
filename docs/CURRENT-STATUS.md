@@ -1177,3 +1177,16 @@ Workflow [51410043771](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514100
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-VFX-ENV-SOURCE-LINKED-REVIEW.md](reviews/SC-VFX-ENV-SOURCE-LINKED-REVIEW.md).
+
+
+## Environmental VFX `vfx_env.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51410043771](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51410043771) PASS; [artifact 17696620010](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51410043771/artifacts/17696620010), retained until 06/01/2027.
+
+- One SC v6 container: 85,892 bytes; SHA-256 `ef98ba3854453aa4ae5e714acd3605e56e0c3c29ef2321775ec2d868844bcc90`; parse OK.
+- Five direct-source-field rows from `logic/projectiles`, all without direct GlobalID; 5/5 unique exact ExportNames found and rendered; 15 sampled frames; all 5 evidence rows retain `globalId=null`.
+- 9/9 external SCTX dependencies verified by exact path/size/SHA-256 (2,366,417 bytes); no missing/unsupported textures, parse errors or render failures.
+- Contact sheet opened; it shows hot-candle fire, three Revenge Tower projectile variants and Log Spinner projectile. Several sprites are very small/faint in the offline renderer, but output samples exist and renderer reported success.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-VFX-ENV-SOURCE-LINKED-REVIEW.md](reviews/SC-VFX-ENV-SOURCE-LINKED-REVIEW.md).
