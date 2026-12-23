@@ -164,3 +164,29 @@ Những liên kết trực tiếp này là bằng chứng nguồn để tiếp t
 **Không thể trích binary từ đúng APK snapshot này:** 1.739 sound files chưa có trong audio inventory; 462 SWF bundles; 8.803 movie-clip rows phụ thuộc bundle chưa có; 1.257 3D binaries metadata-only. Muốn có binary thật cần một APK khác có chứa chúng hoặc một gói dữ liệu nguồn hợp lệ mới; không thể tạo ra bằng cách chạy lại giải nén cùng APK.
 
 **Điều chưa hoàn tất:** review trực quan và xác minh artwork mappings; thử nghiệm renderer Android thực tế; nếu có APK phiên bản mới thì kiểm kê fingerprint mới riêng, không trộn dữ liệu giữa phiên bản.
+
+### 9. SCTX 2D nguồn liên kết trực tiếp — preview PASS (23/12/2026)
+
+Workflow [51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51263516990) hoàn tất thành công trên nhánh audit; artifact `source-linked-2d-sctx-review-9981e0dc3b0fb713ce2dfba1a80c96583f09f3c4` được lưu 14 ngày.
+
+| Kiểm tra | Kết quả |
+|---|---:|
+| SCTX thuộc namespace 2D được chọn | 26 |
+| Binary size + SHA-256 xác minh lại | 26/26 |
+| ASTC mipmap-0 preview giải mã thành công | 26/26 |
+| Lỗi giải mã | 0 |
+| Contact sheet tạo ra | 2 |
+| Source-linked skin icon refs | 50 (50 GlobalID trực tiếp) |
+| Scenery icon/thumbnail refs | 42 (23 source records) |
+| Unique SCTX links exact | 25 |
+| SCTX chưa có source-field match | 1 (`image/water.sctx`) |
+
+Đã xem trực quan cả hai contact sheets:
+- 14 ảnh nền/cảnh quan và 11 biểu tượng nhân vật/anh hùng/hộ vệ hiển thị được.
+- 1 texture `water.sctx` giải mã được thành ảnh texture nước màu xanh; chưa có source-field match.
+- Không thấy ô preview bị lỗi giải mã hoặc trống ngoài vùng canvas không sử dụng của contact sheet thứ hai.
+
+**Giới hạn:** đây là kiểm tra hiển thị mipmap 0 của chính 26 file 2D; không xác nhận mọi mipmap, không chứng minh từng icon thuộc đúng cấp độ skin, không chuyển candidate thành VERIFIED, không tạo mapping artwork và không thay đổi runtime approval. Cả 26 asset vẫn `NEEDS_REVIEW`; 1 SCTX chưa nối nguồn vẫn là unresolved. Preview không thay thế kiểm thử renderer Android.
+
+Workflow hiện chỉ đọc file nguồn, không sửa binary SCTX hay registry. Artifact gồm 2 contact sheets và report JSON; có thể mở qua tab Artifacts của workflow ở liên kết phía trên.
+
