@@ -936,3 +936,31 @@ The report artifact from workflow [51267967091](https://github.com/HUY-HOA/KHO-I
 - All 12 contact sheets opened. They contain not only buildings but obstacles, traps, seasonal/event props and shadow exports. The `ShadowSWF` output is not the skin's full portrait/model.
 
 The initial run's strict validation expected only the 70 exports from `logic/buildings.SWF`, while the actual direct-GlobalID crosswalk across all tables correctly selected 180 exports. The rendering step succeeded; a corrected strict workflow run is required to mark the CI gate PASS. No artwork mapping or runtime approval changed; the source bytes remain unchanged.
+
+## Bổ sung preview SC v6 có GlobalID — 23/12/2026
+
+Các workflow preview bổ sung dùng đúng một container SC mỗi lượt, exact source path + GlobalID + ExportName; tất cả đều kiểm tra size/SHA-256, parse SC v6, dependency, render, và xác nhận không sửa source hoặc tạo artwork mapping.
+
+| Container | Source rows có GlobalID | Export duy nhất | Render thành công | Frame mẫu | Contact sheet | Workflow |
+|---|---:|---:|---:|---:|---:|---|
+| `sc/buildings.sc` | 233 evidence rows / 228 GlobalID | 180 | 180/180 | 333 | 12 | [51268801773](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51268801773) |
+| `sc/decos_cc.sc` | 82 | 82 | 82/82 | 86 | 3 | [51292425521](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51292425521) |
+| `sc/decos2.sc` | 28 | 28 | 28/28 | 68 | 3 | [51338118523](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51338118523) |
+| `sc/emotes.sc` | 40 | 35 | 35/35 | 95 | 4 | [51338714986](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51338714986) |
+| `sc/buildings2.sc` | 28 | 27 | 27/27 | 45 | 2 | [51339085241](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51339085241) |
+| `sc/ui_cc.sc` | 9 | 1 | 1/1 | 1 | 1 | [51339384394](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51339384394) |
+
+**Diễn giải số lượng:** source rows/GlobalID references không đồng nghĩa số ExportName duy nhất. Ví dụ emotes có 40 dòng nguồn cùng quy về 35 exports; ui_cc có 9 dòng nguồn dùng chung 1 export. Không tạo export hoặc artwork giả để làm số liệu bằng nhau.
+
+**Trạng thái kiểm tra:** sáu workflow trên hoàn tất PASS; không có export thiếu, dependency bị chặn hoặc lỗi parse/render. Preview dùng SC-Studio offline, không phải Titan Engine hoặc Android runtime renderer. Các contact sheets được xuất artifact trên Actions (hạn lưu 14 ngày); không tự động đồng nghĩa đã duyệt trực quan mapping. Artwork mapping vẫn 0 VERIFIED, candidate vẫn NEEDS_REVIEW, Base/role/level/form không được suy đoán.
+
+Tài liệu chi tiết từng container:
+- [Clan Capital obstacles](reviews/SC-DECO-CC-EXPORT-REVIEW.md)
+- [Village obstacles](reviews/SC-DECOS2-EXPORT-REVIEW.md)
+- [Emotes](reviews/SC-EMOTES-EXPORT-REVIEW.md)
+- [Second building bundle](reviews/SC-BUILDINGS2-EXPORT-REVIEW.md)
+- [Clan Capital UI](reviews/SC-UI-CC-EXPORT-REVIEW.md)
+
+**Còn lại trong nhóm SC:** 342 SC files có header hợp lệ. 137 `info_*.sc` đã preview theo các batch trước; 205 non-info SC cần được chia theo nhóm/container có nguồn tham chiếu. Trong đó các container nêu trên đã preview; `sc/ui.sc` là nhóm lớn riêng với 215 source references và cần được chia phạm vi hẹp. Các container không có direct GlobalID reference vẫn có thể chứa giao diện/nền/hiệu ứng nhưng không được tự gán thành item artwork.
+
+Không BUILD APK, không deploy website, không thay đổi kho Cloudflare, không merge PR trong đợt này.
