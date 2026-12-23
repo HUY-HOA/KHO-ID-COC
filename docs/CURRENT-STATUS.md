@@ -1042,3 +1042,17 @@ Workflow [51378710645](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/513787
 - Both candidates remain `NEEDS_REVIEW`; source unchanged; 0 mappings created; runtime approval unchanged.
 
 Detailed review: [SC-APRIL25-EXPORT-REVIEW.md](reviews/SC-APRIL25-EXPORT-REVIEW.md). Artifact expires 06/01/2027.
+
+
+## Direct GlobalID-linked SC container coverage reconciliation — 23/12/2026
+
+A full pass over all nine `logic-asset-links/inventory/part-*.json` chunks scanned 8,456 inventory rows and found 850 direct-GlobalID SC references across 127 unique SC paths: 115 `info_*.sc` paths and 12 other paths.
+
+- The 115 referenced info paths are covered by the previously previewed 137 info containers (two batches).
+- All nine non-info SC paths with binary present in the current APK catalog have targeted previews: `buildings.sc`, `ui.sc`, `decos_cc.sc`, `emotes.sc`, `buildings2.sc`, `decos2.sc`, `ui_cc.sc`, `building_bases.sc` and `april25.sc`.
+- Three other non-info paths have exact direct GlobalID + assetdata metadata but no binary in this APK snapshot: `hero_bk_lunar_dl_opt.sc` (4 GlobalIDs), `hero_aq_firetexture_dl_opt.sc` (1) and `hero_mp_soundofclash_dl_opt.sc` (1). Asset-map flags `present_in_apk=false` / `stored_in_repository=false`; no stored path or SHA-256 exists.
+- No placeholders or substitute assets were created. The exact ID/path/movie-clip references remain queryable as metadata, but cannot be rendered until a valid source APK/build supplies the exact binaries.
+
+Detailed source paths, GlobalIDs, UUIDs and preview run links: [SC-DIRECT-GLOBALID-COVERAGE-REVIEW.md](reviews/SC-DIRECT-GLOBALID-COVERAGE-REVIEW.md).
+
+This completes the targeted preview pass for stored SC containers reached by direct GlobalID references in the current APK inventory. It does not cover all non-info SC files without direct GlobalID evidence, all missing SWF/movie-clip binaries, or semantic artwork verification. Overall catalog coverage remains `partial`.
