@@ -923,3 +923,16 @@ Workflow [51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/512667
 - 137 `info_*.sc` containers already have SC v6 visual-preview batches (115 + 22); 205 non-info SC containers remain for targeted content/export preview (204 attachment files + direct 2D `supercell_id.sc`).
 
 This is header/integrity evidence only, not a full Document parser/dependency/render audit for all 342 files. No SC bytes, registry mappings or runtime approval were changed. Artifact `apk-sc-container-header-audit-b1cdc3fb620d7ea2ab2527691f284188b09578ee`, 14-day retention.
+
+
+## `sc/buildings.sc` — exact direct GlobalID export preview (23/12/2026)
+
+The report artifact from workflow [51267967091](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51267967091) records successful SC v6 parsing, exact dependency verification and rendering:
+- One SC v6 container; size 2,400,268 bytes; SHA-256 `a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a`.
+- 20,885 indexed resources; 3,076 declared export names.
+- 180/180 direct unique ExportNames found/rendered; 333 frame samples; 12 contact sheets; 0 parse/dependency/render failures.
+- Exact evidence totals: 233 source-reference rows, 228 distinct GlobalIDs and 180 unique exports. Split: `logic/buildings.SWF` 84 rows/84 IDs/70 exports; `logic/obstacles.SWF` 111/111/95; `logic/traps.SWF` 18/18/13; `logic/traps.BigPictureSWF` 5 additional reference rows; `logic/skins.ShadowSWF` 15/15/2.
+- All external SCTX textures were present and size/SHA-256 verified.
+- All 12 contact sheets opened. They contain not only buildings but obstacles, traps, seasonal/event props and shadow exports. The `ShadowSWF` output is not the skin's full portrait/model.
+
+The initial run's strict validation expected only the 70 exports from `logic/buildings.SWF`, while the actual direct-GlobalID crosswalk across all tables correctly selected 180 exports. The rendering step succeeded; a corrected strict workflow run is required to mark the CI gate PASS. No artwork mapping or runtime approval changed; the source bytes remain unchanged.
