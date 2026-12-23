@@ -7,6 +7,7 @@ on:
       - audit/complete-apk-extraction-gaps-2026-12-23
     paths:
       - ".github/workflows/preview-sc-buildings-globalid-exports.yml"
+      - "docs/REMAINING-APK-EXTRACTION.md"
 
 permissions:
   contents: read
@@ -93,6 +94,7 @@ jobs:
           PY
 
       - name: Upload building export previews and evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sc-buildings-globalid-preview-${{ github.sha }}
