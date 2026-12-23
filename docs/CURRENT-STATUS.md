@@ -1028,3 +1028,17 @@ Workflow [51377925959](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/513779
 - Candidate remains `NEEDS_REVIEW`; source unchanged; 0 mappings created; runtime approval unchanged.
 
 Detailed review: [SC-BUILDING-BASES-EXPORT-REVIEW.md](reviews/SC-BUILDING-BASES-EXPORT-REVIEW.md). The next exact GlobalID-linked non-info SC bundle identified for a separate preview is `sc/april25.sc` (two exports).
+
+
+## `april25.sc` — exact GlobalID exports preview PASS — 23/12/2026
+
+Workflow [51378710645](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51378710645) PASS; [artifact 17683240529](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51378710645/artifacts/17683240529).
+
+- Exact source links: `logic/obstacles` row 132, GlobalID `8000129` (`obstacle_april25`) → ExportName `obstacle_april25`, movie-clip row 11; and row 133, GlobalID `8000130` (`April25TombStone`) → ExportName `tombstone_april25`, movie-clip row 13. Both resolve to exact bundle path `sc/april25.sc` and UUID `4b18244b-d09a-61d0-30ce-2e6cf4f180b2`.
+- One SC v6 container selected; 52,716 bytes; SHA-256 `4559a222f77b966bf9fb1b07e02934f9a8a0add0166a26851fe8a173af1f7c01`; parse OK.
+- Both exact exports found and rendered (2/2), with four frame samples and one contact sheet; no missing export, dependency block, parse or render failure.
+- External dependency `april25_0.sctx` (467,078 bytes) passed exact path, size and SHA-256 verification.
+- Contact sheet and all four preview samples opened; both assets showed visible image content. This does not approve semantic artwork mapping or Android/Titan runtime rendering.
+- Both candidates remain `NEEDS_REVIEW`; source unchanged; 0 mappings created; runtime approval unchanged.
+
+Detailed review: [SC-APRIL25-EXPORT-REVIEW.md](reviews/SC-APRIL25-EXPORT-REVIEW.md). Artifact expires 06/01/2027.
