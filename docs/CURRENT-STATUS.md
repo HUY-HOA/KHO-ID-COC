@@ -910,3 +910,16 @@ Visual review of all sheets classifies the direct 2D PNG inventory as 2 debug-fo
 No visual corruption or decode failure observed. Small/density-specific files stay accounted for; do not promote an icon to an item artwork mapping from visual appearance or filename alone.
 
 Artifact `all-apk-png-review-f036605143aff16fdb8b1820ab1dd32248df2169` contains 12 sheets + report, retained 14 days.
+## SC container header audit — all candidates are v6 (23/12/2026)
+
+
+## SC container header audit — all candidates are v6 (23/12/2026)
+
+Workflow [51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51266755816) PASS with focused header-parser regression tests:
+- 342/342 canonical SC files size/SHA-256 verified.
+- 342/342 have `SC` magic, version=6 and structurally valid descriptor range.
+- 0 SC v5 candidates; 0 invalid/unknown headers.
+- Inventory split: 341 SC attachments + 1 direct 2D/UI SC file `2d-assets/files/sc/supercell_id.sc`.
+- 137 `info_*.sc` containers already have SC v6 visual-preview batches (115 + 22); 205 non-info SC containers remain for targeted content/export preview (204 attachment files + direct 2D `supercell_id.sc`).
+
+This is header/integrity evidence only, not a full Document parser/dependency/render audit for all 342 files. No SC bytes, registry mappings or runtime approval were changed. Artifact `apk-sc-container-header-audit-b1cdc3fb620d7ea2ab2527691f284188b09578ee`, 14-day retention.
