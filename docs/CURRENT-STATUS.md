@@ -1401,3 +1401,17 @@ Workflow [51430594096](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514305
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-SUPER-ARCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-ARCHER-SOURCE-LINKED-REVIEW.md).
+
+
+## Ram Rider projectile `chr_ram_rider.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51431418065](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51431418065) PASS; [artifact 17705170046](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51431418065/artifacts/17705170046), retained until 06/01/2027.
+
+- One SC v6 container: 9,772 bytes; SHA-256 `000cb826227146c7601ab49652083ac66a96ff5882bdf8cc5fac7200418aa09c`; parse OK.
+- One direct-source-field row from `logic/projectiles` (`RamRiderProjectile`), preserving `globalId=null`; exact ExportName `ram_rider_projectile` found and rendered.
+- One rendered resource, one frame, one contact sheet.
+- 1/1 external SCTX dependency `chr_ram_rider_0.sctx` verified by exact path/size/SHA-256 (192,128 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet/PNG opened; visible small circular/oval projectile (26×34 px), non-empty alpha.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-RAM-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-RAM-RIDER-SOURCE-LINKED-REVIEW.md).
