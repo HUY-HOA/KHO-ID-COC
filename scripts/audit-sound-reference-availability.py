@@ -65,7 +65,7 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_audio_inventory(root: Path) -> tuple[dict[str, list[dict[str, Any]]], dict[str, int]]:
+def load_audio_inventory(root: Path) -> tuple[dict[str, dict[str, list[dict[str, Any]]]], dict[str, int]]:
     media = read_json(root / "media-assets" / "attachments-manifest.json")
     registry = read_json(root / "registry-assets" / "manifest.json")
     media_assets = media.get("assets")
@@ -73,7 +73,10 @@ def load_audio_inventory(root: Path) -> tuple[dict[str, list[dict[str, Any]]], d
     if not isinstance(media_assets, list) or not isinstance(registry_files, list):
         raise SystemExit("Audio manifests must contain assets/files arrays")
 
-    inventory: dict[str, list[dict[str, Any]]] = {}
+    # Keep two exact indexes: relative asset path for references without an
+    # asset-map entry, and repository storage path for already-resolved keys.
+    by_exact_path: dict[str, list[dict[str, Any]]] = {}
+    by_storage_path: dict[str, list[dict[str, Any]]] = {}
     media_count = 0
     registry_audio_count = 0
 
@@ -89,18 +92,22 @@ def load_audio_inventory(root: Path) -> tuple[dict[str, list[dict[str, Any]]], d
             if category != "audio" and extension not in AUDIO_EXTENSIONS:
                 continue
             asset_path = str(item.get("asset_path") or item.get("asset_filename") or "")
-            if not asset_path:
-                raise SystemExit(f"Audio record in {origin} has no asset_path/asset_filename")
-            key = canonical_audio_key(asset_path)
+            storage_path = str(item.get("stored_path") or "")
+            if not asset_path or not storage_path:
+                raise SystemExit(f"Audio record in {origin} has no asset_path/asset_filename or stored_path")
             entry = dict(item)
             entry["_inventory_origin"] = origin
-            inventory.setdefault(key, []).append(entry)
+            by_exact_path.setdefault(canonical_audio_key(asset_path), []).append(entry)
+            by_storage_path.setdefault(storage_path, []).append(entry)
             if origin == "media-assets":
                 media_count += 1
             else:
                 registry_audio_count += 1
 
-    return inventory, {
+    return {
+        "by_exact_path": by_exact_path,
+        "by_storage_path": by_storage_path,
+    }, {
         "media_audio_files": media_count,
         "registry_audio_files": registry_audio_count,
     }
@@ -175,9 +182,12 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
         )
 
     inventory, inventory_counts = load_audio_inventory(root)
+    by_exact_path = inventory["by_exact_path"]
+    by_storage_path = inventory["by_storage_path"]
     matched = 0
     missing_from_inventory = 0
     inventory_present_without_exact_map = 0
+    mapped_binary_missing = 0
     ambiguous = 0
     missing_examples: list[dict[str, Any]] = []
     inventory_present_examples: list[dict[str, Any]] = []
@@ -188,15 +198,76 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
         if not source_path:
             raise SystemExit("Sound record has no source_path")
         key = canonical_audio_key(source_path)
-        candidates = inventory.get(key, [])
         link = record.get("link") if isinstance(record.get("link"), dict) else {}
         status = str(link.get("mapping_status") or "no_mapping_status")
         map_status_counts[status] = map_status_counts.get(status, 0) + 1
+        asset_map = link.get("asset_map") if isinstance(link.get("asset_map"), dict) else {}
 
+        if status == "matched_exact":
+            # The source SCINDEX sound key is exact to asset-map key
+            # apk-path:<source_path>. The stored manifest filename can retain
+            # original case (for example Alchemist_Activate.ogg) while the
+            # decoded SCINDEX path is lowercase. Follow the validated
+            # asset-map storage_path, not a case-mutated display path.
+            expected_key = "apk-path:" + source_path
+            storage_path = str(asset_map.get("storage_path") or "")
+            candidates = by_storage_path.get(storage_path, []) if storage_path else []
+            if len(candidates) > 1:
+                ambiguous += 1
+                continue
+            if not candidates:
+                mapped_binary_missing += 1
+                if len(missing_examples) < 25:
+                    missing_examples.append({
+                        "source_row_index": record.get("source_row_index"),
+                        "source_path": source_path,
+                        "asset_key": asset_map.get("asset_key"),
+                        "storage_path": storage_path,
+                        "status": "matched_asset_map_but_binary_missing_from_audio_manifest",
+                    })
+                continue
+
+            candidate = candidates[0]
+            exact_map = (
+                asset_map.get("asset_key") == expected_key
+                and bool(asset_map.get("stored_in_repository"))
+                and str(asset_map.get("storage_path") or "") == str(candidate.get("stored_path") or "")
+                and str(asset_map.get("sha256") or "").lower() == str(candidate.get("sha256") or "").lower()
+                and asset_map.get("present_in_apk") is True
+            )
+            if exact_map:
+                matched += 1
+            else:
+                inventory_present_without_exact_map += 1
+                if len(inventory_present_examples) < 25:
+                    inventory_present_examples.append({
+                        "source_row_index": record.get("source_row_index"),
+                        "source_path": source_path,
+                        "mapping_status": status,
+                        "expected_asset_key": expected_key,
+                        "actual_asset_key": asset_map.get("asset_key"),
+                        "inventory_storage_path": candidate.get("stored_path"),
+                        "asset_map_storage_path": asset_map.get("storage_path"),
+                    })
+            continue
+
+        # Unmapped rows have no storage pointer to follow. Only consider a
+        # case-sensitive full relative path; never match on basename/fuzzy
+        # or case-folded names.
+        candidates = by_exact_path.get(key, [])
         if len(candidates) > 1:
             ambiguous += 1
-            continue
-        if not candidates:
+        elif candidates:
+            inventory_present_without_exact_map += 1
+            if len(inventory_present_examples) < 25:
+                inventory_present_examples.append({
+                    "source_row_index": record.get("source_row_index"),
+                    "source_path": source_path,
+                    "mapping_status": status,
+                    "inventory_storage_path": candidates[0].get("stored_path"),
+                    "asset_map_storage_path": None,
+                })
+        else:
             missing_from_inventory += 1
             if len(missing_examples) < 25:
                 missing_examples.append({
@@ -205,31 +276,8 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
                     "source_key_hex": record.get("source_key_hex"),
                     "status": "no_exact_file_in_supplied_apk_audio_inventories",
                 })
-            continue
 
-        candidate = candidates[0]
-        asset_map = link.get("asset_map") if isinstance(link.get("asset_map"), dict) else {}
-        exact_map = (
-            status == "matched_exact"
-            and canonical_audio_key(str(asset_map.get("asset_path") or asset_map.get("asset_filename") or "")) == key
-            and bool(asset_map.get("stored_in_repository"))
-            and str(asset_map.get("storage_path") or "") == str(candidate.get("stored_path") or "")
-            and str(asset_map.get("sha256") or "").lower() == str(candidate.get("sha256") or "").lower()
-        )
-        if exact_map:
-            matched += 1
-        else:
-            inventory_present_without_exact_map += 1
-            if len(inventory_present_examples) < 25:
-                inventory_present_examples.append({
-                    "source_row_index": record.get("source_row_index"),
-                    "source_path": source_path,
-                    "mapping_status": status,
-                    "inventory_storage_path": candidate.get("stored_path"),
-                    "asset_map_asset_path": asset_map.get("asset_path"),
-                })
-
-    integrity = verify_inventory_files(root, inventory) if verify_hashes else {
+    integrity = verify_inventory_files(root, by_storage_path) if verify_hashes else {
         "unique_inventory_files_checked": 0,
         "inventory_files_missing": 0,
         "inventory_integrity_errors": 0,
@@ -243,13 +291,15 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
         "no_exact_file_in_supplied_apk_audio_inventories": missing_from_inventory,
         "exact_file_exists_but_asset_map_join_needs_review": inventory_present_without_exact_map,
         "ambiguous_exact_audio_path_matches": ambiguous,
+        "matched_asset_map_rows_missing_audio_manifest_binary": mapped_binary_missing,
         **inventory_counts,
         **integrity,
     }
-    if counts["sound_manifest_matched_exact"] != matched:
+    if counts["sound_manifest_matched_exact"] != matched + mapped_binary_missing + inventory_present_without_exact_map:
         raise SystemExit(
-            "Manifest matched_exact count does not equal exact path+asset-map+stored-file results: "
-            f"{counts['sound_manifest_matched_exact']} != {matched}"
+            "Manifest matched_exact count does not reconcile with asset-map storage pointers: "
+            f"{counts['sound_manifest_matched_exact']} != "
+            f"{matched + mapped_binary_missing + inventory_present_without_exact_map}"
         )
     if counts["sound_asset_map_missing"] != missing_from_inventory + inventory_present_without_exact_map + ambiguous:
         raise SystemExit("Manifest not_in_asset_map count does not reconcile with the exact inventory audit")
@@ -263,7 +313,10 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
         },
         "counts": counts,
         "method": {
-            "comparison": "case-sensitive exact relative path; strip only recognized terminal audio extension",
+            "comparison": (
+                "mapped sound rows follow exact asset-map asset_key/storage_path and SHA-256; "
+                "unmapped rows use case-sensitive exact full relative paths with known audio suffix normalization"
+            ),
             "inventories": [
                 "media-assets/attachments-manifest.json",
                 "registry-assets/manifest.json (audio category only)",
@@ -272,7 +325,8 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
             "meaning": (
                 "No exact match means the supplied APK-derived audio inventories contain no file for this "
                 "sound path. Source SCINDEX rows and opaque 128-bit keys are preserved; this audit does not "
-                "delete them or rewrite mapping status."
+                "delete them or rewrite mapping status. Original-case audio filenames may differ in case from the "
+                "SCINDEX path; mapped rows are validated through their exact asset-map key and storage pointer."
             ),
         },
         "mapping_status_counts": dict(sorted(map_status_counts.items())),
