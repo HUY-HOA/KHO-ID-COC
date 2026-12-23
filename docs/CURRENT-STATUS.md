@@ -1102,3 +1102,20 @@ Workflow [51383334136](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/513833
 - All 48 evidence rows keep `globalId=null`; no anchor GlobalID is borrowed; no artwork mapping is marked VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHARACTERS-SOURCE-LINKED-REVIEW.md](reviews/SC-CHARACTERS-SOURCE-LINKED-REVIEW.md).
+
+
+## Builder Base `buildings2.sc` — mixed GlobalID + source-only preview PASS — 24/12/2026
+
+Corrected workflow [51405068448](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51405068448) PASS; [artifact 17694145997](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51405068448/artifacts/17694145997), retained until 06/01/2027.
+
+- `buildings2.sc`: one SC v6 container, 256,960 bytes; SHA-256 `0420cc3fe04f99a0fcafcdf68b5fc730bfaf4b81344c0e5bcb5866bdf0d72ef6`; parser succeeded.
+- Direct GlobalID set: 27 exact exports, 27 evidence rows and 27 distinct IDs; all found.
+- No-GlobalID set: 160 direct-source-field evidence rows from logic tables; 57 unique exact ExportNames; all 160 preserve `globalId=null`; all 57 found.
+- The two sets overlap by one ExportName; 83 unique source-linked exports were rendered, producing 149 sampled frames and 5 contact sheets.
+- 4/4 external SCTX dependencies passed exact path/size/SHA-256 checks (10,003,296 bytes total); zero missing/unsupported dependencies and zero parse/render failures.
+- All five contact sheets opened and reviewed at overview level; Builder Base buildings/defenses/projectiles and hall/builders-hut art are visible. This is not Titan/Android runtime validation or semantic artwork approval.
+- No source bytes or canonical mappings changed; artwork verification remains `NEEDS_REVIEW`; runtime approval unchanged.
+
+The first run's validation was corrected because this bundle legitimately contains both 27 direct GlobalID exports and 57 no-GlobalID source exports. The successful rerun verifies the two evidence groups independently: [51405068448](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51405068448).
+
+Detailed review: [SC-BUILDINGS2-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS2-SOURCE-LINKED-REVIEW.md).
