@@ -1290,3 +1290,16 @@ Workflow [51420453402](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514204
 - Canonical asset remains `NEEDS_REVIEW`; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-RANDOM-REWARD-SOURCE-LINKED-REVIEW.md](reviews/SC-RANDOM-REWARD-SOURCE-LINKED-REVIEW.md).
+
+
+## Scenery bundles referenced by logic but absent from APK — metadata-only gaps — 24/12/2026
+
+Three exact SC paths are linked by direct source-field rows but have no binary in APK 19.32.4 and no stored repository path/hash. Their assets.scdb records are indexed by exact UUID and report `present_in_apk=false`, `stored_in_repository=false`.
+
+- `sc/scenery_barbarian_odyssey_dl_opt.sc`: assets.scdb row 1156, UUID `4b18244b-f8dd-e6a2-f80e-7d5cf78f4262`; 7 clickable logic rows with exact export-name metadata (`bo_clickable_a`–`g`), plus one `logic/village_backgrounds` source row without movie-clip evidence.
+- `sc/scenery_clickable_lny2025_dl_opt.sc`: assets.scdb row 1222, UUID `4b18244b-2890-6a6c-88b4-d6d413e3b01a`; 5 logic rows and 5 exact clickable export-name references.
+- `sc/scenery_clickable_ttrpg_dl_opt.sc`: assets.scdb row 1223, UUID `4b18244b-2c2a-736e-cca4-1cf825f6cab8`; 4 logic rows and 4 exact clickable export-name references.
+
+All 17 logic rows retain `globalId=null` and direct-source provenance. The 16 clickables have exact assetdata movie-clip metadata, but their SC binary is missing; none can be parsed or previewed. No empty placeholders or substitute assets were created. Re-extracting the same APK will not recover absent files.
+
+Detailed evidence: [SC-SCENERY-MISSING-BUNDLES-REVIEW.md](reviews/SC-SCENERY-MISSING-BUNDLES-REVIEW.md). Overall coverage remains `partial`.
