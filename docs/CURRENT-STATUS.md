@@ -1056,3 +1056,20 @@ A full pass over all nine `logic-asset-links/inventory/part-*.json` chunks scann
 Detailed source paths, GlobalIDs, UUIDs and preview run links: [SC-DIRECT-GLOBALID-COVERAGE-REVIEW.md](reviews/SC-DIRECT-GLOBALID-COVERAGE-REVIEW.md).
 
 This completes the targeted preview pass for stored SC containers reached by direct GlobalID references in the current APK inventory. It does not cover all non-info SC files without direct GlobalID evidence, all missing SWF/movie-clip binaries, or semantic artwork verification. Overall catalog coverage remains `partial`.
+
+
+## Clan Capital source-linked SC exports without direct GlobalID — 23/12/2026
+
+Workflow [51381165512](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51381165512) PASS; [artifact 17683545768](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51381165512/artifacts/17683545768), retained until 06/01/2027.
+
+- Added a controlled preview mode for exactly one SC container. It accepts only `identity_context.status=no_direct_global_id` and `reference_origin=direct_source_field`, retains Name/TID/InfoTID/source provenance, and leaves `globalId=null`. Continuation candidates are excluded.
+- `buildings_cc.sc`: 264 source references across five logic tables; 102 exact movie-clip evidence rows; 85 unique ExportNames; 85/85 found and rendered; 213 sampled frames; 8 contact sheets.
+- Container: 492,092 bytes; SHA-256 `38818e6ea411e286945235e94a4b622b6d32e616dd7c3da4fb7fc9a3cb6c35e8`; SC v6 parse passed.
+- 11/11 external SCTX dependencies passed exact path, size and SHA-256 checks (15,877,968 bytes total); no missing/unsupported textures or render failures.
+- All eight contact sheets opened and reviewed at overview level. The previews show Clan Capital buildings, barracks, spell factories, defenses, traps and projectiles. This is not semantic per-tile artwork approval or Android/Titan runtime validation.
+- Twelve source export references (eight distinct ExportNames) have no exact movie-clip export match and remain unresolved.
+- All 102 source evidence rows keep `globalId=null`; no GlobalID is inferred, no artwork mapping is created, source bytes remain unchanged and runtime approval remains unchanged. Canonical artwork candidates remain `NEEDS_REVIEW`.
+
+Detailed review: [SC-BUILDINGS-CC-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS-CC-SOURCE-LINKED-REVIEW.md).
+
+This extends the queryable Clan Capital source graph while preserving identity semantics. It does not mean all 264 source refs have a matched visual export or that the full community archive is complete.
