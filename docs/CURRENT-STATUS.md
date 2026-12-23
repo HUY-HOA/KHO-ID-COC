@@ -862,4 +862,16 @@ Workflow [51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/512635
 - Không tạo mapping, không gán Base/role/level/form, không đổi trạng thái `NEEDS_REVIEW` hoặc runtime approval. Đây là preview mip0, không phải Android/Titan Engine renderer test.
 
 Artifact: `source-linked-2d-sctx-review-9981e0dc3b0fb713ce2dfba1a80c96583f09f3c4` (2 PNG contact sheets + JSON report, retention 14 ngày). Workflow chỉ đọc source APK assets; không sửa dữ liệu nhị phân hoặc canonical artwork registry.
+## Shared skin-icon source links — review finding (23/12/2026)
+
+
+## Shared skin-icon source links — review finding (23/12/2026)
+
+Rà 50 dòng direct `logic/skins.Icon` trong `2d-assets/sctx-source-links.json` đối chiếu với bảng `tables/logic/skins.json` cho thấy 11 SCTX path duy nhất được dùng chung:
+- `bk_original.sctx`: 35 source rows; ngoài Barbarian King còn có nhiều pet, apprentice và nhân vật khác.
+- `guardian_longshot.sctx`: 4 source rows (Longshot, Sniffer, Logger, Returner).
+- `bc_original.sctx`: 2; `builder_original.sctx`: 2.
+- `aq_original.sctx`, `bm_original.sctx`, `dd_original.sctx`, `guardian_smasher.sctx`, `gw_original.sctx`, `mp_original.sctx`, `rc_original.sctx`: mỗi file 1 source row.
+
+Đây là exact field/path reuse trong APK, không phải bằng chứng rằng mỗi đối tượng có artwork riêng hoặc mọi hình xem trước đều mang đúng ngữ nghĩa nhân vật. Đặc biệt `bk_original.sctx` hiển thị chân dung Barbarian King nhưng được tham chiếu từ 35 GlobalID; giữ toàn bộ source rows, không tự phân phối ảnh theo tên gần giống và không tạo mapping VERIFIED. Các candidate vẫn `NEEDS_REVIEW`.
 
