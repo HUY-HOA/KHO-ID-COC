@@ -1317,3 +1317,17 @@ Workflow [51425271646](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514252
 - No placeholder frame or GlobalID was created; canonical asset stays `NEEDS_REVIEW`; source bytes/runtime approval unchanged.
 
 Detailed review: [SC-EVENT-WWE-CHEST-SOURCE-LINKED-REVIEW.md](reviews/SC-EVENT-WWE-CHEST-SOURCE-LINKED-REVIEW.md). Overall coverage remains `partial`.
+
+
+## Super Minion projectile and shadow `chr_super_minion.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51426195412](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51426195412) PASS; [artifact 17702696757](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51426195412/artifacts/17702696757), retained until 06/01/2027.
+
+- One SC v6 container: 5,600 bytes; SHA-256 `508247a91200fa581af5cf4acbb7ae9f73c5647e4aa8df8f3587d27682257132`; parse OK.
+- Two no-GlobalID source rows from `logic/projectiles`, four direct source-field evidence records; exact names `minion_rocket`, `minion_rocket_big`, `gargoyle_arrow_shadow`; all 3/3 rendered, all source rows retain `globalId=null`.
+- 3 rendered resources, 3 frames, one contact sheet.
+- 1/1 external SCTX `chr_super_minion_0.sctx` verified by exact path/size/SHA-256 (98,592 bytes); no missing/unsupported dependency or render failure.
+- All three PNGs opened: rocket 10×19 and big rocket 10×27 have visible non-empty alpha; shadow 17×16 has non-empty alpha but is faint (maximum alpha 91/255). Keep semantic shadow mapping under review.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-SUPER-MINION-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-MINION-SOURCE-LINKED-REVIEW.md).
