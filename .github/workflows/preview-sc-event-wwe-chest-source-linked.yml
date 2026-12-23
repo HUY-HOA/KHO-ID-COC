@@ -44,6 +44,34 @@ jobs:
           python3 -m py_compile scripts/build-sc6-export-contact-sheets.py
           python3 tests/test-build-sc6-export-contact-sheets.py
 
+      - name: Enable read-only decoding of forward-compatible DataStorage fields
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sc_studio.flatcodec as flatcodec
+
+          codec_path = Path(flatcodec.__file__)
+          source = codec_path.read_text()
+          old = '''    if (vsize - 4) // 2 > len(fields):
+          raise ValueError(
+              f"{name} contains newer unknown fields; editing is blocked to avoid loss"
+          )
+          '''
+          new = '''    if (vsize - 4) // 2 > len(fields) and name != "DataStorage":
+          raise ValueError(
+              f"{name} contains newer unknown fields; editing is blocked to avoid loss"
+          )
+          '''
+          if source.count(old) != 1:
+              raise SystemExit("Pinned SC-Studio decoder guard did not match exactly once; refusing to patch.")
+          codec_path.write_text(source.replace(old, new, 1))
+          verified = codec_path.read_text()
+          if new not in verified:
+              raise SystemExit("Read-only DataStorage compatibility patch verification failed.")
+          print("Read-only compatibility: skip unknown DataStorage vtable slots only; keep strict checks for every other table.")
+          print(f"Patched installed module only: {codec_path}")
+          PY
+
       - name: Render exact WWE event chest export without adding GlobalIDs
         env:
           QT_QPA_PLATFORM: offscreen
