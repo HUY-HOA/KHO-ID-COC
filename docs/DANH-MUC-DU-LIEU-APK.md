@@ -316,3 +316,23 @@ Ngoài 1.472 tham chiếu 3D trong `logic/skins`, APK còn có bảng `csv/3d` v
 Bảng này tham chiếu 19 đường dẫn tài nguyên duy nhất, gồm 6 GLB và 13 SCTX; tất cả 19 tệp đều đã có trong APK và được xác minh. Một số texture được dùng chung chính xác giữa hai đối tượng, ví dụ Mortar Rocket 2 dùng lại NormalMap và MaterialMap của Mortar Rocket 1.
 
 Trong 13 tệp SCTX nằm ngoài nhóm 125 đường dẫn của crosswalk `logic/skins`, 10 tệp đã được xác định qua bảng `csv/3d`. Còn 3 tệp Grand Warden (`grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`) hiện mới có đường dẫn/UUID trong asset map, chưa có trường nguồn trực tiếp được chứng minh trong hai crosswalk trên. Không tự gán chúng vào GlobalID Grand Warden.
+## Phân loại hình PNG sau khi xem trước
+
+
+## Phân loại hình PNG sau khi xem trước
+
+Đã mở và kiểm tra trực quan cả **12 bảng ảnh** của 340 tệp PNG. Workflow [51265385446](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51265385446) đã xác minh lại SHA-256/kích thước và giải mã 340/340 tệp, không có lỗi.
+
+### 269 tệp thuộc nhóm 2D/UI
+
+- **2 ảnh debug phông chữ**.
+- **10 ảnh hiệu ứng/đồ họa game**: atlas tài nguyên, mũi tên, vùng tầm ảnh hưởng, vệt/hiệu ứng và flare.
+- **257 ảnh giao diện ứng dụng Android**: nút chọn, nút radio, thanh trượt, tay nắm chọn chữ, nền menu, biểu tượng đăng nhập Google, biểu tượng hỗ trợ/chat, thông báo, trạng thái mất mạng/lỗi/tải lại và các kích thước launcher icon.
+
+Nhóm Android có nhiều bản cùng hình nhưng khác mật độ màn hình (`ldpi`, `mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`). Đây là các file riêng cần giữ đúng đường dẫn và không gộp chỉ vì hình trông giống nhau.
+
+### 71 tệp thuộc nhóm 3D
+
+Là các bản đồ môi trường và ánh sáng như `env_game`, `env_menu`, `env_wardrobe`, `irradiance_game`, `irradiance_menu` và các biến thể theo chủ đề/nhân vật. Chúng hỗ trợ ánh sáng/phản chiếu trong cảnh 3D; không phải hình chân dung công trình hoặc quân, cũng không thay thế mô hình GLB và texture SCTX theo model.
+
+**Trạng thái:** 340/340 file đạt kiểm tra kỹ thuật và xem trước; tất cả vẫn `NEEDS_REVIEW`. Chưa tạo mapping artwork hoặc cho phép runtime sử dụng tự động. Hình biểu tượng Barbarian trong launcher icon chỉ xác nhận đó là hình launcher của ứng dụng, không phải bằng chứng để gán ảnh cho mọi GlobalID Barbarian.
