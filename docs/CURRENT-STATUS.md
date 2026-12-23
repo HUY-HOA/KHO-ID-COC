@@ -1415,3 +1415,17 @@ Workflow [51431418065](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514314
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-RAM-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-RAM-RIDER-SOURCE-LINKED-REVIEW.md).
+
+
+## Zappy Wagon electric projectile `chr_zappy_wagon.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51432350781](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51432350781) PASS; [artifact 17702754674](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51432350781/artifacts/17702754674), retained until 06/01/2027.
+
+- One SC v6 container: 60,864 bytes; SHA-256 `0b383aff4abefe82d9ad6a306ed8b4d8ebfd53d4cd7dc4d7450ea987fed7e793`; parse OK.
+- One direct-source-field row from `logic/capital_projectiles` (`sparky_lightning_projectile`), preserving `globalId=null`; exact ExportName `sparky_attack_projectile` found and rendered.
+- One rendered resource, one frame, one contact sheet.
+- 1/1 external SCTX dependency `chr_zappy_wagon_0.sctx` verified by exact path/size/SHA-256 (3,004,476 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet/PNG opened; output is a non-empty dark-blue electric streak (113×40 px), but low contrast; semantic artwork mapping remains under review.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-ZAPPY-WAGON-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-ZAPPY-WAGON-SOURCE-LINKED-REVIEW.md).
