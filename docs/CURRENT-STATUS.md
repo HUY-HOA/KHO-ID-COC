@@ -875,3 +875,16 @@ Rà 50 dòng direct `logic/skins.Icon` trong `2d-assets/sctx-source-links.json` 
 
 Đây là exact field/path reuse trong APK, không phải bằng chứng rằng mỗi đối tượng có artwork riêng hoặc mọi hình xem trước đều mang đúng ngữ nghĩa nhân vật. Đặc biệt `bk_original.sctx` hiển thị chân dung Barbarian King nhưng được tham chiếu từ 35 GlobalID; giữ toàn bộ source rows, không tự phân phối ảnh theo tên gần giống và không tạo mapping VERIFIED. Các candidate vẫn `NEEDS_REVIEW`.
 
+
+## 3D companion SCTX preview — 23/12/2026
+
+Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51264313549) PASS. Namespace `3d-assets`:
+- 138/138 SCTX binaries được xác minh lại size/SHA-256.
+- 138/138 giải mã được ASTC mipmap level 0; 0 lỗi; tạo 7 contact sheets.
+- Trong logic 3D crosswalk có 166 stored SCTX references trỏ đến 125 unique SCTX paths; field counts: MaterialMap 49, NormalMap 49, Texture 49, EmissionMap 19.
+- Còn 967 SCTX logic refs metadata-only, thuộc tập 1.257 3D refs metadata-only (290 GLB + 967 SCTX); không có binary trong APK snapshot.
+- 13 SCTX files của namespace 3D không nằm trong 125 unique paths của logic/skins crosswalk hiện tại; giữ là inventory file đã trích, không tự gán cho GlobalID.
+
+Đã mở 7 contact sheets. Các file giải mã thành texture atlases và các map dữ liệu; preview không phải material/UV/shader validation hay Android runtime render. Toàn bộ 138 candidate vẫn `NEEDS_REVIEW`; không có mapping hoặc runtime approval nào thay đổi.
+
+Artifact: `3d-companion-sctx-review-feabe9125fe2267bf2f052f124dd8dcb2971a886` (7 PNG contact sheets + JSON report; retention 14 ngày).
