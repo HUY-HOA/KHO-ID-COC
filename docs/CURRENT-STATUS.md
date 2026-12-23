@@ -1135,3 +1135,17 @@ Workflow [51406396282](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514063
 - No source bytes changed; no artwork mappings created or promoted to VERIFIED; runtime approval unchanged.
 
 Detailed review: [SC-BUILDINGS-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS-SOURCE-LINKED-REVIEW.md).
+
+
+## Village objects `content.sc` — source-linked preview PASS — 24/12/2026
+
+Corrected workflow [51408031478](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51408031478) PASS; [artifact 17692769281](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51408031478/artifacts/17692769281), retained until 06/01/2027.
+
+- One SC v6 container: 29,856 bytes; SHA-256 `5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6`; parse OK.
+- 15 exact direct source-field rows across `logic/capital_village_objects` and `logic/village_objects`; all retain `globalId=null`.
+- 12 unique exact ExportNames; 12/12 found and rendered; 22 sampled frames; one contact sheet.
+- One external SCTX dependency verified by exact path/size/SHA-256 (228,528 bytes); no missing/unsupported texture or render failures.
+- Contact sheet opened; boat/shipyard objects, rowboats, stage gates, harbor and balloon bus previews are visible. Offline preview is not Titan/Android runtime validation or semantic artwork approval.
+- No source bytes changed; no artwork mapping created/promoted; runtime approval unchanged.
+
+The first run's validation referenced a character name not in this container. The check was corrected to the actual shipyard TID and the rerun passed. Detailed review: [SC-CONTENT-SOURCE-LINKED-REVIEW.md](reviews/SC-CONTENT-SOURCE-LINKED-REVIEW.md).
