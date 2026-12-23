@@ -1205,3 +1205,17 @@ Workflow [51417034434](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514170
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-ELEPHANT-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-ELEPHANT-RIDER-SOURCE-LINKED-REVIEW.md).
+
+
+## Super Hog Rider projectile `chr_super_hog_rider.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51417649248](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51417649248) PASS; [artifact 17696764328](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51417649248/artifacts/17696764328), retained until 06/01/2027.
+
+- One SC v6 container: 21,056 bytes; SHA-256 `6973ad28bb54a56487d50fcba9c746cc2a198b88e7ab7128e974d2912d4bb191`; parse OK.
+- 13 direct-source-field rows from `logic/projectiles` (JumpingRiderProjectile1–13), all retain `globalId=null`; one exact ExportName `super_h_rider_fly_projectile1` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 1/1 external SCTX dependency `chr_super_hog_rider_0.sctx` verified by exact path/size/SHA-256 (1,358,242 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet and PNGs opened; sprite samples are small (22×19–21 px) but non-empty, with visible alpha.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-SUPER-HOG-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-HOG-RIDER-SOURCE-LINKED-REVIEW.md).
