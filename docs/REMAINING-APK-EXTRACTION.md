@@ -189,4 +189,28 @@ Workflow [51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/512635
 **Giới hạn:** đây là kiểm tra hiển thị mipmap 0 của chính 26 file 2D; không xác nhận mọi mipmap, không chứng minh từng icon thuộc đúng cấp độ skin, không chuyển candidate thành VERIFIED, không tạo mapping artwork và không thay đổi runtime approval. Cả 26 asset vẫn `NEEDS_REVIEW`; 1 SCTX chưa nối nguồn vẫn là unresolved. Preview không thay thế kiểm thử renderer Android.
 
 Workflow hiện chỉ đọc file nguồn, không sửa binary SCTX hay registry. Artifact gồm 2 contact sheets và report JSON; có thể mở qua tab Artifacts của workflow ở liên kết phía trên.
+### 10. Kiểm tra việc dùng chung skin icon — exact source rows
+
+
+### 10. Kiểm tra việc dùng chung skin icon — exact source rows
+
+Rà 50 direct `logic/skins.Icon` references và đối chiếu lại các dòng gốc trong `tables/logic/skins.json`. Kết quả có **11 đường dẫn SCTX duy nhất** được dùng bởi 50 GlobalID; đây là quan hệ dùng chung ghi rõ trong source, không phải 50 ảnh khác nhau.
+
+| Đường dẫn SCTX | Số dòng nguồn trỏ tới | Nhận xét kiểm tra |
+|---|---:|---|
+| `bk_original.sctx` | **35** | Dùng chung cho nhiều dòng, trong đó có Barbarian King, nhiều thú cưng, thợ học việc và nhân vật khác |
+| `guardian_longshot.sctx` | **4** | Dùng chung cho Longshot, Sniffer, Logger và Returner |
+| `bc_original.sctx` | 2 | Hai dòng Battle Copter |
+| `builder_original.sctx` | 2 | Default Builder và Builder Guardian |
+| `aq_original.sctx` | 1 | Archer Queen |
+| `bm_original.sctx` | 1 | Battle Machine |
+| `dd_original.sctx` | 1 | Dragon Duke |
+| `guardian_smasher.sctx` | 1 | Smasher Guardian |
+| `gw_original.sctx` | 1 | Grand Warden |
+| `mp_original.sctx` | 1 | Minion Prince |
+| `rc_original.sctx` | 1 | Royal Champion |
+
+**Phát hiện cần review:** ảnh `bk_original.sctx` xem trước là chân dung Barbarian King, nhưng cùng đường dẫn được khai báo trong 35 dòng GlobalID, gồm cả nhiều nhân vật không phải Barbarian King. Báo cáo giữ nguyên từng source row và quan hệ dùng chung; không giả định ảnh đó là portrait đúng cho mọi nhân vật, không tự thay ảnh, không tạo mapping VERIFIED. Tương tự, bốn dòng guardian cùng tham chiếu `guardian_longshot.sctx` cần được giữ dưới dạng shared source reference cho tới khi semantics được xác nhận.
+
+Điều này giải thích vì sao 50 direct source references không đồng nghĩa 50 artwork riêng biệt. Exact source path là bằng chứng về trường `Icon` trong bảng gốc, không tự chứng minh ý nghĩa thị giác/role/level của candidate.
 
