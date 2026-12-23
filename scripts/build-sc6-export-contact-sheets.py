@@ -393,8 +393,16 @@ def sample_frame_indices(frame_count: int, max_samples: int) -> list[int]:
 def load_direct_global_id_export_candidates(
     catalog_root: Path,
     sc_candidates: list[dict[str, Any]],
+    *,
+    include_no_global_id_source_rows: bool = False,
 ) -> dict[str, dict[str, list[dict[str, Any]]]]:
-    """Load only exact SC exports directly referenced by a canonical item source row."""
+    """Load exact SC export links without inventing a GlobalID.
+
+    Optional no-GlobalID rows are accepted only when identity_context is
+    no_direct_global_id and the asset reference is a direct source field.
+    Continuation candidates remain excluded; TID/Name/source-row provenance
+    is retained and globalId remains null.
+    """
     links_root = catalog_root / "logic-asset-links"
     manifest_path = links_root / "manifest.json"
     require(manifest_path.is_file(), "logic-asset-links/manifest.json is missing")
@@ -421,17 +429,22 @@ def load_direct_global_id_export_candidates(
                 if not isinstance(record, dict):
                     continue
                 identity = record.get("identity_context") or {}
-                if identity.get("status") != "direct_global_id":
-                    # Continuation-row resources remain context-only and never
-                    # become direct GlobalID export-preview targets.
-                    continue
+                identity_status = str(identity.get("status") or "")
+                fields = record.get("raw_entity_fields") or {}
                 anchor = identity.get("anchor") or {}
-                global_id = str(anchor.get("global_id") or
-                                (record.get("raw_entity_fields") or {}).get("GlobalID") or "").strip()
-                if not global_id:
+                if identity_status == "direct_global_id":
+                    global_id = str(anchor.get("global_id") or fields.get("GlobalID") or "").strip()
+                    if not global_id:
+                        continue
+                elif include_no_global_id_source_rows and identity_status == "no_direct_global_id":
+                    global_id = ""
+                else:
+                    # Continuation rows never become identities.
                     continue
                 for reference in record.get("asset_references", []):
                     if not isinstance(reference, dict):
+                        continue
+                    if not global_id and reference.get("reference_origin") != "direct_source_field":
                         continue
                     for export in reference.get("movie_clip_exports", []):
                         if not isinstance(export, dict) or export.get("mapping_status") != "matched_exact":
@@ -445,12 +458,16 @@ def load_direct_global_id_export_candidates(
                         if not SAFE_NAME_RE.fullmatch(name) or name in {".", ".."}:
                             continue
                         by_storage.setdefault(storage, {}).setdefault(name, []).append({
-                            "globalId": global_id,
-                            "entityName": anchor.get("name"),
+                            "globalId": global_id or None,
+                            "identityContextStatus": identity_status,
+                            "entityName": anchor.get("name") or fields.get("Name"),
+                            "tid": fields.get("TID"),
+                            "infoTid": fields.get("InfoTID"),
                             "sourceTable": record.get("source_table"),
                             "sourceRowIndex": record.get("source_row_index"),
                             "sourceField": reference.get("source_field"),
                             "sourceValue": reference.get("source_value"),
+                            "referenceOrigin": reference.get("reference_origin"),
                             "exportField": export.get("export_field"),
                             "exportName": name,
                             "swfPath": swf_path,
@@ -500,9 +517,14 @@ def build_sc6_previews(
     rows: int = 6,
     only_storage_path: str | None = None,
     all_info_containers: bool = False,
+    no_global_id_source_links: bool = False,
 ) -> dict[str, Any]:
     require(not (only_storage_path is not None and all_info_containers),
             "single-container and all-info-container filters cannot be combined")
+    require(not (all_info_containers and no_global_id_source_links),
+            "info-container and no-GlobalID source-link modes cannot be combined")
+    require(not no_global_id_source_links or only_storage_path is not None,
+            "no-GlobalID source-link preview must target exactly one SC container")
     require(0 < scale <= 2, "scale must be in (0, 2]")
     require(max_animation_samples >= 1, "max_animation_samples must be positive")
     require(columns >= 1 and rows >= 1, "contact sheet columns/rows must be positive")
@@ -549,7 +571,11 @@ def build_sc6_previews(
                 f"Single-container filter must match exactly one canonical SC asset: {selected_storage}",
             )
             sc_candidates = selected_candidates
-        exports_by_storage = load_direct_global_id_export_candidates(root, sc_candidates)
+        exports_by_storage = load_direct_global_id_export_candidates(
+            root,
+            sc_candidates,
+            include_no_global_id_source_rows=no_global_id_source_links,
+        )
     if document_loader is None or renderer_factory is None or image_converter is None:
         Document, Renderer, pil_image, _app = load_sc_studio_runtime()
         document_loader = document_loader or Document.load
@@ -574,6 +600,16 @@ def build_sc6_previews(
         require(str(asset.get("sha256") or "").lower() == digest,
                 f"{storage}: registry SHA-256 mismatch")
         counts["integrityVerifiedBinaries"] += 1
+        requested_exports = exports_by_storage.get(storage, {})
+        direct_export_names = {
+            name for name, rows_for_name in requested_exports.items()
+            if any(item.get("globalId") for item in rows_for_name)
+        }
+        no_global_id_export_names = {
+            name for name, rows_for_name in requested_exports.items()
+            if any(item.get("identityContextStatus") == "no_direct_global_id"
+                   for item in rows_for_name)
+        }
         header = header_auditor.parse_sc_header(binary)
         row: dict[str, Any] = {
             "assetId": asset.get("assetId"),
@@ -587,7 +623,9 @@ def build_sc6_previews(
             "dependencyStatus": "NOT_CHECKED",
             "resourceCount": 0,
             "exportNameCount": 0,
-            "requestedDirectGlobalIdExportCount": len(exports_by_storage.get(storage, {})),
+            "requestedDirectGlobalIdExportCount": len(direct_export_names),
+            "requestedNoGlobalIdSourceExportCount": len(no_global_id_export_names),
+            "requestedSourceLinkedExportCount": len(requested_exports),
             "matchedRequestedExportCount": 0,
             "missingRequestedExportNames": [],
             "renderedResourceCount": 0,
@@ -601,10 +639,17 @@ def build_sc6_previews(
             result_rows.append(row)
             continue
         counts["scV6Candidates"] += 1
-        requested_exports = exports_by_storage.get(storage, {})
         if not requested_exports:
-            row["parseStatus"] = "SKIPPED_NO_DIRECT_GLOBAL_ID_EXPORT_CANDIDATES"
-            row["previewStatus"] = "NO_DIRECT_ITEM_EXPORTS"
+            row["parseStatus"] = (
+                "SKIPPED_NO_SOURCE_LINKED_EXPORT_CANDIDATES"
+                if no_global_id_source_links else
+                "SKIPPED_NO_DIRECT_GLOBAL_ID_EXPORT_CANDIDATES"
+            )
+            row["previewStatus"] = (
+                "NO_NO_GLOBAL_ID_SOURCE_EXPORTS"
+                if no_global_id_source_links else
+                "NO_DIRECT_ITEM_EXPORTS"
+            )
             counts["noDirectItemExportCandidates"] += 1
             result_rows.append(row)
             continue
@@ -660,8 +705,16 @@ def build_sc6_previews(
             matched_requested_names = set(resource_ids_by_export)
             row["matchedRequestedExportCount"] = len(matched_requested_names)
             row["missingRequestedExportNames"] = sorted(set(requested_exports) - matched_requested_names)
-            counts["matchedDirectItemExports"] += len(matched_requested_names)
-            counts["missingDirectItemExports"] += len(row["missingRequestedExportNames"])
+            matched_direct_names = matched_requested_names & direct_export_names
+            missing_direct_names = direct_export_names - matched_requested_names
+            matched_no_global_id_names = matched_requested_names & no_global_id_export_names
+            missing_no_global_id_names = no_global_id_export_names - matched_requested_names
+            row["missingDirectGlobalIdExportNames"] = sorted(missing_direct_names)
+            row["missingNoGlobalIdSourceExportNames"] = sorted(missing_no_global_id_names)
+            counts["matchedDirectItemExports"] += len(matched_direct_names)
+            counts["missingDirectItemExports"] += len(missing_direct_names)
+            counts["matchedNoGlobalIdSourceExports"] += len(matched_no_global_id_names)
+            counts["missingNoGlobalIdSourceExports"] += len(missing_no_global_id_names)
             for resource_id in sorted(doc.index):
                 kind, _raw = doc.index[resource_id]
                 if kind not in {"movieclips", "shapes", "textfields"}:
@@ -749,6 +802,7 @@ def build_sc6_previews(
         "selection": {
             "scope": (
                 "info-containers-batch" if all_info_containers
+                else "single-container-no-global-id-source-links" if no_global_id_source_links
                 else "single-container" if only_storage_path is not None
                 else "all-eligible-containers"
             ),
@@ -757,6 +811,7 @@ def build_sc6_previews(
                 "attachment-assets/files/sc/info_*.sc" if all_info_containers else None
             ),
             "selectionRequiresDirectGlobalIdExportEvidence": all_info_containers,
+            "selectionRequiresExactDirectSourceFieldEvidence": no_global_id_source_links,
         },
         "runtimeApprovalChanged": False,
         "artworkMappingsCreated": 0,
@@ -772,12 +827,23 @@ def build_sc6_previews(
             "integrityVerifiedBinaries": counts["integrityVerifiedBinaries"],
             "scV6Candidates": counts["scV6Candidates"],
             "directItemExportCandidateContainers": sum(
-                bool(exports_by_storage.get(str(asset.get("storagePath") or "")))
+                any(item.get("globalId") for rows_for_name in
+                    exports_by_storage.get(str(asset.get("storagePath") or ""), {}).values()
+                    for item in rows_for_name)
+                for asset in sc_candidates
+            ),
+            "noGlobalIdSourceExportCandidateContainers": sum(
+                any(item.get("identityContextStatus") == "no_direct_global_id"
+                    for rows_for_name in
+                    exports_by_storage.get(str(asset.get("storagePath") or ""), {}).values()
+                    for item in rows_for_name)
                 for asset in sc_candidates
             ),
             "noDirectItemExportCandidates": counts["noDirectItemExportCandidates"],
             "matchedDirectItemExports": counts["matchedDirectItemExports"],
             "missingDirectItemExports": counts["missingDirectItemExports"],
+            "matchedNoGlobalIdSourceExports": counts["matchedNoGlobalIdSourceExports"],
+            "missingNoGlobalIdSourceExports": counts["missingNoGlobalIdSourceExports"],
             "parsedV6Containers": counts["parsedV6Containers"],
             "v6ParseFailures": counts["v6ParseFailures"],
             "dependencyBlockedContainers": counts["dependencyBlockedContainers"],
@@ -799,7 +865,12 @@ def build_sc6_previews(
         ],
         "containers": result_rows,
         "notes": [
-            "Only exact SC v6 header candidates with direct GlobalID-to-SWF ExportName references are opened for visual preview.",
+            (
+                "No-GlobalID mode includes only identity_context.status=no_direct_global_id and "
+                "reference_origin=direct_source_field; globalId remains null and no anchor ID is borrowed."
+                if no_global_id_source_links else
+                "Only exact SC v6 header candidates with direct GlobalID-to-SWF ExportName references are opened for visual preview."
+            ),
             "The preview set is restricted to exact movie-clip tuples already recorded in logic-asset-links; unreferenced bundle exports are not exhaustively rendered.",
             "External textures must have exact catalog paths and matching size/SHA-256; external SCTX is decoded only after SCTX container/mipmap checks.",
             "The offline renderer samples frame 0, middle and last for animated exports by default; it does not render every animation frame.",
@@ -827,7 +898,12 @@ def main() -> int:
     parser.add_argument(
         "--all-info-containers",
         action="store_true",
-        help="Process exactly the 115 canonical attachment-assets/files/sc/info_*.sc containers.",
+        help="Process canonical attachment-assets/files/sc/info_*.sc containers.",
+    )
+    parser.add_argument(
+        "--no-global-id-source-links",
+        action="store_true",
+        help="Preview exact direct-source-field exports from rows without direct GlobalID, preserving TID/Name without inferring an ID; requires one --only-storage-path.",
     )
     args = parser.parse_args()
     try:
@@ -839,6 +915,7 @@ def main() -> int:
             rows=args.rows,
             only_storage_path=args.only_storage_path,
             all_info_containers=args.all_info_containers,
+            no_global_id_source_links=args.no_global_id_source_links,
         )
     except Sc6PreviewError as exc:
         print(f"SC6 PREVIEW AUDIT FAILED: {exc}", file=sys.stderr)

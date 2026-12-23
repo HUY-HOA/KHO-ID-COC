@@ -206,6 +206,113 @@ class Sc6PreviewTests(unittest.TestCase):
         self.assertEqual(result["summary"]["noDirectItemExportCandidates"],1)
         self.assertEqual(result["summary"]["parsedV6Containers"],0)
 
+    def test_no_global_id_direct_source_field_renders_without_assigning_global_id(self):
+        root,registry,sc=self.fixture()
+        write_json(root/"logic-asset-links/tables/buildings/part-0001.json",{
+            "records":[{
+                "source_table":"logic/capital_buildings",
+                "source_row_index":3,
+                "identity_context":{"status":"no_direct_global_id","anchor":None},
+                "raw_entity_fields":{
+                    "Name":"Capital Hall",
+                    "TID":"TID_CAPBUILD_CAPHQ",
+                    "InfoTID":"TID_CAPBUILD_CAPHQ_INFO",
+                    "BuildingLevel":"1",
+                },
+                "asset_references":[{
+                    "source_field":"SWF",
+                    "source_value":"sc/buildings.sc",
+                    "reference_origin":"direct_source_field",
+                    "movie_clip_exports":[{
+                        "mapping_status":"matched_exact",
+                        "export_name":"cannon_default",
+                        "swf_path":"sc/buildings.sc",
+                        "source_table":"assetdata.scindex/movie-clip",
+                        "source_row_index":4542,
+                        "assetdata_key_hex":"11"*16,
+                        "bundle_asset":{
+                            "asset_key":"uuid:sc",
+                            "storage_path":sc.relative_to(root).as_posix(),
+                        },
+                    }],
+                }],
+            }],
+        })
+        result=MODULE.build_sc6_previews(
+            root,registry,root/"out",
+            document_loader=lambda path:FakeDoc(),
+            renderer_factory=FakeRenderer,
+            image_converter=lambda image:image,
+            only_storage_path=sc.relative_to(root).as_posix(),
+            no_global_id_source_links=True,
+        )
+        container=result["containers"][0]
+        evidence=container["requestedExportEvidence"][0]
+        self.assertEqual(result["selection"]["scope"],"single-container-no-global-id-source-links")
+        self.assertTrue(result["selection"]["selectionRequiresExactDirectSourceFieldEvidence"])
+        self.assertEqual(result["summary"]["directItemExportCandidateContainers"],0)
+        self.assertEqual(result["summary"]["noGlobalIdSourceExportCandidateContainers"],1)
+        self.assertEqual(result["summary"]["matchedDirectItemExports"],0)
+        self.assertEqual(result["summary"]["missingDirectItemExports"],0)
+        self.assertEqual(result["summary"]["matchedNoGlobalIdSourceExports"],1)
+        self.assertEqual(result["summary"]["missingNoGlobalIdSourceExports"],0)
+        self.assertEqual(container["requestedDirectGlobalIdExportCount"],0)
+        self.assertEqual(container["requestedNoGlobalIdSourceExportCount"],1)
+        self.assertEqual(container["requestedSourceLinkedExportCount"],1)
+        self.assertIsNone(evidence["globalId"])
+        self.assertEqual(evidence["identityContextStatus"],"no_direct_global_id")
+        self.assertEqual(evidence["entityName"],"Capital Hall")
+        self.assertEqual(evidence["tid"],"TID_CAPBUILD_CAPHQ")
+        self.assertEqual(evidence["infoTid"],"TID_CAPBUILD_CAPHQ_INFO")
+        self.assertEqual(evidence["referenceOrigin"],"direct_source_field")
+        self.assertTrue(result["previewOnly"])
+        self.assertFalse(result["sourceModified"])
+        self.assertEqual(result["artworkMappingsCreated"],0)
+
+    def test_no_global_id_mode_excludes_continuation_row_path_candidates(self):
+        root,registry,sc=self.fixture()
+        write_json(root/"logic-asset-links/tables/buildings/part-0001.json",{
+            "records":[{
+                "source_table":"logic/capital_buildings",
+                "source_row_index":4,
+                "identity_context":{"status":"no_direct_global_id","anchor":None},
+                "raw_entity_fields":{"Name":"Capital District","TID":"TID_CAPBUILD_DISTRICT"},
+                "asset_references":[{
+                    "source_field":"SWF",
+                    "source_value":"sc/buildings.sc",
+                    "reference_origin":"continuation_row_path_candidate",
+                    "movie_clip_exports":[{
+                        "mapping_status":"matched_exact",
+                        "export_name":"cannon_default",
+                        "swf_path":"sc/buildings.sc",
+                        "bundle_asset":{"storage_path":sc.relative_to(root).as_posix()},
+                    }],
+                }],
+            }],
+        })
+        result=MODULE.build_sc6_previews(
+            root,registry,root/"out",
+            document_loader=lambda path: (_ for _ in ()).throw(AssertionError("continuation candidate must not render")),
+            renderer_factory=FakeRenderer,
+            image_converter=lambda image:image,
+            only_storage_path=sc.relative_to(root).as_posix(),
+            no_global_id_source_links=True,
+        )
+        self.assertEqual(result["summary"]["noGlobalIdSourceExportCandidateContainers"],0)
+        self.assertEqual(result["summary"]["noDirectItemExportCandidates"],1)
+        self.assertEqual(result["summary"]["parsedV6Containers"],0)
+
+    def test_no_global_id_mode_requires_one_exact_container(self):
+        root,registry,_sc=self.fixture()
+        with self.assertRaisesRegex(MODULE.Sc6PreviewError,"must target exactly one"):
+            MODULE.build_sc6_previews(
+                root,registry,root/"out",
+                document_loader=lambda path:FakeDoc(),
+                renderer_factory=FakeRenderer,
+                image_converter=lambda image:image,
+                no_global_id_source_links=True,
+            )
+
     def test_single_and_batch_filters_cannot_be_combined(self):
         root,registry,sc=self.fixture()
         with self.assertRaisesRegex(MODULE.Sc6PreviewError,"cannot be combined"):
