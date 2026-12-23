@@ -1073,3 +1073,17 @@ Workflow [51381165512](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/513811
 Detailed review: [SC-BUILDINGS-CC-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS-CC-SOURCE-LINKED-REVIEW.md).
 
 This extends the queryable Clan Capital source graph while preserving identity semantics. It does not mean all 264 source refs have a matched visual export or that the full community archive is complete.
+
+
+## Shop/resource/shield source-linked icons without direct GlobalID — 23/12/2026
+
+Workflow [51382464556](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51382464556) PASS; [artifact 17682453442](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51382464556/artifacts/17682453442), retained until 06/01/2027.
+
+- Added a one-container preview for exact source-field references without direct GlobalID, preserving the source row and TID/Name; `globalId` remains null.
+- `shop.sc`: 39 source rows from `logic/random_rewards` (24), `logic/resources` (6) and `logic/shields` (9); 24 unique exact ExportNames; 24/24 rendered; 24 frames; one contact sheet.
+- Container: 204,408 bytes; SHA-256 `e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852`; SC v6 parse passed.
+- 4/4 external SCTX dependencies verified by exact path/size/SHA-256 (5,666,480 bytes total); zero dependency or render failures.
+- Contact sheet opened; gold/elixir/dark-elixir/ore/resource and shield icons displayed. Preview is not a full in-game UI test.
+- All 39 evidence rows retain `globalId=null` and direct-source provenance; no mapping was set VERIFIED, source data unchanged and runtime approval unchanged.
+
+Detailed review: [SC-SHOP-SOURCE-LINKED-REVIEW.md](reviews/SC-SHOP-SOURCE-LINKED-REVIEW.md).
