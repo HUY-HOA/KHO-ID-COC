@@ -68,18 +68,24 @@ jobs:
           summary = report["summary"]
           container = report["containers"][0]
           evidence = container.get("requestedExportEvidence", [])
+          direct_evidence = [item for item in evidence if item.get("identityContextStatus") == "direct_global_id"]
+          no_global_id_evidence = [item for item in evidence if item.get("identityContextStatus") == "no_direct_global_id"]
           checks = {
               "exactly_one_selected_container": summary["scCandidates"] == 1,
               "binary_size_and_sha256_verified": summary["integrityVerifiedBinaries"] == 1,
               "container_parsed_as_sc_v6": summary["parsedV6Containers"] == 1,
-              "no_direct_globalid_candidate_claimed": summary["directItemExportCandidateContainers"] == 0,
+              "one_direct_globalid_candidate_container": summary["directItemExportCandidateContainers"] == 1,
               "one_no_globalid_source_link_candidate_container": summary["noGlobalIdSourceExportCandidateContainers"] == 1,
-              "expected_57_unique_exact_source_exports": container["requestedNoGlobalIdSourceExportCount"] == 57,
-              "all_160_source_evidence_rows_retained": len(evidence) == 160,
-              "no_globalids_in_evidence": bool(evidence) and all(item.get("globalId") is None and item.get("identityContextStatus") == "no_direct_global_id" for item in evidence),
-              "all_evidence_from_direct_source_fields": all(item.get("referenceOrigin") == "direct_source_field" for item in evidence),
-              "builder_base_task_source_preserved": any(item.get("tid") == "TID_CLANGAMES_TASK_DESTROY_BB_BUILDERHALL" for item in evidence),
-              "all_57_source_exports_found": summary["matchedNoGlobalIdSourceExports"] == 57 and summary["missingNoGlobalIdSourceExports"] == 0,
+              "expected_27_exact_globalid_exports": container["requestedDirectGlobalIdExportCount"] == 27 and summary["matchedDirectItemExports"] == 27 and summary["missingDirectItemExports"] == 0,
+              "all_27_globalid_evidence_rows_valid": len(direct_evidence) == 27 and len({item.get("globalId") for item in direct_evidence}) == 27 and all(item.get("globalId") for item in direct_evidence),
+              "expected_57_unique_no_globalid_exports": container["requestedNoGlobalIdSourceExportCount"] == 57,
+              "all_160_no_globalid_source_evidence_rows_retained": len(no_global_id_evidence) == 160,
+              "all_no_globalid_evidence_keeps_id_null": bool(no_global_id_evidence) and all(item.get("globalId") is None for item in no_global_id_evidence),
+              "all_no_globalid_evidence_has_correct_status": all(item.get("identityContextStatus") == "no_direct_global_id" for item in no_global_id_evidence),
+              "all_no_globalid_evidence_from_direct_source_fields": all(item.get("referenceOrigin") == "direct_source_field" for item in no_global_id_evidence),
+              "builder_base_task_source_preserved": any(item.get("tid") == "TID_CLANGAMES_TASK_DESTROY_BB_BUILDERHALL" for item in no_global_id_evidence),
+              "all_57_no_globalid_source_exports_found": summary["matchedNoGlobalIdSourceExports"] == 57 and summary["missingNoGlobalIdSourceExports"] == 0,
+              "83_unique_source_linked_exports_rendered": container["requestedSourceLinkedExportCount"] == 83 and container["matchedRequestedExportCount"] == 83 and container["renderedResourceCount"] == 83,
               "no_dependency_blocked_container": summary["dependencyBlockedContainers"] == 0,
               "no_render_failures": summary["resourceRenderFailures"] == 0 and summary["partialRenderContainers"] == 0,
               "source_not_modified": report["sourceModified"] is False,
