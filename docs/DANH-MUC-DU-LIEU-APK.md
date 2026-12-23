@@ -336,3 +336,19 @@ Nhóm Android có nhiều bản cùng hình nhưng khác mật độ màn hình 
 Là các bản đồ môi trường và ánh sáng như `env_game`, `env_menu`, `env_wardrobe`, `irradiance_game`, `irradiance_menu` và các biến thể theo chủ đề/nhân vật. Chúng hỗ trợ ánh sáng/phản chiếu trong cảnh 3D; không phải hình chân dung công trình hoặc quân, cũng không thay thế mô hình GLB và texture SCTX theo model.
 
 **Trạng thái:** 340/340 file đạt kiểm tra kỹ thuật và xem trước; tất cả vẫn `NEEDS_REVIEW`. Chưa tạo mapping artwork hoặc cho phép runtime sử dụng tự động. Hình biểu tượng Barbarian trong launcher icon chỉ xác nhận đó là hình launcher của ứng dụng, không phải bằng chứng để gán ảnh cho mọi GlobalID Barbarian.
+## Kiểm tra định dạng các container SC
+
+
+## Kiểm tra định dạng các container SC
+
+Đã kiểm tra toàn bộ **342 tệp SC** có trong danh mục tài nguyên:
+
+- 341 tệp SC nằm trong nhóm hình ảnh đính kèm.
+- 1 tệp `supercell_id.sc` nằm trong nhóm 2D/UI trực tiếp.
+- 342/342 tệp đã xác minh kích thước và SHA-256.
+- 342/342 có chữ ký `SC`, phiên bản container **v6**, vùng descriptor hợp lệ.
+- Không có tệp SC v5 hoặc header lỗi/không xác định.
+
+Có 137 tệp `info_*.sc` đã được xem trước ở các đợt trước. Còn 205 tệp SC không thuộc nhóm info (gồm container nhân vật, công trình, nền cảnh, giao diện, hiệu ứng và sự kiện) cần được kiểm tra nội dung/export theo từng nhóm. Header v6 hợp lệ không có nghĩa là mọi ảnh/hoạt ảnh trong container đã được giải mã hoặc dựng thành công.
+
+Báo cáo: [SC header audit — workflow 51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51266755816). Toàn bộ file nguồn vẫn nguyên trạng; không tự tạo mapping artwork.
