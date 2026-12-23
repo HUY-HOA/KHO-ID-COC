@@ -513,3 +513,11 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - Split is 341 SC attachments + one direct 2D/UI `supercell_id.sc` (`2d-assets/files/sc/supercell_id.sc`).
 - 137 `info_*.sc` files already have prior preview batches (115 +22). 205 non-info SC files remain for selected export/dependency preview; this step only audited their headers.
 - Artifact `apk-sc-container-header-audit-b1cdc3fb620d7ea2ab2527691f284188b09578ee` (14-day retention). No source bytes or canonical mapping/approval changed.
+
+
+### `sc/buildings.sc` exact GlobalID export review — 23/12/2026
+
+- Artifact from workflow [51267967091](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51267967091) contains 12 contact sheets + report. The one-container SC v6 parse and render step succeeded, all dependencies were exact and verified; 180/180 export names rendered, 333 sampled frames, 0 parse/dependency/render failures.
+- Evidence: 233 source refs, 228 distinct GlobalIDs, 180 unique ExportNames. Breakdown: buildings SWF 84 refs/70 names; obstacles SWF 111/95; traps SWF 18/13 + 5 BigPictureSWF refs; skins ShadowSWF 15 refs/2 names.
+- All 12 sheets were opened. Contents include actual building/defense assets, Builder Base, traps, obstacles, seasonal/event decorations, and skin shadow exports. Bundle is shared; not all 180 exports are building art. ShadowSWF is not full skin artwork.
+- The previous strict check expected 70 but the correct all-table total is 180. Workflow assertion now corrected; await the corrected run PASS. No mappings or approvals were promoted.
