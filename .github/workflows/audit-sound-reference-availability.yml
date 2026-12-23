@@ -1,0 +1,64 @@
+name: Audit APK sound reference availability
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-sound-reference-availability.py"
+      - "tests/test-audit-sound-reference-availability.py"
+      - ".github/workflows/audit-sound-reference-availability.yml"
+      - "data/generated/19.32.2/assetdata-links/manifest.json"
+      - "data/generated/19.32.2/assetdata-links/tables/sound/**"
+      - "data/generated/19.32.2/media-assets/attachments-manifest.json"
+      - "data/generated/19.32.2/registry-assets/manifest.json"
+      - "data/generated/19.32.2/media-assets/files/**"
+      - "data/generated/19.32.2/registry-assets/files/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-sound-references:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile audit
+        run: python3 -m py_compile scripts/audit-sound-reference-availability.py
+
+      - name: Run focused regression tests
+        run: python3 tests/test-audit-sound-reference-availability.py -v
+
+      - name: Audit all sound references and stored audio checksums
+        run: |
+          python3 scripts/audit-sound-reference-availability.py \
+            --version-root data/generated/19.32.2 \
+            --output /tmp/sound-reference-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/sound-reference-audit.json").read_text(encoding="utf-8"))
+          counts = report["counts"]
+          assert counts["sound_table_records"] == 3420, counts
+          assert counts["matched_exact_to_stored_audio_file"] == 1681, counts
+          assert counts["no_exact_file_in_supplied_apk_audio_inventories"] == 1739, counts
+          assert counts["exact_file_exists_but_asset_map_join_needs_review"] == 0, counts
+          assert counts["ambiguous_exact_audio_path_matches"] == 0, counts
+          assert counts["inventory_files_missing"] == 0, counts
+          assert counts["inventory_integrity_errors"] == 0, counts
+          print(json.dumps(counts, indent=2))
+          PY
+
+      - name: Upload sound audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-sound-reference-availability-audit
+          path: /tmp/sound-reference-audit.json
+          if-no-files-found: error
+          retention-days: 14
