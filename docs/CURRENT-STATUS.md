@@ -1149,3 +1149,17 @@ Corrected workflow [51408031478](https://github.com/HUY-HOA/KHO-ID-COC/actions/r
 - No source bytes changed; no artwork mapping created/promoted; runtime approval unchanged.
 
 The first run's validation referenced a character name not in this container. The check was corrected to the actual shipyard TID and the rerun passed. Detailed review: [SC-CONTENT-SOURCE-LINKED-REVIEW.md](reviews/SC-CONTENT-SOURCE-LINKED-REVIEW.md).
+
+
+## Character VFX `vfx_character.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51408943031](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51408943031) PASS; [artifact 17695580431](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51408943031/artifacts/17695580431), retained until 06/01/2027.
+
+- One SC v6 container: 165,604 bytes; SHA-256 `e06424bead2a45789e8de245f088f3a6d496d461fc7b979aff141eaf2c9f70f9`; parse OK.
+- 15 direct-source-field rows from `logic/projectiles`, all `no_direct_global_id`; 11 unique exact ExportNames; 11/11 found and rendered; all 15 preserve `globalId=null`.
+- 11 rendered resources, 33 sampled frames, 2 contact sheets.
+- 14/14 external SCTX dependencies verified by exact path/size/SHA-256 (5,620,643 bytes); zero missing/unsupported dependencies or render failures.
+- Both contact sheets opened. Visible content includes Guardian/Dragon Duke/Grand Warden/Minion Prince/Wizard projectile VFX and a subtle transparent Sneezy shockwave. The renderer completed all samples; the faint effect is not a render failure.
+- Canonical SC asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-VFX-CHARACTER-SOURCE-LINKED-REVIEW.md](reviews/SC-VFX-CHARACTER-SOURCE-LINKED-REVIEW.md).
