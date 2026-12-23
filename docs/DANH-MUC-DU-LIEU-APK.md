@@ -288,3 +288,15 @@ Trong 50 dòng nguồn `logic/skins.Icon` có liên kết chính xác tới 11 t
 
 Vì vậy, 50 dòng liên kết không có nghĩa là có 50 ảnh khác nhau. Ví dụ `bk_original.sctx` nhìn thấy là chân dung Barbarian King nhưng được nhiều nhân vật/thú cưng khác nhau tham chiếu trong bảng gốc. Kho giữ nguyên quan hệ nguồn này, không tự gán ảnh đó thành artwork đã xác minh cho tất cả các GlobalID.
 
+
+## Cập nhật xem trước texture đi kèm mô hình 3D — 23/12/2026
+
+Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51264313549) đã xem trước riêng 138 tệp SCTX thuộc thư mục 3D:
+
+- 138/138 tệp được kiểm tra lại kích thước và SHA-256.
+- 138/138 giải mã thành công ảnh xem trước mipmap đầu tiên; không có lỗi.
+- Tạo 7 bảng ảnh xem trước.
+- 166 dòng logic tham chiếu tới texture SCTX đã lưu, gồm 125 đường dẫn khác nhau. Trong 166 dòng: MaterialMap 49, NormalMap 49, Texture 49 và EmissionMap 19.
+- 967 dòng texture SCTX khác chỉ có metadata, không có binary trong APK hiện tại.
+
+Các ảnh preview cho thấy atlas màu và các bản đồ dữ liệu bề mặt. Chúng chưa phải mô hình 3D hoàn chỉnh: muốn dựng đúng cần ghép đúng model, UV, vật liệu và shader. Không có artwork mapping nào được duyệt từ bước xem trước này; 138 file vẫn ở trạng thái cần review.
