@@ -264,3 +264,15 @@ Kho GitHub là nguồn dữ liệu gốc. Không cần Cloudflare làm kho trung
 **Đường dẫn dữ liệu gốc:** `data/generated/19.32.2/`  
 **Manifest phiên bản:** `data/latest.json`  
 **Nguồn thống kê:** các manifest trong từng nhóm tài nguyên và `docs/CURRENT-STATUS.md`.
+
+## Cập nhật xem trước hình ảnh SCTX 2D — 23/12/2026
+
+Đã chạy workflow [51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51263516990) thành công:
+
+- 26 tệp SCTX thuộc nhóm 2D được kiểm tra lại kích thước và SHA-256.
+- 26/26 giải mã được ảnh xem trước từ mipmap đầu tiên; không có lỗi.
+- Tạo 2 bảng ảnh xem trước: 14 ảnh nền/cảnh quan, 11 biểu tượng nhân vật/anh hùng/hộ vệ và 1 texture nước.
+- 50 liên kết icon skin có GlobalID trực tiếp; 42 liên kết icon/thumbnail cảnh quan từ 23 dòng nguồn; 25 tệp có liên kết nguồn chính xác, 1 tệp `image/water.sctx` chưa tìm được trường nguồn khớp.
+
+Đây là bản xem trước để kiểm tra nội dung ảnh. Không đồng nghĩa đã duyệt ảnh cho từng GlobalID/cấp độ. Toàn bộ 26 tệp vẫn cần review; chưa có artwork mapping nào được nâng lên VERIFIED.
+
