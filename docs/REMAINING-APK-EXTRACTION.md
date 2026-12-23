@@ -83,3 +83,84 @@ Không dùng “đã hạch toán 100% APK ZIP” để tuyên bố “100% dữ
 - Không deploy production/website và không bật hạ tầng live nếu chưa được cho phép.
 - GitHub `HUY-HOA/KHO-ID-COC` là kho dữ liệu gốc; không thêm Cloudflare làm kho trung gian.
 - Không xóa hoặc ghi đè dữ liệu cũ để làm đẹp số liệu.
+
+## Kết quả kiểm tra chuyên sâu và trạng thái đóng/mở — 23/12/2026
+
+### 1. Âm thanh — audit đã PASS
+
+Workflow [51261172709](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51261172709) hoàn tất thành công; regression tests và kiểm tra catalog thật đều PASS. Artifact `apk-sound-reference-availability-audit` có các kết quả:
+
+| Kiểm tra | Kết quả |
+|---|---:|
+| Sound rows | 3.420 |
+| `matched_exact` trong asset-map | 1.681 |
+| Binary audio tìm thấy đúng qua asset-map `asset_key=apk-path:<source_path>` và storage pointer | 1.681 |
+| Sound refs không có asset-map và không có file exact trong APK audio inventory | 1.739 |
+| File audio từ attachment manifest | 1.681 |
+| File audio từ registered-asset manifest | 31 |
+| Tổng file audio kiểm tra size + SHA-256 | 1.712 |
+| File bị thiếu / lỗi kích thước / lỗi SHA-256 | 0 / 0 / 0 |
+| Liên kết mơ hồ hoặc asset-map storage mismatch | 0 / 0 |
+
+**Lưu ý về chữ hoa/thường:** một số đường dẫn SCINDEX đã được chuẩn hóa chữ thường, còn tên file vật lý trong manifest giữ nguyên cách viết gốc (ví dụ `ability_chainpants_activate.ogg` so với `Ability_ChainPants_Activate.ogg`). Với 1.681 dòng đã map, audit đi theo đúng `asset_key` và `storage_path` của asset-map, rồi so size/SHA-256 với tệp vật lý; không tự nối bằng tên gần giống. Với 1.739 dòng chưa map, audit chỉ tìm đường dẫn tương đối đầy đủ, phân biệt chữ hoa/thường. Không có file trùng exact trong hai audio inventories.
+
+**Kết luận:** đóng được phần audit và xác minh toàn vẹn âm thanh hiện có. 1.739 sound refs vẫn còn metadata trong SCINDEX nhưng không có tệp tương ứng trong APK/audio inventory đã trích xuất. Không có binary để trích thêm từ snapshot này.
+
+### 2. Texture của SWF — đã kiểm tra các khóa/namespace trực tiếp, vẫn opaque
+
+Đã đối chiếu toàn bộ 781 dòng `swf-texture` với các nguồn APK đã giải mã:
+- Cả 781 `key_index` đều có value row tương ứng trong SCINDEX; value table không khai báo trường `path` cho các khóa này.
+- Exact compare khóa 128-bit với 6.515 UUID (dạng chuẩn và dạng byte-order kiểm tra) cho 0 match.
+- Exact compare với `attachment_id` của các SCTX visual attachments cho 0 match.
+- Exact compare `checksum_u64` với 772 giá trị FNV-1a64 mipmap được tính từ SCTX audit cho 0 match.
+
+Những phép kiểm tra trên **không chứng minh khóa không thể có quan hệ nào khác**; chúng chỉ loại trừ các quan hệ exact đã thử. Chưa có schema/field relation trong APK chứng minh khóa thuộc namespace UUID, attachment ID hay mipmap hash. Giữ cả 781 khóa ở trạng thái `opaque_unmapped`; không tự gán vào 781 SCTX chỉ vì số lượng trùng nhau.
+
+### 3. SWF và movie-clip — đã phân biệt binary có/không có trong APK
+
+| Hạng mục | Có binary trong kho APK | Không có binary trong APK snapshot |
+|---|---:|---:|
+| SWF bundle | 341 | 462 |
+| Movie-clip rows | 17.872 thuộc bundle đã lưu | 8.803 thuộc bundle chưa lưu |
+
+803 dòng SWF đã có exact liên kết tới metadata `assets.scdb`; 462 bản ghi chỉ có metadata, cờ nguồn xác nhận không có binary tương ứng trong APK. 8.803 dòng movie-clip vẫn có ExportName/quan hệ bundle trong SCINDEX nhưng bundle cha không được đóng gói trong APK đã cung cấp. Vì vậy các dòng này có thể tra cứu metadata nhưng không thể dựng hình/hoạt ảnh nếu thiếu bundle. Không tạo file thay thế hoặc lấy bundle từ nguồn ngoài.
+
+### 4. Mô hình 3D — đã xác định rõ metadata-only
+
+Báo cáo `3d-assets/logic-3d-asset-links.json` có 1.472 direct source references thuộc 339 GlobalID trong `logic/skins`:
+- 215 tham chiếu có binary thực và đã xác minh (49 GLB + 166 SCTX).
+- 1.257 tham chiếu có exact UUID/path trong `assets.scdb`, nhưng không có binary trong APK (290 GLB + 967 SCTX); trạng thái `EXACT_METADATA_ONLY`, không có `storagePath`.
+
+**Kết luận:** quan hệ logic → asset metadata đã có; phần 1.257 binary không thể trích từ APK 19.32.4 này vì file không nằm trong APK. 215 binary hiện có vẫn cần đủ dependency/material/renderer nếu muốn hiển thị hoàn chỉnh trên Android. Không tự nhận model đã render được.
+
+### 5. Artwork 2D/3D — có bằng chứng nguồn nhưng chưa được duyệt mapping
+
+- Canonical artwork registry: 1.826 item identities, 2.161 asset records, 0 `VERIFIED` item-to-artwork mappings; 857 identities chưa có candidate link.
+- Base evidence audit: 1.826/1.826 source rows đã được đối chiếu với bảng gốc; 0 literal Base candidates, 104 trường hợp chỉ có enum số cần định nghĩa nguồn, 91 chỉ có name/table hints và 1.631 không có bằng chứng Base.
+- Báo cáo `2d-assets/sctx-source-links.json` có 50 direct skin-icon references cho 50 GlobalID, 42 scenery icon/thumbnail references cho 23 source records; 25 SCTX được link exact và 1 SCTX (`image/water.sctx`) chưa có source-field match.
+
+Những liên kết trực tiếp này là bằng chứng nguồn để tiếp tục review, **không phải** mapping artwork đã được xác minh trực quan. Không nâng candidate lên VERIFIED nếu chưa xác nhận nội dung ảnh, Base, role, level/form và shared-asset exceptions.
+
+### 6. Ba Town Hall base exports — vẫn unresolved có chủ ý
+
+Đã kiểm tra lại các dòng gốc trong `logic/special_abilities.csv` tại source rows 1964, 1966 và 1968. Cả ba trường `OverrideSWF` đều trống; các `OverrideExportNameBase` lần lượt là `townhall_base`, `townhall_lvl10_base`, `townhall_base`. Các export name có hai container candidates exact (`sc/building_bases.sc` và `sc/buildings.sc`), nhưng source row không chọn container. Không có bằng chứng đủ để quyết định một trong hai. Giữ cả 3 là `unresolved`.
+
+### 7. Payload DAT — bảo toàn, chưa giải mã
+
+`assets/khbieklakjmh.dat` có 529.137 bytes, entropy đo được 7,9993 bit/byte, không có magic signature nhận diện và không có standard-deflate candidate đã xác minh. File gốc vẫn được bảo toàn với SHA-256; chưa giải mã ngữ nghĩa, không thử lấy khóa/secret hoặc vượt cơ chế bảo vệ. Giữ `preserved_unparsed`, không đưa vào ID index.
+
+### 8. Renderer và giới hạn kết thúc
+
+- 945/945 SCTX đã qua kiểm tra cấu trúc/payload và size/hash; đây chưa phải chuyển toàn bộ thành ảnh PNG hoặc kiểm thử renderer Android.
+- 422/422 GLB đã qua xác minh binary và giải mã metadata Odin/FLA2; đây chưa phải kiểm thử hiển thị trên Android.
+- 137 container SC v6 thuộc đợt info-container audit đã parse/render preview trong các batch trước (115 + 22); trạng thái artwork vẫn NEEDS_REVIEW, không tự tạo mapping.
+
+## Phân loại công việc sau đợt rà soát
+
+**Đã đóng trong phạm vi APK hiện tại:** audit toàn bộ sound inventory; xác minh 1.681 audio binaries; xác minh 5.892 payload hashes; giải mã 144 CSV/21 SCINDEX; exact map 14.167/14.170 references; xác định chính xác các nhóm binary SWF/3D không có trong APK.
+
+**Đã điều tra, nhưng phải giữ metadata/chờ bằng chứng mới:** 781 SWF-texture keys opaque; 3 Town Hall refs ambiguous; 1 DAT payload chưa hiểu; 857 artwork identities chưa có candidate link; các Base enum chưa có định nghĩa nguồn.
+
+**Không thể trích binary từ đúng APK snapshot này:** 1.739 sound files chưa có trong audio inventory; 462 SWF bundles; 8.803 movie-clip rows phụ thuộc bundle chưa có; 1.257 3D binaries metadata-only. Muốn có binary thật cần một APK khác có chứa chúng hoặc một gói dữ liệu nguồn hợp lệ mới; không thể tạo ra bằng cách chạy lại giải nén cùng APK.
+
+**Điều chưa hoàn tất:** review trực quan và xác minh artwork mappings; thử nghiệm renderer Android thực tế; nếu có APK phiên bản mới thì kiểm kê fingerprint mới riêng, không trộn dữ liệu giữa phiên bản.
