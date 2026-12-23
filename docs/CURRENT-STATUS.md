@@ -1359,3 +1359,17 @@ Workflow [51428125533](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514281
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-BETA-MINION-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-BETA-MINION-SOURCE-LINKED-REVIEW.md).
+
+
+## Apprentice Warden projectiles `chr_apprentice_warden.sc` — technical preview PASS; visual review required — 24/12/2026
+
+Workflow [51429000093](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51429000093) PASS; [artifact 17704070634](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51429000093/artifacts/17704070634), retained until 06/01/2027.
+
+- One SC v6 container: 19,264 bytes; SHA-256 `d97db50e5fae0a0d045f1ec8d6c48d4ad419d7d276cda2bc435016391a2121a7`; parse OK.
+- Two direct-source-field rows from `logic/projectiles` (ApprenticeWarden_small and ApprenticeWarden_small2), both preserve `globalId=null`; exact exports `apprentice_warden_projectile` and `apprentice_warden_projectile_lvl3` found and rendered.
+- Two resources, six sampled frames, one contact sheet.
+- 2/2 external SCTX dependencies verified by exact path/size/SHA-256 (165,128 bytes total); no missing/unsupported dependency or render failure.
+- All PNGs/contact sheet opened. Both sprites appear as tiny 6–9 pixel colored points. Technical render passed, but image semantics/usable scale are not established; mark both `VISUAL_REVIEW_REQUIRED`.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-APPRENTICE-WARDEN-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-APPRENTICE-WARDEN-SOURCE-LINKED-REVIEW.md).
