@@ -359,3 +359,19 @@ The earlier 70 figure was not the total for this SC bundle; it was only the uniq
 This review confirms the exact bundle exports are parseable/renderable with current external dependencies. It does **not** approve any GlobalID-to-artwork mapping, infer Base/level/role from the rendered appearance, or change `NEEDS_REVIEW`/runtime approval. Source SC/SCTX files remain unchanged.
 
 The initial strict check used 70 instead of 180; the workflow assertion has now been corrected to 180 and is being rerun. A corrected run must PASS before marking the workflow gate complete.
+
+
+### 17. `sc/building_bases.sc` — exact GlobalID export preview PASS (23/12/2026)
+
+Workflow [51377925959](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51377925959) completed successfully. It selected only `attachment-assets/files/sc/building_bases.sc`.
+
+- Direct source: `logic/obstacles` row 121; GlobalID `8000118`, `DeployAreaMarker`; exact SWF path `sc/building_bases.sc`; exact movie-clip ExportName `ground_endTop`; assetdata row 308 and key `5f5a704f4f884f40a8d60b2ac3d7432a`.
+- SC v6 container is 45,100 bytes with SHA-256 `6c80a63cec32993169e1f5c3d9380fe11e38e3d6f21b4b9c0253a65c69965c8c`; parse passed.
+- Exactly 1/1 requested export was found and rendered; one frame and one contact sheet; no missing export, dependency block, parse failure or render failure.
+- External dependencies `building_bases_0.sctx` (641,627 bytes, SHA-256 `6bc35b86398b457643446ed8d86e24a1fe68d1daadf9155cfe94e13c4840d9fd`) and `building_bases_1.sctx` (26,827 bytes, SHA-256 `75f551d435a50aac33730eab5037b6155571e9dfbeefebd0bcecdf8147dd4ebc`) were found at exact paths and verified.
+- Opened the one contact sheet; the export displays a small ground/terrain fragment. This is visible preview evidence only and does not independently validate its game semantics or artwork role.
+- No SC/SCTX source modified, no canonical artwork mapping created, no runtime approval changed. Candidate remains `NEEDS_REVIEW`; SC-Studio offline preview is not Titan Engine or Android runtime render.
+
+Artifact: [17680913104](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51377925959/artifacts/17680913104), retained until 06/01/2027. Full notes: [SC-BUILDING-BASES-EXPORT-REVIEW.md](reviews/SC-BUILDING-BASES-EXPORT-REVIEW.md).
+
+Next identified exact-linked container: `sc/april25.sc`, with two direct GlobalID exports (rows 132–133 in `logic/obstacles`).

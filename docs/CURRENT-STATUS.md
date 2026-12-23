@@ -1014,3 +1014,17 @@ Workflow [51369806731](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/513698
 Detailed evidence and duplicate groups: [SCTX-ATTACHMENT-PREVIEW-REVIEW.md](reviews/SCTX-ATTACHMENT-PREVIEW-REVIEW.md).
 
 This closes only the binary integrity and mip-0 preview gate for the 781 SCTX files present in the current APK snapshot. It does not resolve opaque SWF-texture keys, missing external bundles, item-to-artwork mapping, or overall coverage; overall catalog status remains `partial`.
+
+
+## `building_bases.sc` — exact GlobalID export preview PASS — 23/12/2026
+
+Workflow [51377925959](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51377925959) PASS; [artifact 17680913104](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51377925959/artifacts/17680913104).
+
+- Exact source row: `logic/obstacles` row 121, GlobalID `8000118` (`DeployAreaMarker`) → `SWF=sc/building_bases.sc` → movie-clip ExportName `ground_endTop` (assetdata row 308; key `5f5a704f4f884f40a8d60b2ac3d7432a`).
+- One selected SC v6 container; 45,100 bytes; SHA-256 `6c80a63cec32993169e1f5c3d9380fe11e38e3d6f21b4b9c0253a65c69965c8c`; parse OK.
+- Exact requested export 1/1 found and rendered; 1 frame and 1 contact sheet; 0 missing export, dependency block, parse failure or render failure.
+- Both external SCTX dependencies passed exact path + size/SHA-256 checks: `building_bases_0.sctx` (641,627 bytes) and `building_bases_1.sctx` (26,827 bytes).
+- The contact sheet was opened. `ground_endTop` displays a small brown ground/terrain fragment; the preview is too small to validate final in-game semantics. SC-Studio is an approximate offline preview, not Titan Engine/Android runtime rendering.
+- Candidate remains `NEEDS_REVIEW`; source unchanged; 0 mappings created; runtime approval unchanged.
+
+Detailed review: [SC-BUILDING-BASES-EXPORT-REVIEW.md](reviews/SC-BUILDING-BASES-EXPORT-REVIEW.md). The next exact GlobalID-linked non-info SC bundle identified for a separate preview is `sc/april25.sc` (two exports).
