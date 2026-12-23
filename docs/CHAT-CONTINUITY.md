@@ -472,3 +472,13 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - `guardian_longshot.sctx` is referenced by four guardian rows (Longshot, Sniffer, Logger, Returner); Battle Copter and Builder icons are each shared by two rows; seven remaining icon paths have one row each.
 - No canonical artwork mapping or approval was created. This finding specifically reinforces the shared-asset review requirement; no filename-based remapping.
 
+
+### 3D companion SCTX preview — 23/12/2026
+
+- Added branch-only workflow `.github/workflows/preview-3d-companion-sctx.yml` to preview only the `3d-assets` SCTX namespace.
+- Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51264313549) PASS: 138/138 stored SCTX files size/SHA-256 verified and ASTC mipmap-0 decoded, 0 decode failures, 7 contact sheets.
+- The logic/skins crosswalk has 166 stored SCTX reference rows over 125 unique paths: MaterialMap 49, NormalMap 49, Texture 49, EmissionMap 19. 967 additional SCTX refs are metadata-only with no binary in this APK.
+- 13 SCTX files in the 3D namespace are not included in the current 125 linked paths; do not infer a GlobalID link from filenames.
+- All 7 contact sheets were inspected. The mip-0 images are texture atlases/data maps, not assembled model materials. No UV/shader dependency is proven by the preview alone; no Android render test occurred.
+- All 138 binary candidates remain NEEDS_REVIEW. No artwork mapping, Base/role/level/form or runtime approval changed. Source binaries remain untouched.
+- Artifact `3d-companion-sctx-review-feabe9125fe2267bf2f052f124dd8dcb2971a886` contains 7 PNG contact sheets + JSON report; 14-day retention.
