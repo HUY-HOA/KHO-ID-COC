@@ -23,7 +23,7 @@ def audio_record(root: Path, rel: str, stored: str, category="audio"):
     payload.write_bytes(b"test-audio:" + rel.encode("utf-8"))
     data = payload.read_bytes()
     return {
-        "asset_path": rel.removesuffix(".ogg").removesuffix(".mp3"),
+        "asset_path": rel,
         "asset_filename": rel,
         "stored_path": stored,
         "extension": Path(rel).suffix,
