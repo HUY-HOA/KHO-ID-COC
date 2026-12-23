@@ -275,4 +275,16 @@ Kho GitHub là nguồn dữ liệu gốc. Không cần Cloudflare làm kho trung
 - 50 liên kết icon skin có GlobalID trực tiếp; 42 liên kết icon/thumbnail cảnh quan từ 23 dòng nguồn; 25 tệp có liên kết nguồn chính xác, 1 tệp `image/water.sctx` chưa tìm được trường nguồn khớp.
 
 Đây là bản xem trước để kiểm tra nội dung ảnh. Không đồng nghĩa đã duyệt ảnh cho từng GlobalID/cấp độ. Toàn bộ 26 tệp vẫn cần review; chưa có artwork mapping nào được nâng lên VERIFIED.
+## Lưu ý về ảnh biểu tượng skin dùng chung
+
+
+## Lưu ý về ảnh biểu tượng skin dùng chung
+
+Trong 50 dòng nguồn `logic/skins.Icon` có liên kết chính xác tới 11 tệp SCTX duy nhất. Một số tệp được nhiều GlobalID cùng tham chiếu:
+- `bk_original.sctx`: 35 dòng nguồn.
+- `guardian_longshot.sctx`: 4 dòng nguồn.
+- `bc_original.sctx` và `builder_original.sctx`: mỗi tệp 2 dòng nguồn.
+- Bảy biểu tượng khác: mỗi tệp 1 dòng nguồn.
+
+Vì vậy, 50 dòng liên kết không có nghĩa là có 50 ảnh khác nhau. Ví dụ `bk_original.sctx` nhìn thấy là chân dung Barbarian King nhưng được nhiều nhân vật/thú cưng khác nhau tham chiếu trong bảng gốc. Kho giữ nguyên quan hệ nguồn này, không tự gán ảnh đó thành artwork đã xác minh cho tất cả các GlobalID.
 
