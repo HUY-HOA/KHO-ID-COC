@@ -300,3 +300,19 @@ Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/512643
 - 967 dòng texture SCTX khác chỉ có metadata, không có binary trong APK hiện tại.
 
 Các ảnh preview cho thấy atlas màu và các bản đồ dữ liệu bề mặt. Chúng chưa phải mô hình 3D hoàn chỉnh: muốn dựng đúng cần ghép đúng model, UV, vật liệu và shader. Không có artwork mapping nào được duyệt từ bước xem trước này; 138 file vẫn ở trạng thái cần review.
+## Các liên kết texture 3D từ bảng dữ liệu `csv/3d`
+
+
+## Các liên kết texture 3D từ bảng dữ liệu `csv/3d`
+
+Ngoài 1.472 tham chiếu 3D trong `logic/skins`, APK còn có bảng `csv/3d` với 24 liên kết nguồn chính xác tới tài nguyên của 6 GlobalID:
+- 69000000 — Mortar Rocket.
+- 69000001 — Mortar Rocket 2.
+- 69000002 — Mortar Rocket 5.
+- 69000003 — April25_RRAltProjectile.
+- 69000004 — April25_RRProjectile.
+- 69000005 — Firecracker Tower Projectile lvl1.
+
+Bảng này tham chiếu 19 đường dẫn tài nguyên duy nhất, gồm 6 GLB và 13 SCTX; tất cả 19 tệp đều đã có trong APK và được xác minh. Một số texture được dùng chung chính xác giữa hai đối tượng, ví dụ Mortar Rocket 2 dùng lại NormalMap và MaterialMap của Mortar Rocket 1.
+
+Trong 13 tệp SCTX nằm ngoài nhóm 125 đường dẫn của crosswalk `logic/skins`, 10 tệp đã được xác định qua bảng `csv/3d`. Còn 3 tệp Grand Warden (`grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`) hiện mới có đường dẫn/UUID trong asset map, chưa có trường nguồn trực tiếp được chứng minh trong hai crosswalk trên. Không tự gán chúng vào GlobalID Grand Warden.
