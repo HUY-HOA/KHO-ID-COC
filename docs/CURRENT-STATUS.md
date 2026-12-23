@@ -1331,3 +1331,17 @@ Workflow [51426195412](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514261
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-SUPER-MINION-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-MINION-SOURCE-LINKED-REVIEW.md).
+
+
+## Air Troop Launcher projectile `chr_air_troop_launcher.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51427105408](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51427105408) PASS; [artifact 17703326063](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51427105408/artifacts/17703326063), retained until 06/01/2027.
+
+- One SC v6 container: 47,160 bytes; SHA-256 `1d9b824c083616844a570fde55901e579e18e7fadaaded60d387dae231b54da9`; parse OK.
+- Four direct-source-field rows from `logic/projectiles` (Air Troop Launcher Barrel1–4), all preserve `globalId=null`; one exact ExportName `sm_air_troop_launcher_projectile_lvl1` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 4/4 external SCTX dependencies verified by exact path/size/SHA-256 (2,665,586 bytes total); no missing/unsupported dependency or render failure.
+- Contact sheet/PNGs opened; all three 40×79–80 frames visibly show the balloon-carried crate projectile and have non-empty alpha.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-AIR-TROOP-LAUNCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-AIR-TROOP-LAUNCHER-SOURCE-LINKED-REVIEW.md).
