@@ -68,9 +68,9 @@ jobs:
           assert links["summary"]["unresolvedSctxAssets"] == 1, links["summary"]
           counts = report["counts"]
           assert counts["sctxCandidates"] == 26, counts
-          assert counts["integrityVerified"] == 26, counts
-          assert counts["decoded"] == 26, counts
-          assert counts["decodeFailed"] == 0, counts
+          assert counts["integrityVerifiedBinaries"] == 26, counts
+          assert counts["decodedMip0Previews"] == 26, counts
+          assert counts["decodeFailures"] == 0, counts
           assert report["artworkMappingsCreated"] == 0, report
           assert report["runtimeApprovalChanged"] is False, report
           print("Source-linked 2D SCTX preview cross-check passed.")
