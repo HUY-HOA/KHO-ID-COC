@@ -1262,3 +1262,17 @@ Workflow [51419596085](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514195
 - All source IDs remain null; no GlobalID inferred, no mapping promoted to VERIFIED, source bytes and runtime approval unchanged.
 
 Detailed review: [SC-EVENT-CARD-COLLECTION-SOURCE-LINKED-REVIEW.md](reviews/SC-EVENT-CARD-COLLECTION-SOURCE-LINKED-REVIEW.md).
+
+
+## Random reward chests `random_reward.sc` — source-linked preview PASS with Ore Chest visual gap — 24/12/2026
+
+Workflow [51420453402](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51420453402) PASS; [artifact 17699877014](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51420453402/artifacts/17699877014), retained until 06/01/2027.
+
+- One SC v6 container: 1,288,736 bytes; SHA-256 `8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498`; parse OK.
+- Five direct-source-field rows from `logic/random_reward_boxes`, all preserve `globalId=null`; two exact ExportNames (`ore_chest_main`, `starbonus_reward_main`) found and rendered.
+- Two rendered resources, six sampled frames, one contact sheet.
+- 3/3 external SCTX dependencies verified by exact path/size/SHA-256 (15,608,656 bytes); no missing/unsupported dependencies or renderer-reported failures.
+- `starbonus_reward_main` is visible in all three samples. `ore_chest_main` shows a visible first sample, but middle/final frames are 1,202×626 transparent PNGs; mark `VISUAL_REVIEW_REQUIRED` until the empty samples are explained.
+- Canonical asset remains `NEEDS_REVIEW`; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-RANDOM-REWARD-SOURCE-LINKED-REVIEW.md](reviews/SC-RANDOM-REWARD-SOURCE-LINKED-REVIEW.md).
