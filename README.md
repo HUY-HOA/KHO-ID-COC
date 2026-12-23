@@ -32,6 +32,7 @@ Client đọc data/latest.json để xác định fingerprint đang hoạt độ
 ## Tài liệu quan trọng
 
 - [Danh mục dữ liệu đã trích xuất từ APK — bản tiếng Việt dễ hiểu](docs/DANH-MUC-DU-LIEU-APK.md)
+- [Kế hoạch hoàn tất truy xuất APK và các phần còn thiếu](docs/REMAINING-APK-EXTRACTION.md)
 1. [Yêu cầu gốc và quy tắc tiếp tục](PROJECT-REQUIREMENTS.md)
 2. [Sổ nối tiếp hội thoại](docs/CHAT-CONTINUITY.md)
 3. [Trạng thái kỹ thuật hiện tại](docs/CURRENT-STATUS.md)
