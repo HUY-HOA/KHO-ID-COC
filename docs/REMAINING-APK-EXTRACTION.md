@@ -237,3 +237,34 @@ Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/512643
 Đã xem trực quan cả 7 contact sheets. Các tệp giải mã được thành texture atlases/bản đồ bề mặt; một số bản đồ normal hiển thị dạng nổi màu xám, một số material/emission map sáng hoặc tối theo kênh dữ liệu. Đây là kết quả preview mipmap 0, không phải ghép texture với model bằng shader, không chứng minh UV/material dependency đã hoàn chỉnh và không phải runtime render test.
 
 Không tạo artwork mapping, không thay đổi Base/role/level/form, không đổi `NEEDS_REVIEW` hoặc runtime approval. Source SCTX không bị sửa.
+### 12. Reconcile 3D SCTX files against the separate `csv/3d` source table
+
+
+### 12. Reconcile 3D SCTX files against the separate `csv/3d` source table
+
+The 13 SCTX paths that were not present in the 125 unique `logic/skins` paths were checked against `3d-assets/3d-table-asset-links.json`. **10 of those 13 have exact source links in `csv/3d`**, so they are not unreferenced; they belong to a separate direct 3D table crosswalk.
+
+The `csv/3d` crosswalk contains 24 exact source references, 6 direct GlobalIDs, 19 unique asset paths and 19 verified stored binaries (6 GLB + 13 SCTX). The six GlobalIDs are:
+- `69000000` — Mortar Rocket.
+- `69000001` — Mortar Rocket 2.
+- `69000002` — Mortar Rocket 5.
+- `69000003` — April25_RRAltProjectile.
+- `69000004` — April25_RRProjectile.
+- `69000005` — Firecracker Tower Projectile lvl1.
+
+This exact crosswalk accounts for these ten SCTX paths that were outside the logic/skins path set:
+- Mortar Rocket 01: Texture, NormalMap, MaterialMap.
+- Mortar Rocket 02: its Texture; its NormalMap and MaterialMap reuse Mortar Rocket 01 paths.
+- Mortar Rocket 05: Texture, NormalMap, MaterialMap.
+- Firecracker Tower Projectile lvl1: Texture, NormalMap, MaterialMap.
+
+The two April25 projectile GlobalIDs also use exact shared Texture/NormalMap/MaterialMap paths; those paths are already included among the logic/skins-linked set and are not counted again in the ten above.
+
+**Three remaining SCTX paths** are still not joined by either current direct 3D crosswalk:
+- `sc3d/grandwarden_default_01.sctx`
+- `sc3d/grandwarden_default_01_emission.sctx`
+- `sc3d/grandwarden_default_01_material.sctx`
+
+All three files exist in the 3D asset manifest and asset-map by-path index (with exact UUID metadata), but the current `logic/skins` and `csv/3d` source link reports do not show an exact source-field reference. Keep them stored/previewable, but do not attach them to Grand Warden or any other GlobalID until a direct APK source relation is found.
+
+**Correction to the initial 13-file note:** 13 means “not present in the logic/skins crosswalk”; after checking the independent `csv/3d` crosswalk, 10 are source-linked and only the three Grand Warden files remain without a source-field link in these two reports.
