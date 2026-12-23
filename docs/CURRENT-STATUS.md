@@ -888,3 +888,13 @@ Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/512643
 Đã mở 7 contact sheets. Các file giải mã thành texture atlases và các map dữ liệu; preview không phải material/UV/shader validation hay Android runtime render. Toàn bộ 138 candidate vẫn `NEEDS_REVIEW`; không có mapping hoặc runtime approval nào thay đổi.
 
 Artifact: `3d-companion-sctx-review-feabe9125fe2267bf2f052f124dd8dcb2971a886` (7 PNG contact sheets + JSON report; retention 14 ngày).
+## Cross-table 3D texture link reconciliation — 23/12/2026
+
+
+## Cross-table 3D texture link reconciliation — 23/12/2026
+
+Of 13 SCTX paths outside the 125 unique `logic/skins` stored paths, 10 are linked by the independent exact `csv/3d` crosswalk. That report has 24 exact refs, 6 direct GlobalIDs, 19 unique asset paths (6 GLB + 13 SCTX), and all 19 binaries stored/verified. Direct IDs: `69000000` Mortar Rocket, `69000001` Mortar Rocket 2, `69000002` Mortar Rocket 5, `69000003` April25_RRAltProjectile, `69000004` April25_RRProjectile, `69000005` Firecracker Tower Projectile lvl1.
+
+The ten non-overlapping SCTX paths are the Mortar Rocket 01/02/05 Texture/NormalMap/MaterialMap paths and Firecracker Tower Projectile lvl1 Texture/NormalMap/MaterialMap. Shared mortar 02 NormalMap/MaterialMap point exactly to mortar 01 textures. The April25 projectile SCTX paths are exact shared source links in `csv/3d` and already overlap the 3D inventory.
+
+Three SCTX files remain without exact source-field references in the current `logic/skins` and `csv/3d` crosswalks: `grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`. They have exact asset-map path/UUID metadata but no proven GlobalID/source field; do not map them to Grand Warden by filename alone.
