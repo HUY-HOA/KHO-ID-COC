@@ -502,3 +502,14 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - All 12 contact sheets visually inspected. No broken/blank decode was observed; small one-pixel and density variants remain valid inventory entries.
 - All 340 canonical records remain `NEEDS_REVIEW`; no item-to-artwork mapping or runtime approval was created. A launcher image depicting a Barbarian is only an app icon, not proof of a GlobalID-to-artwork relationship.
 - Artifact `all-apk-png-review-f036605143aff16fdb8b1820ab1dd32248df2169` contains 12 PNG contact sheets + integrity report (14-day retention).
+### SC v6 header audit — 23/12/2026
+
+
+### SC v6 header audit — 23/12/2026
+
+- Added focused workflow `.github/workflows/audit-all-apk-sc-headers.yml`.
+- Workflow [51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51266755816) PASS; regression tests PASS.
+- 342/342 canonical SC binaries passed size/SHA-256; all 342 have `SC` magic, version 6 and valid descriptor range; zero v5/invalid/unknown headers.
+- Split is 341 SC attachments + one direct 2D/UI `supercell_id.sc` (`2d-assets/files/sc/supercell_id.sc`).
+- 137 `info_*.sc` files already have prior preview batches (115 +22). 205 non-info SC files remain for selected export/dependency preview; this step only audited their headers.
+- Artifact `apk-sc-container-header-audit-b1cdc3fb620d7ea2ab2527691f284188b09578ee` (14-day retention). No source bytes or canonical mapping/approval changed.
