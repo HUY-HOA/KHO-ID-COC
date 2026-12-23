@@ -1191,3 +1191,17 @@ Workflow [51410874027](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514108
 
 Detailed review: [SC-CHR-LAVALOON-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-LAVALOON-SOURCE-LINKED-REVIEW.md).
 
+
+
+## Elephant Rider projectile `chr_elephant_rider.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51417034434](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51417034434) PASS; [artifact 17697763097](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51417034434/artifacts/17697763097), retained until 06/01/2027.
+
+- One SC v6 container: 33,820 bytes; SHA-256 `9e1fab2f2268bd65ee5f5476ab6c763262fdde559ca74f4f67343813f819515e`; parse OK.
+- 18 direct-source-field rows from `logic/projectiles` (ElephantJumpingRiderProjectile1–18), all preserve `globalId=null`; one exact ExportName `rider_dismount_projectile1` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 1/1 external SCTX dependency `chr_elephant_rider_0.sctx` verified by exact path/size/SHA-256 (6,633,408 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet opened; all three projectile frames are visible and non-empty.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-ELEPHANT-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-ELEPHANT-RIDER-SOURCE-LINKED-REVIEW.md).
