@@ -1387,3 +1387,17 @@ Workflow [51429855003](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514298
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-MAJO-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-MAJO-SOURCE-LINKED-REVIEW.md).
+
+
+## Super Archer projectile `chr_super_archer.sc` — technical preview PASS; visual review required — 24/12/2026
+
+Workflow [51430594096](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51430594096) PASS; [artifact 17704311477](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51430594096/artifacts/17704311477), retained until 06/01/2027.
+
+- One SC v6 container: 6,744 bytes; SHA-256 `fbeb4fab7cef231857250c6afb1418bf34baa10e6522b6fdda4b372a332f5ac9`; parse OK.
+- One direct-source-field row from `logic/projectiles` (`magic_archer_projectile`), preserving `globalId=null`; exact ExportName `superArcher_projectile` found and rendered.
+- One rendered resource, one frame, one contact sheet.
+- 1/1 external SCTX dependency `chr_super_archer_0.sctx` verified by exact path/size/SHA-256 (57,842 bytes); no missing/unsupported dependency or render failure.
+- PNG/contact sheet opened; output is non-empty but only a thin cyan streak (6×24 px). Mark `VISUAL_REVIEW_REQUIRED`; do not approve as Super Archer artwork from this preview alone.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-SUPER-ARCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-ARCHER-SOURCE-LINKED-REVIEW.md).
