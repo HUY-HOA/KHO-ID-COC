@@ -1219,3 +1219,17 @@ Workflow [51417649248](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514176
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-SUPER-HOG-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-HOG-RIDER-SOURCE-LINKED-REVIEW.md).
+
+
+## Firecracker projectile `chr_firecracker.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51418189463](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51418189463) PASS; [artifact 17698613594](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51418189463/artifacts/17698613594), retained until 06/01/2027.
+
+- One SC v6 container: 20,456 bytes; SHA-256 `7071b5598ecf9e671a85953802565406b5fc7068b6250dfe8323ef9658b88822`; parse OK.
+- 13 direct-source-field rows from `logic/projectiles` (Firecracker Projectile 1–13), all retain `globalId=null`; one exact ExportName `firecracker_projectile` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 1/1 external SCTX dependency `chr_firecracker_0.sctx` verified by exact path/size/SHA-256 (271,954 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet opened; all three PNG samples show a non-empty projectile sprite (10×16 px).
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-FIRECRACKER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-FIRECRACKER-SOURCE-LINKED-REVIEW.md).
