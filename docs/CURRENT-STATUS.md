@@ -1119,3 +1119,19 @@ Corrected workflow [51405068448](https://github.com/HUY-HOA/KHO-ID-COC/actions/r
 The first run's validation was corrected because this bundle legitimately contains both 27 direct GlobalID exports and 57 no-GlobalID source exports. The successful rerun verifies the two evidence groups independently: [51405068448](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51405068448).
 
 Detailed review: [SC-BUILDINGS2-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS2-SOURCE-LINKED-REVIEW.md).
+
+
+## Village buildings `buildings.sc` — mixed GlobalID + source-only preview PASS — 24/12/2026
+
+Workflow [51406396282](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51406396282) PASS; [artifact 17694360733](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51406396282/artifacts/17694360733), retained until 06/01/2027.
+
+- One SC v6 container: 2,400,268 bytes; SHA-256 `a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a`; parse OK.
+- Direct GlobalID set: 233 source evidence rows; 228 distinct GlobalIDs; 180 unique exact export names; 180/180 found.
+- No-GlobalID set: 1,020 exact source-field evidence rows across 14 logic tables; 325 unique exact export names; all 1,020 preserve `globalId=null`; 325/325 found.
+- The sets share 18 export names; union = 487 unique exports, all 487 rendered; 731 sampled frames and 25 contact sheets.
+- 79/79 external SCTX textures passed exact path/size/SHA-256 verification (77,709,984 bytes, ~74.1 MiB); no missing/unsupported dependencies or render failures.
+- All 25 contact sheets opened in five overview montages. They include village buildings/defenses, barracks, spell factories, resource buildings, traps, projectiles and event/environment decorations. Preview is offline SC-Studio, not Android/Titan runtime approval.
+- Of the 1,106 no-GlobalID direct source references, 56 have no movie-clip evidence and 30 have movie-clip evidence without an exact ExportName match (18 distinct unresolved names). These 86 remain unresolved; no substitute/fuzzy match was created.
+- No source bytes changed; no artwork mappings created or promoted to VERIFIED; runtime approval unchanged.
+
+Detailed review: [SC-BUILDINGS-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS-SOURCE-LINKED-REVIEW.md).
