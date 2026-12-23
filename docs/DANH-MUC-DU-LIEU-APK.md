@@ -352,3 +352,18 @@ Là các bản đồ môi trường và ánh sáng như `env_game`, `env_menu`, 
 Có 137 tệp `info_*.sc` đã được xem trước ở các đợt trước. Còn 205 tệp SC không thuộc nhóm info (gồm container nhân vật, công trình, nền cảnh, giao diện, hiệu ứng và sự kiện) cần được kiểm tra nội dung/export theo từng nhóm. Header v6 hợp lệ không có nghĩa là mọi ảnh/hoạt ảnh trong container đã được giải mã hoặc dựng thành công.
 
 Báo cáo: [SC header audit — workflow 51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51266755816). Toàn bộ file nguồn vẫn nguyên trạng; không tự tạo mapping artwork.
+
+
+## Xem trước container đồ họa `sc/buildings.sc`
+
+Đã đọc một container SC v6 có đường dẫn `attachment-assets/files/sc/buildings.sc`:
+
+- Dung lượng: **2.400.268 byte**; SHA-256 đã kiểm tra.
+- Có 20.885 tài nguyên được lập chỉ mục và 3.076 tên export được khai báo bên trong container.
+- Từ các bảng nguồn APK, tìm được **233 dòng tham chiếu chính xác**, thuộc **228 GlobalID riêng**, trỏ tới **180 tên hình riêng biệt**.
+- 84 tham chiếu từ bảng công trình tạo 70 tên hình; 111 tham chiếu từ bảng chướng ngại vật tạo 95 tên; bảng bẫy có 18 tham chiếu hình và 5 tham chiếu ảnh lớn; bảng trang phục có 15 tham chiếu hình bóng.
+- Đã tìm đủ và render 180/180 tên hình; lấy mẫu 333 khung hình; tạo 12 bảng ảnh. Không có lỗi đọc container, thiếu texture hoặc lỗi render. Các texture SCTX ngoài container được kiểm tra đúng đường dẫn, kích thước và SHA-256.
+
+Ảnh xem trước gồm công trình, phòng thủ, đồ vật Nhà thợ xây, bẫy, đá/cây/chướng ngại vật, đồ trang trí sự kiện và mùa lễ. Do nhiều bảng logic cùng sử dụng `sc/buildings.sc`, đây không chỉ là kho ảnh công trình. Những mục `ShadowSWF` là hình bóng, không phải ảnh chân dung đầy đủ của trang phục.
+
+Đây là bản xem trước gần đúng bằng bộ đọc/render offline, không phải hình render chính thức của game. Chưa gán mapping ảnh cho GlobalID, chưa xác nhận cấp độ/Base/role và chưa cho phép runtime tự sử dụng. Tất cả trạng thái duyệt artwork được giữ nguyên.
