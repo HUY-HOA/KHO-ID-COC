@@ -1087,3 +1087,18 @@ Workflow [51382464556](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/513824
 - All 39 evidence rows retain `globalId=null` and direct-source provenance; no mapping was set VERIFIED, source data unchanged and runtime approval unchanged.
 
 Detailed review: [SC-SHOP-SOURCE-LINKED-REVIEW.md](reviews/SC-SHOP-SOURCE-LINKED-REVIEW.md).
+
+
+## Projectile/character source-linked exports without direct GlobalID — 23/12/2026
+
+Workflow [51383334136](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51383334136) PASS; [artifact 17683487380](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51383334136/artifacts/17683487380), retained until 06/01/2027.
+
+- `characters.sc` has 50 direct source-field rows without direct GlobalID across `logic/capital_projectiles` (2), `logic/projectiles` (46) and `logic/village_objects` (2).
+- 48 rows have exact movie-clip export evidence; they map to 20 unique ExportNames, 20/20 rendered, 46 animation/frame samples and 2 contact sheets.
+- Two source names remain unresolved: `RollingLog` row 208 → `log_lvl1_run1`; `LoggerProjectile` row 486 → `logger_log_projectile_lvl1`. No substitute or fuzzy match was made.
+- Container: 59,056 bytes; SHA-256 `609d4b692b7d3c2023530b1fe7e498dce3990d020a2517e79ec105f80c4213ec`; SC v6 parse passed.
+- 12/12 external SCTX dependencies passed exact path, size and SHA-256 verification (823,708 bytes total); no dependency or render failures.
+- Both contact sheets opened. They show projectile sprite previews and Trader/Strongman idle animation frames. Offline preview is not Titan/Android runtime validation.
+- All 48 evidence rows keep `globalId=null`; no anchor GlobalID is borrowed; no artwork mapping is marked VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHARACTERS-SOURCE-LINKED-REVIEW.md](reviews/SC-CHARACTERS-SOURCE-LINKED-REVIEW.md).
