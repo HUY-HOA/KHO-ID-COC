@@ -850,3 +850,16 @@ Chi tiết theo từng nhóm được lưu tại [docs/REMAINING-APK-EXTRACTION.
 - **Renderer:** 945/945 SCTX structure/payload checked, 422/422 GLB metadata decoded, 137 SC v6 info containers previewed (115 + 22); không đồng nghĩa mọi asset đã render trong Android hoặc được map artwork.
 
 **Kết luận phạm vi:** phần ID/bảng nguồn và phần payload có thật trong APK đã được kiểm kê/giải mã theo baseline. Các nhóm binary vắng trong APK hiện tại (1.739 sound files, 462 SWF, 8.803 movie-clip rows phụ thuộc bundle, 1.257 3D binaries) không thể được tạo bằng cách chạy lại cùng APK. Chỉ tiếp tục tìm quan hệ schema/decoder có bằng chứng, review artwork, và kiểm thử renderer; không lấy binary từ nguồn ngoài hoặc suy đoán mapping.
+
+## 2D SCTX preview — source-linked candidates (23/12/2026)
+
+Workflow [51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51263516990) PASS sau khi sửa assertion theo đúng schema của report. Kết quả namespace 2D:
+- 26/26 SCTX binaries được kiểm tra lại size/SHA-256.
+- 26/26 giải mã được ASTC mipmap level 0; 0 lỗi; 2 contact sheets.
+- Nguồn logic ghi 50 skin icon references thuộc 50 direct GlobalIDs và 42 scenery icon/thumbnail references thuộc 23 source rows.
+- 25 asset paths có exact source link; 1 `image/water.sctx` không có source-field match.
+- Contact sheets được mở và kiểm tra: nhóm background/scenery, skin/character icons và water texture đều tạo preview ảnh. Không thấy lỗi decode ở 26 ảnh.
+- Không tạo mapping, không gán Base/role/level/form, không đổi trạng thái `NEEDS_REVIEW` hoặc runtime approval. Đây là preview mip0, không phải Android/Titan Engine renderer test.
+
+Artifact: `source-linked-2d-sctx-review-9981e0dc3b0fb713ce2dfba1a80c96583f09f3c4` (2 PNG contact sheets + JSON report, retention 14 ngày). Workflow chỉ đọc source APK assets; không sửa dữ liệu nhị phân hoặc canonical artwork registry.
+
