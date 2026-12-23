@@ -268,3 +268,27 @@ The two April25 projectile GlobalIDs also use exact shared Texture/NormalMap/Mat
 All three files exist in the 3D asset manifest and asset-map by-path index (with exact UUID metadata), but the current `logic/skins` and `csv/3d` source link reports do not show an exact source-field reference. Keep them stored/previewable, but do not attach them to Grand Warden or any other GlobalID until a direct APK source relation is found.
 
 **Correction to the initial 13-file note:** 13 means “not present in the logic/skins crosswalk”; after checking the independent `csv/3d` crosswalk, 10 are source-linked and only the three Grand Warden files remain without a source-field link in these two reports.
+### 13. All stored PNG assets — visual preview and classification PASS
+
+
+### 13. All stored PNG assets — visual preview and classification PASS (23/12/2026)
+
+Workflow [51265385446](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51265385446) PASS. It checked the canonical artwork registry PNG inventory, recalculated size/SHA-256, decoded each file with Pillow, created 12 contact sheets and verified namespace counts.
+
+| Namespace | PNG count | Preview sheets |
+|---|---:|---:|
+| 2D/UI | 269 | 9 |
+| 3D environment | 71 | 3 |
+| **Total** | **340** | **12** |
+
+All 340 files passed byte-integrity and PNG decode checks. All remain `NEEDS_REVIEW`; artwork mappings created = 0; runtime approval changed = false.
+
+**Visual classification from all 12 sheets:**
+- The 2D/UI group has 2 debug-font PNGs, 10 game sprite/effect/range/atlas PNGs under `image/png/`, and 257 Android/app resource PNGs under `res/drawable-*/`.
+- Android resource PNGs include Android widget states (checkbox/radio/switch, text selection handles, scrubber, spinner, list/menu backgrounds), Google sign-in artwork, Braze notification/content icons, Helpshift support/chat icons, connectivity/error/reload symbols, notification resources and launcher icon density variants. These are app/interface resources, not item portraits for every GlobalID.
+- Some launcher image variants depict the Barbarian icon; this does not establish an item-to-artwork mapping for a Barbarian unit or skin. Use exact table source fields before any semantic association.
+- The 71 3D PNGs are environment and irradiance maps for game, menu, wardrobe and themed environments. They are lighting/reflection environment resources, not independent building/troop portraits and not substitutes for model geometry or per-model SCTX maps.
+
+No visual corruption or Pillow decoding error was observed in the contact sheets. Tiny 1x1 and small Android density variants are legitimate inventory entries; they must not be discarded simply because they are not useful as user-facing illustrations.
+
+Artifact `all-apk-png-review-f036605143aff16fdb8b1820ab1dd32248df2169` contains all 12 sheets and the integrity report; retention is 14 days. The preview does not approve item/Base/role/level/form mappings and does not prove Android runtime rendering.
