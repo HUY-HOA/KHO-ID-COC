@@ -441,3 +441,15 @@ Continue from main after commit `89d63d7db916d2957031179fe28f440a45110370` (Dart
 - The API endpoint source is in GitHub. Cloudflare production deployment has not been performed in this pass; inspect the deployed Worker version and smoke-test only in a separately authorized rollout. Do not claim the new route is live until verified.
 - No APK build was produced. Do not build an APK unless the user explicitly says `BUILD APK`.
 - Preserve the owner-supplied APK as the only canonical ID source. Keep community/third-party IDs out of the canonical catalog; official artwork is a separate rights/provenance review.
+
+## Công việc đang tiếp tục — hoàn tất truy xuất APK (23/12/2026)
+
+Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng mục còn thiếu trong catalog APK 19.32.4 / fingerprint 19.32.2. Phạm vi và thứ tự theo dõi tại [docs/REMAINING-APK-EXTRACTION.md](REMAINING-APK-EXTRACTION.md).
+
+- Chỉ dùng APK do người dùng cung cấp và dữ liệu dẫn xuất có provenance của APK. Không đưa ID/tài nguyên từ Wiki, Fandom, repository cộng đồng, private server hoặc dump bên thứ ba vào catalog APK chuẩn.
+- Làm từng nhóm nhỏ, mỗi nhóm có audit/test riêng; không chạy build hàng loạt.
+- Trước mắt audit âm thanh: 3.420 sound references, 1.681 exact stored audio files, 1.739 paths chưa có file exact trong audio inventory của APK. Không xóa SCINDEX records hoặc đổi status nguồn chỉ dựa trên audit.
+- Tiếp tục điều tra 781 SWF-texture opaque keys; 462 SWF binaries không có trong APK; 8.803 movie-clip rows thuộc bundle binary chưa stored; 1.257 tham chiếu 3D metadata-only; artwork chưa có mapping VERIFIED; 3 Town Hall references ambiguous; và 1 DAT payload chưa giải mã.
+- Thử nối exact 781 texture keys với 6.515 UUID hiện có cho kết quả 0 matches; chưa được kết luận namespace khác nếu thiếu bằng chứng schema. Giữ opaque_unmapped.
+- Nếu binary không có trong APK snapshot, ghi rõ giới hạn và giữ metadata/provenance; không thay thế bằng nguồn ngoài hoặc tạo mapping phỏng đoán.
+- Không BUILD APK nếu chưa có đúng lệnh BUILD APK; không deploy production khi chưa được cho phép.
