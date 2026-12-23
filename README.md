@@ -157,7 +157,7 @@ Lệnh tự đọc data/latest.json; có thể chỉ định `--version-root dat
 
 ## Chạy quy trình và kiểm tra
 
-Workflow xử lý catalog có thể chạy thủ công từ nhánh `main`; ngoài ra có trigger push chỉ theo dõi `docs/APK-EXTRACTION-REQUEST.json` để thực hiện một lượt rebuild có chủ đích. Commit tài liệu/code thông thường không tự chạy trích xuất APK. Website CoC ID LIO không nhận APK game tải lên và không phân phối APK gốc; GitHub Actions lấy APK nguồn từ GitHub Release, xử lý và công bố catalog đã kiểm tra vào `data/generated/` cùng `data/latest.json`. Website đọc dữ liệu đã công bố qua Cloudflare Worker. Quy trình gồm:
+Workflow xử lý catalog có thể chạy thủ công từ nhánh `main`; ngoài ra có trigger push chỉ theo dõi `docs/APK-EXTRACTION-REQUEST.json` để thực hiện một lượt rebuild có chủ đích. Commit tài liệu/code thông thường không tự chạy trích xuất APK. Website CoC ID LIO không nhận APK game tải lên và không phân phối APK gốc; GitHub Actions lấy APK nguồn từ GitHub Release, xử lý và công bố catalog đã kiểm tra vào `data/generated/` cùng `data/latest.json`. Website/PWA, Android và Discord bot đọc dữ liệu đã công bố trực tiếp từ GitHub Raw qua SDK tương ứng; không cần lớp API proxy trung gian. Quy trình gồm:
 1. Tải đúng APK theo release và xác minh SHA.
 2. Lập inventory toàn bộ APK.
 3. Giải nén bảng CSV, SCINDEX và assets.scdb.
@@ -181,7 +181,7 @@ Không coi quy trình là thành công chỉ vì có commit script. Chỉ xác n
 
 ## Chế độ Public/Private
 
-Repo có thể để public để làm thư viện cộng đồng, hoặc đổi sang private trong GitHub Settings khi bạn chỉ muốn dùng cá nhân. Không cần thiết kế lại catalog khi đổi visibility. Khi repo private, không nhúng GitHub token vào APK; dùng backend có xác thực hoặc Cloudflare R2/Worker với quyền truy cập được kiểm soát.
+Repo có thể để public để làm thư viện cộng đồng, hoặc đổi sang private trong GitHub Settings khi bạn chỉ muốn dùng cá nhân. Không cần thiết kế lại catalog khi đổi visibility. Khi repo private, raw URLs ẩn danh không còn đọc được. Không nhúng GitHub PAT/token vào APK; giữ repository public cho kiến trúc direct-read hiện tại. Chuyển sang private cần một thiết kế quyền truy cập riêng và được cho phép trước.
 
 ## Cập nhật phiên bản mới
 
@@ -373,24 +373,22 @@ The APK-backed numeric VillageType selector is now decoded from the same-build \
 - Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
 - Current exact asset references on the working catalog branch: **14,167 matched / 3 unresolved** out of 14,170. The three Town Hall base exports remain unresolved until their exact container is proven.
 
-The community browser/PWA is already served by Cloudflare Workers. The read-only API Worker exposes centralized search and lookup; KV caches results and D1 stores catalog version history. R2 is not enabled and is not required for this public delivery path. Do not embed a personal token in an APK.
+## Tích hợp trực tiếp từ GitHub
 
+Repository `HUY-HOA/KHO-ID-COC`, nhánh `main`, là nguồn dữ liệu gốc. Catalog versioned được phục vụ trực tiếp qua GitHub Raw:
 
-## Live community browser and API
+```text
+https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/data/latest.json
+```
 
-- Community browser/PWA: https://coc-id-lio-community.coc-id-lio.workers.dev/community/
-- Read-only API health: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/health
-- Latest catalog: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/catalog/latest
-- GlobalID search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/global-ids?q=Town%20Hall&limit=30`
-- One-call GlobalID detail: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/global-id?value=1000001`
-- ShortID/UUID/path lookup: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/asset-identifier?namespace=short_id&value=3788967`
-- TID localization: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` (returns exact source text, e.g. Đại bác, with row provenance)
-- Game entity search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/game-entities?q=Barbarian&category=troops`
-- Game entity profile: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/game-entity?value=4000000&category=troops` (all levels with source row provenance)
-- Game entity groups: 26 APK-backed category views are present in the GitHub-generated index and API source. The deployed Cloudflare Worker remains on the previous category set until the separate Cloudflare rollout is completed.
-- OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
-- Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
+- JavaScript (website và bot Discord): [integrations/javascript/README.md](integrations/javascript/README.md) — dùng `GitHubStaticArchiveClient`.
+- Android: [integrations/android/README.md](integrations/android/README.md) — dùng `GitHubStaticArchiveClient.kt`.
+- Community PWA: [docs/community](docs/community/) — đọc catalog trực tiếp từ GitHub.
+- Kiến trúc và manifest: [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
+Ứng dụng đọc `data/latest.json` để xác định fingerprint đang hoạt động, sau đó tải đúng manifest/chunk cần thiết. Binary chỉ được đưa vào cache khi đúng đường dẫn, kích thước và SHA-256. Repository cần public để dùng raw URLs ẩn danh; không nhúng token vào APK.
+
+Cloudflare Worker/KV/D1/R2 không nằm trong luồng đọc catalog hiện hành. Mã community PWA và SDK đã được cập nhật theo direct-read; trạng thái xuất bản website công khai là một việc riêng, không được suy ra từ việc có mã trong repository.
 
 ## Bảo toàn nguồn cấu trúc raw
 
