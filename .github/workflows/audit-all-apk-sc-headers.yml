@@ -33,14 +33,14 @@ jobs:
           python3 -m py_compile scripts/audit-sc-container-versions.py
           python3 tests/test-audit-sc-container-versions.py -v
 
-      - name: Audit every canonical SC attachment
+      - name: Audit every canonical SC container
         run: |
           python3 scripts/audit-sc-container-versions.py \
             --catalog-root data/generated/19.32.2 \
             --registry data/generated/19.32.2/artwork-registry/registry.json \
             --output artifacts/sc-container-header-audit.json
 
-      - name: Validate complete inventory and read-only result
+      - name: Validate full SC inventory, version and read-only result
         run: |
           python3 - <<'PY'
           import json
@@ -48,13 +48,13 @@ jobs:
 
           report = json.loads(Path("artifacts/sc-container-header-audit.json").read_text())
           summary = report["summary"]
-          statuses = summary["formatStatusCounts"]
           checks = {
-              "all_341_sc_files_in_inventory": summary["scCandidates"] == 341,
-              "all_341_size_and_sha256_verified": summary["integrityVerifiedBinaries"] == 341,
-              "all_candidates_have_a_header_classification": sum(statuses.values()) == 341,
+              "all_342_canonical_sc_files_accounted": summary["scCandidates"] == 342,
+              "all_342_size_and_sha256_verified": summary["integrityVerifiedBinaries"] == 342,
+              "all_342_are_sc_v6_candidates": summary["scV6Candidates"] == 342,
+              "no_v5_or_invalid_headers": summary["scV5Candidates"] == 0 and summary["unknownOrInvalidHeaders"] == 0,
+              "all_candidates_have_a_header_classification": sum(summary["formatStatusCounts"].values()) == 342,
               "source_not_modified": report["sourceModified"] is False,
-              "no_artwork_mappings_or_runtime_approval_in_this_audit": True,
           }
           print(json.dumps({"checks": checks, "summary": summary}, ensure_ascii=False, indent=2))
           if not all(checks.values()):
