@@ -999,3 +999,18 @@ Tất cả các lượt nêu trên dùng exact source GlobalID + ExportName evid
 - Preview SC-Studio là kiểm tra ngoại tuyến, không phải Titan Engine hoặc renderer Android. Chưa có Android app source project đầy đủ trong repository.
 
 **Kết luận trạng thái:** core ID lookup dùng được; kiểm kê/preview đã tiến thêm cho các nhóm có binary; kho vẫn `partial`, chưa phải kho cộng đồng đầy đủ. Chỉ đóng gap khi có binary và source evidence hợp lệ; những phần thật sự không nằm trong APK được đánh dấu missing-from-this-APK và chờ nguồn phiên bản khác.
+
+
+## Visual attachment SCTX preview and contact-sheet review — 23/12/2026
+
+Workflow [51369806731](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51369806731) PASS; [artifact 17678341726](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51369806731/artifacts/17678341726), retention to 06/01/2027.
+
+- Namespace attachment-assets: 781/781 SCTX binaries have size/SHA-256, mipmap hash and mipmap size verified; all 781 mip-0 ASTC previews decoded; 0 decode failures; 40 contact sheets.
+- Payload total: 474,802,317 bytes (~452.8 MiB), 772 unique SHA-256 payloads; 8 duplicate groups / 9 repeated path references. All paths are retained.
+- Format: 768 ASTC_RGBA8_6x6, 12 ASTC_RGBA8_4x4, 1 ASTC_RGBA8_8x8. Path distribution: 562 under `attachment-assets/files/sc/`, 219 under `attachment-assets/files/ui/`.
+- All 40 contact sheets were opened and reviewed at overview level. They show decodable texture atlases, sprite fragments, effects, backgrounds and UI elements; no obvious batch-wide decode failure. This is not per-tile mapping verification, UV/material/shader validation or Android runtime rendering.
+- All 781 entries remain `NEEDS_REVIEW`; 0 artwork mappings created; runtime approval unchanged. Exact-byte duplicates do not establish semantic interchangeability.
+
+Detailed evidence and duplicate groups: [SCTX-ATTACHMENT-PREVIEW-REVIEW.md](reviews/SCTX-ATTACHMENT-PREVIEW-REVIEW.md).
+
+This closes only the binary integrity and mip-0 preview gate for the 781 SCTX files present in the current APK snapshot. It does not resolve opaque SWF-texture keys, missing external bundles, item-to-artwork mapping, or overall coverage; overall catalog status remains `partial`.
