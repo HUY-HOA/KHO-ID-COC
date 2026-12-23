@@ -1247,3 +1247,18 @@ Workflow [51418806173](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514188
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-HEADHUNTER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-HEADHUNTER-SOURCE-LINKED-REVIEW.md).
+
+
+## Event card collection/chests `event_card_collection.sc` — source-linked preview PASS with 9 metadata-only fields — 24/12/2026
+
+Workflow [51419596085](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51419596085) PASS; [artifact 17700006553](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51419596085/artifacts/17700006553), retained until 06/01/2027.
+
+- One SC v6 container: 200,780 bytes; SHA-256 `7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a`; parse OK.
+- 20 exact direct-source-field/no-GlobalID source references across `logic/collection_item_seasons` (2) and `logic/random_reward_boxes` (18).
+- 11 references have exact movie-clip evidence, mapping to 3 unique exports: `card_collection_event_popup_info_screen`, `card_collection_s2_event_popup_info_screen` and `card_chest_main`; 3/3 rendered, 9 sampled frames, one contact sheet.
+- 9 other chest `ChestSwf` fields have no movie-clip evidence and remain metadata-only; they were not substituted with the distinct `ChestSceneSWF` field.
+- 5/5 external SCTX dependencies verified by exact path/size/SHA-256 (8,974,656 bytes); no missing/unsupported dependencies or renderer failures.
+- Contact sheet opened; chest artwork is visible; the two popup exports show partial UI components in early/middle frames and transparent final samples. This is approximate offline preview, not a complete in-game UI composition.
+- All source IDs remain null; no GlobalID inferred, no mapping promoted to VERIFIED, source bytes and runtime approval unchanged.
+
+Detailed review: [SC-EVENT-CARD-COLLECTION-SOURCE-LINKED-REVIEW.md](reviews/SC-EVENT-CARD-COLLECTION-SOURCE-LINKED-REVIEW.md).
