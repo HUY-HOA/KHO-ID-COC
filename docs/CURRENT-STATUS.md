@@ -964,3 +964,38 @@ Tài liệu chi tiết từng container:
 **Còn lại trong nhóm SC:** 342 SC files có header hợp lệ. 137 `info_*.sc` đã preview theo các batch trước; 205 non-info SC cần được chia theo nhóm/container có nguồn tham chiếu. Trong đó các container nêu trên đã preview; `sc/ui.sc` là nhóm lớn riêng với 215 source references và cần được chia phạm vi hẹp. Các container không có direct GlobalID reference vẫn có thể chứa giao diện/nền/hiệu ứng nhưng không được tự gán thành item artwork.
 
 Không BUILD APK, không deploy website, không thay đổi kho Cloudflare, không merge PR trong đợt này.
+
+
+## Kiểm toán bổ sung trên nhánh PR #14 — 23/12/2026
+
+**Phạm vi:** audit bổ sung trên nhánh `audit/complete-apk-extraction-gaps-2026-12-23`; các kết quả này chưa được merge vào `main` và không thay đổi snapshot publish `data/latest.json` ngày 17/12/2026.
+
+### Âm thanh — audit toàn bộ inventory đã PASS
+
+- Workflow [51348047030](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51348047030) PASS; regression tests, so khớp source và kiểm tra integrity đều đạt.
+- 3.420 sound rows được đối chiếu; 1.681 audio files đã lưu khớp bằng asset-map key/path chính xác và size/SHA-256 hợp lệ.
+- 1.739 sound refs còn lại không có file exact trong APK/audio inventories được cung cấp. Giữ metadata/provenance; không tự phục hồi bằng tên gần giống.
+- Kiểm tra lookup ID trên catalog thật cũng PASS tại [workflow 51348047018](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51348047018).
+
+### SC v6 — nhóm đã có hồ sơ preview riêng
+
+| Container | Direct source rows | Unique exports | Render | Kết quả |
+|---|---:|---:|---:|---|
+| `buildings.sc` | 233 | 180 | 180/180 | 12 sheets; đã xem trực quan |
+| `buildings2.sc` | 28 | 27 | 27/27 | 2 sheets |
+| `decos_cc.sc` | 82 | 82 | 82/82 | 3 sheets |
+| `decos2.sc` | 28 | 28 | 28/28 | 3 sheets |
+| `emotes.sc` | 40 | 35 | 35/35 | 4 sheets |
+| `ui.sc` | 215 | 152 | 152/152 | 6 sheets; đã xem trực quan |
+| `ui_cc.sc` | 9 | 1 | 1/1 | 1 sheet; đã xem trực quan |
+
+Tất cả các lượt nêu trên dùng exact source GlobalID + ExportName evidence, kiểm tra container/dependency trong preview offline và không thay đổi canonical artwork mappings. Các container nhỏ có hồ sơ riêng tại `docs/reviews/SC-*-EXPORT-REVIEW.md`; `ui.sc` có hồ sơ tại `docs/reviews/SC-UI-EXPORT-REVIEW.md`.
+
+### Giới hạn vẫn còn
+
+- Artwork registry: 1.826 item identities, 1.904 binary candidates; chưa có mapping item-to-artwork nào được VERIFIED. Base chỉ xác định được 104 item (1 HOME, 103 BUILDER); 1.722 vẫn UNKNOWN.
+- 1.739 sound refs, 462 SWF bundles, 8.803 movie-clip rows và 1.257 3D refs metadata-only không thể được biến thành binary bằng cách giải nén lại cùng APK.
+- 781 SWF-texture keys vẫn opaque/unmapped; 3 Town Hall base export refs vẫn unresolved do hai container candidates exact mà source row không phân biệt.
+- Preview SC-Studio là kiểm tra ngoại tuyến, không phải Titan Engine hoặc renderer Android. Chưa có Android app source project đầy đủ trong repository.
+
+**Kết luận trạng thái:** core ID lookup dùng được; kiểm kê/preview đã tiến thêm cho các nhóm có binary; kho vẫn `partial`, chưa phải kho cộng đồng đầy đủ. Chỉ đóng gap khi có binary và source evidence hợp lệ; những phần thật sự không nằm trong APK được đánh dấu missing-from-this-APK và chờ nguồn phiên bản khác.
