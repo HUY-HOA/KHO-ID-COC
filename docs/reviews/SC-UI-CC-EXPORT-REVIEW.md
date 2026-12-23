@@ -35,6 +35,14 @@ Workflow [51339384394](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/513393
 
 Dependency status: `EXACT_EXTERNAL_TEXTURES_VERIFIED`; preview status: `PREVIEW_BUILT`. Strict checks đều PASS.
 
+
+## Kiểm tra contact sheet bằng mắt — 23/12/2026
+
+Đã mở artifact contact sheet của run #51339384394 (1 trang, 1 resource). Thumbnail `generic_district_icon` hiển thị được dưới dạng biểu tượng isometric nhỏ trên đế tối; không thấy dấu hiệu hỏng ảnh rõ ràng ở mức thumbnail.
+
+Đánh giá này chỉ xác nhận ảnh preview có nội dung hiển thị. Kích thước thumbnail nhỏ và renderer là SC-Studio offline, không phải Titan Engine; chưa đủ để chứng minh hình đúng với từng khu vực trong game hoặc xác nhận vai trò/Base/level. Canonical artwork mapping tiếp tục giữ nguyên trạng thái chưa VERIFIED.
+
+
 ## Artifact
 
 [sc-ui-cc-globalid-preview-d028f933aa0683d7807212afe43b82b31d256a0a.zip](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51339384394/artifacts/17666005514)
