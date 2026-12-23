@@ -52,23 +52,15 @@ jobs:
 
           codec_path = Path(flatcodec.__file__)
           source = codec_path.read_text()
-          old = '''    if (vsize - 4) // 2 > len(fields):
-          raise ValueError(
-              f"{name} contains newer unknown fields; editing is blocked to avoid loss"
-          )
-          '''
-          new = '''    if (vsize - 4) // 2 > len(fields) and name != "DataStorage":
-          raise ValueError(
-              f"{name} contains newer unknown fields; editing is blocked to avoid loss"
-          )
-          '''
+          old = "if (vsize - 4) // 2 > len(fields):"
+          new = "if (vsize - 4) // 2 > len(fields) and name != 'DataStorage':"
           if source.count(old) != 1:
-              raise SystemExit("Pinned SC-Studio decoder guard did not match exactly once; refusing to patch.")
-          codec_path.write_text(source.replace(old, new, 1))
-          verified = codec_path.read_text()
-          if new not in verified:
+              raise SystemExit("Pinned SC-Studio DataStorage guard did not match exactly once; refusing to patch.")
+          patched = source.replace(old, new, 1)
+          if patched.count(new) != 1 or patched.count(old) != 0:
               raise SystemExit("Read-only DataStorage compatibility patch verification failed.")
-          print("Read-only compatibility: skip unknown DataStorage vtable slots only; keep strict checks for every other table.")
+          codec_path.write_text(patched)
+          print("Read-only mode: ignores extra DataStorage vtable slots only; keeps strict unknown-field checks on all other tables.")
           print(f"Patched installed module only: {codec_path}")
           PY
 
