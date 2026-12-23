@@ -327,3 +327,35 @@ Bước hậu kiểm ban đầu thất bại vì đặt kỳ vọng 70 export d�
 
 Workflow đã được sửa để yêu cầu 180 export và luôn upload artifact kể cả khi hậu kiểm thất bại. Chạy lại là bước tiếp theo; chỉ sau khi workflow mới PASS và 12 sheets được mở kiểm tra mới ghi nhận kết quả visual review chính thức. Không tạo artwork mapping/GlobalID mới, không thay đổi runtime approval.
 
+
+### 16. `sc/buildings.sc` — exact GlobalID exports and visual review PASS (23/12/2026)
+
+The corrected workflow [51267967091](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51267967091) completed the SC v6 parse/render stage successfully and uploaded the contact sheets. The export result is valid even though that run's final gate still contained the earlier 70-export expectation; the report itself records 180 rendered resources. Artifact: `sc-buildings-globalid-preview-a1649c341213f7ff33d5d308d8672122c67bf4ef`.
+
+**Exact source evidence in the report:**
+
+| Source table / field | Source references | Direct GlobalIDs | Unique ExportNames |
+|---|---:|---:|---:|
+| `logic/buildings.SWF` | 84 | 84 | 70 |
+| `logic/obstacles.SWF` | 111 | 111 | 95 |
+| `logic/traps.SWF` | 18 | 18 | 13 |
+| `logic/traps.BigPictureSWF` | 5 | included above | shared with exact SWF bundle evidence |
+| `logic/skins.ShadowSWF` | 15 | 15 | 2 |
+| **Total evidence rows** | **233** | **228 unique IDs** | **180 unique export names** |
+
+The earlier 70 figure was not the total for this SC bundle; it was only the unique ExportName count from `logic/buildings.SWF`. The all-table direct GlobalID crosswalk also selects obstacles, traps and skin shadow references. There are 180 unique exports, 233 exact evidence rows and 228 distinct GlobalIDs in the selected evidence.
+
+**Render and dependency results:**
+- Exactly one source container: `attachment-assets/files/sc/buildings.sc`.
+- Size **2,400,268 bytes**, SHA-256 `a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a`.
+- SC v6 parsed; 20,885 indexed resources and 3,076 declared export names.
+- 180/180 requested unique exports found and rendered; 333 sampled frames; 12 contact sheets.
+- All external SCTX dependencies found through exact relative paths and passed size/SHA-256 checks.
+- 0 missing exports, 0 dependency-blocked containers, 0 parse failures and 0 resource render failures.
+- SC-Studio is an approximate offline preview, sampling up to three frames per animated export; not Titan Engine or Android runtime rendering.
+
+**Visual inspection:** all 12 contact sheets opened. They show a mixture of village/building levels and defenses, Builder Base objects, traps, obstacle rocks/trees, seasonal/event decorations, birthday/anniversary props, tombstones, scenery props and animation samples. The bundle is shared by different logic groups: it is **not** a buildings-only image pack. The 15 `logic/skins.ShadowSWF` references are shadow exports, not the full skin character artwork; do not label them as skin portraits.
+
+This review confirms the exact bundle exports are parseable/renderable with current external dependencies. It does **not** approve any GlobalID-to-artwork mapping, infer Base/level/role from the rendered appearance, or change `NEEDS_REVIEW`/runtime approval. Source SC/SCTX files remain unchanged.
+
+The initial strict check used 70 instead of 180; the workflow assertion has now been corrected to 180 and is being rerun. A corrected run must PASS before marking the workflow gate complete.
