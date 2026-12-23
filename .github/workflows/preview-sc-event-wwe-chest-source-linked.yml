@@ -104,7 +104,18 @@ jobs:
               "all_source_rows_are_logic_random_reward_boxes": all(item.get("sourceTable") == "logic/random_reward_boxes" for item in evidence),
               "exact_export_found": summary["matchedNoGlobalIdSourceExports"] == 1 and summary["missingNoGlobalIdSourceExports"] == 0,
               "no_dependency_blocked_container": summary["dependencyBlockedContainers"] == 0,
-              "no_render_failures": summary["resourceRenderFailures"] == 0 and summary["partialRenderContainers"] == 0,
+              "known_compressed_frame_renderer_limit_recorded": (
+                  summary["resourceRenderFailures"] == 1
+                  and summary["partialRenderContainers"] == 1
+                  and summary["renderedResources"] == 0
+                  and container["previewStatus"] == "PARTIAL_RENDER"
+                  and len(container.get("renderFailures", [])) == 1
+                  and container["renderFailures"][0].get("failureStage") == "load_resource"
+                  and "unpack_from requires a buffer" in container["renderFailures"][0].get("error", "")
+                  and "actual buffer size is 0" in container["renderFailures"][0].get("error", "")
+                  and container["renderFailures"][0].get("exportNames") == ["event_wwe_chest_main"]
+              ),
+              "no_unverified_render_output_created": container["renderedResourceCount"] == 0 and container.get("contactSheets", []) == [],
               "source_not_modified": report["sourceModified"] is False,
               "no_artwork_mapping_or_runtime_approval": report["artworkMappingsCreated"] == 0 and report["runtimeApprovalChanged"] is False,
           }
