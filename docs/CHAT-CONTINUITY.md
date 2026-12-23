@@ -462,4 +462,13 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - Source-link baseline stays 50 skin icon references / 50 direct GlobalIDs; 42 scenery icon/thumbnail references / 23 source rows; 25 exact linked unique SCTX assets; one unresolved SCTX.
 - This is visual preview evidence only. All 26 canonical SCTX candidates remain `NEEDS_REVIEW`; no item-to-artwork mapping, Base/role/level/form or runtime approval was created. No APK payload or registry binary was modified.
 - Artifact `source-linked-2d-sctx-review-9981e0dc3b0fb713ce2dfba1a80c96583f09f3c4` contains two contact sheets and the preview JSON report (14-day retention).
+### Shared skin icon review — 23/12/2026
+
+
+### Shared skin icon review — 23/12/2026
+
+- The 50 direct `logic/skins.Icon` source references resolve to 11 unique SCTX paths, not 50 distinct icons.
+- `bk_original.sctx` is referenced by 35 exact source rows/GlobalIDs, including Barbarian King, multiple pets, apprentices and other characters; visually it is a Barbarian King portrait. Preserve this as an explicit shared-path/source-field fact, not proof that the portrait is the correct artwork for every referenced item.
+- `guardian_longshot.sctx` is referenced by four guardian rows (Longshot, Sniffer, Logger, Returner); Battle Copter and Builder icons are each shared by two rows; seven remaining icon paths have one row each.
+- No canonical artwork mapping or approval was created. This finding specifically reinforces the shared-asset review requirement; no filename-based remapping.
 
