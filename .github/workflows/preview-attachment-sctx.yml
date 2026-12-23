@@ -1,0 +1,89 @@
+name: Preview visual attachment SCTX assets
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/preview-attachment-sctx.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  preview-attachment-sctx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned SCTX preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6
+
+      - name: Compile tools and run focused regression tests
+        run: |
+          python3 -m py_compile scripts/audit-sctx-assets.py
+          python3 -m py_compile scripts/build-sctx-contact-sheets.py
+          python3 tests/test-build-sctx-contact-sheets.py -v
+
+      - name: Preview only visual attachment SCTX files
+        run: |
+          python3 scripts/build-sctx-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/attachment-sctx-preview \
+            --report artifacts/attachment-sctx-preview-report.json \
+            --namespace attachment-assets
+
+      - name: Validate namespace scope and complete binary accounting
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/attachment-sctx-preview-report.json").read_text())
+          counts = report["counts"]
+          checks = {
+              "preview_is_read_only": report["previewOnly"] is True,
+              "runtime_approval_unchanged": report["runtimeApprovalChanged"] is False,
+              "no_artwork_mapping_created": report["artworkMappingsCreated"] == 0,
+              "only_attachment_namespace_selected": counts["namespaceFilters"] == ["attachment-assets"],
+              "all_781_attachment_sctx_candidates_selected": counts["sctxCandidates"] == 781,
+              "all_781_binary_sizes_and_hashes_verified": counts["integrityVerifiedBinaries"] == 781,
+              "expected_40_contact_sheets": counts["contactSheets"] == 40,
+              "all_781_candidates_reported": len(report["assets"]) == 781,
+          }
+          print(json.dumps({
+              "checks": checks,
+              "counts": counts,
+              "decode_failures": [
+                  {"storagePath": item.get("storagePath"), "error": item.get("error")}
+                  for item in report["assets"] if item.get("previewDecode") == "FAILED"
+              ]
+          }, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Attachment SCTX inventory scope/integrity gate failed")
+          PY
+
+      - name: Upload attachment SCTX preview and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-attachment-sctx-preview-${{ github.sha }}
+          path: |
+            artifacts/attachment-sctx-preview/
+            artifacts/attachment-sctx-preview-report.json
+          if-no-files-found: error
+          retention-days: 14
