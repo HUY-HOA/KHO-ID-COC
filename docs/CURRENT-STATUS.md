@@ -1373,3 +1373,17 @@ Workflow [51429000093](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514290
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-APPRENTICE-WARDEN-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-APPRENTICE-WARDEN-SOURCE-LINKED-REVIEW.md).
+
+
+## Majo witch-spirit and courier projectiles `chr_majo.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51429855003](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51429855003) PASS; [artifact 17703816583](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51429855003/artifacts/17703816583), retained until 06/01/2027.
+
+- One SC v6 container: 18,580 bytes; SHA-256 `32ed977ccb85c356ba019d120ea9805692eda4c9284e7a7075e067d8a13f807f`; parse OK.
+- Two direct-source-field rows from `logic/projectiles`: `Witch_spirit_Jump1` and `Courier Projectile`; both preserve `globalId=null`; exact exports `witchsprite_idle1_1` and `courier_projectile` found and rendered.
+- Two resources, four sampled frames, one contact sheet.
+- 1/1 external SCTX dependency `chr_majo_0.sctx` verified by exact path/size/SHA-256 (418,677 bytes); no missing/unsupported dependency or render failure.
+- All PNGs/contact sheet opened: witch spirit is magenta/purple (44×45 px, 3 frames); courier projectile is blue/cyan (54×57 px, one frame); all samples have non-empty alpha.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-MAJO-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-MAJO-SOURCE-LINKED-REVIEW.md).
