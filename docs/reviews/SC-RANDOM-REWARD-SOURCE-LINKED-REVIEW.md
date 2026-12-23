@@ -39,9 +39,11 @@ All three external SCTX textures passed exact path, byte size and SHA-256 checks
 
 ## Visual review and animation caveat
 
-The contact sheet was opened:
+The contact sheet and all six exported PNGs were opened:
 - `starbonus_reward_main` shows a detailed Star Bonus chest/table scene in all three sampled frames.
-- `ore_chest_main` shows a visible chest icon in its first sample, but the middle and final sampled PNGs are 1,202×626 RGBA images with empty alpha bounding boxes. The workflow renderer did not report a failure, but these two samples are visually empty. Keep this export marked **VISUAL_REVIEW_REQUIRED** until it is known whether the empty frames are intentional timeline/fade states or an offline-renderer limitation. Do not use the blank samples as verified artwork.
+- `ore_chest_main` shows a visible chest icon in its first sample. Its middle and final sampled PNGs are 1,202×626 RGBA images with empty alpha bounding boxes. The workflow renderer did not report a failure, but those two samples are visually empty.
+
+Keep `ore_chest_main` marked **VISUAL_REVIEW_REQUIRED** for animation/display completeness. The available evidence does not distinguish an intentional empty timeline/fade state from an offline-renderer limitation. Do not use the blank samples as verified artwork or substitute guessed assets.
 
 SC-Studio 0.6.2 is an approximate offline renderer, not Titan Engine or Android game rendering. No claim is made that the blank Ore Chest samples reflect the live game animation.
 
