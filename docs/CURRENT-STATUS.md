@@ -1429,3 +1429,17 @@ Workflow [51432350781](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514323
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-ZAPPY-WAGON-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-ZAPPY-WAGON-SOURCE-LINKED-REVIEW.md).
+
+
+## Builder Archer projectile chr_barcher.sc — technical preview PASS; visual review required — 24/12/2026
+
+Workflow [51433497236](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51433497236) PASS; [artifact 17705331164](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51433497236/artifacts/17705331164), retained until 06/01/2027.
+
+- One SC v6 container: 6,320 bytes; SHA-256 1ef3afe359284562b9b3699a88c98fb45fb02eee5de6bccb57021597f46d5b57; parse OK.
+- One direct-source-field row from logic/projectiles (Arrow_small_Barcher), preserving globalId=null; exact ExportName barcher_arrow_small found and rendered.
+- One rendered resource, one frame, one contact sheet.
+- 1/1 external SCTX dependency chr_barcher_0.sctx verified by exact path/size/SHA-256 (91,571 bytes); no missing/unsupported dependency or render failure.
+- PNG/contact sheet opened; output is non-empty but only a tiny arrow-like mark (9×20 px). Mark VISUAL_REVIEW_REQUIRED; do not approve as canonical artwork from this preview alone.
+- Canonical asset remains NEEDS_REVIEW; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-BARCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-BARCHER-SOURCE-LINKED-REVIEW.md).
