@@ -67,7 +67,9 @@ class SoundReferenceAvailabilityTests(unittest.TestCase):
                 "link": {
                     "mapping_status": "matched_exact",
                     "asset_map": {
+                        "asset_key": "apk-path:sfx/known.ogg",
                         "asset_path": "sfx/known.ogg",
+                        "present_in_apk": True,
                         "stored_in_repository": True,
                         "storage_path": media_asset["stored_path"],
                         "sha256": media_asset["sha256"],
