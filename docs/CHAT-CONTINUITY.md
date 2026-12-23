@@ -490,3 +490,15 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - Refined the earlier “13 SCTX files outside logic/skins” finding by checking `3d-assets/3d-table-asset-links.json`.
 - Ten of the 13 paths have exact direct source-field links in `csv/3d`, covered by 24 refs, 6 GlobalIDs and 19 unique stored/verified assets (6 GLB +13 SCTX). IDs: 69000000 Mortar Rocket, 69000001 Mortar Rocket 2, 69000002 Mortar Rocket 5, 69000003 April25_RRAltProjectile, 69000004 April25_RRProjectile, 69000005 Firecracker Tower Projectile lvl1.
 - Three paths remain without exact source-field links across the two inspected tables: `grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`. They have asset-map path/UUID metadata only. Do not infer GlobalID/role from filename.
+### PNG inventory visual review — 23/12/2026
+
+
+### PNG inventory visual review — 23/12/2026
+
+- Added branch-only workflow `.github/workflows/preview-all-apk-png-assets.yml`.
+- Workflow [51265385446](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51265385446) PASS: 340/340 PNGs size/SHA-256 verified and Pillow-decoded; 12 contact sheets; 0 errors.
+- 269 direct 2D/UI PNGs (9 sheets): 2 debug-font images, 10 game sprite/effect/range/atlas images, and 257 Android/app resource images (Android widget states, Google sign-in, Braze, Helpshift, notification/connectivity/error/reload and launcher density variants).
+- 71 direct 3D PNGs (3 sheets): environment and irradiance maps used for game/menu/wardrobe themed lighting/reflections. These are not per-item portraits or model geometry.
+- All 12 contact sheets visually inspected. No broken/blank decode was observed; small one-pixel and density variants remain valid inventory entries.
+- All 340 canonical records remain `NEEDS_REVIEW`; no item-to-artwork mapping or runtime approval was created. A launcher image depicting a Barbarian is only an app icon, not proof of a GlobalID-to-artwork relationship.
+- Artifact `all-apk-png-review-f036605143aff16fdb8b1820ab1dd32248df2169` contains 12 PNG contact sheets + integrity report (14-day retention).
