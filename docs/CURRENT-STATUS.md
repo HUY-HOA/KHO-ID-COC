@@ -1303,3 +1303,17 @@ Three exact SC paths are linked by direct source-field rows but have no binary i
 All 17 logic rows retain `globalId=null` and direct-source provenance. The 16 clickables have exact assetdata movie-clip metadata, but their SC binary is missing; none can be parsed or previewed. No empty placeholders or substitute assets were created. Re-extracting the same APK will not recover absent files.
 
 Detailed evidence: [SC-SCENERY-MISSING-BUNDLES-REVIEW.md](reviews/SC-SCENERY-MISSING-BUNDLES-REVIEW.md). Overall coverage remains `partial`.
+
+
+## WWE event chest `event_wwe_chest.sc` — exact source link, render blocked — 24/12/2026
+
+Workflow [51425271646](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51425271646) PASS at the audit/validation level; [artifact 17701607289](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51425271646/artifacts/17701607289), retained until 06/01/2027.
+
+- One SC v6 container: 4,701,208 bytes; SHA-256 `0491eaeeca4573268d4b500e98ec1aa0ae909b2a8dd5df80e9f17a7ca6ed0504`; parse OK; 184 resources and 14 export names.
+- Three direct-source-field rows from `logic/random_reward_boxes` (EventChestRandom/Ticket/Consumable), all preserve `globalId=null`; exact movie-clip row 12016 resolves to `event_wwe_chest_main`.
+- Dependency status ready; no external SCTX textures are required for this container.
+- SC-Studio 0.6.2 cannot load movie-clip resource 219: `compressed_frame` needs 16 bytes but the compressed-frame buffer is 0 bytes. Parse and source matching pass, but 0 images/frames/contact sheets are produced.
+- Read-only compatibility shim skipped unknown vtable slots only for `DataStorage` and `CompressedMovieClip`; all other table checks remained strict. The shim ran in the ephemeral workflow environment only.
+- No placeholder frame or GlobalID was created; canonical asset stays `NEEDS_REVIEW`; source bytes/runtime approval unchanged.
+
+Detailed review: [SC-EVENT-WWE-CHEST-SOURCE-LINKED-REVIEW.md](reviews/SC-EVENT-WWE-CHEST-SOURCE-LINKED-REVIEW.md). Overall coverage remains `partial`.
