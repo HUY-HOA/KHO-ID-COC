@@ -1,0 +1,88 @@
+name: Preview source-linked 2D SCTX candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/preview-source-linked-2d-sctx.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  preview-source-linked-2d-sctx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned SCTX preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check \
+            Pillow \
+            zstandard==0.26.0 \
+            texture2ddecoder==1.0.6
+
+      - name: Compile parser and run focused regression tests
+        run: |
+          python3 -m py_compile scripts/audit-sctx-assets.py
+          python3 -m py_compile scripts/build-sctx-contact-sheets.py
+          python3 tests/test-build-sctx-contact-sheets.py -v
+
+      - name: Preview only the direct 2D SCTX namespace
+        run: |
+          python3 scripts/build-sctx-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/source-linked-2d-sctx \
+            --report artifacts/source-linked-2d-sctx-report.json \
+            --namespace 2d-assets \
+            --strict
+
+      - name: Cross-check source-linked SCTX inventory
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("data/generated/19.32.2")
+          links = json.loads((root / "2d-assets/sctx-source-links.json").read_text())
+          report = json.loads(Path("artifacts/source-linked-2d-sctx-report.json").read_text())
+          assert links["summary"]["sctxAssets"] == 26, links["summary"]
+          assert links["summary"]["sctxIntegrityVerified"] == 26, links["summary"]
+          assert links["summary"]["directSkinIconReferences"] == 50, links["summary"]
+          assert links["summary"]["sceneryIconOrThumbnailReferences"] == 42, links["summary"]
+          assert links["summary"]["exactLinkedSctxAssets"] == 25, links["summary"]
+          assert links["summary"]["unresolvedSctxAssets"] == 1, links["summary"]
+          counts = report["counts"]
+          assert counts["sctxCandidates"] == 26, counts
+          assert counts["integrityVerified"] == 26, counts
+          assert counts["decoded"] == 26, counts
+          assert counts["decodeFailed"] == 0, counts
+          assert report["artworkMappingsCreated"] == 0, report
+          assert report["runtimeApprovalChanged"] is False, report
+          print("Source-linked 2D SCTX preview cross-check passed.")
+          print(json.dumps({"sourceLinks": links["summary"], "preview": counts}, indent=2))
+          PY
+
+      - name: Upload 2D SCTX contact sheets and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-linked-2d-sctx-review-${{ github.sha }}
+          path: |
+            artifacts/source-linked-2d-sctx/
+            artifacts/source-linked-2d-sctx-report.json
+          if-no-files-found: error
+          retention-days: 14
