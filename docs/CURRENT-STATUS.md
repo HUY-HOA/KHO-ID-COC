@@ -898,3 +898,15 @@ Of 13 SCTX paths outside the 125 unique `logic/skins` stored paths, 10 are linke
 The ten non-overlapping SCTX paths are the Mortar Rocket 01/02/05 Texture/NormalMap/MaterialMap paths and Firecracker Tower Projectile lvl1 Texture/NormalMap/MaterialMap. Shared mortar 02 NormalMap/MaterialMap point exactly to mortar 01 textures. The April25 projectile SCTX paths are exact shared source links in `csv/3d` and already overlap the 3D inventory.
 
 Three SCTX files remain without exact source-field references in the current `logic/skins` and `csv/3d` crosswalks: `grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`. They have exact asset-map path/UUID metadata but no proven GlobalID/source field; do not map them to Grand Warden by filename alone.
+## APK PNG visual inventory — reviewed (23/12/2026)
+
+
+## APK PNG visual inventory — reviewed (23/12/2026)
+
+Workflow [51265385446](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51265385446) PASS: 340/340 canonical PNG candidates rechecked for size/SHA-256 and decoded by Pillow; 12 contact sheets; 0 decode errors. Namespace split: 269 under `2d-assets` (9 sheets) and 71 under `3d-assets` (3 sheets). All 340 remain `NEEDS_REVIEW`; 0 mappings created; no runtime approval changed.
+
+Visual review of all sheets classifies the direct 2D PNG inventory as 2 debug-font images + 10 game sprite/effect/atlas/range images + 257 Android/app resource images. The `res/drawable-*` assets include Android widget states, Google sign-in, Braze and Helpshift icons, error/connectivity/reload indicators, notifications and launcher-icon density variants; these are not generic game entity portraits. The 71 3D PNG files are environment/irradiance maps for game/menu/wardrobe/themed environment lighting. They are not model geometry or independent entity artwork.
+
+No visual corruption or decode failure observed. Small/density-specific files stay accounted for; do not promote an icon to an item artwork mapping from visual appearance or filename alone.
+
+Artifact `all-apk-png-review-f036605143aff16fdb8b1820ab1dd32248df2169` contains 12 sheets + report, retained 14 days.
