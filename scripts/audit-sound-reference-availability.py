@@ -188,6 +188,7 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
     missing_from_inventory = 0
     inventory_present_without_exact_map = 0
     mapped_binary_missing = 0
+    mapped_join_mismatch = 0
     ambiguous = 0
     missing_examples: list[dict[str, Any]] = []
     inventory_present_examples: list[dict[str, Any]] = []
@@ -238,6 +239,7 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
             if exact_map:
                 matched += 1
             else:
+                mapped_join_mismatch += 1
                 inventory_present_without_exact_map += 1
                 if len(inventory_present_examples) < 25:
                     inventory_present_examples.append({
@@ -292,14 +294,15 @@ def build_report(root: Path, verify_hashes: bool = True) -> dict[str, Any]:
         "exact_file_exists_but_asset_map_join_needs_review": inventory_present_without_exact_map,
         "ambiguous_exact_audio_path_matches": ambiguous,
         "matched_asset_map_rows_missing_audio_manifest_binary": mapped_binary_missing,
+        "matched_asset_map_rows_with_storage_mismatch": mapped_join_mismatch,
         **inventory_counts,
         **integrity,
     }
-    if counts["sound_manifest_matched_exact"] != matched + mapped_binary_missing + inventory_present_without_exact_map:
+    if counts["sound_manifest_matched_exact"] != matched + mapped_binary_missing + mapped_join_mismatch:
         raise SystemExit(
             "Manifest matched_exact count does not reconcile with asset-map storage pointers: "
             f"{counts['sound_manifest_matched_exact']} != "
-            f"{matched + mapped_binary_missing + inventory_present_without_exact_map}"
+            f"{matched + mapped_binary_missing + mapped_join_mismatch}"
         )
     if counts["sound_asset_map_missing"] != missing_from_inventory + inventory_present_without_exact_map + ambiguous:
         raise SystemExit("Manifest not_in_asset_map count does not reconcile with the exact inventory audit")
