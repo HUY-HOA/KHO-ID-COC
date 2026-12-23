@@ -214,3 +214,26 @@ Rà 50 direct `logic/skins.Icon` references và đối chiếu lại các dòng 
 
 Điều này giải thích vì sao 50 direct source references không đồng nghĩa 50 artwork riêng biệt. Exact source path là bằng chứng về trường `Icon` trong bảng gốc, không tự chứng minh ý nghĩa thị giác/role/level của candidate.
 
+
+### 11. SCTX texture đi kèm mô hình 3D — preview PASS (23/12/2026)
+
+Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51264313549) hoàn tất thành công. Artifact `3d-companion-sctx-review-feabe9125fe2267bf2f052f124dd8dcb2971a886` chứa 7 contact sheets và JSON report.
+
+| Kiểm tra | Kết quả |
+|---|---:|
+| SCTX trong manifest 3D | 138 |
+| Binary size + SHA-256 xác minh lại | 138/138 |
+| ASTC mipmap-0 preview giải mã thành công | 138/138 |
+| Lỗi giải mã | 0 |
+| Contact sheets | 7 |
+| Asset approval status | 138 `NEEDS_REVIEW` |
+
+Đối chiếu report logic 3D:
+- 166 dòng tham chiếu SCTX có binary được lưu, trỏ tới **125 đường dẫn SCTX duy nhất**.
+- Các field của 166 dòng stored SCTX: `MaterialMap` 49, `NormalMap` 49, `Texture` 49, `EmissionMap` 19.
+- 967 dòng tham chiếu SCTX còn lại là `EXACT_METADATA_ONLY`, không có binary lưu trong APK; đây là một phần của 1.257 tham chiếu 3D metadata-only tổng cộng.
+- Có 13 tệp SCTX trong thư mục 3D không xuất hiện trong 125 đường dẫn của logic 3D crosswalk hiện tại. Chỉ kết luận là chưa được nối bởi crosswalk này; không kết luận chúng vô dụng hoặc không có quan hệ ở bảng khác.
+
+Đã xem trực quan cả 7 contact sheets. Các tệp giải mã được thành texture atlases/bản đồ bề mặt; một số bản đồ normal hiển thị dạng nổi màu xám, một số material/emission map sáng hoặc tối theo kênh dữ liệu. Đây là kết quả preview mipmap 0, không phải ghép texture với model bằng shader, không chứng minh UV/material dependency đã hoàn chỉnh và không phải runtime render test.
+
+Không tạo artwork mapping, không thay đổi Base/role/level/form, không đổi `NEEDS_REVIEW` hoặc runtime approval. Source SCTX không bị sửa.
