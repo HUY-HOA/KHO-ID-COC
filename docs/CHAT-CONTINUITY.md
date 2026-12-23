@@ -453,3 +453,13 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - Thử nối exact 781 texture keys với 6.515 UUID hiện có cho kết quả 0 matches; chưa được kết luận namespace khác nếu thiếu bằng chứng schema. Giữ opaque_unmapped.
 - Nếu binary không có trong APK snapshot, ghi rõ giới hạn và giữ metadata/provenance; không thay thế bằng nguồn ngoài hoặc tạo mapping phỏng đoán.
 - Không BUILD APK nếu chưa có đúng lệnh BUILD APK; không deploy production khi chưa được cho phép.
+
+## 2D SCTX source-linked preview — 23/12/2026
+
+- Added a narrow branch-only workflow `.github/workflows/preview-source-linked-2d-sctx.yml` to preview only the 26 direct 2D SCTX namespace assets.
+- The successful corrected workflow is [run 51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51263516990). It ran focused SCTX parser/contact-sheet tests, rechecked source size/SHA-256 and decoded 26/26 mipmap-0 ASTC previews with 0 decode failures; created 2 contact sheets and a JSON report.
+- Inspected both sheets. The 14 background/scenery textures, 11 skin/character/guardian portraits and one water texture render as preview images. The blue water texture `image/water.sctx` still has no exact source-field link.
+- Source-link baseline stays 50 skin icon references / 50 direct GlobalIDs; 42 scenery icon/thumbnail references / 23 source rows; 25 exact linked unique SCTX assets; one unresolved SCTX.
+- This is visual preview evidence only. All 26 canonical SCTX candidates remain `NEEDS_REVIEW`; no item-to-artwork mapping, Base/role/level/form or runtime approval was created. No APK payload or registry binary was modified.
+- Artifact `source-linked-2d-sctx-review-9981e0dc3b0fb713ce2dfba1a80c96583f09f3c4` contains two contact sheets and the preview JSON report (14-day retention).
+
