@@ -47,6 +47,7 @@ jobs:
           counts = report["counts"]
           assert counts["sound_table_records"] == 3420, counts
           assert counts["matched_exact_to_stored_audio_file"] == 1681, counts
+          assert counts["matched_asset_map_rows_missing_audio_manifest_binary"] == 0, counts
           assert counts["no_exact_file_in_supplied_apk_audio_inventories"] == 1739, counts
           assert counts["exact_file_exists_but_asset_map_join_needs_review"] == 0, counts
           assert counts["ambiguous_exact_audio_path_matches"] == 0, counts
