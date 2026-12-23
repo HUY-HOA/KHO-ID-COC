@@ -1345,3 +1345,17 @@ Workflow [51427105408](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514271
 - Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-AIR-TROOP-LAUNCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-AIR-TROOP-LAUNCHER-SOURCE-LINKED-REVIEW.md).
+
+
+## Beta Minion special projectile `chr_beta_minion.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51428125533](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51428125533) PASS; [artifact 17701613398](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51428125533/artifacts/17701613398), retained until 06/01/2027.
+
+- One SC v6 container: 18,124 bytes; SHA-256 `ab79debf35cae5f4508f7353cc10fcb656031e073f14a974a89f21f6f3e82a91`; parse OK.
+- Two direct-source-field rows from `logic/projectiles` (gargoyle2_special_projectile and gargoyleGiant_projectile), both retain `globalId=null`; exact ExportName `slimeball_special` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 4/4 external SCTX dependencies verified by exact path/size/SHA-256 (100,808 bytes); no missing/unsupported dependency or render failure.
+- All three PNGs opened; projectile is a small dark spiky sphere (26–30 px) with non-empty alpha. It is technically visible but requires semantic review before approved image use.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-BETA-MINION-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-BETA-MINION-SOURCE-LINKED-REVIEW.md).
