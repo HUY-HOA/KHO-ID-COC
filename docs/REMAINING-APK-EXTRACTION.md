@@ -314,3 +314,16 @@ Tất cả 342 tệp có magic `SC`, version field = 6, descriptor range nằm t
 Trong 342 container, **137 file `info_*.sc`** thuộc các nhóm đã được preview theo hai batch trước (115 + 22). Còn **205 SC container không phải info** (204 attachment + `2d-assets/files/sc/supercell_id.sc`) cần inventory/preview theo các nhóm nhân vật, công trình, nền cảnh, UI, hiệu ứng và sự kiện. Chưa render toàn bộ 205 file trong bước này.
 
 Artifact `apk-sc-container-header-audit-b1cdc3fb620d7ea2ab2527691f284188b09578ee` chứa báo cáo 342 header; retention 14 ngày. Không sửa SC source bytes hoặc artwork approval.
+
+### 15. `sc/buildings.sc` — lần preview đầu và điều chỉnh cổng kiểm tra (23/12/2026)
+
+Workflow đầu tiên [51267371777](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51267371777) đã:
+- Xác minh size/SHA-256 và phân tích SC v6 thành công cho đúng 1 container.
+- Xác minh toàn bộ external texture dependency bằng đường dẫn, size và SHA-256 chính xác.
+- Tìm đủ mọi export được yêu cầu, không thiếu export, không parse/dependency/render failure.
+- Render **180 tài nguyên duy nhất**, tổng **333 frame mẫu**, tạo **12 contact sheets**.
+
+Bước hậu kiểm ban đầu thất bại vì đặt kỳ vọng 70 export dựa riêng vào `logic/buildings`. Số **70** là export names riêng của các dòng công trình trong bảng này; bộ chọn của preview dùng toàn bộ crosswalk trực tiếp từ tất cả bảng logic, vì thế container `sc/buildings.sc` có **180 unique export names** gắn với direct GlobalID trên toàn bộ logic tables. Đây không phải lỗi parser/render hay thiếu dữ liệu.
+
+Workflow đã được sửa để yêu cầu 180 export và luôn upload artifact kể cả khi hậu kiểm thất bại. Chạy lại là bước tiếp theo; chỉ sau khi workflow mới PASS và 12 sheets được mở kiểm tra mới ghi nhận kết quả visual review chính thức. Không tạo artwork mapping/GlobalID mới, không thay đổi runtime approval.
+
