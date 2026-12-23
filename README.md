@@ -291,7 +291,7 @@ python3 scripts/query-3d-assets.py --search barbarian --limit 100
 
 Only the stored-only result set contains binaries that passed repository size/SHA-256 verification. Metadata-only references remain visible by default. The current source report covers 1,472 exact sc3d references for 339 direct GlobalIDs from logic/skins; it is not a complete 3D index for every game category.
 
-The API endpoint is GET /v1/lookup/3d-assets?global_id=52000000. Android/Kotlin and Dart clients expose lookup3dAssets() and guarded download3dAsset(); the community browser shows the same source references and only offers a binary link when the API marks it downloadable.
+With the current direct-GitHub architecture, there is no active `/v1/lookup/3d-assets` endpoint. Use `GitHubStaticArchiveClient.lookup3dAssets("52000000")` on Android or `GitHubStaticArchiveClient.lookup3dAssets("52000000")` in JavaScript; clients read the version-pinned 3D crosswalk from GitHub Raw and only allow downloads for binaries marked stored and SHA-256 verified. Metadata-only rows remain visible but are not downloadable. See [the integration guide](docs/INTEGRATION.md).
 
 ## Canonical artwork item registry — APK identity seed
 
