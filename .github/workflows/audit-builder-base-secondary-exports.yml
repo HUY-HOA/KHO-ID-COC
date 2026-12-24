@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: coc-id-lio-heavy-data-jobs
+  group: coc-id-lio-secondary-export-audit
   cancel-in-progress: false
 
 jobs:
