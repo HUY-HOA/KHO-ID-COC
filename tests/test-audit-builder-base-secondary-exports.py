@@ -146,6 +146,16 @@ class SecondaryExportAuditTests(unittest.TestCase):
         self.assertEqual(candidate["other_path_matches"][0]["swf_path"], "sc/other.sc")
         self.assertEqual(summary["missing_pairs_with_same_export_name_in_other_path"], 1)
         self.assertEqual(summary["missing_pairs_with_no_movie_clip_name_match_anywhere"], 0)
+        candidate_rows = MODULE.build_name_only_candidate_rows(summary)
+        self.assertEqual(len(candidate_rows), 1)
+        candidate_row = candidate_rows[0]
+        self.assertEqual(candidate_row["source_container_path"], "sc/buildings.sc")
+        self.assertEqual(candidate_row["candidate_swf_path"], "sc/other.sc")
+        self.assertEqual(candidate_row["candidate_scindex_source_row_index"], 13)
+        self.assertEqual(candidate_row["source_reference_row_count"], 1)
+        self.assertEqual(candidate_row["source_export_fields"], "ExportNameBase")
+        self.assertEqual(candidate_row["exact_pair_status"], "NO_EXACT_PAIR")
+        self.assertEqual(candidate_row["decision_status"], "UNREVIEWED_DO_NOT_MAP")
         self.assertEqual(missing["runtime_mapping_status"], "NOT_CREATED")
 
     def test_duplicate_exact_scindex_pair_fails_closed(self):
