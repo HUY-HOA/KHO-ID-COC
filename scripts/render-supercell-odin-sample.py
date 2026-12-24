@@ -318,7 +318,7 @@ def render(meshes):
 
     def add_area_light(name, offset, energy, size):
         light_data = bpy.data.lights.new(name, type="AREA")
-        light_data.energy = energy * max(extent, 1.0) ** 2 * 0.30
+        light_data.energy = energy * max(extent, 1.0) ** 2 * 0.03
         light_data.shape = "DISK"
         light_data.size = size
         light = bpy.data.objects.new(name, light_data)

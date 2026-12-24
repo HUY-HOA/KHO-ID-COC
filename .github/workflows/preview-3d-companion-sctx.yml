@@ -7,7 +7,9 @@ on:
       - audit/complete-apk-extraction-gaps-2026-12-23
     paths:
       - ".github/workflows/preview-3d-companion-sctx.yml"
-      - "scripts/render-supercell-odin-sample.py"
+      - "scripts/audit-sctx-assets.py"
+      - "scripts/build-sctx-contact-sheets.py"
+      - "tests/test-build-sctx-contact-sheets.py"
 
 permissions:
   contents: read
