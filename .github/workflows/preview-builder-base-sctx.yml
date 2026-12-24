@@ -1,0 +1,104 @@
+name: Preview exact Builder Base SC6 external textures
+
+on:
+  pull_request:
+    paths:
+      - "scripts/build-sctx-contact-sheets.py"
+      - "tests/test-build-sctx-contact-sheets.py"
+      - ".github/workflows/preview-builder-base-sctx.yml"
+      - "data/generated/19.32.2/artwork-registry/registry.json"
+      - "data/generated/19.32.2/attachment-assets/files/sc/building_bases_0.sctx"
+      - "data/generated/19.32.2/attachment-assets/files/sc/building_bases_1.sctx"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-builder-base-sctx-preview
+  cancel-in-progress: false
+
+jobs:
+  preview-builder-base-sctx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned SCTX preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6
+
+      - name: Compile SCTX preview and run focused regression tests
+        run: |
+          python3 -m py_compile scripts/build-sctx-contact-sheets.py
+          python3 tests/test-build-sctx-contact-sheets.py -v
+
+      - name: Decode only the two Builder Base SC6 SCTX dependencies
+        run: |
+          python3 scripts/build-sctx-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/builder-base-sctx-preview \
+            --report artifacts/builder-base-sctx-preview-report.json \
+            --storage-path attachment-assets/files/sc/building_bases_0.sctx \
+            --storage-path attachment-assets/files/sc/building_bases_1.sctx \
+            --strict
+
+      - name: Validate exact asset scope, integrity and read-only status
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/builder-base-sctx-preview-report.json").read_text(encoding="utf-8"))
+          counts = report["counts"]
+          expected = {
+              "attachment-assets/files/sc/building_bases_0.sctx",
+              "attachment-assets/files/sc/building_bases_1.sctx",
+          }
+          actual = {item["storagePath"] for item in report["assets"]}
+          checks = {
+              "exactly_two_requested_sctx_assets": counts["sctxCandidates"] == 2 and len(report["assets"]) == 2 and actual == expected,
+              "both_binary_sizes_and_sha256_verified": counts["integrityVerifiedBinaries"] == 2,
+              "both_astc_mip0_textures_decoded": counts["decodedMip0Previews"] == 2 and counts["decodeFailures"] == 0,
+              "one_contact_sheet_created": counts["contactSheets"] == 1,
+              "all_preview_decodes_marked_successful": all(item.get("previewDecode") == "ASTC_MIP0_DECODED" for item in report["assets"]),
+              "preview_only": report["previewOnly"] is True,
+              "no_artwork_mapping_created": report["artworkMappingsCreated"] == 0,
+              "runtime_approval_unchanged": report["runtimeApprovalChanged"] is False,
+          }
+          print(json.dumps({
+              "checks": checks,
+              "counts": counts,
+              "assets": [{
+                  "storagePath": item["storagePath"],
+                  "sizeBytes": item["sizeBytes"],
+                  "sha256": item["sha256"],
+                  "pixelFormatName": item.get("pixelFormatName"),
+                  "width": item.get("width"),
+                  "height": item.get("height"),
+                  "previewDecode": item.get("previewDecode"),
+                  "mipmap0PayloadSha256": item.get("mipmap0PayloadSha256")
+              } for item in report["assets"]]
+          }, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Builder Base exact SCTX texture preview failed one or more checks")
+          PY
+
+      - name: Upload Builder Base SCTX previews and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: builder-base-exact-sctx-preview-${{ github.sha }}
+          path: |
+            artifacts/builder-base-sctx-preview/
+            artifacts/builder-base-sctx-preview-report.json
+          if-no-files-found: error
+          retention-days: 14
