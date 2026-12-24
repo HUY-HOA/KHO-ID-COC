@@ -8,6 +8,7 @@ on:
       - ".github/workflows/audit-builder-base-secondary-exports.yml"
       - "data/exports/19.32.2/asset-reference-index.csv"
       - "data/exports/19.32.2/builder-base-level-export-crosswalk.csv"
+      - "data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv"
       - "data/generated/19.32.2/assetdata-links/manifest.json"
       - "data/generated/19.32.2/assetdata-links/tables/movie-clip/**"
   workflow_dispatch:
@@ -50,6 +51,8 @@ jobs:
         run: |
           cmp /tmp/builder-base-secondary-export-crosswalk.csv \
             data/exports/19.32.2/builder-base-secondary-export-crosswalk.csv
+          cmp /tmp/builder-base-secondary-export-path-candidates.csv \
+            data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv
           python3 - <<'PY'
           import json
           from pathlib import Path
