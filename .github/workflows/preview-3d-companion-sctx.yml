@@ -7,6 +7,7 @@ on:
       - audit/complete-apk-extraction-gaps-2026-12-23
     paths:
       - ".github/workflows/preview-3d-companion-sctx.yml"
+      - "scripts/render-supercell-odin-sample.py"
 
 permissions:
   contents: read
@@ -78,6 +79,18 @@ jobs:
           assert counts["decodedMip0Previews"] == 138, counts
           assert counts["decodeFailures"] == 0, counts
           assert report["artworkMappingsCreated"] == 0, report
+          required_sample_textures = {
+              "3d-assets/sc3d/barbking_default2_01_material.sctx",
+              "3d-assets/sc3d/barbking_default2_01_normal.sctx",
+              "3d-assets/sc3d/barbking_default2_01.sctx",
+          }
+          decoded_paths = {
+              item["storagePath"] for item in report["assets"]
+              if item.get("previewDecode") == "ASTC_MIP0_DECODED"
+          }
+          assert required_sample_textures <= decoded_paths, {
+              "missing_sample_texture_previews": sorted(required_sample_textures - decoded_paths)
+          }
           assert report["runtimeApprovalChanged"] is False, report
 
           print("3D companion SCTX preview cross-check passed.")
