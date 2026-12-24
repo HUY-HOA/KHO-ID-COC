@@ -413,6 +413,7 @@ def main():
     action = target.animation_data.action if (target and target.animation_data) else None
     try: bpy.ops.preferences.addon_disable(module="gltf_supercell_io")
     except Exception as exc: print("Addon cleanup warning:", exc)
+    warnings = []
     try:
         odin_material_evidence = extract_odin_materials(geometry)
     except Exception as exc:
