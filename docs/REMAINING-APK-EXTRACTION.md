@@ -380,3 +380,12 @@ Next identified exact-linked container: `sc/april25.sc`, with two direct GlobalI
 
 Đã kiểm tra lại 781/781 `swf-texture` payload và đối chiếu thêm toàn bộ 803 bản ghi `swf` từ cùng `data/assetdata.scindex`. Kết quả xác minh SHA-256/bounds đều PASS; không có exact join qua key index, checksum, outer key hay trailing 16-byte field. Cấu trúc payload có một block 48 byte với prefix 32 byte lặp lại và suffix 16 byte duy nhất; không có schema đủ để định danh suffix. Vì vậy vẫn giữ 781 key là `opaque_unmapped`, không sinh mapping. Chi tiết và phương pháp tái chạy tại `docs/reviews/SWF-TEXTURE-PAYLOAD-FIELD-AUDIT-2026-12-25.md`; crosswalk 781 dòng nằm tại `data/exports/19.32.2/swf-texture-payload-field-audit.csv`. Workflow [51653199584](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51653199584) đã PASS.
 
+
+
+## Cập nhật 25/12/2026 — ba texture 3D Grand Warden có binary nhưng chưa có direct source link
+
+Đã kiểm tra ba SCTX `sc3d/grandwarden_default_01.sctx`, `sc3d/grandwarden_default_01_emission.sctx` và `sc3d/grandwarden_default_01_material.sctx`. Cả ba hiện có trong `3d-assets/manifest.json`, được asset-map by-path nối tới UUID và có size/SHA-256 đầy đủ. Tuy nhiên không có đường dẫn exact tương ứng trong hai direct source crosswalk đang dùng: `logic-3d-asset-links.json` (logic/skins) và `3d-table-asset-links.json` (csv/3d).
+
+Đã đối chiếu thêm source row 7 của `logic/skins.csv`, GlobalID `52000003` (`GrandWardenDefault`): bộ tài nguyên trực tiếp khai báo là `rig_gw_default_26_ig.glb` và `tex_gw_default_26_ig_d/n/m/e.sctx`, không phải ba `grandwarden_default_01*.sctx`. Giữ ba file ở trạng thái **đã lưu nhưng chưa có direct source link trong crosswalk hiện tại**; không gán vào GlobalID 52000003 hoặc tự tạo dependency.
+
+Chi tiết kiểm toán: [GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md](reviews/GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md). Đây là cập nhật tài liệu, không sửa binary, asset-map, GlobalID index, registry hoặc runtime mapping.
