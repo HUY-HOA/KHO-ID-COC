@@ -45,7 +45,8 @@ jobs:
             --version-root data/generated/19.32.2 \
             --output-csv /tmp/builder-base-secondary-export-crosswalk.csv \
             --summary-json /tmp/builder-base-secondary-export-summary.json \
-            --output-name-candidates-csv /tmp/builder-base-secondary-export-path-candidates.csv
+            --output-name-candidates-csv /tmp/builder-base-secondary-export-path-candidates.csv \
+            --output-candidate-usage-evidence-csv /tmp/builder-base-secondary-export-candidate-usage-evidence.csv
 
       - name: Verify deterministic match against committed crosswalk
         run: |
@@ -53,6 +54,8 @@ jobs:
             data/exports/19.32.2/builder-base-secondary-export-crosswalk.csv
           cmp /tmp/builder-base-secondary-export-path-candidates.csv \
             data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv
+          cmp /tmp/builder-base-secondary-export-candidate-usage-evidence.csv \
+            data/exports/19.32.2/builder-base-secondary-export-candidate-usage-evidence.csv
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -73,6 +76,15 @@ jobs:
                              for path in {row["candidate_swf_path"] for row in candidate_rows}}
           assert candidate_paths == {"sc/buildings.sc": 24, "sc/building_bases.sc": 27}, candidate_paths
           assert summary.get("name_only_candidate_crosswalk_rows", 51) == 51, summary
+          usage = summary["candidate_usage_evidence"]
+          assert usage["candidate_rows"] == 51, usage
+          assert usage["candidate_rows_with_same_path_exact_source_use"] == 22, usage
+          assert usage["candidate_rows_without_same_path_exact_source_use"] == 29, usage
+          assert usage["candidate_rows_used_by_other_global_ids"] == 22, usage
+          assert usage["candidate_source_reference_rows_across_all_source_tables"] == 212, usage
+          assert usage["direct_swf_reference_counts_by_container"] == {
+              "sc/building_bases.sc": 1, "sc/buildings.sc": 559
+          }, usage
           print(json.dumps({"summary": summary, "candidate_path_counts": candidate_paths}, ensure_ascii=False, indent=2))
           PY
 
@@ -84,5 +96,6 @@ jobs:
             /tmp/builder-base-secondary-export-summary.json
             /tmp/builder-base-secondary-export-crosswalk.csv
             /tmp/builder-base-secondary-export-path-candidates.csv
+            /tmp/builder-base-secondary-export-candidate-usage-evidence.csv
           if-no-files-found: error
           retention-days: 14
