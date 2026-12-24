@@ -72,3 +72,15 @@ Only the anchor level row carries \`globalId\`. Continuation rows keep \`globalI
 - \`runtime_mapping_status\` remains \`NOT_CREATED\`; \`asset_role_status\` remains \`UNKNOWN\`.
 - The \`visual_review_status\` values in the original crosswalk describe the state when that CSV was first generated. This successful preview run supersedes the “not rendered for every level” state only for preview generation; human review is still pending.
 - PR #14 remains open and unmerged. No APK build, deployment, or Cloudflare storage change was performed.
+
+## Contact-sheet visual sanity check
+
+The six generated contact sheets were opened and inspected after downloading the workflow artifact. The images show all 13 requested Builder Base defense groups:
+
+- \`sc/buildings.sc\`: BB Cannon (10 levels), BB Hidden Tesla (10 levels), and BB X-Bow (5 levels).
+- \`sc/buildings2.sc\`: BB Multi Mortar, BB Giant Cannon, BB Mega Tesla, BB Lava Launcher, BB Roaster, BB Double Cannon, BB Crusher, BB Firecrackers, BB Air Bombs, and BB Archer Tower (10 levels each).
+
+At contact-sheet scale, every expected group has visible preview thumbnails and readable export labels; no empty or obviously corrupted preview tiles were observed in the six sheets. The inventory remains exactly 13 entities / 125 declared levels.
+
+This is a **preview sanity check only**, not a full asset-to-live-game visual sign-off. In particular, some exports contain additional sampled animation states (for example, frame labels beyond frame 0); those frames are not additional building levels. The app mapping and runtime approval states remain unchanged pending comparison against authoritative in-game references and a deliberate per-level review.
+
