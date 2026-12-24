@@ -1,0 +1,73 @@
+name: Audit Builder Base secondary export SCINDEX coverage
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-builder-base-secondary-exports.py"
+      - "tests/test-audit-builder-base-secondary-exports.py"
+      - ".github/workflows/audit-builder-base-secondary-exports.yml"
+      - "data/exports/19.32.2/asset-reference-index.csv"
+      - "data/exports/19.32.2/builder-base-level-export-crosswalk.csv"
+      - "data/generated/19.32.2/assetdata-links/manifest.json"
+      - "data/generated/19.32.2/assetdata-links/tables/movie-clip/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  audit-builder-base-secondary-exports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile audit and tests
+        run: |
+          python3 -m py_compile scripts/audit-builder-base-secondary-exports.py
+          python3 tests/test-audit-builder-base-secondary-exports.py -v
+
+      - name: Rebuild crosswalk from all 26,675 movie-clip SCINDEX rows
+        run: |
+          python3 scripts/audit-builder-base-secondary-exports.py \
+            --exports-root data/exports/19.32.2 \
+            --version-root data/generated/19.32.2 \
+            --output-csv /tmp/builder-base-secondary-export-crosswalk.csv \
+            --summary-json /tmp/builder-base-secondary-export-summary.json
+
+      - name: Verify deterministic match against committed crosswalk
+        run: |
+          cmp /tmp/builder-base-secondary-export-crosswalk.csv \
+            data/exports/19.32.2/builder-base-secondary-export-crosswalk.csv
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("/tmp/builder-base-secondary-export-summary.json").read_text())
+          assert summary["source_reference_rows"] == 335, summary
+          assert summary["unique_container_export_pairs"] == 228, summary
+          assert summary["exact_scindex_pairs"] == 183, summary
+          assert summary["missing_exact_scindex_pairs"] == 45, summary
+          assert summary["ambiguous_scindex_pairs"] == 0, summary
+          assert summary["movie_clip_scindex_rows_scanned"] == 26675, summary
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload regenerated audit summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: builder-base-secondary-export-scindex-audit
+          path: |
+            /tmp/builder-base-secondary-export-summary.json
+            /tmp/builder-base-secondary-export-crosswalk.csv
+          if-no-files-found: error
+          retention-days: 14
