@@ -40,11 +40,6 @@ CSV_COLUMNS = [
     "scindex_source_key_index", "scindex_key_hex", "scindex_checksum_u64",
     "scindex_payload_offset", "scindex_payload_size_bytes", "scindex_payload_sha256",
     "scindex_path_evidence_matches", "scindex_swf_asset_mapping_status",
-    "scindex_same_export_name_global_status",
-    "scindex_same_export_name_other_path_candidate_count",
-    "scindex_same_export_name_other_paths",
-    "scindex_same_export_name_other_row_indices",
-    "scindex_same_export_name_other_key_hexes",
     "stored_container_path", "stored_container_sha256", "runtime_mapping_status",
     "asset_role_status", "visual_review_status",
 ]
@@ -266,24 +261,6 @@ def build_crosswalk(
         asset_map = swf_asset.get("asset_map") or {}
         payload_ref = (scindex or {}).get("payload_reference") or {}
         path_evidence = (scindex or {}).get("path_evidence") or {}
-        other_path_records = sorted(
-            (
-                item for item in name_index.get(source["export_name"], [])
-                if str(item.get("swf_path") or "") != source["container_reference"]
-            ),
-            key=lambda item: (
-                str(item.get("swf_path") or ""),
-                int(item.get("source_row_index") or -1),
-            ),
-        )
-        other_paths = sorted({str(item.get("swf_path") or "") for item in other_path_records if item.get("swf_path")})
-        other_rows = sorted({str(item.get("source_row_index")) for item in other_path_records if item.get("source_row_index") is not None}, key=int)
-        other_keys = sorted({str(item.get("source_key_hex") or "") for item in other_path_records if item.get("source_key_hex")})
-        same_name_status = (
-            "EXACT_PAIR_MATCH" if scindex else
-            "FOUND_OTHER_PATH" if other_path_records else
-            "NO_MOVIE_CLIP_NAME_MATCH"
-        )
         if scindex:
             require(path_evidence.get("paths_match") is True,
                     f"Exact pair {pair}: flatbuffer/value-index SWF paths disagree")
@@ -339,11 +316,6 @@ def build_crosswalk(
                 if path_evidence.get("paths_match") is not None else ""
             ),
             "scindex_swf_asset_mapping_status": swf_asset.get("mapping_status", ""),
-            "scindex_same_export_name_global_status": same_name_status,
-            "scindex_same_export_name_other_path_candidate_count": len(other_path_records),
-            "scindex_same_export_name_other_paths": ";".join(other_paths),
-            "scindex_same_export_name_other_row_indices": ";".join(other_rows),
-            "scindex_same_export_name_other_key_hexes": ";".join(other_keys),
             "stored_container_path": asset_map.get("storage_path", ""),
             "stored_container_sha256": asset_map.get("sha256", ""),
             "runtime_mapping_status": "NOT_CREATED",
@@ -363,6 +335,28 @@ def build_crosswalk(
                for item in name_index.get(export_name, []))
     )
     missing_without_any_name_match = len(missing_pairs) - missing_with_same_name_elsewhere
+    name_only_candidates = []
+    for container, export_name in sorted(missing_pairs):
+        other_records = sorted(
+            (
+                item for item in name_index.get(export_name, [])
+                if str(item.get("swf_path") or "") != container
+            ),
+            key=lambda item: (
+                str(item.get("swf_path") or ""),
+                int(item.get("source_row_index") or -1),
+            ),
+        )
+        name_only_candidates.append({
+            "source_container": container,
+            "export_name": export_name,
+            "candidate_status": "FOUND_OTHER_PATH" if other_records else "NO_MOVIE_CLIP_NAME_MATCH",
+            "other_path_matches": [{
+                "swf_path": item.get("swf_path"),
+                "source_row_index": item.get("source_row_index"),
+                "source_key_hex": item.get("source_key_hex"),
+            } for item in other_records],
+        })
     field_summary: dict[str, Any] = {}
     for field in sorted(field_rows):
         all_pairs = field_pairs[field]["all"]
@@ -385,6 +379,7 @@ def build_crosswalk(
         "ambiguous_scindex_pairs": 0,
         "missing_pairs_with_same_export_name_in_other_path": missing_with_same_name_elsewhere,
         "missing_pairs_with_no_movie_clip_name_match_anywhere": missing_without_any_name_match,
+        "missing_pair_name_only_candidates": name_only_candidates,
         "movie_clip_scindex_rows_scanned": scanned_count,
         "movie_clip_scindex_rows_declared": declared_count,
         "source_reference_rows_with_exact_scindex_pair": source_rows_matched,
