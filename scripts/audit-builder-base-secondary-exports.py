@@ -68,6 +68,22 @@ NAME_ONLY_CANDIDATE_COLUMNS = [
     "asset_role_status",
 ]
 
+CANDIDATE_USAGE_COLUMNS = [
+    "source_container_path", "export_name", "source_reference_row_count",
+    "source_export_fields", "source_row_indices", "source_global_ids",
+    "source_entity_names", "source_building_levels", "candidate_swf_path",
+    "candidate_scindex_source_row_index", "candidate_scindex_source_key_hex",
+    "candidate_swf_asset_mapping_status", "candidate_stored_container_path",
+    "candidate_container_sha256", "candidate_path_evidence_matches",
+    "same_path_exact_source_reference_row_count", "same_path_exact_source_reference_tables",
+    "same_path_exact_source_reference_fields", "same_path_exact_source_reference_global_ids",
+    "same_path_exact_source_reference_entities", "same_path_exact_source_reference_rows",
+    "same_path_other_global_ids", "same_path_other_entity_names",
+    "candidate_container_direct_swf_reference_count", "candidate_container_direct_swf_reference_sources",
+    "source_field_role_hint", "visual_preview_status", "exact_pair_status", "candidate_status",
+    "decision_status", "runtime_mapping_status", "asset_role_status",
+]
+
 class AuditError(RuntimeError):
     """Raised when source evidence or exact-join invariants fail."""
 
@@ -206,6 +222,116 @@ def build_name_only_candidate_rows(summary: dict[str, Any]) -> list[dict[str, An
         str(row["candidate_scindex_source_row_index"]),
     ))
     return output
+
+
+
+
+
+
+
+def build_candidate_usage_evidence(
+    candidate_rows: list[dict[str, Any]],
+    reference_rows: list[dict[str, str]],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Add source-index usage evidence without promoting name-only candidates to exact mappings."""
+    output: list[dict[str, Any]] = []
+    for candidate in candidate_rows:
+        origin_ids = {
+            value for value in str(candidate.get("global_ids") or "").split(";") if value
+        }
+        path = str(candidate.get("candidate_swf_path") or "")
+        export_name = str(candidate.get("export_name") or "")
+        exact_uses = [
+            row for row in reference_rows
+            if row.get("relation") == "export_inside_asset_container"
+            and row.get("status") == "matched"
+            and row.get("container_reference") == path
+            and row.get("export_name") == export_name
+        ]
+        direct_swf = [
+            row for row in reference_rows
+            if row.get("field") == "SWF"
+            and row.get("status") == "matched"
+            and row.get("value") == path
+        ]
+        other_entity_uses = [
+            row for row in exact_uses
+            if row.get("global_id") and row.get("global_id") not in origin_ids
+        ]
+
+        def unique_values(rows: list[dict[str, str]], key: str) -> list[str]:
+            return sorted({str(row.get(key) or "") for row in rows if row.get(key)})
+
+        fields = str(candidate.get("source_export_fields") or "")
+        role_hint = {
+            "ExportNameBase": "BASE_COMPONENT_CANDIDATE",
+            "ExportNameConstruction": "CONSTRUCTION_ARTWORK_CANDIDATE",
+            "ExportNameBuildAnim": "UPGRADE_ANIMATION_CANDIDATE",
+            "ExportNameDamaged": "DAMAGED_ARTWORK_CANDIDATE",
+        }.get(fields, "OTHER_CANDIDATE")
+        output.append({
+            **candidate,
+            "source_global_ids": candidate.get("global_ids", ""),
+            "same_path_exact_source_reference_row_count": len(exact_uses),
+            "same_path_exact_source_reference_tables": ";".join(unique_values(exact_uses, "table")),
+            "same_path_exact_source_reference_fields": ";".join(unique_values(exact_uses, "field")),
+            "same_path_exact_source_reference_global_ids": ";".join(unique_values(exact_uses, "global_id")),
+            "same_path_exact_source_reference_entities": ";".join(unique_values(exact_uses, "entity_name")),
+            "same_path_exact_source_reference_rows": ";".join(sorted(
+                unique_values(exact_uses, "source_row_index"), key=int
+            )),
+            "same_path_other_global_ids": ";".join(unique_values(other_entity_uses, "global_id")),
+            "same_path_other_entity_names": ";".join(unique_values(other_entity_uses, "entity_name")),
+            "candidate_container_direct_swf_reference_count": len(direct_swf),
+            "candidate_container_direct_swf_reference_sources": ";".join(
+                f"{row.get('table', '')}:{row.get('source_row_index', '')}:"
+                f"{row.get('global_id', '')}:{row.get('entity_name', '')}"
+                for row in direct_swf
+            ),
+            "source_field_role_hint": role_hint,
+            "visual_preview_status": "RENDERED_SC_STUDIO_0.6.2_OFFLINE_HUMAN_REVIEW_PENDING",
+        })
+    output.sort(key=lambda row: (
+        str(row.get("source_container_path") or ""),
+        str(row.get("export_name") or ""),
+        str(row.get("candidate_swf_path") or ""),
+        str(row.get("candidate_scindex_source_row_index") or ""),
+    ))
+    summary = {
+        "candidate_rows": len(output),
+        "candidate_rows_with_same_path_exact_source_use": sum(
+            1 for row in output if int(row["same_path_exact_source_reference_row_count"]) > 0
+        ),
+        "candidate_rows_without_same_path_exact_source_use": sum(
+            1 for row in output if int(row["same_path_exact_source_reference_row_count"]) == 0
+        ),
+        "candidate_rows_used_by_other_global_ids": sum(
+            1 for row in output if row["same_path_other_global_ids"]
+        ),
+        "candidate_source_reference_rows_across_all_source_tables": sum(
+            int(row["same_path_exact_source_reference_row_count"]) for row in output
+        ),
+        "direct_swf_reference_counts_by_container": {
+            path: max(int(row["candidate_container_direct_swf_reference_count"]) for row in output if row["candidate_swf_path"] == path)
+            for path in sorted({str(row["candidate_swf_path"]) for row in output})
+        },
+    }
+    return output, summary
+
+
+def write_candidate_usage_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(
+                stream, fieldnames=CANDIDATE_USAGE_COLUMNS,
+                extrasaction="ignore", lineterminator="\n",
+            )
+            writer.writeheader()
+            for row in rows:
+                writer.writerow(row)
+    except OSError as exc:
+        raise AuditError(f"Cannot write candidate usage evidence {path}: {exc}") from exc
 
 
 
@@ -525,6 +651,8 @@ def main() -> int:
     parser.add_argument("--summary-json", type=Path, required=True)
     parser.add_argument("--output-name-candidates-csv", type=Path, required=True,
                         help="Write name-only alternate-path candidates separately; these are not exact mappings.")
+    parser.add_argument("--output-candidate-usage-evidence-csv", type=Path, required=True,
+                        help="Write exact source-use evidence for alternate-path candidates without approving them.")
     parser.add_argument("--allow-nonbaseline-fixture", action="store_true",
                         help="Skip fixed 19.32.2 production row-count expectations (for tests only).")
     args = parser.parse_args()
@@ -536,7 +664,11 @@ def main() -> int:
         write_csv(args.output_csv, rows)
         candidate_rows = build_name_only_candidate_rows(summary)
         write_name_only_candidate_csv(args.output_name_candidates_csv, candidate_rows)
+        _, all_reference_rows = read_csv(args.exports_root / "asset-reference-index.csv")
+        usage_rows, usage_summary = build_candidate_usage_evidence(candidate_rows, all_reference_rows)
+        write_candidate_usage_csv(args.output_candidate_usage_evidence_csv, usage_rows)
         summary["name_only_candidate_crosswalk_rows"] = len(candidate_rows)
+        summary["candidate_usage_evidence"] = usage_summary
         args.summary_json.parent.mkdir(parents=True, exist_ok=True)
         args.summary_json.write_text(
             json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
