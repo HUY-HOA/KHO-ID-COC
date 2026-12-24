@@ -90,3 +90,15 @@ Therefore:
 3. Re-evaluate base candidates after the rule is proven, including the shared Shape/UV groups documented in \`builder-base-candidate-shape-texture-groups.csv\`.
 
 PR [#14](https://github.com/HUY-HOA/KHO-ID-COC/pull/14) remains open and unmerged. No APK build, merge, deployment, or runtime mapping was performed.
+
+## Latest branch-side byte verification
+
+The updated workflow [51641516065 — Audit all-game ExportNameBase SCINDEX coverage](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51641516065) completed successfully on the PR merge snapshot.
+
+- Regression tests: PASS.
+- Full 26,675 movie-clip SCINDEX scan: PASS.
+- 619-row / 195-pair crosswalk regenerated: PASS.
+- PR branch commit step: PASS (the generated file was already present and unchanged).
+- Post-commit byte-for-byte comparison of the generated CSV against \`data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv\`: PASS.
+- Artifact: [global-exportnamebase-scindex-audit #17790766494](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51641516065/artifacts/17790766494), retained until 2027-01-07.
+
