@@ -308,12 +308,13 @@ def apply_preview_material(meshes, texture_paths, shader_evidence):
     # R = AO, G = roughness, A = metallic; B is not read in the audited variants.
     # The MaterialMap is directly linked to Odin specularTex2D, but the APK does
     # not expose a separate binding table equating the character tag to this sampler.
-    material_channels = tree.nodes.new("ShaderNodeSeparateRGB")
+    material_channels = tree.nodes.new("ShaderNodeSeparateColor")
+    material_channels.mode = "RGB"
     material_channels.name = "CoC_ID_LIO_MaterialChannels"
     material_channels.label = "APK shader channels (engine-informed preview)"
     material_channels.location = (-250, -380)
-    tree.links.new(material_node.outputs["Color"], material_channels.inputs["Image"])
-    tree.links.new(material_channels.outputs["G"], principled.inputs["Roughness"])
+    tree.links.new(material_node.outputs["Color"], material_channels.inputs["Color"])
+    tree.links.new(material_channels.outputs["Green"], principled.inputs["Roughness"])
     tree.links.new(material_node.outputs["Alpha"], principled.inputs["Metallic"])
 
     for mesh in meshes:
