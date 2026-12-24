@@ -134,3 +134,45 @@ This confirms that the **current repository asset-link pipeline does not impleme
 
 The repository archive documentation also states that platform binaries are excluded from the published APK resource archive. The extracted catalog therefore provides source tables, SC/SCTX payloads, and crosswalk evidence, but not the game client implementation needed to prove Titan Engine's runtime loader semantics. The 93-name pattern is strong asset/container evidence; it is not proof of the client lookup rule. Keep candidate rows unreviewed and runtime mapping absent until independent client/runtime evidence is available.
 
+## Global candidate MovieClip → Shape → texture trace
+
+The new read-only all-game diagnostic was added with focused regression tests and workflow:
+
+- `scripts/audit-global-exportnamebase-candidate-symbol-texture-usage.py`
+- `tests/test-audit-global-exportnamebase-candidate-symbol-texture-usage.py`
+- `.github/workflows/audit-global-exportnamebase-candidate-symbol-texture-usage.yml`
+
+Workflow [51650924730 — Audit global ExportNameBase candidate symbol and texture usage](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51650924730) completed successfully. Its focused tests passed, it verified the one canonical SC v6 container's size/SHA-256, traced all 93 source pairs, passed the strict candidate/read-only checks, and uploaded artifact [17794198491](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51650924730/artifacts/17794198491), retained until 2027-01-07.
+
+### Results
+
+| Measure | Result |
+|---|---:|
+| Distinct declared source path/export pairs | 93 |
+| Unique export symbols after deduplicating repeated names across source paths | 89 |
+| Candidate symbols found in `sc/building_bases.sc` | 89 / 89 |
+| Candidate symbols with at least one Shape command | 87 / 89 |
+| Candidate symbols without Shape commands | 2 |
+| Unique Shape resource IDs reached | 23 |
+| Total Shape commands traversed | 105 |
+| Total Shape vertices observed | 806 |
+| MovieClip resource IDs reached | 98 |
+| Texture indexes used | 1 (index 0) |
+| Resource graph traversal errors | 0 |
+| Placements with all RGB multipliers zero | 0 |
+| Artwork mappings created / runtime approvals changed | 0 / 0 |
+
+All candidates use the same stored SC container, `attachment-assets/files/sc/building_bases.sc`, whose SHA-256 is `6c80a63cec32993169e1f5c3d9380fe11e38e3d6f21b4b9c0253a65c69965c8c`. The container is SC v6 and has 511 indexed resources, 421 exported names and two texture records. The only texture index reached by the 87 Shape-bearing candidate exports is index 0, external texture `building_bases_0.sctx`, 1464×1470. The second texture record was not reached by these candidates.
+
+The 93 source pairs collapse to 89 unique symbols because four symbols each occur against two declared source paths. By declared source path, the unique symbols are: `sc/buildings2.sc` 42, `sc/buildings_cc.sc` 22, `sc/buildings.sc` 20, `sc/decos_cc.sc` 5, `sc/decos2.sc` 3 and `sc/april25.sc` 1. These remain source-reference contexts, not runtime container assignments.
+
+The two found MovieClip exports without Shape commands are `adv_fireplace_lvl1_base` (MovieClip resource 364; no placements) and `cc_deco_base_quarry` (MovieClip resources 229/287; one placement but no Shape reached). Keep these as symbol-found / no-Shape diagnostic cases; do not infer a renderable sprite from their names.
+
+For the other 87 symbols, the graph contains real Shape commands and reaches the same SCTX atlas. Across the traced placements, observed color transforms have nonzero RGB multipliers; some have reduced alpha multipliers. The diagnostic is based on SC-Studio's SC v6 reader and two-frame sampling (the set contains one 176-frame MovieClip); it is not a Titan Engine render, does not prove exact sprite masks or in-game compositing, and does not validate that each candidate is the correct entity's base artwork.
+
+### Mapping decision remains unchanged
+
+The audit confirms that the alternate container is a physically stored, hash-verified SC resource and that 89 distinct candidate names are present in its MovieClip name index. This is stronger binary/resource evidence than a name-only search, but it still does not establish the client rule for consuming `ExportNameBase`, nor does it assign GlobalID/base semantics to the candidate export.
+
+Therefore all 93 source-pair rows remain `UNREVIEWED_DO_NOT_MAP`; no runtime mapping, artwork mapping, entity role or approval was created. The ordinary `SWF` path remains unchanged. The repository does not include the game client implementation needed to prove the Titan Engine lookup contract, so this item remains blocked on independent runtime/client evidence.
+
