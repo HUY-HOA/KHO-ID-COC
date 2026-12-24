@@ -131,3 +131,20 @@ Pixel bounds are calculated from the 16-bit normalized UV min/max using floor(mi
 
 The updated machine-readable group table includes both normalized UVs and pixel bounds at \`data/exports/19.32.2/builder-base-candidate-shape-texture-groups.csv\`.
 
+## Related logic-table cross-check
+
+The source tables most likely to contain an alternate building-part or variant relation were checked against all 13 Builder Base defense GlobalIDs and all 125 primary level export names:
+
+| Logic table | Rows scanned | Relevant fields / content | Exact Builder Base ID or ExportNameBase matches |
+|---|---:|---|---:|
+| \`logic/building_parts\` | 170 | Player House part sprites and layouts | 0 |
+| \`logic/building_parts_layout\` | 7 | Player House Ground/Foot/Roof/Deco slots | 0 |
+| \`logic/building_variants\` | 6 | Wizard, Archer, and Barbarian Town Hall variants plus continuation rows | 0 |
+| \`logic/building_classes\` | 15 | Class and shop-category metadata only | 0 |
+
+All 170 \`building_parts\` rows belong to \`CcPlayerHouse\` or \`CcPlayerHouseUnoccupied\`; 168 sprites resolve to \`sc/buildings_cc.sc\` and two to \`sc/april25.sc\`. The seven layouts only define those Player House slots. The six variants are Town Hall 19 variants, and the class table contains no art reference field.
+
+Machine-readable evidence: \`data/exports/19.32.2/builder-base-basegfx-related-logic-table-check.csv\`.
+
+This cross-check did not find an alternate table relation that resolves the 45 source-path-mismatched pairs. It narrows the current source-table evidence but does not establish that no other runtime rule exists.
+
