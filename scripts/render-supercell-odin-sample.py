@@ -176,11 +176,10 @@ def main():
     def deny(*args, **kwargs): raise RuntimeError("HTTP disabled for offline preview")
     requests.get = deny; requests.post = deny
     install_offline_stubs(); ensure_gltf_importer()
+    bpy.ops.preferences.addon_enable(module="gltf_supercell_io")
     import gltf_supercell_io
-    gltf_supercell_io.register()
-    from gltf_supercell_io.com.editor.asset_importer.helpers import refresh_handler
-    try: bpy.app.handlers.load_post.remove(refresh_handler)
-    except ValueError: pass
+    if "gltf_supercell_io" not in bpy.context.preferences.addons:
+        raise RuntimeError("Supercell Odin add-on was not enabled in Blender preferences")
     props = bpy.context.scene.glTFSupercellImporterProperties
     props.shader_preset = "None"; props.fps_source = "SEQUENCE"
     props.apply_animation = True; props.setup_timeline = True
@@ -197,7 +196,7 @@ def main():
     if "FINISHED" not in result: raise RuntimeError("Idle animation import failed: " + str(result))
     bpy.context.view_layer.update()
     action = target.animation_data.action if target.animation_data else None
-    try: gltf_supercell_io.unregister()
+    try: bpy.ops.preferences.addon_disable(module="gltf_supercell_io")
     except Exception as exc: print("Addon cleanup warning:", exc)
     vertex_count = sum(len(o.data.vertices) for o in meshes)
     polygon_count = sum(len(o.data.polygons) for o in meshes)
