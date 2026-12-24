@@ -186,3 +186,8 @@ This narrows the unresolved issue: the 33 black-only candidate PNGs are not expl
 
 Preview was read-only: no source SCTX bytes, artwork mapping, runtime mapping, or approval state changed.
 
+## Reproducible candidate source-use and symbol/texture verification
+
+- Latest exact secondary-export crosswalk audit: [workflow 51638032602](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51638032602) — SUCCESS on the later PR head. It reran the three regression tests, scanned all 26,675 movie-clip rows, and byte-compared all three committed CSVs (secondary crosswalk, path candidates, and candidate usage evidence).
+- Candidate MovieClip/Shape/texture trace: [workflow 51638032575](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51638032575) — SUCCESS. All 51 candidate export names were found, all 51 had Shape commands, zero graph traversal errors, zero sampled all-zero RGB multiplier exports, and nine texture indices were used.
+- Alternate-path candidates remain separate evidence only; no exact source pair, artwork mapping, runtime mapping, or approval was created.
