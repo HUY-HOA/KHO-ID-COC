@@ -30,6 +30,21 @@ CSV_COLUMNS = [
 ]
 
 
+BUILDING_BASE_CANDIDATE_COLUMNS = [
+    "catalog_fingerprint", "source_container_path", "export_name",
+    "source_pair_reference_row_count", "source_tables", "source_global_ids",
+    "source_entities", "source_source_rows", "source_path_exact_pair_status",
+    "candidate_swf_path", "candidate_scindex_source_row_index",
+    "candidate_scindex_source_key_index", "candidate_scindex_key_hex",
+    "candidate_scindex_checksum_u64", "candidate_payload_offset",
+    "candidate_payload_size_bytes", "candidate_payload_sha256",
+    "candidate_path_evidence_matches", "candidate_swf_asset_mapping_status",
+    "candidate_stored_container_path", "candidate_stored_container_sha256",
+    "candidate_status", "decision_status", "runtime_mapping_status",
+    "asset_role_status",
+]
+
+
 class AuditError(RuntimeError):
     pass
 
@@ -74,11 +89,11 @@ def read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
         raise AuditError(f"Cannot read CSV {path}: {exc}") from exc
 
 
-def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+def write_csv(path: Path, rows: list[dict[str, Any]], columns: list[str] = CSV_COLUMNS) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
         with path.open("w", encoding="utf-8", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=CSV_COLUMNS, lineterminator="\n")
+            writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
     except OSError as exc:
@@ -92,7 +107,7 @@ def build_audit(
     expected_source_rows: int | None = None,
     expected_unique_pairs: int | None = None,
     expected_movie_clip_rows: int | None = None,
-) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     _, source_all = read_csv(exports_root / "asset-reference-index.csv")
     source_rows = [
         row for row in source_all
@@ -265,6 +280,62 @@ def build_audit(
     exact_pairs = set(exact_records)
     source_pairs = set(pair_refs)
     missing = source_pairs - exact_pairs
+
+
+    building_bases_candidates: list[dict[str, Any]] = []
+    missing_pairs = set(pair_refs) - set(exact_records)
+    for source_path, export_name in sorted(missing_pairs):
+        candidate_records = [
+            record for record in name_records.get(export_name, [])
+            if str(record.get("swf_path") or "") == "sc/building_bases.sc"
+        ]
+        if not candidate_records:
+            continue
+        require(len(candidate_records) == 1,
+                f"Ambiguous building_bases.sc candidate for {(source_path, export_name)}")
+        record = candidate_records[0]
+        require((record.get("path_evidence") or {}).get("paths_match") is True,
+                f"building_bases.sc candidate {(source_path, export_name)} has inconsistent path evidence")
+        swf_asset = record.get("swf_asset") or {}
+        asset_map = swf_asset.get("asset_map") or {}
+        payload_ref = record.get("payload_reference") or {}
+        require(swf_asset.get("mapping_status") == "matched_exact",
+                f"building_bases.sc candidate {(source_path, export_name)} does not have exact SWF asset mapping")
+        require(asset_map.get("storage_path") == "attachment-assets/files/sc/building_bases.sc",
+                f"building_bases.sc candidate {(source_path, export_name)} has unexpected stored path")
+        require(re.fullmatch(r"[0-9a-f]{32}", str(record.get("source_key_hex") or "")) is not None,
+                f"building_bases.sc candidate {(source_path, export_name)} has invalid key")
+        require(re.fullmatch(r"[0-9a-f]{64}", str(payload_ref.get("payload_sha256") or "")) is not None,
+                f"building_bases.sc candidate {(source_path, export_name)} has invalid payload SHA-256")
+        pair_list = pair_refs[(source_path, export_name)]
+        building_bases_candidates.append({
+            "catalog_fingerprint": manifest.get("game_data_version", ""),
+            "source_container_path": source_path,
+            "export_name": export_name,
+            "source_pair_reference_row_count": len(pair_list),
+            "source_tables": ";".join(sorted({row.get("table", "") for row in pair_list if row.get("table")})),
+            "source_global_ids": ";".join(sorted({row.get("global_id", "") for row in pair_list if row.get("global_id"})),
+            "source_entities": ";".join(sorted({row.get("entity_name", "") for row in pair_list if row.get("entity_name")})),
+            "source_source_rows": ";".join(sorted({row.get("source_row_index", "") for row in pair_list if row.get("source_row_index"}, key=int)),
+            "source_path_exact_pair_status": "NO_EXACT_PAIR",
+            "candidate_swf_path": "sc/building_bases.sc",
+            "candidate_scindex_source_row_index": record.get("source_row_index", ""),
+            "candidate_scindex_source_key_index": record.get("source_key_index", ""),
+            "candidate_scindex_key_hex": record.get("source_key_hex", ""),
+            "candidate_scindex_checksum_u64": record.get("checksum_u64", ""),
+            "candidate_payload_offset": payload_ref.get("payload_offset", ""),
+            "candidate_payload_size_bytes": payload_ref.get("payload_size", ""),
+            "candidate_payload_sha256": payload_ref.get("payload_sha256", ""),
+            "candidate_path_evidence_matches": str((record.get("path_evidence") or {}).get("paths_match")).lower(),
+            "candidate_swf_asset_mapping_status": swf_asset.get("mapping_status", ""),
+            "candidate_stored_container_path": asset_map.get("storage_path", ""),
+            "candidate_stored_container_sha256": asset_map.get("sha256", ""),
+            "candidate_status": "EXACT_NAME_MATCH_IN_FIELD_SPECIFIC_CONTAINER_CANDIDATE",
+            "decision_status": "UNREVIEWED_DO_NOT_MAP",
+            "runtime_mapping_status": "NOT_CREATED",
+            "asset_role_status": "UNKNOWN",
+        })
+
     missing_with_other_name = sum(
         1 for path, name in missing
         if any(str(r.get("swf_path") or "") != path for r in name_records.get(name, []))
@@ -277,6 +348,8 @@ def build_audit(
         "missing_exact_pairs": len(missing),
         "missing_pairs_with_same_name_elsewhere": missing_with_other_name,
         "missing_pairs_with_no_name_anywhere": len(missing) - missing_with_other_name,
+        "missing_pairs_with_building_bases_candidate": len(building_bases_candidates),
+        "missing_pairs_without_building_bases_candidate": len(missing) - len(building_bases_candidates),
         "ambiguous_exact_pairs": 0,
         "movie_clip_rows_scanned": scanned_rows,
         "movie_clip_rows_declared": declared_rows,
@@ -313,7 +386,7 @@ def build_audit(
     if expected_movie_clip_rows is not None:
         require(summary["movie_clip_rows_scanned"] == expected_movie_clip_rows,
                 f"movie_clip_rows_scanned expected {expected_movie_clip_rows}, got {summary['movie_clip_rows_scanned']}")
-    return output, summary
+    return output, building_bases_candidates, summary
 
 
 def main() -> int:
@@ -321,19 +394,21 @@ def main() -> int:
     parser.add_argument("--exports-root", type=Path, required=True)
     parser.add_argument("--version-root", type=Path, required=True)
     parser.add_argument("--output-csv", type=Path, required=True)
+    parser.add_argument("--output-building-bases-candidates-csv", type=Path, required=True)
     parser.add_argument("--summary-json", type=Path, required=True)
     parser.add_argument("--expected-source-rows", type=int, default=None)
     parser.add_argument("--expected-unique-pairs", type=int, default=None)
     parser.add_argument("--expected-movie-clip-rows", type=int, default=None)
     args = parser.parse_args()
     try:
-        rows, summary = build_audit(
+        rows, building_bases_candidates, summary = build_audit(
             args.exports_root, args.version_root,
             expected_source_rows=args.expected_source_rows,
             expected_unique_pairs=args.expected_unique_pairs,
             expected_movie_clip_rows=args.expected_movie_clip_rows,
         )
         write_csv(args.output_csv, rows)
+        write_csv(args.output_building_bases_candidates_csv, building_bases_candidates, BUILDING_BASE_CANDIDATE_COLUMNS)
         args.summary_json.parent.mkdir(parents=True, exist_ok=True)
         args.summary_json.write_text(
             json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
