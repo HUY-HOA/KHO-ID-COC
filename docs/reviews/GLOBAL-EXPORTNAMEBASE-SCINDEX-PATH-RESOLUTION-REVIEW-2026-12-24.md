@@ -102,3 +102,22 @@ The updated workflow [51641516065 — Audit all-game ExportNameBase SCINDEX cove
 - Post-commit byte-for-byte comparison of the generated CSV against \`data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv\`: PASS.
 - Artifact: [global-exportnamebase-scindex-audit #17790766494](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51641516065/artifacts/17790766494), retained until 2027-01-07.
 
+## Dedicated \`sc/building_bases.sc\` candidate crosswalk
+
+The global audit now emits a separate file:
+
+\`data/exports/19.32.2/global-exportnamebase-building-bases-candidates.csv\`
+
+It contains **93 unique source path/export pairs**, one for each pair lacking an exact match at its declared container path. All 93 have exactly one SCINDEX MovieClip record with the same export name under \`sc/building_bases.sc\`; the candidate rows retain:
+
+- the original declared source container and export name;
+- source-reference row count, source tables, GlobalIDs, entity names and source row indices;
+- candidate SCINDEX row/key/checksum and payload offset/size/SHA-256;
+- candidate SWF path evidence and exact SWF asset-map status;
+- stored container path and container SHA-256;
+- explicit \`UNREVIEWED_DO_NOT_MAP\`, \`runtime_mapping_status=NOT_CREATED\`, and \`asset_role_status=UNKNOWN\`.
+
+The global audit workflow [51642204583](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51642204583) passed the two regression tests, scanned all 26,675 movie-clip rows, generated both CSVs, committed them to the PR branch, and byte-compared both committed files against their regenerated outputs. The candidate crosswalk has 93 rows / 47,937 bytes; the all-game crosswalk has 619 rows / 400,170 bytes. Artifact [17791621079](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51642204583/artifacts/17791621079) is retained until 2027-01-07.
+
+This strengthens the field-specific container hypothesis: each path-mismatched \`ExportNameBase\` pair resolves exactly in \`sc/building_bases.sc\`, with binary and payload provenance. It remains an unapproved resolver candidate until the client/runtime contract is verified. The ordinary \`SWF\` path and the \`ExportNameBase\` path must remain distinct source fields; do not rewrite the owning building's \`SWF\` path.
+
