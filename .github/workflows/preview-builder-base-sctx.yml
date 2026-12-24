@@ -1,14 +1,6 @@
 name: Preview exact Builder Base SC6 external textures
 
 on:
-  pull_request:
-    paths:
-      - "scripts/build-sctx-contact-sheets.py"
-      - "tests/test-build-sctx-contact-sheets.py"
-      - ".github/workflows/preview-builder-base-sctx.yml"
-      - "data/generated/19.32.2/artwork-registry/registry.json"
-      - "data/generated/19.32.2/attachment-assets/files/sc/building_bases_0.sctx"
-      - "data/generated/19.32.2/attachment-assets/files/sc/building_bases_1.sctx"
   workflow_dispatch:
 
 permissions:
