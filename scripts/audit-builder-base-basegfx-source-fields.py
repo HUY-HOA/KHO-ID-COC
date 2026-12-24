@@ -15,8 +15,8 @@ TARGET_GLOBAL_IDS = {
     "1000054", "1000045", "1000056", "1000057", "1000052", "1000063", "1000081",
 }
 EXPECTED = {
-    "building_count": 13,
-    "level_row_count": 125,
+    "builder_base_building_count": 13,
+    "primary_level_row_count": 125,
     "nonempty_basegfx_row_count": 1,
     "basegfx_sentinel_global_ids": ["1000043"],
     "exportnamebase_source_rows": 93,
