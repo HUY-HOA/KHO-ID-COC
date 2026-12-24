@@ -45,6 +45,29 @@ CSV_COLUMNS = [
 ]
 
 
+NAME_ONLY_CANDIDATE_COLUMNS = [
+    "source_container_path",
+    "export_name",
+    "source_reference_row_count",
+    "source_export_fields",
+    "source_row_indices",
+    "global_ids",
+    "entity_names",
+    "building_levels",
+    "candidate_swf_path",
+    "candidate_scindex_source_row_index",
+    "candidate_scindex_source_key_hex",
+    "candidate_swf_asset_mapping_status",
+    "candidate_stored_container_path",
+    "candidate_container_sha256",
+    "candidate_path_evidence_matches",
+    "exact_pair_status",
+    "candidate_status",
+    "decision_status",
+    "runtime_mapping_status",
+    "asset_role_status",
+]
+
 class AuditError(RuntimeError):
     """Raised when source evidence or exact-join invariants fail."""
 
@@ -125,6 +148,66 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
                 writer.writerow(row)
     except OSError as exc:
         raise AuditError(f"Cannot write crosswalk {path}: {exc}") from exc
+
+
+
+
+def write_name_only_candidate_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(
+                stream, fieldnames=NAME_ONLY_CANDIDATE_COLUMNS,
+                extrasaction="ignore", lineterminator="\n",
+            )
+            writer.writeheader()
+            for row in rows:
+                writer.writerow(row)
+    except OSError as exc:
+        raise AuditError(f"Cannot write name-only candidate crosswalk {path}: {exc}") from exc
+
+
+def build_name_only_candidate_rows(summary: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flatten alternate-path name matches while preserving that they are not exact pairs."""
+    output: list[dict[str, Any]] = []
+    for candidate in summary.get("missing_pair_name_only_candidates", []):
+        sources = candidate.get("source_references") or []
+        fields = sorted({str(item.get("source_export_field") or "") for item in sources if item.get("source_export_field")})
+        source_rows = sorted({str(item.get("source_row_index") or "") for item in sources if item.get("source_row_index")}, key=int)
+        global_ids = sorted({str(item.get("global_id") or "") for item in sources if item.get("global_id")})
+        entities = sorted({str(item.get("entity_name") or "") for item in sources if item.get("entity_name")})
+        levels = sorted({str(item.get("building_level") or "") for item in sources if item.get("building_level")}, key=int)
+        for match in candidate.get("other_path_matches", []):
+            output.append({
+                "source_container_path": candidate.get("source_container", ""),
+                "export_name": candidate.get("export_name", ""),
+                "source_reference_row_count": len(sources),
+                "source_export_fields": ";".join(fields),
+                "source_row_indices": ";".join(source_rows),
+                "global_ids": ";".join(global_ids),
+                "entity_names": ";".join(entities),
+                "building_levels": ";".join(levels),
+                "candidate_swf_path": match.get("swf_path", ""),
+                "candidate_scindex_source_row_index": match.get("source_row_index", ""),
+                "candidate_scindex_source_key_hex": match.get("source_key_hex", ""),
+                "candidate_swf_asset_mapping_status": match.get("swf_asset_mapping_status", ""),
+                "candidate_stored_container_path": match.get("stored_container_path", ""),
+                "candidate_container_sha256": match.get("stored_container_sha256", ""),
+                "candidate_path_evidence_matches": str(match.get("path_evidence_matches", "")).lower()
+                    if match.get("path_evidence_matches") is not None else "",
+                "exact_pair_status": "NO_EXACT_PAIR",
+                "candidate_status": candidate.get("candidate_status", "FOUND_OTHER_PATH"),
+                "decision_status": "UNREVIEWED_DO_NOT_MAP",
+                "runtime_mapping_status": "NOT_CREATED",
+                "asset_role_status": "UNKNOWN",
+            })
+    output.sort(key=lambda row: (
+        row["source_container_path"], row["export_name"], row["candidate_swf_path"],
+        str(row["candidate_scindex_source_row_index"]),
+    ))
+    return output
+
+
 
 
 def build_crosswalk(
@@ -347,14 +430,30 @@ def build_crosswalk(
                 int(item.get("source_row_index") or -1),
             ),
         )
+        source_contexts = []
+        for reference in pair_references[(container, export_name)]:
+            primary = primary_by_source_row[reference["source_row_index"]]
+            source_contexts.append({
+                "source_export_field": reference.get("field", ""),
+                "source_row_index": reference.get("source_row_index", ""),
+                "global_id": primary.get("global_id", ""),
+                "entity_name": primary.get("entity_name", ""),
+                "building_level": primary.get("building_level", ""),
+                "global_id_field_present_on_level_row": primary.get("global_id_field_present_on_level_row", ""),
+            })
         name_only_candidates.append({
             "source_container": container,
             "export_name": export_name,
             "candidate_status": "FOUND_OTHER_PATH" if other_records else "NO_MOVIE_CLIP_NAME_MATCH",
+            "source_references": source_contexts,
             "other_path_matches": [{
                 "swf_path": item.get("swf_path"),
                 "source_row_index": item.get("source_row_index"),
                 "source_key_hex": item.get("source_key_hex"),
+                "swf_asset_mapping_status": (item.get("swf_asset") or {}).get("mapping_status", ""),
+                "stored_container_path": ((item.get("swf_asset") or {}).get("asset_map") or {}).get("storage_path", ""),
+                "stored_container_sha256": ((item.get("swf_asset") or {}).get("asset_map") or {}).get("sha256", ""),
+                "path_evidence_matches": ((item.get("path_evidence") or {}).get("paths_match")),
             } for item in other_records],
         })
     field_summary: dict[str, Any] = {}
@@ -424,6 +523,8 @@ def main() -> int:
     parser.add_argument("--version-root", type=Path, required=True)
     parser.add_argument("--output-csv", type=Path, required=True)
     parser.add_argument("--summary-json", type=Path, required=True)
+    parser.add_argument("--output-name-candidates-csv", type=Path, required=True,
+                        help="Write name-only alternate-path candidates separately; these are not exact mappings.")
     parser.add_argument("--allow-nonbaseline-fixture", action="store_true",
                         help="Skip fixed 19.32.2 production row-count expectations (for tests only).")
     args = parser.parse_args()
@@ -433,6 +534,9 @@ def main() -> int:
             args.exports_root, args.version_root, expectations=expected,
         )
         write_csv(args.output_csv, rows)
+        candidate_rows = build_name_only_candidate_rows(summary)
+        write_name_only_candidate_csv(args.output_name_candidates_csv, candidate_rows)
+        summary["name_only_candidate_crosswalk_rows"] = len(candidate_rows)
         args.summary_json.parent.mkdir(parents=True, exist_ok=True)
         args.summary_json.write_text(
             json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
