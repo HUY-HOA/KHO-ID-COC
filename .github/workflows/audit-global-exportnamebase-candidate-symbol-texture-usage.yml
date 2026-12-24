@@ -1,0 +1,102 @@
+name: Audit global ExportNameBase candidate symbol and texture usage
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-global-exportnamebase-candidate-symbol-texture-usage.py"
+      - "scripts/audit-builder-base-candidate-symbol-texture-usage.py"
+      - "tests/test-audit-global-exportnamebase-candidate-symbol-texture-usage.py"
+      - ".github/workflows/audit-global-exportnamebase-candidate-symbol-texture-usage.yml"
+      - "data/exports/19.32.2/global-exportnamebase-building-bases-candidates.csv"
+      - "data/generated/19.32.2/artwork-registry/registry.json"
+      - "data/generated/19.32.2/attachment-assets/files/sc/building_bases.sc"
+      - "data/generated/19.32.2/attachment-assets/files/sc/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-global-exportnamebase-symbol-texture-audit
+  cancel-in-progress: false
+
+jobs:
+  audit-global-exportnamebase-symbol-textures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 diagnostic dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile diagnostic and run focused tests
+        run: |
+          python3 -m py_compile scripts/audit-global-exportnamebase-candidate-symbol-texture-usage.py
+          python3 -m py_compile scripts/audit-builder-base-candidate-symbol-texture-usage.py
+          python3 tests/test-audit-global-exportnamebase-candidate-symbol-texture-usage.py -v
+
+      - name: Trace all global ExportNameBase candidates through MovieClip, Shape and texture dependencies
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/audit-global-exportnamebase-candidate-symbol-texture-usage.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --candidate-crosswalk data/exports/19.32.2/global-exportnamebase-building-bases-candidates.csv \
+            --output artifacts/global-exportnamebase-candidate-symbol-texture-usage.json \
+            --expected-source-pair-count 93 \
+            --max-animation-samples 2
+
+      - name: Validate all-game candidate coverage and read-only diagnostic
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/global-exportnamebase-candidate-symbol-texture-usage.json").read_text(encoding="utf-8"))
+          summary = report["summary"]
+          checks = {
+              "all_93_source_pairs_included": summary["candidateSourcePairs"] == 93,
+              "one_candidate_container": summary["candidateContainers"] == 1,
+              "all_unique_candidate_symbols_found": summary["candidateExportSymbolsFound"] == summary["uniqueCandidateExportSymbols"] and summary["candidateExportSymbolsMissing"] == 0,
+              "no_resource_graph_traversal_errors": summary["exportsWithTraversalErrors"] == 0,
+              "read_only_no_mapping_or_approval": report["sourceModified"] is False and report["artworkMappingsCreated"] == 0 and report["runtimeApprovalChanged"] is False,
+          }
+          print(json.dumps({
+              "checks": checks,
+              "summary": summary,
+              "containers": [{
+                  "storagePath": item["storagePath"],
+                  "sizeBytes": item["sizeBytes"],
+                  "sha256": item["sha256"],
+                  "textureCount": item["textureCount"],
+                  "candidateExportNameCount": item["candidateExportNameCount"]
+              } for item in report["containers"]]
+          }, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Global ExportNameBase candidate diagnostic failed one or more strict checks")
+          PY
+
+      - name: Upload all-game candidate symbol/texture diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-exportnamebase-candidate-symbol-texture-usage-\${{ github.sha }}
+          path: artifacts/global-exportnamebase-candidate-symbol-texture-usage.json
+          if-no-files-found: error
+          retention-days: 14
