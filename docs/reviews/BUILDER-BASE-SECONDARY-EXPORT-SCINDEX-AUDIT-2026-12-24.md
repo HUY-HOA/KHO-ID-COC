@@ -68,3 +68,14 @@ This is a precise statement about the current movie-clip SCINDEX table and the e
 ## PR state
 
 The crosswalk is committed to branch \`audit/complete-apk-extraction-gaps-2026-12-23\` under PR #14. The PR remains open and unmerged. No APK build or production deployment was performed.
+
+## Reproducible CI verification
+
+- Workflow: [51632602181 — Audit Builder Base secondary export SCINDEX coverage](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51632602181)
+- Result: **SUCCESS**.
+- Three focused regression tests passed: exact pair matching with unmatched-row retention, duplicate-pair rejection, and unsafe chunk-path rejection.
+- The script scanned all 26,675 movie-clip rows and regenerated the 335-row CSV.
+- The regenerated CSV passed a byte-for-byte \`cmp\` against the committed \`builder-base-secondary-export-crosswalk.csv\`.
+- The CI artifact contains the regenerated CSV and machine-readable summary: [builder-base-secondary-export-scindex-audit](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51632602181/artifacts/17787128351).
+- Workflow head commit: \`6c5afb7954d379fd9834ff130c6ba141466d1657\`.
+
