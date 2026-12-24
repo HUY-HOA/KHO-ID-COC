@@ -13,6 +13,8 @@ MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "audit-builder-b
 SPEC = importlib.util.spec_from_file_location("audit_builder_base_secondary_exports", MODULE_PATH)
 MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC and SPEC.loader
+import sys
+sys.modules[SPEC.name] = MODULE
 SPEC.loader.exec_module(MODULE)
 
 
