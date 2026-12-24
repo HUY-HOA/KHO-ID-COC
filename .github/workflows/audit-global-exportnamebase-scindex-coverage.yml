@@ -1,0 +1,78 @@
+name: Audit all-game ExportNameBase SCINDEX coverage
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-global-exportnamebase-scindex-coverage.py"
+      - "tests/test-audit-global-exportnamebase-scindex-coverage.py"
+      - ".github/workflows/audit-global-exportnamebase-scindex-coverage.yml"
+      - "data/exports/19.32.2/asset-reference-index.csv"
+      - "data/generated/19.32.2/assetdata-links/manifest.json"
+      - "data/generated/19.32.2/assetdata-links/tables/movie-clip/**"
+      - "data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-global-exportnamebase-audit
+  cancel-in-progress: false
+
+jobs:
+  audit-global-exportnamebase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile and run focused regression tests
+        run: |
+          python3 -m py_compile scripts/audit-global-exportnamebase-scindex-coverage.py
+          python3 tests/test-audit-global-exportnamebase-scindex-coverage.py -v
+
+      - name: Rebuild all 619 ExportNameBase references from full movie-clip SCINDEX
+        run: |
+          python3 scripts/audit-global-exportnamebase-scindex-coverage.py \
+            --exports-root data/exports/19.32.2 \
+            --version-root data/generated/19.32.2 \
+            --output-csv /tmp/global-exportnamebase-scindex-crosswalk.csv \
+            --summary-json /tmp/global-exportnamebase-scindex-summary.json \
+            --expected-source-rows 619 \
+            --expected-unique-pairs 195 \
+            --expected-movie-clip-rows 26675
+
+      - name: Verify deterministic exact-path/name crosswalk
+        run: |
+          cmp /tmp/global-exportnamebase-scindex-crosswalk.csv \
+            data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("/tmp/global-exportnamebase-scindex-summary.json").read_text())
+          assert summary["source_reference_rows"] == 619, summary
+          assert summary["unique_source_container_export_pairs"] == 195, summary
+          assert summary["movie_clip_rows_scanned"] == 26675, summary
+          assert summary["exact_scindex_pairs"] + summary["missing_exact_pairs"] == 195, summary
+          assert summary["ambiguous_exact_pairs"] == 0, summary
+          assert summary["runtime_mapping_created"] is False, summary
+          assert summary["asset_role_approval_created"] is False, summary
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload global ExportNameBase audit summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-exportnamebase-scindex-audit
+          path: |
+            /tmp/global-exportnamebase-scindex-summary.json
+            /tmp/global-exportnamebase-scindex-crosswalk.csv
+          if-no-files-found: error
+          retention-days: 14
