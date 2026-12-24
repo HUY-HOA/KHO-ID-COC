@@ -58,6 +58,7 @@ jobs:
           assert summary["exact_scindex_pairs"] == 183, summary
           assert summary["missing_exact_scindex_pairs"] == 45, summary
           assert summary["ambiguous_scindex_pairs"] == 0, summary
+          assert summary["missing_pairs_with_same_export_name_in_other_path"] + summary["missing_pairs_with_no_movie_clip_name_match_anywhere"] == 45, summary
           assert summary["movie_clip_scindex_rows_scanned"] == 26675, summary
           print(json.dumps(summary, ensure_ascii=False, indent=2))
           PY
