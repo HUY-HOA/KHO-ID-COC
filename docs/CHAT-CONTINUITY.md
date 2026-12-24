@@ -521,3 +521,29 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - Evidence: 233 source refs, 228 distinct GlobalIDs, 180 unique ExportNames. Breakdown: buildings SWF 84 refs/70 names; obstacles SWF 111/95; traps SWF 18/13 + 5 BigPictureSWF refs; skins ShadowSWF 15 refs/2 names.
 - All 12 sheets were opened. Contents include actual building/defense assets, Builder Base, traps, obstacles, seasonal/event decorations, and skin shadow exports. Bundle is shared; not all 180 exports are building art. ShadowSWF is not full skin artwork.
 - The previous strict check expected 70 but the correct all-table total is 180. Workflow assertion now corrected; await the corrected run PASS. No mappings or approvals were promoted.
+
+
+## Cập nhật tiếp tục công việc — 25/12/2026
+
+**PR:** [#14](https://github.com/HUY-HOA/KHO-ID-COC/pull/14), branch `audit/complete-apk-extraction-gaps-2026-12-23`, còn mở/chưa merge. Latest head tại thời điểm ghi chú: `113f28059d1c63c000752b9dcc6b6ca3236fe093`. Code commit cuối đã được CI xác minh: `f09f155d5ee9a81527f81442123a13daf985615d`; ba commit sau đó chỉ thêm/chỉnh tài liệu review/status.
+
+### Grand Warden three SCTX files without direct source links
+- Added `docs/reviews/GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md`, script/test/workflow.
+- Workflow [51661735046](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661735046) PASS; artifact [17799007985](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661735046/artifacts/17799007985).
+- Three files `grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx` exist with size/SHA-256/UUID but are not in direct source-field crosswalks `logic/skins` or `csv/3d`. Keep as stored/no-direct-source-link; do not map to GlobalID 52000003.
+
+### Grand Warden Default exact-source static 3D preview
+- GlobalID `52000003`, exact `logic/skins.csv` row 7: one geometry GLB plus Texture, NormalMap, MaterialMap and EmissionMap SCTX.
+- Workflow [51661734933](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933) PASS 13/13; validation 12/12; artifact [17799186422](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933/artifacts/17799186422).
+- All five source files passed exact size/SHA-256; four SCTX files decoded; Blender/Odin imported 18 meshes, 9,937 vertices, 15,216 polygons, one armature/157 bones; one static PNG rendered.
+- Limits: offline Principled PBR approximation, not Android/Titan runtime. Character sampler binding is not explicit; EmissionMap remains decoded/unconnected; no animation GLB path is explicitly supplied by the source row. Do not approve artwork/runtime mapping from this preview.
+
+### Water texture UI config source link
+- `image/water.sctx` (10,952 bytes, exact SHA-256 and UUID) is referenced by `data/generated/19.32.2/2d-assets/files/ui/character_renderer.json` in the Image component under child `placeholder`.
+- This is a direct UI config path+UUID link, no GlobalID. Supplemental report: `docs/reviews/WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md`. Keep the existing logic-only `sctx-source-links.json` unresolved count unchanged; do not turn this UI config ref into a skin/item mapping.
+
+### CI and remaining limits
+- The latest code commit `f09f155d...` had 10/10 PR workflows SUCCESS: ID lookup, sound, SWF-texture payload, BaseGfx, all-game ExportNameBase SCINDEX, Builder Base secondary exports, Builder Base/global Shape+texture audits, Grand Warden unlinked-texture audit, and Grand Warden 3D render.
+- The PR is still unmerged; no application APK build, production deploy or runtime approval occurred.
+- The APK 19.32.4/fingerprint 19.32.2 snapshot still has genuine missing/opaque limits: 1,739 sound refs without exact audio binary; 462 SWF bundles absent and 8,803 movie-clip rows relying on unavailable bundles; 1,257 3D refs metadata-only; 781 opaque SWF-texture keys; three Town Hall base exports ambiguous between two exact container candidates; 1 DAT payload preserved_unparsed; artwork mappings not runtime VERIFIED and Android/Titan renderer not tested.
+- Do not manufacture missing binary, infer GlobalID/Base/artwork roles from names, or treat an offline preview as runtime approval. Continue only when new exact APK/source/schema evidence is available.
