@@ -58,7 +58,7 @@ def digest(path):
 
 def git_blob_sha1(path):
     data = path.read_bytes()
-    payload = b"blob " + str(len(data)).encode("ascii") + b"\\x00" + data
+    payload = b"blob " + str(len(data)).encode("ascii") + b"\x00" + data
     return hashlib.sha1(payload).hexdigest()
 
 def verify_inputs():
