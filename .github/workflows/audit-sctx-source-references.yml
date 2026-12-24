@@ -1,0 +1,73 @@
+name: Audit exact APK SCTX source references
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-sctx-source-references.py"
+      - "tests/test-audit-sctx-source-references.py"
+      - ".github/workflows/audit-sctx-source-references.yml"
+      - "data/generated/19.32.2/asset-map/manifest.json"
+      - "data/generated/19.32.2/asset-map/assets/**"
+      - "data/generated/19.32.2/2d-assets/manifest.json"
+      - "data/generated/19.32.2/2d-assets/files/ui/**"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+      - "data/generated/19.32.2/attachment-assets/manifest.json"
+      - "data/generated/19.32.2/sig-csv-decoded/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-sctx-source-reference-audit
+  cancel-in-progress: false
+
+jobs:
+  audit-sctx-source-references:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile auditor and run regression tests
+        run: |
+          python3 -m py_compile scripts/audit-sctx-source-references.py
+          python3 tests/test-audit-sctx-source-references.py -v
+
+      - name: Audit exact source paths across APK CSV and UI JSON
+        run: |
+          python3 scripts/audit-sctx-source-references.py \
+            --catalog-root data/generated/19.32.2 \
+            --output artifacts/sctx-source-reference-audit.json \
+            --strict
+
+      - name: Validate no mapping or source mutation
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/sctx-source-reference-audit.json").read_text(encoding="utf-8"))
+          summary = report["summary"]
+          assert summary["uniqueSctxPaths"] == 945, summary
+          assert summary["assetMapUniqueUuidCount"] == 945, summary
+          assert summary["sourceFilesScanned"] == summary["csvFilesScanned"] + summary["uiJsonFilesScanned"], summary
+          assert summary["sourceBytesModified"] is False, summary
+          assert summary["artworkMappingsCreated"] == 0, summary
+          assert summary["runtimeApprovalsChanged"] == 0, summary
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload exact SCTX source-reference report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-sctx-exact-source-reference-audit-\${{ github.sha }}
+          path: artifacts/sctx-source-reference-audit.json
+          if-no-files-found: error
+          retention-days: 14
