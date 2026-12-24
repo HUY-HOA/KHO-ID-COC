@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import hashlib, json, math, os, sys, traceback, types
+import hashlib, json, math, os, struct, sys, traceback, types
 from enum import Enum
 from pathlib import Path
 import bpy
@@ -64,7 +64,11 @@ def verify_inputs():
         raise RuntimeError("Idle animation SHA mismatch")
     verified.append({"field": "AnimationSample", "path": ANIMATION,
                      "sizeBytes": anim_path.stat().st_size, "sha256": anim_sha, "status": "PASS"})
-    return CAT / rows["Geometry"]["storagePath"], anim_path, verified
+    texture_paths = {
+        field: CAT / rows[field]["storagePath"]
+        for field in ("Texture", "NormalMap", "MaterialMap")
+    }
+    return CAT / rows["Geometry"]["storagePath"], anim_path, verified, texture_paths
 
 def install_offline_stubs():
     def package(name):
@@ -130,6 +134,151 @@ def delta(a, b):
     return sum(math.sqrt(sum((x[i] - y[i]) ** 2 for i in range(3)))
                for x, y in zip(a, b)) / len(a)
 
+def json_safe(value):
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, dict):
+        return {str(key): json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(item) for item in value]
+    if isinstance(value, bytes):
+        return {"byteLength": len(value), "sha256": hashlib.sha256(value).hexdigest()}
+    if hasattr(value, "tolist"):
+        return json_safe(value.tolist())
+    return str(value)
+
+
+def extract_odin_materials(geometry_path):
+    data = geometry_path.read_bytes()
+    if len(data) < 20 or data[:4] != b"glTF":
+        raise RuntimeError("Geometry file is not a valid GLB")
+    offset = 12
+    fla2 = None
+    while offset + 8 <= len(data):
+        length = struct.unpack_from("<I", data, offset)[0]
+        chunk_type = data[offset + 4:offset + 8]
+        start, end = offset + 8, offset + 8 + length
+        if end > len(data):
+            raise RuntimeError("GLB chunk exceeds geometry file")
+        if chunk_type == b"FLA2":
+            fla2 = data[start:end]
+            break
+        offset = end
+    if fla2 is None:
+        raise RuntimeError("GLB has no FLA2 chunk")
+    from gltf_supercell_io.com.flatbuffer import deserialize_glb_json
+    document = deserialize_glb_json(fla2, clean=True)
+    odin = (document.get("extensions") or {}).get("SC_odin_format") or {}
+    materials = odin.get("materials") or []
+    records = []
+    references = []
+    def collect_strings(value):
+        if isinstance(value, str):
+            if value.lower().endswith(".sctx"):
+                references.append(value)
+        elif isinstance(value, dict):
+            for item in value.values():
+                collect_strings(item)
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                collect_strings(item)
+    for index, material in enumerate(materials):
+        if not isinstance(material, dict):
+            continue
+        collect_strings(material)
+        records.append({
+            "index": index,
+            "name": material.get("name"),
+            "shader": material.get("shader"),
+            "blendMode": material.get("blendMode"),
+            "constants": json_safe(material.get("constants")),
+            "variables": json_safe(material.get("variables")),
+        })
+    return {"status": "DECODED", "materials": records,
+            "sctxReferences": sorted(set(references))}
+
+
+def apply_preview_material(meshes, texture_paths):
+    preview_dir = Path(os.environ["TEXTURE_PREVIEW_DIR"])
+    sctx_report_path = OUT / "sctx-preview-report.json"
+    sctx_report = json.loads(sctx_report_path.read_text("utf-8"))
+    if sctx_report.get("status") != "PASS" or len(sctx_report.get("textures", [])) != 3:
+        raise RuntimeError("Three source-linked SCTX textures were not decoded successfully")
+    report_by_field = {item["sourceField"]: item for item in sctx_report["textures"]}
+    images = {}
+    for field in ("Texture", "NormalMap", "MaterialMap"):
+        evidence = report_by_field.get(field)
+        if evidence is None or evidence.get("status") != "PASS":
+            raise RuntimeError("Missing SCTX decode evidence for " + field)
+        png_path = preview_dir / (texture_paths[field].stem + ".png")
+        if not png_path.is_file():
+            raise RuntimeError("Decoded texture PNG is missing: " + str(png_path))
+        if hashlib.sha256(png_path.read_bytes()).hexdigest() != evidence["previewPngSha256"]:
+            raise RuntimeError("Decoded texture PNG SHA-256 mismatch: " + field)
+        image = bpy.data.images.load(str(png_path), check_existing=True)
+        image.colorspace_settings.name = "sRGB" if field == "Texture" else "Non-Color"
+        image.pack()
+        images[field] = image
+
+    material = bpy.data.materials.new("BarbarianKing_PBR_Preview")
+    material.use_nodes = True
+    tree = material.node_tree
+    tree.nodes.clear()
+    output = tree.nodes.new("ShaderNodeOutputMaterial")
+    output.location = (560, 80)
+    principled = tree.nodes.new("ShaderNodeBsdfPrincipled")
+    principled.location = (280, 80)
+    principled.inputs["Roughness"].default_value = 0.62
+    principled.inputs["Metallic"].default_value = 0.0
+    tree.links.new(principled.outputs["BSDF"], output.inputs["Surface"])
+
+    base_node = tree.nodes.new("ShaderNodeTexImage")
+    base_node.name = "CoC_ID_LIO_BaseColor"
+    base_node.label = "Odin base color atlas"
+    base_node.image = images["Texture"]
+    base_node.location = (-560, 220)
+    tree.links.new(base_node.outputs["Color"], principled.inputs["Base Color"])
+
+    normal_node = tree.nodes.new("ShaderNodeTexImage")
+    normal_node.name = "CoC_ID_LIO_NormalMap"
+    normal_node.label = "Odin normal map"
+    normal_node.image = images["NormalMap"]
+    normal_node.location = (-560, -80)
+    normal_map = tree.nodes.new("ShaderNodeNormalMap")
+    normal_map.location = (-120, -80)
+    tree.links.new(normal_node.outputs["Color"], normal_map.inputs["Color"])
+    tree.links.new(normal_map.outputs["Normal"], principled.inputs["Normal"])
+
+    material_node = tree.nodes.new("ShaderNodeTexImage")
+    material_node.name = "CoC_ID_LIO_MaterialMap_Unmapped"
+    material_node.label = "Supercell material map (channel semantics pending)"
+    material_node.image = images["MaterialMap"]
+    material_node.location = (-560, -380)
+
+    for mesh in meshes:
+        mesh.data.materials.clear()
+        mesh.data.materials.append(material)
+    uv_meshes = sum(1 for mesh in meshes if len(mesh.data.uv_layers) > 0)
+    if uv_meshes == 0:
+        raise RuntimeError("Imported Barbarian King meshes have no UV layers")
+
+    return {
+        "method": "Principled BSDF approximation",
+        "baseColor": {"sourceField": "Texture", "sourcePath": texture_paths["Texture"].relative_to(CAT).as_posix(),
+                      "image": images["Texture"].name},
+        "normal": {"sourceField": "NormalMap", "sourcePath": texture_paths["NormalMap"].relative_to(CAT).as_posix(),
+                   "image": images["NormalMap"].name},
+        "materialMap": {"sourceField": "MaterialMap", "sourcePath": texture_paths["MaterialMap"].relative_to(CAT).as_posix(),
+                        "image": images["MaterialMap"].name,
+                        "status": "DECODED_PRESERVED_UNCONNECTED",
+                        "reason": "Channel semantics have not been verified; not connected to PBR inputs."},
+        "uvMeshObjects": uv_meshes,
+        "materialAssignedMeshObjects": len(meshes),
+        "textureImagesLoaded": len(images),
+        "approximation": "Base color + tangent-space normal; Supercell custom shader, material-mask channels and exact in-game lighting are not reproduced.",
+    }
+
+
 def render(meshes):
     scene = bpy.context.scene
     corners = [obj.matrix_world @ Vector(c) for obj in meshes for c in obj.bound_box]
@@ -137,31 +286,53 @@ def render(meshes):
     hi = Vector((max(p.x for p in corners), max(p.y for p in corners), max(p.z for p in corners)))
     center = (lo + hi) * 0.5
     extent = max(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z)
-    if extent <= 1e-6: raise RuntimeError("Model bounding box is degenerate")
+    if extent <= 1e-6:
+        raise RuntimeError("Model bounding box is degenerate")
     data = bpy.data.cameras.new("CoC_ID_LIO_Sample_Camera")
     camera = bpy.data.objects.new("CoC_ID_LIO_Sample_Camera", data)
-    scene.collection.objects.link(camera); scene.camera = camera
-    data.type = "ORTHO"; data.ortho_scale = extent * 1.8
+    scene.collection.objects.link(camera)
+    scene.camera = camera
+    data.type = "ORTHO"
+    data.ortho_scale = extent * 1.8
     direction = Vector((1.4, -2.1, 1.1)).normalized()
     camera.location = center + direction * extent * 3.3
     camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
-    scene.render.engine = "BLENDER_WORKBENCH"
-    scene.render.resolution_x = 1024; scene.render.resolution_y = 1024
-    scene.render.resolution_percentage = 100; scene.render.image_settings.file_format = "PNG"
+
+    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    scene.render.resolution_x = 1024
+    scene.render.resolution_y = 1024
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
-    if scene.world is None: scene.world = bpy.data.worlds.new("CoC_ID_LIO_World")
-    scene.world.color = (0.025, 0.025, 0.03)
-    shade = scene.display.shading
-    shade.light = "STUDIO"; shade.color_type = "SINGLE"
-    shade.single_color = (0.78, 0.78, 0.82); shade.background_type = "WORLD"
-    shade.show_shadows = True; shade.show_cavity = True; shade.cavity_type = "BOTH"
-    if hasattr(shade, "show_outline"): shade.show_outline = True
-    if hasattr(shade, "show_specular_highlight"): shade.show_specular_highlight = False
+    scene.render.film_transparent = False
+    scene.view_settings.view_transform = "AgX"
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("CoC_ID_LIO_World")
+    scene.world.use_nodes = True
+    background = scene.world.node_tree.nodes.get("Background")
+    if background is not None:
+        background.inputs["Color"].default_value = (0.055, 0.065, 0.085, 1.0)
+        background.inputs["Strength"].default_value = 0.28
+
+    def add_area_light(name, offset, energy, size):
+        light_data = bpy.data.lights.new(name, type="AREA")
+        light_data.energy = energy
+        light_data.shape = "DISK"
+        light_data.size = size
+        light = bpy.data.objects.new(name, light_data)
+        scene.collection.objects.link(light)
+        light.location = center + Vector(offset) * extent
+        light.rotation_euler = (center - light.location).to_track_quat("-Z", "Y").to_euler()
+    add_area_light("CoC_ID_LIO_Key", (1.0, -2.0, 2.5), 1900, extent * 1.8)
+    add_area_light("CoC_ID_LIO_Fill", (-2.0, -1.0, 0.8), 850, extent * 2.4)
+    add_area_light("CoC_ID_LIO_Rim", (0.4, 1.8, 2.0), 1500, extent * 1.6)
+
     out = []
     for frame in (0, 24, 48):
         scene.frame_set(frame)
         path = OUT / ("barbarian-king-frame-%03d.png" % frame)
-        scene.render.filepath = str(path); bpy.ops.render.render(write_still=True)
+        scene.render.filepath = str(path)
+        bpy.ops.render.render(write_still=True)
         if not path.is_file() or path.stat().st_size < 1024:
             raise RuntimeError("Render output missing/invalid: " + str(path))
         out.append({"frame": frame, "file": path.name, "sizeBytes": path.stat().st_size})
@@ -169,7 +340,7 @@ def render(meshes):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    geometry, animation, verified = verify_inputs()
+    geometry, animation, verified, texture_paths = verify_inputs()
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     sys.path.insert(0, os.environ["ODIN_DEPS_ROOT"])
     sys.path.insert(0, os.environ["ODIN_ADDON_ROOT"])
@@ -199,6 +370,13 @@ def main():
     action = target.animation_data.action if target.animation_data else None
     try: bpy.ops.preferences.addon_disable(module="gltf_supercell_io")
     except Exception as exc: print("Addon cleanup warning:", exc)
+    warnings = []
+    try:
+        odin_material_evidence = extract_odin_materials(geometry)
+    except Exception as exc:
+        odin_material_evidence = {"status": "UNAVAILABLE", "error": str(exc)}
+        warnings.append("Could not extract raw Odin material metadata: " + str(exc))
+    material_preview = apply_preview_material(meshes, texture_paths)
     vertex_count = sum(len(o.data.vertices) for o in meshes)
     polygon_count = sum(len(o.data.polygons) for o in meshes)
     bone_count = sum(len(o.data.bones) for o in armatures)
@@ -207,7 +385,6 @@ def main():
     errors = []
     if vertex_count == 0 or polygon_count == 0: errors.append("Empty mesh geometry")
     if bone_count == 0: errors.append("No skeletal bones")
-    warnings = []
     if action is None: warnings.append("Idle animation was not retargeted to the target armature")
     if pose_delta is not None and pose_delta <= 1e-7: warnings.append("No visible mesh displacement between frames 0 and 24")
     report = {
@@ -227,11 +404,14 @@ def main():
                     "averageVertexDisplacementFrame0To24": pose_delta,
                     "textureImagesLoaded": len(bpy.data.images),
                     "renderedFrames": frames,
-                    "renderMode": "Workbench; SCTX conversion/Supercell shaders disabled"},
+                    "renderMode": "Eevee Principled PBR preview using exact source-linked base-color and normal textures"},
+        "odinMaterialEvidence": odin_material_evidence,
+        "materialPreview": material_preview,
         "warnings": warnings, "validationErrors": errors,
         "limitations": ["Original GLB/SCTX files are unchanged.",
                         "No external Neko/CDN/asset API is called.",
-                        "Textures and Supercell shader materials are not decoded in this test.",
+                        "MaterialMap was decoded and preserved but not connected because its channel semantics remain unverified.",
+                        "This is an approximate PBR preview, not an exact Supercell runtime shader/material render.",
                         "A sample render does not mark artwork mapping VERIFIED."]
     }
     (OUT / "render-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

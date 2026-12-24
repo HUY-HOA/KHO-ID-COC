@@ -7,6 +7,7 @@ on:
     paths:
       - .github/workflows/render-supercell-odin-sample.yml
       - scripts/render-supercell-odin-sample.py
+      - scripts/decode-sctx-sample-textures.py
   workflow_dispatch:
 
 permissions:
@@ -26,6 +27,7 @@ jobs:
       ODIN_ADDON_ROOT: /tmp/gltf-Supercell-IO
       ODIN_DEPS_ROOT: /tmp/odin-addon-deps
       OUTPUT_DIR: /tmp/coc-id-lio-3d-sample
+      TEXTURE_PREVIEW_DIR: /tmp/coc-id-lio-3d-sample/textures
     steps:
       - name: Checkout CoC ID LIO repository
         uses: actions/checkout@v4
@@ -63,8 +65,9 @@ jobs:
       - name: Install local importer runtime dependencies
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check --target "$ODIN_DEPS_ROOT" "flatbuffers==25.9.23" "requests==2.34.2"
-          python -m py_compile scripts/render-supercell-odin-sample.py
+          python -m pip install --disable-pip-version-check --target "$ODIN_DEPS_ROOT" "flatbuffers==25.9.23" "requests==2.34.2" "Pillow" "zstandard==0.26.0" "texture2ddecoder==1.0.6"
+          python -m py_compile scripts/render-supercell-odin-sample.py scripts/decode-sctx-sample-textures.py
+          PYTHONPATH="$ODIN_DEPS_ROOT" python scripts/decode-sctx-sample-textures.py
       - name: Import rig and render repository model
         shell: bash
         run: |
