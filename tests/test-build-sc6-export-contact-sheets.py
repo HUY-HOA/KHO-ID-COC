@@ -2,6 +2,7 @@
 """Tests for SC2 v6 parser/preview gates with injected reader and renderer."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import importlib.util
 import json
@@ -146,6 +147,117 @@ class Sc6PreviewTests(unittest.TestCase):
             }]
         })
         return root,registry,sc
+
+
+    def write_builder_base_crosswalk(self,root,rows):
+        crosswalk=root/"builder-base-level-crosswalk.csv"
+        columns=[
+            "global_id","entity_name","base","category","tid","info_tid","village_type",
+            "building_level","level_count","source_file","source_row_index","source_row_kind",
+            "global_id_field_present_on_level_row","identity_basis","source_export_field",
+            "export_name","source_container_path","source_reference_index_status",
+            "source_reference_match_method","scindex_table","scindex_row_index",
+            "scindex_key_hex","scindex_payload_size_bytes","scindex_payload_sha256",
+            "assetdata_source_row_index","assetdata_source_key_hex","stored_container_path",
+            "stored_container_size_bytes","stored_container_sha256","scindex_asset_mapping_status",
+        ]
+        with crosswalk.open("w",encoding="utf-8",newline="") as stream:
+            writer=csv.DictWriter(stream,fieldnames=columns)
+            writer.writeheader()
+            writer.writerows(rows)
+        return crosswalk
+
+    def test_builder_base_crosswalk_renders_levels_without_borrowing_continuation_globalid(self):
+        root,registry,sc=self.fixture()
+        asset=json.loads(registry.read_text(encoding="utf-8"))["assets"][0]
+        rows=[]
+        for level,name in [(1,"cannon_default"),(2,"unlinked_debug")]:
+            key=("11" if level==1 else "22")*16
+            rows.append({
+                "global_id":"1000001","entity_name":"Cannon","base":"BUILDER","category":"buildings",
+                "tid":"TID_BUILDING_CANNON","info_tid":"TID_CANNON_INFO","village_type":"1",
+                "building_level":str(level),"level_count":"2","source_file":"logic/buildings.csv",
+                "source_row_index":str(level),"source_row_kind":"level",
+                "global_id_field_present_on_level_row":"true" if level==1 else "false",
+                "identity_basis":"app-entity-index exact item GlobalID + source-row level membership",
+                "source_export_field":"ExportName","export_name":name,
+                "source_container_path":"sc/buildings.sc","source_reference_index_status":"matched",
+                "source_reference_match_method":"paired_container_path","scindex_table":"movie-clip",
+                "scindex_row_index":str(21+level),"scindex_key_hex":key,
+                "scindex_payload_size_bytes":"64","scindex_payload_sha256":("a" if level==1 else "b")*64,
+                "assetdata_source_row_index":str(21+level),"assetdata_source_key_hex":key,
+                "stored_container_path":"attachment-assets/files/sc/buildings.sc",
+                "stored_container_size_bytes":str(asset["sizeBytes"]),"stored_container_sha256":asset["sha256"],
+                "scindex_asset_mapping_status":"matched_exact",
+            })
+        crosswalk=self.write_builder_base_crosswalk(root,rows)
+        result=MODULE.build_sc6_previews(
+            root,registry,root/"out",
+            document_loader=lambda path:FakeDoc(),
+            renderer_factory=FakeRenderer,
+            image_converter=lambda image:image,
+            builder_base_level_crosswalk=crosswalk,
+            builder_base_expected_level_count=2,
+            builder_base_expected_entity_count=1,
+            builder_base_expected_container_count=1,
+        )
+        container=result["containers"][0]
+        evidence=container["requestedExportEvidence"]
+        direct=[item for item in evidence if item["identityContextStatus"]=="direct_global_id"]
+        continuation=[item for item in evidence if item["identityContextStatus"]=="continuation_row"]
+        self.assertEqual(result["selection"]["scope"],"builder-base-level-crosswalk")
+        self.assertTrue(result["selection"]["selectionRequiresExactBuilderBaseLevelCrosswalkEvidence"])
+        self.assertEqual(result["summary"]["builderBaseLevelExportCandidateContainers"],1)
+        self.assertEqual(result["summary"]["requestedBuilderBaseLevelExports"],2)
+        self.assertEqual(result["summary"]["matchedBuilderBaseLevelExports"],2)
+        self.assertEqual(result["summary"]["missingBuilderBaseLevelExports"],0)
+        self.assertEqual(result["summary"]["matchedDirectItemExports"],1)
+        self.assertEqual(container["requestedBuilderBaseLevelExportCount"],2)
+        self.assertEqual(len(direct),1)
+        self.assertEqual(direct[0]["globalId"],"1000001")
+        self.assertEqual(len(continuation),1)
+        self.assertIsNone(continuation[0]["globalId"])
+        self.assertEqual(continuation[0]["anchorGlobalIdContextOnly"],"1000001")
+        self.assertEqual(continuation[0]["buildingLevel"],2)
+        self.assertEqual(continuation[0]["sourceRowIndex"],2)
+        self.assertEqual(continuation[0]["referenceOrigin"],"builder_base_level_crosswalk")
+        self.assertEqual(container["matchedRequestedExportCount"],2)
+        self.assertEqual(container["renderedResourceCount"],2)
+        self.assertEqual(result["summary"]["resourceRenderFailures"],0)
+        self.assertTrue(result["previewOnly"])
+        self.assertFalse(result["sourceModified"])
+        self.assertEqual(result["artworkMappingsCreated"],0)
+
+    def test_builder_base_crosswalk_rejects_incomplete_level_coverage(self):
+        root,registry,sc=self.fixture()
+        asset=json.loads(registry.read_text(encoding="utf-8"))["assets"][0]
+        row={
+            "global_id":"1000001","entity_name":"Cannon","base":"BUILDER","category":"buildings",
+            "tid":"TID_BUILDING_CANNON","info_tid":"TID_CANNON_INFO","village_type":"1",
+            "building_level":"1","level_count":"2","source_file":"logic/buildings.csv",
+            "source_row_index":"1","source_row_kind":"level","global_id_field_present_on_level_row":"true",
+            "identity_basis":"app-entity-index exact item GlobalID + source-row level membership",
+            "source_export_field":"ExportName","export_name":"cannon_default",
+            "source_container_path":"sc/buildings.sc","source_reference_index_status":"matched",
+            "source_reference_match_method":"paired_container_path","scindex_table":"movie-clip",
+            "scindex_row_index":"22","scindex_key_hex":"11"*16,"scindex_payload_size_bytes":"64",
+            "scindex_payload_sha256":"a"*64,"assetdata_source_row_index":"22",
+            "assetdata_source_key_hex":"11"*16,"stored_container_path":"attachment-assets/files/sc/buildings.sc",
+            "stored_container_size_bytes":str(asset["sizeBytes"]),"stored_container_sha256":asset["sha256"],
+            "scindex_asset_mapping_status":"matched_exact",
+        }
+        crosswalk=self.write_builder_base_crosswalk(root,[row])
+        with self.assertRaisesRegex(MODULE.Sc6PreviewError,"Expected exactly 2 Builder Base primary level rows"):
+            MODULE.build_sc6_previews(
+                root,registry,root/"out",
+                document_loader=lambda path:FakeDoc(),
+                renderer_factory=FakeRenderer,
+                image_converter=lambda image:image,
+                builder_base_level_crosswalk=crosswalk,
+                builder_base_expected_level_count=2,
+                builder_base_expected_entity_count=1,
+                builder_base_expected_container_count=1,
+            )
 
     def test_v6_container_renders_sampled_export_frames(self):
         root,registry,_sc=self.fixture()
