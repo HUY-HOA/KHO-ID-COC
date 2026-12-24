@@ -138,7 +138,10 @@ def build_diagnostic_report(
     expected_source_pair_count: int = 93,
     expected_container_count: int = 1,
     max_animation_samples: int = 2,
+    resource_graph_inspector: Callable[..., dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
+    if resource_graph_inspector is None:
+        resource_graph_inspector = load_symbol_audit_helper().inspect_export_resource_graph
     registry = read_json(registry_path)
     require(registry.get("catalog", {}).get("gameDataVersion") == "19.32.2",
             "Canonical artwork registry is not for fingerprint 19.32.2")
@@ -193,7 +196,7 @@ def build_diagnostic_report(
             evidence_rows = grouped[storage_path][export_name]
             resource_ids = sorted(name_to_resource_ids.get(export_name, set()))
             diagnostics = [
-                load_symbol_audit_helper().inspect_export_resource_graph(
+                resource_graph_inspector(
                     doc,
                     resource_id,
                     export_name,
@@ -203,10 +206,7 @@ def build_diagnostic_report(
                 )
                 for resource_id in resource_ids
             ]
-            source_fields = sorted({
-                field for evidence in evidence_rows
-                for field in (evidence.get("source_export_fields") or "").split(";") if field
-            })
+            source_fields = ["ExportNameBase"]
             source_global_ids = sorted({
                 value for evidence in evidence_rows
                 for value in (evidence.get("source_global_ids") or "").split(";") if value
@@ -326,6 +326,7 @@ def main() -> int:
             document_loader=Document.load,
             frame_resolver=resolved_frames,
             texture_decoder=rendering.decode_texture,
+            resource_graph_inspector=helper.inspect_export_resource_graph,
             expected_source_pair_count=args.expected_source_pair_count,
             max_animation_samples=args.max_animation_samples,
         )
