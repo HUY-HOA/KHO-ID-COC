@@ -396,3 +396,10 @@ Chi tiết kiểm toán: [GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md](
 Đã tra cứu `2d-assets/files/ui/character_renderer.json`: component `Image` của child `placeholder` tham chiếu literal `image/water | 7e654e71-3ef5-79b4-3ec5-61ff4d2af77d`. UUID khớp asset-map by-path; binary và SCTX 256×256 đã xác minh integrity. Đây là UI-config reference, không phải GlobalID/item mapping. Báo cáo: [WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md](reviews/WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md).
 
 Lưu ý phạm vi: `sctx-source-links.json` vẫn phản ánh đúng 1 unresolved nếu chỉ tính direct logic fields của `logic/skins` và `logic/village_backgrounds`. Tham chiếu UI được lưu riêng, không sửa/ghi đè crosswalk logic-only.
+
+
+## Grand Warden Default 3D static preview completed — 25/12/2026
+
+Workflow [51661734933](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933) PASS 13/13 bước. Với GlobalID `52000003`, exact `logic/skins.csv` row 7 xác nhận Geometry/Texture/NormalMap/MaterialMap/EmissionMap. Năm source binaries passed exact size/SHA-256; bốn SCTX companions decode; Blender 5.2.5/Odin import và static render PASS: 18 meshes, 9.937 vertices, 15.216 polygons, 1 armature, 157 bones, 1 PNG frame. Artifact [17799186422](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933/artifacts/17799186422).
+
+Giữ giới hạn rõ: PBR là approximation; character sampler binding và EmissionMap runtime binding chưa được chứng minh; animation chưa import do không có exact GLB path trong source row; không phải Android/Titan runtime render. Không nâng artwork mapping/runtime approval. Chi tiết: [GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md](reviews/GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md).
