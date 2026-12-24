@@ -115,5 +115,5 @@ The source table was re-audited across every declared level row for all 13 Build
 
 Therefore, the current source-table snapshot provides no positive numeric \`BaseGfx\` key to resolve the Builder Base base/foundation assets. Keep each \`ExportNameBase\` candidate's declared source path and alternate candidate path separate, and keep runtime mapping/asset-role approval uncreated.
 
-The dedicated audit workflow [51639141611 — Audit Builder Base BaseGfx source fields](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51639141611) is used to verify this source inventory and its byte-for-byte CSV reproducibility.
+The dedicated audit workflow [51639586002 — Audit Builder Base BaseGfx source fields](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51639586002) completed successfully: two regression tests passed, the 13-building/125-level evidence was regenerated, and the CSV matched the committed file byte-for-byte. Artifact: [builder-base-basegfx-source-audit](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51639586002/artifacts/17790370953), retained until 2027-01-07.
 
