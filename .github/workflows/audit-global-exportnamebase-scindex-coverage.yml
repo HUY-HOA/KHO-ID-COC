@@ -42,6 +42,7 @@ jobs:
             --exports-root data/exports/19.32.2 \
             --version-root data/generated/19.32.2 \
             --output-csv /tmp/global-exportnamebase-scindex-crosswalk.csv \
+            --output-building-bases-candidates-csv /tmp/global-exportnamebase-building-bases-candidates.csv \
             --summary-json /tmp/global-exportnamebase-scindex-summary.json \
             --expected-source-rows 619 \
             --expected-unique-pairs 195 \
@@ -57,6 +58,8 @@ jobs:
           assert summary["unique_source_container_export_pairs"] == 195, summary
           assert summary["movie_clip_rows_scanned"] == 26675, summary
           assert summary["exact_scindex_pairs"] + summary["missing_exact_pairs"] == 195, summary
+          assert summary["missing_pairs_with_building_bases_candidate"] == 93, summary
+          assert summary["missing_pairs_without_building_bases_candidate"] == 0, summary
           assert summary["ambiguous_exact_pairs"] == 0, summary
           assert summary["runtime_mapping_created"] is False, summary
           assert summary["asset_role_approval_created"] is False, summary
@@ -75,7 +78,10 @@ jobs:
           git switch --force-create "$PR_BRANCH" "origin/$PR_BRANCH"
           install -D /tmp/global-exportnamebase-scindex-crosswalk.csv \
             data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv
-          git add data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv
+          install -D /tmp/global-exportnamebase-building-bases-candidates.csv \
+            data/exports/19.32.2/global-exportnamebase-building-bases-candidates.csv
+          git add data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv \
+            data/exports/19.32.2/global-exportnamebase-building-bases-candidates.csv
           if git diff --cached --quiet; then
             echo "Global ExportNameBase crosswalk is already up to date."
           else
@@ -88,6 +94,8 @@ jobs:
         run: |
           cmp /tmp/global-exportnamebase-scindex-crosswalk.csv \
             data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv
+          cmp /tmp/global-exportnamebase-building-bases-candidates.csv \
+            data/exports/19.32.2/global-exportnamebase-building-bases-candidates.csv
       - name: Upload global ExportNameBase audit summary
         if: always()
         uses: actions/upload-artifact@v4
@@ -96,5 +104,6 @@ jobs:
           path: |
             /tmp/global-exportnamebase-scindex-summary.json
             /tmp/global-exportnamebase-scindex-crosswalk.csv
+            /tmp/global-exportnamebase-building-bases-candidates.csv
           if-no-files-found: error
           retention-days: 14
