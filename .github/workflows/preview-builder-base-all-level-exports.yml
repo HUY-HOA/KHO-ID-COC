@@ -2,12 +2,6 @@ name: Preview all 125 primary Builder Base level exports
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "scripts/build-sc6-export-contact-sheets.py"
-      - "tests/test-build-sc6-export-contact-sheets.py"
-      - ".github/workflows/preview-builder-base-all-level-exports.yml"
-      - "data/exports/19.32.2/builder-base-level-export-crosswalk.csv"
 
 permissions:
   contents: read
