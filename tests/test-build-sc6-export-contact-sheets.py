@@ -259,6 +259,135 @@ class Sc6PreviewTests(unittest.TestCase):
                 builder_base_expected_container_count=1,
             )
 
+
+    def write_builder_base_path_candidate_crosswalk(self,root,rows):
+        crosswalk=root/"builder-base-path-candidates.csv"
+        columns=[
+            "source_container_path","export_name","source_reference_row_count",
+            "source_export_fields","source_row_indices","global_ids","entity_names",
+            "building_levels","candidate_swf_path","candidate_scindex_source_row_index",
+            "candidate_scindex_source_key_hex","candidate_swf_asset_mapping_status",
+            "candidate_stored_container_path","candidate_container_sha256",
+            "candidate_path_evidence_matches","exact_pair_status","candidate_status",
+            "decision_status","runtime_mapping_status","asset_role_status",
+        ]
+        with crosswalk.open("w",encoding="utf-8",newline="") as stream:
+            writer=csv.DictWriter(stream,fieldnames=columns)
+            writer.writeheader()
+            writer.writerows(rows)
+        return crosswalk
+
+    def test_builder_base_name_only_candidate_preview_keeps_globalid_null_and_unapproved(self):
+        root,registry,_sc=self.fixture()
+        asset=json.loads(registry.read_text(encoding="utf-8"))["assets"][0]
+        rows=[
+            {
+                "source_container_path":"sc/buildings2.sc",
+                "export_name":"cannon_default",
+                "source_reference_row_count":"1",
+                "source_export_fields":"ExportNameBase",
+                "source_row_indices":"2",
+                "global_ids":"1000001",
+                "entity_names":"Cannon",
+                "building_levels":"2",
+                "candidate_swf_path":"sc/buildings.sc",
+                "candidate_scindex_source_row_index":"22",
+                "candidate_scindex_source_key_hex":"11"*16,
+                "candidate_swf_asset_mapping_status":"matched_exact",
+                "candidate_stored_container_path":"attachment-assets/files/sc/buildings.sc",
+                "candidate_container_sha256":asset["sha256"],
+                "candidate_path_evidence_matches":"true",
+                "exact_pair_status":"NO_EXACT_PAIR",
+                "candidate_status":"FOUND_OTHER_PATH",
+                "decision_status":"UNREVIEWED_DO_NOT_MAP",
+                "runtime_mapping_status":"NOT_CREATED",
+                "asset_role_status":"UNKNOWN",
+            },
+            {
+                "source_container_path":"sc/buildings2.sc",
+                "export_name":"unlinked_debug",
+                "source_reference_row_count":"1",
+                "source_export_fields":"ExportNameDamaged",
+                "source_row_indices":"3",
+                "global_ids":"1000001",
+                "entity_names":"Cannon",
+                "building_levels":"3",
+                "candidate_swf_path":"sc/buildings.sc",
+                "candidate_scindex_source_row_index":"23",
+                "candidate_scindex_source_key_hex":"22"*16,
+                "candidate_swf_asset_mapping_status":"matched_exact",
+                "candidate_stored_container_path":"attachment-assets/files/sc/buildings.sc",
+                "candidate_container_sha256":asset["sha256"],
+                "candidate_path_evidence_matches":"true",
+                "exact_pair_status":"NO_EXACT_PAIR",
+                "candidate_status":"FOUND_OTHER_PATH",
+                "decision_status":"UNREVIEWED_DO_NOT_MAP",
+                "runtime_mapping_status":"NOT_CREATED",
+                "asset_role_status":"UNKNOWN",
+            },
+        ]
+        crosswalk=self.write_builder_base_path_candidate_crosswalk(root,rows)
+        result=MODULE.build_sc6_previews(
+            root,registry,root/"out",
+            document_loader=lambda path:FakeDoc(),
+            renderer_factory=FakeRenderer,
+            image_converter=lambda image:image,
+            builder_base_path_candidate_crosswalk=crosswalk,
+            builder_base_path_candidate_expected_count=2,
+            builder_base_path_candidate_expected_source_pair_count=2,
+            builder_base_path_candidate_expected_container_count=1,
+        )
+        container=result["containers"][0]
+        evidence=container["requestedExportEvidence"]
+        self.assertEqual(result["selection"]["scope"],"builder-base-path-candidate-crosswalk")
+        self.assertTrue(result["selection"]["selectionRequiresNameOnlyAlternatePathCandidateEvidence"])
+        self.assertEqual(result["summary"]["requestedBuilderBasePathCandidateExports"],2)
+        self.assertEqual(result["summary"]["matchedBuilderBasePathCandidateExports"],2)
+        self.assertEqual(result["summary"]["missingBuilderBasePathCandidateExports"],0)
+        self.assertEqual(container["requestedBuilderBasePathCandidateExportCount"],2)
+        self.assertEqual(container["requestedSourceLinkedExportCount"],0)
+        self.assertEqual(len(evidence),2)
+        self.assertTrue(all(item["globalId"] is None for item in evidence))
+        self.assertEqual(evidence[0]["exactPairStatus"],"NO_EXACT_PAIR")
+        self.assertEqual(evidence[0]["decisionStatus"],"UNREVIEWED_DO_NOT_MAP")
+        self.assertEqual(evidence[0]["runtimeMappingStatus"],"NOT_CREATED")
+        self.assertEqual(container["matchedRequestedExportCount"],2)
+        self.assertEqual(container["renderedResourceCount"],2)
+        self.assertEqual(result["summary"]["resourceRenderFailures"],0)
+        self.assertTrue(result["previewOnly"])
+        self.assertFalse(result["sourceModified"])
+        self.assertEqual(result["artworkMappingsCreated"],0)
+        self.assertFalse(result["runtimeApprovalChanged"])
+
+    def test_builder_base_path_candidate_rejects_promoted_exact_pair(self):
+        root,registry,_sc=self.fixture()
+        asset=json.loads(registry.read_text(encoding="utf-8"))["assets"][0]
+        row={
+            "source_container_path":"sc/buildings2.sc","export_name":"cannon_default",
+            "source_reference_row_count":"1","source_export_fields":"ExportNameBase",
+            "source_row_indices":"2","global_ids":"1000001","entity_names":"Cannon",
+            "building_levels":"2","candidate_swf_path":"sc/buildings.sc",
+            "candidate_scindex_source_row_index":"22","candidate_scindex_source_key_hex":"11"*16,
+            "candidate_swf_asset_mapping_status":"matched_exact",
+            "candidate_stored_container_path":"attachment-assets/files/sc/buildings.sc",
+            "candidate_container_sha256":asset["sha256"],"candidate_path_evidence_matches":"true",
+            "exact_pair_status":"MATCHED_EXACT","candidate_status":"FOUND_OTHER_PATH",
+            "decision_status":"UNREVIEWED_DO_NOT_MAP","runtime_mapping_status":"NOT_CREATED",
+            "asset_role_status":"UNKNOWN",
+        }
+        crosswalk=self.write_builder_base_path_candidate_crosswalk(root,[row])
+        with self.assertRaisesRegex(MODULE.Sc6PreviewError,"must remain a non-exact source pair"):
+            MODULE.build_sc6_previews(
+                root,registry,root/"out",
+                document_loader=lambda path:FakeDoc(),
+                renderer_factory=FakeRenderer,
+                image_converter=lambda image:image,
+                builder_base_path_candidate_crosswalk=crosswalk,
+                builder_base_path_candidate_expected_count=1,
+                builder_base_path_candidate_expected_source_pair_count=1,
+                builder_base_path_candidate_expected_container_count=1,
+            )
+
     def test_v6_container_renders_sampled_export_frames(self):
         root,registry,_sc=self.fixture()
         result=MODULE.build_sc6_previews(
