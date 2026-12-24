@@ -78,3 +78,27 @@ Across the 22 candidate rows with same-path exact source use, the source index c
 3. For the 22 pairs corroborated by other logic rows, inspect the exact source rows and preview frames before considering any field-specific mapping rule.
 
 PR [#14](https://github.com/HUY-HOA/KHO-ID-COC/pull/14) remains open and unmerged. No APK build or deployment was performed.
+
+## SC v6 MovieClip → Shape → texture trace
+
+Workflow [51638032575 — Audit Builder Base candidate symbol and texture usage](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51638032575) completed successfully.
+
+- Three focused regression tests passed; both candidate SC v6 containers were size/SHA-256 verified and parsed.
+- All 51 candidate export names resolved to MovieClip resources; all 51 had Shape commands; resource-graph traversal errors: 0.
+- The diagnostic traversed sampled frames (frame 0 and last frame for long clips) and decoded the referenced SCTX atlases.
+- Across the 51 candidate exports, nine texture indices were used. No sampled placement had an all-zero RGB multiplier.
+- The 27 ExportNameBase candidates in sc/building_bases.sc all reference texture index 0, building_bases_0.sctx (1464 × 1470). They form only two shared Shape/UV groups: Shape 1 is used by seven export names; Shape 7 is used by twenty export names. Each export has one Shape command with eight vertices.
+- Shape 1 uses UV bounds U=8326–12041, V=0–2541 (16-bit); Shape 7 uses U=0–2551, V=5706–9406. These are two small atlas regions, not 27 independent full-building images.
+- The six ExportNameBase candidates found in sc/buildings.sc share Shape 2429, texture index 8 (buildings_8.sctx, 254 × 974), and the same UV bounds U=0–14706, V=15677–21261.
+- The decoded building_bases_0.sctx atlas contains 1,274,695 visible non-black pixels and 722,502 transparent pixels. The atlas is not absent or uniformly black.
+- Some Double Cannon base placements have reduced alpha multipliers (169, 195, or 220), but none have zero RGB multipliers. This may affect opacity, not RGB blackening.
+
+Machine-readable grouping: data/exports/19.32.2/builder-base-candidate-shape-texture-groups.csv. The full diagnostic JSON is in [workflow artifact 17789431612](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51638032575/artifacts/17789431612), retained until 2027-01-07.
+
+Interpretation remains bounded: repeated Shape IDs and UV regions strongly indicate shared base components/aliases. They do not prove that the current alternate SWF path is the one the game resolves for each Builder Base source field. Every row remains NO_EXACT_PAIR / UNREVIEWED_DO_NOT_MAP; no runtime mapping or approval was created.
+
+## Next investigation
+
+1. Compare the three shared Shape groups and their atlas crops against the actual in-game Builder Base building foundations, keeping the source path mismatch explicit.
+2. Continue exact source-table investigation for the two damaged-art candidates without same-path usage.
+3. Keep construction and upgrade-animation candidates separate from base components; do not infer a common mapping rule merely because their names resolve elsewhere.
