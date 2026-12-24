@@ -80,6 +80,7 @@ jobs:
               "all_evidence_from_direct_source_fields": all(item.get("referenceOrigin") == "direct_source_field" for item in evidence),
               "all_sources_are_projectile_logic_rows": all(item.get("sourceTable") == "logic/projectiles" for item in evidence),
               "all_11_source_exports_found": summary["matchedNoGlobalIdSourceExports"] == 11 and summary["missingNoGlobalIdSourceExports"] == 0,
+              "all_11_source_exports_rendered": container["renderedResourceCount"] == 11,
               "no_dependency_blocked_container": summary["dependencyBlockedContainers"] == 0,
               "no_render_failures": summary["resourceRenderFailures"] == 0 and summary["partialRenderContainers"] == 0,
               "source_not_modified": report["sourceModified"] is False,
