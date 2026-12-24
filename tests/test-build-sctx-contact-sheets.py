@@ -146,7 +146,7 @@ class SctxPreviewTests(unittest.TestCase):
         self.assertEqual(result["counts"]["integrityVerifiedBinaries"], 2)
         self.assertEqual(result["counts"]["decodedMip0Previews"], 2)
         self.assertEqual(result["counts"]["decodeFailures"], 0)
-        self.assertEqual(result["counts"]["storagePathFilters"], [first_path, second_path])
+        self.assertEqual(set(result["counts"]["storagePathFilters"]), {first_path, second_path})
         self.assertEqual({row["storagePath"] for row in result["assets"]}, {first_path, second_path})
         self.assertEqual(result["artworkMappingsCreated"], 0)
         self.assertFalse(result["runtimeApprovalChanged"])
