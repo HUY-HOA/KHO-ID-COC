@@ -84,3 +84,11 @@ At contact-sheet scale, every expected group has visible preview thumbnails and 
 
 This is a **preview sanity check only**, not a full asset-to-live-game visual sign-off. In particular, some exports contain additional sampled animation states (for example, frame labels beyond frame 0); those frames are not additional building levels. The app mapping and runtime approval states remain unchanged pending comparison against authoritative in-game references and a deliberate per-level review.
 
+## Secondary export path-candidate preview follow-up
+
+After the 125 primary levels passed their preview workflow, the 51 name-only alternate-path candidates were independently rendered in workflow [51635963615](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51635963615). All 51 names were found and rendered from the two alternate containers (27 in \`sc/building_bases.sc\`, 24 in \`sc/buildings.sc\`), producing 64 sampled frames and three contact sheets with no parser/render failures or missing external texture dependencies.
+
+A separate visual inspection found a quality limitation: all 27 previews from \`sc/building_bases.sc\`, plus six \`ExportNameBase\` previews from \`sc/buildings.sc\`, display as black-only translucent silhouettes. The other 18 construction/build-animation/damaged candidates show visible colored artwork. These 33 black-only outputs are not empty files, but they do not provide usable visual confirmation of the intended base art.
+
+The candidate preview workflow confirms only that the names can be parsed and rendered in those alternate SC containers. It does not prove that the source logic selects those paths at runtime. All 51 candidates therefore remain \`NO_EXACT_PAIR\` and \`UNREVIEWED_DO_NOT_MAP\`; no artwork/runtime mapping or approval was created.
+
