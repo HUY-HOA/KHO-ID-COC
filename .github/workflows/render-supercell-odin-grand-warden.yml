@@ -103,7 +103,7 @@ jobs:
               "all_source_files_hash_verified": all(item["status"] == "PASS" for item in render["verifiedSourceFiles"]),
               "mesh_geometry_present": render["runtime"]["meshObjects"] > 0 and render["runtime"]["vertices"] > 0 and render["runtime"]["polygons"] > 0,
               "skeletal_rig_present": render["runtime"]["armatures"] == 1 and render["runtime"]["bones"] > 0,
-              "four_texture_images_loaded": render["runtime"]["textureImagesLoaded"] == 4,
+              "four_texture_images_loaded": render["materialPreview"]["textureImagesLoaded"] == 4,
               "one_static_frame_rendered": len(render["runtime"]["renderedFrames"]) == 1,
               "animation_not_claimed_as_verified": render["sample"]["animationStatus"] == "NOT_IMPORTED_NO_EXACT_SOURCE_PATH_FIELD",
               "emission_map_preserved_unconnected": render["materialPreview"]["emissionMap"]["status"] == "DECODED_PRESERVED_UNCONNECTED",
