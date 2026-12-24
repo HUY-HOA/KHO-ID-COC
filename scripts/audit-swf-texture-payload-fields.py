@@ -270,9 +270,7 @@ def audit_records(
         "block_size_distribution": dict(sorted(block_sizes.items())),
         "payload_size_distribution": dict(sorted(payload_sizes.items())),
         "unique_prefix32_count": len(prefix_counts),
-        "prefix32_row_counts": dict(sorted(prefix_counts.values().__iter__().__class__() .items())) if False else {
-            prefix: count for prefix, count in prefix_counts.items()
-        },
+        "prefix32_row_counts": dict(sorted(prefix_counts.items())),
         "unique_trailing16_fields": len(trailing_set),
         "outer_key_scdb_uuid_raw_matches": sum(r["outer_key_scdb_uuid_raw_match"] for r in output),
         "outer_key_scdb_uuid_bytes_le_matches": sum(r["outer_key_scdb_uuid_bytes_le_match"] for r in output),
