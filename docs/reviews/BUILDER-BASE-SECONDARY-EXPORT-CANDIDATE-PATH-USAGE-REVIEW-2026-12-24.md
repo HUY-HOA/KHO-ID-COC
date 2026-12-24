@@ -102,3 +102,18 @@ Interpretation remains bounded: repeated Shape IDs and UV regions strongly indic
 1. Compare the three shared Shape groups and their atlas crops against the actual in-game Builder Base building foundations, keeping the source path mismatch explicit.
 2. Continue exact source-table investigation for the two damaged-art candidates without same-path usage.
 3. Keep construction and upgrade-animation candidates separate from base components; do not infer a common mapping rule merely because their names resolve elsewhere.
+
+## Source-level BaseGfx field check
+
+The source table was re-audited across every declared level row for all 13 Builder Base defenses, not only the first/anchor row. The machine-readable evidence is \`data/exports/19.32.2/builder-base-basegfx-source-check.csv\`.
+
+- 13 Builder Base defenses and 125 declared level rows were covered.
+- \`BaseGfx\` has exactly one non-empty source-row value: \`-1\` on BB Hidden Tesla (GlobalID \`1000043\`).
+- The other 12 defenses have \`BaseGfx\` blank on every level row.
+- \`ExportNameBase\` is non-empty on 93 source level rows, with 93 corresponding source-reference-index rows. All 93 source references are marked as container-paired in the reference index; this does not itself resolve the 45 alternate-path candidate pairs.
+- No alternative positive BaseGfx resource key was found in these 13 source groups.
+
+Therefore, the current source-table snapshot provides no positive numeric \`BaseGfx\` key to resolve the Builder Base base/foundation assets. Keep each \`ExportNameBase\` candidate's declared source path and alternate candidate path separate, and keep runtime mapping/asset-role approval uncreated.
+
+The dedicated audit workflow [51639141611 — Audit Builder Base BaseGfx source fields](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51639141611) is used to verify this source inventory and its byte-for-byte CSV reproducibility.
+
