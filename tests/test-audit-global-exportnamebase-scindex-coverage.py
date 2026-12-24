@@ -131,8 +131,8 @@ class GlobalExportNameBaseTests(unittest.TestCase):
         write_json(path, payload)
         manifest_path = version / "assetdata-links" / "manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        manifest["tables"][0]["record_count"] = 3
-        manifest["tables"][0]["chunks"][0]["record_count"] = 3
+        manifest["tables"][0]["record_count"] = 4
+        manifest["tables"][0]["chunks"][0]["record_count"] = 4
         write_json(manifest_path, manifest)
         with self.assertRaisesRegex(MODULE.AuditError, "Duplicate exact movie-clip pair"):
             MODULE.build_audit(exports, version)
