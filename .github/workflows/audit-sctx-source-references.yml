@@ -73,7 +73,7 @@ jobs:
       - name: Upload exact SCTX source-reference report
         uses: actions/upload-artifact@v4
         with:
-          name: apk-sctx-exact-source-reference-audit-\${{ github.sha }}
+          name: apk-sctx-exact-source-reference-audit
           path: artifacts/sctx-source-reference-audit.json
           if-no-files-found: error
           retention-days: 14
