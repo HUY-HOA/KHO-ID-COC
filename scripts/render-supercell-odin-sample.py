@@ -155,7 +155,8 @@ def render(meshes):
     shade.light = "STUDIO"; shade.color_type = "SINGLE"
     shade.single_color = (0.78, 0.78, 0.82); shade.background_type = "WORLD"
     shade.show_shadows = True; shade.show_cavity = True; shade.cavity_type = "BOTH"
-    shade.show_outline = True; shade.show_specular_highlight = False
+    if hasattr(shade, "show_outline"): shade.show_outline = True
+    if hasattr(shade, "show_specular_highlight"): shade.show_specular_highlight = False
     out = []
     for frame in (0, 24, 48):
         scene.frame_set(frame)
