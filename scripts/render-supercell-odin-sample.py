@@ -298,7 +298,7 @@ def render(meshes):
     camera.location = center + direction * extent * 3.3
     camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
 
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = 1024
     scene.render.resolution_y = 1024
     scene.render.resolution_percentage = 100
