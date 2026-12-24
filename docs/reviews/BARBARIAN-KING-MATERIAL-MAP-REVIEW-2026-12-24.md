@@ -101,3 +101,59 @@ A filename suffix, the `SPECULAR` constant, a color-channel histogram, or a visu
 - The existing three-frame PBR preview and report remain the validated output for this sample.
 
 **Conclusion:** the source role `specularTex2D` is now documented and independently cross-checked, but the Clash of Clans `character` shader's channel semantics remain unresolved. Preserving the map without connecting it is the only evidence-supported result at this point.
+
+
+## 8. Native APK 3D shader channel analysis — 24/12/2026
+
+A second pass over the actual `support-assets/files/shaders` directory found the APK's native 3D material fragment shaders. These are binary shader assets with embedded shader symbol/source strings; they are not the public Brawl Stars importer presets.
+
+### Exact shader binaries checked
+
+| Asset | Bytes | SHA-256 |
+|---|---:|---|
+| `support-assets/files/shaders/object3d_default.frag.shader` | 3,296,748 | `327c4925c0a5e886a1eeb430922c106dc8198484` |
+| `support-assets/files/shaders/object3d_wind.frag.shader` | 3,313,836 | `d4bfe097481e6a539d2554ef28b622ff13d01999` |
+| `support-assets/files/shaders/object3d_default.vert.shader` | 246,924 | `68bc2a0f559d6deccbda02ac6a49053d04bfa059` |
+
+The default vertex shader contains the `GPU_SKINNED` path and `boneTexture` sampler, so the APK's default 3D pipeline includes a skeletal/skinned vertex path compatible with character-type geometry. This supports relevance to a rigged model, but does not alone prove which fragment pipeline the Odin material tag `character` selects.
+
+### Packed-channel semantics in the native default 3D fragment shader
+
+The fragment shader declares the sampler `materialTexMaterial`, samples it into a `vec4`, and uses explicit debug modes named `sc3d_debug_material_ao`, `sc3d_debug_material_roughness`, and `sc3d_debug_material_metallic`.
+
+For the 64 fragment main variants that sample `materialTexMaterial`, component-use analysis returned the same layout in every variant:
+
+| Texture channel | Native shader use | Evidence in shader |
+|---|---|---|
+| R / X | Ambient occlusion (AO) | `sc3d_debug_material_ao` displays sampled `.x`; diffuse lighting is multiplied by that value. |
+| G / Y | Roughness | `sc3d_debug_material_roughness` displays sampled `.y`; it selects the environment/reflection mip and feeds the roughness response. |
+| B / Z | Not read in the audited material-sampler variants | No direct `.z` access for the sampled `materialTexMaterial` vector in 64/64 variants. |
+| A / W | Metallic | `sc3d_debug_material_metallic` displays sampled `.w`; it controls the dielectric-to-metallic F0/albedo mix and diffuse suppression. |
+
+The independent `object3d_wind.frag.shader` repeats the same result: 64/64 material-sampler variants read R, G and A, and 0/64 read B. This is much stronger evidence than guessing from the SCTX image's visual appearance.
+
+### Relationship to the Barbarian King source map
+
+The exact APK source crosswalk remains:
+
+`logic/skins.csv` `MaterialMap` → `barbking_default2_01_material.sctx`  
+Odin material variable `specularTex2D` → the same SCTX path  
+Native default/wind shader sampler → `materialTexMaterial`
+
+The source path and Odin variable establish that the Barbarian King texture is the material/specular companion. The native shader establishes the channel semantics for its generic `materialTexMaterial` input. However, no explicit binding table was found in the APK that literally states `character.specularTex2D` is bound to `materialTexMaterial`. Therefore the channel mapping is verified for the native default/wind material sampler, while applying it to the `character` material remains an evidence-backed engine-shader crosswalk rather than a fully proven shader-selection/binding record.
+
+### Updated PBR preview implementation
+
+The sample renderer now uses the native shader channel evidence as an **engine-informed PBR approximation**:
+
+- Material-map G → Principled BSDF Roughness.
+- Material-map A → Principled BSDF Metallic.
+- Material-map R → retained as AO evidence but not connected; Principled BSDF has no dedicated AO input. Multiplying base color would introduce a different approximation, so it is not silently applied.
+- Material-map B → retained in the source image; the audited native shader variants do not read it.
+- Base color and normal remain connected to their exact, directly source-linked textures.
+
+Before the render starts, the workflow verifies the exact byte length and SHA-256 of all three support shader assets above. A changed or missing shader causes the preview job to fail closed instead of applying a stale channel map.
+
+The renderer status is now `CHANNELS_APPLIED_TO_PBR_PREVIEW_WITH_BINDING_CAVEAT`, replacing the earlier fully-unconnected material-map preview. This does **not** promote any asset mapping to runtime `VERIFIED` and does not claim an exact reproduction of the Supercell character shader.
+
+**Revised conclusion:** APK-native shader evidence supports R=AO, G=roughness, A=metallic, B=unused for the generic 3D material sampler. G and A are now used in the Barbarian King PBR preview; R is preserved separately. The outstanding exact proof is the runtime binding from the Odin `character` material's `specularTex2D` variable to the generic `materialTexMaterial` sampler.
