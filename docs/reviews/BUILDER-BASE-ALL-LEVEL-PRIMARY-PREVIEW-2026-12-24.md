@@ -92,3 +92,7 @@ A separate visual inspection found a quality limitation: all 27 previews from \`
 
 The candidate preview workflow confirms only that the names can be parsed and rendered in those alternate SC containers. It does not prove that the source logic selects those paths at runtime. All 51 candidates therefore remain \`NO_EXACT_PAIR\` and \`UNREVIEWED_DO_NOT_MAP\`; no artwork/runtime mapping or approval was created.
 
+## Base-container SCTX payload cross-check
+
+The two external SCTX dependencies referenced by \`sc/building_bases.sc\` were separately decoded from their exact canonical storage paths. Both are ASTC_RGBA8_6x6 textures and both mip-0 payloads decoded successfully: \`building_bases_0.sctx\` (1464 × 1470) and \`building_bases_1.sctx\` (256 × 378). Their contact sheet contains visible colored texture-atlas content, so the black-only export previews are not caused by missing or globally black SCTX files. The remaining uncertainty is the SC symbol/shape/material-to-texture rendering relationship in the offline preview; no artwork or runtime mapping was approved.
+
