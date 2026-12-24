@@ -1443,3 +1443,10 @@ Workflow [51433497236](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/514334
 - Canonical asset remains NEEDS_REVIEW; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
 
 Detailed review: [SC-CHR-BARCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-BARCHER-SOURCE-LINKED-REVIEW.md).
+
+
+## Ba texture SCTX có trong APK nhưng chưa có liên kết nguồn trực tiếp — 25/12/2026
+
+Đã kiểm tra ba đường dẫn `sc3d/grandwarden_default_01*.sctx` trong manifest 3D và asset-map. Cả ba có binary, kích thước, SHA-256 và UUID; tuy nhiên không xuất hiện trong direct-source crosswalk `logic/skins` (1.472 references) hoặc crosswalk `csv/3d` (24 references). Bảng `logic/skins.csv` row 7 / GlobalID `52000003` — `GrandWardenDefault` — khai báo bộ Geometry/Texture/NormalMap/MaterialMap/EmissionMap theo tên `rig_gw_default_26_ig` và `tex_gw_default_26_ig_*`, không phải ba file `grandwarden_default_01*.sctx`. Không gán nhầm ba file này vào GlobalID 52000003.
+
+Kết luận: **stored, UUID-indexed, but no direct source link in the current crosswalks**. Giữ binary trong kho; không tạo GlobalID/artwork/dependency mapping hoặc runtime approval. Chi tiết size/SHA-256/UUID và phạm vi đối chiếu: [GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md](reviews/GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md). Không thay đổi binary hay chỉ mục nguồn.
