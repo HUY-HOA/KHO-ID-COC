@@ -170,3 +170,88 @@ The renderer's pinned upstream importer was inspected at commit `b72900106865d0d
 The pinned add-on preset tree contains `brawlStars`, `brawlStarsLegacy`, `bsdf`, and `unlit`; no CoC `character` preset is supplied. With the renderer's `shader_preset = "None"` setting, the importer preserves the Odin metadata but intentionally skips custom shader-node construction.
 
 This independent code-path review therefore confirms the report's caveat: the Odin importer proves the name and path of `character.specularTex2D`, but it cannot prove a runtime connection to `materialTexMaterial` without a matching CoC preset or the game's engine-side binding source. The roughness/metallic channels remain a shader-informed visualization aid, not an exact character shader reproduction.
+
+
+## 10. Independent second-character confirmation — Archer Queen (GlobalID 52000002)
+
+**Result: PASS.** A second, distinct rigged character from the same APK snapshot was decoded and rendered through its own narrowly scoped workflow. This is an independent cross-check of the packed MaterialMap channel convention, not a promotion of the runtime binding caveat to fully verified status.
+
+### Direct logic source and binary crosswalk
+
+The direct source row is `logic/skins.csv`, row index `5`, identity status `DIRECT_GLOBAL_ID`, entity `ArcherQueenDefault`, TID `TID_ARCHER_QUEEN`, GlobalID `52000002`.
+
+| Source field | Exact stored APK path | Bytes | SHA-256 |
+|---|---|---:|---|
+| Geometry | `sc3d/archerqueen_default_geo.glb` | 318,964 | `347b91b6213843c7074f3fae54f73c1e9ecf3a7089fb5d7c9e2dadbab46958e9` |
+| Texture | `sc3d/archerqueen_default_a.sctx` | 280,904 | `2b8080d56cee382543c7fb77ed9c4434fe86088cdbeced39b65fbe38e1f60902` |
+| NormalMap | `sc3d/archerqueen_default_n.sctx` | 581,271 | `c8ce32acbe3d34579b1821fe271e567216fe96ceb4e4efd41f3426f148d3a2e8` |
+| MaterialMap | `sc3d/archerqueen_default_m.sctx` | 229,014 | `cd0d5167a544ddb0397295bf6a2d2181bbe3202c737efb0214c6979d038f83e5` |
+
+All four fields are direct-source references and marked `STORED_SIZE_SHA256_VERIFIED` in the 3D logic asset link index. The separately stored idle animation is `sc3d/archerqueen_default_idle1.glb`, 108,308 bytes, SHA-256 `d3d85f24932221c47acd760017fb2c868d3e3d930f86968aee45eb6746c865f7`.
+
+### Independent Odin material metadata
+
+The decoded geometry material is:
+
+- Name: `GLSLShader1`
+- Shader: `character`
+- Blend mode: `4` (opaque)
+- Constants: `DIFFUSE`, `NORMAL`, `SPECULAR`
+- `diffuseTex2D` → `archerqueen_default_a.sctx`
+- `normalTex2D` → `archerqueen_default_n.sctx`
+- `specularTex2D` → `archerqueen_default_m.sctx`
+
+This is a second exact source-to-Odin-variable crosswalk, with different texture filenames and different binary hashes from the Barbarian King sample.
+
+### SCTX decode results
+
+All three Archer Queen textures decoded successfully at 1024 × 1024, with mipmap 0 size and hash checks matching:
+
+| Map | ASTC format | Decode / mipmap result |
+|---|---|---|
+| Base color | `ASTC_SRGBA8_8x8` | PASS / MATCH |
+| Normal | `ASTC_RGBA8_6x6` | PASS / MATCH |
+| Material | `ASTC_RGBA8_8x8` | PASS / MATCH |
+
+Original SCTX and GLB binaries were left unchanged; previews are derived PNGs.
+
+### Same native shader channel convention
+
+The Archer Queen render independently verified the same APK support shader binaries used in section 8 by byte length and Git blob SHA-1. The same 64/64 variant analysis remains applicable:
+
+- R = AO, preserved but not connected in Principled BSDF.
+- G = roughness, connected to Principled Roughness.
+- B = not read by the audited generic sampler variants, preserved.
+- A = metallic, connected to Principled Metallic.
+
+The material map's source role is explicitly `specularTex2D` in the Archer Queen Odin metadata, so a different character's material companion is now confirmed to produce the same channel layout in the same native generic 3D shader family. This independently supports the channel convention across two character assets.
+
+The exact engine binding caveat remains unchanged: neither material record nor the pinned public importer provides an explicit table mapping Odin's `character.specularTex2D` variable to runtime sampler `materialTexMaterial`. Thus the cross-character consistency materially strengthens confidence in the engine-informed PBR mapping, but does not prove that final binding or reproduce the exact in-game `character` shader.
+
+### Render and rig validation
+
+Workflow: [Blender 5.2.5 Archer Queen PBR channel comparison — run 51585633136](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51585633136)
+
+- Workflow and artifact upload: PASS.
+- Warnings: none.
+- Validation errors: none.
+- 17 mesh objects; 6,573 vertices; 9,020 polygons.
+- 1 armature; 93 bones.
+- Animation action `archerqueen_default_idle1` attached to target armature `CHARACTER`.
+- Average vertex displacement from frame 0 to 24: `0.3608232790723764`.
+- Three PNG frames rendered: 000, 024 and 048.
+- Material preview status: `CHANNELS_APPLIED_TO_PBR_PREVIEW_WITH_BINDING_CAVEAT`.
+
+Artifact: `coc-id-lio-archer-queen-odin-render`, artifact ID `17768367114`, ZIP digest `sha256:0715083c54050dfeb55b9facfddb2ef6aec1dcee2e5044ba0cc4e94500b8fc44`. Artifact retention is through 2027-01-07.
+
+### Reproducible implementation
+
+The sample uses separate, source-specific files so the Barbarian King workflow is not overwritten:
+
+- `scripts/decode-sctx-archer-queen.py`
+- `scripts/render-supercell-odin-archer-queen.py`
+- `.github/workflows/render-supercell-odin-archer-queen.yml`
+
+The Archer Queen workflow is path-scoped to these three new files and was the only workflow triggered by the workflow-file commit. It did not trigger the APK catalog build, SCTX inventory audit, or ID lookup workflows.
+
+**Second-sample conclusion:** Archer Queen independently confirms the same material-map convention on another character: the material companion is named `specularTex2D` in Odin, and the generic APK shader channel analysis maps R=AO, G=roughness, A=metallic, with B unused by the audited variants. The PBR approximation is now reproduced successfully on two separate rigged characters. The character-specific sampler binding remains explicitly marked as unresolved.
