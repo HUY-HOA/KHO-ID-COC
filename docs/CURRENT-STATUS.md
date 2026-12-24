@@ -1450,3 +1450,10 @@ Detailed review: [SC-CHR-BARCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-BARCHER
 Đã kiểm tra ba đường dẫn `sc3d/grandwarden_default_01*.sctx` trong manifest 3D và asset-map. Cả ba có binary, kích thước, SHA-256 và UUID; tuy nhiên không xuất hiện trong direct-source crosswalk `logic/skins` (1.472 references) hoặc crosswalk `csv/3d` (24 references). Bảng `logic/skins.csv` row 7 / GlobalID `52000003` — `GrandWardenDefault` — khai báo bộ Geometry/Texture/NormalMap/MaterialMap/EmissionMap theo tên `rig_gw_default_26_ig` và `tex_gw_default_26_ig_*`, không phải ba file `grandwarden_default_01*.sctx`. Không gán nhầm ba file này vào GlobalID 52000003.
 
 Kết luận: **stored, UUID-indexed, but no direct source link in the current crosswalks**. Giữ binary trong kho; không tạo GlobalID/artwork/dependency mapping hoặc runtime approval. Chi tiết size/SHA-256/UUID và phạm vi đối chiếu: [GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md](reviews/GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md). Không thay đổi binary hay chỉ mục nguồn.
+
+
+## UI config exact reference cho `image/water.sctx` — 25/12/2026
+
+Đã tìm thấy exact path + UUID reference trong `data/generated/19.32.2/2d-assets/files/ui/character_renderer.json`: child `placeholder`, UI UUID `67c2f72d-e277-4ae6-6dc2-7b4bd5c7a346`, component `Image`, texture `image/water | 7e654e71-3ef5-79b4-3ec5-61ff4d2af77d`. Asset-map by-path xác nhận cùng UUID. Binary 10.952 bytes, SHA-256 `b611d7bc78ad660b74755b199f0b8d5a0972cabd76511c02cc8544d0e25a9296`, SCTX 256×256 ASTC RGBA 6×6, cấu trúc/payload/mipmap đều PASS.
+
+Điều này bổ sung exact UI-config-to-asset relation; không tạo GlobalID hoặc gán texture cho skin/hero. `sctx-source-links.json` vẫn giữ unresolved trong phạm vi narrow `logic/skins.Icon` + `logic/village_backgrounds.Icon/Thumbnail`, vì config UI là loại nguồn khác. Báo cáo: [WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md](reviews/WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md).
