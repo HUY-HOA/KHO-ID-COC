@@ -88,6 +88,26 @@ class SecondaryExportAuditTests(unittest.TestCase):
                 "export_name": "cannon_base", "status": "matched",
             },
         ]
+        ref_rows.extend([
+            {
+                "table": "logic/buildings", "source_file": "logic/buildings.csv",
+                "source_row_index": "777", "global_id": "1001234", "entity_name": "Other Test Building",
+                "text_id": "TID_OTHER_TEST", "field": "ExportNameBase",
+                "value": "cannon_base", "relation": "export_inside_asset_container",
+                "match_method": "paired_container_path", "asset_keys": "uuid:other",
+                "matched_asset_filenames": "sc/other.sc", "container_reference": "sc/other.sc",
+                "export_name": "cannon_base", "status": "matched",
+            },
+            {
+                "table": "logic/buildings", "source_file": "logic/buildings.csv",
+                "source_row_index": "777", "global_id": "1001234", "entity_name": "Other Test Building",
+                "text_id": "TID_OTHER_TEST", "field": "SWF",
+                "value": "sc/other.sc", "relation": "asset_file_or_container",
+                "match_method": "exact_asset_filename_or_path", "asset_keys": "uuid:other",
+                "matched_asset_filenames": "sc/other.sc", "container_reference": "",
+                "export_name": "", "status": "matched",
+            },
+        ])
         write_csv(exports / "asset-reference-index.csv", ref_rows, ref_columns)
         matched_record = {
             "source_table": "movie-clip", "source_row_index": 12, "source_key_index": 19,
@@ -105,7 +125,7 @@ class SecondaryExportAuditTests(unittest.TestCase):
             "export_name": "cannon_base", "swf_path": "sc/other.sc",
             "path_evidence": {"paths_match": True},
             "swf_asset": {"mapping_status": "matched_exact", "asset_map": {
-                "storage_path": "attachment-assets/files/sc/buildings.sc", "sha256": "a" * 64
+                "storage_path": "attachment-assets/files/sc/other.sc", "sha256": "d" * 64
             }},
             "payload_reference": {"payload_offset": 888, "payload_size": 32, "payload_sha256": "c" * 64},
         }
@@ -156,6 +176,19 @@ class SecondaryExportAuditTests(unittest.TestCase):
         self.assertEqual(candidate_row["source_export_fields"], "ExportNameBase")
         self.assertEqual(candidate_row["exact_pair_status"], "NO_EXACT_PAIR")
         self.assertEqual(candidate_row["decision_status"], "UNREVIEWED_DO_NOT_MAP")
+        _, all_refs = MODULE.read_csv(exports / "asset-reference-index.csv")
+        usage_rows, usage_summary = MODULE.build_candidate_usage_evidence(candidate_rows, all_refs)
+        self.assertEqual(len(usage_rows), 1)
+        self.assertEqual(usage_rows[0]["same_path_exact_source_reference_row_count"], 1)
+        self.assertEqual(usage_rows[0]["same_path_exact_source_reference_global_ids"], "1001234")
+        self.assertEqual(usage_rows[0]["same_path_other_global_ids"], "1001234")
+        self.assertEqual(usage_rows[0]["candidate_container_direct_swf_reference_count"], 1)
+        self.assertEqual(usage_rows[0]["candidate_container_direct_swf_reference_sources"], "logic/buildings:777:1001234:Other Test Building")
+        self.assertEqual(usage_rows[0]["exact_pair_status"], "NO_EXACT_PAIR")
+        self.assertEqual(usage_rows[0]["decision_status"], "UNREVIEWED_DO_NOT_MAP")
+        self.assertEqual(usage_summary["candidate_rows_with_same_path_exact_source_use"], 1)
+        self.assertEqual(usage_summary["candidate_rows_used_by_other_global_ids"], 1)
+        self.assertEqual(usage_summary["direct_swf_reference_counts_by_container"]["sc/other.sc"], 1)
         self.assertEqual(missing["runtime_mapping_status"], "NOT_CREATED")
 
     def test_duplicate_exact_scindex_pair_fails_closed(self):
