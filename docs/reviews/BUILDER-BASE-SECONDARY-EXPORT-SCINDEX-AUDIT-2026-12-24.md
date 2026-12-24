@@ -167,3 +167,22 @@ The technical render pass establishes that the candidate names exist in and can 
 
 Investigate the \`ExportNameBase\` symbols and their shape/texture references inside both \`sc/building_bases.sc\` and \`sc/buildings.sc\`, including whether the output is an alpha mask or requires a runtime blend/material operation. Keep candidate status unchanged until the visual content and runtime path semantics can be independently established.
 
+## SC6 base-container SCTX texture inspection
+
+To distinguish missing/corrupt texture payloads from an offline symbol-rendering issue, the two external SCTX dependencies referenced by \`sc/building_bases.sc\` were decoded independently by exact storage path.
+
+- Workflow: [51636849204 — Preview exact Builder Base SC6 external textures](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51636849204)
+- Result: **SUCCESS**; seven SCTX regression tests passed, exactly two files selected, both size/SHA-256 verified, both ASTC mip-0 payloads decoded, zero decode failures.
+- Artifact: [builder-base-exact-sctx-preview](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51636849204/artifacts/17789105924), 100,580 bytes.
+
+| SCTX asset | Size | SHA-256 | Pixel format | Dimensions |
+|---|---:|---|---|---:|
+| \`building_bases_0.sctx\` | 641,627 B | \`6bc35b86398b457643446ed8d86e24a1fe68d1daadf9155cfe94e13c4840d9fd\` | ASTC_RGBA8_6x6 | 1464 × 1470 |
+| \`building_bases_1.sctx\` | 26,827 B | \`75f551d435a50aac33730eab5037b6155571e9dfbeefebd0bcecdf8147dd4ebc\` | ASTC_RGBA8_6x6 | 256 × 378 |
+
+The decoded contact sheet visibly contains colored texture atlases (green terrain patches, blue-toned and brown material tiles, and decorative fragments). These files are not empty or uniformly black, and their ASTC mip-0 payloads decode without failure.
+
+This narrows the unresolved issue: the 33 black-only candidate PNGs are not explained by absent or undecodable SCTX files. The current evidence cannot determine whether the offline renderer fails to apply the relevant texture/material/shape relationship, or whether the export symbols intentionally produce mask-like output that requires additional runtime composition. Do not infer a corrected path or assign an approved artwork role from this evidence alone.
+
+Preview was read-only: no source SCTX bytes, artwork mapping, runtime mapping, or approval state changed.
+
