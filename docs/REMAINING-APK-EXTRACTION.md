@@ -389,3 +389,10 @@ Next identified exact-linked container: `sc/april25.sc`, with two direct GlobalI
 Đã đối chiếu thêm source row 7 của `logic/skins.csv`, GlobalID `52000003` (`GrandWardenDefault`): bộ tài nguyên trực tiếp khai báo là `rig_gw_default_26_ig.glb` và `tex_gw_default_26_ig_d/n/m/e.sctx`, không phải ba `grandwarden_default_01*.sctx`. Giữ ba file ở trạng thái **đã lưu nhưng chưa có direct source link trong crosswalk hiện tại**; không gán vào GlobalID 52000003 hoặc tự tạo dependency.
 
 Chi tiết kiểm toán: [GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md](reviews/GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md). Đây là cập nhật tài liệu, không sửa binary, asset-map, GlobalID index, registry hoặc runtime mapping.
+
+
+## Bổ sung 25/12/2026 — `image/water.sctx` có exact UI-config reference
+
+Đã tra cứu `2d-assets/files/ui/character_renderer.json`: component `Image` của child `placeholder` tham chiếu literal `image/water | 7e654e71-3ef5-79b4-3ec5-61ff4d2af77d`. UUID khớp asset-map by-path; binary và SCTX 256×256 đã xác minh integrity. Đây là UI-config reference, không phải GlobalID/item mapping. Báo cáo: [WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md](reviews/WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md).
+
+Lưu ý phạm vi: `sctx-source-links.json` vẫn phản ánh đúng 1 unresolved nếu chỉ tính direct logic fields của `logic/skins` và `logic/village_backgrounds`. Tham chiếu UI được lưu riêng, không sửa/ghi đè crosswalk logic-only.
