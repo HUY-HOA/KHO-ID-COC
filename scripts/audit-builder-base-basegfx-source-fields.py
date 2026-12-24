@@ -117,7 +117,8 @@ def build_report(
 
     _, references = read_csv(asset_reference_csv)
     output: list[dict[str, Any]] = []
-    for global_id in sorted(TARGET_GLOBAL_IDS, key=int):
+    audited_global_ids = TARGET_GLOBAL_IDS if require_baseline else set(groups)
+    for global_id in sorted(audited_global_ids, key=int):
         rows = groups[global_id]
         direct = next((row for row in rows if str(row.get("GlobalID") or "").strip() == global_id), None)
         require(direct is not None, f"{global_id}: direct GlobalID anchor row is missing")
