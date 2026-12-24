@@ -140,8 +140,10 @@ class SecondaryExportAuditTests(unittest.TestCase):
         self.assertEqual(missing["global_id"], "1000044")
         self.assertEqual(missing["global_id_field_present_on_level_row"], "false")
         self.assertEqual(missing["scindex_key_hex"], "")
-        self.assertEqual(missing["scindex_same_export_name_global_status"], "FOUND_OTHER_PATH")
-        self.assertEqual(missing["scindex_same_export_name_other_paths"], "sc/other.sc")
+        candidate = next(item for item in summary["missing_pair_name_only_candidates"]
+                         if item["export_name"] == "cannon_base")
+        self.assertEqual(candidate["candidate_status"], "FOUND_OTHER_PATH")
+        self.assertEqual(candidate["other_path_matches"][0]["swf_path"], "sc/other.sc")
         self.assertEqual(summary["missing_pairs_with_same_export_name_in_other_path"], 1)
         self.assertEqual(summary["missing_pairs_with_no_movie_clip_name_match_anywhere"], 0)
         self.assertEqual(missing["runtime_mapping_status"], "NOT_CREATED")
