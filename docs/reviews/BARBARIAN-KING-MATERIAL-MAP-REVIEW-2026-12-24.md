@@ -157,3 +157,16 @@ Before the render starts, the workflow verifies the exact byte length and Git bl
 The renderer status is now `CHANNELS_APPLIED_TO_PBR_PREVIEW_WITH_BINDING_CAVEAT`, replacing the earlier fully-unconnected material-map preview. This does **not** promote any asset mapping to runtime `VERIFIED` and does not claim an exact reproduction of the Supercell character shader.
 
 **Revised conclusion:** APK-native shader evidence supports R=AO, G=roughness, A=metallic, B=unused for the generic 3D material sampler. G and A are now used in the Barbarian King PBR preview; R is preserved separately. The outstanding exact proof is the runtime binding from the Odin `character` material's `specularTex2D` variable to the generic `materialTexMaterial` sampler.
+
+
+## 9. Odin importer binding cross-check — pinned commit
+
+The renderer's pinned upstream importer was inspected at commit `b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4`:
+
+[Importer material parser](https://github.com/Daniil-SV/gltf-Supercell-IO/blob/b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4/gltf_supercell_io/com/materials/variables.py) parses the incoming `variables` dictionary and preserves texture properties under their original variable names. [ScShaderMaterial.get_property](https://github.com/Daniil-SV/gltf-Supercell-IO/blob/b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4/gltf_supercell_io/com/materials/__init__.py) performs exact-key lookup; it does not rename `specularTex2D` to `materialTexMaterial`.
+
+[ShaderImporter._set_texture_prop_internal](https://github.com/Daniil-SV/gltf-Supercell-IO/blob/b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4/gltf_supercell_io/com/shader/importer.py) only consumes a texture property when a shader preset explicitly requests a property name and input socket index. The upstream `BrawlStarsLegacyShaderPreset` maps its `specular` input to the property named `specularTex2D` on that Brawl Stars legacy shader node. It is not a Clash of Clans `character` preset and does not establish the latter's native sampler binding.
+
+The pinned add-on preset tree contains `brawlStars`, `brawlStarsLegacy`, `bsdf`, and `unlit`; no CoC `character` preset is supplied. With the renderer's `shader_preset = "None"` setting, the importer preserves the Odin metadata but intentionally skips custom shader-node construction.
+
+This independent code-path review therefore confirms the report's caveat: the Odin importer proves the name and path of `character.specularTex2D`, but it cannot prove a runtime connection to `materialTexMaterial` without a matching CoC preset or the game's engine-side binding source. The roughness/metallic channels remain a shader-informed visualization aid, not an exact character shader reproduction.
