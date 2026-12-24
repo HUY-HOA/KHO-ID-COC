@@ -54,6 +54,26 @@ def make_fixture():
     return b"".join(chunks), records, value_rows, tail_a.hex(), tail_b.hex()
 
 
+def append_swf_record(binary: bytes, row_index: int, key_index: int, checksum: str, block_data: bytes):
+    payload_prefix = b"\x00\x00\x00\x00\x00"
+    payload = payload_prefix + block_data
+    payload_offset = len(binary)
+    block_offset = payload_offset + len(payload_prefix)
+    combined = binary + payload
+    row = {
+        "table_row_index": row_index,
+        "key_index": key_index,
+        "key_hex": f"{row_index + 100:032x}",
+        "path": f"sc/test_{row_index}.sc",
+        "checksum_u64": checksum,
+        "payload_offset": payload_offset,
+        "payload_size": len(payload),
+        "payload_sha256": hashlib.sha256(payload).hexdigest(),
+        "blocks": [{"block_index": 0, "offset": block_offset, "size": len(block_data), "padding_size": 4}],
+    }
+    return combined, row
+
+
 class SwfTexturePayloadAuditTests(unittest.TestCase):
     def test_verifies_binary_provenance_and_common_payload_layout(self):
         binary, rows, values, tail_a, tail_b = make_fixture()
@@ -115,6 +135,62 @@ class SwfTexturePayloadAuditTests(unittest.TestCase):
         self.assertTrue(audited[0]["trailing16_assetdata_value_match"])
         self.assertEqual(summary["trailing16_assetdata_value_matches"], 1)
         self.assertEqual(summary["mapping_status"], "opaque_unmapped")
+
+
+    def test_cross_checks_swftable_without_any_candidate_links(self):
+        binary, texture_rows, values, _tail_a, _tail_b = make_fixture()
+        audited, summary = MODULE.audit_records(
+            binary, texture_rows, values, [], expected_row_count=2
+        )
+        swf_block = b"Z" * 80
+        binary, swf = append_swf_record(binary, 0, 100, "999", swf_block)
+        cross_rows, cross_summary = MODULE.audit_swf_table_crosslinks(
+            binary, [swf], texture_rows, audited, expected_swf_row_count=1
+        )
+        self.assertEqual(cross_summary["swf_table_rows"], 1)
+        self.assertEqual(cross_summary["swf_payloads_sha256_verified"], 1)
+        self.assertEqual(cross_summary["swf_texture_shared_key_index_pairs"], 0)
+        self.assertEqual(cross_summary["swf_texture_shared_checksum_pairs"], 0)
+        self.assertEqual(cross_summary["swf_payload_outer_key_match_pairs"], 0)
+        self.assertEqual(cross_summary["swf_payload_trailing16_match_pairs"], 0)
+        self.assertEqual(cross_rows[0]["swf_payload_outer_key_match_count"], 0)
+
+    def test_detects_exact_texture_tokens_inside_swf_block(self):
+        binary, texture_rows, values, tail_a, tail_b = make_fixture()
+        audited, _ = MODULE.audit_records(
+            binary, texture_rows, values, [], expected_row_count=2
+        )
+        token_payload = (
+            b"START-"
+            + bytes.fromhex(texture_rows[0]["key_hex"])
+            + b"MIDDLE-"
+            + bytes.fromhex(tail_b)
+            + b"-END"
+        )
+        binary, swf = append_swf_record(binary, 0, 100, "999", token_payload)
+        cross_rows, cross_summary = MODULE.audit_swf_table_crosslinks(
+            binary, [swf], texture_rows, audited, expected_swf_row_count=1
+        )
+        self.assertEqual(cross_summary["swf_payload_outer_key_match_pairs"], 1)
+        self.assertEqual(cross_summary["swf_payload_trailing16_match_pairs"], 1)
+        self.assertEqual(cross_rows[0]["swf_payload_outer_key_match_count"], 1)
+        self.assertEqual(cross_rows[0]["swf_payload_trailing16_match_count"], 0)
+        self.assertEqual(cross_rows[1]["swf_payload_trailing16_match_count"], 1)
+
+    def test_detects_exact_key_index_and_checksum_cross_table_pairs(self):
+        binary, texture_rows, values, _tail_a, _tail_b = make_fixture()
+        audited, _ = MODULE.audit_records(
+            binary, texture_rows, values, [], expected_row_count=2
+        )
+        binary, swf = append_swf_record(binary, 0, texture_rows[1]["key_index"],
+                                        texture_rows[1]["checksum_u64"], b"K" * 48)
+        cross_rows, cross_summary = MODULE.audit_swf_table_crosslinks(
+            binary, [swf], texture_rows, audited, expected_swf_row_count=1
+        )
+        self.assertEqual(cross_summary["swf_texture_shared_key_index_pairs"], 1)
+        self.assertEqual(cross_summary["swf_texture_shared_checksum_pairs"], 1)
+        self.assertEqual(cross_rows[1]["swf_key_index_match_count"], 1)
+        self.assertEqual(cross_rows[1]["swf_checksum_exact_match_count"], 1)
 
     def test_rejects_index_key_mismatch(self):
         binary, rows, values, _tail_a, _tail_b = make_fixture()
