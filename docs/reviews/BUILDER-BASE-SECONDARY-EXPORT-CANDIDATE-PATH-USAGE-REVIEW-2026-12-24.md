@@ -117,3 +117,17 @@ Therefore, the current source-table snapshot provides no positive numeric \`Base
 
 The dedicated audit workflow [51639586002 — Audit Builder Base BaseGfx source fields](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51639586002) completed successfully: two regression tests passed, the 13-building/125-level evidence was regenerated, and the CSV matched the committed file byte-for-byte. Artifact: [builder-base-basegfx-source-audit](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51639586002/artifacts/17790370953), retained until 2027-01-07.
 
+## Atlas UV-region cross-check
+
+The exact SCTX mip-0 previews for \`building_bases_0.sctx\` and \`building_bases_1.sctx\` were previously decoded successfully in workflow [51636849204](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51636849204). The contact sheet shows non-empty atlas content in both files. The candidate Shape/texture diagnostic ties the 27 base candidates to only two small UV regions in \`building_bases_0.sctx\`:
+
+| Shared Shape | Candidate names | Texture | Approximate pixel bounds (x0,y0) to (x1,y1), max exclusive |
+|---|---:|---|---|
+| Shape 1 | 7 | \`building_bases_0.sctx\`, 1464×1470 | \`[185,0]–[269,57)\` |
+| Shape 7 | 20 | \`building_bases_0.sctx\`, 1464×1470 | \`[0,127]–[57,211)\` |
+| Shape 2429 | 6 | \`buildings_8.sctx\`, 254×974 | \`[0,232]–[57,316)\` |
+
+Pixel bounds are calculated from the 16-bit normalized UV min/max using floor(min) and ceil(max), with exclusive upper edges. They are approximate atlas sampling rectangles; they are not exact sprite masks or asset approval. The 27 entries in \`sc/building_bases.sc\` therefore address two small shared regions, not 27 unique atlas regions.
+
+The updated machine-readable group table includes both normalized UVs and pixel bounds at \`data/exports/19.32.2/builder-base-candidate-shape-texture-groups.csv\`.
+
