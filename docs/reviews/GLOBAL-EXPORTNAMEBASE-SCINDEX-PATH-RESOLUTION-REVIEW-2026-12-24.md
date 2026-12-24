@@ -121,3 +121,16 @@ The global audit workflow [51642204583](https://github.com/HUY-HOA/KHO-ID-COC/ac
 
 This strengthens the field-specific container hypothesis: each path-mismatched \`ExportNameBase\` pair resolves exactly in \`sc/building_bases.sc\`, with binary and payload provenance. It remains an unapproved resolver candidate until the client/runtime contract is verified. The ordinary \`SWF\` path and the \`ExportNameBase\` path must remain distinct source fields; do not rewrite the owning building's \`SWF\` path.
 
+## Existing asset-link builder contract check
+
+A source-code review was performed before considering any field-specific resolver change:
+
+- `scripts/build-logic-asset-links.py::export_fields_for_swf()` pairs a `*SWF` path field with its explicit sibling `*ExportName` field. The unprefixed `SWF` field selects `ExportName` and `SWFTextureExportName`; it does not select a generic `ExportNameBase`.
+- The helper contains named special cases, including `HeroFlagBaseExportName` under `HeroFlagSWF`. This is an explicit exception, not a general rule for every `ExportNameBase` field.
+- `resolve_movie_exports()` looks up the exact tuple `(source SWF path, export name)`; it does not search another container by name and silently substitute the path.
+- `data/generated/19.32.2/asset-map/mapping-rules.json` likewise documents exact paired export references and the exact unique SCINDEX/SWF path rule. It contains no general field-specific `ExportNameBase` resolver.
+
+This confirms that the **current repository asset-link pipeline does not implement a generic `ExportNameBase` → `sc/building_bases.sc` mapping rule**. Adding such a rule would be a new, separate resolver behavior, not a correction to the existing `SWF` mapping. Preserve this distinction.
+
+The repository archive documentation also states that platform binaries are excluded from the published APK resource archive. The extracted catalog therefore provides source tables, SC/SCTX payloads, and crosswalk evidence, but not the game client implementation needed to prove Titan Engine's runtime loader semantics. The 93-name pattern is strong asset/container evidence; it is not proof of the client lookup rule. Keep candidate rows unreviewed and runtime mapping absent until independent client/runtime evidence is available.
+
