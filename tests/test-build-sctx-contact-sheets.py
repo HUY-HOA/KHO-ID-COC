@@ -116,6 +116,52 @@ class SctxPreviewTests(unittest.TestCase):
         self.assertEqual([sheet["namespace"] for sheet in result["sheets"]], ["3d-assets"])
         self.assertTrue((root / "filtered-out/3d-assets/sctx-contact-sheet-001.png").is_file())
 
+
+    def test_exact_storage_path_filter_selects_only_requested_sctx_assets(self):
+        root, registry = self.fixture()
+        first_path = "attachment-assets/files/test.sctx"
+        second_path = "attachment-assets/files/sc/building_bases_0.sctx"
+        second = root / second_path
+        second.parent.mkdir(parents=True)
+        raw = b"HEAD" + bytes(range(16))
+        second.write_bytes(raw)
+        data = json.loads(registry.read_text(encoding="utf-8"))
+        data["assets"].append({
+            **data["assets"][0],
+            "assetId": "apk:19.32.2:" + second_path,
+            "assetTitle": "Builder Base texture 0",
+            "storagePath": second_path,
+        })
+        write_json(registry, data)
+
+        result = MODULE.build_contact_sheets(
+            root, registry, root / "exact-filter",
+            storage_paths={first_path, second_path},
+            parser=fake_metadata,
+            astc_decoder=fake_decoder,
+            zstd_decompressor=lambda payload, maximum: payload,
+        )
+        self.assertEqual(result["counts"]["registrySctxCandidates"], 2)
+        self.assertEqual(result["counts"]["sctxCandidates"], 2)
+        self.assertEqual(result["counts"]["integrityVerifiedBinaries"], 2)
+        self.assertEqual(result["counts"]["decodedMip0Previews"], 2)
+        self.assertEqual(result["counts"]["decodeFailures"], 0)
+        self.assertEqual(result["counts"]["storagePathFilters"], [first_path, second_path])
+        self.assertEqual({row["storagePath"] for row in result["assets"]}, {first_path, second_path})
+        self.assertEqual(result["artworkMappingsCreated"], 0)
+        self.assertFalse(result["runtimeApprovalChanged"])
+
+    def test_exact_storage_path_filter_rejects_missing_registry_asset(self):
+        root, registry = self.fixture()
+        with self.assertRaisesRegex(MODULE.PreviewError, "missing from canonical registry"):
+            MODULE.build_contact_sheets(
+                root, registry, root / "missing-filter",
+                storage_paths={"attachment-assets/files/sc/not_present.sctx"},
+                parser=fake_metadata,
+                astc_decoder=fake_decoder,
+                zstd_decompressor=lambda payload, maximum: payload,
+            )
+
     def test_unknown_namespace_filter_fails_closed(self):
         root, registry = self.fixture()
         with self.assertRaisesRegex(MODULE.PreviewError, "Unsupported namespace"):
