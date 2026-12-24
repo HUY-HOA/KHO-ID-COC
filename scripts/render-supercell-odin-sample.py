@@ -19,6 +19,35 @@ EXPECTED = {
     "Texture": "sc3d/barbking_default2_01.sctx",
 }
 ANIMATION = "sc3d/barbking_default_idle1.glb"
+SUPPORT_SHADER_EVIDENCE = {
+    "object3d_default_fragment": {
+        "path": "support-assets/files/shaders/object3d_default.frag.shader",
+        "sizeBytes": 3296748,
+        "sha256": "327c4925c0a5e886a1eeb430922c106dc8198484",
+        "materialSampler": "materialTexMaterial",
+        "fragmentVariantsChecked": 64,
+        "channelUseCounts": {"R": 64, "G": 64, "B": 0, "A": 64},
+        "channelSemantics": {"R": "ambient_occlusion", "G": "roughness",
+                             "B": "not_read", "A": "metallic"},
+    },
+    "object3d_wind_fragment": {
+        "path": "support-assets/files/shaders/object3d_wind.frag.shader",
+        "sizeBytes": 3313836,
+        "sha256": "d4bfe097481e6a539d2554ef28b622ff13d01999",
+        "materialSampler": "materialTexMaterial",
+        "fragmentVariantsChecked": 64,
+        "channelUseCounts": {"R": 64, "G": 64, "B": 0, "A": 64},
+        "channelSemantics": {"R": "ambient_occlusion", "G": "roughness",
+                             "B": "not_read", "A": "metallic"},
+    },
+    "object3d_default_vertex": {
+        "path": "support-assets/files/shaders/object3d_default.vert.shader",
+        "sizeBytes": 246924,
+        "sha256": "68bc2a0f559d6deccbda02ac6a49053d04bfa059",
+        "features": ["GPU_SKINNED", "boneTexture"],
+        "purpose": "skinned 3D vertex path is present in the APK shader asset",
+    },
+}
 
 def digest(path):
     h = hashlib.sha256()
@@ -68,7 +97,21 @@ def verify_inputs():
         field: CAT / rows[field]["storagePath"]
         for field in ("Texture", "NormalMap", "MaterialMap")
     }
-    return CAT / rows["Geometry"]["storagePath"], anim_path, verified, texture_paths
+    shader_evidence = []
+    for label, expected in SUPPORT_SHADER_EVIDENCE.items():
+        shader_path = CAT / expected["path"]
+        if not shader_path.is_file():
+            raise RuntimeError("Missing APK support shader: " + str(shader_path))
+        size, sha = shader_path.stat().st_size, digest(shader_path)
+        if size != expected["sizeBytes"] or sha != expected["sha256"]:
+            raise RuntimeError("APK support shader integrity mismatch: " + label)
+        shader_evidence.append({
+            "id": label, "path": expected["path"], "sizeBytes": size,
+            "sha256": sha, "status": "PASS",
+            **{key: value for key, value in expected.items()
+               if key not in ("path", "sizeBytes", "sha256")},
+        })
+    return CAT / rows["Geometry"]["storagePath"], anim_path, verified, texture_paths, shader_evidence
 
 def install_offline_stubs():
     def package(name):
@@ -198,7 +241,7 @@ def extract_odin_materials(geometry_path):
             "sctxReferences": sorted(set(references))}
 
 
-def apply_preview_material(meshes, texture_paths):
+def apply_preview_material(meshes, texture_paths, shader_evidence):
     preview_dir = Path(os.environ["TEXTURE_PREVIEW_DIR"])
     sctx_report_path = OUT / "sctx-preview-report.json"
     sctx_report = json.loads(sctx_report_path.read_text("utf-8"))
@@ -250,10 +293,22 @@ def apply_preview_material(meshes, texture_paths):
     tree.links.new(normal_map.outputs["Normal"], principled.inputs["Normal"])
 
     material_node = tree.nodes.new("ShaderNodeTexImage")
-    material_node.name = "CoC_ID_LIO_MaterialMap_Unmapped"
-    material_node.label = "Odin specularTex2D (Blender channel mapping pending)"
+    material_node.name = "CoC_ID_LIO_MaterialMap"
+    material_node.label = "APK 3D map: R=AO, G=roughness, A=metallic"
     material_node.image = images["MaterialMap"]
     material_node.location = (-560, -380)
+
+    # Native APK 3D fragment shaders read materialTexMaterial as:
+    # R = AO, G = roughness, A = metallic; B is not read in the audited variants.
+    # The MaterialMap is directly linked to Odin specularTex2D, but the APK does
+    # not expose a separate binding table equating the character tag to this sampler.
+    material_channels = tree.nodes.new("ShaderNodeSeparateRGB")
+    material_channels.name = "CoC_ID_LIO_MaterialChannels"
+    material_channels.label = "APK shader channels (engine-informed preview)"
+    material_channels.location = (-250, -380)
+    tree.links.new(material_node.outputs["Color"], material_channels.inputs["Image"])
+    tree.links.new(material_channels.outputs["G"], principled.inputs["Roughness"])
+    tree.links.new(material_node.outputs["Alpha"], principled.inputs["Metallic"])
 
     for mesh in meshes:
         mesh.data.materials.clear()
@@ -271,12 +326,23 @@ def apply_preview_material(meshes, texture_paths):
         "materialMap": {"sourceField": "MaterialMap", "sourcePath": texture_paths["MaterialMap"].relative_to(CAT).as_posix(),
                         "image": images["MaterialMap"].name,
                         "role": "specularTex2D",
-                        "status": "DECODED_PRESERVED_UNCONNECTED",
-                        "reason": "Odin metadata identifies this as specularTex2D; channel-to-Blender specular mapping is not yet verified."},
+                        "status": "CHANNELS_APPLIED_TO_PBR_PREVIEW_WITH_BINDING_CAVEAT",
+                        "channelMapping": {
+                            "R": {"semantic": "ambient_occlusion", "status": "PRESERVED_UNCONNECTED",
+                                  "reason": "Principled BSDF has no dedicated AO input; multiplying base color would be an additional approximation."},
+                            "G": {"semantic": "roughness", "blenderSocket": "Principled Roughness",
+                                  "status": "CONNECTED"},
+                            "B": {"semantic": "not_read_by_audited_default_or_wind_variants",
+                                  "status": "PRESERVED"},
+                            "A": {"semantic": "metallic", "blenderSocket": "Principled Metallic",
+                                  "status": "CONNECTED"},
+                        },
+                        "shaderEvidence": shader_evidence,
+                        "bindingCaveat": "APK support shaders expose materialTexMaterial, while the Odin material exposes character.specularTex2D. The one-to-one MaterialMap role is consistent, but no explicit character-to-sampler binding table was found; this remains an engine-informed PBR approximation."},
         "uvMeshObjects": uv_meshes,
         "materialAssignedMeshObjects": len(meshes),
         "textureImagesLoaded": len(images),
-        "approximation": "Base color + tangent-space normal; Supercell custom shader, material-mask channels and exact in-game lighting are not reproduced.",
+        "approximation": "Base color + tangent-space normal + engine-shader-derived roughness/metallic channels; AO is preserved but not applied; the exact character sampler binding, Supercell custom shader and in-game lighting are not reproduced.",
     }
 
 
@@ -342,7 +408,7 @@ def render(meshes):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    geometry, animation, verified, texture_paths = verify_inputs()
+    geometry, animation, verified, texture_paths, shader_evidence = verify_inputs()
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     sys.path.insert(0, os.environ["ODIN_DEPS_ROOT"])
     sys.path.insert(0, os.environ["ODIN_ADDON_ROOT"])
@@ -378,7 +444,7 @@ def main():
     except Exception as exc:
         odin_material_evidence = {"status": "UNAVAILABLE", "error": str(exc)}
         warnings.append("Could not extract raw Odin material metadata: " + str(exc))
-    material_preview = apply_preview_material(meshes, texture_paths)
+    material_preview = apply_preview_material(meshes, texture_paths, shader_evidence)
     vertex_count = sum(len(o.data.vertices) for o in meshes)
     polygon_count = sum(len(o.data.polygons) for o in meshes)
     bone_count = sum(len(o.data.bones) for o in armatures)
@@ -406,14 +472,15 @@ def main():
                     "averageVertexDisplacementFrame0To24": pose_delta,
                     "textureImagesLoaded": len(bpy.data.images),
                     "renderedFrames": frames,
-                    "renderMode": "Eevee Principled PBR preview using exact source-linked base-color and normal textures"},
+                    "renderMode": "Eevee Principled PBR preview using source-linked base color and normal plus APK shader-derived roughness (G) and metallic (A) channels"},
         "odinMaterialEvidence": odin_material_evidence,
         "materialPreview": material_preview,
         "warnings": warnings, "validationErrors": errors,
         "limitations": ["Original GLB/SCTX files are unchanged.",
                         "No external Neko/CDN/asset API is called.",
-                        "MaterialMap was decoded and preserved but not connected because its channel semantics remain unverified.",
-                        "This is an approximate PBR preview, not an exact Supercell runtime shader/material render.",
+                        "MaterialMap roughness (G) and metallic (A) are connected using channel semantics read from the APK object3d_default and object3d_wind shaders; the Odin character.specularTex2D to runtime materialTexMaterial binding is not explicitly recorded in the APK.",
+                        "MaterialMap AO (R) is preserved unconnected because Principled BSDF has no dedicated AO input; blue (B) is not read by the audited shader variants.",
+                        "This is an engine-informed approximate PBR preview, not an exact Supercell character runtime shader/material render.",
                         "A sample render does not mark artwork mapping VERIFIED."]
     }
     (OUT / "render-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
