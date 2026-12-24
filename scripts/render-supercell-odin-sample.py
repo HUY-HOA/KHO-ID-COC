@@ -251,7 +251,7 @@ def apply_preview_material(meshes, texture_paths):
 
     material_node = tree.nodes.new("ShaderNodeTexImage")
     material_node.name = "CoC_ID_LIO_MaterialMap_Unmapped"
-    material_node.label = "Supercell material map (channel semantics pending)"
+    material_node.label = "Odin specularTex2D (Blender channel mapping pending)"
     material_node.image = images["MaterialMap"]
     material_node.location = (-560, -380)
 
@@ -270,8 +270,9 @@ def apply_preview_material(meshes, texture_paths):
                    "image": images["NormalMap"].name},
         "materialMap": {"sourceField": "MaterialMap", "sourcePath": texture_paths["MaterialMap"].relative_to(CAT).as_posix(),
                         "image": images["MaterialMap"].name,
+                        "role": "specularTex2D",
                         "status": "DECODED_PRESERVED_UNCONNECTED",
-                        "reason": "Channel semantics have not been verified; not connected to PBR inputs."},
+                        "reason": "Odin metadata identifies this as specularTex2D; channel-to-Blender specular mapping is not yet verified."},
         "uvMeshObjects": uv_meshes,
         "materialAssignedMeshObjects": len(meshes),
         "textureImagesLoaded": len(images),
@@ -306,7 +307,7 @@ def render(meshes):
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.exposure = 0.5
+    scene.view_settings.exposure = 0.0
     if scene.world is None:
         scene.world = bpy.data.worlds.new("CoC_ID_LIO_World")
     scene.world.use_nodes = True
@@ -317,7 +318,7 @@ def render(meshes):
 
     def add_area_light(name, offset, energy, size):
         light_data = bpy.data.lights.new(name, type="AREA")
-        light_data.energy = energy * max(extent, 1.0) ** 2
+        light_data.energy = energy * max(extent, 1.0) ** 2 * 0.30
         light_data.shape = "DISK"
         light_data.size = size
         light = bpy.data.objects.new(name, light_data)
