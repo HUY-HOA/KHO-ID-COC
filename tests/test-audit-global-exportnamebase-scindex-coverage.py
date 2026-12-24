@@ -78,23 +78,32 @@ class GlobalExportNameBaseTests(unittest.TestCase):
             }},
             "payload_reference": {"payload_offset": 12, "payload_size": 64, "payload_sha256": "c" * 64},
         }
+        building_base_candidate = {
+            "source_row_index": 51, "source_key_index": 14, "source_key_hex": "33" * 16,
+            "checksum_u64": "125", "export_name": "other_base", "swf_path": "sc/building_bases.sc",
+            "path_evidence": {"paths_match": True},
+            "swf_asset": {"mapping_status": "matched_exact", "asset_map": {
+                "storage_path": "attachment-assets/files/sc/building_bases.sc", "sha256": "d" * 64
+            }},
+            "payload_reference": {"payload_offset": 13, "payload_size": 64, "payload_sha256": "e" * 64},
+        }
         write_json(version / "assetdata-links" / "manifest.json", {
             "game_data_version": "19.32.2",
             "tables": [{
-                "table_name": "movie-clip", "record_count": 2,
-                "chunks": [{"path": "tables/movie-clip/part-0001.json", "record_count": 2}],
+                "table_name": "movie-clip", "record_count": 3,
+                "chunks": [{"path": "tables/movie-clip/part-0001.json", "record_count": 3}],
             }],
         })
         write_json(version / "assetdata-links" / "tables" / "movie-clip" / "part-0001.json", {
-            "records": [exact, alternate],
+            "records": [exact, alternate, building_base_candidate],
         })
         return exports, version
 
     def test_exact_pair_and_other_path_are_separated(self):
         exports, version = self.fixture()
-        rows, summary = MODULE.build_audit(
+        rows, building_bases_candidates, summary = MODULE.build_audit(
             exports, version, expected_source_rows=2,
-            expected_unique_pairs=2, expected_movie_clip_rows=2,
+            expected_unique_pairs=2, expected_movie_clip_rows=3,
         )
         self.assertEqual(summary["exact_scindex_pairs"], 1)
         self.assertEqual(summary["missing_exact_pairs"], 1)
@@ -103,7 +112,15 @@ class GlobalExportNameBaseTests(unittest.TestCase):
         missing = next(r for r in rows if r["scindex_exact_pair_status"] == "NO_EXACT_PAIR")
         self.assertEqual(exact["scindex_source_row_index"], 10)
         self.assertEqual(missing["candidate_decision_status"], "UNREVIEWED_DO_NOT_MAP")
-        self.assertEqual(missing["same_export_name_other_paths"], "sc/buildings.sc")
+        self.assertEqual(missing["same_export_name_other_paths"], "sc/building_bases.sc;sc/buildings.sc")
+        self.assertEqual(len(building_bases_candidates), 1)
+        candidate = building_bases_candidates[0]
+        self.assertEqual(candidate["source_container_path"], "sc/buildings2.sc")
+        self.assertEqual(candidate["candidate_swf_path"], "sc/building_bases.sc")
+        self.assertEqual(candidate["candidate_scindex_source_row_index"], 51)
+        self.assertEqual(candidate["source_path_exact_pair_status"], "NO_EXACT_PAIR")
+        self.assertEqual(candidate["decision_status"], "UNREVIEWED_DO_NOT_MAP")
+        self.assertEqual(summary["missing_pairs_with_building_bases_candidate"], 1)
         self.assertEqual(missing["runtime_mapping_status"], "NOT_CREATED")
 
     def test_duplicate_exact_pair_fails_closed(self):
