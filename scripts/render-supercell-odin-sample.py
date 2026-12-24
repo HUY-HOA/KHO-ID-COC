@@ -306,26 +306,27 @@ def render(meshes):
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "AgX"
+    scene.view_settings.exposure = 0.5
     if scene.world is None:
         scene.world = bpy.data.worlds.new("CoC_ID_LIO_World")
     scene.world.use_nodes = True
     background = scene.world.node_tree.nodes.get("Background")
     if background is not None:
         background.inputs["Color"].default_value = (0.055, 0.065, 0.085, 1.0)
-        background.inputs["Strength"].default_value = 0.28
+        background.inputs["Strength"].default_value = 0.48
 
     def add_area_light(name, offset, energy, size):
         light_data = bpy.data.lights.new(name, type="AREA")
-        light_data.energy = energy
+        light_data.energy = energy * max(extent, 1.0) ** 2
         light_data.shape = "DISK"
         light_data.size = size
         light = bpy.data.objects.new(name, light_data)
         scene.collection.objects.link(light)
         light.location = center + Vector(offset) * extent
         light.rotation_euler = (center - light.location).to_track_quat("-Z", "Y").to_euler()
-    add_area_light("CoC_ID_LIO_Key", (1.0, -2.0, 2.5), 1900, extent * 1.8)
-    add_area_light("CoC_ID_LIO_Fill", (-2.0, -1.0, 0.8), 850, extent * 2.4)
-    add_area_light("CoC_ID_LIO_Rim", (0.4, 1.8, 2.0), 1500, extent * 1.6)
+    add_area_light("CoC_ID_LIO_Key", (1.0, -2.0, 2.5), 4500, extent * 1.8)
+    add_area_light("CoC_ID_LIO_Fill", (-2.0, -1.0, 0.8), 2000, extent * 2.4)
+    add_area_light("CoC_ID_LIO_Rim", (0.4, 1.8, 2.0), 3800, extent * 1.6)
 
     out = []
     for frame in (0, 24, 48):
