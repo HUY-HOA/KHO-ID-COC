@@ -191,6 +191,7 @@ def build_contact_sheets(
     columns: int = 4,
     rows: int = 5,
     namespaces: set[str] | None = None,
+    storage_paths: set[str] | None = None,
     parser: Callable[[bytes], dict[str, Any]] | None = None,
     astc_decoder: Callable[[bytes, int, int, int, int], bytes] | None = None,
     zstd_decompressor: Callable[[bytes, int], bytes] | None = None,
@@ -201,6 +202,14 @@ def build_contact_sheets(
         require(bool(namespaces), "namespace filter cannot be empty")
         unknown = sorted(namespaces - allowed_namespaces)
         require(not unknown, f"Unsupported namespace filter(s): {', '.join(unknown)}")
+    if storage_paths is not None:
+        require(bool(storage_paths), "storage path filter cannot be empty")
+        for storage_path in storage_paths:
+            normalized = str(storage_path).replace("\\", "/")
+            parsed = PurePosixPath(normalized)
+            require(normalized == storage_path and not parsed.is_absolute()
+                    and ".." not in parsed.parts and parsed.suffix.lower() == ".sctx",
+                    f"Unsafe or invalid SCTX storage path filter: {storage_path}")
     root = catalog_root.resolve()
     registry = read_json(registry_path)
     assets = registry.get("assets")
@@ -223,10 +232,19 @@ def build_contact_sheets(
                 f"assets[{index}]: SCTX extension and MIME must agree")
         registry_sctx_assets.append(asset)
 
+    registry_paths = {str(asset["storagePath"]) for asset in registry_sctx_assets}
+    if storage_paths is not None:
+        missing_paths = sorted(storage_paths - registry_paths)
+        require(not missing_paths,
+                f"Requested SCTX storage path(s) missing from canonical registry: {', '.join(missing_paths)}")
     sctx_assets = [
         asset for asset in registry_sctx_assets
-        if namespaces is None or PurePosixPath(str(asset["storagePath"])).parts[0] in namespaces
+        if (namespaces is None or PurePosixPath(str(asset["storagePath"])).parts[0] in namespaces)
+        and (storage_paths is None or str(asset["storagePath"]) in storage_paths)
     ]
+    if storage_paths is not None:
+        require(len(sctx_assets) == len(storage_paths),
+                "Exact SCTX storage path filter did not select every requested asset exactly once")
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for asset in sctx_assets:
         namespace = PurePosixPath(str(asset["storagePath"])).parts[0]
@@ -331,6 +349,7 @@ def build_contact_sheets(
             "registrySctxCandidates": len(registry_sctx_assets),
             "sctxCandidates": len(sctx_assets),
             "namespaceFilters": sorted(namespaces) if namespaces is not None else sorted(allowed_namespaces),
+            "storagePathFilters": sorted(storage_paths) if storage_paths is not None else None,
             "integrityVerifiedBinaries": counts["integrityVerified"],
             "decodedMip0Previews": decoded,
             "decodeFailures": failed,
@@ -366,6 +385,11 @@ def main() -> int:
         choices=("2d-assets", "3d-assets", "attachment-assets"),
         help="Limit previews to this storage namespace; repeat to select multiple.",
     )
+    parser.add_argument(
+        "--storage-path",
+        action="append",
+        help="Select an exact canonical SCTX storagePath; repeat for multiple assets.",
+    )
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
     try:
@@ -373,6 +397,7 @@ def main() -> int:
             args.catalog_root, args.registry, args.output_dir,
             columns=args.columns, rows=args.rows,
             namespaces=set(args.namespace) if args.namespace else None,
+            storage_paths=set(args.storage_path) if args.storage_path else None,
         )
     except PreviewError as exc:
         print(f"SCTX PREVIEW FAILED: {exc}", file=sys.stderr)
