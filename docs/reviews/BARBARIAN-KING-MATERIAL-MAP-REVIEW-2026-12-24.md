@@ -109,7 +109,7 @@ A second pass over the actual `support-assets/files/shaders` directory found the
 
 ### Exact shader binaries checked
 
-| Asset | Bytes | SHA-256 |
+| Asset | Bytes | Git blob SHA-1 |
 |---|---:|---|
 | `support-assets/files/shaders/object3d_default.frag.shader` | 3,296,748 | `327c4925c0a5e886a1eeb430922c106dc8198484` |
 | `support-assets/files/shaders/object3d_wind.frag.shader` | 3,313,836 | `d4bfe097481e6a539d2554ef28b622ff13d01999` |
@@ -152,7 +152,7 @@ The sample renderer now uses the native shader channel evidence as an **engine-i
 - Material-map B → retained in the source image; the audited native shader variants do not read it.
 - Base color and normal remain connected to their exact, directly source-linked textures.
 
-Before the render starts, the workflow verifies the exact byte length and SHA-256 of all three support shader assets above. A changed or missing shader causes the preview job to fail closed instead of applying a stale channel map.
+Before the render starts, the workflow verifies the exact byte length and Git blob SHA-1 of all three support shader assets above. A changed or missing shader causes the preview job to fail closed instead of applying a stale channel map. The 40-character values in this shader table are Git blob SHA-1 identifiers, not SHA-256 file digests.
 
 The renderer status is now `CHANNELS_APPLIED_TO_PBR_PREVIEW_WITH_BINDING_CAVEAT`, replacing the earlier fully-unconnected material-map preview. This does **not** promote any asset mapping to runtime `VERIFIED` and does not claim an exact reproduction of the Supercell character shader.
 
