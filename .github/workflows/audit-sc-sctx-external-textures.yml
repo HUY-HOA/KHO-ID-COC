@@ -70,6 +70,13 @@ jobs:
           assert summary["sctxCandidates"] == 781, summary
           assert summary["scIntegrityVerifiedCount"] == 341, summary
           assert summary["scIntegrityFailureCount"] == 0, summary
+          assert (
+              summary["scV6ParsedCount"]
+              + summary["scV6TexturesOnlyFallbackCount"]
+              + summary["scV6ParseFailureCount"]
+              == summary["scV6HeaderCount"]
+          ), summary
+          assert summary["scV6ParseFailureCount"] == 0, summary
           assert summary["scHeaderClassifiedCount"] == 341, summary
           assert summary["sctxIntegrityVerifiedByPriorAuditCount"] == 781, summary
           assert summary["sctxIntegrityAuditMismatchCount"] == 0, summary

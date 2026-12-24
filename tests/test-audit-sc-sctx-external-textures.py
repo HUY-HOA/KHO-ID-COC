@@ -139,5 +139,49 @@ class ScSctxDependencyTests(unittest.TestCase):
             self.assertEqual(result["extension"], ".ktx")
 
 
+
+    def test_texture_only_scanner_skips_unknown_datastorage_bytes_and_reads_textures(self):
+        decoded_calls = []
+        chunks = [
+            b"exports",
+            b"textfields",
+            b"shapes",
+            b"movieclips",
+            b"modifiers",
+            b"textures-payload",
+        ]
+        data_storage = b"opaque-new-datastorage-fields"
+        payload = struct.pack("<I", len(data_storage)) + data_storage
+        resources_offset = len(payload)
+        for chunk in chunks:
+            payload += struct.pack("<I", len(chunk)) + chunk
+
+        def fake_decode(data, schema):
+            decoded_calls.append(schema)
+            self.assertEqual(data, b"textures-payload")
+            return {"textures": [{"highres": {"external_texture": "linked.sctx"}}]}
+
+        result = MODULE.extract_textures_table_from_payload(
+            payload, resources_offset, fake_decode
+        )
+        self.assertEqual(decoded_calls, ["Textures"])
+        self.assertEqual(len(result["textures"]), 1)
+        self.assertEqual(result["textures"][0]["highres"]["external_texture"], "linked.sctx")
+
+    def test_texture_only_scanner_rejects_incorrect_resources_offset(self):
+        data_storage = b"opaque"
+        payload = struct.pack("<I", len(data_storage)) + data_storage
+        with self.assertRaisesRegex(ValueError, "resources_offset"):
+            MODULE.extract_textures_table_from_payload(payload, len(payload) + 1, lambda *_: {})
+
+    def test_texture_only_scanner_rejects_truncated_following_chunk(self):
+        data_storage = b"opaque"
+        payload = struct.pack("<I", len(data_storage)) + data_storage
+        resources_offset = len(payload)
+        payload += struct.pack("<I", 20) + b"short"
+        with self.assertRaisesRegex(ValueError, "extends beyond"):
+            MODULE.extract_textures_table_from_payload(payload, resources_offset, lambda *_: {})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
