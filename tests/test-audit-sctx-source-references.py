@@ -31,7 +31,8 @@ class SctxSourceReferenceAuditTests(unittest.TestCase):
             write_json(root / "attachment-assets/manifest.json", {
                 "assets": [
                     {"asset_path": "sc/hero.sctx", "stored_path": "attachment-assets/files/sc/hero.sctx"},
-                    {"asset_path": "sc/not-linked.sctx", "stored_path": "attachment-assets/files/sc/not-linked.sctx"}
+                    {"asset_path": "sc/not-linked.sctx", "stored_path": "attachment-assets/files/sc/not-linked.sctx"},
+                    {"asset_path": "sc/uuid-less.sctx", "stored_path": "attachment-assets/files/sc/uuid-less.sctx"}
                 ]
             })
             write_json(root / "asset-map/manifest.json", {
@@ -64,14 +65,18 @@ class SctxSourceReferenceAuditTests(unittest.TestCase):
             water = by_path["image/water.sctx"]
             hero = by_path["sc/hero.sctx"]
             no_link = by_path["sc/not-linked.sctx"]
+            uuid_less = by_path["sc/uuid-less.sctx"]
 
             self.assertEqual(water["sourceReferenceStatus"], "EXACT_PATH_AND_UUID_REFERENCE")
             self.assertEqual(water["sourceReferences"][0]["matchType"], "EXACT_PATH_WITHOUT_EXTENSION_AND_UUID")
             self.assertEqual(hero["sourceReferenceStatus"], "EXACT_PATH_REFERENCE")
             self.assertEqual(hero["sourceReferences"][0]["matchType"], "EXACT_PATH")
             self.assertEqual(no_link["sourceReferenceStatus"], "NO_EXACT_SOURCE_REFERENCE_IN_SCANNED_TEXT")
-            self.assertEqual(report["summary"]["uniqueSctxPaths"], 3)
+            self.assertEqual(uuid_less["uuidStatus"], "MISSING")
+            self.assertEqual(report["summary"]["uniqueSctxPaths"], 4)
             self.assertEqual(report["summary"]["assetMapUniqueUuidCount"], 3)
+            self.assertEqual(report["summary"]["assetMapUuidMissingCount"], 1)
+            self.assertEqual(report["summary"]["assetMapUuidAmbiguousCount"], 0)
             self.assertEqual(report["summary"]["sourceFilesScanned"], 2)
             self.assertFalse(report["summary"]["sourceBytesModified"])
 
