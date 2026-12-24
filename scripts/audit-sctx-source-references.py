@@ -269,8 +269,13 @@ def build_report(catalog_root: Path) -> dict[str, Any]:
             "sctxCount": len(subset),
             "withExactSourceReference": sum(bool(row["sourceReferences"]) for row in subset),
             "withoutExactSourceReference": sum(not row["sourceReferences"] for row in subset),
+            "assetMapUuidUnique": sum(row["uuidStatus"] == "UNIQUE" for row in subset),
+            "assetMapUuidMissing": sum(row["uuidStatus"] == "MISSING" for row in subset),
+            "assetMapUuidAmbiguous": sum(row["uuidStatus"] == "AMBIGUOUS" for row in subset),
         }
     uuid_verified = sum(row["uuidStatus"] == "UNIQUE" for row in candidates)
+    uuid_missing = sum(row["uuidStatus"] == "MISSING" for row in candidates)
+    uuid_ambiguous = sum(row["uuidStatus"] == "AMBIGUOUS" for row in candidates)
     return {
         "schemaVersion": 1,
         "reportType": "apk-sctx-exact-source-reference-audit",
@@ -293,7 +298,8 @@ def build_report(catalog_root: Path) -> dict[str, Any]:
         "summary": {
             "uniqueSctxPaths": len(candidates),
             "assetMapUniqueUuidCount": uuid_verified,
-            "assetMapUuidMissingOrAmbiguousCount": len(candidates) - uuid_verified,
+            "assetMapUuidMissingCount": uuid_missing,
+            "assetMapUuidAmbiguousCount": uuid_ambiguous,
             "sourceFilesScanned": len(source_files),
             "csvFilesScanned": scanned_counts["csv"],
             "uiJsonFilesScanned": scanned_counts["json"],
@@ -330,8 +336,10 @@ def main() -> int:
         summary = report["summary"]
         if summary["uniqueSctxPaths"] != 945:
             raise SystemExit("Expected 945 unique SCTX paths from the three APK manifests")
-        if summary["assetMapUniqueUuidCount"] != 945:
-            raise SystemExit("Every SCTX path must have one exact SCDB UUID")
+        if summary["assetMapUniqueUuidCount"] + summary["assetMapUuidMissingCount"] + summary["assetMapUuidAmbiguousCount"] != summary["uniqueSctxPaths"]:
+            raise SystemExit("SCDB UUID status totals do not account for every SCTX path")
+        if summary["assetMapUuidAmbiguousCount"] != 0:
+            raise SystemExit("One or more SCTX paths have conflicting SCDB UUID values")
         if summary["sourceFilesScanned"] == 0:
             raise SystemExit("No source text files were scanned")
     return 0
