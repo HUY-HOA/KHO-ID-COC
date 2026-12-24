@@ -1,19 +1,6 @@
 name: Preview Builder Base alternate-path candidates (unapproved)
 
 on:
-  pull_request:
-    paths:
-      - "scripts/build-sc6-export-contact-sheets.py"
-      - "tests/test-build-sc6-export-contact-sheets.py"
-      - ".github/workflows/preview-builder-base-path-candidates.yml"
-      - "data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv"
-      - "data/generated/19.32.2/artwork-registry/registry.json"
-      - "data/generated/19.32.2/attachment-assets/files/sc/buildings.sc"
-      - "data/generated/19.32.2/attachment-assets/files/sc/building_bases.sc"
-      - "scripts/audit-builder-base-secondary-exports.py"
-      - "data/exports/19.32.2/asset-reference-index.csv"
-      - "data/generated/19.32.2/assetdata-links/manifest.json"
-      - "data/generated/19.32.2/assetdata-links/tables/movie-clip/**"
   workflow_dispatch:
 
 permissions:
