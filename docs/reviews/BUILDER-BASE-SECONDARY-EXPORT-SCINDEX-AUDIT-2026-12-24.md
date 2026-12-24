@@ -131,3 +131,39 @@ No candidate has been promoted into the exact secondary crosswalk or runtime map
 
 The next step is to establish the semantic/runtime container rule for \`ExportNameBase\` and the shared construction/build-animation/damaged symbols. Candidate images may be previewed and compared, but alternate-path name matches alone must not create an approved artwork mapping. The 45 source path/name pairs remain explicitly unresolved until the container selection has independent evidence.
 
+## Alternate-path candidate preview — technical pass, visual limitation retained
+
+The 51 candidate exports were opened and rendered using the same pinned SC-Studio 0.6.2 offline preview pipeline.
+
+- Workflow: [51635963615 — Preview Builder Base alternate-path candidates (unapproved)](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51635963615)
+- Result: **SUCCESS**.
+- Both alternate containers passed registry size/SHA-256 verification and parsed as SC v6.
+- All 51 candidate export names were found in their candidate containers and rendered: 51 resources, 64 sampled frames, 3 contact sheets.
+- No external texture dependency was missing or unsupported; no parser or renderer failures occurred.
+- Artifact: [builder-base-path-candidate-preview](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51635963615/artifacts/17786734946), 588,166 bytes, SHA-256 \`87d02b11ad7d3f6a04cc58ae14326e9ce511e0dca34ca4f4054423899e427620\`.
+
+### Contact-sheet inspection
+
+The downloaded three contact sheets and representative PNGs were inspected separately from the automated job checks:
+
+| Candidate source container | Rendered resources | Visual appearance |
+|---|---:|---|
+| \`sc/building_bases.sc\` | 27 | All 27 previews contain only black RGB pixels with varying alpha; they appear as dark translucent silhouettes and do not provide usable color/artwork confirmation. |
+| \`sc/buildings.sc\` | 24 | 18 non-base candidates (Construction, BuildAnim and Damaged fields) show visible colored artwork; 6 \`ExportNameBase\` candidates render as black-only translucent silhouettes. |
+| **Total** | **51** | 18 visually informative previews; 33 black-only previews. |
+
+The black-only images are not empty PNG files: they contain non-zero alpha values, but their visible RGB channels are all black. The offline renderer therefore produced image files without providing readable base artwork for those 33 candidates. Both containers have exact external SCTX dependencies registered and verified, so this is not currently attributable to a missing external texture file. It may reflect a render-path limitation, mask/shape semantics, or runtime behavior not represented by this offline renderer; the evidence does not distinguish those explanations.
+
+### Approval decision
+
+- The 18 visibly rendered Construction/BuildAnim/Damaged candidates may be used as visual references for further investigation, but remain unapproved.
+- The 33 black-only \`ExportNameBase\` previews are **not visually confirmed**. They require a different rendering/inspection method or independent in-game reference.
+- All 51 candidate rows retain \`exact_pair_status=NO_EXACT_PAIR\`, \`decision_status=UNREVIEWED_DO_NOT_MAP\`, \`runtime_mapping_status=NOT_CREATED\`, and \`asset_role_status=UNKNOWN\`.
+- The workflow explicitly verified that \`globalId\` remained null for every candidate, no artwork mapping was created, and runtime approval was unchanged.
+
+The technical render pass establishes that the candidate names exist in and can be opened from the alternate SC containers. It does **not** establish that the source logic resolves those alternate paths at runtime, or that the 33 black-only previews represent the intended in-game base art. The container-selection rule remains unresolved.
+
+## Next verification step
+
+Investigate the \`ExportNameBase\` symbols and their shape/texture references inside both \`sc/building_bases.sc\` and \`sc/buildings.sc\`, including whether the output is an alpha mask or requires a runtime blend/material operation. Keep candidate status unchanged until the visual content and runtime path semantics can be independently established.
+
