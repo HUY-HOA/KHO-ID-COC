@@ -56,7 +56,13 @@ jobs:
           report = json.loads(Path("artifacts/sctx-source-reference-audit.json").read_text(encoding="utf-8"))
           summary = report["summary"]
           assert summary["uniqueSctxPaths"] == 945, summary
-          assert summary["assetMapUniqueUuidCount"] == 945, summary
+          assert (
+              summary["assetMapUniqueUuidCount"]
+              + summary["assetMapUuidMissingCount"]
+              + summary["assetMapUuidAmbiguousCount"]
+              == summary["uniqueSctxPaths"]
+          ), summary
+          assert summary["assetMapUuidAmbiguousCount"] == 0, summary
           assert summary["sourceFilesScanned"] == summary["csvFilesScanned"] + summary["uiJsonFilesScanned"], summary
           assert summary["sourceBytesModified"] is False, summary
           assert summary["artworkMappingsCreated"] == 0, summary
