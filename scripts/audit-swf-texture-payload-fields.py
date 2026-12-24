@@ -37,6 +37,10 @@ OUTPUT_COLUMNS = [
     "trailing16_scdb_uuid_bytes_le_match",
     "trailing16_assetdata_value_match",
     "trailing16_outer_key_match",
+    "swf_key_index_match_count",
+    "swf_checksum_exact_match_count",
+    "swf_payload_outer_key_match_count",
+    "swf_payload_trailing16_match_count",
     "mapping_status",
 ]
 
@@ -92,6 +96,144 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+
+def audit_swf_table_crosslinks(
+    binary: bytes,
+    swf_rows: list[dict[str, Any]],
+    texture_rows: list[dict[str, Any]],
+    texture_audit_rows: list[dict[str, Any]],
+    *,
+    expected_swf_row_count: int | None = 803,
+) -> tuple[dict[int, dict[str, int]], dict[str, Any]]:
+    """Check exact key-index/checksum and embedded 16-byte token references in SWF blocks."""
+    if expected_swf_row_count is not None:
+        require(len(swf_rows) == expected_swf_row_count,
+                f"Expected {expected_swf_row_count} SWF rows, found {len(swf_rows)}")
+    require(len(texture_rows) == len(texture_audit_rows),
+            "Texture source/audit row counts differ")
+
+    texture_by_key_index: dict[int, set[int]] = {}
+    texture_by_checksum: dict[str, set[int]] = {}
+    token_index: dict[bytes, list[tuple[int, str]]] = {}
+    for source, audited in zip(texture_rows, texture_audit_rows):
+        texture_row_index = int(source["table_row_index"])
+        key_index = int(source["key_index"])
+        texture_by_key_index.setdefault(key_index, set()).add(texture_row_index)
+        checksum = str(source.get("checksum_u64") or "")
+        texture_by_checksum.setdefault(checksum, set()).add(texture_row_index)
+        outer = bytes.fromhex(normalize_hex(source["key_hex"]))
+        trailing = bytes.fromhex(normalize_hex(audited["block0_trailing16_hex"]))
+        require(len(outer) == 16 and len(trailing) == 16,
+                f"Texture row {texture_row_index}: expected 16-byte candidate tokens")
+        token_index.setdefault(outer, []).append((texture_row_index, "outer"))
+        token_index.setdefault(trailing, []).append((texture_row_index, "trailing16"))
+
+    output = {
+        int(row["table_row_index"]): {
+            "swf_key_index_match_count": 0,
+            "swf_checksum_exact_match_count": 0,
+            "swf_payload_outer_key_match_count": 0,
+            "swf_payload_trailing16_match_count": 0,
+        }
+        for row in texture_rows
+    }
+    swf_key_indices: set[int] = set()
+    swf_checksums: set[str] = set()
+    swf_row_indices: set[int] = set()
+    swf_paths_present = 0
+    swf_payload_hashes_verified = 0
+    swf_block_bounds_verified = 0
+    swf_records_with_outer: set[int] = set()
+    swf_records_with_trailing: set[int] = set()
+    swf_records_with_any: set[int] = set()
+
+    for row in swf_rows:
+        context = f"SWF row {row.get('table_row_index')}"
+        try:
+            row_index = int(row["table_row_index"])
+            key_index = int(row["key_index"])
+            payload_offset = int(row["payload_offset"])
+            payload_size = int(row["payload_size"])
+        except (KeyError, TypeError, ValueError) as error:
+            raise AuditError(f"{context}: missing/invalid numeric fields") from error
+        require(row_index not in swf_row_indices, f"{context}: duplicate row index")
+        swf_row_indices.add(row_index)
+        require(key_index not in swf_key_indices, f"{context}: duplicate key index")
+        swf_key_indices.add(key_index)
+        checksum = str(row.get("checksum_u64") or "")
+        require(bool(checksum) and checksum not in swf_checksums,
+                f"{context}: empty or duplicate checksum")
+        swf_checksums.add(checksum)
+        if row.get("path"):
+            swf_paths_present += 1
+
+        require(payload_offset >= 0 and payload_size > 0
+                and payload_offset + payload_size <= len(binary),
+                f"{context}: invalid payload bounds")
+        payload = binary[payload_offset:payload_offset + payload_size]
+        require(sha256(payload) == str(row.get("payload_sha256") or "").lower(),
+                f"{context}: payload SHA-256 mismatch")
+        swf_payload_hashes_verified += 1
+
+        blocks = row.get("blocks")
+        require(isinstance(blocks, list) and bool(blocks),
+                f"{context}: missing data block list")
+        matched_tokens: set[tuple[int, str]] = set()
+        for block in blocks:
+            try:
+                block_offset = int(block["offset"])
+                block_size = int(block["size"])
+            except (KeyError, TypeError, ValueError) as error:
+                raise AuditError(f"{context}: invalid block coordinates") from error
+            require(payload_offset <= block_offset
+                    and block_offset + block_size <= payload_offset + payload_size,
+                    f"{context}: block lies outside row payload")
+            block_data = binary[block_offset:block_offset + block_size]
+            require(len(block_data) == block_size, f"{context}: truncated block")
+            swf_block_bounds_verified += 1
+            for offset in range(max(0, len(block_data) - 15)):
+                token_matches = token_index.get(block_data[offset:offset + 16])
+                if token_matches:
+                    matched_tokens.update(token_matches)
+
+        for texture_row_index in texture_by_key_index.get(key_index, set()):
+            output[texture_row_index]["swf_key_index_match_count"] += 1
+        for texture_row_index in texture_by_checksum.get(checksum, set()):
+            output[texture_row_index]["swf_checksum_exact_match_count"] += 1
+        for texture_row_index, token_type in matched_tokens:
+            field = (
+                "swf_payload_outer_key_match_count"
+                if token_type == "outer"
+                else "swf_payload_trailing16_match_count"
+            )
+            output[texture_row_index][field] += 1
+            swf_records_with_any.add(row_index)
+            if token_type == "outer":
+                swf_records_with_outer.add(row_index)
+            else:
+                swf_records_with_trailing.add(row_index)
+
+    shared_key_pairs = sum(x["swf_key_index_match_count"] for x in output.values())
+    shared_checksum_pairs = sum(x["swf_checksum_exact_match_count"] for x in output.values())
+    outer_payload_pairs = sum(x["swf_payload_outer_key_match_count"] for x in output.values())
+    trailing_payload_pairs = sum(x["swf_payload_trailing16_match_count"] for x in output.values())
+    summary = {
+        "swf_table_rows": len(swf_rows),
+        "swf_paths_present": swf_paths_present,
+        "swf_unique_key_indices": len(swf_key_indices),
+        "swf_unique_checksums": len(swf_checksums),
+        "swf_payloads_sha256_verified": swf_payload_hashes_verified,
+        "swf_block_bounds_verified": swf_block_bounds_verified,
+        "swf_texture_shared_key_index_pairs": shared_key_pairs,
+        "swf_texture_shared_checksum_pairs": shared_checksum_pairs,
+        "swf_payload_outer_key_match_pairs": outer_payload_pairs,
+        "swf_payload_trailing16_match_pairs": trailing_payload_pairs,
+        "swf_records_containing_texture_outer_keys": len(swf_records_with_outer),
+        "swf_records_containing_texture_trailing16_fields": len(swf_records_with_trailing),
+        "swf_records_containing_any_texture_candidate_token": len(swf_records_with_any),
+    }
+    return output, summary
+
 def audit_records(
     binary: bytes,
     rows: list[dict[str, Any]],
@@ -99,6 +241,8 @@ def audit_records(
     meta_rows: list[dict[str, Any]],
     *,
     expected_row_count: int | None = 781,
+    swf_rows: list[dict[str, Any]] | None = None,
+    expected_swf_row_count: int | None = 803,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if expected_row_count is not None:
         require(len(rows) == expected_row_count,
@@ -249,6 +393,15 @@ def audit_records(
         })
 
     trailing_set = set(trailing_values)
+    swf_crosslink_rows: dict[int, dict[str, int]] = {}
+    swf_crosslink_summary: dict[str, Any] = {}
+    if swf_rows is not None:
+        swf_crosslink_rows, swf_crosslink_summary = audit_swf_table_crosslinks(
+            binary, swf_rows, rows, output,
+            expected_swf_row_count=expected_swf_row_count,
+        )
+        for audited in output:
+            audited.update(swf_crosslink_rows[int(audited["table_row_index"])])
     summary = {
         "source_binary": BINARY_RELATIVE.as_posix(),
         "source_binary_bytes": len(binary),
@@ -282,11 +435,12 @@ def audit_records(
         "mapping_status": "opaque_unmapped",
         "runtime_mapping_created": False,
         "source_binary_modified": False,
+        **swf_crosslink_summary,
     }
     return output, summary
 
 
-def load_catalog(version_root: Path) -> tuple[bytes, list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+def load_catalog(version_root: Path) -> tuple[bytes, list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     data_root = version_root / ASSETDATA_RELATIVE
     manifest = read_json(data_root / "manifest.json")
     binary_path = version_root / BINARY_RELATIVE
@@ -310,6 +464,14 @@ def load_catalog(version_root: Path) -> tuple[bytes, list[dict[str, Any]], list[
     values = read_chunks(data_root, manifest.get("value_chunks", []), "values")
     require(len(values) == int(manifest.get("value_count", -1)),
             "SCINDEX decoded value rows differ from their manifest count")
+    swf_spec = next(
+        (table for table in manifest.get("tables", []) if table.get("table_name") == "swf"),
+        None,
+    )
+    require(swf_spec is not None, "SCINDEX multitable manifest has no swf table")
+    swf_rows = read_chunks(data_root, swf_spec.get("chunks", []), "rows")
+    require(len(swf_rows) == int(swf_spec.get("row_count", -1)),
+            "SWF decoded rows differ from their manifest count")
 
     meta_manifest = read_json(version_root / "assets-scdb" / "tables-manifest.json")
     meta_spec = next(
@@ -320,7 +482,7 @@ def load_catalog(version_root: Path) -> tuple[bytes, list[dict[str, Any]], list[
     meta_rows = read_chunks(version_root, meta_spec.get("row_chunks", []), "rows")
     require(len(meta_rows) == int(meta_spec.get("row_count", -1)),
             "assets.scdb meta rows differ from their manifest count")
-    return binary, rows, values, meta_rows, manifest
+    return binary, rows, swf_rows, values, meta_rows, manifest
 
 
 def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -339,9 +501,10 @@ def main() -> int:
     parser.add_argument("--expected-rows", type=int, default=781)
     args = parser.parse_args()
     try:
-        binary, rows, values, meta_rows, manifest = load_catalog(args.version_root)
+        binary, rows, swf_rows, values, meta_rows, manifest = load_catalog(args.version_root)
         audited, summary = audit_records(
-            binary, rows, values, meta_rows, expected_row_count=args.expected_rows
+            binary, rows, values, meta_rows, expected_row_count=args.expected_rows,
+            swf_rows=swf_rows,
         )
         summary["catalog_fingerprint_hex"] = manifest.get("fingerprint_hex")
         summary["source_manifest_sha256"] = sha256(
