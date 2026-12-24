@@ -78,7 +78,42 @@ jobs:
           print(json.dumps({"summary": summary, "candidate_path_counts": candidate_paths}, ensure_ascii=False, indent=2))
           PY
 
+      - name: Diagnose candidate usage CSV difference
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import csv
+          from pathlib import Path
+          generated = Path("/tmp/builder-base-secondary-export-candidate-usage-evidence.csv")
+          committed = Path("data/exports/19.32.2/builder-base-secondary-export-candidate-usage-evidence.csv")
+          if not generated.exists() or not committed.exists():
+              print("Candidate usage CSV unavailable for comparison")
+              raise SystemExit(0)
+          def load(path):
+              with path.open(encoding="utf-8", newline="") as stream:
+                  return list(csv.DictReader(stream))
+          left, right = load(generated), load(committed)
+          print(f"generated_rows={len(left)} committed_rows={len(right)}")
+          for index, (a, b) in enumerate(zip(left, right), 1):
+              for key in a:
+                  if a.get(key) != b.get(key):
+                      print({
+                          "row": index,
+                          "column": key,
+                          "generated": str(a.get(key))[:400],
+                          "committed": str(b.get(key))[:400],
+                          "generated_length": len(str(a.get(key))),
+                          "committed_length": len(str(b.get(key))),
+                      })
+                      raise SystemExit(0)
+          if len(left) != len(right):
+              print("row_count_diff")
+          else:
+              print("No row-value difference; byte-level serialization difference only")
+          PY
+
       - name: Upload regenerated audit summary
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: builder-base-secondary-export-scindex-audit
