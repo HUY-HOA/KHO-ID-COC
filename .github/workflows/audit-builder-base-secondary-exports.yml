@@ -78,7 +78,7 @@ jobs:
           print(json.dumps({"summary": summary, "candidate_path_counts": candidate_paths}, ensure_ascii=False, indent=2))
           PY
 
-      - name: Diagnose candidate usage CSV difference
+      - name: Diagnose candidate usage CSV difference # verify reproducible source labels and levels
         if: always()
         run: |
           python3 - <<'PY'
