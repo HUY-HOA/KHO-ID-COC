@@ -9,11 +9,10 @@ on:
       - "data/exports/19.32.2/asset-reference-index.csv"
       - "data/generated/19.32.2/assetdata-links/manifest.json"
       - "data/generated/19.32.2/assetdata-links/tables/movie-clip/**"
-      - "data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: coc-id-lio-global-exportnamebase-audit
@@ -63,6 +62,26 @@ jobs:
           assert summary["asset_role_approval_created"] is False, summary
           print(json.dumps(summary, ensure_ascii=False, indent=2))
           PY
+
+      - name: Commit reproducible global crosswalk to the PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          PR_BRANCH: \${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$PR_BRANCH"
+          git switch --force-create "$PR_BRANCH" "origin/$PR_BRANCH"
+          install -D /tmp/global-exportnamebase-scindex-crosswalk.csv \
+            data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv
+          git add data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv
+          if git diff --cached --quiet; then
+            echo "Global ExportNameBase crosswalk is already up to date."
+          else
+            git commit -m "Add all-game ExportNameBase exact SCINDEX crosswalk"
+            git push origin "HEAD:$PR_BRANCH"
+          fi
 
       - name: Upload global ExportNameBase audit summary
         if: always()
