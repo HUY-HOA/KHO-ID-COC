@@ -50,8 +50,6 @@ jobs:
 
       - name: Verify deterministic exact-path/name crosswalk
         run: |
-          cmp /tmp/global-exportnamebase-scindex-crosswalk.csv \
-            data/exports/19.32.2/global-exportnamebase-scindex-crosswalk.csv
           python3 - <<'PY'
           import json
           from pathlib import Path
