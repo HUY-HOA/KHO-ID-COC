@@ -307,7 +307,10 @@ def build_crosswalk(
             "scindex_payload_offset": payload_ref.get("payload_offset", ""),
             "scindex_payload_size_bytes": payload_ref.get("payload_size", ""),
             "scindex_payload_sha256": payload_ref.get("payload_sha256", ""),
-            "scindex_path_evidence_matches": path_evidence.get("paths_match", ""),
+            "scindex_path_evidence_matches": (
+                str(path_evidence.get("paths_match")).lower()
+                if path_evidence.get("paths_match") is not None else ""
+            ),
             "scindex_swf_asset_mapping_status": swf_asset.get("mapping_status", ""),
             "stored_container_path": asset_map.get("storage_path", ""),
             "stored_container_sha256": asset_map.get("sha256", ""),
