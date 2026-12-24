@@ -23,7 +23,7 @@ SUPPORT_SHADER_EVIDENCE = {
     "object3d_default_fragment": {
         "path": "support-assets/files/shaders/object3d_default.frag.shader",
         "sizeBytes": 3296748,
-        "sha256": "327c4925c0a5e886a1eeb430922c106dc8198484",
+        "gitBlobSha": "327c4925c0a5e886a1eeb430922c106dc8198484",
         "materialSampler": "materialTexMaterial",
         "fragmentVariantsChecked": 64,
         "channelUseCounts": {"R": 64, "G": 64, "B": 0, "A": 64},
@@ -33,7 +33,7 @@ SUPPORT_SHADER_EVIDENCE = {
     "object3d_wind_fragment": {
         "path": "support-assets/files/shaders/object3d_wind.frag.shader",
         "sizeBytes": 3313836,
-        "sha256": "d4bfe097481e6a539d2554ef28b622ff13d01999",
+        "gitBlobSha": "d4bfe097481e6a539d2554ef28b622ff13d01999",
         "materialSampler": "materialTexMaterial",
         "fragmentVariantsChecked": 64,
         "channelUseCounts": {"R": 64, "G": 64, "B": 0, "A": 64},
@@ -43,7 +43,7 @@ SUPPORT_SHADER_EVIDENCE = {
     "object3d_default_vertex": {
         "path": "support-assets/files/shaders/object3d_default.vert.shader",
         "sizeBytes": 246924,
-        "sha256": "68bc2a0f559d6deccbda02ac6a49053d04bfa059",
+        "gitBlobSha": "68bc2a0f559d6deccbda02ac6a49053d04bfa059",
         "features": ["GPU_SKINNED", "boneTexture"],
         "purpose": "skinned 3D vertex path is present in the APK shader asset",
     },
@@ -55,6 +55,11 @@ def digest(path):
         for part in iter(lambda: f.read(1024 * 1024), b""):
             h.update(part)
     return h.hexdigest()
+
+def git_blob_sha1(path):
+    data = path.read_bytes()
+    payload = b"blob " + str(len(data)).encode("ascii") + b"\\x00" + data
+    return hashlib.sha1(payload).hexdigest()
 
 def verify_inputs():
     links = json.loads((ASSETS / "logic-3d-asset-links.json").read_text("utf-8"))
@@ -102,14 +107,15 @@ def verify_inputs():
         shader_path = CAT / expected["path"]
         if not shader_path.is_file():
             raise RuntimeError("Missing APK support shader: " + str(shader_path))
-        size, sha = shader_path.stat().st_size, digest(shader_path)
-        if size != expected["sizeBytes"] or sha != expected["sha256"]:
-            raise RuntimeError("APK support shader integrity mismatch: " + label)
+        size = shader_path.stat().st_size
+        blob_sha = git_blob_sha1(shader_path)
+        if size != expected["sizeBytes"] or blob_sha != expected["gitBlobSha"]:
+            raise RuntimeError("APK support shader Git blob integrity mismatch: " + label)
         shader_evidence.append({
             "id": label, "path": expected["path"], "sizeBytes": size,
-            "sha256": sha, "status": "PASS",
+            "gitBlobSha": blob_sha, "status": "PASS",
             **{key: value for key, value in expected.items()
-               if key not in ("path", "sizeBytes", "sha256")},
+               if key not in ("path", "sizeBytes", "gitBlobSha")},
         })
     return CAT / rows["Geometry"]["storagePath"], anim_path, verified, texture_paths, shader_evidence
 
