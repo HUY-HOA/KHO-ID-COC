@@ -105,10 +105,15 @@ def build_report(
         if active_global_id in TARGET_GLOBAL_IDS:
             groups[active_global_id].append(row)
 
-    require(set(groups) == TARGET_GLOBAL_IDS,
-            f"Builder Base IDs differ from target list: {sorted(set(groups) ^ TARGET_GLOBAL_IDS)}")
-    require(set(primary_by_id) == TARGET_GLOBAL_IDS,
-            "Primary level crosswalk does not contain all 13 Builder Base GlobalIDs")
+    if require_baseline:
+        require(set(groups) == TARGET_GLOBAL_IDS,
+                f"Builder Base IDs differ from target list: {sorted(set(groups) ^ TARGET_GLOBAL_IDS)}")
+        require(set(primary_by_id) == TARGET_GLOBAL_IDS,
+                "Primary level crosswalk does not contain all 13 Builder Base GlobalIDs")
+    else:
+        require(bool(groups), "Fixture contains no target Builder Base rows")
+        require(set(primary_by_id) == set(groups),
+                "Fixture primary crosswalk GlobalIDs do not match source groups")
 
     _, references = read_csv(asset_reference_csv)
     output: list[dict[str, Any]] = []
