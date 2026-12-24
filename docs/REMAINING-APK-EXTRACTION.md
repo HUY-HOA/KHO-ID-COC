@@ -375,3 +375,8 @@ Workflow [51377925959](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/513779
 Artifact: [17680913104](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51377925959/artifacts/17680913104), retained until 06/01/2027. Full notes: [SC-BUILDING-BASES-EXPORT-REVIEW.md](reviews/SC-BUILDING-BASES-EXPORT-REVIEW.md).
 
 Next identified exact-linked container: `sc/april25.sc`, with two direct GlobalID exports (rows 132–133 in `logic/obstacles`).
+
+## Cập nhật 25/12/2026 — audit payload SWF-texture
+
+Đã kiểm tra lại 781/781 `swf-texture` payload và đối chiếu thêm toàn bộ 803 bản ghi `swf` từ cùng `data/assetdata.scindex`. Kết quả xác minh SHA-256/bounds đều PASS; không có exact join qua key index, checksum, outer key hay trailing 16-byte field. Cấu trúc payload có một block 48 byte với prefix 32 byte lặp lại và suffix 16 byte duy nhất; không có schema đủ để định danh suffix. Vì vậy vẫn giữ 781 key là `opaque_unmapped`, không sinh mapping. Chi tiết và phương pháp tái chạy tại `docs/reviews/SWF-TEXTURE-PAYLOAD-FIELD-AUDIT-2026-12-25.md`; crosswalk 781 dòng nằm tại `data/exports/19.32.2/swf-texture-payload-field-audit.csv`. Workflow [51653199584](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51653199584) đã PASS.
+
