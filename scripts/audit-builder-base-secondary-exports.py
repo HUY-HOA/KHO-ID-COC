@@ -272,6 +272,8 @@ def build_candidate_usage_evidence(
         output.append({
             **candidate,
             "source_global_ids": candidate.get("global_ids", ""),
+            "source_entity_names": candidate.get("entity_names", ""),
+            "source_building_levels": candidate.get("building_levels", ""),
             "same_path_exact_source_reference_row_count": len(exact_uses),
             "same_path_exact_source_reference_tables": ";".join(unique_values(exact_uses, "table")),
             "same_path_exact_source_reference_fields": ";".join(unique_values(exact_uses, "field")),
