@@ -547,3 +547,14 @@ Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng 
 - The PR is still unmerged; no application APK build, production deploy or runtime approval occurred.
 - The APK 19.32.4/fingerprint 19.32.2 snapshot still has genuine missing/opaque limits: 1,739 sound refs without exact audio binary; 462 SWF bundles absent and 8,803 movie-clip rows relying on unavailable bundles; 1,257 3D refs metadata-only; 781 opaque SWF-texture keys; three Town Hall base exports ambiguous between two exact container candidates; 1 DAT payload preserved_unparsed; artwork mappings not runtime VERIFIED and Android/Titan renderer not tested.
 - Do not manufacture missing binary, infer GlobalID/Base/artwork roles from names, or treat an offline preview as runtime approval. Continue only when new exact APK/source/schema evidence is available.
+
+
+## Tiến độ mới nhất — 25/12/2026 (SC/SCTX texture dependency audit)
+
+- Branch: audit/complete-apk-extraction-gaps-2026-12-23; PR #14 open, chưa merge.
+- SC attachment audit workflow 51676260351 PASS. 341/341 .sc files size/SHA verified và headers SC v6; 340 full parse, 1 read-only Textures-table fallback cho event_wwe_chest.sc, 0 parse failures.
+- 949 SC texture rows checked; all 781/781 attachment SCTX paths are referenced by SC Texture tables and exact-match sidecar storage path + size + SHA-256. 0 unresolved, 0 unreferenced.
+- Workflow artifact 17803694062: https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351/artifacts/17803694062
+- Exact CSV/UI text crosswalk: 945 SCTX paths; 161 exact text refs (26/26 2D, 135/138 3D, 0/781 attachment), leaving 3 Grand Warden SC3D SCTX with no direct CSV/UI reference. Keep those 3 unresolved.
+- This closes container-to-sidecar dependency accounting, not item artwork mapping. Artwork registry remains 0 VERIFIED, overall coverage remains partial.
+- Read-only; no source SC/SCTX bytes changed; no artwork mapping/runtime approval changed.

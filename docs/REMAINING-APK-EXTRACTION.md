@@ -403,3 +403,19 @@ Lưu ý phạm vi: `sctx-source-links.json` vẫn phản ánh đúng 1 unresolve
 Workflow [51661734933](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933) PASS 13/13 bước. Với GlobalID `52000003`, exact `logic/skins.csv` row 7 xác nhận Geometry/Texture/NormalMap/MaterialMap/EmissionMap. Năm source binaries passed exact size/SHA-256; bốn SCTX companions decode; Blender 5.2.5/Odin import và static render PASS: 18 meshes, 9.937 vertices, 15.216 polygons, 1 armature, 157 bones, 1 PNG frame. Artifact [17799186422](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933/artifacts/17799186422).
 
 Giữ giới hạn rõ: PBR là approximation; character sampler binding và EmissionMap runtime binding chưa được chứng minh; animation chưa import do không có exact GLB path trong source row; không phải Android/Titan runtime render. Không nâng artwork mapping/runtime approval. Chi tiết: [GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md](reviews/GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md).
+
+
+## Kết quả hoàn tất dependency SC → SCTX attachment — 25/12/2026
+
+Đã khép kín phần liên kết binary container-to-texture cho toàn bộ visual attachment trong APK:
+
+- 341/341 file .sc: size/SHA-256 và header hợp lệ, đều là SC v6.
+- 340 file được đọc bằng SC-Studio đầy đủ; 1 file event_wwe_chest.sc dùng fallback chỉ đọc bảng Textures do DataStorage có trường mới; 0 parse failure.
+- 949 texture records được kiểm tra.
+- 781/781 external SCTX references có đường dẫn chính xác tới sidecar, đồng thời size/SHA-256 trùng manifest và SCTX integrity audit.
+- 0 reference unresolved; 0 sidecar không được tham chiếu.
+- 176 container có external SCTX; 165 container không dùng external SCTX.
+
+Workflow [51676260351](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351) PASS; artifact [17803694062](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351/artifacts/17803694062). Chi tiết: [SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md](reviews/SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md).
+
+Không đánh đồng dependency link với mapping artwork của vật thể: vẫn còn 3 SCTX thuộc SC3D Grand Warden không có direct CSV/UI reference; 0 artwork mapping VERIFIED; overall coverage vẫn partial. Phần swf-texture 781 khóa opaque là namespace SCINDEX riêng, không phải 781 SCTX attachment sidecars vừa hoàn tất.

@@ -1466,3 +1466,30 @@ Workflow [51661734933](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/516617
 Artifact: [17799186422](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933/artifacts/17799186422). Review: [GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md](reviews/GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md).
 
 Giới hạn: đây là offline Principled PBR preview, không phải Titan/Android runtime; chưa có exact proof nối `character.specularTex2D` vào shader sampler; EmissionMap được decode nhưng để unconnected; không import animation vì source row chưa cung cấp exact GLB path relation. Không tạo artwork mapping VERIFIED hoặc runtime approval.
+
+
+## SC/SCTX dependency audit completed — 25/12/2026
+
+Workflow [51676260351](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351) completed successfully after regression tests and strict validation. The earlier run [51675757049](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51675757049) identified one SC v6 DataStorage-schema compatibility gap; the new read-only Textures-only fallback now handles that file without decoding or rewriting unknown fields.
+
+| Check | Result |
+|---|---:|
+| Canonical .sc attachments | 341/341 size + SHA-256 verified |
+| SC headers | 341/341 classified as SC v6 |
+| Full SC-Studio document loads | 340 |
+| Texture-table-only fallback | 1 (event_wwe_chest.sc) |
+| SC parse failures after fallback | 0 |
+| Texture records inspected | 949 |
+| Attachment .sctx sidecars | 781/781 prior integrity audit verified |
+| Exact external SCTX references | 781/781 path + size + SHA-256 verified |
+| Unresolved external SCTX references | 0 |
+| Unreferenced SCTX sidecars | 0 |
+| SC containers with external SCTX references | 176 |
+| SC containers with no external SCTX references | 165 |
+| Non-SCTX external reference rows | 0 |
+
+event_wwe_chest.sc has a valid SC v6 header and verified source bytes. Its pinned SC-Studio full-document parser refuses a newer unknown DataStorage field. The fallback skipped only the length-delimited DataStorage chunk, decoded the Textures chunk read-only, found one texture record and no external SCTX reference. All 341 containers are therefore accounted for as full parse or safe texture-only fallback; zero parse failures remain.
+
+Artifact [17803694062](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351/artifacts/17803694062), SHA-256 5b64948742abb785bdd12c6adfc2bd5da14361bfbf4a007620608fba3f449d09, retained until 07/01/2027. Detailed review: [SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md](reviews/SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md).
+
+Scope boundary: these are verified container-to-texture dependencies, not verified item artwork mappings. The separate decoded CSV/UI JSON scan found 161 exact text references among 945 SCTX paths (26/26 2D, 135/138 3D, 0/781 attachments). Three 3D Grand Warden paths still have no exact CSV/UI source link and remain unassigned. Canonical artwork registry remains at 0 VERIFIED mappings; overall catalog coverage remains partial. No source binaries, asset mappings or runtime approvals were modified.
