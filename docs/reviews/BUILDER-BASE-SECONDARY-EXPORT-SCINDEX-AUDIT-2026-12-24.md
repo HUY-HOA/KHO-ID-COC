@@ -79,3 +79,55 @@ The crosswalk is committed to branch \`audit/complete-apk-extraction-gaps-2026-1
 - The CI artifact contains the regenerated CSV and machine-readable summary: [builder-base-secondary-export-scindex-audit](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51632602181/artifacts/17787128351).
 - Workflow head commit: \`6c5afb7954d379fd9834ff130c6ba141466d1657\`.
 
+## Alternate-path candidate analysis — not approved
+
+A second exact-name pass scanned the **same complete 26,675-row movie-clip table** for the 45 source pairs that did not match their source-declared \`sc/buildings2.sc\` path.
+
+Result:
+
+- All 45 missing pairs have the same export name somewhere else in the movie-clip table.
+- 0 export names are absent everywhere from movie-clip SCINDEX.
+- Those 45 source pairs produce 51 alternate-path SCINDEX candidate records because 6 names occur in both candidate containers.
+- All 51 candidate records have their own exact SCINDEX SWF path evidence and an exact stored-container mapping; however, the candidate path differs from the source reference path. The source pair therefore remains \`NO_EXACT_PAIR\`.
+
+| Candidate container | Candidate records | Source-field pattern |
+|---|---:|---|
+| \`sc/building_bases.sc\` | 27 | All 27 belong to \`ExportNameBase\` |
+| \`sc/buildings.sc\` | 24 | 6 \`ExportNameBase\` candidates plus 5 Construction, 5 BuildAnim and 8 Damaged candidates |
+| **Total** | **51** | 45 distinct source pairs |
+
+For the 27 missing \`ExportNameBase\` pairs:
+
+- 21 have a same-name candidate only in \`sc/building_bases.sc\`.
+- 6 have candidates in both \`sc/building_bases.sc\` and \`sc/buildings.sc\`.
+- None has a candidate only in \`sc/buildings.sc\`.
+
+This pattern is evidence for a **field-specific container hypothesis**: \`ExportNameBase\` may intentionally resolve through the separate base-art container, while construction/build-animation/damaged exports may reuse symbols from the main buildings container. It is not yet proof of the runtime lookup rule, because the logic row's \`SWF\` field still points to \`sc/buildings2.sc\` and does not provide a separate explicit path for those secondary fields.
+
+The 51 candidate rows are preserved separately in:
+
+- \`data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv\`
+
+Each row includes the source field, source rows, parent GlobalID/entity/level context, alternate SCINDEX row/key, candidate SWF path, candidate stored-container path and SHA-256. Every row is explicitly tagged:
+
+- \`exact_pair_status=NO_EXACT_PAIR\`
+- \`decision_status=UNREVIEWED_DO_NOT_MAP\`
+- \`runtime_mapping_status=NOT_CREATED\`
+
+No candidate has been promoted into the exact secondary crosswalk or runtime mappings.
+
+## Latest reproducible CI verification
+
+- Workflow: [51635052824 — Audit Builder Base secondary export SCINDEX coverage](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51635052824)
+- Result: **SUCCESS**.
+- Three focused regression tests passed.
+- All 26,675 movie-clip records were rescanned.
+- Both the 335-row exact-reference crosswalk and the separate 51-row alternate-path candidate CSV passed byte-for-byte comparison against the committed files.
+- The run verified 335 source rows, 228 unique exact source pairs, 183 exact SCINDEX pairs, 45 exact-path gaps, 0 ambiguous pairs, and candidate distribution of 27 \`sc/building_bases.sc\` plus 24 \`sc/buildings.sc\`.
+- CI artifact: [builder-base-secondary-export-scindex-audit](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51635052824/artifacts/17788261244).
+- Workflow head commit: \`125feb2dad424cb71a1cfcb737e64e3d0b9ecc6c\`.
+
+## Next audit boundary
+
+The next step is to establish the semantic/runtime container rule for \`ExportNameBase\` and the shared construction/build-animation/damaged symbols. Candidate images may be previewed and compared, but alternate-path name matches alone must not create an approved artwork mapping. The 45 source path/name pairs remain explicitly unresolved until the container selection has independent evidence.
+
