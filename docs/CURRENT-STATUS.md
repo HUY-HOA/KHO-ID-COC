@@ -1457,3 +1457,12 @@ Kết luận: **stored, UUID-indexed, but no direct source link in the current c
 Đã tìm thấy exact path + UUID reference trong `data/generated/19.32.2/2d-assets/files/ui/character_renderer.json`: child `placeholder`, UI UUID `67c2f72d-e277-4ae6-6dc2-7b4bd5c7a346`, component `Image`, texture `image/water | 7e654e71-3ef5-79b4-3ec5-61ff4d2af77d`. Asset-map by-path xác nhận cùng UUID. Binary 10.952 bytes, SHA-256 `b611d7bc78ad660b74755b199f0b8d5a0972cabd76511c02cc8544d0e25a9296`, SCTX 256×256 ASTC RGBA 6×6, cấu trúc/payload/mipmap đều PASS.
 
 Điều này bổ sung exact UI-config-to-asset relation; không tạo GlobalID hoặc gán texture cho skin/hero. `sctx-source-links.json` vẫn giữ unresolved trong phạm vi narrow `logic/skins.Icon` + `logic/village_backgrounds.Icon/Thumbnail`, vì config UI là loại nguồn khác. Báo cáo: [WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md](reviews/WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md).
+
+
+## Grand Warden Default exact-source 3D static preview PASS — 25/12/2026
+
+Workflow [51661734933](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933) PASS toàn bộ 13 bước. GlobalID `52000003` (`GrandWardenDefault`) được nối exact từ `logic/skins.csv` row 7 tới một GLB Geometry và bốn SCTX source fields. Cả 5 binary size/SHA-256 đều khớp; bốn SCTX mip-0 đều decode PASS; Blender 5.2.5 + pinned Odin importer import được 18 mesh objects, 9.937 vertices, 15.216 polygons, 1 armature/157 bones và render 1 static frame. Strict validation 12/12 PASS; source binaries unchanged.
+
+Artifact: [17799186422](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933/artifacts/17799186422). Review: [GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md](reviews/GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md).
+
+Giới hạn: đây là offline Principled PBR preview, không phải Titan/Android runtime; chưa có exact proof nối `character.specularTex2D` vào shader sampler; EmissionMap được decode nhưng để unconnected; không import animation vì source row chưa cung cấp exact GLB path relation. Không tạo artwork mapping VERIFIED hoặc runtime approval.
