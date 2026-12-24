@@ -1,0 +1,123 @@
+name: Render one Supercell Odin Grand Warden sample
+run-name: Blender 5.2.5 Grand Warden static PBR channel preview
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/render-supercell-odin-grand-warden.yml"
+      - "scripts/render-supercell-odin-grand-warden.py"
+      - "scripts/decode-sctx-grand-warden.py"
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/render-supercell-odin-grand-warden.yml"
+      - "scripts/render-supercell-odin-grand-warden.py"
+      - "scripts/decode-sctx-grand-warden.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-grand-warden-3d-preview
+  cancel-in-progress: false
+
+jobs:
+  render-grand-warden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      BLENDER_VERSION: "5.2.5"
+      ODIN_PLUGIN_COMMIT: "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4"
+      ODIN_ADDON_ROOT: /tmp/gltf-Supercell-IO
+      ODIN_DEPS_ROOT: /tmp/odin-addon-deps
+      OUTPUT_DIR: /tmp/coc-id-lio-grand-warden-3d-sample
+      TEXTURE_PREVIEW_DIR: /tmp/coc-id-lio-grand-warden-3d-sample/textures
+    steps:
+      - name: Checkout CoC ID LIO repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install headless Blender runtime libraries
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libx11-6 libxext6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libxkbcommon0 libxkbcommon-x11-0 libsm6 libice6 libxrandr2 libxinerama1 libxcursor1 libxss1 libxcomposite1 libxdamage1 libx11-xcb1 libxcb1 libgl1 libegl1 libglib2.0-0 libdbus-1-3
+      - name: Download and verify Blender LTS
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="blender-$BLENDER_VERSION-linux-x64.tar.xz"
+          BASE_URL="https://download.blender.org/release/Blender5.2"
+          curl --fail --location --retry 3 --retry-delay 2 "$BASE_URL/$ARCHIVE" -o "/tmp/$ARCHIVE"
+          curl --fail --location --retry 3 --retry-delay 2 "$BASE_URL/blender-$BLENDER_VERSION.sha256" -o "/tmp/blender-$BLENDER_VERSION.sha256"
+          grep -F "$ARCHIVE" "/tmp/blender-$BLENDER_VERSION.sha256" > "/tmp/$ARCHIVE.sha256"
+          test -s "/tmp/$ARCHIVE.sha256"
+          (cd /tmp && sha256sum -c "$ARCHIVE.sha256")
+          sudo tar -xf "/tmp/$ARCHIVE" -C /opt
+          BLENDER_BIN="/opt/blender-$BLENDER_VERSION-linux-x64/blender"
+          test -x "$BLENDER_BIN"
+          "$BLENDER_BIN" --background --factory-startup --python-expr "import bpy; print('BLENDER_VERSION=' + bpy.app.version_string)"
+      - name: Fetch pinned Supercell Odin importer
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout https://github.com/Daniil-SV/gltf-Supercell-IO.git "$ODIN_ADDON_ROOT"
+          git -C "$ODIN_ADDON_ROOT" fetch --depth 1 origin "$ODIN_PLUGIN_COMMIT"
+          git -C "$ODIN_ADDON_ROOT" checkout --detach "$ODIN_PLUGIN_COMMIT"
+          test "$(git -C "$ODIN_ADDON_ROOT" rev-parse HEAD)" = "$ODIN_PLUGIN_COMMIT"
+      - name: Install importer dependencies and decode exact SCTX source files
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --target "$ODIN_DEPS_ROOT" "flatbuffers==25.9.23" "requests==2.34.2" "Pillow" "zstandard==0.26.0" "texture2ddecoder==1.0.6"
+          python -m py_compile scripts/render-supercell-odin-grand-warden.py scripts/decode-sctx-grand-warden.py
+          PYTHONPATH="$ODIN_DEPS_ROOT" python scripts/decode-sctx-grand-warden.py
+      - name: Import Grand Warden rig and render static preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          BLENDER_BIN="/opt/blender-$BLENDER_VERSION-linux-x64/blender"
+          mkdir -p "$OUTPUT_DIR"
+          if ! "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/render-supercell-odin-grand-warden.py > "$OUTPUT_DIR/blender.log" 2>&1; then
+            cat "$OUTPUT_DIR/blender.log"
+            exit 1
+          fi
+          cat "$OUTPUT_DIR/blender.log"
+      - name: Validate source evidence, rig and rendered preview
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("/tmp/coc-id-lio-grand-warden-3d-sample")
+          decode = json.loads((root / "sctx-preview-report.json").read_text(encoding="utf-8"))
+          render = json.loads((root / "render-report.json").read_text(encoding="utf-8"))
+          checks = {
+              "four_exact_sctx_maps_decoded": decode["status"] == "PASS" and len(decode["textures"]) == 4,
+              "expected_global_id": render["sample"]["globalId"] == "52000003",
+              "render_status_pass": render["status"] == "PASS",
+              "five_direct_source_files_verified": len(render["verifiedSourceFiles"]) == 5,
+              "all_source_files_hash_verified": all(item["status"] == "PASS" for item in render["verifiedSourceFiles"]),
+              "mesh_geometry_present": render["runtime"]["meshObjects"] > 0 and render["runtime"]["vertices"] > 0 and render["runtime"]["polygons"] > 0,
+              "skeletal_rig_present": render["runtime"]["armatures"] == 1 and render["runtime"]["bones"] > 0,
+              "four_texture_images_loaded": render["runtime"]["textureImagesLoaded"] == 4,
+              "one_static_frame_rendered": len(render["runtime"]["renderedFrames"]) == 1,
+              "animation_not_claimed_as_verified": render["sample"]["animationStatus"] == "NOT_IMPORTED_NO_EXACT_SOURCE_PATH_FIELD",
+              "emission_map_preserved_unconnected": render["materialPreview"]["emissionMap"]["status"] == "DECODED_PRESERVED_UNCONNECTED",
+              "no_source_modification": decode["sourceBinariesModified"] is False,
+          }
+          print(json.dumps({"checks": checks, "decode": decode, "render": render}, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Grand Warden 3D preview failed one or more strict checks")
+          PY
+      - name: Upload Grand Warden 3D preview and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coc-id-lio-grand-warden-odin-render
+          path: /tmp/coc-id-lio-grand-warden-3d-sample/
+          if-no-files-found: warn
+          retention-days: 14
