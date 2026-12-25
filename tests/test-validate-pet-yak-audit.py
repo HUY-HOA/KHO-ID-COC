@@ -2,12 +2,20 @@
 """Unit tests for Pet/Skin GlobalID namespace separation."""
 from __future__ import annotations
 
-import sys
+import importlib.util
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.validate_pet_yak_audit import AuditError, validate_pet_skin_identity
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location(
+    "validate_pet_yak_audit", ROOT / "scripts/validate-pet-yak-audit.py"
+)
+if SPEC is None or SPEC.loader is None:
+    raise RuntimeError("Cannot load Pet Yak audit validator")
+VALIDATOR = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(VALIDATOR)
+AuditError = VALIDATOR.AuditError
+validate_pet_skin_identity = VALIDATOR.validate_pet_skin_identity
 
 
 class PetSkinIdentityTests(unittest.TestCase):
