@@ -1045,9 +1045,26 @@
       "artifactUpload": {
         "firstAttemptRunId": 51846759401,
         "firstAttemptStatus": "FAILED_INVALID_ARTIFACT_NAME",
-        "correctedRetryRunId": 51847301973,
+        "correctedRetryRunId": 51847787633,
         "correctedArtifactName": "pet-yak-odin-animation-retarget-${{ github.sha }}",
-        "retryStatus": "PENDING_AT_AUDIT_UPDATE"
+        "retryStatus": "PENDING_OFFICIAL_BLENDER_MIRROR_RETRY",
+        "attempts": [
+          {
+            "runId": 51846759401,
+            "technicalSteps": "PASS",
+            "artifactUpload": "FAILED_INVALID_ARTIFACT_NAME"
+          },
+          {
+            "runId": 51847504238,
+            "technicalSteps": "NOT_RUN",
+            "artifactUpload": "NO_ARTIFACT_BLENDER_DOWNLOAD_HTTP_403"
+          },
+          {
+            "runId": 51847787633,
+            "technicalSteps": "PENDING",
+            "artifactUpload": "PENDING_OFFICIAL_BLENDER_MIRROR_SHA256_CHECKED_RETRY"
+          }
+        ]
       },
       "runtimeScope": "BLENDER_OFFLINE_RETARGET_AND_RENDER_VERIFIED",
       "androidTitanRuntime": "NOT_TESTED"
