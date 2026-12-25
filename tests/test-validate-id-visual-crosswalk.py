@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Unit tests for the ID-to-visual crosswalk validator."""
+from __future__ import annotations
+
+import copy
+import unittest
+
+from scripts.validate_id_visual_crosswalk import CrosswalkError, validate_payload
+
+
+def fixture():
+    direct_link = {
+        "class": "2D",
+        "relationType": "DIRECT_ASSET_PATH",
+        "source": {"table": "logic/skins", "file": "logic/skins.csv", "row": 3,
+                   "field": "Icon", "value": "image/skin_icons/hero.sctx", "levelFields": {}},
+        "relation": {"exportName": None, "containerPath": None, "assetKey": "uuid:test", "assetType": "sctx"},
+        "asset": {"assetId": "apk:test", "path": "2d-assets/files/image/skin_icons/hero.sctx",
+                  "sha256": "a" * 64, "sizeBytes": 128,
+                  "binaryStatus": "HASH_MATCHED_BY_CANDIDATE_GENERATOR"},
+        "candidateStatus": "EXACT_DIRECT_ARTWORK_BINARY_CANDIDATE",
+        "semanticReviewStatus": "NEEDS_VISUAL_REVIEW",
+        "mappingStatus": "NOT_VERIFIED",
+    }
+    extra_link = copy.deepcopy(direct_link)
+    extra_link.update({
+        "class": "3D",
+        "relationType": "CSV_3D_ASSET",
+        "source": {"table": "csv/3d", "file": "3d.csv", "row": 2,
+                   "field": "Geometry", "value": "sc3d/model.glb", "levelFields": {}},
+        "asset": {"assetId": "3d-assets/sc3d/model.glb", "path": "3d-assets/sc3d/model.glb",
+                  "sha256": "b" * 64, "sizeBytes": 256,
+                  "binaryStatus": "EXACT_PATH_AND_STORED_BINARY"},
+        "candidateStatus": "EXACT_3D_TABLE_PATH_MATCH",
+    })
+    rows = [
+        {"globalId": "52000000", "identityType": "CANONICAL_LOGIC_ITEM",
+         "name": "Test Hero", "category": "skins", "base": "UNKNOWN",
+         "sourceTables": ["logic/skins"], "tids": [], "infoTids": [],
+         "sourceIdentityRefs": 1, "twoDReferenceCount": 1, "threeDReferenceCount": 0,
+         "otherVisualReferenceCount": 0, "coverageStatus": "HAS_2D_CANDIDATE_ONLY",
+         "candidateLinks": [direct_link]},
+        {"globalId": "69000000", "identityType": "DIRECT_CSV_3D_ENTITY_NOT_IN_CANONICAL_ITEM_REGISTRY",
+         "name": "Test Effect", "category": None, "base": "UNKNOWN",
+         "sourceTables": ["csv/3d"], "tids": [], "infoTids": [],
+         "sourceIdentityRefs": 1, "twoDReferenceCount": 0, "threeDReferenceCount": 1,
+         "otherVisualReferenceCount": 0, "coverageStatus": "HAS_3D_CANDIDATE_ONLY",
+         "candidateLinks": [extra_link]},
+    ]
+    manifest = {
+        "schemaVersion": 1, "reportType": "canonical-item-id-visual-crosswalk",
+        "catalog": {"gameDataVersion": "19.32.2", "sourceApkBuildVersion": "19.32.4",
+                    "sourceApkSha256": "c" * 64, "coverageStatus": "partial"},
+        "chunks": [{"path": "part-0001.json", "recordCount": 2}],
+        "summary": {
+            "canonicalItems": 1, "idsWithAnyVisualCandidates": 1,
+            "idsWith2dCandidates": 1, "idsWith3dCandidates": 0,
+            "idsWithBoth2dAnd3D": 0, "idsWithBoth2dAnd3dCandidates": 0,
+            "idsWithoutDirectVisualCandidates": 0, "directCandidateLinks": 1,
+            "linksClassified2d": 1, "linksClassified3d": 0,
+            "hashMatchedCandidateLinks": 1, "metadataOnlyCandidateLinks": 0,
+            "supplementalCsv3dEntities": 1, "supplementalCsv3dReferences": 1,
+            "noGlobalIdSceneryReferences": 0,
+            "verifiedItemArtworkMappings": 0, "runtimeApprovedMappings": 0,
+        }
+    }
+    unbound = {"recordCount": 0, "records": []}
+    return manifest, [{"part": 1, "recordCount": 2, "items": rows}], unbound
+
+
+class CrosswalkValidatorTests(unittest.TestCase):
+    def test_valid_candidate_crosswalk(self):
+        manifest, chunks, unbound = fixture()
+        result = validate_payload(manifest, chunks, unbound)
+        self.assertEqual(result["records"], 2)
+        self.assertEqual(result["candidateLinks"], 2)
+        self.assertEqual(result["supplementalEntities"], 1)
+
+    def test_rejects_unreviewed_verified_mapping(self):
+        manifest, chunks, unbound = fixture()
+        chunks[0]["items"][0]["candidateLinks"][0]["mappingStatus"] = "VERIFIED"
+        with self.assertRaisesRegex(CrosswalkError, "must not be VERIFIED"):
+            validate_payload(manifest, chunks, unbound)
+
+    def test_rejects_duplicate_global_id(self):
+        manifest, chunks, unbound = fixture()
+        chunks[0]["items"][1]["globalId"] = "52000000"
+        with self.assertRaisesRegex(CrosswalkError, "Duplicate GlobalID"):
+            validate_payload(manifest, chunks, unbound)
+
+    def test_rejects_missing_source_row(self):
+        manifest, chunks, unbound = fixture()
+        chunks[0]["items"][0]["candidateLinks"][0]["source"]["row"] = None
+        with self.assertRaisesRegex(CrosswalkError, "invalid source row"):
+            validate_payload(manifest, chunks, unbound)
+
+    def test_rejects_invalid_binary_hash(self):
+        manifest, chunks, unbound = fixture()
+        chunks[0]["items"][0]["candidateLinks"][0]["asset"]["sha256"] = "not-a-hash"
+        with self.assertRaisesRegex(CrosswalkError, "invalid SHA-256"):
+            validate_payload(manifest, chunks, unbound)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
