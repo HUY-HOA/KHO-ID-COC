@@ -1,0 +1,1232 @@
+{
+  "schemaVersion": 1,
+  "reportType": "exact-projectile-visual-export-dependencies",
+  "catalog": {
+    "gameDataVersion": "19.32.2",
+    "sourceApkBuildVersion": "19.32.4",
+    "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"
+  },
+  "sourceTables": {
+    "skinReferences": "../tables/logic/skins.json",
+    "projectileVisualTable": "../tables/csv/skin_projectile_vis.json",
+    "movieClipAssetData": "../assetdata-links/tables/movie-clip/"
+  },
+  "summary": {
+    "sourceReferences": 300,
+    "uniqueSourceGlobalIds": 134,
+    "uniqueProjectileNames": 225,
+    "uniqueMovieClipExportRows": 217,
+    "uniqueMovieClipExports": 217,
+    "uniqueSwfContainers": 132,
+    "exactUniqueMovieClipMatches": 300,
+    "noExactMovieClipMatches": 0,
+    "ambiguousMovieClipMatches": 0,
+    "referencesToStoredSwfBinaries": 9,
+    "referencesToMissingSwfBinaries": 291,
+    "uniqueStoredSwfBinaries": 2,
+    "uniqueMissingSwfBinaries": 130
+  },
+  "chunks": [
+    {
+      "path": "part-0001.json",
+      "recordCount": 300
+    }
+  ],
+  "containerInventory": [
+    {
+      "path": "sc/buildings.sc",
+      "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+      "presentInApk": true,
+      "storedInRepository": true,
+      "storagePath": "attachment-assets/files/sc/buildings.sc",
+      "sha256": "a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a",
+      "referenceCount": 7
+    },
+    {
+      "path": "sc/hero_aq_anime_dl_opt.sc",
+      "uuid": "4b18244b-db5f-e9b0-7bdd-15a9563bf4f7",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_anime26_dl_opt.sc",
+      "uuid": "4b18244b-69a9-38b5-c9e9-2e7a912ed123",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_april25_dl_opt.sc",
+      "uuid": "4b18244b-3563-245c-f59a-0255c2394ea8",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_chess_dl_opt.sc",
+      "uuid": "4b18244b-d114-bb54-318b-16cea5e42689",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_clash_games_dl_opt.sc",
+      "uuid": "4b18244b-e701-f547-6766-1e2b0361ae78",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_clasharama_dl_opt.sc",
+      "uuid": "4b18244b-39ae-267f-599b-b60d9414fad7",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_clashiversary_dl_opt.sc",
+      "uuid": "4b18244b-5085-7e07-f0fa-b2b4636982b9",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_clashoween24_dl_opt.sc",
+      "uuid": "4b18244b-ab6c-74c4-cb23-96d40677b830",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_aq_cosmic2_dl_opt.sc",
+      "uuid": "4b18244b-5016-2efc-106e-9e1f7412371b",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_cosmiccurse_dl_opt.sc",
+      "uuid": "4b18244b-bc6b-6204-1c9f-04fc86b3fa0d",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_cyberclash_dl_opt.sc",
+      "uuid": "4b18244b-d7d2-35b1-772b-8a296d23b9ed",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_dark_dl_opt.sc",
+      "uuid": "4b18244b-52ec-b3dc-529a-12e0af662b22",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_darkages_dl_opt.sc",
+      "uuid": "4b18244b-63ee-a756-a3ef-8f04a8e581c4",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_darkdays_dl_opt.sc",
+      "uuid": "4b18244b-4952-e681-6909-04950b4f96ba",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_desertnights_dl_opt.sc",
+      "uuid": "4b18244b-1153-a648-311a-5ef9f22ae5ed",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_dragonescape_dl_opt.sc",
+      "uuid": "4b18244b-afd7-bf07-2f23-38ba277523a8",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_egypt_dl_opt.sc",
+      "uuid": "4b18244b-0ae1-2f92-ca12-6af56174d123",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_fire_dl_opt.sc",
+      "uuid": "4b18244b-a931-aafb-6954-c56bbfe755a8",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_football_dl_opt.sc",
+      "uuid": "4b18244b-60e1-608c-6086-3ae47d8f91c9",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 4
+    },
+    {
+      "path": "sc/hero_aq_frostage_dl_opt.sc",
+      "uuid": "4b18244b-6b5d-72c6-eb6d-2decbcd1f0e9",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_ghost_dl_opt.sc",
+      "uuid": "4b18244b-f3aa-6cf1-53a9-e11824c4cb7d",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 4
+    },
+    {
+      "path": "sc/hero_aq_gingerbread_dl_opt.sc",
+      "uuid": "4b18244b-78d1-af3c-b8df-c92eb0e01ff9",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_goblin_dl_opt.sc",
+      "uuid": "4b18244b-b81a-7363-b8d4-476a70f1b8c0",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_japan25_dl_opt.sc",
+      "uuid": "4b18244b-791a-7ce8-f9e8-c500aeec4bc7",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_jolly_dl_opt.sc",
+      "uuid": "4b18244b-2878-6100-a833-53da1220887b",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_judgement_dl_opt.sc",
+      "uuid": "4b18244b-4362-2188-23f9-7176411a0944",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_league_dl_opt.sc",
+      "uuid": "4b18244b-f69a-6f19-16eb-594cb8644fe6",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_lny2024_dl_opt.sc",
+      "uuid": "4b18244b-f9eb-36ef-5994-ea433fc6871c",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_lny2025_dl_opt.sc",
+      "uuid": "4b18244b-5998-ab1c-d981-06a7b6efa7da",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_lny2026_dl_opt.sc",
+      "uuid": "4b18244b-16f8-febc-7677-6b43500f4845",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_lunar_dl_opt.sc",
+      "uuid": "4b18244b-b9c0-ab66-3934-cbafef081836",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_manga26_dl_opt.sc",
+      "uuid": "4b18244b-0653-b7f4-2611-2bc7d8d8969f",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_masharama_dl_opt.sc",
+      "uuid": "4b18244b-d2e8-b067-7200-110d415f328d",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_military_dl_opt.sc",
+      "uuid": "4b18244b-6843-7e33-28b6-6febab927225",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_miner_dl_opt.sc",
+      "uuid": "4b18244b-35f5-26bc-9531-3b0d59737726",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_odyssey26_dl_opt.sc",
+      "uuid": "4b18244b-b4d0-bbdf-1486-cc7420ccc54d",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_painter_dl_opt.sc",
+      "uuid": "4b18244b-d1f6-f7c9-51bd-3c54e5fe787a",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_party_dl_opt.sc",
+      "uuid": "4b18244b-8c92-2d66-ac9a-5e4b52be90c8",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_pixel_dl_opt.sc",
+      "uuid": "4b18244b-7be3-6d55-db5e-86d151c88cc7",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_sep26_dl_opt.sc",
+      "uuid": "4b18244b-4658-e6ce-26a2-c318dbc91f85",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_skeleton_dl_opt.sc",
+      "uuid": "4b18244b-21be-b8df-21ad-2032ddcc8f32",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_soundofclash_dl_opt.sc",
+      "uuid": "4b18244b-9661-7585-9616-0ddeb9bf1c4d",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_space_dl_opt.sc",
+      "uuid": "4b18244b-e52a-ebf2-6589-faf0c5a0e7e4",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_summer_dl_opt.sc",
+      "uuid": "4b18244b-b087-a656-f08c-ea6e56dfa6ce",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_tcg26_dl_opt.sc",
+      "uuid": "4b18244b-4081-ab32-60e6-988a71bd2628",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_th15_dl_opt.sc",
+      "uuid": "4b18244b-106b-fe1c-d0ff-deaa33c27397",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_toy_dl_opt.sc",
+      "uuid": "4b18244b-62ed-7479-8206-668f5f56b9d8",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_ttrpg_dl_opt.sc",
+      "uuid": "4b18244b-8b44-69ee-6b5b-ba4dceff9cfd",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_valentines_dl_opt.sc",
+      "uuid": "4b18244b-4a38-38de-ea91-d628aea5ee3d",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_wastelands_dl_opt.sc",
+      "uuid": "4b18244b-8c6e-6a38-cc2b-e955c27b3123",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_wildwest_dl_opt.sc",
+      "uuid": "4b18244b-af7f-e932-af46-680723b38f93",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_aq_winter_dl_opt.sc",
+      "uuid": "4b18244b-924d-2022-725b-895ec0fc2372",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_aq_worldcup2024_dl_opt.sc",
+      "uuid": "4b18244b-122e-f12b-52d3-636de6febc13",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 3
+    },
+    {
+      "path": "sc/hero_bc_pirate_dl_opt.sc",
+      "uuid": "4b18244b-5d67-281d-bdc1-0bdd91edae1a",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_bc_steampunk_dl_opt.sc",
+      "uuid": "4b18244b-a192-aebc-a142-4fe6c7391b48",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_minion_lny2025_dl_opt.sc",
+      "uuid": "4b18244b-9299-e213-32a1-f613bba3f4e2",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_mp_anime26_dl_opt.sc",
+      "uuid": "4b18244b-014c-f629-a19f-32556bf15d75",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_april25_dl_opt.sc",
+      "uuid": "4b18244b-c4ec-f079-a4b9-853f36fdd7a5",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_clasharama_dl_opt.sc",
+      "uuid": "4b18244b-d3ad-ea78-7309-ea6a2cf49108",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_cosmic2_dl_opt.sc",
+      "uuid": "4b18244b-8542-b762-e567-6448a7fd5aa9",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_cosmiccurse_dl_opt.sc",
+      "uuid": "4b18244b-8d28-e16d-edf9-46ab6a2f643e",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_cyberclash_dl_opt.sc",
+      "uuid": "4b18244b-0c62-38b4-ac75-22386db13e0a",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_darkdays_dl_opt.sc",
+      "uuid": "4b18244b-0dcb-6e15-edd8-5f56a46c0f80",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_desertnights_dl_opt.sc",
+      "uuid": "4b18244b-2637-213d-66af-f5c74ff81845",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_dragonescape_dl_opt.sc",
+      "uuid": "4b18244b-0c6c-68db-8cef-92978fade155",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_frostage_dl_opt.sc",
+      "uuid": "4b18244b-5ff7-681c-9f50-c7f1aab93a88",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_japan25_dl_opt.sc",
+      "uuid": "4b18244b-aa55-7027-4af3-36bcea2ab7f5",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_league26_dl_opt.sc",
+      "uuid": "4b18244b-09a2-ad52-a97c-45953b71ceb0",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_lny2026_dl_opt.sc",
+      "uuid": "4b18244b-48a4-a468-c8fa-b8a53989e9d8",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_manga26_dl_opt.sc",
+      "uuid": "4b18244b-dbae-f998-fb44-3285bff4e2fa",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_masharama_dl_opt.sc",
+      "uuid": "4b18244b-d962-f7f8-1958-f2800777e674",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_military_dl_opt.sc",
+      "uuid": "4b18244b-86e3-a407-a64d-c098d6b357f2",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_odyssey26_dl_opt.sc",
+      "uuid": "4b18244b-6a62-2061-aa6d-efaf3f1a5b53",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_sep26_dl_opt.sc",
+      "uuid": "4b18244b-84e5-ed11-44a5-e5e442d07643",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_skeleton_dl_opt.sc",
+      "uuid": "4b18244b-0161-fe8d-c18a-86daedb177c7",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_soundofclash_dl_opt.sc",
+      "uuid": "4b18244b-0ec5-b6b3-ee25-bf079cd6e6e5",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_tcg26_dl_opt.sc",
+      "uuid": "4b18244b-e563-26f4-a51c-acd7e5b23956",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_mp_wastelands_dl_opt.sc",
+      "uuid": "4b18244b-35af-76d5-15ea-4ea53e175240",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 1
+    },
+    {
+      "path": "sc/hero_rc_anime_dl_opt.sc",
+      "uuid": "4b18244b-281f-3041-c892-e0d31be5003f",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_anime26_dl_opt.sc",
+      "uuid": "4b18244b-c522-ef03-c5ce-18022bb33cfc",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_april25_dl_opt.sc",
+      "uuid": "4b18244b-7408-392e-7441-cc5a3539b689",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_champion_dl_opt.sc",
+      "uuid": "4b18244b-9d33-eefe-7d55-2c774ddc6d31",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_clasharama_dl_opt.sc",
+      "uuid": "4b18244b-e0f7-ed22-20fd-da48d0cac4db",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_clashiversary_dl_opt.sc",
+      "uuid": "4b18244b-f89f-78d2-f899-553882eabf84",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_cosmic2_dl_opt.sc",
+      "uuid": "4b18244b-3f37-bc25-ffe0-63bf9f4dc90a",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_cosmiccurse_dl_opt.sc",
+      "uuid": "4b18244b-3a71-7c14-7a5d-80a6c8d3e645",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_cyberclash_dl_opt.sc",
+      "uuid": "4b18244b-189f-eaa0-7829-41afaa0f0e31",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_dark_dl_opt.sc",
+      "uuid": "4b18244b-a557-b4b9-0522-08b7cf4c4c15",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_darkages_dl_opt.sc",
+      "uuid": "4b18244b-69af-741c-a9c4-f23263d749f9",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_darkdays_dl_opt.sc",
+      "uuid": "4b18244b-da45-6f51-fae4-acda69739b13",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_default.sc",
+      "uuid": "4b18244b-a763-ed04-a74a-8ccc27be670a",
+      "presentInApk": true,
+      "storedInRepository": true,
+      "storagePath": "attachment-assets/files/sc/hero_rc_default.sc",
+      "sha256": "1a2c855f021cea11c330ffe492821d4852b5fc85d4596c2a990dc554f31d1f6c",
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_desertnights_dl_opt.sc",
+      "uuid": "4b18244b-e756-2cc1-67ca-99ae1a152a5e",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_dragonescape_dl_opt.sc",
+      "uuid": "4b18244b-52f0-751f-5295-1d0fd0d3c446",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_egypt_dl_opt.sc",
+      "uuid": "4b18244b-50a1-350a-70bb-23f681c9b911",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_fire_ice_dl_opt.sc",
+      "uuid": "4b18244b-e809-efb9-e86a-8e7efad79daa",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_football_dl_opt.sc",
+      "uuid": "4b18244b-cae2-3c6b-4a43-00d5fd9bdbfe",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_frostage_dl_opt.sc",
+      "uuid": "4b18244b-7af4-7fa1-da2c-8fdd1eb27514",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_ghost_dl_opt.sc",
+      "uuid": "4b18244b-0572-a845-8511-1b022182b87a",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_gingerbread_dl_opt.sc",
+      "uuid": "4b18244b-236e-35ea-4310-d22d7cf962ff",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_gladiator_dl_opt.sc",
+      "uuid": "4b18244b-f547-e0fc-3504-716b2c152d18",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_goblin_dl_opt.sc",
+      "uuid": "4b18244b-a598-74f9-253c-d7decb5bc6b2",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_japan25_dl_opt.sc",
+      "uuid": "4b18244b-af8a-2cd1-6f01-a40bcee673af",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_jolly_dl_opt.sc",
+      "uuid": "4b18244b-23b1-a34d-8390-15a4c40c4b89",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_jungle_dl_opt.sc",
+      "uuid": "4b18244b-61b5-68cb-412e-a6fe23e97def",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_lny2025_dl_opt.sc",
+      "uuid": "4b18244b-b9a2-29c3-3982-812ac35a183a",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_lny2026_dl_opt.sc",
+      "uuid": "4b18244b-8598-b3db-851c-4b711b223bc9",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_lny24_dl_opt.sc",
+      "uuid": "4b18244b-1d77-f2be-7d83-abf753c9b4b5",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_lunar_dl_opt.sc",
+      "uuid": "4b18244b-e486-30a2-84d2-6ffdf1accd40",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_manga26_dl_opt.sc",
+      "uuid": "4b18244b-f352-e2f1-5368-3b43b214ade1",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_masharama_dl_opt.sc",
+      "uuid": "4b18244b-8f56-e4db-4fcc-aa8b79102dc1",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_military_dl_opt.sc",
+      "uuid": "4b18244b-9717-ea57-d79b-3ae057770a00",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_necro_dl_opt.sc",
+      "uuid": "4b18244b-c5f7-e7bd-452f-79639ae5b531",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_odyssey26_dl_opt.sc",
+      "uuid": "4b18244b-6e98-b71c-0ecd-ca17a7511d4c",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_painter_dl_opt.sc",
+      "uuid": "4b18244b-4bc2-ea27-0b9b-db36455ffdfa",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_party_dl_opt.sc",
+      "uuid": "4b18244b-9b79-f807-1bd0-6f109fc75b6a",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_pirate_dl_opt.sc",
+      "uuid": "4b18244b-3818-2a19-781d-d2a087017c71",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_pixel_dl_opt.sc",
+      "uuid": "4b18244b-fd75-fa0d-1d6c-59db72312291",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_primal_dl_opt.sc",
+      "uuid": "4b18244b-693e-ba4a-490b-b31ee6ce40e7",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_rogue_dl_opt.sc",
+      "uuid": "4b18244b-2095-33bc-80f9-b5078c748f4c",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_sep26_dl_opt.sc",
+      "uuid": "4b18244b-a489-a31e-84a2-cc29e580fe87",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_skeleton_dl_opt.sc",
+      "uuid": "4b18244b-12c6-aa94-12d5-e07456700987",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_soundofclash_dl_opt.sc",
+      "uuid": "4b18244b-1b2b-34c0-7b21-7ac362480bd3",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_space_dl_opt.sc",
+      "uuid": "4b18244b-4794-63ce-c7f7-336dc673d5b2",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_summer_dl_opt.sc",
+      "uuid": "4b18244b-a4e4-a2a5-c467-395b0ef08ede",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_tcg26_dl_opt.sc",
+      "uuid": "4b18244b-11fa-21aa-514f-6294924e7c9c",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_th15_dl_opt.sc",
+      "uuid": "4b18244b-4c2b-eca6-2c57-b9156967bec8",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_ttrpg_dl_opt.sc",
+      "uuid": "4b18244b-5ae8-239e-ba4f-07049fd3aeef",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_wastelands_dl_opt.sc",
+      "uuid": "4b18244b-2786-be99-c7be-2021f8f37cf2",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_wildwest_dl_opt.sc",
+      "uuid": "4b18244b-cf05-2906-0ffb-107fa6f762db",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_winter_dl_opt.sc",
+      "uuid": "4b18244b-0d06-6578-0dca-e897292cf0eb",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    },
+    {
+      "path": "sc/hero_rc_worldcup2024_dl_opt.sc",
+      "uuid": "4b18244b-0086-b2a4-c087-14ce739eb644",
+      "presentInApk": false,
+      "storedInRepository": false,
+      "storagePath": null,
+      "sha256": null,
+      "referenceCount": 2
+    }
+  ],
+  "matchPolicy": "Exact case-sensitive Name equality in csv/skin_projectile_vis followed by exact case-sensitive (SWF path, ExportName) pair in assetdata.scindex/movie-clip.",
+  "notes": [
+    "All source references have an exact projectile visual table row and exact unique movie-clip export row.",
+    "A matching movie-clip export does not guarantee its SWF container binary is present in the supplied APK.",
+    "Only stored source bundles are eligible for binary extraction and further preview; missing bundle binaries are not recreated from the export metadata.",
+    "No artwork mapping or runtime rendering approval is created by these source dependency links."
+  ]
+}
