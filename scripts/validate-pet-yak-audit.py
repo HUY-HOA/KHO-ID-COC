@@ -134,7 +134,7 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
 
     two_d_manifest = load_json(catalog_root / "2d-assets/manifest.json")
     icon = find_asset(two_d_manifest.get("assets", []), "asset_path", "image/skin_icons/bk_original.sctx", "stored_path")
-    verify_binary(catalog_root, icon["stored_path"], icon["size_bytes"], icon["sha256"], "Skin 2D icon")
+    verify_binary(catalog_root, "2d-assets/" + icon["stored_path"], icon["size_bytes"], icon["sha256"], "Skin 2D icon")
 
     # Pet and collection art must remain separate from the Skin GlobalID.
     pet_links = load_json(catalog_root / "logic-asset-links/tables/logic_pets/part-0001.json")
@@ -208,12 +208,12 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
                 f"Animation metadata is not valid/present: {name}")
         require(manifest_item["sha256"] == model["actualSha256"] and manifest_item["size_bytes"] == model["actualSizeBytes"],
                 f"Animation manifest mismatch: {name}")
-        verify_binary(catalog_root, model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak animation candidate")
+        verify_binary(catalog_root, "3d-assets/" + model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak animation candidate")
     for name in lod_names:
         model = yak_models[name]
         require(model["decodeStatus"] == "DECODED_METADATA" and model["integrityStatus"] == "VERIFIED",
                 f"LOD metadata/integrity is not verified: {name}")
-        verify_binary(catalog_root, model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak LOD candidate")
+        verify_binary(catalog_root, "3d-assets/" + model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak LOD candidate")
 
     # Audio exists and hashes correctly, but this validator does not promote filename-only relations.
     audio_manifest = load_json(catalog_root / "media-assets/attachments-manifest.json")
