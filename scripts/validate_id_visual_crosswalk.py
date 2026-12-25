@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the versioned GlobalID-to-2D/3D candidate crosswalk.
+"""Validate the versioned GlobalID-to-2D/3D visual-resource crosswalk.
 
-This validator checks provenance and index integrity only. It intentionally does
-not approve artwork semantics or runtime mappings.
+This validator checks source provenance and index integrity only. It deliberately
+does not approve artwork semantics or runtime mappings.
 """
 from __future__ import annotations
 
@@ -21,6 +21,10 @@ BINARY_STATUSES = {
     "UNRESOLVED",
     "EXPORT_NOT_FOUND_EXACT",
 }
+IDENTITY_CANONICAL = "CANONICAL_LOGIC_ITEM"
+IDENTITY_CSV3D = "DIRECT_CSV_3D_ENTITY_NOT_IN_CANONICAL_ITEM_REGISTRY"
+IDENTITY_SCINDEX = "DIRECT_SCINDEX_ASSET_RESOURCE_NOT_IN_CANONICAL_ITEM_REGISTRY"
+RESOURCE_CLASSES = {"2D", "3D", "ASSET_CONTAINER"}
 
 
 class CrosswalkError(ValueError):
@@ -53,6 +57,15 @@ def load_json(path: Path) -> dict[str, Any]:
     return value
 
 
+def count_link_class(records: list[dict[str, Any]], resource_class: str) -> int:
+    return sum(
+        1
+        for item in records
+        for link in item.get("candidateLinks", [])
+        if link.get("class") == resource_class
+    )
+
+
 def validate_payload(
     manifest: dict[str, Any],
     chunks: list[dict[str, Any]],
@@ -81,28 +94,38 @@ def validate_payload(
         require(payload.get("part") == index, f"{expected_name}: part number mismatch")
         require(payload.get("recordCount") == len(items), f"{expected_name}: recordCount mismatch")
         require(spec.get("recordCount") == len(items), f"{expected_name}: manifest count mismatch")
+        if items:
+            require(spec.get("firstGlobalId") == items[0].get("globalId"),
+                    f"{expected_name}: firstGlobalId mismatch")
+            require(spec.get("lastGlobalId") == items[-1].get("globalId"),
+                    f"{expected_name}: lastGlobalId mismatch")
         records.extend(items)
 
-    canonical = [x for x in records if x.get("identityType") == "CANONICAL_LOGIC_ITEM"]
-    supplemental = [x for x in records if x.get("identityType") == "DIRECT_CSV_3D_ENTITY_NOT_IN_CANONICAL_ITEM_REGISTRY"]
-    require(len(canonical) + len(supplemental) == len(records), "Unknown identityType found")
+    canonical = [x for x in records if x.get("identityType") == IDENTITY_CANONICAL]
+    csv3d = [x for x in records if x.get("identityType") == IDENTITY_CSV3D]
+    scindex = [x for x in records if x.get("identityType") == IDENTITY_SCINDEX]
+    require(len(canonical) + len(csv3d) + len(scindex) == len(records),
+            "Unknown identityType found")
     ids = [str(x.get("globalId") or "") for x in records]
     require(all(ids), "A record has an empty GlobalID")
     require(len(ids) == len(set(ids)), "Duplicate GlobalID in crosswalk")
     require(len({str(x.get("globalId")) for x in canonical}) == len(canonical),
             "Duplicate canonical item ID")
 
-    count_2d = count_3d = count_hash = count_metadata = total_canonical_links = 0
+    count_hash = count_metadata = count_exact = 0
     ids_2d = ids_3d = ids_both = ids_none = ids_any = 0
     all_link_count = 0
+    scindex_container_ids = scindex_atlas_ids = env_ids = 0
+    scindex_container_links = scindex_atlas_links = env_links = 0
+    env_unique_paths: set[str] = set()
 
     for item in records:
         links = item.get("candidateLinks")
         require(isinstance(links, list), f"{item.get('globalId')}: candidateLinks must be an array")
-        n2 = n3 = 0
+        n2 = n3 = n_container = 0
         for link in links:
             all_link_count += 1
-            require(link.get("class") in {"2D", "3D"}, "Unknown visual resource class")
+            require(link.get("class") in RESOURCE_CLASSES, "Unknown visual resource class")
             source = link.get("source") or {}
             require(source.get("table") and source.get("file") and source.get("field") and source.get("value"),
                     f"{item['globalId']}: missing source provenance")
@@ -117,49 +140,106 @@ def validate_payload(
                         f"{item['globalId']}: stored binary has invalid SHA-256")
                 require(isinstance(asset.get("sizeBytes"), int) and asset["sizeBytes"] > 0,
                         f"{item['globalId']}: stored binary has invalid size")
+                require(asset.get("path"), f"{item['globalId']}: stored binary has no storage path")
             require(link.get("semanticReviewStatus") == "NEEDS_VISUAL_REVIEW",
                     f"{item['globalId']}: semantic review status must remain pending")
             require(link.get("mappingStatus") == "NOT_VERIFIED",
                     f"{item['globalId']}: unreviewed mapping must not be VERIFIED")
+
             if link["class"] == "2D":
                 n2 += 1
-            else:
+            elif link["class"] == "3D":
                 n3 += 1
+            else:
+                n_container += 1
             if status == "HASH_MATCHED_BY_CANDIDATE_GENERATOR":
                 count_hash += 1
             elif status == "METADATA_ONLY":
                 count_metadata += 1
+            elif status == "EXACT_PATH_AND_STORED_BINARY":
+                count_exact += 1
 
-        if item["identityType"] == "CANONICAL_LOGIC_ITEM":
-            total_canonical_links += len(links)
+        identity_type = item["identityType"]
+        if identity_type == IDENTITY_CANONICAL:
             require(item.get("name") and item.get("category"), "Canonical item missing name/category")
             require(item.get("base") == "UNKNOWN" or item.get("base") in {"HOME", "BUILDER", "GLOBAL"},
                     "Unexpected canonical Base status")
             require(item.get("twoDReferenceCount") == n2, f"{item['globalId']}: 2D count mismatch")
             require(item.get("threeDReferenceCount") == n3, f"{item['globalId']}: 3D count mismatch")
+            require(item.get("otherVisualReferenceCount") == n_container,
+                    f"{item['globalId']}: non-renderable asset count mismatch")
+            require(n_container == 0, f"{item['globalId']}: canonical item cannot expose an asset-container link")
             if n2 and n3:
                 ids_both += 1
                 coverage = "HAS_2D_AND_3D_CANDIDATES"
             elif n2:
+                ids_2d += 1
                 coverage = "HAS_2D_CANDIDATE_ONLY"
             elif n3:
+                ids_3d += 1
                 coverage = "HAS_3D_CANDIDATE_ONLY"
             else:
                 ids_none += 1
                 coverage = "NO_DIRECT_VISUAL_CANDIDATE"
-            if n2:
+            if n2 and n3:
                 ids_2d += 1
-            if n3:
                 ids_3d += 1
             if n2 or n3:
                 ids_any += 1
             require(item.get("coverageStatus") == coverage,
                     f"{item['globalId']}: coverageStatus mismatch")
-        else:
+
+        elif identity_type == IDENTITY_CSV3D:
             require(item.get("category") is None and item.get("base") == "UNKNOWN",
                     "Supplemental CSV/3D identity must remain explicitly unclassified")
-            require(all(link.get("class") == "3D" for link in links),
-                    "Supplemental CSV/3D identity contains a non-3D link")
+            require(item.get("sourceTables") == ["csv/3d"],
+                    "Supplemental CSV/3D identity must retain its source table")
+            require(n2 == 0 and n_container == 0 and n3 == len(links) and n3 > 0,
+                    "Supplemental CSV/3D identity must contain only exact 3D links")
+            require(item.get("coverageStatus") == "HAS_3D_CANDIDATE_ONLY",
+                    "Supplemental CSV/3D coverage status mismatch")
+
+        else:
+            require(item.get("category") is None and item.get("base") == "UNKNOWN",
+                    "Supplemental SCINDEX identity must remain explicitly unclassified")
+            require(item.get("sourceIdentityRefs") == 1,
+                    "Supplemental SCINDEX identity must retain one direct source row")
+            require(item.get("twoDReferenceCount") == n2, f"{item['globalId']}: SCINDEX 2D count mismatch")
+            require(item.get("threeDReferenceCount") == n3, f"{item['globalId']}: SCINDEX 3D count mismatch")
+            require(item.get("otherVisualReferenceCount") == n_container,
+                    f"{item['globalId']}: SCINDEX container count mismatch")
+            source_tables = item.get("sourceTables") or []
+            if source_tables == ["csv/assets"]:
+                require(n3 == 0 and len(links) == 1,
+                        "csv/assets SCINDEX records must have exactly one asset reference")
+                if n_container == 1:
+                    require(n2 == 0 and links[0].get("class") == "ASSET_CONTAINER",
+                            "SC asset container identity has an invalid resource class")
+                    require(item.get("coverageStatus") == "HAS_ASSET_CONTAINER_ONLY",
+                            "SC asset container coverage status mismatch")
+                    scindex_container_ids += 1
+                    scindex_container_links += 1
+                elif n2 == 1:
+                    require(n_container == 0 and links[0].get("class") == "2D",
+                            "PNG atlas identity must use the 2D resource class")
+                    require(item.get("coverageStatus") == "HAS_2D_CANDIDATE_ONLY",
+                            "PNG atlas coverage status mismatch")
+                    scindex_atlas_ids += 1
+                    scindex_atlas_links += 1
+                else:
+                    raise CrosswalkError(f"{item['globalId']}: unsupported csv/assets visual reference shape")
+            elif source_tables == ["csv/3d_environment"]:
+                require(n2 == 0 and n_container == 0 and n3 == 2 and len(links) == 2,
+                        "3D environment identity must have exactly diffuse/specular 3D texture links")
+                require(item.get("coverageStatus") == "HAS_3D_CANDIDATE_ONLY",
+                        "Environment coverage status mismatch")
+                require({x["source"].get("field") for x in links} == {"Diffuse", "Specular"},
+                        "Environment GlobalID must have one Diffuse and one Specular link")
+                env_ids += 1
+                env_links += len(links)
+                env_unique_paths.update(str(x["asset"].get("path")) for x in links)
+            else:
+                raise CrosswalkError(f"{item['globalId']}: unsupported SCINDEX source table {source_tables!r}")
 
     unbound_records = unbound.get("records")
     require(isinstance(unbound_records, list), "unbound records must be an array")
@@ -170,6 +250,7 @@ def validate_payload(
             "Unbound references must not be runtime-approved")
 
     summary = manifest.get("summary") or {}
+    canonical_links = sum(len(x.get("candidateLinks", [])) for x in canonical)
     checks = {
         "canonicalItems": len(canonical),
         "idsWithAnyVisualCandidates": ids_any,
@@ -177,13 +258,23 @@ def validate_payload(
         "idsWith3dCandidates": ids_3d,
         "idsWithBoth2dAnd3dCandidates": ids_both,
         "idsWithoutDirectVisualCandidates": ids_none,
-        "directCandidateLinks": total_canonical_links,
-        "linksClassified2d": count_link_class(records=canonical, resource_class="2D"),
-        "linksClassified3d": count_link_class(records=canonical, resource_class="3D"),
-        "hashMatchedCandidateLinks": count_hash,
-        "metadataOnlyCandidateLinks": count_metadata,
-        "supplementalCsv3dEntities": len(supplemental),
-        "supplementalCsv3dReferences": sum(len(x["candidateLinks"]) for x in supplemental),
+        "directCandidateLinks": canonical_links,
+        "linksClassified2d": count_link_class(canonical, "2D"),
+        "linksClassified3d": count_link_class(canonical, "3D"),
+        "hashMatchedCandidateLinks": count_status(records, "HASH_MATCHED_BY_CANDIDATE_GENERATOR"),
+        "metadataOnlyCandidateLinks": count_status(records, "METADATA_ONLY"),
+        "supplementalCsv3dEntities": len(csv3d),
+        "supplementalCsv3dReferences": sum(len(x["candidateLinks"]) for x in csv3d),
+        "supplementalScindexEntities": len(scindex),
+        "supplementalScindexLinks": sum(len(x["candidateLinks"]) for x in scindex),
+        "scindexAssetContainerIds": scindex_container_ids,
+        "scindexAssetContainerLinks": scindex_container_links,
+        "scindex2dAtlasIds": scindex_atlas_ids,
+        "scindex2dAtlasLinks": scindex_atlas_links,
+        "environmentGlobalIds": env_ids,
+        "environmentTextureReferences": env_links,
+        "environmentUniqueTextureAssets": len(env_unique_paths),
+        "exactPathAndStoredBinaryLinks": count_exact,
         "noGlobalIdSceneryReferences": sum(x.get("referenceType") == "SCENERY_SOURCE_REFERENCE" for x in unbound_records),
     }
     for key, actual in checks.items():
@@ -196,18 +287,21 @@ def validate_payload(
     return {
         "records": len(records),
         "canonicalItems": len(canonical),
-        "supplementalEntities": len(supplemental),
+        "supplementalEntities": len(csv3d) + len(scindex),
+        "csv3dEntities": len(csv3d),
+        "scindexEntities": len(scindex),
         "candidateLinks": all_link_count,
+        "exactPathAndStoredBinaryLinks": count_exact,
         "unboundReferences": len(unbound_records),
     }
 
 
-def count_link_class(records: list[dict[str, Any]], resource_class: str) -> int:
+def count_status(records: list[dict[str, Any]], status: str) -> int:
     return sum(
         1
         for item in records
         for link in item.get("candidateLinks", [])
-        if link.get("class") == resource_class
+        if (link.get("asset") or {}).get("binaryStatus") == status
     )
 
 
