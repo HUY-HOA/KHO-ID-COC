@@ -438,8 +438,33 @@
       "path": "sc/ui.sc",
       "exportField": "ArmyTrainingPicture",
       "exportName": "hero_art_pet_yak",
-      "exportStatus": "NO_EXACT_MOVIE_CLIP_EXPORT_FOUND_IN_CURRENT_LINK_REPORT",
-      "mappingStatus": "UNRESOLVED_NOT_GUESSED"
+      "exportStatus": "SC_STUDIO_NAMED_RESOURCE_FOUND_AND_RENDERED",
+      "mappingStatus": "SOURCE_FIELD_CONTAINER_AND_SC_RESOURCE_VERIFIED; CANONICAL_ARTWORK_REVIEW_PENDING",
+      "assetdataMovieClipIndexStatus": "NO_EXACT_MOVIE_CLIP_ROW_IN_ASSETDATA_INDEX",
+      "scStudioEvidence": {
+        "parser": "rawnullbyte/SC-Studio",
+        "parserVersion": "0.6.2",
+        "parserCommit": "be656dcd12ac88d1ca7986c8985dacb812bf9506",
+        "sourceContainer": "sc/ui.sc",
+        "sourceContainerStoragePath": "attachment-assets/files/sc/ui.sc",
+        "sourceContainerUuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+        "sourceContainerSizeBytes": 2875580,
+        "sourceContainerSha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4",
+        "resourceId": "22388",
+        "resourceKind": "movieclips",
+        "nameIndex": 0,
+        "frameCount": 1,
+        "renderStatus": "RENDERED",
+        "renderedPreview": "hero-art-pet-yak-rid-22388-f0000.png",
+        "dependenciesReady": true,
+        "workflowRunId": 51841890833,
+        "workflowConclusion": "success",
+        "artifactId": 17870835562,
+        "artifactName": "pet-yak-ui-sc-symbol-audit-1bbe92382861dd6b6d2402544624dfc47bb82828",
+        "globalIdAssigned": false,
+        "canonicalArtworkMappingCreated": false,
+        "runtimeApprovalChanged": false
+      }
     },
     "visualReview": {
       "reportPath": "artwork-registry/reviews/sc6-18-logic-referenced-info-visual-review.json",
@@ -1094,6 +1119,14 @@
       {
         "path": "structured-source-assets/files/csv/animations_logic.scindex",
         "sha256": "4ab77f4d523c460503668bdca7e7bc360f4065e53dfd7c9f89c4ee0d8e58d87d"
+      },
+      {
+        "path": "scripts/audit-pet-yak-ui-sc-export.py",
+        "blobSha": ""
+      },
+      {
+        "path": ".github/workflows/audit-pet-yak-ui-sc-export.yml",
+        "blobSha": ""
       }
     ],
     "scdbYakRows": [
@@ -1192,7 +1225,7 @@
   },
   "remainingGaps": [
     "The logic/pets source table has no direct GlobalID column for Mighty Yak; do not assign Skin GlobalID 52000082 to the Pet entity.",
-    "ArmyTrainingPicture hero_art_pet_yak is present as source export text and as a string inside the exact sc/ui.sc binary, but its status as a named/renderable SC-Studio resource is awaiting the focused SC v6 parser audit; no movie-clip row is currently linked.",
+    "ArmyTrainingPicture hero_art_pet_yak is now confirmed by pinned SC-Studio as named movieclip resource 22388 in sc/ui.sc and rendered as a one-frame preview. The assetdata.scindex/movie-clip exact row/key remains absent; keep that separate index relation unresolved and keep canonical artwork approval pending.",
     "The two geometry LOD GLBs remain exact asset-registry/manifest candidates by path and metadata; no direct LOD field is exposed in logic/skins row 93 or the PetYakDefault animation SCINDEX record.",
     "Seven animation GLB paths are exact tokens in the same decoded PetYakDefault animations_logic SCINDEX record (GlobalID 5000452, row 452 / source index 4508); the individual clips have hash-verified Odin metadata, but Android/Titan runtime playback remains untested.",
     "Three Yak audio paths have exact sound-table rows 853–855, exact apk-path asset-map joins, stored binary SHA-256 and independently verified 104-byte SCINDEX payload slices. The semantic association to DeployEffect/AttackEffect/DieEffect remains unresolved because no direct effect-field-to-audio-path relation is present.",
