@@ -146,8 +146,9 @@ def validate_animation_runtime_evidence(audit: dict[str, Any]) -> None:
     require(evidence.get("blenderVersion") == "5.2.5", "Unexpected Blender runtime version")
     require(evidence.get("importerCommit") == "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4",
             "Unexpected pinned Odin importer commit")
-    require(evidence.get("workflowRunId") == 51846759401
-            and evidence.get("workflowJobId") == 160289979563,
+    require(evidence.get("workflowRunId") == 51854516080
+            and evidence.get("workflowJobId") == 160314889275
+            and evidence.get("workflowJobConclusion") == "success",
             "Yak animation retarget workflow/job provenance mismatch")
     require(evidence.get("importRetargetStep") == "success"
             and evidence.get("validationStep") == "success",
@@ -175,10 +176,13 @@ def validate_animation_runtime_evidence(audit: dict[str, Any]) -> None:
             and evidence.get("androidTitanRuntime") == "NOT_TESTED",
             "Offline/Android runtime boundary is not explicit")
     upload = evidence.get("artifactUpload", {})
-    require(upload.get("firstAttemptStatus") == "FAILED_INVALID_ARTIFACT_NAME"
-            and upload.get("retryStatus") == "PENDING_OFFICIAL_BLENDER_MIRROR_RETRY"
-            and upload.get("correctedRetryRunId") == 51847787633,
-            "Animation artifact retry provenance missing or inconsistent")
+    require(upload.get("status") == "SUCCESS"
+            and upload.get("workflowRunId") == 51854516080
+            and upload.get("artifactId") == 17874808026
+            and upload.get("artifactName") == "pet-yak-odin-animation-retarget-f9e59bffb17277901c336eee68de2217f1e4dbd8"
+            and upload.get("sizeBytes") == 6370907
+            and upload.get("sha256") == "c67f595140227837232ec99542507c7480e8f0c905ae9565d9f64e77deefc537",
+            "Latest main-branch animation artifact provenance missing or inconsistent")
 
 
 def validate_geometry_lod_family(
@@ -361,9 +365,10 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
     require(sc_evidence.get("sourceContainerStoragePath") == "attachment-assets/files/sc/ui.sc"
             and sc_evidence.get("sourceContainerSha256") == "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4",
             "hero_art_pet_yak SC-Studio evidence source container/hash mismatch")
-    require(sc_evidence.get("workflowRunId") == 51847301910
+    require(sc_evidence.get("workflowRunId") == 51854516146
             and sc_evidence.get("workflowConclusion") == "success"
-            and sc_evidence.get("artifactId") == 17871483962,
+            and sc_evidence.get("artifactId") == 17875765082
+            and sc_evidence.get("artifactName") == "pet-yak-ui-sc-symbol-audit-f9e59bffb17277901c336eee68de2217f1e4dbd8",
             "hero_art_pet_yak SC-Studio workflow evidence is missing or not successful")
     require(sc_evidence.get("globalIdAssigned") is False
             and sc_evidence.get("canonicalArtworkMappingCreated") is False
