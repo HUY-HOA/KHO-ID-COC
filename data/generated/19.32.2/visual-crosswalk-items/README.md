@@ -78,3 +78,16 @@ Results:
 - Zero ambiguous export matches.
 
 See `projectile-visual-export-dependencies/manifest.json` and `part-0001.json`. The absent SWF bundles are not reconstructed from export names or payload metadata.
+
+## Items without direct artwork candidates
+
+The 857 canonical records that have no direct visual candidate are classified in `no-direct-visual-candidate-audit.json` rather than all being described as missing images:
+
+- 500 `experience_levels` rows are numeric progression data, not visual entities.
+- 118 `expendable_combat_items` rows have no direct visual asset field.
+- 110 `skins` have no direct asset path in their source record.
+- 91 records across characters/spells/skins have 152 exact effect GlobalID dependencies but no direct item artwork binary reference.
+- 8 collection-rarity records include four UI counter export names without a source container path and four with no visual export reference.
+- Remaining direct no-visual statuses are recorded per GlobalID with source references and explanation.
+
+These categories are not interchangeable: effect dependencies and UI export names are not verified artwork mappings.
