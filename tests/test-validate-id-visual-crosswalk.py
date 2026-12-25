@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.validate_id_visual_crosswalk import CrosswalkError, validate_effect_dependencies, validate_payload
+from scripts.validate_id_visual_crosswalk import CrosswalkError, validate_effect_dependencies, validate_payload, validate_projectile_export_dependencies
 
 
 def fixture():
@@ -78,6 +78,87 @@ def fixture():
 
 
 class CrosswalkValidatorTests(unittest.TestCase):
+    def test_accepts_exact_projectile_export_with_stored_binary(self):
+        payload = {
+            "recordCount": 1,
+            "records": [{
+                "sourceGlobalId": "52000016", "sourceName": "WarriorQueen",
+                "sourceTable": "logic/skins", "sourceFile": "logic/skins.csv",
+                "sourceRowIndex": 24, "sourceField": "ProjectileVis",
+                "sourceValue": "ArcherQueenCNY arrow",
+                "projectileSource": {"table": "csv/skin_projectile_vis",
+                                     "file": "skin_projectile_vis.csv",
+                                     "rowIndex": 11, "name": "ArcherQueenCNY arrow",
+                                     "swfPath": "sc/buildings.sc",
+                                     "exportName": "hero_cny_multi_arrow"},
+                "movieClipMatchCount": 1,
+                "exactMovieClipMatches": [{
+                    "sourceTable": "movie-clip", "sourceRowIndex": 2294,
+                    "exportName": "hero_cny_multi_arrow", "swfPath": "sc/buildings.sc",
+                    "swfAsset": {"mapping_status": "matched_exact",
+                                 "asset_map": {"asset_filename": "sc/buildings.sc",
+                                               "asset_type": "SWF",
+                                               "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                                               "present_in_apk": True, "stored_in_repository": True,
+                                               "storage_path": "attachment-assets/files/sc/buildings.sc",
+                                               "sha256": "b" * 64}},
+                    "payloadReference": {"binary_source": "binary-indexes/data__assetdata.scindex.bin",
+                                         "payload_size": 68, "payload_sha256": "a" * 64}
+                }]
+            }]
+        }
+        manifest = {"summary": {
+            "uniqueSourceGlobalIds": 1, "uniqueProjectileNames": 1,
+            "uniqueMovieClipExportRows": 1, "uniqueMovieClipExports": 1,
+            "uniqueSwfContainers": 1, "exactUniqueMovieClipMatches": 1,
+            "noExactMovieClipMatches": 0, "ambiguousMovieClipMatches": 0,
+            "referencesToStoredSwfBinaries": 1, "referencesToMissingSwfBinaries": 0,
+            "uniqueStoredSwfBinaries": 1, "uniqueMissingSwfBinaries": 0
+        }}
+        result = validate_projectile_export_dependencies(manifest, payload)
+        self.assertEqual(result["exactMovieClipExports"], 1)
+        self.assertEqual(result["referencesToStoredSwfBinaries"], 1)
+
+    def test_rejects_projectile_export_name_mismatch(self):
+        test = self.test_accepts_exact_projectile_export_with_stored_binary
+        import inspect
+        source = inspect.getsource(test)
+        # A separate fixture is built explicitly to ensure a wrong export cannot pass as exact.
+        payload = {
+            "recordCount": 1,
+            "records": [{
+                "sourceGlobalId": "52000016", "sourceName": "WarriorQueen",
+                "sourceTable": "logic/skins", "sourceFile": "logic/skins.csv",
+                "sourceRowIndex": 24, "sourceField": "ProjectileVis",
+                "sourceValue": "ArcherQueenCNY arrow",
+                "projectileSource": {"table": "csv/skin_projectile_vis", "file": "skin_projectile_vis.csv",
+                                     "rowIndex": 11, "name": "ArcherQueenCNY arrow",
+                                     "swfPath": "sc/buildings.sc", "exportName": "hero_cny_multi_arrow"},
+                "movieClipMatchCount": 1,
+                "exactMovieClipMatches": [{
+                    "sourceTable": "movie-clip", "sourceRowIndex": 2294,
+                    "exportName": "wrong_export", "swfPath": "sc/buildings.sc",
+                    "swfAsset": {"mapping_status": "matched_exact", "asset_map": {
+                        "asset_filename": "sc/buildings.sc", "asset_type": "SWF",
+                        "uuid": "4b18244b-4080-fcdd-00cb-8a4990dfdfd8",
+                        "present_in_apk": True, "stored_in_repository": True,
+                        "storage_path": "attachment-assets/files/sc/buildings.sc", "sha256": "b" * 64}},
+                    "payloadReference": {"binary_source": "binary-indexes/data__assetdata.scindex.bin",
+                                         "payload_size": 68, "payload_sha256": "a" * 64}
+                }]
+            }]
+        }
+        manifest = {"summary": {
+            "uniqueSourceGlobalIds": 1, "uniqueProjectileNames": 1,
+            "uniqueMovieClipExportRows": 1, "uniqueMovieClipExports": 1,
+            "uniqueSwfContainers": 1, "exactUniqueMovieClipMatches": 1,
+            "noExactMovieClipMatches": 0, "ambiguousMovieClipMatches": 0,
+            "referencesToStoredSwfBinaries": 1, "referencesToMissingSwfBinaries": 0,
+            "uniqueStoredSwfBinaries": 1, "uniqueMissingSwfBinaries": 0
+        }}
+        with self.assertRaisesRegex(CrosswalkError, "exactly match SWF path and ExportName"):
+            validate_projectile_export_dependencies(manifest, payload)
+
     def test_accepts_exact_globalid_effect_dependency(self):
         report = {
             "schemaVersion": 1,
