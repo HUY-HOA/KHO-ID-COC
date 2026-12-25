@@ -1,6 +1,6 @@
 # Community release status — CoC ID LIO archive
 
-**Review date:** 25 December 2026  
+**Review date:** 26 December 2026  
 **Repository:** HUY-HOA/KHO-ID-COC  
 **Status:** **BLOCKED — not cleared for open redistribution**
 
@@ -56,6 +56,14 @@ Do not delete or rewrite existing data/history automatically. Preserve a private
 - [ ] Contributor, conduct, and security reporting guidance.
 - [ ] CI validation for schemas, manifests, checksums, and reproducible release packages.
 - [ ] A release tag and changelog that state known gaps and do not claim complete game coverage.
+
+## Additional repository audit — 26 December 2026
+
+A full repository readiness audit is recorded in [docs/PROJECT-READINESS-AUDIT-2026-12-26.md](docs/PROJECT-READINESS-AUDIT-2026-12-26.md). It confirms that the current catalog remains partial and that the release block is still active.
+
+GitHub Actions currently lists 917 artifacts (844,910,154 bytes, approximately 844.9 MB decimal). This is a metadata-only inventory of artifact names, sizes, expiry and workflow references, not a content-level rights review of every artifact ZIP. None of the listed artifacts had expired at inventory time. Their contents must be reviewed before claiming an open community release; do not delete artifacts or rewrite Git history without an owner-approved remediation plan.
+
+The PWA GitHub Pages PR #15 has been hardened with a visible fan-content notice and disabled in-app direct binary links, and its PR validation passed. This UI measure is not access control: the public repository and GitHub Raw assets remain directly accessible. PR #15 remains open, Pages is not confirmed deployed, and rights clearance is still required.
 
 ## Current technical baseline
 
