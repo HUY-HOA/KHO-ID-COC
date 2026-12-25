@@ -134,7 +134,7 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
 
     two_d_manifest = load_json(catalog_root / "2d-assets/manifest.json")
     icon = find_asset(two_d_manifest.get("assets", []), "asset_path", "image/skin_icons/bk_original.sctx", "stored_path")
-    verify_binary(catalog_root, "2d-assets/" + icon["stored_path"], icon["size_bytes"], icon["sha256"], "Skin 2D icon")
+    verify_binary(catalog_root, "2d-assets/files/" + icon["stored_path"], icon["size_bytes"], icon["sha256"], "Skin 2D icon")
 
     # Pet and collection art must remain separate from the Skin GlobalID.
     pet_links = load_json(catalog_root / "logic-asset-links/tables/logic_pets/part-0001.json")
