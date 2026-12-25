@@ -1,0 +1,43 @@
+name: Validate ID to 2D/3D visual crosswalk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/generated/19.32.2/visual-crosswalk-items/**"
+      - "scripts/validate_id_visual_crosswalk.py"
+      - "tests/test-validate-id-visual-crosswalk.py"
+      - ".github/workflows/validate-id-visual-crosswalk.yml"
+  pull_request:
+    paths:
+      - "data/generated/19.32.2/visual-crosswalk-items/**"
+      - "scripts/validate_id_visual_crosswalk.py"
+      - "tests/test-validate-id-visual-crosswalk.py"
+      - ".github/workflows/validate-id-visual-crosswalk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-crosswalk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile validator and tests
+        run: |
+          python3 -m py_compile scripts/validate_id_visual_crosswalk.py
+          python3 -m py_compile tests/test-validate-id-visual-crosswalk.py
+
+      - name: Run validator unit tests
+        run: python3 tests/test-validate-id-visual-crosswalk.py -v
+
+      - name: Validate published crosswalk data
+        run: python3 scripts/validate_id_visual_crosswalk.py --crosswalk-root data/generated/19.32.2/visual-crosswalk-items

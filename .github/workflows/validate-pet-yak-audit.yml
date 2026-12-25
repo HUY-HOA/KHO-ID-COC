@@ -1,0 +1,107 @@
+name: Validate Mighty Yak entity and asset audit
+
+on:
+  pull_request:
+    paths:
+      - "data/generated/19.32.2/entity-audits/pet-yak.json"
+      - "data/generated/19.32.2/tables/logic/pets.json"
+      - "data/generated/19.32.2/tables/logic/skins.json"
+      - "data/generated/19.32.2/logic-asset-links/tables/logic_pets/**"
+      - "data/generated/19.32.2/logic-asset-links/tables/logic_skins/**"
+      - "data/generated/19.32.2/logic-asset-links/tables/logic_collection_items/**"
+      - "data/generated/19.32.2/3d-assets/**"
+      - "data/generated/19.32.2/2d-assets/**"
+      - "data/generated/19.32.2/attachment-assets/**"
+      - "data/generated/19.32.2/media-assets/**"
+      - "data/generated/19.32.2/visual-crosswalk-items/part-0005.json"
+      - "scripts/validate-pet-yak-audit.py"
+      - "tests/test-validate-pet-yak-audit.py"
+      - ".github/workflows/validate-pet-yak-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/generated/19.32.2/entity-audits/pet-yak.json"
+      - "scripts/validate-pet-yak-audit.py"
+      - "tests/test-validate-pet-yak-audit.py"
+      - ".github/workflows/validate-pet-yak-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pet-yak-audit-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout only Pet Yak source records and assets
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/generated/19.32.2/entity-audits/pet-yak.json
+            /data/generated/19.32.2/tables/logic/pets.json
+            /data/generated/19.32.2/tables/logic/skins.json
+            /data/generated/19.32.2/tables/logic/collection_items.json
+            /data/generated/19.32.2/logic-asset-links/tables/logic_pets/part-0001.json
+            /data/generated/19.32.2/logic-asset-links/tables/logic_skins/part-0001.json
+            /data/generated/19.32.2/logic-asset-links/tables/logic_collection_items/part-0001.json
+            /data/generated/19.32.2/visual-crosswalk-items/part-0005.json
+            /data/generated/19.32.2/3d-assets/manifest.json
+            /data/generated/19.32.2/assets-scdb/tables/meta/part-0007.json
+            /data/generated/19.32.2/3d-assets/logic-3d-asset-links.json
+            /data/generated/19.32.2/3d-assets/odin-model-decode-report.json
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_geo.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_a.sctx
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_n.sctx
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_m.sctx
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_attack1.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_cheer1.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_idle1.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_menu1.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_sleep1.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_stunned1.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_walk1.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_geo.loda1.glb
+            /data/generated/19.32.2/3d-assets/sc3d/yak_default_geo.loda2.glb
+            /data/generated/19.32.2/2d-assets/manifest.json
+            /data/generated/19.32.2/2d-assets/files/image/skin_icons/bk_original.sctx
+            /data/generated/19.32.2/attachment-assets/manifest.json
+            /data/generated/19.32.2/attachment-assets/files/sc/ui.sc
+            /data/generated/19.32.2/attachment-assets/files/sc/info_pet_mightyyak.sc
+            /data/generated/19.32.2/assetdata-links/tables/sound/part-0001.json
+            /data/generated/19.32.2/binary-indexes/data__assetdata.scindex.bin
+            /data/generated/19.32.2/media-assets/attachments-manifest.json
+            /data/generated/19.32.2/media-assets/files/sfx/clash_pet_yak_atk_01.ogg
+            /data/generated/19.32.2/media-assets/files/sfx/clash_pet_yak_dep_01.ogg
+            /data/generated/19.32.2/media-assets/files/sfx/clash_pet_yak_die_01.ogg
+            /data/generated/19.32.2/artwork-registry/reviews/sc6-18-logic-referenced-info-visual-review.json
+            /data/generated/19.32.2/scindex-catalog/csv__animations_logic/global-id-index/part-0001.json
+            /data/generated/19.32.2/scindex-catalog/csv__animations_logic/rows/part-0001.json
+            /scripts/validate-pet-yak-audit.py
+            /tests/test-validate-pet-yak-audit.py
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile validator and tests
+        run: |
+          python3 -m py_compile scripts/validate-pet-yak-audit.py
+          python3 -m py_compile tests/test-validate-pet-yak-audit.py
+
+      - name: Run namespace regression tests
+        run: python3 tests/test-validate-pet-yak-audit.py -v
+
+      - name: Validate source records and stored binary hashes
+        run: |
+          python3 scripts/validate-pet-yak-audit.py \
+            --catalog-root data/generated/19.32.2 \
+            --audit-file data/generated/19.32.2/entity-audits/pet-yak.json \
+            --crosswalk-file data/generated/19.32.2/visual-crosswalk-items/part-0005.json

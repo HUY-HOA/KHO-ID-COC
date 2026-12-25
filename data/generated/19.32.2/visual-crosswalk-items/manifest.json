@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "reportType": "canonical-item-id-visual-crosswalk",
+  "catalog": {
+    "gameDataVersion": "19.32.2",
+    "sourceApkBuildVersion": "19.32.4",
+    "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+    "coverageStatus": "partial"
+  },
+  "summary": {
+    "canonicalItems": 1826,
+    "idsWithAnyVisualCandidates": 973,
+    "idsWith2dCandidates": 973,
+    "idsWith3dCandidates": 339,
+    "idsWithBoth2dAnd3dCandidates": 339,
+    "idsWithoutDirectVisualCandidates": 853,
+    "directCandidateLinks": 3533,
+    "linksClassified2d": 2061,
+    "linksClassified3d": 1472,
+    "otherVisualLinks": 0,
+    "hashMatchedCandidateLinks": 1952,
+    "metadataOnlyCandidateLinks": 1576,
+    "logicSkins3dReferences": 1472,
+    "logicSkins3dGlobalIds": 339,
+    "logicSkins3dReferencesCovered": 1472,
+    "skinIcon2dReferences": 50,
+    "skinIcon2dGlobalIds": 50,
+    "skinIcon2dReferencesCovered": 50,
+    "supplementalCsv3dEntities": 6,
+    "supplementalCsv3dReferences": 24,
+    "noGlobalIdSceneryReferences": 42,
+    "standalone2dFiles": 574,
+    "standalone3dFiles": 631,
+    "glbFiles": 422,
+    "verifiedItemArtworkMappings": 0,
+    "runtimeApprovedMappings": 0,
+    "supplementalScindexEntities": 83,
+    "supplementalScindexLinks": 131,
+    "scindexAssetContainerIds": 33,
+    "scindexAssetContainerLinks": 33,
+    "scindex2dAtlasIds": 2,
+    "scindex2dAtlasLinks": 2,
+    "environmentGlobalIds": 48,
+    "environmentTextureReferences": 96,
+    "environmentUniqueTextureAssets": 71,
+    "exactPathAndStoredBinaryLinks": 159,
+    "effectDependencyExactGlobalIdLinks": 2374,
+    "effectDependencySourceGlobalIds": 641,
+    "effectDependencyTargetGlobalIds": 1477,
+    "effectDependencyUnresolved": 0,
+    "effectDependencyAmbiguous": 0,
+    "effectDependencyParticle3dLinks": 18,
+    "effectDependencyLogicEffectsLinks": 2356,
+    "projectileVisualSourceReferences": 300,
+    "projectileVisualSourceGlobalIds": 134,
+    "projectileVisualUniqueNames": 225,
+    "projectileVisualExactMovieClipExports": 300,
+    "projectileVisualUniqueExports": 217,
+    "projectileVisualUniqueSwfContainers": 132,
+    "projectileVisualAmbiguousExports": 0,
+    "projectileVisualReferencesWithStoredSwfBinary": 9,
+    "projectileVisualReferencesWithMissingSwfBinary": 291,
+    "projectileVisualUniqueStoredSwfBinaries": 2,
+    "projectileVisualUniqueMissingSwfBinaries": 130,
+    "effectDependencyExcludedNonReferenceFields": 1124,
+    "effectDependencyCharacterSourceLinks": 829,
+    "effectDependencySpellSourceLinks": 251,
+    "effectDependencySkinSourceLinks": 1290,
+    "effectDependencyCsv3dSourceLinks": 4,
+    "noDirectVisualCandidateAuditEntries": 853,
+    "nonVisualProgressionIds": 500,
+    "effectOnlyNoArtworkCandidateIds": 91,
+    "effectLinksForNoArtworkCandidateIds": 152,
+    "noDirectVisualReferenceIds": 258,
+    "noVisualReferenceRarityIds": 4,
+    "uiExportNameOnlyRarityIds": 0,
+    "particleEffectEmitterReferences": 1474,
+    "particleEffectEmitterSourceIds": 1474,
+    "particleEffectEmitterExactGlobalIdLinks": 2,
+    "particleEffectEmitterUnresolved": 1472,
+    "particleEffectEmitterAmbiguous": 0,
+    "particleEffectEmitterUniqueNames": 1036
+  },
+  "idUniverse": {
+    "count": 14014,
+    "manifest": "../global-id-index/manifest.json",
+    "note": "Full GlobalID index remains the complete universe; this visual crosswalk contains direct canonical item identities plus six separately sourced csv/3d entities."
+  },
+  "sourceReports": {
+    "canonicalItems": "../artwork-registry/registry.json",
+    "candidateLinks": "../artwork-registry/mapping-candidates.json",
+    "logic3d": "../3d-assets/logic-3d-asset-links.json",
+    "csv3d": "../3d-assets/3d-table-asset-links.json",
+    "sctx2d": "../2d-assets/sctx-source-links.json",
+    "twoDManifest": "../2d-assets/manifest.json",
+    "threeDManifest": "../3d-assets/manifest.json",
+    "scindexAssetsTable": "../tables/csv/assets.json",
+    "scindexEnvironmentTable": "../tables/csv/3d_environment.json",
+    "environmentTextureLinks": "../3d-assets/environment-texture-links.json",
+    "attachmentManifest": "../attachment-assets/manifest.json",
+    "effectGlobalIdDependencies": "effect-globalid-dependencies.json",
+    "projectileVisualExports": "projectile-visual-export-dependencies/manifest.json",
+    "noDirectVisualCandidateAudit": "no-direct-visual-candidate-audit.json",
+    "collectionRarityCounterExports": "assetdata-links/tables/movie-clip/part-0001..part-0027.json",
+    "particleEmitterGlobalIdDependencies": "particle-emitter-globalid-dependencies.json"
+  },
+  "chunks": [
+    {
+      "path": "part-0001.json",
+      "recordCount": 174,
+      "firstGlobalId": "1000000",
+      "lastGlobalId": "4000064"
+    },
+    {
+      "path": "part-0002.json",
+      "recordCount": 141,
+      "firstGlobalId": "4000065",
+      "lastGlobalId": "4000205"
+    },
+    {
+      "path": "part-0003.json",
+      "recordCount": 499,
+      "firstGlobalId": "4000206",
+      "lastGlobalId": "11000349"
+    },
+    {
+      "path": "part-0004.json",
+      "recordCount": 378,
+      "firstGlobalId": "11000350",
+      "lastGlobalId": "52000051"
+    },
+    {
+      "path": "part-0005.json",
+      "recordCount": 126,
+      "firstGlobalId": "52000052",
+      "lastGlobalId": "52000177"
+    },
+    {
+      "path": "part-0006.json",
+      "recordCount": 107,
+      "firstGlobalId": "52000178",
+      "lastGlobalId": "52000284"
+    },
+    {
+      "path": "part-0007.json",
+      "recordCount": 226,
+      "firstGlobalId": "52000285",
+      "lastGlobalId": "65000061"
+    },
+    {
+      "path": "part-0008.json",
+      "recordCount": 181,
+      "firstGlobalId": "65000062",
+      "lastGlobalId": "69000005"
+    },
+    {
+      "path": "part-0009.json",
+      "recordCount": 83,
+      "firstGlobalId": "72000000",
+      "lastGlobalId": "74000047"
+    }
+  ],
+  "notes": [
+    "Supplemental SCINDEX asset-resource IDs from csv/assets are indexed separately from canonical logic-item IDs: 33 .sc containers plus two 2D atlas PNGs. Music/audio IDs in the same source table are deliberately excluded from this visual crosswalk.",
+    "All 48 csv/3d_environment GlobalIDs have two exact diffuse/specular texture references. All 96 source references resolve to 71 unique stored PNG binaries with SHA-256 verified by the existing PNG preview workflow.",
+    "Asset containers are classified separately from renderable 2D artwork. Exact path/UUID/hash metadata does not approve semantic artwork mapping or runtime rendering.",
+    "An exact GlobalID-to-GlobalID effect dependency report is stored separately. It contains 1,051 unique case-sensitive Name matches from skin/3D source fields to effects/particle effect identities, 300 unresolved projectile visual references and zero ambiguous exact matches. This is not a binary asset mapping or render approval.",
+    "All 300 ProjectileVis/RageProjectileVis/AbilityProjectileVis references now resolve by exact name to csv/skin_projectile_vis and by exact (SWF path, ExportName) to a unique movie-clip record. However 291 references point to 130 SWF containers absent from the supplied APK; only 9 refs (2 stored containers) have source binaries available. The exact dependency links do not fabricate the absent containers or approve runtime rendering.",
+    "Effect dependency coverage expanded to direct GlobalID rows in logic/characters, logic/spells, logic/skins and csv/3d: 2,374 exact unique GlobalID edges, zero unresolved named-effect links and zero ambiguous matches. 1,124 non-reference control/offset values (feature flags, scale/delay settings and numeric offsets) are excluded. The 300 projectile visual fields use the separate exact SWF-export dependency report.",
+    "Particle effect emitter references are separately indexed: 1,474 Emitter references from csv/particle_effects_3d, only two exact GlobalID matches in particle_emitters_logic and 1,472 unresolved exact-name references. This is not an asset binary gap classification and no fuzzy names are used."
+  ]
+}

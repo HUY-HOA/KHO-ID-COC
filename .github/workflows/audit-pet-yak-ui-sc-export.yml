@@ -1,0 +1,94 @@
+name: Audit Pet Yak hero_art_pet_yak in SC v6 ui.sc
+
+on:
+  pull_request:
+    paths:
+      - "data/generated/19.32.2/attachment-assets/files/sc/ui.sc"
+      - "data/generated/19.32.2/artwork-registry/registry.json"
+      - "scripts/audit-pet-yak-ui-sc-export.py"
+      - "tests/test-audit-pet-yak-ui-sc-export.py"
+      - "scripts/build-sc6-export-contact-sheets.py"
+      - "scripts/audit-sc-container-versions.py"
+      - ".github/workflows/audit-pet-yak-ui-sc-export.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-pet-yak-ui-sc-export.py"
+      - "tests/test-audit-pet-yak-ui-sc-export.py"
+      - ".github/workflows/audit-pet-yak-ui-sc-export.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pet-yak-ui-sc-export-audit
+  cancel-in-progress: false
+
+jobs:
+  inspect-ui-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile and run focused tests
+        run: |
+          python3 -m py_compile scripts/audit-pet-yak-ui-sc-export.py
+          python3 -m py_compile tests/test-audit-pet-yak-ui-sc-export.py
+          python3 tests/test-audit-pet-yak-ui-sc-export.py -v
+
+      - name: Inspect symbol and render any exact named resource
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/audit-pet-yak-ui-sc-export.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/pet-yak-ui-sc-symbol-audit
+
+      - name: Validate read-only classification
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("artifacts/pet-yak-ui-sc-symbol-audit/pet-yak-ui-sc-symbol-audit.json").read_text())
+          checks = {
+              "exact_source_binary": report["source"]["sizeBytes"] == 2875580 and report["source"]["sha256"] == "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4",
+              "raw_symbol_found": len(report["target"]["rawBinaryStringOffsets"]) >= 1,
+              "classification_is_explicit": report["target"]["classification"] in {"NAMED_RESOURCE_FOUND", "BINARY_SYMBOL_TEXT_ONLY_NOT_IN_SC_STUDIO_NAMES"},
+              "no_globalid_assigned": report["globalIdAssigned"] is False,
+              "no_mapping_created": report["canonicalArtworkMappingCreated"] is False,
+              "runtime_approval_unchanged": report["runtimeApprovalChanged"] is False,
+              "source_not_modified": report["sourceModified"] is False,
+              "no_render_failures": len(report["renderFailures"]) == 0,
+          }
+          print(json.dumps({"checks": checks, "target": report["target"], "dependenciesReady": report["dependencies"].get("ready")}, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Pet Yak ui.sc export audit failed")
+          PY
+
+      - name: Upload exact ui.sc symbol and preview evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pet-yak-ui-sc-symbol-audit-${{ github.sha }}
+          path: artifacts/pet-yak-ui-sc-symbol-audit/
+          if-no-files-found: warn
+          retention-days: 14
