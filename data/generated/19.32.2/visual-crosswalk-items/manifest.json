@@ -66,7 +66,14 @@
     "effectDependencyCharacterSourceLinks": 829,
     "effectDependencySpellSourceLinks": 251,
     "effectDependencySkinSourceLinks": 1290,
-    "effectDependencyCsv3dSourceLinks": 4
+    "effectDependencyCsv3dSourceLinks": 4,
+    "noDirectVisualCandidateAuditEntries": 857,
+    "nonVisualProgressionIds": 500,
+    "effectOnlyNoArtworkCandidateIds": 91,
+    "effectLinksForNoArtworkCandidateIds": 152,
+    "noDirectVisualReferenceIds": 258,
+    "noVisualReferenceRarityIds": 4,
+    "uiExportNameOnlyRarityIds": 4
   },
   "idUniverse": {
     "count": 14014,
@@ -86,7 +93,8 @@
     "environmentTextureLinks": "../3d-assets/environment-texture-links.json",
     "attachmentManifest": "../attachment-assets/manifest.json",
     "effectGlobalIdDependencies": "effect-globalid-dependencies.json",
-    "projectileVisualExports": "projectile-visual-export-dependencies/manifest.json"
+    "projectileVisualExports": "projectile-visual-export-dependencies/manifest.json",
+    "noDirectVisualCandidateAudit": "no-direct-visual-candidate-audit.json"
   },
   "chunks": [
     {
