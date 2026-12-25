@@ -248,9 +248,9 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
     require(sc_evidence.get("sourceContainerStoragePath") == "attachment-assets/files/sc/ui.sc"
             and sc_evidence.get("sourceContainerSha256") == "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4",
             "hero_art_pet_yak SC-Studio evidence source container/hash mismatch")
-    require(sc_evidence.get("workflowRunId") == 51841890833
+    require(sc_evidence.get("workflowRunId") == 51842222941
             and sc_evidence.get("workflowConclusion") == "success"
-            and sc_evidence.get("artifactId") == 17870835562,
+            and sc_evidence.get("artifactId") == 17869889309,
             "hero_art_pet_yak SC-Studio workflow evidence is missing or not successful")
     require(sc_evidence.get("globalIdAssigned") is False
             and sc_evidence.get("canonicalArtworkMappingCreated") is False
