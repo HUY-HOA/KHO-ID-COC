@@ -303,6 +303,85 @@ def validate_projectile_export_dependencies(manifest: dict[str, Any], payload: d
         "ambiguous": ambiguous,
     }
 
+
+def validate_no_visual_candidate_audit(report: dict[str, Any]) -> dict[str, int]:
+    require(report.get("schemaVersion") == 1, "Unsupported no-visual-candidate audit schemaVersion")
+    require(report.get("reportType") == "no-direct-visual-candidate-coverage-audit",
+            "Unexpected no-visual-candidate audit reportType")
+    catalog = report.get("catalog") or {}
+    require(catalog.get("gameDataVersion") == "19.32.2" and
+            catalog.get("sourceApkBuildVersion") == "19.32.4",
+            "No-visual-candidate audit catalog fingerprint mismatch")
+    records = report.get("records")
+    require(isinstance(records, list), "No-visual-candidate audit records must be an array")
+    seen: set[str] = set()
+    by_category: dict[str, int] = {}
+    by_status: dict[str, int] = {}
+    items_with_effects = total_effect_links = 0
+    ui_export_only = non_visual = direct_no_visual = no_visual_rarity = 0
+    allowed_statuses = {
+        "NOT_VISUAL_ENTITY", "NO_DIRECT_VISUAL_REFERENCE",
+        "EFFECT_DEPENDENCY_ONLY_NO_ARTWORK_REFERENCE",
+        "NO_VISUAL_REFERENCE", "UI_EXPORT_NAME_ONLY", "REQUIRES_SOURCE_REVIEW",
+    }
+    for item in records:
+        global_id = str(item.get("globalId") or "")
+        require(global_id.isdigit(), "No-visual-candidate audit has invalid GlobalID")
+        require(global_id not in seen, "Duplicate GlobalID in no-visual-candidate audit")
+        seen.add(global_id)
+        require(item.get("directVisualCandidateCount") == 0,
+                f"{global_id}: no-visual audit record unexpectedly has direct artwork")
+        require(item.get("name") and item.get("category"), f"{global_id}: missing item name/category")
+        require(item.get("sourceTables") and item.get("sourceReferences"),
+                f"{global_id}: source provenance is missing")
+        status = item.get("coverageStatus")
+        require(status in allowed_statuses, f"{global_id}: unknown no-visual coverage status")
+        effect_count = item.get("effectDependencyCount")
+        require(isinstance(effect_count, int) and effect_count >= 0,
+                f"{global_id}: invalid effect dependency count")
+        if effect_count:
+            items_with_effects += 1
+            total_effect_links += effect_count
+        by_category[item["category"]] = by_category.get(item["category"], 0) + 1
+        by_status[status] = by_status.get(status, 0) + 1
+
+        if status == "NOT_VISUAL_ENTITY":
+            require(item.get("category") == "experience_levels",
+                    f"{global_id}: only experience progression rows may be non-visual")
+            non_visual += 1
+        elif status == "UI_EXPORT_NAME_ONLY":
+            require(item.get("category") == "collection_rarities" and item.get("uiExportName"),
+                    f"{global_id}: UI export-name-only classification is invalid")
+            ui_export_only += 1
+        elif status == "NO_VISUAL_REFERENCE" and item.get("category") == "collection_rarities":
+            require(not item.get("uiExportName"), f"{global_id}: rarity visual status conflicts with export name")
+            no_visual_rarity += 1
+        elif status == "NO_DIRECT_VISUAL_REFERENCE":
+            direct_no_visual += 1
+        elif status == "EFFECT_DEPENDENCY_ONLY_NO_ARTWORK_REFERENCE":
+            require(effect_count > 0, f"{global_id}: effect-only status has no exact effect links")
+
+    summary = report.get("summary") or {}
+    expected = {
+        "canonicalItemsWithoutDirectVisualCandidates": len(records),
+        "byCategory": by_category,
+        "byCoverageStatus": by_status,
+        "itemsWithEffectDependencies": items_with_effects,
+        "totalEffectDependencyLinksForTheseItems": total_effect_links,
+        "itemsWithUiExportNameOnly": ui_export_only,
+    }
+    for key, actual in expected.items():
+        require(summary.get(key) == actual, f"No-visual-candidate audit summary mismatch for {key}")
+    return {
+        "records": len(records),
+        "nonVisualProgressionItems": non_visual,
+        "itemsWithEffectDependencies": items_with_effects,
+        "effectDependencyLinks": total_effect_links,
+        "uiExportNameOnlyItems": ui_export_only,
+        "noVisualRarityItems": no_visual_rarity,
+        "directNoVisualReferenceItems": direct_no_visual,
+    }
+
 def validate_payload(
     manifest: dict[str, Any],
     chunks: list[dict[str, Any]],
@@ -600,6 +679,22 @@ def validate_directory(crosswalk_root: Path) -> dict[str, int]:
     result["projectileVisualDependencies"] = projectile_summary["sourceReferences"]
     result["projectileVisualExactExports"] = projectile_summary["exactMovieClipExports"]
     result["projectileVisualRefsWithMissingBinary"] = projectile_summary["referencesToMissingSwfBinaries"]
+
+    coverage_audit = load_json(root / "no-direct-visual-candidate-audit.json")
+    coverage_summary = validate_no_visual_candidate_audit(coverage_audit)
+    for key, manifest_key in {
+        "records": "noDirectVisualCandidateAuditEntries",
+        "nonVisualProgressionItems": "nonVisualProgressionIds",
+        "itemsWithEffectDependencies": "effectOnlyNoArtworkCandidateIds",
+        "effectDependencyLinks": "effectLinksForNoArtworkCandidateIds",
+        "uiExportNameOnlyItems": "uiExportNameOnlyRarityIds",
+        "noVisualRarityItems": "noVisualReferenceRarityIds",
+    }.items():
+        require(manifest_summary.get(manifest_key) == coverage_summary[key],
+                f"Crosswalk manifest no-visual coverage mismatch for {manifest_key}")
+    result["noDirectVisualCandidateItems"] = coverage_summary["records"]
+    result["nonVisualProgressionItems"] = coverage_summary["nonVisualProgressionItems"]
+    result["effectOnlyItemsWithoutArtwork"] = coverage_summary["itemsWithEffectDependencies"]
     return result
 
 
