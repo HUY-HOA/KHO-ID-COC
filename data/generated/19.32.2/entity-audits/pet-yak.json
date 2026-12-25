@@ -778,7 +778,28 @@
         "attachmentSha256": "c588c596848c166bf859c8eefe8215b8ffe37e72a86e61fc032acc038144d6c4",
         "crc32": "add46050",
         "availability": "STORED_AND_HASHED_IN_AUDIO_MANIFEST",
-        "petRelationshipStatus": "NAME_BASED_CANDIDATE_ONLY_NO_DIRECT_LOGIC_FIELD_JOIN"
+        "petRelationshipStatus": "EXACT_SCINDEX_PATH_TO_BINARY; EFFECT_SEMANTICS_UNRESOLVED",
+        "assetdataSoundReference": {
+          "sourceTable": "sound",
+          "sourceRowIndex": 854,
+          "sourceKeyIndex": 29113,
+          "sourceKeyHex": "52eb6a7387deba0a621c2dd8b7760136",
+          "checksumU64": "750679138324715647",
+          "sourcePath": "sfx/clash_pet_yak_dep_01.ogg",
+          "mappingStatus": "matched_exact",
+          "mappingMethod": "exact asset-map key apk-path:<source path>",
+          "assetKey": "apk-path:sfx/clash_pet_yak_dep_01.ogg",
+          "storagePath": "media-assets/files/sfx/clash_pet_yak_dep_01.ogg",
+          "binarySha256": "1fbd92eac95ded211e310eb9b9ed614aafda05d04f876cced301cbdce6a133b3",
+          "payloadReference": {
+            "binarySource": "binary-indexes/data__assetdata.scindex.bin",
+            "payloadOffset": 3257392,
+            "payloadSize": 104,
+            "payloadSha256": "fe5b8caa95f6e777a9dce57d28a191f6c268516d9aab2c20f251a6e010512e59"
+          },
+          "pathAndBinaryJoinStatus": "EXACT_SCINDEX_PATH_ASSETMAP_AND_STORED_BINARY",
+          "effectSemanticJoinStatus": "UNRESOLVED_NO_DIRECT_EFFECT_FIELD_TO_SOUND_PATH_RELATION"
+        }
       },
       {
         "path": "sfx/clash_pet_yak_die_01.ogg",
@@ -790,7 +811,28 @@
         "attachmentSha256": "660e0ebc7ec393350f78b9d1666707405218d66e6808bcbd2445bab673c61a05",
         "crc32": "56c8f4f0",
         "availability": "STORED_AND_HASHED_IN_AUDIO_MANIFEST",
-        "petRelationshipStatus": "NAME_BASED_CANDIDATE_ONLY_NO_DIRECT_LOGIC_FIELD_JOIN"
+        "petRelationshipStatus": "EXACT_SCINDEX_PATH_TO_BINARY; EFFECT_SEMANTICS_UNRESOLVED",
+        "assetdataSoundReference": {
+          "sourceTable": "sound",
+          "sourceRowIndex": 855,
+          "sourceKeyIndex": 29114,
+          "sourceKeyHex": "a33da70b99b9d1c1fa9fcad46b4fabce",
+          "checksumU64": "9121832075841266214",
+          "sourcePath": "sfx/clash_pet_yak_die_01.ogg",
+          "mappingStatus": "matched_exact",
+          "mappingMethod": "exact asset-map key apk-path:<source path>",
+          "assetKey": "apk-path:sfx/clash_pet_yak_die_01.ogg",
+          "storagePath": "media-assets/files/sfx/clash_pet_yak_die_01.ogg",
+          "binarySha256": "0f76d386481e99d65d248b38a67d8e627c29aa7fd80c25103c654645ef8bed10",
+          "payloadReference": {
+            "binarySource": "binary-indexes/data__assetdata.scindex.bin",
+            "payloadOffset": 3257512,
+            "payloadSize": 104,
+            "payloadSha256": "f041b17d147532d4b800b8c0b75102c7969d87d2bb010a9df7e1a055e1cc847e"
+          },
+          "pathAndBinaryJoinStatus": "EXACT_SCINDEX_PATH_ASSETMAP_AND_STORED_BINARY",
+          "effectSemanticJoinStatus": "UNRESOLVED_NO_DIRECT_EFFECT_FIELD_TO_SOUND_PATH_RELATION"
+        }
       },
       {
         "path": "sfx/clash_pet_yak_atk_01.ogg",
@@ -802,10 +844,43 @@
         "attachmentSha256": "a27a659122d85a2bd8bb52ce34e5b2785e6a632c62f8eef0061d93f1a89da6d3",
         "crc32": "a9a3570c",
         "availability": "STORED_AND_HASHED_IN_AUDIO_MANIFEST",
-        "petRelationshipStatus": "NAME_BASED_CANDIDATE_ONLY_NO_DIRECT_LOGIC_FIELD_JOIN"
+        "petRelationshipStatus": "EXACT_SCINDEX_PATH_TO_BINARY; EFFECT_SEMANTICS_UNRESOLVED",
+        "assetdataSoundReference": {
+          "sourceTable": "sound",
+          "sourceRowIndex": 853,
+          "sourceKeyIndex": 29112,
+          "sourceKeyHex": "8eb1d954b6c27c1a81d8ca421043224c",
+          "checksumU64": "4027093297576931205",
+          "sourcePath": "sfx/clash_pet_yak_atk_01.ogg",
+          "mappingStatus": "matched_exact",
+          "mappingMethod": "exact asset-map key apk-path:<source path>",
+          "assetKey": "apk-path:sfx/clash_pet_yak_atk_01.ogg",
+          "storagePath": "media-assets/files/sfx/clash_pet_yak_atk_01.ogg",
+          "binarySha256": "919aa5cf2de14e5bf3e828cb10a8832d2bf04f43b6a3f090a8cce314a0c55226",
+          "payloadReference": {
+            "binarySource": "binary-indexes/data__assetdata.scindex.bin",
+            "payloadOffset": 3257272,
+            "payloadSize": 104,
+            "payloadSha256": "eecaa989f62f7e3bb80a379273c0874683b063c21beb9cd17cebd703c3912783"
+          },
+          "pathAndBinaryJoinStatus": "EXACT_SCINDEX_PATH_ASSETMAP_AND_STORED_BINARY",
+          "effectSemanticJoinStatus": "UNRESOLVED_NO_DIRECT_EFFECT_FIELD_TO_SOUND_PATH_RELATION"
+        }
       }
     ],
-    "mappingPolicy": "These three binaries are present and hash-described; their association with Pet effects is name-based only. No direct source-table field-to-path join was found, so keep candidate-only."
+    "mappingPolicy": "Each of the three audio paths is an exact sound-table source_path -> apk-path asset-map -> stored audio binary join. File size/SHA-256 and the 104-byte SCINDEX payload slice are independently verified. The association to DeployEffect/AttackEffect/DieEffect text remains unresolved because no direct effect-field-to-audio-path relation is present in the extracted source tables.",
+    "soundSource": {
+      "path": "assetdata-links/tables/sound/part-0001.json",
+      "blobSha": "3110a29d56ae927a6cfc4649daeff5aa77179dcb",
+      "sourceTable": "sound",
+      "exactRows": 3,
+      "rowIndices": [
+        853,
+        854,
+        855
+      ],
+      "rawPayloadSource": "binary-indexes/data__assetdata.scindex.bin"
+    }
   },
   "provenance": {
     "sourceFiles": [
@@ -868,6 +943,10 @@
       {
         "path": "2d-assets/manifest.json",
         "blobSha": "2bdf68dce4ab60d62d4b76bf1e56f61e6144a082"
+      },
+      {
+        "path": "assetdata-links/tables/sound/part-0001.json",
+        "blobSha": "3110a29d56ae927a6cfc4649daeff5aa77179dcb"
       }
     ],
     "scdbYakRows": [
