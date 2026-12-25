@@ -73,7 +73,13 @@
     "effectLinksForNoArtworkCandidateIds": 152,
     "noDirectVisualReferenceIds": 258,
     "noVisualReferenceRarityIds": 0,
-    "uiExportNameOnlyRarityIds": 0
+    "uiExportNameOnlyRarityIds": 0,
+    "particleEffectEmitterReferences": 1474,
+    "particleEffectEmitterSourceIds": 1474,
+    "particleEffectEmitterExactGlobalIdLinks": 2,
+    "particleEffectEmitterUnresolved": 1472,
+    "particleEffectEmitterAmbiguous": 0,
+    "particleEffectEmitterUniqueNames": 1036
   },
   "idUniverse": {
     "count": 14014,
@@ -95,7 +101,8 @@
     "effectGlobalIdDependencies": "effect-globalid-dependencies.json",
     "projectileVisualExports": "projectile-visual-export-dependencies/manifest.json",
     "noDirectVisualCandidateAudit": "no-direct-visual-candidate-audit.json",
-    "collectionRarityCounterExports": "assetdata-links/tables/movie-clip/part-0001..part-0027.json"
+    "collectionRarityCounterExports": "assetdata-links/tables/movie-clip/part-0001..part-0027.json",
+    "particleEmitterGlobalIdDependencies": "particle-emitter-globalid-dependencies.json"
   },
   "chunks": [
     {
@@ -159,6 +166,7 @@
     "Asset containers are classified separately from renderable 2D artwork. Exact path/UUID/hash metadata does not approve semantic artwork mapping or runtime rendering.",
     "An exact GlobalID-to-GlobalID effect dependency report is stored separately. It contains 1,051 unique case-sensitive Name matches from skin/3D source fields to effects/particle effect identities, 300 unresolved projectile visual references and zero ambiguous exact matches. This is not a binary asset mapping or render approval.",
     "All 300 ProjectileVis/RageProjectileVis/AbilityProjectileVis references now resolve by exact name to csv/skin_projectile_vis and by exact (SWF path, ExportName) to a unique movie-clip record. However 291 references point to 130 SWF containers absent from the supplied APK; only 9 refs (2 stored containers) have source binaries available. The exact dependency links do not fabricate the absent containers or approve runtime rendering.",
-    "Effect dependency coverage expanded to direct GlobalID rows in logic/characters, logic/spells, logic/skins and csv/3d: 2,374 exact unique GlobalID edges, zero unresolved named-effect links and zero ambiguous matches. 1,124 non-reference control/offset values (feature flags, scale/delay settings and numeric offsets) are excluded. The 300 projectile visual fields use the separate exact SWF-export dependency report."
+    "Effect dependency coverage expanded to direct GlobalID rows in logic/characters, logic/spells, logic/skins and csv/3d: 2,374 exact unique GlobalID edges, zero unresolved named-effect links and zero ambiguous matches. 1,124 non-reference control/offset values (feature flags, scale/delay settings and numeric offsets) are excluded. The 300 projectile visual fields use the separate exact SWF-export dependency report.",
+    "Particle effect emitter references are separately indexed: 1,474 Emitter references from csv/particle_effects_3d, only two exact GlobalID matches in particle_emitters_logic and 1,472 unresolved exact-name references. This is not an asset binary gap classification and no fuzzy names are used."
   ]
 }
