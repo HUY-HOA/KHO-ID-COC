@@ -176,7 +176,8 @@ def validate_animation_runtime_evidence(audit: dict[str, Any]) -> None:
             "Offline/Android runtime boundary is not explicit")
     upload = evidence.get("artifactUpload", {})
     require(upload.get("firstAttemptStatus") == "FAILED_INVALID_ARTIFACT_NAME"
-            and upload.get("correctedRetryRunId") == 51847301973,
+            and upload.get("retryStatus") == "PENDING_OFFICIAL_BLENDER_MIRROR_RETRY"
+            and upload.get("correctedRetryRunId") == 51847787633,
             "Animation artifact retry provenance missing or inconsistent")
 
 
