@@ -237,6 +237,33 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
     lod_names = {"sc3d/yak_default_geo.loda1.glb", "sc3d/yak_default_geo.loda2.glb"}
     require(clip_names.issubset(yak_models), "One or more Yak animation GLBs are missing from Odin metadata report")
     require(lod_names.issubset(yak_models), "One or more Yak LOD GLBs are missing from Odin metadata report")
+    # Prove the seven GLB clip paths occur in the exact PetYakDefault animation SCINDEX record.
+    animation_rows = load_json(catalog_root / "scindex-catalog/csv__animations_logic/rows/part-0001.json")
+    animation_row = animation_rows["rows"][452]
+    require(animation_row.get("Name") == "PetYakDefault" and str(animation_row.get("GlobalID")) == "5000452",
+            "PetYakDefault animation logic row / GlobalID mismatch")
+    require(animation_row.get("_x", {}).get("idx") == 4508, "PetYakDefault animation source index mismatch")
+    animation_raw_hex = animation_row.get("_x", {}).get("fbraw", "")
+    require(bool(animation_raw_hex) and len(animation_raw_hex) % 2 == 0, "Animation SCINDEX raw record payload is missing/invalid")
+    animation_raw_ascii = bytes.fromhex(animation_raw_hex).decode("latin-1")
+    animation_state_names = {entry.get("0") for entry in animation_row.get("f0", [])}
+    required_animation_states = {"walk", "idle", "attack", "celebrate", "die", "sleep", "menu", "upgrade", "wardrobe"}
+    require(required_animation_states.issubset(animation_state_names), "PetYakDefault SCINDEX animation states are incomplete")
+    animation_record = audit.get("threeD", {}).get("animationLogicSource", {})
+    require(animation_record.get("globalId") == "5000452" and animation_record.get("rowIndex") == 452
+            and animation_record.get("sourceIndex") == 4508, "Saved animation SCINDEX provenance mismatch")
+    animation_refs = audit.get("threeD", {}).get("animationClipReferences", [])
+    require({x.get("path") for x in animation_refs} == clip_names, "Saved animation source path set differs from the seven GLBs")
+    for ref_item in animation_refs:
+        require(ref_item.get("relationshipStatus") == "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
+                f"Animation relationship is not marked exact: {ref_item.get('path')}")
+        require(ref_item.get("sourceAnimationGlobalId") == "5000452"
+                and ref_item.get("sourceAnimationRowIndex") == 452
+                and ref_item.get("sourceAnimationIndex") == 4508,
+                f"Animation source identity mismatch: {ref_item.get('path')}")
+        require(ref_item.get("path") in animation_raw_ascii, f"Animation path token missing from raw SCINDEX row: {ref_item.get('path')}")
+        require(set(ref_item.get("animationStates", [])).issubset(animation_state_names),
+                f"Animation state is not present in SCINDEX f0 list: {ref_item.get('path')}")
     for name in clip_names:
         model = yak_models[name]
         manifest_item = model_manifest[name]
@@ -300,7 +327,7 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
         "skinIconLinks": 1,
         "petExactSwfExports": len(actual_pet_exports),
         "collectionExactSwfExports": len(actual_collection_exports),
-        "odinAnimationClipCandidates": len(clip_names),
+        "animationClipSourceLinks": len(clip_names),
         "lodCandidates": len(lod_names),
         "audioCandidates": len(yak_audio),
         "unapprovedSkinCandidates": len(yak_skin["candidateLinks"]),
@@ -308,7 +335,7 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
         "notes": [
             "All tested stored binaries match their catalog size/SHA-256.",
             "Pet and Skin GlobalID namespaces remain separate.",
-            "Animation/LOD family members remain candidate links, not direct source-field mappings.",
+            "Seven animation GLB paths are exact tokens in the PetYakDefault animations_logic SCINDEX record; two LOD variants remain candidates.",
             "Audio paths now have exact SCINDEX-to-asset-map-to-binary joins; association to effect-name fields remains unresolved.",
             "2D exports remain UNMAPPED_NEEDS_REVIEW; no artwork/runtime approval was created."
         ]
