@@ -33,7 +33,17 @@
     "standalone3dFiles": 631,
     "glbFiles": 422,
     "verifiedItemArtworkMappings": 0,
-    "runtimeApprovedMappings": 0
+    "runtimeApprovedMappings": 0,
+    "supplementalScindexEntities": 83,
+    "supplementalScindexLinks": 131,
+    "scindexAssetContainerIds": 33,
+    "scindexAssetContainerLinks": 33,
+    "scindex2dAtlasIds": 2,
+    "scindex2dAtlasLinks": 2,
+    "environmentGlobalIds": 48,
+    "environmentTextureReferences": 96,
+    "environmentUniqueTextureAssets": 71,
+    "exactPathAndStoredBinaryLinks": 155
   },
   "idUniverse": {
     "count": 14014,
@@ -47,7 +57,11 @@
     "csv3d": "../3d-assets/3d-table-asset-links.json",
     "sctx2d": "../2d-assets/sctx-source-links.json",
     "twoDManifest": "../2d-assets/manifest.json",
-    "threeDManifest": "../3d-assets/manifest.json"
+    "threeDManifest": "../3d-assets/manifest.json",
+    "scindexAssetsTable": "../tables/csv/assets.json",
+    "scindexEnvironmentTable": "../tables/csv/3d_environment.json",
+    "environmentTextureLinks": "../3d-assets/environment-texture-links.json",
+    "attachmentManifest": "../attachment-assets/manifest.json"
   },
   "chunks": [
     {
@@ -97,6 +111,17 @@
       "recordCount": 181,
       "firstGlobalId": "65000062",
       "lastGlobalId": "69000005"
+    },
+    {
+      "path": "part-0009.json",
+      "recordCount": 83,
+      "firstGlobalId": "72000000",
+      "lastGlobalId": "74000047"
     }
+  ],
+  "notes": [
+    "Supplemental SCINDEX asset-resource IDs from csv/assets are indexed separately from canonical logic-item IDs: 33 .sc containers plus two 2D atlas PNGs. Music/audio IDs in the same source table are deliberately excluded from this visual crosswalk.",
+    "All 48 csv/3d_environment GlobalIDs have two exact diffuse/specular texture references. All 96 source references resolve to 71 unique stored PNG binaries with SHA-256 verified by the existing PNG preview workflow.",
+    "Asset containers are classified separately from renderable 2D artwork. Exact path/UUID/hash metadata does not approve semantic artwork mapping or runtime rendering."
   ]
 }
