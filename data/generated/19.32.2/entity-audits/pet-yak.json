@@ -613,23 +613,37 @@
         "path": "sc3d/yak_default_geo.loda1.glb",
         "uuid": "ec79f249-51c7-61a2-3118-dc3fc50846a8",
         "scdbRowIndex": 6321,
-        "assetType": "SCW",
+        "errorEstimateLOD": 0.1,
         "sizeBytes": 161924,
         "sha256": "41100cf5af562a4ad872119327f07b9cbc32d967c43dc722453355858de305e2",
+        "assetType": "SCW",
         "integrityStatus": "VERIFIED",
         "decodeStatus": "DECODED_METADATA",
-        "relationshipStatus": "CANDIDATE_LOD_VARIANT_BY_EXACT_ASSET_REGISTRY_PATH"
+        "relationshipStatus": "EXACT_SCDB_LOD_FAMILY_METADATA_AND_ASSET_REGISTRY",
+        "sharedTextureDependencies": [
+          "sc3d/yak_default_a.sctx",
+          "sc3d/yak_default_m.sctx",
+          "sc3d/yak_default_n.sctx"
+        ],
+        "directLogicSkinField": false
       },
       {
         "path": "sc3d/yak_default_geo.loda2.glb",
         "uuid": "ec79f249-98c2-619f-1813-dc3fc50546a8",
         "scdbRowIndex": 6322,
-        "assetType": "SCW",
+        "errorEstimateLOD": 0.18,
         "sizeBytes": 130484,
         "sha256": "a25ed39a80ab69a29c14f287e2ef515d579733bf4a0016422711553d3aaf90de",
+        "assetType": "SCW",
         "integrityStatus": "VERIFIED",
         "decodeStatus": "DECODED_METADATA",
-        "relationshipStatus": "CANDIDATE_LOD_VARIANT_BY_EXACT_ASSET_REGISTRY_PATH"
+        "relationshipStatus": "EXACT_SCDB_LOD_FAMILY_METADATA_AND_ASSET_REGISTRY",
+        "sharedTextureDependencies": [
+          "sc3d/yak_default_a.sctx",
+          "sc3d/yak_default_m.sctx",
+          "sc3d/yak_default_n.sctx"
+        ],
+        "directLogicSkinField": false
       }
     ],
     "renderEvidence": {
@@ -924,7 +938,83 @@
           "wardrobe"
         ]
       }
-    ]
+    ],
+    "geometryLodFamily": {
+      "schemaSource": "assets.scdb meta",
+      "sourcePath": "assets-scdb/tables/meta/part-0007.json",
+      "sourceBlobSha": "ff35e400aea4fdddfbfba8a63c3129234ca61a47",
+      "baseGeometry": {
+        "path": "sc3d/yak_default_geo.glb",
+        "uuid": "ec79f249-5e5d-2633-9ecb-235f5bdadd8e",
+        "scdbRowIndex": 6320,
+        "errorEstimateLOD": 0.005,
+        "sizeBytes": 171716,
+        "sha256": "3f71905ae22564e447794e44f219193bf978cc6ba0db4b70ac9d653c8c9b178f"
+      },
+      "sharedTextureDependencies": [
+        "sc3d/yak_default_a.sctx",
+        "sc3d/yak_default_m.sctx",
+        "sc3d/yak_default_n.sctx"
+      ],
+      "members": [
+        {
+          "path": "sc3d/yak_default_geo.loda1.glb",
+          "uuid": "ec79f249-51c7-61a2-3118-dc3fc50846a8",
+          "scdbRowIndex": 6321,
+          "errorEstimateLOD": 0.1,
+          "sizeBytes": 161924,
+          "sha256": "41100cf5af562a4ad872119327f07b9cbc32d967c43dc722453355858de305e2",
+          "assetType": "SCW",
+          "integrityStatus": "VERIFIED",
+          "decodeStatus": "DECODED_METADATA",
+          "decodedOdinStatus": "VALID",
+          "meshCount": 6,
+          "primitiveCount": 6,
+          "nodeCount": 33,
+          "skinCount": 1,
+          "commonTextureDependencies": [
+            "sc3d/yak_default_a.sctx",
+            "sc3d/yak_default_m.sctx",
+            "sc3d/yak_default_n.sctx"
+          ],
+          "relationshipStatus": "EXACT_SCDB_LOD_FAMILY_METADATA_AND_ASSET_REGISTRY",
+          "directLogicSkinField": false
+        },
+        {
+          "path": "sc3d/yak_default_geo.loda2.glb",
+          "uuid": "ec79f249-98c2-619f-1813-dc3fc50546a8",
+          "scdbRowIndex": 6322,
+          "errorEstimateLOD": 0.18,
+          "sizeBytes": 130484,
+          "sha256": "a25ed39a80ab69a29c14f287e2ef515d579733bf4a0016422711553d3aaf90de",
+          "assetType": "SCW",
+          "integrityStatus": "VERIFIED",
+          "decodeStatus": "DECODED_METADATA",
+          "decodedOdinStatus": "VALID",
+          "meshCount": 6,
+          "primitiveCount": 6,
+          "nodeCount": 33,
+          "skinCount": 1,
+          "commonTextureDependencies": [
+            "sc3d/yak_default_a.sctx",
+            "sc3d/yak_default_m.sctx",
+            "sc3d/yak_default_n.sctx"
+          ],
+          "relationshipStatus": "EXACT_SCDB_LOD_FAMILY_METADATA_AND_ASSET_REGISTRY",
+          "directLogicSkinField": false
+        }
+      ],
+      "metadataInterpretation": {
+        "sourceField": "errorEstimateLOD",
+        "base": 0.005,
+        "loda1": 0.1,
+        "loda2": 0.18,
+        "relation": "Base geometry and both LOD rows share identical three textureDependencies and SCDB record layout; LOD suffix, distinct UUID, decoded mesh/skin structure, and errorEstimateLOD values establish the geometry LOD family.",
+        "caution": "LOD1/LOD2 do not appear as separate fields in logic/skins row 93; these are exact SCDB geometry-family relations, not additional direct logic/skins source fields."
+      },
+      "relationshipStatus": "SCDB_METADATA_VERIFIED_LOD_FAMILY",
+      "directLogicFieldStatus": "NO_SEPARATE_LOD_FIELDS_IN_LOGIC_SKINS_ROW_93"
+    }
   },
   "audioCandidates": {
     "manifest": {
@@ -1127,6 +1217,10 @@
       {
         "path": ".github/workflows/audit-pet-yak-ui-sc-export.yml",
         "blobSha": "5a4a96db3f1a494941998b670b0029d401150ee7"
+      },
+      {
+        "path": "assets-scdb/tables/meta/part-0007.json",
+        "blobSha": "ff35e400aea4fdddfbfba8a63c3129234ca61a47"
       }
     ],
     "scdbYakRows": [
