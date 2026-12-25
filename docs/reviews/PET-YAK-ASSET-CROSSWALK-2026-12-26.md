@@ -108,7 +108,7 @@ Crosswalk canonical trong PR #16 hiện có năm candidate links của Skin 5200
 
 - Nguồn APK hiện tại không cung cấp GlobalID trực tiếp cho bản ghi Pet Mighty Yak.
 - Chưa có exact movie-clip export cho `hero_art_pet_yak`.
-- Chưa có direct source-path join từ record animation logic 5000452 tới bảy GLB animation clips.
+- Bảy GLB animation path đã được tìm thấy chính xác trong raw `PetYakDefault` animation SCINDEX record (GlobalID 5000452); chưa có kiểm thử Android/Titan runtime import/playback.
 - Chưa nối ba audio path tới các effect field của Pet bằng một source relation xác định.
 - Canonical artwork mapping vẫn cần duyệt và phê duyệt; visual preview không tự động phê duyệt mapping.
 - Chưa có kiểm thử renderer Titan/Android đầy đủ cho mô hình, texture và animation.
