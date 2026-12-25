@@ -1191,13 +1191,13 @@
     ]
   },
   "remainingGaps": [
-    "The logic/pets source table has no direct GlobalID column for Mighty Yak; do not assign skin GlobalID 52000082 to the Pet entity.",
-    "ArmyTrainingPicture hero_art_pet_yak is present as a source export string but does not resolve to an exact movie-clip row in the current link report.",
-    "The two geometry LOD GLBs remain exact asset-registry/manifest candidates by filename and metadata; no direct LOD reference is exposed in logic/skins row 93 or the PetYakDefault animation record.",
-    "The Animation key PetYakDefault exact-joins to animations_logic SCINDEX row 452 / GlobalID 5000452; the same decoded raw record contains all seven exact yak_default_* animation GLB path tokens. The remaining limitation is runtime import/playback verification, not source-path discovery.",
-    "Three Yak-named audio binaries are stored and hash-verified but are not joined to DeployEffect/AttackEffect/DieEffect via a direct source path; keep candidate-only.",
-    "Named 2D exports have exact container/export joins and rendered previews, but canonical item artwork mappings remain UNMAPPED_NEEDS_REVIEW / NOT_VERIFIED.",
-    "No Titan/Android runtime renderer verification; current 3D preview is offline and static."
+    "The logic/pets source table has no direct GlobalID column for Mighty Yak; do not assign Skin GlobalID 52000082 to the Pet entity.",
+    "ArmyTrainingPicture hero_art_pet_yak is present as source export text and as a string inside the exact sc/ui.sc binary, but its status as a named/renderable SC-Studio resource is awaiting the focused SC v6 parser audit; no movie-clip row is currently linked.",
+    "The two geometry LOD GLBs remain exact asset-registry/manifest candidates by path and metadata; no direct LOD field is exposed in logic/skins row 93 or the PetYakDefault animation SCINDEX record.",
+    "Seven animation GLB paths are exact tokens in the same decoded PetYakDefault animations_logic SCINDEX record (GlobalID 5000452, row 452 / source index 4508); the individual clips have hash-verified Odin metadata, but Android/Titan runtime playback remains untested.",
+    "Three Yak audio paths have exact sound-table rows 853–855, exact apk-path asset-map joins, stored binary SHA-256 and independently verified 104-byte SCINDEX payload slices. The semantic association to DeployEffect/AttackEffect/DieEffect remains unresolved because no direct effect-field-to-audio-path relation is present.",
+    "Named 2D exports have exact container/export joins and SC-Studio offline visual previews, but canonical item artwork mappings remain UNMAPPED_NEEDS_REVIEW / NOT_VERIFIED.",
+    "No Titan/Android runtime renderer verification; current Yak 3D preview is an offline static approximation, and no Android animation playback test has passed."
   ],
   "releaseNote": "This audit is technical metadata derived from the APK snapshot. It does not grant rights to redistribute Supercell game binaries or artwork."
 }
