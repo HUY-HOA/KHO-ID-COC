@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "reportType": "canonical-item-id-visual-crosswalk",
+  "catalog": {
+    "gameDataVersion": "19.32.2",
+    "sourceApkBuildVersion": "19.32.4",
+    "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+    "coverageStatus": "partial"
+  },
+  "summary": {
+    "canonicalItems": 1826,
+    "idsWithAnyVisualCandidates": 969,
+    "idsWith2dCandidates": 969,
+    "idsWith3dCandidates": 339,
+    "idsWithBoth2dAnd3dCandidates": 339,
+    "idsWithoutDirectVisualCandidates": 857,
+    "directCandidateLinks": 3529,
+    "linksClassified2d": 2057,
+    "linksClassified3d": 1472,
+    "otherVisualLinks": 0,
+    "hashMatchedCandidateLinks": 1952,
+    "metadataOnlyCandidateLinks": 1576,
+    "logicSkins3dReferences": 1472,
+    "logicSkins3dGlobalIds": 339,
+    "logicSkins3dReferencesCovered": 1472,
+    "skinIcon2dReferences": 50,
+    "skinIcon2dGlobalIds": 50,
+    "skinIcon2dReferencesCovered": 50,
+    "supplementalCsv3dEntities": 6,
+    "supplementalCsv3dReferences": 24,
+    "noGlobalIdSceneryReferences": 42,
+    "standalone2dFiles": 574,
+    "standalone3dFiles": 631,
+    "glbFiles": 422,
+    "verifiedItemArtworkMappings": 0,
+    "runtimeApprovedMappings": 0
+  },
+  "idUniverse": {
+    "count": 14014,
+    "manifest": "../global-id-index/manifest.json",
+    "note": "Full GlobalID index remains the complete universe; this visual crosswalk contains direct canonical item identities plus six separately sourced csv/3d entities."
+  },
+  "sourceReports": {
+    "canonicalItems": "../artwork-registry/registry.json",
+    "candidateLinks": "../artwork-registry/mapping-candidates.json",
+    "logic3d": "../3d-assets/logic-3d-asset-links.json",
+    "csv3d": "../3d-assets/3d-table-asset-links.json",
+    "sctx2d": "../2d-assets/sctx-source-links.json",
+    "twoDManifest": "../2d-assets/manifest.json",
+    "threeDManifest": "../3d-assets/manifest.json"
+  },
+  "chunks": [
+    {
+      "path": "part-0001.json",
+      "recordCount": 174,
+      "firstGlobalId": "1000000",
+      "lastGlobalId": "4000064"
+    },
+    {
+      "path": "part-0002.json",
+      "recordCount": 141,
+      "firstGlobalId": "4000065",
+      "lastGlobalId": "4000205"
+    },
+    {
+      "path": "part-0003.json",
+      "recordCount": 499,
+      "firstGlobalId": "4000206",
+      "lastGlobalId": "11000349"
+    },
+    {
+      "path": "part-0004.json",
+      "recordCount": 378,
+      "firstGlobalId": "11000350",
+      "lastGlobalId": "52000051"
+    },
+    {
+      "path": "part-0005.json",
+      "recordCount": 126,
+      "firstGlobalId": "52000052",
+      "lastGlobalId": "52000177"
+    },
+    {
+      "path": "part-0006.json",
+      "recordCount": 107,
+      "firstGlobalId": "52000178",
+      "lastGlobalId": "52000284"
+    },
+    {
+      "path": "part-0007.json",
+      "recordCount": 226,
+      "firstGlobalId": "52000285",
+      "lastGlobalId": "65000061"
+    },
+    {
+      "path": "part-0008.json",
+      "recordCount": 181,
+      "firstGlobalId": "65000062",
+      "lastGlobalId": "69000005"
+    }
+  ]
+}
