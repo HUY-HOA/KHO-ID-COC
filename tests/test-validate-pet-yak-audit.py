@@ -19,6 +19,7 @@ validate_pet_skin_identity = VALIDATOR.validate_pet_skin_identity
 validate_sound_assetdata_join = VALIDATOR.validate_sound_assetdata_join
 validate_animation_source_record = VALIDATOR.validate_animation_source_record
 validate_geometry_lod_family = VALIDATOR.validate_geometry_lod_family
+validate_animation_runtime_evidence = VALIDATOR.validate_animation_runtime_evidence
 
 
 class PetSkinIdentityTests(unittest.TestCase):
@@ -150,6 +151,57 @@ class PetYakSoundLinkTests(unittest.TestCase):
         self.row["link"]["mapping_status"] = "candidate"
         with self.assertRaises(AuditError):
             validate_sound_assetdata_join(self.row, self.audio)
+
+
+class PetYakAnimationRuntimeEvidenceTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.audit = {
+            "threeD": {
+                "animationRuntimeEvidence": {
+                    "environment": "OFFLINE_BLENDER",
+                    "blenderVersion": "5.2.5",
+                    "importerCommit": "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4",
+                    "workflowRunId": 51846759401,
+                    "workflowJobId": 160289979563,
+                    "importRetargetStep": "success",
+                    "validationStep": "success",
+                    "resultSummary": {
+                        "clipCount": 7, "retargetedPassCount": 7,
+                        "renderedPreviewCount": 7, "clipsWithMeasuredBoneMotion": 7,
+                        "clipsWithMeasuredVertexMotion": 7,
+                    },
+                    "checks": {
+                        "exactSourceBinarySizeShaVerified": True,
+                        "odinMetadataValidForAllSeven": True,
+                        "actionsHaveFCurvesForAllSeven": True,
+                        "measurableBoneMovementForAllSeven": True,
+                        "measurableVertexMovementForAllSeven": True,
+                        "midpointPreviewRenderedForAllSeven": True,
+                        "externalNetworkCallsAllowed": False,
+                    },
+                    "runtimeScope": "BLENDER_OFFLINE_RETARGET_AND_RENDER_VERIFIED",
+                    "androidTitanRuntime": "NOT_TESTED",
+                    "artifactUpload": {
+                        "firstAttemptStatus": "FAILED_INVALID_ARTIFACT_NAME",
+                        "correctedRetryRunId": 51847301973,
+                        "retryStatus": "PENDING_AT_AUDIT_UPDATE",
+                    },
+                }
+            }
+        }
+
+    def test_seven_offline_retargeted_clips_are_accepted(self) -> None:
+        validate_animation_runtime_evidence(self.audit)
+
+    def test_missing_clip_preview_is_rejected(self) -> None:
+        self.audit["threeD"]["animationRuntimeEvidence"]["resultSummary"]["renderedPreviewCount"] = 6
+        with self.assertRaises(AuditError):
+            validate_animation_runtime_evidence(self.audit)
+
+    def test_android_runtime_is_not_claimed(self) -> None:
+        self.audit["threeD"]["animationRuntimeEvidence"]["androidTitanRuntime"] = "PASS"
+        with self.assertRaises(AuditError):
+            validate_animation_runtime_evidence(self.audit)
 
 
 class PetYakGeometryLodFamilyTests(unittest.TestCase):
