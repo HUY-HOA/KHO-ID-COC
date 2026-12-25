@@ -43,7 +43,14 @@
     "environmentGlobalIds": 48,
     "environmentTextureReferences": 96,
     "environmentUniqueTextureAssets": 71,
-    "exactPathAndStoredBinaryLinks": 155
+    "exactPathAndStoredBinaryLinks": 155,
+    "effectDependencyExactGlobalIdLinks": 1051,
+    "effectDependencySourceGlobalIds": 315,
+    "effectDependencyTargetGlobalIds": 808,
+    "effectDependencyUnresolved": 300,
+    "effectDependencyAmbiguous": 0,
+    "effectDependencyParticle3dLinks": 18,
+    "effectDependencyLogicEffectsLinks": 1033
   },
   "idUniverse": {
     "count": 14014,
@@ -61,7 +68,8 @@
     "scindexAssetsTable": "../tables/csv/assets.json",
     "scindexEnvironmentTable": "../tables/csv/3d_environment.json",
     "environmentTextureLinks": "../3d-assets/environment-texture-links.json",
-    "attachmentManifest": "../attachment-assets/manifest.json"
+    "attachmentManifest": "../attachment-assets/manifest.json",
+    "effectGlobalIdDependencies": "effect-globalid-dependencies.json"
   },
   "chunks": [
     {
@@ -122,6 +130,7 @@
   "notes": [
     "Supplemental SCINDEX asset-resource IDs from csv/assets are indexed separately from canonical logic-item IDs: 33 .sc containers plus two 2D atlas PNGs. Music/audio IDs in the same source table are deliberately excluded from this visual crosswalk.",
     "All 48 csv/3d_environment GlobalIDs have two exact diffuse/specular texture references. All 96 source references resolve to 71 unique stored PNG binaries with SHA-256 verified by the existing PNG preview workflow.",
-    "Asset containers are classified separately from renderable 2D artwork. Exact path/UUID/hash metadata does not approve semantic artwork mapping or runtime rendering."
+    "Asset containers are classified separately from renderable 2D artwork. Exact path/UUID/hash metadata does not approve semantic artwork mapping or runtime rendering.",
+    "An exact GlobalID-to-GlobalID effect dependency report is stored separately. It contains 1,051 unique case-sensitive Name matches from skin/3D source fields to effects/particle effect identities, 300 unresolved projectile visual references and zero ambiguous exact matches. This is not a binary asset mapping or render approval."
   ]
 }
