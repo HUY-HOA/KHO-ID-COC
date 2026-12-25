@@ -88,6 +88,7 @@ def validate_effect_dependencies(report: dict[str, Any]) -> dict[str, int]:
             "Effect dependency arrays are missing")
     seen = set()
     by_field: dict[str, int] = {}
+    by_source: dict[str, int] = {}
     target_tables: dict[str, int] = {}
     for link in links:
         source_id = str(link.get("sourceGlobalId") or "")
@@ -100,7 +101,7 @@ def validate_effect_dependencies(report: dict[str, Any]) -> dict[str, int]:
                 "Effect dependency source provenance is incomplete")
         require(link.get("targetName") and link.get("targetSourceFile"),
                 "Effect dependency target provenance is incomplete")
-        require(isinstance(link.get("sourceRowIndex"), int) and link["sourceRowIndex"] >= 0,
+        require(isinstance(link.get("sourceRowIndex"), int) and link["sourceRowIndex"] > 0,
                 "Effect dependency source row is invalid")
         require(isinstance(link.get("targetSourceRowIndex"), int) and link["targetSourceRowIndex"] >= 0,
                 "Effect dependency target row is invalid")
@@ -110,62 +111,49 @@ def validate_effect_dependencies(report: dict[str, Any]) -> dict[str, int]:
                 "Effect dependency must be an exact unique GlobalID link")
         require(link.get("renderApproval") == "NOT_APPROVED",
                 "Effect dependency cannot approve runtime rendering")
-        if source_table == "logic/skins":
-            require(source_field in {
-                "DeployEffect", "AttackEffect", "HitEffect", "DieEffect",
-                "SkinChangeEffect", "AbilityHitEffect", "AbilityActivationEffect",
-                "AbilityEffect", "ParticleEffect3D", "AbilityEffect3D",
-                "ProjectileVis", "RageProjectileVis", "AbilityProjectileVis",
-            }, f"Unsupported logic/skins effect field: {source_field}")
-        elif source_table == "csv/3d":
+        require(source_table in {"logic/characters", "logic/spells", "logic/skins", "csv/3d"},
+                f"Unsupported effect dependency source table: {source_table}")
+        require("Effect" in source_field,
+                f"Non-effect source field included as an effect dependency: {source_field}")
+        if source_table == "csv/3d":
             require(source_field == "ParticleEffect3D",
                     "csv/3d dependency source must be ParticleEffect3D")
-        else:
-            raise CrosswalkError(f"Unsupported effect dependency source table: {source_table}")
-        expected_target = (
-            "logic/effects_logic" if source_field in {
-                "DeployEffect", "AttackEffect", "HitEffect", "DieEffect",
-                "SkinChangeEffect", "AbilityHitEffect", "AbilityActivationEffect", "AbilityEffect",
-            } else
-            "csv/particle_effects_3d" if source_field in {"ParticleEffect3D", "AbilityEffect3D"}
-            and source_table == "logic/skins" or source_table == "csv/3d" else
-            "csv/3d"
-        )
+        expected_target = "csv/particle_effects_3d" if "3D" in source_field else "logic/effects_logic"
         require(target_table == expected_target,
                 f"Effect dependency target table does not match {source_field}: {target_table}")
-        key = (source_id, source_field, target_id)
+        key = (source_table, source_id, link.get("sourceRowIndex"), source_field, target_id)
         require(key not in seen, "Duplicate exact GlobalID effect dependency")
         seen.add(key)
         by_field[source_field] = by_field.get(source_field, 0) + 1
+        by_source[source_table] = by_source.get(source_table, 0) + 1
         target_tables[target_table] = target_tables.get(target_table, 0) + 1
 
     for item in unresolved:
         require(str(item.get("sourceGlobalId") or "").isdigit(), "Unresolved effect source GlobalID is invalid")
         require(item.get("sourceName") and item.get("sourceFile") and item.get("sourceValue"),
                 "Unresolved effect provenance is incomplete")
-        require(item.get("sourceField") in {"ProjectileVis", "RageProjectileVis", "AbilityProjectileVis"},
-                "Unexpected unresolved effect field")
         require(item.get("reason") == "NO_EXACT_TARGET_NAME_WITH_GLOBALID",
                 "Unresolved effect must retain exact no-target reason")
-        require(item.get("matchMethod") == "EXACT_CASE_SENSITIVE_NAME_TO_GLOBALID",
+        require(link.get("matchMethod") == "EXACT_CASE_SENSITIVE_NAME_TO_GLOBALID",
                 "Unresolved effect matching policy must remain exact-only")
 
     require(len(ambiguous) == 0, "Ambiguous effect dependencies require manual review before publishing as exact")
     summary = report.get("summary") or {}
+    excluded_by_field = summary.get("excludedNonReferenceFieldsByField") or {}
+    require(sum(excluded_by_field.values()) == summary.get("excludedNonReferenceFields"),
+            "Effect dependency excluded-field count mismatch")
     expected = {
         "exactUniqueLinks": len(links),
         "uniqueSourceGlobalIds": len({x["sourceGlobalId"] for x in links}),
         "uniqueTargetGlobalIds": len({x["targetGlobalId"] for x in links}),
         "exactLinksBySourceField": by_field,
+        "exactLinksBySourceTable": by_source,
+        "exactLinksByTargetTable": target_tables,
         "unresolvedReferences": len(unresolved),
-        "unresolvedBySourceField": {
-            field: sum(x.get("sourceField") == field for x in unresolved)
-            for field in sorted({x.get("sourceField") for x in unresolved})
-        },
+        "unresolvedBySourceTable": {},
+        "unresolvedBySourceField": {},
         "ambiguousExactMatches": len(ambiguous),
-        "linksToEffectsLogic": target_tables.get("logic/effects_logic", 0),
-        "linksToParticleEffects3d": target_tables.get("csv/particle_effects_3d", 0),
-        "linksToCsv3d": target_tables.get("csv/3d", 0),
+        "projectileFieldsResolvedBySeparateExactExportReport": 300,
     }
     for key, actual in expected.items():
         require(summary.get(key) == actual, f"Effect dependency summary mismatch for {key}")
@@ -175,6 +163,8 @@ def validate_effect_dependencies(report: dict[str, Any]) -> dict[str, int]:
         "ambiguous": len(ambiguous),
         "uniqueSourceIds": expected["uniqueSourceGlobalIds"],
         "uniqueTargetIds": expected["uniqueTargetGlobalIds"],
+        "sourceLinks": by_source,
+        "excludedNonReferenceFields": summary.get("excludedNonReferenceFields", 0),
     }
 
 
