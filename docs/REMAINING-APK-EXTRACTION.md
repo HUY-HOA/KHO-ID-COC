@@ -419,3 +419,39 @@ Giữ giới hạn rõ: PBR là approximation; character sampler binding và Emi
 Workflow [51676260351](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351) PASS; artifact [17803694062](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351/artifacts/17803694062). Chi tiết: [SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md](reviews/SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md).
 
 Không đánh đồng dependency link với mapping artwork của vật thể: vẫn còn 3 SCTX thuộc SC3D Grand Warden không có direct CSV/UI reference; 0 artwork mapping VERIFIED; overall coverage vẫn partial. Phần swf-texture 781 khóa opaque là namespace SCINDEX riêng, không phải 781 SCTX attachment sidecars vừa hoàn tất.
+
+
+## Cập nhật kiểm toán cuối ngày 25/12/2026 — bằng chứng mới và việc còn thiếu
+
+Workflow batch trên commit `e8710d6f4fbeb3f42bf330330c26badab55f391a` đã PASS 12/12. Báo cáo chi tiết: [FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md](reviews/FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md).
+
+### Phần đã kiểm tra sâu hơn
+
+- **Global ExportNameBase:** 619 source references, 195 source-container/export pairs; 102 exact SCINDEX pairs. 93 pairs không có exact path+name, nhưng đều có cùng tên trong `sc/building_bases.sc`. Đây là candidate-only; không thay thế path gốc.
+- **Builder Base secondary exports:** 335 reference occurrences; 202 có exact pair, 133 không có exact pair. 51 name-only candidates đã được trace qua 2 SC containers; đủ 51 symbol, đủ shape commands, 9 texture indices, 0 traversal errors. Không thay đổi canonical mappings.
+- **Global candidate graph:** 93 source pairs, 89 unique symbols, 89 tìm thấy, 87 có shape commands, 0 traversal errors. Chỉ là bằng chứng candidate.
+- **Builder Base BaseGfx:** 13 buildings, 125 primary level rows; BaseGfx có một sentinel GlobalID `1000043`, 12 công trình còn lại để trống. Không có mapping trực tiếp mới.
+- **Grand Warden Default:** exact geometry + 4 texture maps đã được import/render static trong Blender; 18 meshes, 9.937 vertices, 15.216 polygons, 157 bones; PBR preview approximation, không phải Titan/Android runtime.
+
+### Trạng thái xử lý từng nhóm thiếu
+
+| Nhóm | Trạng thái hiện tại | Hành động đúng |
+|---|---|---|
+| Sound 1.739 refs | Đã kiểm toán; không có exact binary trong audio inventories của APK | Chỉ bổ sung khi có APK snapshot/nguồn được phép mới |
+| SWF 462 binaries | Metadata có; binary vắng trong APK snapshot | Giữ metadata-only |
+| Movie-clip 8.803 rows | Bundle cha vắng trong APK snapshot | Giữ dependency thiếu, không dựng giả |
+| 3D 1.257 refs | Exact UUID/path metadata, không có binary | Giữ metadata-only |
+| SWF-texture 781 keys | Payload/hash đã audit, chưa có schema nối | Giữ `opaque_unmapped` |
+| 3 Grand Warden SCTX | Binary tồn tại, chưa có direct source field | Không gán vào GlobalID theo tên |
+| 3 Town Hall refs | Hai container đều có exact candidate | Giữ `unresolved` |
+| Artwork 857 identities | Chưa có candidate link; 0 VERIFIED mappings toàn registry | Tiếp tục visual/provenance review |
+
+### Cần nguồn nào để bổ sung dữ liệu thực sự
+
+1. APK/game-data snapshot mới do chủ kho cung cấp; lưu thành fingerprint/version mới và so sánh exact path/SHA với bản cũ.
+2. Source field hoặc schema/runtime evidence từ APK xác định duy nhất container cho Town Hall `OverrideExportNameBase`.
+3. Schema/decoder evidence hợp lệ cho 781 SWF-texture keys.
+4. Nguồn Supercell chính thức hoặc quyền bằng văn bản cho binary không có trong APK; không thay thế bằng dump, wiki, private server hay repository bên thứ ba.
+5. Review trực quan có provenance cho candidate artwork; không đổi trạng thái `VERIFIED` chỉ từ file tồn tại/hash/preview.
+
+**Kết luận:** không còn phép kiểm toán hiện có nào được phép tự tạo 462 SWF, 8.803 movie-clip bundle, 1.739 audio hay 1.257 3D binaries vốn không nằm trong APK đã cung cấp. Kho vẫn `partial`; không được tuyên bố hoàn chỉnh 100%.

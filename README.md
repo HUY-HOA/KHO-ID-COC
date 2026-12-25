@@ -51,6 +51,7 @@ Client đọc data/latest.json để xác định fingerprint đang hoạt độ
 11. [Audit phạm vi và provenance của toàn bộ GlobalID](docs/GLOBAL-ID-REFERENCE-AUDIT.md)
 12. [Thông báo giấy phép và dependency bên thứ ba](THIRD-PARTY-NOTICES.md)
 13. [Audit coverage và các mục APK còn thiếu](docs/APK-COVERAGE-AUDIT.md)
+14. [Kiểm toán khoảng trống APK — batch 25/12/2026](docs/reviews/FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |

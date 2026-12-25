@@ -1533,3 +1533,17 @@ event_wwe_chest.sc has a valid SC v6 header and verified source bytes. Its pinne
 Artifact [17803694062](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351/artifacts/17803694062), SHA-256 5b64948742abb785bdd12c6adfc2bd5da14361bfbf4a007620608fba3f449d09, retained until 07/01/2027. Detailed review: [SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md](reviews/SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md).
 
 Scope boundary: these are verified container-to-texture dependencies, not verified item artwork mappings. The separate decoded CSV/UI JSON scan found 161 exact text references among 945 SCTX paths (26/26 2D, 135/138 3D, 0/781 attachments). Three 3D Grand Warden paths still have no exact CSV/UI source link and remain unassigned. Canonical artwork registry remains at 0 VERIFIED mappings; overall catalog coverage remains partial. No source binaries, asset mappings or runtime approvals were modified.
+
+
+## Final APK audit batch — 25/12/2026 (evidence commit e8710d6f4fbeb3f42bf330330c26badab55f391a)
+
+The focused workflow batch on evidence commit `e8710d6f4fbeb3f42bf330330c26badab55f391a` completed **12/12 PASS**. The detailed counts, artifacts and limits are recorded in [FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md](reviews/FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md).
+
+New evidence:
+- Global `ExportNameBase`: 619 source reference rows, 195 unique source-container/export pairs; 102 exact SCINDEX pairs and 93 missing exact pairs. All 93 have same-name candidates in `sc/building_bases.sc`, but the container relation is not exact, so they remain candidates only.
+- Builder Base secondary export crosswalk: 335 references, 202 exact, 133 without exact SCINDEX pair. Fifty-one name-only candidates were traced through two SC containers; all exist, all have shape commands, nine texture indices, zero traversal errors. No runtime mapping was created.
+- All-game candidate graph: 93 source pairs, 89 unique symbols, 89 found, 87 with shape commands, zero traversal errors; one candidate texture index. Candidate-only.
+- BaseGfx audit: 13 Builder Base buildings, 125 primary level rows; one non-empty BaseGfx is a sentinel (GlobalID `1000043`), the other 12 are blank.
+- Grand Warden Default exact-source preview: five source files size/SHA verified, four SCTX maps decoded, 18 meshes, 9,937 vertices, 15,216 polygons, one armature/157 bones and one offline static render. Not Titan/Android runtime and not artwork approval.
+
+No new canonical mapping can safely be promoted from this evidence. Three Town Hall refs remain ambiguous; three Grand Warden SCTX paths remain unlinked; 462 SWF, 8,803 movie-clip bundle, 1,739 sound and 1,257 3D binary gaps remain limited by the supplied APK snapshot. Overall coverage remains `partial`.
