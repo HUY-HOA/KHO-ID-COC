@@ -120,10 +120,7 @@ class CrosswalkValidatorTests(unittest.TestCase):
         self.assertEqual(result["referencesToStoredSwfBinaries"], 1)
 
     def test_rejects_projectile_export_name_mismatch(self):
-        test = self.test_accepts_exact_projectile_export_with_stored_binary
-        import inspect
-        source = inspect.getsource(test)
-        # A separate fixture is built explicitly to ensure a wrong export cannot pass as exact.
+        # A separate fixture ensures a wrong export cannot pass as exact.
         payload = {
             "recordCount": 1,
             "records": [{
