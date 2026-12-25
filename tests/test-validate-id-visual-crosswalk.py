@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.validate_id_visual_crosswalk import CrosswalkError, validate_payload
+from scripts.validate_id_visual_crosswalk import CrosswalkError, validate_effect_dependencies, validate_payload
 
 
 def fixture():
@@ -78,6 +78,64 @@ def fixture():
 
 
 class CrosswalkValidatorTests(unittest.TestCase):
+    def test_accepts_exact_globalid_effect_dependency(self):
+        report = {
+            "schemaVersion": 1,
+            "reportType": "exact-globalid-effect-dependencies",
+            "catalog": {"gameDataVersion": "19.32.2", "sourceApkBuildVersion": "19.32.4",
+                        "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"},
+            "matchPolicy": "Exact case-sensitive Name equality to a row with a direct GlobalID; no normalization, fuzzy matching, substring matching, or guessed IDs.",
+            "links": [{
+                "sourceGlobalId": "52000000", "sourceName": "BarbarianKingDefault",
+                "sourceTable": "logic/skins", "sourceFile": "logic/skins.csv",
+                "sourceRowIndex": 3, "sourceField": "DeployEffect",
+                "sourceValue": "Barbarian King Deploy", "targetTable": "logic/effects_logic",
+                "targetSourceFile": "logic/effects_logic.scindex", "targetGlobalId": "9000230",
+                "targetName": "Barbarian King Deploy", "targetSourceRowIndex": 536,
+                "matchMethod": "EXACT_CASE_SENSITIVE_NAME_TO_GLOBALID",
+                "status": "EXACT_UNIQUE_GLOBALID_LINK", "renderApproval": "NOT_APPROVED"
+            }],
+            "unresolved": [], "ambiguous": [],
+            "summary": {
+                "exactUniqueLinks": 1, "uniqueSourceGlobalIds": 1, "uniqueTargetGlobalIds": 1,
+                "exactLinksBySourceField": {"DeployEffect": 1},
+                "unresolvedReferences": 0, "unresolvedBySourceField": {},
+                "ambiguousExactMatches": 0, "linksToEffectsLogic": 1,
+                "linksToParticleEffects3d": 0, "linksToCsv3d": 0
+            }
+        }
+        result = validate_effect_dependencies(report)
+        self.assertEqual(result["exactLinks"], 1)
+        self.assertEqual(result["uniqueTargetIds"], 1)
+
+    def test_rejects_fuzzy_effect_dependency(self):
+        report = {
+            "schemaVersion": 1, "reportType": "exact-globalid-effect-dependencies",
+            "catalog": {"gameDataVersion": "19.32.2", "sourceApkBuildVersion": "19.32.4",
+                        "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"},
+            "matchPolicy": "Exact case-sensitive Name equality to a row with a direct GlobalID; no normalization, fuzzy matching, substring matching, or guessed IDs.",
+            "links": [{
+                "sourceGlobalId": "52000000", "sourceName": "BarbarianKingDefault",
+                "sourceTable": "logic/skins", "sourceFile": "logic/skins.csv",
+                "sourceRowIndex": 3, "sourceField": "DeployEffect",
+                "sourceValue": "Barbarian King Deploy", "targetTable": "logic/effects_logic",
+                "targetSourceFile": "logic/effects_logic.scindex", "targetGlobalId": "9000230",
+                "targetName": "Barbarian King Deploy", "targetSourceRowIndex": 536,
+                "matchMethod": "FUZZY_NAME_MATCH", "status": "EXACT_UNIQUE_GLOBALID_LINK",
+                "renderApproval": "NOT_APPROVED"
+            }],
+            "unresolved": [], "ambiguous": [],
+            "summary": {
+                "exactUniqueLinks": 1, "uniqueSourceGlobalIds": 1, "uniqueTargetGlobalIds": 1,
+                "exactLinksBySourceField": {"DeployEffect": 1},
+                "unresolvedReferences": 0, "unresolvedBySourceField": {},
+                "ambiguousExactMatches": 0, "linksToEffectsLogic": 1,
+                "linksToParticleEffects3d": 0, "linksToCsv3d": 0
+            }
+        }
+        with self.assertRaisesRegex(CrosswalkError, "exact case-sensitive matching"):
+            validate_effect_dependencies(report)
+
     def test_valid_candidate_crosswalk(self):
         manifest, chunks, unbound = fixture()
         result = validate_payload(manifest, chunks, unbound)
