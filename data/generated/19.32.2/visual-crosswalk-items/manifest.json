@@ -9,13 +9,13 @@
   },
   "summary": {
     "canonicalItems": 1826,
-    "idsWithAnyVisualCandidates": 969,
-    "idsWith2dCandidates": 969,
+    "idsWithAnyVisualCandidates": 973,
+    "idsWith2dCandidates": 973,
     "idsWith3dCandidates": 339,
     "idsWithBoth2dAnd3dCandidates": 339,
-    "idsWithoutDirectVisualCandidates": 857,
-    "directCandidateLinks": 3529,
-    "linksClassified2d": 2057,
+    "idsWithoutDirectVisualCandidates": 853,
+    "directCandidateLinks": 3533,
+    "linksClassified2d": 2061,
     "linksClassified3d": 1472,
     "otherVisualLinks": 0,
     "hashMatchedCandidateLinks": 1952,
@@ -43,7 +43,7 @@
     "environmentGlobalIds": 48,
     "environmentTextureReferences": 96,
     "environmentUniqueTextureAssets": 71,
-    "exactPathAndStoredBinaryLinks": 155,
+    "exactPathAndStoredBinaryLinks": 159,
     "effectDependencyExactGlobalIdLinks": 2374,
     "effectDependencySourceGlobalIds": 641,
     "effectDependencyTargetGlobalIds": 1477,
@@ -67,13 +67,13 @@
     "effectDependencySpellSourceLinks": 251,
     "effectDependencySkinSourceLinks": 1290,
     "effectDependencyCsv3dSourceLinks": 4,
-    "noDirectVisualCandidateAuditEntries": 857,
+    "noDirectVisualCandidateAuditEntries": 853,
     "nonVisualProgressionIds": 500,
     "effectOnlyNoArtworkCandidateIds": 91,
     "effectLinksForNoArtworkCandidateIds": 152,
     "noDirectVisualReferenceIds": 258,
-    "noVisualReferenceRarityIds": 4,
-    "uiExportNameOnlyRarityIds": 4
+    "noVisualReferenceRarityIds": 0,
+    "uiExportNameOnlyRarityIds": 0
   },
   "idUniverse": {
     "count": 14014,
@@ -94,7 +94,8 @@
     "attachmentManifest": "../attachment-assets/manifest.json",
     "effectGlobalIdDependencies": "effect-globalid-dependencies.json",
     "projectileVisualExports": "projectile-visual-export-dependencies/manifest.json",
-    "noDirectVisualCandidateAudit": "no-direct-visual-candidate-audit.json"
+    "noDirectVisualCandidateAudit": "no-direct-visual-candidate-audit.json",
+    "collectionRarityCounterExports": "assetdata-links/tables/movie-clip/part-0001..part-0027.json"
   },
   "chunks": [
     {
