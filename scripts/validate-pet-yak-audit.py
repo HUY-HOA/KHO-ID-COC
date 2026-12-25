@@ -95,6 +95,34 @@ def validate_sound_assetdata_join(sound_record: dict[str, Any], audio_item: dict
                 f"Saved SCINDEX sound payload evidence differs: {source_key}")
 
 
+def validate_animation_source_record(
+    animation_row: dict[str, Any], clip_paths: set[str], saved_source: dict[str, Any]
+) -> set[str]:
+    """Check that exact clip path tokens coexist in the referenced animation SCINDEX record."""
+    require(animation_row.get("Name") == "PetYakDefault", "Animation SCINDEX row name mismatch")
+    require(str(animation_row.get("GlobalID")) == "5000452", "Animation SCINDEX GlobalID mismatch")
+    require(animation_row.get("_x", {}).get("idx") == 4508, "Animation SCINDEX source index mismatch")
+    raw_hex = animation_row.get("_x", {}).get("fbraw", "")
+    require(bool(raw_hex) and len(raw_hex) % 2 == 0, "Animation SCINDEX raw record payload is missing/invalid")
+    try:
+        raw_ascii = bytes.fromhex(raw_hex).decode("latin-1")
+    except ValueError as exc:
+        raise AuditError("Animation SCINDEX raw record is not valid hexadecimal") from exc
+    states = {entry.get("0") for entry in animation_row.get("f0", [])}
+    required_states = {"walk", "idle", "attack", "celebrate", "die", "sleep", "menu", "upgrade", "wardrobe"}
+    require(required_states.issubset(states), "PetYakDefault SCINDEX animation states are incomplete")
+    require(all(path in raw_ascii for path in clip_paths),
+            "One or more exact GLB path tokens are absent from the PetYakDefault SCINDEX record")
+    require(saved_source.get("globalId") == "5000452" and saved_source.get("rowIndex") == 452
+            and saved_source.get("sourceIndex") == 4508,
+            "Saved animation SCINDEX provenance mismatch")
+    require(set(saved_source.get("stateNames", [])) == required_states,
+            "Saved animation state inventory differs from the SCINDEX row")
+    require(set(saved_source.get("exactClipPathTokens", [])) == clip_paths,
+            "Saved exact animation path set differs from the SCINDEX record")
+    return states
+
+
 def records_by_row(report: dict[str, Any], row_index: int) -> dict[str, Any]:
     rows = report.get("rows", [])
     for row in rows:
@@ -237,33 +265,22 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
     lod_names = {"sc3d/yak_default_geo.loda1.glb", "sc3d/yak_default_geo.loda2.glb"}
     require(clip_names.issubset(yak_models), "One or more Yak animation GLBs are missing from Odin metadata report")
     require(lod_names.issubset(yak_models), "One or more Yak LOD GLBs are missing from Odin metadata report")
-    # Prove the seven GLB clip paths occur in the exact PetYakDefault animation SCINDEX record.
+    # Prove the seven GLB path tokens occur in the exact PetYakDefault animation SCINDEX record.
     animation_rows = load_json(catalog_root / "scindex-catalog/csv__animations_logic/rows/part-0001.json")
     animation_row = animation_rows["rows"][452]
-    require(animation_row.get("Name") == "PetYakDefault" and str(animation_row.get("GlobalID")) == "5000452",
-            "PetYakDefault animation logic row / GlobalID mismatch")
-    require(animation_row.get("_x", {}).get("idx") == 4508, "PetYakDefault animation source index mismatch")
-    animation_raw_hex = animation_row.get("_x", {}).get("fbraw", "")
-    require(bool(animation_raw_hex) and len(animation_raw_hex) % 2 == 0, "Animation SCINDEX raw record payload is missing/invalid")
-    animation_raw_ascii = bytes.fromhex(animation_raw_hex).decode("latin-1")
-    animation_state_names = {entry.get("0") for entry in animation_row.get("f0", [])}
-    required_animation_states = {"walk", "idle", "attack", "celebrate", "die", "sleep", "menu", "upgrade", "wardrobe"}
-    require(required_animation_states.issubset(animation_state_names), "PetYakDefault SCINDEX animation states are incomplete")
     animation_record = audit.get("threeD", {}).get("animationLogicSource", {})
-    require(animation_record.get("globalId") == "5000452" and animation_record.get("rowIndex") == 452
-            and animation_record.get("sourceIndex") == 4508, "Saved animation SCINDEX provenance mismatch")
     animation_refs = audit.get("threeD", {}).get("animationClipReferences", [])
     require({x.get("path") for x in animation_refs} == clip_names, "Saved animation source path set differs from the seven GLBs")
+    animation_state_names = validate_animation_source_record(animation_row, clip_names, animation_record)
     for ref_item in animation_refs:
-        require(ref_item.get("relationshipStatus") == "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
-                f"Animation relationship is not marked exact: {ref_item.get('path')}")
+        require(ref_item.get("relationshipStatus") == "EXACT_GLB_PATH_TOKEN_IN_SAME_SCINDEX_ANIMATION_RECORD",
+                f"Animation relationship is not marked as same-record exact: {ref_item.get('path')}")
         require(ref_item.get("sourceAnimationGlobalId") == "5000452"
                 and ref_item.get("sourceAnimationRowIndex") == 452
                 and ref_item.get("sourceAnimationIndex") == 4508,
                 f"Animation source identity mismatch: {ref_item.get('path')}")
-        require(ref_item.get("path") in animation_raw_ascii, f"Animation path token missing from raw SCINDEX row: {ref_item.get('path')}")
-        require(set(ref_item.get("animationStates", [])).issubset(animation_state_names),
-                f"Animation state is not present in SCINDEX f0 list: {ref_item.get('path')}")
+        require(set(ref_item.get("sourceStateNamesPresent", [])) == animation_state_names,
+                f"Animation state inventory mismatch: {ref_item.get('path')}")
     for name in clip_names:
         model = yak_models[name]
         manifest_item = model_manifest[name]
