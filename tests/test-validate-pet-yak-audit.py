@@ -163,6 +163,7 @@ class PetYakAnimationRuntimeEvidenceTests(unittest.TestCase):
                     "importerCommit": "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4",
                     "workflowRunId": 51854516080,
                     "workflowJobId": 160314889275,
+                    "workflowJobConclusion": "success",
                     "importRetargetStep": "success",
                     "validationStep": "success",
                     "resultSummary": {
