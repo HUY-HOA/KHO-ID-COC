@@ -1,0 +1,61 @@
+name: Validate Mighty Yak entity and asset audit
+
+on:
+  pull_request:
+    paths:
+      - "data/generated/19.32.2/entity-audits/pet-yak.json"
+      - "data/generated/19.32.2/tables/logic/pets.json"
+      - "data/generated/19.32.2/tables/logic/skins.json"
+      - "data/generated/19.32.2/logic-asset-links/tables/logic_pets/**"
+      - "data/generated/19.32.2/logic-asset-links/tables/logic_skins/**"
+      - "data/generated/19.32.2/logic-asset-links/tables/logic_collection_items/**"
+      - "data/generated/19.32.2/3d-assets/**"
+      - "data/generated/19.32.2/2d-assets/**"
+      - "data/generated/19.32.2/attachment-assets/**"
+      - "data/generated/19.32.2/media-assets/**"
+      - "data/generated/19.32.2/visual-crosswalk-items/part-0005.json"
+      - "scripts/validate-pet-yak-audit.py"
+      - "tests/test-validate-pet-yak-audit.py"
+      - ".github/workflows/validate-pet-yak-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/generated/19.32.2/entity-audits/pet-yak.json"
+      - "scripts/validate-pet-yak-audit.py"
+      - "tests/test-validate-pet-yak-audit.py"
+      - ".github/workflows/validate-pet-yak-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pet-yak-audit-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile validator and tests
+        run: |
+          python3 -m py_compile scripts/validate-pet-yak-audit.py
+          python3 -m py_compile tests/test-validate-pet-yak-audit.py
+
+      - name: Run namespace regression tests
+        run: python3 tests/test-validate-pet-yak-audit.py -v
+
+      - name: Validate source records and stored binary hashes
+        run: |
+          python3 scripts/validate-pet-yak-audit.py \
+            --catalog-root data/generated/19.32.2 \
+            --audit-file data/generated/19.32.2/entity-audits/pet-yak.json \
+            --crosswalk-file data/generated/19.32.2/visual-crosswalk-items/part-0005.json
