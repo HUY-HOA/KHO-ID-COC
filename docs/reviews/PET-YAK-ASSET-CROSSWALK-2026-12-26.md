@@ -83,13 +83,17 @@ Workflow Pet Yak static preview **51670153282** đã PASS. Artifact **1780136886
 
 ## 5. Âm thanh
 
-Ba file có mặt trong `media-assets/attachments-manifest.json`, có stored binary và SHA-256:
+Ba tệp audio có binary trong APK snapshot và đều có SHA-256/size đã đối chiếu. Lượt audit bổ sung đã tìm được **bản ghi exact trong bảng `assetdata.scindex/sound`** cho cả ba:
 
-- `sfx/clash_pet_yak_atk_01.ogg`
-- `sfx/clash_pet_yak_dep_01.ogg`
-- `sfx/clash_pet_yak_die_01.ogg`
+| Hiệu ứng tên tệp | Sound row | Asset key | Kích thước file | SHA-256 |
+|---|---:|---|---:|---|
+| `clash_pet_yak_atk_01.ogg` | 853 | `apk-path:sfx/clash_pet_yak_atk_01.ogg` | 11.701 B | `919aa5cf2de14e5bf3e828cb10a8832d2bf04f43b6a3f090a8cce314a0c55226` |
+| `clash_pet_yak_dep_01.ogg` | 854 | `apk-path:sfx/clash_pet_yak_dep_01.ogg` | 10.694 B | `1fbd92eac95ded211e310eb9b9ed614aafda05d04f876cced301cbdce6a133b3` |
+| `clash_pet_yak_die_01.ogg` | 855 | `apk-path:sfx/clash_pet_yak_die_01.ogg` | 12.654 B | `0f76d386481e99d65d248b38a67d8e627c29aa7fd80c25103c654645ef8bed10` |
 
-Chúng được lưu là **name-based candidates**. Chưa có direct source row nối ba path này tới `Bulldozer Attack`, `Bulldozer Deploy` và `Bulldozer Die`. Không gán mapping âm thanh theo suy đoán tên.
+Mỗi hàng có thêm source key 128-bit, checksum, payload offset/size/SHA-256 trong binary `binary-indexes/data__assetdata.scindex.bin`. Validator kiểm tra liên tục ba bước: sound-table `source_path` khớp tuyệt đối → asset-map key/path/storage/SHA khớp → 104-byte SCINDEX payload slice có SHA-256 đúng; đồng thời hash lại file OGG đã lưu.
+
+**Giới hạn còn lại:** đây là exact liên kết giữa SCINDEX sound row, APK path và binary; nó chưa chứng minh rằng file nào được gọi trực tiếp bởi các trường `Bulldozer Deploy`, `Bulldozer Attack` hoặc `Bulldozer Die`. Không có quan hệ source-field-to-audio-path trực tiếp trong các bảng logic hiện có, nên ba quan hệ ngữ nghĩa với effect vẫn để unresolved, không gán theo tên.
 
 ## 6. Quy tắc trạng thái trong kho
 
