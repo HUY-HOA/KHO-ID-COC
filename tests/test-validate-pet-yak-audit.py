@@ -183,8 +183,8 @@ class PetYakAnimationRuntimeEvidenceTests(unittest.TestCase):
                     "androidTitanRuntime": "NOT_TESTED",
                     "artifactUpload": {
                         "firstAttemptStatus": "FAILED_INVALID_ARTIFACT_NAME",
-                        "correctedRetryRunId": 51847301973,
-                        "retryStatus": "PENDING_AT_AUDIT_UPDATE",
+                        "correctedRetryRunId": 51847787633,
+                        "retryStatus": "PENDING_OFFICIAL_BLENDER_MIRROR_RETRY",
                     },
                 }
             }
