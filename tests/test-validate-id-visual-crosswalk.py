@@ -177,9 +177,12 @@ class CrosswalkValidatorTests(unittest.TestCase):
             "summary": {
                 "exactUniqueLinks": 1, "uniqueSourceGlobalIds": 1, "uniqueTargetGlobalIds": 1,
                 "exactLinksBySourceField": {"DeployEffect": 1},
-                "unresolvedReferences": 0, "unresolvedBySourceField": {},
-                "ambiguousExactMatches": 0, "linksToEffectsLogic": 1,
-                "linksToParticleEffects3d": 0, "linksToCsv3d": 0
+                "exactLinksBySourceTable": {"logic/skins": 1},
+                "exactLinksByTargetTable": {"logic/effects_logic": 1},
+                "unresolvedReferences": 0, "unresolvedBySourceTable": {}, "unresolvedBySourceField": {},
+                "ambiguousExactMatches": 0,
+                "excludedNonReferenceFields": 0, "excludedNonReferenceFieldsByField": {},
+                "projectileFieldsResolvedBySeparateExactExportReport": 300
             }
         }
         result = validate_effect_dependencies(report)
@@ -206,9 +209,12 @@ class CrosswalkValidatorTests(unittest.TestCase):
             "summary": {
                 "exactUniqueLinks": 1, "uniqueSourceGlobalIds": 1, "uniqueTargetGlobalIds": 1,
                 "exactLinksBySourceField": {"DeployEffect": 1},
-                "unresolvedReferences": 0, "unresolvedBySourceField": {},
-                "ambiguousExactMatches": 0, "linksToEffectsLogic": 1,
-                "linksToParticleEffects3d": 0, "linksToCsv3d": 0
+                "exactLinksBySourceTable": {"logic/skins": 1},
+                "exactLinksByTargetTable": {"logic/effects_logic": 1},
+                "unresolvedReferences": 0, "unresolvedBySourceTable": {}, "unresolvedBySourceField": {},
+                "ambiguousExactMatches": 0,
+                "excludedNonReferenceFields": 0, "excludedNonReferenceFieldsByField": {},
+                "projectileFieldsResolvedBySeparateExactExportReport": 300
             }
         }
         with self.assertRaisesRegex(CrosswalkError, "exact case-sensitive matching"):
