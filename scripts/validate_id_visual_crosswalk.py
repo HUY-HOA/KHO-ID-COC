@@ -480,6 +480,7 @@ def validate_particle_emitter_dependencies(report: dict[str, Any]) -> dict[str, 
         require(summary.get(key) == actual, f"Particle-emitter summary mismatch for {key}")
     return {
         "sourceReferences": expected["sourceReferences"],
+        "uniqueSourceParticleEffectIds": len(source_ids),
         "exactLinks": len(links),
         "unresolved": len(unresolved),
         "ambiguous": len(ambiguous),
