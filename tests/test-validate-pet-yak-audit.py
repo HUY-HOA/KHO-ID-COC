@@ -16,6 +16,7 @@ VALIDATOR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VALIDATOR)
 AuditError = VALIDATOR.AuditError
 validate_pet_skin_identity = VALIDATOR.validate_pet_skin_identity
+validate_sound_assetdata_join = VALIDATOR.validate_sound_assetdata_join
 
 
 class PetSkinIdentityTests(unittest.TestCase):
@@ -48,6 +49,66 @@ class PetSkinIdentityTests(unittest.TestCase):
         self.pet["tid"] = ""
         with self.assertRaises(AuditError):
             validate_pet_skin_identity(self.pet, self.skin)
+
+
+class PetYakSoundLinkTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.audio = {
+            "path": "sfx/clash_pet_yak_atk_01.ogg",
+            "storagePath": "media-assets/files/sfx/clash_pet_yak_atk_01.ogg",
+            "sha256": "a" * 64,
+            "assetdataSoundReference": {
+                "sourceRowIndex": 853,
+                "sourceKeyIndex": 29112,
+                "sourceKeyHex": "8eb1d954b6c27c1a81d8ca421043224c",
+                "payloadReference": {
+                    "binarySource": "binary-indexes/data__assetdata.scindex.bin",
+                    "payloadOffset": 3257272,
+                    "payloadSize": 104,
+                    "payloadSha256": "b" * 64,
+                },
+            },
+        }
+        self.row = {
+            "source_table": "sound",
+            "source_row_index": 853,
+            "source_key_index": 29112,
+            "source_key_hex": "8eb1d954b6c27c1a81d8ca421043224c",
+            "source_path": self.audio["path"],
+            "link": {
+                "mapping_status": "matched_exact",
+                "asset_map": {
+                    "asset_key": "apk-path:" + self.audio["path"],
+                    "asset_path": self.audio["path"],
+                    "storage_path": self.audio["storagePath"],
+                    "sha256": self.audio["sha256"],
+                },
+            },
+            "payload_reference": {
+                "binary_source": "binary-indexes/data__assetdata.scindex.bin",
+                "payload_offset": 3257272,
+                "payload_size": 104,
+                "payload_sha256": "b" * 64,
+            },
+        }
+
+    def test_exact_sound_path_assetmap_and_payload_evidence(self) -> None:
+        validate_sound_assetdata_join(self.row, self.audio)
+
+    def test_sound_path_must_match_exactly(self) -> None:
+        self.row["source_path"] = "sfx/other.ogg"
+        with self.assertRaises(AuditError):
+            validate_sound_assetdata_join(self.row, self.audio)
+
+    def test_sound_asset_hash_must_match_audio_manifest(self) -> None:
+        self.row["link"]["asset_map"]["sha256"] = "c" * 64
+        with self.assertRaises(AuditError):
+            validate_sound_assetdata_join(self.row, self.audio)
+
+    def test_unverified_sound_mapping_is_rejected(self) -> None:
+        self.row["link"]["mapping_status"] = "candidate"
+        with self.assertRaises(AuditError):
+            validate_sound_assetdata_join(self.row, self.audio)
 
 
 if __name__ == "__main__":
