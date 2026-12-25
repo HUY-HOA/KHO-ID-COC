@@ -134,7 +134,7 @@ def validate_effect_dependencies(report: dict[str, Any]) -> dict[str, int]:
                 "Unresolved effect provenance is incomplete")
         require(item.get("reason") == "NO_EXACT_TARGET_NAME_WITH_GLOBALID",
                 "Unresolved effect must retain exact no-target reason")
-        require(link.get("matchMethod") == "EXACT_CASE_SENSITIVE_NAME_TO_GLOBALID",
+        require(item.get("matchMethod") == "EXACT_CASE_SENSITIVE_NAME_TO_GLOBALID",
                 "Unresolved effect matching policy must remain exact-only")
 
     require(len(ambiguous) == 0, "Ambiguous effect dependencies require manual review before publishing as exact")
@@ -581,6 +581,22 @@ def validate_directory(crosswalk_root: Path) -> dict[str, int]:
     }.items():
         require(manifest_summary.get(manifest_key) == projectile_summary[key],
                 f"Crosswalk manifest projectile dependency mismatch for {manifest_key}")
+
+    expected_effects = {
+        "effectDependencyExactGlobalIdLinks": dependency_summary["exactLinks"],
+        "effectDependencySourceGlobalIds": dependency_summary["uniqueSourceIds"],
+        "effectDependencyTargetGlobalIds": dependency_summary["uniqueTargetIds"],
+        "effectDependencyUnresolved": dependency_summary["unresolved"],
+        "effectDependencyAmbiguous": dependency_summary["ambiguous"],
+        "effectDependencyCharacterSourceLinks": dependency_summary["sourceLinks"].get("logic/characters", 0),
+        "effectDependencySpellSourceLinks": dependency_summary["sourceLinks"].get("logic/spells", 0),
+        "effectDependencySkinSourceLinks": dependency_summary["sourceLinks"].get("logic/skins", 0),
+        "effectDependencyCsv3dSourceLinks": dependency_summary["sourceLinks"].get("csv/3d", 0),
+        "effectDependencyExcludedNonReferenceFields": dependency_summary["excludedNonReferenceFields"],
+    }
+    for key, actual in expected_effects.items():
+        require(manifest_summary.get(key) == actual,
+                f"Crosswalk manifest effect dependency mismatch for {key}")
     result["projectileVisualDependencies"] = projectile_summary["sourceReferences"]
     result["projectileVisualExactExports"] = projectile_summary["exactMovieClipExports"]
     result["projectileVisualRefsWithMissingBinary"] = projectile_summary["referencesToMissingSwfBinaries"]
