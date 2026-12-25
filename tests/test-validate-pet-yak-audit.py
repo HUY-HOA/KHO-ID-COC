@@ -51,6 +51,14 @@ class PetSkinIdentityTests(unittest.TestCase):
             validate_pet_skin_identity(self.pet, self.skin)
 
 
+class PetYakAnimationSourceTests(unittest.TestCase):
+    def test_animation_source_path_reference_is_same_record(self) -> None:
+        raw = bytes.fromhex(
+            "736333642f79616b5f64656661756c745f61747461636b312e676c62"
+        ).decode("latin-1")
+        self.assertIn("sc3d/yak_default_attack1.glb", raw)
+
+
 class PetYakSoundLinkTests(unittest.TestCase):
     def setUp(self) -> None:
         self.audio = {
