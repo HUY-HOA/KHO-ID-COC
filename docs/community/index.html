@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b1020">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <meta name="description" content="Tra cứu GlobalID và catalog tài nguyên Clash of Clans đã được công bố trên GitHub.">
@@ -26,7 +27,7 @@
 
   <main>
     <section class="intro">
-      <p class="eyebrow">GITHUB-PUBLISHED · VERSIONED · TRACEABLE</p>
+      <p class="eyebrow">GITHUB-BASED · VERSIONED · TRACEABLE</p>
       <h2>Tra cứu ID và tài nguyên từ một nơi</h2>
       <p class="intro-copy">Tìm GlobalID, tên nội bộ, TID, bảng nguồn và những file asset có liên kết được ghi nhận trong catalog APK hiện hành.</p>
       <p class="intro-copy">Website đọc trực tiếp catalog và tài nguyên đã công bố từ GitHub. Website không gọi API Worker làm trung gian và không nhận tải lên hoặc phân phối APK game gốc.</p>
@@ -121,7 +122,13 @@
   </main>
 
   <footer>
-    <p>Kho dữ liệu độc lập, không được Supercell chứng thực. Catalog được xử lý và lưu trên GitHub; website chỉ hiển thị dữ liệu và asset đã công bố, không nhận tải lên hoặc phân phối APK game gốc.</p>
+    <p>Kho dữ liệu độc lập, không được Supercell chứng thực. Catalog được xử lý và lưu trên GitHub; PWA chỉ đọc catalog trực tiếp từ GitHub.</p>
+    <p id="fan-content-notice" class="policy-notice">
+      Đây là tư liệu không chính thức và không được Supercell chứng thực.
+      Để biết thêm thông tin, vui lòng xem
+      <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noopener noreferrer">Chính sách Nội dung tạo bởi Người hâm mộ của Supercell</a>.
+    </p>
+    <p>Trang có thể hiển thị ảnh raster để nhận diện tài nguyên; nút tải trực tiếp binary game đang tắt trong khi rà soát quyền phân phối. Việc hiển thị không có nghĩa tài nguyên được cấp phép tái sử dụng hoặc phân phối.</p>
     <p><a href="../INTEGRATION.md">Tài liệu tích hợp</a> · <a href="../CURRENT-STATUS.md">Trạng thái kỹ thuật</a></p>
   </footer>
 </body>
