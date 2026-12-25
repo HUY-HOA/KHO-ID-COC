@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 from typing import Any
 
@@ -136,6 +137,76 @@ def find_asset(assets: list[dict[str, Any]], field: str, value: str, path_key: s
         if item.get(field) == value and item.get(path_key):
             return item
     raise AuditError(f"Manifest entry not found for {value}")
+
+
+def validate_geometry_lod_family(
+    audit: dict[str, Any],
+    scdb_rows: list[dict[str, Any]],
+    manifest_assets: list[dict[str, Any]],
+    odin_models: list[dict[str, Any]],
+) -> int:
+    """Validate base geometry + LOD variants against exact SCDB rows, manifest and Odin decode."""
+    family = audit.get("threeD", {}).get("geometryLodFamily", {})
+    require(family.get("relationshipStatus") == "SCDB_METADATA_VERIFIED_LOD_FAMILY",
+            "Geometry LOD family has not been verified from SCDB metadata")
+    require(family.get("sourcePath") == "assets-scdb/tables/meta/part-0007.json",
+            "Unexpected geometry LOD SCDB metadata source")
+    require(family.get("sharedTextureDependencies") == [
+        "sc3d/yak_default_a.sctx", "sc3d/yak_default_m.sctx", "sc3d/yak_default_n.sctx"
+    ], "Geometry LOD family shared texture dependency list mismatch")
+
+    expected = [
+        (6320, "sc3d/yak_default_geo.glb", "ec79f249-5e5d-2633-9ecb-235f5bdadd8e", 0.005),
+        (6321, "sc3d/yak_default_geo.loda1.glb", "ec79f249-51c7-61a2-3118-dc3fc50846a8", 0.1),
+        (6322, "sc3d/yak_default_geo.loda2.glb", "ec79f249-98c2-619f-1813-dc3fc50546a8", 0.18),
+    ]
+    manifest_by_path = {x.get("asset_path"): x for x in manifest_assets}
+    odin_by_path = {x.get("storedPath"): x for x in odin_models}
+    saved = {x.get("path"): x for x in family.get("members", [])}
+    require(set(saved) == {x[1] for x in expected[1:]},
+            "Saved geometry LOD family must contain exactly LOD1 and LOD2")
+    for row_index, path, uuid, error_estimate in expected:
+        row = next((x for x in scdb_rows if x.get("_row_index") == row_index), None)
+        require(row is not None, f"SCDB meta source row missing: {row_index}")
+        require(row.get("assetFilename") == path and row.get("uuid") == uuid and row.get("assetType") == "SCW",
+                f"SCDB geometry/LOD identity mismatch: {path}")
+        data_hex = row.get("data", {}).get("__blob_hex", "")
+        require(bool(data_hex) and "74657874757265446570656e64656e63696573" in data_hex,
+                f"SCDB textureDependencies metadata missing: {path}")
+        require("6572726f72457374696d6174654c4f44" in data_hex,
+                f"SCDB errorEstimateLOD metadata missing: {path}")
+        for texture in family["sharedTextureDependencies"]:
+            require(texture.encode("utf-8").hex() in data_hex,
+                    f"SCDB texture dependency mismatch for {path}: {texture}")
+        encoded_error = struct.pack("<d", float(error_estimate)).hex()
+        require(encoded_error in data_hex,
+                f"SCDB errorEstimateLOD value mismatch for {path}: {error_estimate}")
+
+        manifest_item = manifest_by_path.get(path)
+        model = odin_by_path.get(path)
+        require(manifest_item is not None and model is not None, f"Geometry/LOD manifest or decode row missing: {path}")
+        require(model.get("integrityStatus") == "VERIFIED"
+                and model.get("decodeStatus") == "DECODED_METADATA"
+                and model.get("metadata", {}).get("odin", {}).get("status") == "VALID",
+                f"Geometry/LOD Odin metadata not valid: {path}")
+        require(model.get("metadata", {}).get("counts", {}).get("meshes") == 6
+                and model.get("metadata", {}).get("counts", {}).get("skins") == 1,
+                f"Geometry/LOD mesh/skin structure mismatch: {path}")
+        require(manifest_item.get("size_bytes") == model.get("actualSizeBytes")
+                and manifest_item.get("sha256") == model.get("actualSha256"),
+                f"Geometry/LOD manifest and decoded-binary hash mismatch: {path}")
+        if row_index != 6320:
+            saved_item = saved[path]
+            require(saved_item.get("uuid") == uuid and saved_item.get("scdbRowIndex") == row_index,
+                    f"Saved LOD identity mismatch: {path}")
+            require(saved_item.get("errorEstimateLOD") == error_estimate,
+                    f"Saved LOD error estimate mismatch: {path}")
+            require(saved_item.get("sizeBytes") == manifest_item.get("size_bytes")
+                    and saved_item.get("sha256") == manifest_item.get("sha256"),
+                    f"Saved LOD binary provenance mismatch: {path}")
+            require(saved_item.get("relationshipStatus") == "EXACT_SCDB_LOD_FAMILY_METADATA_AND_ASSET_REGISTRY",
+                    f"Saved LOD relationship is not SCDB-verified: {path}")
+    return 2
 
 
 def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path) -> dict[str, Any]:
@@ -319,6 +390,11 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
         require(model["decodeStatus"] == "DECODED_METADATA" and model["integrityStatus"] == "VERIFIED",
                 f"LOD metadata/integrity is not verified: {name}")
         verify_binary(catalog_root, "3d-assets/" + model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak LOD candidate")
+
+    scdb_meta = load_json(catalog_root / "assets-scdb/tables/meta/part-0007.json")
+    validate_geometry_lod_family(
+        audit, scdb_meta.get("rows", []), three_d_manifest.get("assets", []), odin.get("models", [])
+    )
 
     # Exact SCINDEX sound rows now join by full source path to the audio manifest and stored binaries.
     audio_manifest = load_json(catalog_root / "media-assets/attachments-manifest.json")
