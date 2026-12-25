@@ -66,6 +66,117 @@ def count_link_class(records: list[dict[str, Any]], resource_class: str) -> int:
     )
 
 
+
+def validate_effect_dependencies(report: dict[str, Any]) -> dict[str, int]:
+    require(report.get("schemaVersion") == 1, "Unsupported effect dependency schemaVersion")
+    require(report.get("reportType") == "exact-globalid-effect-dependencies",
+            "Unexpected effect dependency reportType")
+    catalog = report.get("catalog") or {}
+    require(catalog.get("gameDataVersion") == "19.32.2", "Effect dependency game version mismatch")
+    require(catalog.get("sourceApkBuildVersion") == "19.32.4", "Effect dependency APK build mismatch")
+    require(catalog.get("sourceApkSha256") ==
+            "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0",
+            "Effect dependency APK SHA-256 mismatch")
+    require(report.get("matchPolicy") ==
+            "Exact case-sensitive Name equality to a row with a direct GlobalID; no normalization, fuzzy matching, substring matching, or guessed IDs.",
+            "Effect dependency matching policy must remain exact-only")
+
+    links = report.get("links")
+    unresolved = report.get("unresolved")
+    ambiguous = report.get("ambiguous")
+    require(isinstance(links, list) and isinstance(unresolved, list) and isinstance(ambiguous, list),
+            "Effect dependency arrays are missing")
+    seen = set()
+    by_field: dict[str, int] = {}
+    target_tables: dict[str, int] = {}
+    for link in links:
+        source_id = str(link.get("sourceGlobalId") or "")
+        target_id = str(link.get("targetGlobalId") or "")
+        source_field = str(link.get("sourceField") or "")
+        source_table = str(link.get("sourceTable") or "")
+        target_table = str(link.get("targetTable") or "")
+        require(source_id.isdigit() and target_id.isdigit(), "Effect dependency has invalid GlobalID")
+        require(link.get("sourceName") and link.get("sourceFile") and link.get("sourceValue"),
+                "Effect dependency source provenance is incomplete")
+        require(link.get("targetName") and link.get("targetSourceFile"),
+                "Effect dependency target provenance is incomplete")
+        require(isinstance(link.get("sourceRowIndex"), int) and link["sourceRowIndex"] >= 0,
+                "Effect dependency source row is invalid")
+        require(isinstance(link.get("targetSourceRowIndex"), int) and link["targetSourceRowIndex"] >= 0,
+                "Effect dependency target row is invalid")
+        require(link.get("matchMethod") == "EXACT_CASE_SENSITIVE_NAME_TO_GLOBALID",
+                "Effect dependency must use exact case-sensitive matching")
+        require(link.get("status") == "EXACT_UNIQUE_GLOBALID_LINK",
+                "Effect dependency must be an exact unique GlobalID link")
+        require(link.get("renderApproval") == "NOT_APPROVED",
+                "Effect dependency cannot approve runtime rendering")
+        if source_table == "logic/skins":
+            require(source_field in {
+                "DeployEffect", "AttackEffect", "HitEffect", "DieEffect",
+                "SkinChangeEffect", "AbilityHitEffect", "AbilityActivationEffect",
+                "AbilityEffect", "ParticleEffect3D", "AbilityEffect3D",
+                "ProjectileVis", "RageProjectileVis", "AbilityProjectileVis",
+            }, f"Unsupported logic/skins effect field: {source_field}")
+        elif source_table == "csv/3d":
+            require(source_field == "ParticleEffect3D",
+                    "csv/3d dependency source must be ParticleEffect3D")
+        else:
+            raise CrosswalkError(f"Unsupported effect dependency source table: {source_table}")
+        expected_target = (
+            "logic/effects_logic" if source_field in {
+                "DeployEffect", "AttackEffect", "HitEffect", "DieEffect",
+                "SkinChangeEffect", "AbilityHitEffect", "AbilityActivationEffect", "AbilityEffect",
+            } else
+            "csv/particle_effects_3d" if source_field in {"ParticleEffect3D", "AbilityEffect3D"}
+            and source_table == "logic/skins" or source_table == "csv/3d" else
+            "csv/3d"
+        )
+        require(target_table == expected_target,
+                f"Effect dependency target table does not match {source_field}: {target_table}")
+        key = (source_id, source_field, target_id)
+        require(key not in seen, "Duplicate exact GlobalID effect dependency")
+        seen.add(key)
+        by_field[source_field] = by_field.get(source_field, 0) + 1
+        target_tables[target_table] = target_tables.get(target_table, 0) + 1
+
+    for item in unresolved:
+        require(str(item.get("sourceGlobalId") or "").isdigit(), "Unresolved effect source GlobalID is invalid")
+        require(item.get("sourceName") and item.get("sourceFile") and item.get("sourceValue"),
+                "Unresolved effect provenance is incomplete")
+        require(item.get("sourceField") in {"ProjectileVis", "RageProjectileVis", "AbilityProjectileVis"},
+                "Unexpected unresolved effect field")
+        require(item.get("reason") == "NO_EXACT_TARGET_NAME_WITH_GLOBALID",
+                "Unresolved effect must retain exact no-target reason")
+        require(item.get("matchMethod") == "EXACT_CASE_SENSITIVE_NAME_TO_GLOBALID",
+                "Unresolved effect matching policy must remain exact-only")
+
+    require(len(ambiguous) == 0, "Ambiguous effect dependencies require manual review before publishing as exact")
+    summary = report.get("summary") or {}
+    expected = {
+        "exactUniqueLinks": len(links),
+        "uniqueSourceGlobalIds": len({x["sourceGlobalId"] for x in links}),
+        "uniqueTargetGlobalIds": len({x["targetGlobalId"] for x in links}),
+        "exactLinksBySourceField": by_field,
+        "unresolvedReferences": len(unresolved),
+        "unresolvedBySourceField": {
+            field: sum(x.get("sourceField") == field for x in unresolved)
+            for field in sorted({x.get("sourceField") for x in unresolved})
+        },
+        "ambiguousExactMatches": len(ambiguous),
+        "linksToEffectsLogic": target_tables.get("logic/effects_logic", 0),
+        "linksToParticleEffects3d": target_tables.get("csv/particle_effects_3d", 0),
+        "linksToCsv3d": target_tables.get("csv/3d", 0),
+    }
+    for key, actual in expected.items():
+        require(summary.get(key) == actual, f"Effect dependency summary mismatch for {key}")
+    return {
+        "exactLinks": len(links),
+        "unresolved": len(unresolved),
+        "ambiguous": len(ambiguous),
+        "uniqueSourceIds": expected["uniqueSourceGlobalIds"],
+        "uniqueTargetIds": expected["uniqueTargetGlobalIds"],
+    }
+
 def validate_payload(
     manifest: dict[str, Any],
     chunks: list[dict[str, Any]],
@@ -312,7 +423,22 @@ def validate_directory(crosswalk_root: Path) -> dict[str, int]:
     for spec in manifest.get("chunks", []):
         chunks.append(load_json(safe_file(root, spec.get("path", ""))))
     unbound = load_json(root / "unbound-visual-references.json")
-    return validate_payload(manifest, chunks, unbound)
+    result = validate_payload(manifest, chunks, unbound)
+    dependencies = load_json(root / "effect-globalid-dependencies.json")
+    dependency_summary = validate_effect_dependencies(dependencies)
+    manifest_summary = manifest.get("summary") or {}
+    expected_dependencies = {
+        "effectDependencyExactGlobalIdLinks": dependency_summary["exactLinks"],
+        "effectDependencySourceGlobalIds": dependency_summary["uniqueSourceIds"],
+        "effectDependencyTargetGlobalIds": dependency_summary["uniqueTargetIds"],
+        "effectDependencyUnresolved": dependency_summary["unresolved"],
+        "effectDependencyAmbiguous": dependency_summary["ambiguous"],
+    }
+    for key, actual in expected_dependencies.items():
+        require(manifest_summary.get(key) == actual, f"Crosswalk manifest effect dependency mismatch for {key}")
+    result["effectDependencies"] = dependency_summary["exactLinks"]
+    result["unresolvedEffectDependencies"] = dependency_summary["unresolved"]
+    return result
 
 
 def main() -> int:
