@@ -128,7 +128,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pet-yak-odin-animation-retarget-\${{ github.sha }}
+          name: pet-yak-odin-animation-retarget-${{ github.sha }}
           path: /tmp/coc-id-lio-pet-yak-animation-audit/
           if-no-files-found: warn
           retention-days: 14
