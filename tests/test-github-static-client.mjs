@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { GitHubStaticArchiveClient } from "../integrations/javascript/coc-id-archive.mjs";
 
 const VERSION = "19.32.2";
-const BASE = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/";
 const key = "uuid:11111111-2222-3333-4444-555555555555";
 
 function jsonResponse(value) {
@@ -13,10 +12,11 @@ function jsonResponse(value) {
   });
 }
 
-function fixtureFetch() {
+function fixtureFetch(ref = "main") {
+  const base = `https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/${ref}/`;
   const calls = [];
   const payloads = new Map([
-    [BASE + "data/latest.json", {
+    [base + "data/latest.json", {
       schema_version: 1,
       updated_at_utc: "2026-12-23T00:00:00Z",
       active_catalog: {
@@ -27,11 +27,11 @@ function fixtureFetch() {
         counts: { game_asset_references: 14170 },
       },
     }],
-    [BASE + `data/generated/${VERSION}/global-id-index/manifest.json`, {
+    [base + `data/generated/${VERSION}/global-id-index/manifest.json`, {
       unique_global_id_count: 1,
       chunks: [{ path: "global-id-index/part-0001.json", id_count: 1 }],
     }],
-    [BASE + `data/generated/${VERSION}/global-id-index/part-0001.json`, {
+    [base + `data/generated/${VERSION}/global-id-index/part-0001.json`, {
       ids: [{
         global_id: "1000001",
         references: [{
@@ -44,7 +44,7 @@ function fixtureFetch() {
         }],
       }],
     }],
-    [BASE + `data/generated/${VERSION}/asset-map/manifest.json`, {
+    [base + `data/generated/${VERSION}/asset-map/manifest.json`, {
       asset_key_index_path: "asset-key-index.json",
       chunks: {
         by_global_id: [{ path: "by-global-id/part-0001.json", record_count: 1 }],
@@ -53,7 +53,7 @@ function fixtureFetch() {
         by_path: [{ path: "by-path/part-0001.json", record_count: 1 }],
       },
     }],
-    [BASE + `data/generated/${VERSION}/asset-map/by-global-id/part-0001.json`, {
+    [base + `data/generated/${VERSION}/asset-map/by-global-id/part-0001.json`, {
       items: [{
         global_id: "1000001",
         entities: [{
@@ -67,11 +67,11 @@ function fixtureFetch() {
         }],
       }],
     }],
-    [BASE + `data/generated/${VERSION}/asset-map/asset-key-index.json`, {
+    [base + `data/generated/${VERSION}/asset-map/asset-key-index.json`, {
       record_count: 1,
       items: { [key]: { chunk_path: "assets/part-0001.json", record_index: 0 } },
     }],
-    [BASE + `data/generated/${VERSION}/asset-map/assets/part-0001.json`, {
+    [base + `data/generated/${VERSION}/asset-map/assets/part-0001.json`, {
       assets: [{
         asset_key: key,
         stored_in_repository: true,
@@ -80,7 +80,7 @@ function fixtureFetch() {
         asset_filename: "sc/buildings.sc",
       }],
     }],
-    [BASE + `data/generated/${VERSION}/tables/localization/vi.json`, {
+    [base + `data/generated/${VERSION}/tables/localization/vi.json`, {
       table: "localization/vi",
       source_file: "localization/vi.csv",
       headers: ["TID", "VI"],
@@ -88,7 +88,7 @@ function fixtureFetch() {
         { _row_index: 18, TID: "TID_BUILDING_CANNON", VI: "Đại bác" },
       ],
     }],
-    [BASE + `data/generated/${VERSION}/3d-assets/logic-3d-asset-links.json`, {
+    [base + `data/generated/${VERSION}/3d-assets/logic-3d-asset-links.json`, {
       catalog: { gameDataVersion: VERSION, sourceApkBuildVersion: "19.32.4" },
       references: [
         {
@@ -125,20 +125,20 @@ function fixtureFetch() {
         },
       ],
     }],
-    [BASE + `data/generated/${VERSION}/asset-map/by-uuid/part-0001.json`, {
+    [base + `data/generated/${VERSION}/asset-map/by-uuid/part-0001.json`, {
       items: [{ uuid: "11111111-2222-3333-4444-555555555555", asset_keys: [key] }],
     }],
-    [BASE + `data/generated/${VERSION}/asset-map/by-path/part-0001.json`, {
+    [base + `data/generated/${VERSION}/asset-map/by-path/part-0001.json`, {
       items: [{ path: "sc/buildings.sc", asset_keys: [key] }],
     }],
-    [BASE + `data/generated/${VERSION}/app-entity-index/manifest.json`, {
+    [base + `data/generated/${VERSION}/app-entity-index/manifest.json`, {
       categories: {
         buildings: {
           chunks: [{ path: "app-entity-index/buildings/part-0001.json", count: 1 }],
         },
       },
     }],
-    [BASE + `data/generated/${VERSION}/app-entity-index/buildings/part-0001.json`, {
+    [base + `data/generated/${VERSION}/app-entity-index/buildings/part-0001.json`, {
       items: [{
         category: "buildings",
         name: "Town Hall",
@@ -146,7 +146,7 @@ function fixtureFetch() {
         tid: "TID_BUILDING_TOWN_HALL",
       }],
     }],
-    [BASE + `data/generated/${VERSION}/asset-map/by-short-id/part-0001.json`, {
+    [base + `data/generated/${VERSION}/asset-map/by-short-id/part-0001.json`, {
       items: [{
         short_id: "3788967",
         asset_keys: [key],
@@ -162,6 +162,21 @@ function fixtureFetch() {
   fetchImpl.calls = calls;
   return fetchImpl;
 }
+
+test("pins raw GitHub requests to the requested immutable commit ref", async () => {
+  const ref = "0123456789abcdef0123456789abcdef01234567";
+  const fetchImpl = fixtureFetch(ref);
+  const client = new GitHubStaticArchiveClient({ ref, fetchImpl });
+
+  const catalog = await client.getCatalogInfo();
+
+  assert.equal(catalog.gameDataVersion, VERSION);
+  assert.equal(fetchImpl.calls.length, 1);
+  assert.equal(
+    fetchImpl.calls[0],
+    `https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/${ref}/data/latest.json`
+  );
+});
 
 test("resolves latest catalog pointer from GitHub", async () => {
   const fetchImpl = fixtureFetch();

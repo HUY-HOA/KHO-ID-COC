@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { GitHubStaticArchiveClient } from "../integrations/javascript/coc-id-archive.mjs";
 
-const origin = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/";
+const catalogRef = process.env.COC_CATALOG_REF || "main";
+assert.ok(
+  catalogRef === "main" || /^[a-f0-9]{40}$/i.test(catalogRef),
+  "COC_CATALOG_REF must be main or an immutable 40-character commit SHA"
+);
+const origin = `https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/${catalogRef}/`;
 const shaPattern = /^[a-f0-9]{64}$/i;
 
 async function fetchJson(path) {
@@ -38,7 +43,7 @@ assert.equal(
   assetMap.game_asset_reference_count
 );
 
-const client = new GitHubStaticArchiveClient();
+const client = new GitHubStaticArchiveClient({ ref: catalogRef });
 const catalog = await client.getCatalogInfo();
 assert.equal(catalog.gameDataVersion, active.game_data_version);
 
