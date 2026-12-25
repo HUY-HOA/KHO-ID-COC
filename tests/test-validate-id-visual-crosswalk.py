@@ -54,7 +54,8 @@ def fixture():
         "schemaVersion": 1, "reportType": "canonical-item-id-visual-crosswalk",
         "catalog": {"gameDataVersion": "19.32.2", "sourceApkBuildVersion": "19.32.4",
                     "sourceApkSha256": "c" * 64, "coverageStatus": "partial"},
-        "chunks": [{"path": "part-0001.json", "recordCount": 2}],
+        "chunks": [{"path": "part-0001.json", "recordCount": 2,
+                    "firstGlobalId": "52000000", "lastGlobalId": "69000000"}],
         "summary": {
             "canonicalItems": 1, "idsWithAnyVisualCandidates": 1,
             "idsWith2dCandidates": 1, "idsWith3dCandidates": 0,
@@ -64,6 +65,11 @@ def fixture():
             "hashMatchedCandidateLinks": 1, "metadataOnlyCandidateLinks": 0,
             "supplementalCsv3dEntities": 1, "supplementalCsv3dReferences": 1,
             "noGlobalIdSceneryReferences": 0,
+            "supplementalScindexEntities": 0, "supplementalScindexLinks": 0,
+            "scindexAssetContainerIds": 0, "scindexAssetContainerLinks": 0,
+            "scindex2dAtlasIds": 0, "scindex2dAtlasLinks": 0,
+            "environmentGlobalIds": 0, "environmentTextureReferences": 0,
+            "environmentUniqueTextureAssets": 0, "exactPathAndStoredBinaryLinks": 1,
             "verifiedItemArtworkMappings": 0, "runtimeApprovedMappings": 0,
         }
     }
@@ -79,6 +85,89 @@ class CrosswalkValidatorTests(unittest.TestCase):
         self.assertEqual(result["candidateLinks"], 2)
         self.assertEqual(result["supplementalEntities"], 1)
 
+    def test_accepts_direct_scindex_asset_container_identity(self):
+        manifest, chunks, unbound = fixture()
+        item = {
+            "globalId": "72000000",
+            "identityType": "DIRECT_SCINDEX_ASSET_RESOURCE_NOT_IN_CANONICAL_ITEM_REGISTRY",
+            "name": "sc/ui.sc", "category": None, "base": "UNKNOWN",
+            "fingerprint": "19.32.2", "sourceTables": ["csv/assets"],
+            "tids": [], "infoTids": [], "sourceIdentityRefs": 1,
+            "twoDReferenceCount": 0, "threeDReferenceCount": 0,
+            "otherVisualReferenceCount": 1,
+            "coverageStatus": "HAS_ASSET_CONTAINER_ONLY",
+            "candidateLinks": [{
+                "class": "ASSET_CONTAINER", "relationType": "SCINDEX_ASSET_PATH",
+                "source": {"table": "csv/assets", "file": "csv/assets.csv", "row": 3,
+                           "field": "Name", "value": "sc/ui.sc", "levelFields": {}},
+                "relation": {"assetKey": "uuid:container", "assetType": "SWF"},
+                "asset": {"assetId": "uuid:container", "path": "attachment-assets/files/sc/ui.sc",
+                          "sha256": "d" * 64, "sizeBytes": 1024,
+                          "binaryStatus": "EXACT_PATH_AND_STORED_BINARY"},
+                "candidateStatus": "EXACT_SCINDEX_GLOBALID_ASSET_PATH",
+                "semanticReviewStatus": "NEEDS_VISUAL_REVIEW",
+                "mappingStatus": "NOT_VERIFIED",
+            }],
+        }
+        chunks[0]["items"].append(item)
+        chunks[0]["recordCount"] = 3
+        manifest["chunks"][0]["recordCount"] = 3
+        manifest["chunks"][0]["lastGlobalId"] = "72000000"
+        manifest["summary"].update({
+            "supplementalScindexEntities": 1,
+            "supplementalScindexLinks": 1,
+            "scindexAssetContainerIds": 1,
+            "scindexAssetContainerLinks": 1,
+            "exactPathAndStoredBinaryLinks": 2,
+        })
+        result = validate_payload(manifest, chunks, unbound)
+        self.assertEqual(result["scindexEntities"], 1)
+        self.assertEqual(result["candidateLinks"], 3)
+        self.assertEqual(result["exactPathAndStoredBinaryLinks"], 2)
+
+    def test_rejects_verified_scindex_mapping(self):
+        manifest, chunks, unbound = fixture()
+        item = {
+            "globalId": "74000000",
+            "identityType": "DIRECT_SCINDEX_ASSET_RESOURCE_NOT_IN_CANONICAL_ITEM_REGISTRY",
+            "name": "Default", "category": None, "base": "UNKNOWN",
+            "fingerprint": "19.32.2", "sourceTables": ["csv/3d_environment"],
+            "tids": [], "infoTids": [], "sourceIdentityRefs": 1,
+            "twoDReferenceCount": 0, "threeDReferenceCount": 2,
+            "otherVisualReferenceCount": 0, "coverageStatus": "HAS_3D_CANDIDATE_ONLY",
+            "candidateLinks": [],
+        }
+        for field, value, role, row in [
+            ("Diffuse", "sc3d/irradiance_game.png", "environment_diffuse_irradiance", 3),
+            ("Specular", "sc3d/env_game.png", "environment_specular_reflection", 3),
+        ]:
+            item["candidateLinks"].append({
+                "class": "3D", "relationType": "SCINDEX_ENVIRONMENT_TEXTURE",
+                "source": {"table": "csv/3d_environment", "file": "csv/3d_environment.csv",
+                           "row": row, "field": field, "value": value, "levelFields": {}},
+                "relation": {"semanticRole": role, "multiplier": 2,
+                             "matchMethod": "EXACT_CASE_SENSITIVE_ASSET_PATH"},
+                "asset": {"assetId": "3d-assets/" + value, "path": "3d-assets/" + value,
+                          "sha256": ("e" if field == "Diffuse" else "f") * 64,
+                          "sizeBytes": 1200, "binaryStatus": "EXACT_PATH_AND_STORED_BINARY"},
+                "candidateStatus": "EXACT_SCINDEX_GLOBALID_ASSET_PATH",
+                "semanticReviewStatus": "NEEDS_VISUAL_REVIEW",
+                "mappingStatus": "VERIFIED",
+            })
+        chunks[0]["items"].append(item)
+        chunks[0]["recordCount"] = 3
+        manifest["chunks"][0]["recordCount"] = 3
+        manifest["chunks"][0]["lastGlobalId"] = "74000000"
+        manifest["summary"].update({
+            "supplementalScindexEntities": 1,
+            "supplementalScindexLinks": 2,
+            "environmentGlobalIds": 1,
+            "environmentTextureReferences": 2,
+            "environmentUniqueTextureAssets": 2,
+            "exactPathAndStoredBinaryLinks": 3,
+        })
+        with self.assertRaisesRegex(CrosswalkError, "must not be VERIFIED"):
+            validate_payload(manifest, chunks, unbound)
     def test_rejects_unreviewed_verified_mapping(self):
         manifest, chunks, unbound = fixture()
         chunks[0]["items"][0]["candidateLinks"][0]["mappingStatus"] = "VERIFIED"
