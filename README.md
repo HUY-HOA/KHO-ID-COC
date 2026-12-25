@@ -67,6 +67,7 @@ Có thể đọc catalog và dùng JavaScript/Kotlin client ngay từ repository
 14. [Kiểm toán khoảng trống APK — batch 25/12/2026](docs/reviews/FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md)
 15. [Rà soát readiness toàn kho — 26/12/2026](docs/PROJECT-READINESS-AUDIT-2026-12-26.md)
 16. [Kiểm toán tài nguyên Pet Yak / Mighty Yak](docs/reviews/PET-YAK-ASSET-CROSSWALK-2026-12-26.md)
+16. [Kiểm toán tài nguyên Pet Yak / Mighty Yak](docs/reviews/PET-YAK-ASSET-CROSSWALK-2026-12-26.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
