@@ -70,6 +70,16 @@ Skin GlobalID 52000082 có bốn đường dẫn 3D trực tiếp từ row 93 c�
 | NormalMap | `sc3d/yak_default_n.sctx` | Exact source path + binary verified |
 | MaterialMap | `sc3d/yak_default_m.sctx` | Exact source path + binary verified |
 
+### Geometry LOD family đã xác minh từ SCDB
+
+| Biến thể | SCDB row | UUID | ErrorEstimateLOD | Size | SHA-256 |
+|---|---:|---|---:|---:|---|
+| Base geometry | 6320 | `ec79f249-5e5d-2633-9ecb-235f5bdadd8e` | 0.005 | 171.716 B | `3f71905ae22564e447794e44f219193bf978cc6ba0db4b70ac9d653c8c9b178f` |
+| LOD1 | 6321 | `ec79f249-51c7-61a2-3118-dc3fc50846a8` | 0.1 | 161.924 B | `41100cf5af562a4ad872119327f07b9cbc32d967c43dc722453355858de305e2` |
+| LOD2 | 6322 | `ec79f249-98c2-619f-1813-dc3fc50546a8` | 0.18 | 130.484 B | `a25ed39a80ab69a29c14f287e2ef515d579733bf4a0016422711553d3aaf90de` |
+
+Cả ba SCDB records có cùng ba texture dependency `yak_default_a.sctx`, `yak_default_m.sctx`, `yak_default_n.sctx`; Odin decode của ba GLB đều báo `VALID`, 6 meshes, 6 primitives, 33 nodes và 1 skin. LOD1/LOD2 là quan hệ geometry-family exact theo SCDB metadata và UUID/manifest, nhưng không phải trường bổ sung trong `logic/skins.csv`.
+
 Ngoài bốn file trên, bản ghi `PetYakDefault` trong `csv/animations_logic.scindex` (row 452, source index 4508, GlobalID 5000452) chứa bảy path token GLB exact trong cùng raw record: Attack, Cheer, Idle, Menu, Sleep, Stunned và Walk. Đây là **same-record SCINDEX path references**, không còn chỉ là ứng viên theo tên. Bản ghi có 9 state names: walk, idle, attack, celebrate, die, sleep, menu, upgrade và wardrobe. Các clip GLB đều có metadata Odin hợp lệ và SHA-256 khớp manifest. Tuy nhiên, việc gán mỗi path cho một state cụ thể vẫn cần xác minh theo schema/runtime, và chưa có Android/Titan playback test. Có thêm hai geometry LOD, và lần này quan hệ đã được xác minh ở cấp **SCDB geometry-family metadata** (không phải direct logic/skins field). Base geometry row 6320, LOD1 row 6321 và LOD2 row 6322 là ba SCW assets có UUID riêng; cả ba cùng khai báo đúng ba texture dependencies `yak_default_a/m/n.sctx`, cùng cấu trúc 6 meshes / 6 primitives / 33 nodes / 1 skin trong Odin metadata. Trường `errorEstimateLOD` được decode lần lượt là 0.005, 0.1 và 0.18. Binary SHA-256/size của cả hai LOD đều khớp manifest. Do logic/skins row 93 chỉ khai báo base `Geometry`, hai LOD được đánh dấu **EXACT_SCDB_LOD_FAMILY_METADATA**, không giả lập thành hai direct fields của logic/skins.
 
 Bộ giải mã metadata ghi nhận:
