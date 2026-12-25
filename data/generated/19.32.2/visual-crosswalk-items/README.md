@@ -91,3 +91,16 @@ The 857 canonical records that have no direct visual candidate are classified in
 - Remaining direct no-visual statuses are recorded per GlobalID with source references and explanation.
 
 These categories are not interchangeable: effect dependencies and UI export names are not verified artwork mappings.
+
+## Rarity counter exports resolved
+
+Four previously unresolved collection-rarity GlobalIDs now have exact 2D UI export candidates:
+
+- `127000004` CommonEquipment → `card_counter_equipment_common`
+- `127000005` EpicEquipment → `card_counter_equipment_epic`
+- `127000006` Pets → `card_counter_pets`
+- `127000007` Heroes → `card_counter_heroes`
+
+All four export names match exactly one movie-clip record in `sc/event_card_collection.sc`; the SC container is stored in the APK archive and its SHA-256/size are recorded. The individual payload offsets, sizes and SHA-256 hashes are preserved in the candidate links. These four items are no longer included among the 857 no-direct-visual-candidate identities; the remaining count is 853.
+
+Their mapping status remains `NOT_VERIFIED` pending visual review of the actual export payloads.
