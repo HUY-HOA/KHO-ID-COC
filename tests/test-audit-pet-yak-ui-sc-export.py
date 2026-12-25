@@ -25,7 +25,7 @@ class PetYakUiExportTests(unittest.TestCase):
 
     def test_raw_binary_offsets_are_all_preserved(self):
         raw = b"hero_art_pet_yak\x00xxhero_art_pet_yak"
-        self.assertEqual(MODULE.find_ascii_offsets(raw, "hero_art_pet_yak"), [0, 18])
+        self.assertEqual(MODULE.find_ascii_offsets(raw, "hero_art_pet_yak"), [0, 19])
 
     def test_missing_binary_string(self):
         self.assertEqual(MODULE.find_ascii_offsets(b"pet_yak", "hero_art_pet_yak"), [])
