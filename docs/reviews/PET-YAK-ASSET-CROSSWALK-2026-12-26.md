@@ -68,7 +68,7 @@ Skin GlobalID 52000082 có bốn đường dẫn 3D trực tiếp từ row 93 c�
 | NormalMap | `sc3d/yak_default_n.sctx` | Exact source path + binary verified |
 | MaterialMap | `sc3d/yak_default_m.sctx` | Exact source path + binary verified |
 
-Ngoài bốn file trên, manifest/SCDB còn có bảy GLB trong họ file `yak_default_*` mang animation data Odin hợp lệ: Attack, Cheer, Idle, Menu, Sleep, Stunned và Walk. Có thêm hai phiên bản geometry LOD1/LOD2. Các binary này đều được hash-verify và metadata decode; tuy nhiên Skin source row không có field chứa trực tiếp các path animation/LOD. Do đó chúng được ghi là **asset-family candidates**, không tự nâng thành direct source links.
+Ngoài bốn file trên, bản ghi `PetYakDefault` trong `csv/animations_logic.scindex` (row 452, source index 4508, GlobalID 5000452) chứa bảy path token GLB exact trong cùng raw record: Attack, Cheer, Idle, Menu, Sleep, Stunned và Walk. Đây là **same-record SCINDEX path references**, không còn chỉ là ứng viên theo tên. Bản ghi có 9 state names: walk, idle, attack, celebrate, die, sleep, menu, upgrade và wardrobe. Các clip GLB đều có metadata Odin hợp lệ và SHA-256 khớp manifest. Tuy nhiên, việc gán mỗi path cho một state cụ thể vẫn cần xác minh theo schema/runtime, và chưa có Android/Titan playback test. Có thêm hai phiên bản geometry LOD1/LOD2; các LOD vẫn là candidates vì chưa tìm thấy path relation trực tiếp trong source row.
 
 Bộ giải mã metadata ghi nhận:
 - Attack: 27 keyframes, khoảng 30 fps.
