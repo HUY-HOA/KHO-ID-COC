@@ -1,6 +1,15 @@
 name: Deploy community PWA to GitHub Pages
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/deploy-community-pwa.yml"
+      - "docs/community/**"
+      - "docs/INTEGRATION.md"
+      - "docs/CURRENT-STATUS.md"
+      - "docs/COMMUNITY-PWA-DEPLOYMENT.md"
   push:
     branches:
       - main
@@ -14,16 +23,43 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  validate:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate PWA publish inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f docs/community/index.html
+          test -f docs/community/app.js
+          test -f docs/community/github-static-client.mjs
+          test -f docs/community/service-worker.js
+          test -f docs/community/manifest.webmanifest
+          test -f docs/INTEGRATION.md
+          test -f docs/CURRENT-STATUS.md
+          node --input-type=module --check < docs/community/app.js
+          node --check docs/community/github-static-client.mjs
+          node --check docs/community/service-worker.js
+          grep -q 'href="../INTEGRATION.md"' docs/community/index.html
+          grep -q 'href="../CURRENT-STATUS.md"' docs/community/index.html
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
