@@ -52,12 +52,13 @@ See `manifest.json` for counts, chunks and source reports. The full GlobalID uni
 
 The separate `effect-globalid-dependencies.json` indexes exact source-field-to-GlobalID dependencies without pretending those references are image/model binaries:
 
-- **1,051** exact unique GlobalID edges.
-- **315** unique source GlobalIDs and **808** unique target GlobalIDs.
-- Includes Deploy/Attack/Hit/Die, skin-change, ability and 3D particle-effect fields.
-- **300** projectile visual fields remain unresolved because no exact target Name with a direct GlobalID was found in the searched source tables.
-- **0** ambiguous exact-name matches.
-- Every edge has source table/file/row/field/value, target table/source file/row/GlobalID, and `NOT_APPROVED` render status.
+- **2,374** exact unique GlobalID edges across `logic/characters`, `logic/spells`, `logic/skins` and `csv/3d`.
+- **641** unique source GlobalIDs and **1,477** unique target GlobalIDs.
+- Includes deploy/attack/hit/die, summons, abilities, skin triggers and 3D particle-effect dependencies.
+- **0** unresolved named effect/particle references and **0** ambiguous exact-name matches in those source scopes.
+- 1,124 control/configuration values (feature flags, delays, scale controls and numeric offsets) are excluded because they are not visual dependencies.
+- Each edge retains source table/file/row/field/value, target table/source file/row/GlobalID and `NOT_APPROVED` render status.
+- 300 projectile visual fields are mapped separately through exact projectile table names and exact movie-clip exports; 291 references still lack the corresponding SWF binary.
 
 The match policy is strict case-sensitive Name equality. No fuzzy matching, substring matching, name normalization or guessed IDs. This layer describes dependencies only and does not assert that a target has a stored/renderable binary.
 
