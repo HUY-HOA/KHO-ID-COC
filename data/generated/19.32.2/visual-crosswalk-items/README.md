@@ -2,15 +2,47 @@
 
 This directory is an item-oriented discovery index for game-data fingerprint **19.32.2** / APK build **19.32.4**.
 
-- It contains all **1,826** direct canonical item identities and **six** additional entities sourced directly from `csv/3d`.
-- The 3,529 direct candidate links include the complete 1,472-reference `logic/skins` 3D crosswalk and all 50 direct `logic/skins.Icon` 2D SCTX references.
-- The 24 direct `csv/3d` references are added as six separately sourced 3D entities; they are not falsely merged into the canonical item registry.
-- 42 scenery references and one exact UI texture reference with no GlobalID are stored in `unbound-visual-references.json`.
+## Coverage in this crosswalk
 
-## Status rules
+- **1,826** canonical item identities sourced from direct logic CSV GlobalIDs.
+- **Six** separately sourced entities from `csv/3d`, adding 24 exact geometry/texture/normal/material references.
+- **83** additional SCINDEX resource IDs:
+  - 33 exact asset-container IDs from `csv/assets` (SC bundles such as `sc/buildings.sc`).
+  - Two exact 2D texture-atlas IDs from `csv/assets`.
+  - 48 3D environment IDs from `csv/3d_environment`, with 96 diffuse/specular PNG references to 71 unique texture files.
+- 42 scenery references and one exact UI texture reference without a direct GlobalID remain separate in `unbound-visual-references.json`.
 
-`HASH_MATCHED_BY_CANDIDATE_GENERATOR` means the existing candidate builder verified the stored binary's size/SHA-256. It does not approve the visual meaning or mapping. `METADATA_ONLY` means the referenced binary is absent from the supplied APK. All candidate links remain `NEEDS_VISUAL_REVIEW`; the index creates no `VERIFIED` mapping or runtime approval.
+The current dataset has **1,915 records** and **3,684 source-to-asset links**. It is not a complete semantic artwork resolver.
 
-The canonical artwork registry remains at zero verified item-to-artwork mappings. Current archive coverage is partial. Do not render candidates as approved assets or use fuzzy/name-based replacements.
+## Exact source coverage checks
 
-See `manifest.json` for counts, chunks and source reports; the full 14,014-ID universe remains in `../global-id-index/`.
+- All 1,472 `logic/skins` 3D references are represented in the candidate crosswalk.
+- All 50 direct `logic/skins.Icon` SCTX references are represented.
+- All 24 `csv/3d` references for six IDs are retained.
+- All 35 visual `csv/assets` IDs map by exact GlobalID + source path to stored binaries with matching SHA-256.
+- All 96 `csv/3d_environment` references map by exact source path to 71 stored PNGs; size and SHA-256 metadata match the source manifests.
+- All new SCINDEX links preserve table, file, row, field, source value, asset path and SHA-256 provenance.
+
+## Resource classes
+
+- `2D`: a directly referenced image or texture resource.
+- `3D`: model geometry, material, normal/diffuse/emission texture or environment texture used by 3D data.
+- `ASSET_CONTAINER`: an SC bundle/container. It is not itself a verified screenshot or a single item artwork image.
+
+Asset-container IDs and environment IDs are kept separate from the canonical building/troop/skin identities. Audio rows in `csv/assets` are intentionally not included in this visual crosswalk.
+
+## Verification boundaries
+
+`HASH_MATCHED_BY_CANDIDATE_GENERATOR` means the candidate builder matched a stored binary's size and SHA-256. `EXACT_PATH_AND_STORED_BINARY` means the direct source path resolved to a stored APK-derived binary with matching metadata. Neither status by itself proves visual meaning, item role, Base, level, form, or runtime renderability.
+
+Every mapping remains `NEEDS_VISUAL_REVIEW` / `NOT_VERIFIED`. The canonical artwork registry still has zero verified item-to-artwork mappings and zero runtime approvals. The crosswalk therefore must not be treated as a runtime artwork allowlist.
+
+## Known limitations
+
+- 857/1,826 canonical item identities still have no direct visual candidate in the current logic crosswalk.
+- 1,257/1,472 `logic/skins` 3D references are metadata-only; the corresponding binary is absent from this supplied APK snapshot.
+- Some SWF/movie-clip, sound, texture and 3D dependencies are still absent or unresolved in the source APK snapshot.
+- A source reference without a direct GlobalID is never attached to a nearby item by guesswork.
+- Archive coverage remains `partial`; missing source assets cannot be fabricated from metadata.
+
+See `manifest.json` for counts, chunks and source reports. The full GlobalID universe remains in `../global-id-index/`.
