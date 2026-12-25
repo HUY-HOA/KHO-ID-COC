@@ -161,8 +161,8 @@ class PetYakAnimationRuntimeEvidenceTests(unittest.TestCase):
                     "environment": "OFFLINE_BLENDER",
                     "blenderVersion": "5.2.5",
                     "importerCommit": "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4",
-                    "workflowRunId": 51846759401,
-                    "workflowJobId": 160289979563,
+                    "workflowRunId": 51854516080,
+                    "workflowJobId": 160314889275,
                     "importRetargetStep": "success",
                     "validationStep": "success",
                     "resultSummary": {
@@ -182,9 +182,12 @@ class PetYakAnimationRuntimeEvidenceTests(unittest.TestCase):
                     "runtimeScope": "BLENDER_OFFLINE_RETARGET_AND_RENDER_VERIFIED",
                     "androidTitanRuntime": "NOT_TESTED",
                     "artifactUpload": {
-                        "firstAttemptStatus": "FAILED_INVALID_ARTIFACT_NAME",
-                        "correctedRetryRunId": 51847787633,
-                        "retryStatus": "PENDING_OFFICIAL_BLENDER_MIRROR_RETRY",
+                        "status": "SUCCESS",
+                        "workflowRunId": 51854516080,
+                        "artifactId": 17874808026,
+                        "artifactName": "pet-yak-odin-animation-retarget-f9e59bffb17277901c336eee68de2217f1e4dbd8",
+                        "sizeBytes": 6370907,
+                        "sha256": "c67f595140227837232ec99542507c7480e8f0c905ae9565d9f64e77deefc537",
                     },
                 }
             }
