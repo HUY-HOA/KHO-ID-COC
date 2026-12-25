@@ -50,7 +50,10 @@ jobs:
           node --input-type=module --check < docs/community/app.js
           node --check docs/community/github-static-client.mjs
           node --check docs/community/service-worker.js
+          python3 tests/test-community-integration.py -v
           grep -q 'href="../INTEGRATION.md"' docs/community/index.html
+          grep -q 'id="fan-content-notice"' docs/community/index.html
+          grep -q 'https://supercell.com/en/fan-content-policy/' docs/community/index.html
           grep -q 'href="../CURRENT-STATUS.md"' docs/community/index.html
 
   deploy:
@@ -66,6 +69,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Validate the same PWA contract before deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module --check < docs/community/app.js
+          node --check docs/community/github-static-client.mjs
+          node --check docs/community/service-worker.js
+          python3 tests/test-community-integration.py -v
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
