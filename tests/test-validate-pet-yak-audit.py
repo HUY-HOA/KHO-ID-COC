@@ -18,6 +18,7 @@ AuditError = VALIDATOR.AuditError
 validate_pet_skin_identity = VALIDATOR.validate_pet_skin_identity
 validate_sound_assetdata_join = VALIDATOR.validate_sound_assetdata_join
 validate_animation_source_record = VALIDATOR.validate_animation_source_record
+validate_geometry_lod_family = VALIDATOR.validate_geometry_lod_family
 
 
 class PetSkinIdentityTests(unittest.TestCase):
@@ -149,6 +150,88 @@ class PetYakSoundLinkTests(unittest.TestCase):
         self.row["link"]["mapping_status"] = "candidate"
         with self.assertRaises(AuditError):
             validate_sound_assetdata_join(self.row, self.audio)
+
+
+class PetYakGeometryLodFamilyTests(unittest.TestCase):
+    def setUp(self) -> None:
+        texture_paths = [
+            "sc3d/yak_default_a.sctx",
+            "sc3d/yak_default_m.sctx",
+            "sc3d/yak_default_n.sctx",
+        ]
+        self.rows = []
+        self.assets = []
+        self.models = []
+        expected = [
+            (6320, "sc3d/yak_default_geo.glb", "ec79f249-5e5d-2633-9ecb-235f5bdadd8e", 0.005),
+            (6321, "sc3d/yak_default_geo.loda1.glb", "ec79f249-51c7-61a2-3118-dc3fc50846a8", 0.1),
+            (6322, "sc3d/yak_default_geo.loda2.glb", "ec79f249-98c2-619f-1813-dc3fc50546a8", 0.18),
+        ]
+        import struct
+        for index, path, uuid, estimate in expected:
+            payload = (
+                b"textureDependencies\\0"
+                + b"".join(x.encode("utf-8") + b"\\0" for x in texture_paths)
+                + b"errorEstimateLOD\\0"
+                + struct.pack("<d", estimate)
+            )
+            self.rows.append({
+                "_row_index": index,
+                "assetFilename": path,
+                "uuid": uuid,
+                "assetType": "SCW",
+                "data": {"__blob_hex": payload.hex()},
+            })
+            sha = str(index) * 64
+            self.assets.append({"asset_path": path, "size_bytes": 1234, "sha256": sha})
+            self.models.append({
+                "storedPath": path,
+                "actualSizeBytes": 1234,
+                "actualSha256": sha,
+                "integrityStatus": "VERIFIED",
+                "decodeStatus": "DECODED_METADATA",
+                "metadata": {"odin": {"status": "VALID"}, "counts": {"meshes": 6, "skins": 1}},
+            })
+        self.audit = {
+            "threeD": {
+                "geometryLodFamily": {
+                    "relationshipStatus": "SCDB_METADATA_VERIFIED_LOD_FAMILY",
+                    "sourcePath": "assets-scdb/tables/meta/part-0007.json",
+                    "sharedTextureDependencies": texture_paths,
+                    "members": [
+                        {
+                            "path": path, "uuid": uuid, "scdbRowIndex": index,
+                            "errorEstimateLOD": estimate, "sizeBytes": 1234,
+                            "sha256": str(index) * 64,
+                            "relationshipStatus": "EXACT_SCDB_LOD_FAMILY_METADATA_AND_ASSET_REGISTRY",
+                        }
+                        for index, path, uuid, estimate in expected[1:]
+                    ],
+                }
+            }
+        }
+
+    def test_exact_scdb_lod_family_is_accepted(self) -> None:
+        self.assertEqual(validate_geometry_lod_family(self.audit, self.rows, self.assets, self.models), 2)
+
+    def test_missing_lod_texture_dependency_is_rejected(self) -> None:
+        self.rows[1]["data"]["__blob_hex"] = "00"
+        with self.assertRaises(AuditError):
+            validate_geometry_lod_family(self.audit, self.rows, self.assets, self.models)
+
+    def test_wrong_lod_error_estimate_is_rejected(self) -> None:
+        self.rows[2]["data"]["__blob_hex"] = self.rows[2]["data"]["__blob_hex"].replace(
+            "0ad7a3703d0ac73f", "0000000000000000"
+        )
+        with self.assertRaises(AuditError):
+            validate_geometry_lod_family(self.audit, self.rows, self.assets, self.models)
+
+    def test_wrong_lod_uuid_is_rejected(self) -> None:
+        self.rows[1]["uuid"] = "wrong"
+        with self.assertRaises(AuditError):
+            validate_geometry_lod_family(self.audit, self.rows, self.assets, self.models)
+
+
 
 
 if __name__ == "__main__":
