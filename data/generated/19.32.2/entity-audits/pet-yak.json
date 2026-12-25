@@ -1014,6 +1014,43 @@
       },
       "relationshipStatus": "SCDB_METADATA_VERIFIED_LOD_FAMILY",
       "directLogicFieldStatus": "NO_SEPARATE_LOD_FIELDS_IN_LOGIC_SKINS_ROW_93"
+    },
+    "animationRuntimeEvidence": {
+      "environment": "OFFLINE_BLENDER",
+      "blenderVersion": "5.2.5",
+      "importerRepository": "Daniil-SV/gltf-Supercell-IO",
+      "importerCommit": "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4",
+      "workflowRunId": 51846759401,
+      "workflowJobId": 160289979563,
+      "workflowJobConclusion": "failure_after_all_technical_steps",
+      "importRetargetStep": "success",
+      "validationStep": "success",
+      "resultSummary": {
+        "clipCount": 7,
+        "retargetedPassCount": 7,
+        "renderedPreviewCount": 7,
+        "clipsWithMeasuredBoneMotion": 7,
+        "clipsWithMeasuredVertexMotion": 7,
+        "contactSheetGenerated": true
+      },
+      "checks": {
+        "exactSourceBinarySizeShaVerified": true,
+        "odinMetadataValidForAllSeven": true,
+        "actionsHaveFCurvesForAllSeven": true,
+        "measurableBoneMovementForAllSeven": true,
+        "measurableVertexMovementForAllSeven": true,
+        "midpointPreviewRenderedForAllSeven": true,
+        "externalNetworkCallsAllowed": false
+      },
+      "artifactUpload": {
+        "firstAttemptRunId": 51846759401,
+        "firstAttemptStatus": "FAILED_INVALID_ARTIFACT_NAME",
+        "correctedRetryRunId": 51847301973,
+        "correctedArtifactName": "pet-yak-odin-animation-retarget-${{ github.sha }}",
+        "retryStatus": "PENDING_AT_AUDIT_UPDATE"
+      },
+      "runtimeScope": "BLENDER_OFFLINE_RETARGET_AND_RENDER_VERIFIED",
+      "androidTitanRuntime": "NOT_TESTED"
     }
   },
   "audioCandidates": {
@@ -1375,10 +1412,10 @@
     "The logic/pets source table has no direct GlobalID column for Mighty Yak; do not assign Skin GlobalID 52000082 to the Pet entity.",
     "ArmyTrainingPicture hero_art_pet_yak is now confirmed by pinned SC-Studio as named movieclip resource 22388 in sc/ui.sc and rendered as a one-frame preview. The assetdata.scindex/movie-clip exact row/key remains absent; keep that separate index relation unresolved and keep canonical artwork approval pending.",
     "The two geometry LODs are now verified as members of the same SCDB geometry-family metadata (shared exact textureDependencies, distinct SCDB UUIDs, valid Odin metadata and errorEstimateLOD 0.1/0.18). They are not separate direct fields in logic/skins row 93; keep that provenance distinction.",
-    "Seven animation GLB paths are exact tokens in the same decoded PetYakDefault animations_logic SCINDEX record (GlobalID 5000452, row 452 / source index 4508); the individual clips have hash-verified Odin metadata, but Android/Titan runtime playback remains untested.",
+    "Seven animation GLB paths are exact tokens in the same decoded PetYakDefault animations_logic SCINDEX record (GlobalID 5000452, row 452 / source index 4508). All seven have now passed pinned Supercell Odin import/retarget in offline Blender 5.2.5, with F-curves, measurable bone and vertex motion, and seven midpoint preview renders. Original Android/Titan runtime behavior remains untested; artifact upload is being retried separately.",
     "The three sound paths are exact sound-table-to-binary joins. Their proposed matches to DeployEffect/AttackEffect/DieEffect are now recorded as name-suffix semantic candidates only; no direct effect-field-to-sound-path link is available in the extracted source tables.",
     "Named 2D exports have exact container/export joins and SC-Studio offline visual previews, but canonical item artwork mappings remain UNMAPPED_NEEDS_REVIEW / NOT_VERIFIED.",
-    "No Titan/Android runtime renderer verification; current Yak 3D preview is an offline static approximation, and no Android animation playback test has passed."
+    "No original Titan/Android runtime renderer or animation-playback verification has been performed; the seven-clip result is an offline Blender retarget/render test only."
   ],
   "releaseNote": "This audit is technical metadata derived from the APK snapshot. It does not grant rights to redistribute Supercell game binaries or artwork."
 }
