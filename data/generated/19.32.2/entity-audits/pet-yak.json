@@ -583,148 +583,6 @@
         "manifestStatus": "MATCH"
       }
     ],
-    "animationClipCandidates": [
-      {
-        "path": "sc3d/yak_default_attack1.glb",
-        "uuid": "ec79f249-de69-7575-3e7d-7c48694042ae",
-        "scdbRowIndex": 6318,
-        "assetType": "SCW",
-        "sizeBytes": 12516,
-        "sha256": "b8ec9e673a25f22968299783311d3df0d016cef944691dc2e40b9e393ceae04c",
-        "integrityStatus": "VERIFIED",
-        "decodeStatus": "DECODED_METADATA",
-        "odinStatus": "VALID",
-        "animationPresent": true,
-        "animationSummary": {
-          "firstFrame": 0,
-          "lastFrame": 25.999998,
-          "frameRate": 29.999998,
-          "keyframes": 27,
-          "packedNodes": 23
-        },
-        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
-      },
-      {
-        "path": "sc3d/yak_default_cheer1.glb",
-        "uuid": "ec79f249-2d5a-e1af-ad5b-e974e0b2e7db",
-        "scdbRowIndex": 6319,
-        "assetType": "SCW",
-        "sizeBytes": 36716,
-        "sha256": "0019b2fb47eba8793942a426d9e4a35d185c75d5bc0bb3d4f45345831ff001b1",
-        "integrityStatus": "VERIFIED",
-        "decodeStatus": "DECODED_METADATA",
-        "odinStatus": "VALID",
-        "animationPresent": true,
-        "animationSummary": {
-          "firstFrame": 0,
-          "lastFrame": 128,
-          "frameRate": 29.999998,
-          "keyframes": 129,
-          "packedNodes": 23
-        },
-        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
-      },
-      {
-        "path": "sc3d/yak_default_idle1.glb",
-        "uuid": "ec79f249-960d-a7fd-76e2-dc9547e476ef",
-        "scdbRowIndex": 6323,
-        "assetType": "SCW",
-        "sizeBytes": 24116,
-        "sha256": "4153f0f2713be163be02dcaf10dfae18350c54d8a9bc84928f40736289ff25e7",
-        "integrityStatus": "VERIFIED",
-        "decodeStatus": "DECODED_METADATA",
-        "odinStatus": "VALID",
-        "animationPresent": true,
-        "animationSummary": {
-          "firstFrame": 0,
-          "lastFrame": 78,
-          "frameRate": 30.000002,
-          "keyframes": 79,
-          "packedNodes": 23
-        },
-        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
-      },
-      {
-        "path": "sc3d/yak_default_menu1.glb",
-        "uuid": "ec79f249-f833-bc5c-d8be-a6c24cbc014b",
-        "scdbRowIndex": 6325,
-        "assetType": "SCW",
-        "sizeBytes": 41196,
-        "sha256": "c824d59e21c41941214e164816c99946c40ac58a9b5b99ef62a29352cb23a5f2",
-        "integrityStatus": "VERIFIED",
-        "decodeStatus": "DECODED_METADATA",
-        "odinStatus": "VALID",
-        "animationPresent": true,
-        "animationSummary": {
-          "firstFrame": 0,
-          "lastFrame": 143,
-          "frameRate": 29.999998,
-          "keyframes": 144,
-          "packedNodes": 24
-        },
-        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
-      },
-      {
-        "path": "sc3d/yak_default_sleep1.glb",
-        "uuid": "ec79f249-0932-216c-29fa-3a1d10a7b446",
-        "scdbRowIndex": 6327,
-        "assetType": "SCW",
-        "sizeBytes": 22108,
-        "sha256": "eec38fe34bb19975929fabfa6099888e300b491e1f1f5d00c2f8cb8caa32e2fb",
-        "integrityStatus": "VERIFIED",
-        "decodeStatus": "DECODED_METADATA",
-        "odinStatus": "VALID",
-        "animationPresent": true,
-        "animationSummary": {
-          "firstFrame": 0,
-          "lastFrame": 78,
-          "frameRate": 30.000002,
-          "keyframes": 79,
-          "packedNodes": 21
-        },
-        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
-      },
-      {
-        "path": "sc3d/yak_default_stunned1.glb",
-        "uuid": "ec79f249-3b32-f31f-db82-40f2957497d4",
-        "scdbRowIndex": 6328,
-        "assetType": "SCW",
-        "sizeBytes": 24116,
-        "sha256": "779a6762a370c325f88de7ef4f58cc29aa18784f7446f1cdb9e09f084881514a",
-        "integrityStatus": "VERIFIED",
-        "decodeStatus": "DECODED_METADATA",
-        "odinStatus": "VALID",
-        "animationPresent": true,
-        "animationSummary": {
-          "firstFrame": 0,
-          "lastFrame": 78,
-          "frameRate": 30.000002,
-          "keyframes": 79,
-          "packedNodes": 23
-        },
-        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
-      },
-      {
-        "path": "sc3d/yak_default_walk1.glb",
-        "uuid": "ec79f249-ee3c-f4fa-ee37-41535300077f",
-        "scdbRowIndex": 6329,
-        "assetType": "SCW",
-        "sizeBytes": 13444,
-        "sha256": "e3a09844840810404e9e6b8b84c583c19104cba36287018f4c294a91aaed6f30",
-        "integrityStatus": "VERIFIED",
-        "decodeStatus": "DECODED_METADATA",
-        "odinStatus": "VALID",
-        "animationPresent": true,
-        "animationSummary": {
-          "firstFrame": 0,
-          "lastFrame": 25.999998,
-          "frameRate": 29.999998,
-          "keyframes": 27,
-          "packedNodes": 23
-        },
-        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
-      }
-    ],
     "lodCandidates": [
       {
         "path": "sc3d/yak_default_geo.loda1.glb",
@@ -760,7 +618,234 @@
         "MaterialMap was decoded but deliberately left unconnected because channel/sampler binding evidence was insufficient.",
         "Animation clips were metadata-decoded but not imported/rendered in the preview workflow."
       ]
-    }
+    },
+    "animationLogicSource": {
+      "sourceFile": "csv/animations_logic.scindex",
+      "parsedRecordPath": "scindex-catalog/csv__animations_logic/rows/part-0001.json",
+      "parsedRecordBlobSha": "d5798e91ad245c1dd7fed963fe660bfea3ed1e4c",
+      "rowIndex": 452,
+      "sourceIndex": 4508,
+      "globalId": "5000452",
+      "name": "PetYakDefault",
+      "rawSourcePath": "structured-source-assets/files/csv/animations_logic.scindex",
+      "rawSourceSha256": "4ab77f4d523c460503668bdca7e7bc360f4065e53dfd7c9f89c4ee0d8e58d87d",
+      "rawRecordField": "_x.fbraw",
+      "rawRecordBytes": 3756,
+      "stateNames": [
+        "walk",
+        "idle",
+        "attack",
+        "celebrate",
+        "die",
+        "sleep",
+        "menu",
+        "upgrade",
+        "wardrobe"
+      ],
+      "exactClipPathTokens": [
+        "sc3d/yak_default_attack1.glb",
+        "sc3d/yak_default_cheer1.glb",
+        "sc3d/yak_default_idle1.glb",
+        "sc3d/yak_default_menu1.glb",
+        "sc3d/yak_default_sleep1.glb",
+        "sc3d/yak_default_stunned1.glb",
+        "sc3d/yak_default_walk1.glb"
+      ],
+      "clipPathJoinStatus": "EXACT_PATH_TOKENS_PRESENT_IN_SAME_SCINDEX_ANIMATION_RECORD"
+    },
+    "animationClipReferences": [
+      {
+        "path": "sc3d/yak_default_attack1.glb",
+        "uuid": "ec79f249-de69-7575-3e7d-7c48694042ae",
+        "scdbRowIndex": 6318,
+        "assetType": "SCW",
+        "sizeBytes": 12516,
+        "sha256": "b8ec9e673a25f22968299783311d3df0d016cef944691dc2e40b9e393ceae04c",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 25.999998,
+          "frameRate": 29.999998,
+          "keyframes": 27,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
+        "sourceAnimationGlobalId": "5000452",
+        "sourceAnimationName": "PetYakDefault",
+        "sourceAnimationRowIndex": 452,
+        "sourceAnimationIndex": 4508,
+        "animationStates": [
+          "attack"
+        ]
+      },
+      {
+        "path": "sc3d/yak_default_cheer1.glb",
+        "uuid": "ec79f249-2d5a-e1af-ad5b-e974e0b2e7db",
+        "scdbRowIndex": 6319,
+        "assetType": "SCW",
+        "sizeBytes": 36716,
+        "sha256": "0019b2fb47eba8793942a426d9e4a35d185c75d5bc0bb3d4f45345831ff001b1",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 128,
+          "frameRate": 29.999998,
+          "keyframes": 129,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
+        "sourceAnimationGlobalId": "5000452",
+        "sourceAnimationName": "PetYakDefault",
+        "sourceAnimationRowIndex": 452,
+        "sourceAnimationIndex": 4508,
+        "animationStates": [
+          "celebrate"
+        ]
+      },
+      {
+        "path": "sc3d/yak_default_idle1.glb",
+        "uuid": "ec79f249-960d-a7fd-76e2-dc9547e476ef",
+        "scdbRowIndex": 6323,
+        "assetType": "SCW",
+        "sizeBytes": 24116,
+        "sha256": "4153f0f2713be163be02dcaf10dfae18350c54d8a9bc84928f40736289ff25e7",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 78,
+          "frameRate": 30.000002,
+          "keyframes": 79,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
+        "sourceAnimationGlobalId": "5000452",
+        "sourceAnimationName": "PetYakDefault",
+        "sourceAnimationRowIndex": 452,
+        "sourceAnimationIndex": 4508,
+        "animationStates": [
+          "idle"
+        ]
+      },
+      {
+        "path": "sc3d/yak_default_menu1.glb",
+        "uuid": "ec79f249-f833-bc5c-d8be-a6c24cbc014b",
+        "scdbRowIndex": 6325,
+        "assetType": "SCW",
+        "sizeBytes": 41196,
+        "sha256": "c824d59e21c41941214e164816c99946c40ac58a9b5b99ef62a29352cb23a5f2",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 143,
+          "frameRate": 29.999998,
+          "keyframes": 144,
+          "packedNodes": 24
+        },
+        "relationshipStatus": "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
+        "sourceAnimationGlobalId": "5000452",
+        "sourceAnimationName": "PetYakDefault",
+        "sourceAnimationRowIndex": 452,
+        "sourceAnimationIndex": 4508,
+        "animationStates": [
+          "menu",
+          "wardrobe"
+        ]
+      },
+      {
+        "path": "sc3d/yak_default_sleep1.glb",
+        "uuid": "ec79f249-0932-216c-29fa-3a1d10a7b446",
+        "scdbRowIndex": 6327,
+        "assetType": "SCW",
+        "sizeBytes": 22108,
+        "sha256": "eec38fe34bb19975929fabfa6099888e300b491e1f1f5d00c2f8cb8caa32e2fb",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 78,
+          "frameRate": 30.000002,
+          "keyframes": 79,
+          "packedNodes": 21
+        },
+        "relationshipStatus": "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
+        "sourceAnimationGlobalId": "5000452",
+        "sourceAnimationName": "PetYakDefault",
+        "sourceAnimationRowIndex": 452,
+        "sourceAnimationIndex": 4508,
+        "animationStates": [
+          "sleep",
+          "upgrade"
+        ]
+      },
+      {
+        "path": "sc3d/yak_default_stunned1.glb",
+        "uuid": "ec79f249-3b32-f31f-db82-40f2957497d4",
+        "scdbRowIndex": 6328,
+        "assetType": "SCW",
+        "sizeBytes": 24116,
+        "sha256": "779a6762a370c325f88de7ef4f58cc29aa18784f7446f1cdb9e09f084881514a",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 78,
+          "frameRate": 30.000002,
+          "keyframes": 79,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
+        "sourceAnimationGlobalId": "5000452",
+        "sourceAnimationName": "PetYakDefault",
+        "sourceAnimationRowIndex": 452,
+        "sourceAnimationIndex": 4508,
+        "animationStates": [
+          "die"
+        ]
+      },
+      {
+        "path": "sc3d/yak_default_walk1.glb",
+        "uuid": "ec79f249-ee3c-f4fa-ee37-41535300077f",
+        "scdbRowIndex": 6329,
+        "assetType": "SCW",
+        "sizeBytes": 13444,
+        "sha256": "e3a09844840810404e9e6b8b84c583c19104cba36287018f4c294a91aaed6f30",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 25.999998,
+          "frameRate": 29.999998,
+          "keyframes": 27,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "EXACT_SAME_RECORD_SCINDEX_STATE_AND_GLB_PATH_REFERENCE",
+        "sourceAnimationGlobalId": "5000452",
+        "sourceAnimationName": "PetYakDefault",
+        "sourceAnimationRowIndex": 452,
+        "sourceAnimationIndex": 4508,
+        "animationStates": [
+          "walk"
+        ]
+      }
+    ]
   },
   "audioCandidates": {
     "manifest": {
@@ -947,6 +1032,14 @@
       {
         "path": "assetdata-links/tables/sound/part-0001.json",
         "blobSha": "3110a29d56ae927a6cfc4649daeff5aa77179dcb"
+      },
+      {
+        "path": "scindex-catalog/csv__animations_logic/rows/part-0001.json",
+        "blobSha": "d5798e91ad245c1dd7fed963fe660bfea3ed1e4c"
+      },
+      {
+        "path": "structured-source-assets/files/csv/animations_logic.scindex",
+        "sha256": "4ab77f4d523c460503668bdca7e7bc360f4065e53dfd7c9f89c4ee0d8e58d87d"
       }
     ],
     "scdbYakRows": [
@@ -1046,8 +1139,8 @@
   "remainingGaps": [
     "The logic/pets source table has no direct GlobalID column for Mighty Yak; do not assign skin GlobalID 52000082 to the Pet entity.",
     "ArmyTrainingPicture hero_art_pet_yak is present as a source export string but does not resolve to an exact movie-clip row in the current link report.",
-    "The seven animation GLBs and two LOD GLBs are manifest/SCDB/metadata-verified family candidates; the skin row has no exact path field naming these files.",
-    "The Animation key PetYakDefault resolves to a distinct animations_logic SCINDEX record (GlobalID 5000452); a direct row-level relation from that record to the seven GLB clip paths remains unproven.",
+    "The two geometry LOD GLBs remain exact asset-registry/manifest candidates by filename and metadata; no direct LOD reference is exposed in logic/skins row 93 or the PetYakDefault animation record.",
+    "The Animation key PetYakDefault exact-joins to animations_logic SCINDEX row 452 / GlobalID 5000452; the same decoded raw record contains all seven exact yak_default_* animation GLB path tokens. The remaining limitation is runtime import/playback verification, not source-path discovery.",
     "Three Yak-named audio binaries are stored and hash-verified but are not joined to DeployEffect/AttackEffect/DieEffect via a direct source path; keep candidate-only.",
     "Named 2D exports have exact container/export joins and rendered previews, but canonical item artwork mappings remain UNMAPPED_NEEDS_REVIEW / NOT_VERIFIED.",
     "No Titan/Android runtime renderer verification; current 3D preview is offline and static."
