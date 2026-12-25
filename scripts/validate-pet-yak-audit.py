@@ -139,6 +139,47 @@ def find_asset(assets: list[dict[str, Any]], field: str, value: str, path_key: s
     raise AuditError(f"Manifest entry not found for {value}")
 
 
+def validate_animation_runtime_evidence(audit: dict[str, Any]) -> None:
+    """Keep offline Blender animation validation separate from Android/Titan runtime approval."""
+    evidence = audit.get("threeD", {}).get("animationRuntimeEvidence", {})
+    require(evidence.get("environment") == "OFFLINE_BLENDER", "Yak animation runtime evidence environment mismatch")
+    require(evidence.get("blenderVersion") == "5.2.5", "Unexpected Blender runtime version")
+    require(evidence.get("importerCommit") == "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4",
+            "Unexpected pinned Odin importer commit")
+    require(evidence.get("workflowRunId") == 51846759401
+            and evidence.get("workflowJobId") == 160289979563,
+            "Yak animation retarget workflow/job provenance mismatch")
+    require(evidence.get("importRetargetStep") == "success"
+            and evidence.get("validationStep") == "success",
+            "Seven-clip animation import/validation did not pass")
+    summary = evidence.get("resultSummary", {})
+    require(summary.get("clipCount") == 7
+            and summary.get("retargetedPassCount") == 7
+            and summary.get("renderedPreviewCount") == 7
+            and summary.get("clipsWithMeasuredBoneMotion") == 7
+            and summary.get("clipsWithMeasuredVertexMotion") == 7,
+            "Seven-clip offline Blender animation result counts are incomplete")
+    checks = evidence.get("checks", {})
+    require(all(checks.get(name) is True for name in (
+        "exactSourceBinarySizeShaVerified",
+        "odinMetadataValidForAllSeven",
+        "actionsHaveFCurvesForAllSeven",
+        "measurableBoneMovementForAllSeven",
+        "measurableVertexMovementForAllSeven",
+        "midpointPreviewRenderedForAllSeven",
+        "externalNetworkCallsAllowed",
+    )[:-1]), "Offline Blender animation technical checks are incomplete")
+    require(checks.get("externalNetworkCallsAllowed") is False,
+            "Offline animation audit unexpectedly permits network calls")
+    require(evidence.get("runtimeScope") == "BLENDER_OFFLINE_RETARGET_AND_RENDER_VERIFIED"
+            and evidence.get("androidTitanRuntime") == "NOT_TESTED",
+            "Offline/Android runtime boundary is not explicit")
+    upload = evidence.get("artifactUpload", {})
+    require(upload.get("firstAttemptStatus") == "FAILED_INVALID_ARTIFACT_NAME"
+            and upload.get("correctedRetryRunId") == 51847301973,
+            "Animation artifact retry provenance missing or inconsistent")
+
+
 def validate_geometry_lod_family(
     audit: dict[str, Any],
     scdb_rows: list[dict[str, Any]],
@@ -385,6 +426,7 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
         require(manifest_item["sha256"] == model["actualSha256"] and manifest_item["size_bytes"] == model["actualSizeBytes"],
                 f"Animation manifest mismatch: {name}")
         verify_binary(catalog_root, "3d-assets/" + model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak animation candidate")
+    validate_animation_runtime_evidence(audit)
     for name in lod_names:
         model = yak_models[name]
         require(model["decodeStatus"] == "DECODED_METADATA" and model["integrityStatus"] == "VERIFIED",
