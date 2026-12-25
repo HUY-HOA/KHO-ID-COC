@@ -1547,3 +1547,26 @@ New evidence:
 - Grand Warden Default exact-source preview: five source files size/SHA verified, four SCTX maps decoded, 18 meshes, 9,937 vertices, 15,216 polygons, one armature/157 bones and one offline static render. Not Titan/Android runtime and not artwork approval.
 
 No new canonical mapping can safely be promoted from this evidence. Three Town Hall refs remain ambiguous; three Grand Warden SCTX paths remain unlinked; 462 SWF, 8,803 movie-clip bundle, 1,739 sound and 1,257 3D binary gaps remain limited by the supplied APK snapshot. Overall coverage remains `partial`.
+
+
+## Pet Yak archive integration — PR #16 merged — 26/12/2026
+
+Pull request [#16](https://github.com/HUY-HOA/KHO-ID-COC/pull/16) was squash-merged into `main`.
+- Merge commit: `f9e59bffb17277901c336eee68de2217f1e4dbd8`.
+- 30 files added; 0 files deleted; no new Supercell game binary payload was added by this PR.
+- Main now contains the Mighty Yak source audit, ID–2D–3D visual crosswalk, SCDB geometry LOD-family evidence, sound-row provenance, validator/tests, and focused GitHub Actions workflows.
+- The active catalog pointer `data/latest.json` was not changed. The Pet Yak audit is available as a versioned audit record, but this merge does not claim that every client screen consumes the audit record automatically.
+
+### Verified checks before merge
+- Pet Yak validator: PASS [run 51847996285](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996285).
+- ID–2D–3D crosswalk validator: PASS [run 51847996271](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996271).
+- ID lookup and catalog smoke test: PASS [run 51847996308](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996308).
+- SC-Studio `hero_art_pet_yak` parse/render: PASS [run 51847996283](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996283).
+- Blender 5.2.5 / pinned Supercell Odin: 7/7 animation clips retargeted; all seven had F-curves, measurable bone/mesh motion, and rendered midpoint previews. Artifact [17872297709](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996247/artifacts/17872297709), workflow [51847996247](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996247).
+
+### Post-merge verification
+- Pet Yak validator: PASS [run 51854515976](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51854515976).
+- ID lookup [run 51854515927](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51854515927), SC-Studio [run 51854516146](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51854516146), and Blender retarget [run 51854516080](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51854516080) were still running at this status update. The crosswalk validator had passed on the exact pre-merge PR head; the newly added push workflow did not appear in the initial post-merge run list.
+
+### Release boundary
+This is a **main-branch archive/audit integration**, not a public community release or production website deployment. `data/latest.json` still points to fingerprint `19.32.2`. GitHub Pages is not confirmed active; no Android Studio app project or release APK is present in this repository. The repository's `COMMUNITY-RELEASE-STATUS.md` remains **BLOCKED — not cleared for open redistribution** pending rights review. No Supercell binaries were added in this PR; do not claim a blanket license, approved artwork mapping, or Android/Titan runtime certification.
