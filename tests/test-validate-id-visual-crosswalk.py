@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.validate_id_visual_crosswalk import CrosswalkError, validate_effect_dependencies, validate_payload, validate_projectile_export_dependencies
+from scripts.validate_id_visual_crosswalk import CrosswalkError, validate_effect_dependencies, validate_payload, validate_projectile_export_dependencies, validate_particle_emitter_dependencies
 
 
 def fixture():
@@ -169,6 +169,60 @@ class CrosswalkValidatorTests(unittest.TestCase):
 
         with self.assertRaisesRegex(CrosswalkError, "exactly match SWF path and ExportName"):
             validate_projectile_export_dependencies(manifest, payload)
+
+    def test_accepts_exact_particle_emitter_globalid_link(self):
+        report = {
+            "schemaVersion": 1,
+            "reportType": "exact-particle-emitter-globalid-dependencies",
+            "catalog": {"gameDataVersion": "19.32.2", "sourceApkBuildVersion": "19.32.4",
+                        "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"},
+            "matchPolicy": "Exact case-sensitive Emitter value to particle_emitters_logic.Name with a direct GlobalID. No fuzzy, normalized, substring or inferred matching.",
+            "links": [{
+                "sourceGlobalId": "58000496", "sourceName": "ps_bk_Japan25Skin_Attack",
+                "sourceTable": "csv/particle_effects_3d", "sourceFile": "particle_effects_3d.csv",
+                "sourceRowIndex": 2058, "sourceField": "Emitter", "sourceValue": "e_bk_Japan25Skin_AttackSlash",
+                "sourceArrayIndex": 0, "targetTable": "csv/particle_emitters_logic",
+                "targetSourceFile": "csv/particle_emitters_logic.scindex", "targetGlobalId": "10002304",
+                "targetName": "e_bk_Japan25Skin_AttackSlash", "targetSourceRowIndex": 3613,
+                "matchMethod": "EXACT_CASE_SENSITIVE_NAME_TO_GLOBALID", "status": "EXACT_UNIQUE_GLOBALID_LINK"
+            }],
+            "unresolved": [], "ambiguous": [],
+            "summary": {
+                "sourceReferences": 1, "uniqueSourceParticleEffectIds": 1, "uniqueEmitterNames": 1,
+                "exactUniqueEmitterGlobalIdLinks": 1, "unresolvedEmitterGlobalIdLinks": 0,
+                "ambiguousEmitterGlobalIdLinks": 0, "uniqueEmitterTargetGlobalIds": 1,
+                "unresolvedByReason": {}
+            }
+        }
+        result = validate_particle_emitter_dependencies(report)
+        self.assertEqual(result["exactLinks"], 1)
+        self.assertEqual(result["unresolved"], 0)
+
+    def test_rejects_fuzzy_particle_emitter_link(self):
+        report = {
+            "schemaVersion": 1, "reportType": "exact-particle-emitter-globalid-dependencies",
+            "catalog": {"gameDataVersion": "19.32.2", "sourceApkBuildVersion": "19.32.4",
+                        "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"},
+            "matchPolicy": "Exact case-sensitive Emitter value to particle_emitters_logic.Name with a direct GlobalID. No fuzzy, normalized, substring or inferred matching.",
+            "links": [{
+                "sourceGlobalId": "58000496", "sourceName": "ps_bk_Japan25Skin_Attack",
+                "sourceTable": "csv/particle_effects_3d", "sourceFile": "particle_effects_3d.csv",
+                "sourceRowIndex": 2058, "sourceField": "Emitter", "sourceValue": "e_bk_Japan25Skin_AttackSlash",
+                "sourceArrayIndex": 0, "targetTable": "csv/particle_emitters_logic",
+                "targetSourceFile": "csv/particle_emitters_logic.scindex", "targetGlobalId": "10002304",
+                "targetName": "e_bk_Japan25Skin_AttackSlash", "targetSourceRowIndex": 3613,
+                "matchMethod": "FUZZY_MATCH", "status": "EXACT_UNIQUE_GLOBALID_LINK"
+            }],
+            "unresolved": [], "ambiguous": [],
+            "summary": {
+                "sourceReferences": 1, "uniqueSourceParticleEffectIds": 1, "uniqueEmitterNames": 1,
+                "exactUniqueEmitterGlobalIdLinks": 1, "unresolvedEmitterGlobalIdLinks": 0,
+                "ambiguousEmitterGlobalIdLinks": 0, "uniqueEmitterTargetGlobalIds": 1,
+                "unresolvedByReason": {}
+            }
+        }
+        with self.assertRaisesRegex(CrosswalkError, "exact case-sensitive matching"):
+            validate_particle_emitter_dependencies(report)
 
     def test_accepts_exact_globalid_effect_dependency(self):
         report = {
