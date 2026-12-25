@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 1,
+  "reportType": "pet-entity-and-skin-asset-audit",
+  "auditDate": "2026-12-26",
+  "catalog": {
+    "gameDataVersion": "19.32.2",
+    "sourceApkBuildVersion": "19.32.4",
+    "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"
+  },
+  "status": "PARTIALLY_COMPLETE_WITH_SOURCE_VERIFIED_ASSETS",
+  "scopeNote": "This is an additive audit record. It does not create a direct GlobalID for the Pet row, approve artwork mappings, or claim Titan/Android runtime compatibility.",
+  "identity": {
+    "pet": {
+      "name": "Mighty Yak",
+      "globalId": null,
+      "tid": "TID_PET_WALLBUSTER",
+      "infoTid": "TID_PET_WALLBUSTER_INFO",
+      "source": {
+        "table": "logic/pets",
+        "file": "logic/pets.csv",
+        "rowIndex": 18,
+        "blobSha": "52aebbc56bacf06dec1be84ad7e6f4dc8c056068"
+      },
+      "identityStatus": "NO_DIRECT_GLOBAL_ID_IN_SOURCE_ROW",
+      "sourceSchemaHasGlobalIdColumn": false,
+      "defaultSkin": "PetYakDefault",
+      "directAssetLinkIdentityStatus": "no_direct_global_id"
+    },
+    "skin": {
+      "name": "PetYakDefault",
+      "character": "Mighty Yak",
+      "globalId": "52000082",
+      "tid": null,
+      "source": {
+        "table": "logic/skins",
+        "file": "logic/skins.csv",
+        "rowIndex": 93,
+        "blobSha": "eceddcf0587447f23653ca451e3234d245346773"
+      },
+      "identityStatus": "DIRECT_GLOBAL_ID"
+    },
+    "relationships": [
+      {
+        "type": "PET_DEFAULT_SKIN_TO_SKIN_NAME",
+        "source": {
+          "table": "logic/pets",
+          "rowIndex": 18,
+          "field": "DefaultSkin",
+          "value": "PetYakDefault"
+        },
+        "target": {
+          "table": "logic/skins",
+          "rowIndex": 93,
+          "field": "Name",
+          "value": "PetYakDefault"
+        },
+        "joinStatus": "EXACT_VALUE_MATCH",
+        "globalIdInheritance": "NOT_ALLOWED"
+      },
+      {
+        "type": "ANIMATION_LOGIC_NAME_REFERENCE",
+        "source": {
+          "table": "logic/skins",
+          "rowIndex": 93,
+          "field": "Animation",
+          "value": "PetYakDefault"
+        },
+        "target": {
+          "sourceFile": "csv/animations_logic.scindex",
+          "rowIndex": 452,
+          "globalId": "5000452",
+          "sourceIndex": 4508,
+          "name": "PetYakDefault"
+        },
+        "joinStatus": "EXACT_NAME_MATCH_IN_SEPARATE_SCINDEX_NAMESPACE",
+        "globalIdInheritance": "NOT_ALLOWED"
+      }
+    ]
+  },
+  "levelProgression": {
+    "source": {
+      "table": "logic/pets",
+      "file": "logic/pets.csv",
+      "blobSha": "52aebbc56bacf06dec1be84ad7e6f4dc8c056068"
+    },
+    "levelCount": 15,
+    "rows": [
+      {
+        "sourceRowIndex": 18,
+        "fields": {
+          "Name": "Mighty Yak",
+          "TroopLevel": "1",
+          "TID": "TID_PET_WALLBUSTER",
+          "InfoTID": "TID_PET_WALLBUSTER_INFO",
+          "HousingSpace": "20",
+          "LaboratoryLevel": "3",
+          "Speed": "300",
+          "Hitpoints": "3750",
+          "TrainingTime": "999",
+          "TrainingResource": "DarkElixir",
+          "TrainingCost": "1",
+          "UpgradeTimeH": "24",
+          "UpgradeResource": "DarkElixir",
+          "UpgradeCost": "40000",
+          "AttackRange": "120",
+          "AttackSpeed": "2100",
+          "DPS": "60",
+          "IconSWF": "sc/ui.sc",
+          "IconExportName": "icon_unit_pet_bulldozer",
+          "BigPicture": "unit_pet_mightyyak_big",
+          "BigPictureSWF": "sc/info_pet_mightyyak.sc",
+          "ArmyTrainingPicture": "hero_art_pet_yak",
+          "ArmyTrainingPictureSWF": "sc/ui.sc",
+          "DeployEffect": "Bulldozer Deploy",
+          "AttackEffect": "Bulldozer Attack",
+          "HitEffect": "Golem Hit",
+          "IsFlying": "FALSE",
+          "AirTargets": "FALSE",
+          "GroundTargets": "TRUE",
+          "DieEffect": "Bulldozer Die",
+          "Animation": "PetYakDefault",
+          "IsJumper": "FALSE",
+          "MovementOffsetSpeed": "0",
+          "DisableProduction": "TRUE",
+          "SpawnIdle": "100",
+          "StrengthWeight": "10000",
+          "WallMovementCost": "64",
+          "TargetedEffectOffset": "-50",
+          "FriendlyGroupWeight": "300",
+          "EnemyGroupWeight": "400",
+          "NewTargetAttackDelay": "100",
+          "TriggersTraps": "TRUE",
+          "DamageMultiplierTarget": "Wall",
+          "DamageMultiplierPercent": "2000",
+          "SpecialAbilities": "BulldozerPlaceholderAbility",
+          "SpecialAbilitiesLevel": "1",
+          "LeashLength": "581",
+          "DefaultSkin": "PetYakDefault",
+          "SpawnDelay": "100",
+          "HeroDeathAbilityLevel": "2",
+          "HeroDeathAbilityType": "BoostSelf",
+          "HeroDeathAbilitySpell": "TroopRage",
+          "PreviewScenario": "Pet3",
+          "CantBeEjected": "TRUE"
+        }
+      },
+      {
+        "sourceRowIndex": 19,
+        "fields": {
+          "TroopLevel": "2",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "4000",
+          "TrainingCost": "2",
+          "UpgradeTimeH": "36",
+          "UpgradeCost": "50000",
+          "DPS": "64",
+          "StrengthWeight": "11000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 20,
+        "fields": {
+          "TroopLevel": "3",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "4250",
+          "TrainingCost": "3",
+          "UpgradeTimeH": "48",
+          "UpgradeCost": "60000",
+          "DPS": "68",
+          "StrengthWeight": "12000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 21,
+        "fields": {
+          "TroopLevel": "4",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "4500",
+          "TrainingCost": "4",
+          "UpgradeTimeH": "60",
+          "UpgradeCost": "70000",
+          "DPS": "72",
+          "StrengthWeight": "13000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 22,
+        "fields": {
+          "TroopLevel": "5",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "4750",
+          "TrainingCost": "5",
+          "UpgradeTimeH": "72",
+          "UpgradeCost": "80000",
+          "DPS": "76",
+          "StrengthWeight": "14000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 23,
+        "fields": {
+          "TroopLevel": "6",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "4950",
+          "TrainingCost": "6",
+          "UpgradeTimeH": "84",
+          "UpgradeCost": "90000",
+          "DPS": "80",
+          "StrengthWeight": "15000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 24,
+        "fields": {
+          "TroopLevel": "7",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "5100",
+          "TrainingCost": "7",
+          "UpgradeTimeH": "96",
+          "UpgradeCost": "100000",
+          "DPS": "84",
+          "StrengthWeight": "16000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 25,
+        "fields": {
+          "TroopLevel": "8",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "5250",
+          "TrainingCost": "8",
+          "UpgradeTimeH": "108",
+          "UpgradeCost": "110000",
+          "DPS": "88",
+          "StrengthWeight": "17000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 26,
+        "fields": {
+          "TroopLevel": "9",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "5400",
+          "TrainingCost": "9",
+          "UpgradeTimeH": "120",
+          "UpgradeCost": "120000",
+          "DPS": "92",
+          "StrengthWeight": "18000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 27,
+        "fields": {
+          "TroopLevel": "10",
+          "LaboratoryLevel": "3",
+          "Hitpoints": "5550",
+          "TrainingCost": "10",
+          "UpgradeTimeH": "132",
+          "UpgradeCost": "130000",
+          "DPS": "96",
+          "StrengthWeight": "19000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 28,
+        "fields": {
+          "TroopLevel": "11",
+          "LaboratoryLevel": "7",
+          "Hitpoints": "5700",
+          "TrainingCost": "11",
+          "UpgradeTimeH": "144",
+          "UpgradeCost": "140000",
+          "DPS": "100",
+          "StrengthWeight": "20000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 29,
+        "fields": {
+          "TroopLevel": "12",
+          "LaboratoryLevel": "7",
+          "Hitpoints": "5850",
+          "TrainingCost": "12",
+          "UpgradeTimeH": "156",
+          "UpgradeCost": "150000",
+          "DPS": "104",
+          "StrengthWeight": "21000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 30,
+        "fields": {
+          "TroopLevel": "13",
+          "LaboratoryLevel": "7",
+          "Hitpoints": "6000",
+          "TrainingCost": "13",
+          "UpgradeTimeH": "168",
+          "UpgradeCost": "160000",
+          "DPS": "108",
+          "StrengthWeight": "22000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 31,
+        "fields": {
+          "TroopLevel": "14",
+          "LaboratoryLevel": "7",
+          "Hitpoints": "6150",
+          "TrainingCost": "14",
+          "UpgradeTimeH": "180",
+          "UpgradeCost": "170000",
+          "DPS": "112",
+          "StrengthWeight": "23000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      },
+      {
+        "sourceRowIndex": 32,
+        "fields": {
+          "TroopLevel": "15",
+          "LaboratoryLevel": "7",
+          "Hitpoints": "6300",
+          "TrainingCost": "15",
+          "DPS": "116",
+          "StrengthWeight": "24000",
+          "DamageMultiplierPercent": "2000",
+          "HeroDeathAbilityLevel": "2"
+        }
+      }
+    ]
+  },
+  "petArtwork": {
+    "sourceRows": [
+      {
+        "table": "logic/pets",
+        "rowIndex": 18,
+        "blobSha": "52aebbc56bacf06dec1be84ad7e6f4dc8c056068",
+        "identityStatus": "no_direct_global_id"
+      },
+      {
+        "table": "logic/collection_items",
+        "rowIndex": 107,
+        "blobSha": "d8853d871591b4cb04232152be7747bb377dd1d6",
+        "identityStatus": "no_direct_global_id"
+      }
+    ],
+    "exactBundles": [
+      {
+        "path": "sc/ui.sc",
+        "storagePath": "attachment-assets/files/sc/ui.sc",
+        "sizeBytes": 2875580,
+        "sha256": "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4",
+        "attachmentId": "78b53a17981e773137415d75669af97c",
+        "attachmentSha256": "8495b115fa55f902deec4d4d65a7dc0bc6255420c8f1a545af20f5c7301fbef9",
+        "uuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731"
+      },
+      {
+        "path": "sc/info_pet_mightyyak.sc",
+        "storagePath": "attachment-assets/files/sc/info_pet_mightyyak.sc",
+        "sizeBytes": 64448,
+        "sha256": "1bf7628347a0638c043ee85b81c7a2697fbc3a48c7e3d0bdc9b6e6982b738347",
+        "attachmentId": "ef2b5040cf3eab15a56deefc05a54ca4",
+        "attachmentSha256": "cd837462408ac2a75fd5f0a46a90d6b8a73f2bf3766f61459093af7af0f637f1",
+        "uuid": "4b18244b-c7da-35ea-a7a5-73327f09b5b9"
+      }
+    ],
+    "exactMovieClipExports": [
+      {
+        "sourceTable": "logic/pets",
+        "sourceRowIndex": 18,
+        "sourceField": "IconExportName",
+        "containerPath": "sc/ui.sc",
+        "containerUuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+        "exportName": "icon_unit_pet_bulldozer",
+        "movieClipRowIndex": 23980,
+        "mappingStatus": "MATCHED_EXACT"
+      },
+      {
+        "sourceTable": "logic/pets",
+        "sourceRowIndex": 18,
+        "sourceField": "BigPicture",
+        "containerPath": "sc/info_pet_mightyyak.sc",
+        "containerUuid": "4b18244b-c7da-35ea-a7a5-73327f09b5b9",
+        "exportName": "unit_pet_mightyyak_big",
+        "movieClipRowIndex": 19354,
+        "mappingStatus": "MATCHED_EXACT"
+      },
+      {
+        "sourceTable": "logic/collection_items",
+        "sourceRowIndex": 107,
+        "sourceField": "IconExportName",
+        "containerPath": "sc/ui.sc",
+        "containerUuid": "4b18244b-a6ab-e17d-c661-81e88a5ff731",
+        "exportName": "icon_unit_pet_bulldozer",
+        "movieClipRowIndex": 23980,
+        "mappingStatus": "MATCHED_EXACT"
+      },
+      {
+        "sourceTable": "logic/collection_items",
+        "sourceRowIndex": 107,
+        "sourceField": "LargeIconExportName",
+        "containerPath": "sc/info_pet_mightyyak.sc",
+        "containerUuid": "4b18244b-c7da-35ea-a7a5-73327f09b5b9",
+        "exportName": "card_pet_mightyyak_big",
+        "movieClipRowIndex": 19353,
+        "mappingStatus": "MATCHED_EXACT"
+      }
+    ],
+    "armyTrainingPicture": {
+      "sourceTable": "logic/pets",
+      "sourceRowIndex": 18,
+      "pathField": "ArmyTrainingPictureSWF",
+      "path": "sc/ui.sc",
+      "exportField": "ArmyTrainingPicture",
+      "exportName": "hero_art_pet_yak",
+      "exportStatus": "NO_EXACT_MOVIE_CLIP_EXPORT_FOUND_IN_CURRENT_LINK_REPORT",
+      "mappingStatus": "UNRESOLVED_NOT_GUESSED"
+    },
+    "visualReview": {
+      "reportPath": "artwork-registry/reviews/sc6-18-logic-referenced-info-visual-review.json",
+      "blobSha": "b096c54cf00dd83c8d81e832dbbb12215e2cb9ac",
+      "workflowRunId": 51162828376,
+      "workflowConclusion": "success",
+      "container": "info_pet_mightyyak.sc",
+      "renderedExports": [
+        "card_pet_mightyyak_big",
+        "unit_pet_mightyyak_big"
+      ],
+      "renderedCount": 2,
+      "mappingStatus": "UNMAPPED_NEEDS_REVIEW",
+      "globalIdsAssigned": 0,
+      "artworkMappingsCreated": 0,
+      "interpretation": "Both named exports were rendered in the visual review; this proves preview availability, not direct GlobalID ownership or approved artwork semantics."
+    }
+  },
+  "skinDirectAssets": {
+    "source": {
+      "table": "logic/skins",
+      "file": "logic/skins.csv",
+      "rowIndex": 93,
+      "blobSha": "eceddcf0587447f23653ca451e3234d245346773"
+    },
+    "directReferences": [
+      {
+        "sourceField": "Geometry",
+        "sourcePath": "sc3d/yak_default_geo.glb",
+        "assetUuid": "ec79f249-5e5d-2633-9ecb-235f5bdadd8e",
+        "storagePath": "3d-assets/sc3d/yak_default_geo.glb",
+        "sizeBytes": 171716,
+        "sha256": "3f71905ae22564e447794e44f219193bf978cc6ba0db4b70ac9d653c8c9b178f",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        "manifestStatus": "MATCH"
+      },
+      {
+        "sourceField": "MaterialMap",
+        "sourcePath": "sc3d/yak_default_m.sctx",
+        "assetUuid": "7e654e71-3761-e651-b7b0-42db2f6d6969",
+        "storagePath": "3d-assets/sc3d/yak_default_m.sctx",
+        "sizeBytes": 280663,
+        "sha256": "ecdac6eb9b27e741dd18d6cd2aaece999a9f6ceb079dc1fa0940f2624e7994ce",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        "manifestStatus": "MATCH"
+      },
+      {
+        "sourceField": "NormalMap",
+        "sourcePath": "sc3d/yak_default_n.sctx",
+        "assetUuid": "7e654e71-cf0d-6fcb-4fb0-3ec054c1adc6",
+        "storagePath": "3d-assets/sc3d/yak_default_n.sctx",
+        "sizeBytes": 479010,
+        "sha256": "5cd9fea87767129181ecc8dc93be183b0ccc0583e0202e0836dfbfd87c7dc640",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        "manifestStatus": "MATCH"
+      },
+      {
+        "sourceField": "Texture",
+        "sourcePath": "sc3d/yak_default_a.sctx",
+        "assetUuid": "7e654e71-661f-ad4c-66c5-a09460dfb1f7",
+        "storagePath": "3d-assets/sc3d/yak_default_a.sctx",
+        "sizeBytes": 226060,
+        "sha256": "24546bf0f3dc351c3a809aaecc4988da339ecc3373951f8730a9903c6421ce3b",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        "manifestStatus": "MATCH"
+      },
+      {
+        "sourceField": "Icon",
+        "sourcePath": "image/skin_icons/bk_original.sctx",
+        "assetUuid": "7e654e71-d313-ad6c-534d-0226e57eb5db",
+        "storagePath": "2d-assets/files/image/skin_icons/bk_original.sctx",
+        "sizeBytes": 8520,
+        "sha256": "4be3fe03c70cfa999220db9e36c27308b13b8df054cd3a80d8d2070e2f40438d",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_SOURCE_PATH_AND_ASSET_REGISTRY_MATCH",
+        "semanticNote": "This is the skin Icon path in the source row; it is a generic bk_original icon and is not asserted to be Yak-specific artwork."
+      }
+    ],
+    "candidateCrosswalk": {
+      "globalId": "52000082",
+      "chunk": "visual-crosswalk-items/part-0005.json",
+      "sourceBlobSha": "652fca22dd0f4445da04f8f41f19ee4a1c4cff76",
+      "candidateLinkCount": 5,
+      "mappingStatuses": [
+        "NOT_VERIFIED"
+      ],
+      "semanticReviewStatuses": [
+        "NEEDS_VISUAL_REVIEW"
+      ],
+      "runtimeApproved": false
+    }
+  },
+  "threeD": {
+    "directSkinSourceLinks": [
+      {
+        "sourceField": "Geometry",
+        "sourcePath": "sc3d/yak_default_geo.glb",
+        "assetUuid": "ec79f249-5e5d-2633-9ecb-235f5bdadd8e",
+        "storagePath": "3d-assets/sc3d/yak_default_geo.glb",
+        "sizeBytes": 171716,
+        "sha256": "3f71905ae22564e447794e44f219193bf978cc6ba0db4b70ac9d653c8c9b178f",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        "manifestStatus": "MATCH"
+      },
+      {
+        "sourceField": "MaterialMap",
+        "sourcePath": "sc3d/yak_default_m.sctx",
+        "assetUuid": "7e654e71-3761-e651-b7b0-42db2f6d6969",
+        "storagePath": "3d-assets/sc3d/yak_default_m.sctx",
+        "sizeBytes": 280663,
+        "sha256": "ecdac6eb9b27e741dd18d6cd2aaece999a9f6ceb079dc1fa0940f2624e7994ce",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        "manifestStatus": "MATCH"
+      },
+      {
+        "sourceField": "NormalMap",
+        "sourcePath": "sc3d/yak_default_n.sctx",
+        "assetUuid": "7e654e71-cf0d-6fcb-4fb0-3ec054c1adc6",
+        "storagePath": "3d-assets/sc3d/yak_default_n.sctx",
+        "sizeBytes": 479010,
+        "sha256": "5cd9fea87767129181ecc8dc93be183b0ccc0583e0202e0836dfbfd87c7dc640",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        "manifestStatus": "MATCH"
+      },
+      {
+        "sourceField": "Texture",
+        "sourcePath": "sc3d/yak_default_a.sctx",
+        "assetUuid": "7e654e71-661f-ad4c-66c5-a09460dfb1f7",
+        "storagePath": "3d-assets/sc3d/yak_default_a.sctx",
+        "sizeBytes": 226060,
+        "sha256": "24546bf0f3dc351c3a809aaecc4988da339ecc3373951f8730a9903c6421ce3b",
+        "binaryStatus": "STORED_SIZE_SHA256_VERIFIED",
+        "linkStatus": "EXACT_APK_LINK_AND_BINARY_VERIFIED",
+        "manifestStatus": "MATCH"
+      }
+    ],
+    "animationClipCandidates": [
+      {
+        "path": "sc3d/yak_default_attack1.glb",
+        "uuid": "ec79f249-de69-7575-3e7d-7c48694042ae",
+        "scdbRowIndex": 6318,
+        "assetType": "SCW",
+        "sizeBytes": 12516,
+        "sha256": "b8ec9e673a25f22968299783311d3df0d016cef944691dc2e40b9e393ceae04c",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 25.999998,
+          "frameRate": 29.999998,
+          "keyframes": 27,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
+      },
+      {
+        "path": "sc3d/yak_default_cheer1.glb",
+        "uuid": "ec79f249-2d5a-e1af-ad5b-e974e0b2e7db",
+        "scdbRowIndex": 6319,
+        "assetType": "SCW",
+        "sizeBytes": 36716,
+        "sha256": "0019b2fb47eba8793942a426d9e4a35d185c75d5bc0bb3d4f45345831ff001b1",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 128,
+          "frameRate": 29.999998,
+          "keyframes": 129,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
+      },
+      {
+        "path": "sc3d/yak_default_idle1.glb",
+        "uuid": "ec79f249-960d-a7fd-76e2-dc9547e476ef",
+        "scdbRowIndex": 6323,
+        "assetType": "SCW",
+        "sizeBytes": 24116,
+        "sha256": "4153f0f2713be163be02dcaf10dfae18350c54d8a9bc84928f40736289ff25e7",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 78,
+          "frameRate": 30.000002,
+          "keyframes": 79,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
+      },
+      {
+        "path": "sc3d/yak_default_menu1.glb",
+        "uuid": "ec79f249-f833-bc5c-d8be-a6c24cbc014b",
+        "scdbRowIndex": 6325,
+        "assetType": "SCW",
+        "sizeBytes": 41196,
+        "sha256": "c824d59e21c41941214e164816c99946c40ac58a9b5b99ef62a29352cb23a5f2",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 143,
+          "frameRate": 29.999998,
+          "keyframes": 144,
+          "packedNodes": 24
+        },
+        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
+      },
+      {
+        "path": "sc3d/yak_default_sleep1.glb",
+        "uuid": "ec79f249-0932-216c-29fa-3a1d10a7b446",
+        "scdbRowIndex": 6327,
+        "assetType": "SCW",
+        "sizeBytes": 22108,
+        "sha256": "eec38fe34bb19975929fabfa6099888e300b491e1f1f5d00c2f8cb8caa32e2fb",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 78,
+          "frameRate": 30.000002,
+          "keyframes": 79,
+          "packedNodes": 21
+        },
+        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
+      },
+      {
+        "path": "sc3d/yak_default_stunned1.glb",
+        "uuid": "ec79f249-3b32-f31f-db82-40f2957497d4",
+        "scdbRowIndex": 6328,
+        "assetType": "SCW",
+        "sizeBytes": 24116,
+        "sha256": "779a6762a370c325f88de7ef4f58cc29aa18784f7446f1cdb9e09f084881514a",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 78,
+          "frameRate": 30.000002,
+          "keyframes": 79,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
+      },
+      {
+        "path": "sc3d/yak_default_walk1.glb",
+        "uuid": "ec79f249-ee3c-f4fa-ee37-41535300077f",
+        "scdbRowIndex": 6329,
+        "assetType": "SCW",
+        "sizeBytes": 13444,
+        "sha256": "e3a09844840810404e9e6b8b84c583c19104cba36287018f4c294a91aaed6f30",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "odinStatus": "VALID",
+        "animationPresent": true,
+        "animationSummary": {
+          "firstFrame": 0,
+          "lastFrame": 25.999998,
+          "frameRate": 29.999998,
+          "keyframes": 27,
+          "packedNodes": 23
+        },
+        "relationshipStatus": "CANDIDATE_ASSET_FAMILY_NOT_DIRECT_LOGIC_SOURCE_PATH"
+      }
+    ],
+    "lodCandidates": [
+      {
+        "path": "sc3d/yak_default_geo.loda1.glb",
+        "uuid": "ec79f249-51c7-61a2-3118-dc3fc50846a8",
+        "scdbRowIndex": 6321,
+        "assetType": "SCW",
+        "sizeBytes": 161924,
+        "sha256": "41100cf5af562a4ad872119327f07b9cbc32d967c43dc722453355858de305e2",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "relationshipStatus": "CANDIDATE_LOD_VARIANT_BY_EXACT_ASSET_REGISTRY_PATH"
+      },
+      {
+        "path": "sc3d/yak_default_geo.loda2.glb",
+        "uuid": "ec79f249-98c2-619f-1813-dc3fc50546a8",
+        "scdbRowIndex": 6322,
+        "assetType": "SCW",
+        "sizeBytes": 130484,
+        "sha256": "a25ed39a80ab69a29c14f287e2ef515d579733bf4a0016422711553d3aaf90de",
+        "integrityStatus": "VERIFIED",
+        "decodeStatus": "DECODED_METADATA",
+        "relationshipStatus": "CANDIDATE_LOD_VARIANT_BY_EXACT_ASSET_REGISTRY_PATH"
+      }
+    ],
+    "renderEvidence": {
+      "workflowRunId": 51670153282,
+      "workflowName": "Blender 5.2.5 Pet Yak static exact-source preview",
+      "conclusion": "success",
+      "artifactId": 17801368866,
+      "report": "Offline Blender static preview; 3 exact SCTX maps decoded; 4 direct source files hash-verified; model geometry rendered to one static frame.",
+      "limitations": [
+        "Not Android/Titan runtime rendering.",
+        "MaterialMap was decoded but deliberately left unconnected because channel/sampler binding evidence was insufficient.",
+        "Animation clips were metadata-decoded but not imported/rendered in the preview workflow."
+      ]
+    }
+  },
+  "audioCandidates": {
+    "manifest": {
+      "path": "media-assets/attachments-manifest.json",
+      "blobSha": "122ca48de68cf571afc7a0ff73b27b79886d4408"
+    },
+    "assets": [
+      {
+        "path": "sfx/clash_pet_yak_dep_01.ogg",
+        "storagePath": "media-assets/files/sfx/clash_pet_yak_dep_01.ogg",
+        "sizeBytes": 10694,
+        "sha256": "1fbd92eac95ded211e310eb9b9ed614aafda05d04f876cced301cbdce6a133b3",
+        "attachmentId": "4801b746de433435561c5b96ca4c6e61",
+        "attachmentSizeBytes": 10750,
+        "attachmentSha256": "c588c596848c166bf859c8eefe8215b8ffe37e72a86e61fc032acc038144d6c4",
+        "crc32": "add46050",
+        "availability": "STORED_AND_HASHED_IN_AUDIO_MANIFEST",
+        "petRelationshipStatus": "NAME_BASED_CANDIDATE_ONLY_NO_DIRECT_LOGIC_FIELD_JOIN"
+      },
+      {
+        "path": "sfx/clash_pet_yak_die_01.ogg",
+        "storagePath": "media-assets/files/sfx/clash_pet_yak_die_01.ogg",
+        "sizeBytes": 12654,
+        "sha256": "0f76d386481e99d65d248b38a67d8e627c29aa7fd80c25103c654645ef8bed10",
+        "attachmentId": "56477f9bb376784310ccab622b7e5596",
+        "attachmentSizeBytes": 12710,
+        "attachmentSha256": "660e0ebc7ec393350f78b9d1666707405218d66e6808bcbd2445bab673c61a05",
+        "crc32": "56c8f4f0",
+        "availability": "STORED_AND_HASHED_IN_AUDIO_MANIFEST",
+        "petRelationshipStatus": "NAME_BASED_CANDIDATE_ONLY_NO_DIRECT_LOGIC_FIELD_JOIN"
+      },
+      {
+        "path": "sfx/clash_pet_yak_atk_01.ogg",
+        "storagePath": "media-assets/files/sfx/clash_pet_yak_atk_01.ogg",
+        "sizeBytes": 11701,
+        "sha256": "919aa5cf2de14e5bf3e828cb10a8832d2bf04f43b6a3f090a8cce314a0c55226",
+        "attachmentId": "5c995504f4c618228fcd6bca1dad6f64",
+        "attachmentSizeBytes": 11757,
+        "attachmentSha256": "a27a659122d85a2bd8bb52ce34e5b2785e6a632c62f8eef0061d93f1a89da6d3",
+        "crc32": "a9a3570c",
+        "availability": "STORED_AND_HASHED_IN_AUDIO_MANIFEST",
+        "petRelationshipStatus": "NAME_BASED_CANDIDATE_ONLY_NO_DIRECT_LOGIC_FIELD_JOIN"
+      }
+    ],
+    "mappingPolicy": "These three binaries are present and hash-described; their association with Pet effects is name-based only. No direct source-table field-to-path join was found, so keep candidate-only."
+  },
+  "provenance": {
+    "sourceFiles": [
+      {
+        "path": "tables/logic/pets.json",
+        "blobSha": "52aebbc56bacf06dec1be84ad7e6f4dc8c056068"
+      },
+      {
+        "path": "tables/logic/skins.json",
+        "blobSha": "eceddcf0587447f23653ca451e3234d245346773"
+      },
+      {
+        "path": "tables/logic/collection_items.json",
+        "blobSha": "d8853d871591b4cb04232152be7747bb377dd1d6"
+      },
+      {
+        "path": "logic-asset-links/tables/logic_pets/part-0001.json",
+        "blobSha": "fb90b5c4c80ae9795281711b9a03d1a54bf5a887"
+      },
+      {
+        "path": "logic-asset-links/tables/logic_collection_items/part-0001.json",
+        "blobSha": "0bbb782ab79877fa0b3d4486480535a4230dc13e"
+      },
+      {
+        "path": "logic-asset-links/tables/logic_skins/part-0001.json",
+        "blobSha": "7bde9ea2d7858b23f079e5db2a011d21b6b7935a"
+      },
+      {
+        "path": "visual-crosswalk-items/part-0005.json",
+        "blobSha": "652fca22dd0f4445da04f8f41f19ee4a1c4cff76"
+      },
+      {
+        "path": "3d-assets/logic-3d-asset-links.json",
+        "blobSha": "3a4cb909419891b6760757d51feea19df4423d68"
+      },
+      {
+        "path": "3d-assets/manifest.json",
+        "blobSha": "330cbccfb151469718d282f792bc777a0a300cdf"
+      },
+      {
+        "path": "3d-assets/odin-model-decode-report.json",
+        "blobSha": "41b6768c078d4f33fcb9b763eb0e08a258f55ce3"
+      },
+      {
+        "path": "media-assets/attachments-manifest.json",
+        "blobSha": "122ca48de68cf571afc7a0ff73b27b79886d4408"
+      },
+      {
+        "path": "attachment-assets/manifest.json",
+        "blobSha": "23036a32168c254e5aa6ab2d26ae7c733849a374"
+      },
+      {
+        "path": "artwork-registry/reviews/sc6-18-logic-referenced-info-visual-review.json",
+        "blobSha": "b096c54cf00dd83c8d81e832dbbb12215e2cb9ac"
+      },
+      {
+        "path": "scindex-catalog/csv__animations_logic/global-id-index/part-0001.json",
+        "blobSha": "a08b552d76fc8626bf05ab09ef7c892070e8973d"
+      }
+    ],
+    "scdbYakRows": [
+      {
+        "rowIndex": 6317,
+        "path": "sc3d/yak_default_a",
+        "assetFilename": "sc3d/yak_default_a.sctx",
+        "assetType": "scAssetTextureSCTX",
+        "uuid": "7e654e71-661f-ad4c-66c5-a09460dfb1f7"
+      },
+      {
+        "rowIndex": 6318,
+        "path": "sc3d/yak_default_attack1",
+        "assetFilename": "sc3d/yak_default_attack1.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-de69-7575-3e7d-7c48694042ae"
+      },
+      {
+        "rowIndex": 6319,
+        "path": "sc3d/yak_default_cheer1",
+        "assetFilename": "sc3d/yak_default_cheer1.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-2d5a-e1af-ad5b-e974e0b2e7db"
+      },
+      {
+        "rowIndex": 6320,
+        "path": "sc3d/yak_default_geo",
+        "assetFilename": "sc3d/yak_default_geo.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-5e5d-2633-9ecb-235f5bdadd8e"
+      },
+      {
+        "rowIndex": 6321,
+        "path": "sc3d/yak_default_geo.loda1",
+        "assetFilename": "sc3d/yak_default_geo.loda1.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-51c7-61a2-3118-dc3fc50846a8"
+      },
+      {
+        "rowIndex": 6322,
+        "path": "sc3d/yak_default_geo.loda2",
+        "assetFilename": "sc3d/yak_default_geo.loda2.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-98c2-619f-1813-dc3fc50546a8"
+      },
+      {
+        "rowIndex": 6323,
+        "path": "sc3d/yak_default_idle1",
+        "assetFilename": "sc3d/yak_default_idle1.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-960d-a7fd-76e2-dc9547e476ef"
+      },
+      {
+        "rowIndex": 6324,
+        "path": "sc3d/yak_default_m",
+        "assetFilename": "sc3d/yak_default_m.sctx",
+        "assetType": "scAssetTextureSCTX",
+        "uuid": "7e654e71-3761-e651-b7b0-42db2f6d6969"
+      },
+      {
+        "rowIndex": 6325,
+        "path": "sc3d/yak_default_menu1",
+        "assetFilename": "sc3d/yak_default_menu1.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-f833-bc5c-d8be-a6c24cbc014b"
+      },
+      {
+        "rowIndex": 6326,
+        "path": "sc3d/yak_default_n",
+        "assetFilename": "sc3d/yak_default_n.sctx",
+        "assetType": "scAssetTextureSCTX",
+        "uuid": "7e654e71-cf0d-6fcb-4fb0-3ec054c1adc6"
+      },
+      {
+        "rowIndex": 6327,
+        "path": "sc3d/yak_default_sleep1",
+        "assetFilename": "sc3d/yak_default_sleep1.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-0932-216c-29fa-3a1d10a7b446"
+      },
+      {
+        "rowIndex": 6328,
+        "path": "sc3d/yak_default_stunned1",
+        "assetFilename": "sc3d/yak_default_stunned1.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-3b32-f31f-db82-40f2957497d4"
+      },
+      {
+        "rowIndex": 6329,
+        "path": "sc3d/yak_default_walk1",
+        "assetFilename": "sc3d/yak_default_walk1.glb",
+        "assetType": "SCW",
+        "uuid": "ec79f249-ee3c-f4fa-ee37-41535300077f"
+      }
+    ]
+  },
+  "remainingGaps": [
+    "The logic/pets source table has no direct GlobalID column for Mighty Yak; do not assign skin GlobalID 52000082 to the Pet entity.",
+    "ArmyTrainingPicture hero_art_pet_yak is present as a source export string but does not resolve to an exact movie-clip row in the current link report.",
+    "The seven animation GLBs and two LOD GLBs are manifest/SCDB/metadata-verified family candidates; the skin row has no exact path field naming these files.",
+    "The Animation key PetYakDefault resolves to a distinct animations_logic SCINDEX record (GlobalID 5000452); a direct row-level relation from that record to the seven GLB clip paths remains unproven.",
+    "Three Yak-named audio binaries are stored and hash-verified but are not joined to DeployEffect/AttackEffect/DieEffect via a direct source path; keep candidate-only.",
+    "Named 2D exports have exact container/export joins and rendered previews, but canonical item artwork mappings remain UNMAPPED_NEEDS_REVIEW / NOT_VERIFIED.",
+    "No Titan/Android runtime renderer verification; current 3D preview is offline and static."
+  ],
+  "releaseNote": "This audit is technical metadata derived from the APK snapshot. It does not grant rights to redistribute Supercell game binaries or artwork."
+}
