@@ -1134,7 +1134,61 @@
         855
       ],
       "rawPayloadSource": "binary-indexes/data__assetdata.scindex.bin"
-    }
+    },
+    "semanticCandidates": [
+      {
+        "logicSource": {
+          "table": "logic/pets",
+          "rowIndex": 18,
+          "sourceField": "AttackEffect",
+          "sourceValue": "Bulldozer Attack"
+        },
+        "soundSource": {
+          "table": "assetdata.scindex/sound",
+          "rowIndex": 853,
+          "path": "sfx/clash_pet_yak_atk_01.ogg",
+          "assetKey": "apk-path:sfx/clash_pet_yak_atk_01.ogg"
+        },
+        "matchingSignal": "AttackEffect name and *_atk_01.ogg suffix are semantically concordant",
+        "relationStatus": "CANDIDATE_NAME_SUFFIX_CONCORDANCE_ONLY",
+        "directSourceLink": false
+      },
+      {
+        "logicSource": {
+          "table": "logic/pets",
+          "rowIndex": 18,
+          "sourceField": "DeployEffect",
+          "sourceValue": "Bulldozer Deploy"
+        },
+        "soundSource": {
+          "table": "assetdata.scindex/sound",
+          "rowIndex": 854,
+          "path": "sfx/clash_pet_yak_dep_01.ogg",
+          "assetKey": "apk-path:sfx/clash_pet_yak_dep_01.ogg"
+        },
+        "matchingSignal": "DeployEffect name and *_dep_01.ogg suffix are semantically concordant",
+        "relationStatus": "CANDIDATE_NAME_SUFFIX_CONCORDANCE_ONLY",
+        "directSourceLink": false
+      },
+      {
+        "logicSource": {
+          "table": "logic/pets",
+          "rowIndex": 18,
+          "sourceField": "DieEffect",
+          "sourceValue": "Bulldozer Die"
+        },
+        "soundSource": {
+          "table": "assetdata.scindex/sound",
+          "rowIndex": 855,
+          "path": "sfx/clash_pet_yak_die_01.ogg",
+          "assetKey": "apk-path:sfx/clash_pet_yak_die_01.ogg"
+        },
+        "matchingSignal": "DieEffect name and *_die_01.ogg suffix are semantically concordant",
+        "relationStatus": "CANDIDATE_NAME_SUFFIX_CONCORDANCE_ONLY",
+        "directSourceLink": false
+      }
+    ],
+    "semanticMappingPolicy": "The three effect-to-sound associations above are review candidates based on effect field labels and matching filename suffixes. No direct source-field-to-sound-row key or relation has been discovered; do not promote these candidates to verified joins without further runtime or source evidence."
   },
   "provenance": {
     "sourceFiles": [
@@ -1320,9 +1374,9 @@
   "remainingGaps": [
     "The logic/pets source table has no direct GlobalID column for Mighty Yak; do not assign Skin GlobalID 52000082 to the Pet entity.",
     "ArmyTrainingPicture hero_art_pet_yak is now confirmed by pinned SC-Studio as named movieclip resource 22388 in sc/ui.sc and rendered as a one-frame preview. The assetdata.scindex/movie-clip exact row/key remains absent; keep that separate index relation unresolved and keep canonical artwork approval pending.",
-    "The two geometry LOD GLBs remain exact asset-registry/manifest candidates by path and metadata; no direct LOD field is exposed in logic/skins row 93 or the PetYakDefault animation SCINDEX record.",
+    "The two geometry LODs are now verified as members of the same SCDB geometry-family metadata (shared exact textureDependencies, distinct SCDB UUIDs, valid Odin metadata and errorEstimateLOD 0.1/0.18). They are not separate direct fields in logic/skins row 93; keep that provenance distinction.",
     "Seven animation GLB paths are exact tokens in the same decoded PetYakDefault animations_logic SCINDEX record (GlobalID 5000452, row 452 / source index 4508); the individual clips have hash-verified Odin metadata, but Android/Titan runtime playback remains untested.",
-    "Three Yak audio paths have exact sound-table rows 853–855, exact apk-path asset-map joins, stored binary SHA-256 and independently verified 104-byte SCINDEX payload slices. The semantic association to DeployEffect/AttackEffect/DieEffect remains unresolved because no direct effect-field-to-audio-path relation is present.",
+    "The three sound paths are exact sound-table-to-binary joins. Their proposed matches to DeployEffect/AttackEffect/DieEffect are now recorded as name-suffix semantic candidates only; no direct effect-field-to-sound-path link is available in the extracted source tables.",
     "Named 2D exports have exact container/export joins and SC-Studio offline visual previews, but canonical item artwork mappings remain UNMAPPED_NEEDS_REVIEW / NOT_VERIFIED.",
     "No Titan/Android runtime renderer verification; current Yak 3D preview is an offline static approximation, and no Android animation playback test has passed."
   ],
