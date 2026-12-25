@@ -9,6 +9,10 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 **Phân biệt nguồn:** ID/game data lấy từ APK; binary artwork bổ sung dùng file APK hoặc nguồn Supercell chính thức có thể truy xuất. Repository bên thứ ba/Wiki không được dùng làm bằng chứng để gắn mapping VERIFIED.
 
 > Đây là kho độc lập, không phải sản phẩm hoặc kho lưu trữ được Supercell chứng thực. Quyền phân phối/tái sử dụng ảnh, mô hình, texture, audio và dữ liệu game phải được kiểm tra riêng. Không công khai tài nguyên khi quyền chia sẻ chưa rõ.
+>
+> **Trạng thái phát hành cộng đồng (25/12/2026): CHƯA ĐƯỢC XÁC NHẬN QUYỀN TÁI PHÂN PHỐI.** Repository đang public không đồng nghĩa mọi dữ liệu, mã nguồn hoặc binary trong đó được cấp giấy phép mở. Xem [COMMUNITY-RELEASE-STATUS.md](COMMUNITY-RELEASE-STATUS.md), [COMMUNITY-DATA-POLICY.md](COMMUNITY-DATA-POLICY.md) và [LICENSE-STATUS.md](LICENSE-STATUS.md) trước khi sao chép hoặc đóng gói dữ liệu.
+>
+> This material is unofficial and is not endorsed by Supercell. For more information see [Supercell's Fan Content Policy](https://supercell.com/en/fan-content-policy/).
 
 ## Phạm vi
 

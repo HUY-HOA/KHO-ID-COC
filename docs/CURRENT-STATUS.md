@@ -1,5 +1,45 @@
 # Trạng thái kỹ thuật — Clash-of-Clans-ID
 
+## Snapshot điều hành mới nhất — 25/12/2026
+
+> Phần này là trạng thái điều hành mới nhất và được ưu tiên hơn các snapshot lịch sử bên dưới. Các ghi chép Cloudflare ở phần lịch sử không mô tả kiến trúc lưu trữ/đọc dữ liệu đang được chọn.
+
+- **Repository chuẩn:** `HUY-HOA/KHO-ID-COC`.
+- **Nhánh công việc:** `audit/complete-apk-extraction-gaps-2026-12-23`.
+- **Head đã kiểm tra:** `94a2a0d953b9d3229399c783194cd394d5152a1c`.
+- **PR #14:** đang mở, chưa merge: https://github.com/HUY-HOA/KHO-ID-COC/pull/14.
+- **Nguồn phiên bản:** APK 19.32.4; embedded game-data fingerprint 19.32.2; SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
+- **Kiến trúc dữ liệu được chọn:** GitHub là kho gốc. Client tương lai đọc catalog versioned trực tiếp từ GitHub/raw GitHub. Cloudflare không phải lớp lưu trữ, proxy, cache hoặc đồng bộ của kho ID; tài liệu triển khai Cloudflare cũ chỉ là lịch sử, không phải kiến trúc mục tiêu.
+- **Coverage tổng thể:** `partial`; không được mô tả là kho dữ liệu game đầy đủ.
+
+### Các audit mới nhất đã xác minh
+
+| Hạng mục | Kết quả được xác minh |
+|---|---|
+| SC → SCTX dependency | Workflow 51676260351 PASS; 341/341 SC attachments integrity verified; 781/781 sidecar references exact path + size + SHA-256; 0 unresolved; 0 unreferenced sidecars. |
+| SCTX source references trong CSV/UI JSON | Workflow 51676664498 PASS; 309 tệp được quét; 161/945 exact text references (26/26 2D, 135/138 3D, 0/781 attachments qua hai namespace text này). |
+| Âm thanh | Workflow 51676661863 PASS; 3.420 rows; 1.681 exact stored matches; 1.739 không có exact file trong APK audio inventories. |
+| SWF-texture | Workflow 51676661765 PASS; 781 rows giữ `opaque_unmapped`; chưa có schema/source relation đủ bằng chứng. |
+| Grand Warden SCTX rời | Ba `grandwarden_default_01*.sctx` có binary/hash/UUID nhưng chưa có direct source field; không gán vào GlobalID 52000003 theo tên file. |
+
+### Những giới hạn còn mở
+
+- 462/803 SWF binaries không có trong APK snapshot.
+- 8.803 movie-clip rows phụ thuộc bundle chưa có binary.
+- 1.257/1.472 3D references metadata-only (binary không có trong APK snapshot).
+- 781 SWF-texture keys opaque/unmapped.
+- 3 Town Hall `OverrideExportNameBase` references vẫn ambiguous giữa hai container.
+- Canonical artwork registry: 1.826 item identities, 2.161 asset records, 0 `VERIFIED` mappings; 857 identities chưa có candidate links.
+- Chưa có bằng chứng renderer Android/Titan đã render đầy đủ mọi loại asset.
+
+### Điều kiện phát hành cộng đồng
+
+Kho hiện **chưa được xác nhận đủ điều kiện phát hành dữ liệu mở/tái phân phối**. Repository chưa có giấy phép cho mã nguồn/dữ liệu do dự án sở hữu; Supercell assets và APK-derived content không tự động trở thành tài sản có thể cấp phép lại. Trước khi gắn nhãn public/community data release, phải hoàn thành quyền sử dụng, phân loại dữ liệu, license riêng cho code và metadata, allowlist binary được phép phát hành, và rà soát lịch sử GitHub/releases/artifacts. Chi tiết: [COMMUNITY-RELEASE-STATUS.md](../COMMUNITY-RELEASE-STATUS.md).
+
+---
+
+# Trạng thái kỹ thuật — Clash-of-Clans-ID
+
 **Snapshot kiểm tra:** 17/12/2026  
 **Repository:** HUY-HOA/KHO-ID-COC  
 **Branch:** main  
