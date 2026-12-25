@@ -104,3 +104,14 @@ Four previously unresolved collection-rarity GlobalIDs now have exact 2D UI expo
 All four export names match exactly one movie-clip record in `sc/event_card_collection.sc`; the SC container is stored in the APK archive and its SHA-256/size are recorded. The individual payload offsets, sizes and SHA-256 hashes are preserved in the candidate links. These four items are no longer included among the 857 no-direct-visual-candidate identities; the remaining count is 853.
 
 Their mapping status remains `NOT_VERIFIED` pending visual review of the actual export payloads.
+
+## Particle-effect emitter dependencies
+
+`particle-emitter-globalid-dependencies.json` records the exact `Emitter` field dependencies from the particle-effect table to the supplied `particle_emitters_logic` SCINDEX records:
+
+- 1,474 source Emitter references across 1,474 particle-effect GlobalIDs.
+- 2 exact case-sensitive emitter-name → GlobalID links (one target GlobalID).
+- 1,472 emitter references have no exact target Name with a direct GlobalID in the supplied SCINDEX rows.
+- Zero ambiguous exact matches.
+
+The unresolved names are preserved as raw values with source row, effect GlobalID and array position. No spelling normalization or fuzzy matches are attempted. This is a metadata dependency report, not a 3D binary inventory.
