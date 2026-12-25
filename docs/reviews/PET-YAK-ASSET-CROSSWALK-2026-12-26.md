@@ -95,7 +95,7 @@ Ba tệp audio có binary trong APK snapshot và đều có SHA-256/size đã đ
 
 Mỗi hàng có thêm source key 128-bit, checksum, payload offset/size/SHA-256 trong binary `binary-indexes/data__assetdata.scindex.bin`. Validator kiểm tra liên tục ba bước: sound-table `source_path` khớp tuyệt đối → asset-map key/path/storage/SHA khớp → 104-byte SCINDEX payload slice có SHA-256 đúng; đồng thời hash lại file OGG đã lưu.
 
-**Giới hạn còn lại:** đây là exact liên kết giữa SCINDEX sound row, APK path và binary; nó chưa chứng minh rằng file nào được gọi trực tiếp bởi các trường `Bulldozer Deploy`, `Bulldozer Attack` hoặc `Bulldozer Die`. Không có quan hệ source-field-to-audio-path trực tiếp trong các bảng logic hiện có, nên ba quan hệ ngữ nghĩa với effect vẫn để unresolved, không gán theo tên.
+**Quan hệ ngữ nghĩa đang ở mức ứng viên:** `AttackEffect = Bulldozer Attack` ↔ `*_atk_01.ogg`, `DeployEffect = Bulldozer Deploy` ↔ `*_dep_01.ogg`, và `DieEffect = Bulldozer Die` ↔ `*_die_01.ogg`. Các hậu tố khớp nhãn trường logic, nhưng không có source-field-to-sound-path key trực tiếp trong các bảng trích xuất. Vì vậy hồ sơ lưu ba cặp này là `CANDIDATE_NAME_SUFFIX_CONCORDANCE_ONLY`, không nâng thành exact semantic join.
 
 ## 6. Quy tắc trạng thái trong kho
 
