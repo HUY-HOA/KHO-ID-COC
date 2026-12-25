@@ -11,7 +11,27 @@ const shaPattern = /^[a-f0-9]{64}$/i;
 
 async function fetchJson(path) {
   const url = origin + path.split("/").map(encodeURIComponent).join("/");
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  let response = null;
+  let lastError = null;
+
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      response = await fetch(url, { headers: { Accept: "application/json" } });
+      if (
+        response.ok ||
+        ![408, 425, 429, 500, 502, 503, 504].includes(response.status) ||
+        attempt === 3
+      ) {
+        break;
+      }
+    } catch (error) {
+      lastError = error;
+      if (attempt === 3) throw error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250 * (2 ** attempt)));
+  }
+
+  if (!response) throw lastError || new Error("GitHub Raw request failed for " + path);
   assert.equal(response.status, 200, "GitHub raw request failed for " + path);
   const allowOrigin = response.headers.get("access-control-allow-origin");
   assert.ok(

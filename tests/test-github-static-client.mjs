@@ -163,6 +163,28 @@ function fixtureFetch(ref = "main") {
   return fetchImpl;
 }
 
+test("retries transient GitHub Raw 503 responses before accepting the catalog", async () => {
+  const underlyingFetch = fixtureFetch();
+  let transientFailures = 0;
+  const fetchImpl = async (url, options) => {
+    if (String(url).endsWith("/data/latest.json") && transientFailures < 2) {
+      transientFailures += 1;
+      return new Response("temporary upstream unavailable", { status: 503 });
+    }
+    return underlyingFetch(url, options);
+  };
+  const client = new GitHubStaticArchiveClient({
+    fetchImpl,
+    maxRetries: 2,
+    retryBaseDelayMs: 1,
+  });
+
+  const catalog = await client.getCatalogInfo();
+
+  assert.equal(transientFailures, 2);
+  assert.equal(catalog.gameDataVersion, VERSION);
+});
+
 test("pins raw GitHub requests to the requested immutable commit ref", async () => {
   const ref = "0123456789abcdef0123456789abcdef01234567";
   const fetchImpl = fixtureFetch(ref);
