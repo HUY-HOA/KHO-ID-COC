@@ -57,6 +57,44 @@ def verify_binary(root: Path, relative_path: str, expected_size: int, expected_s
     require(actual_sha == expected_sha, f"{label}: SHA-256 mismatch for {relative_path}")
 
 
+def verify_binary_slice(root: Path, relative_path: str, offset: int, size: int, expected_sha: str, label: str) -> None:
+    path = root / relative_path
+    require(path.is_file(), f"{label}: missing source binary {relative_path}")
+    with path.open("rb") as handle:
+        handle.seek(int(offset))
+        payload = handle.read(int(size))
+    require(len(payload) == int(size), f"{label}: truncated source payload at {offset}")
+    actual_sha = hashlib.sha256(payload).hexdigest()
+    require(actual_sha == expected_sha, f"{label}: payload SHA-256 mismatch")
+
+
+def validate_sound_assetdata_join(sound_record: dict[str, Any], audio_item: dict[str, Any]) -> None:
+    """Require an exact SCINDEX path -> asset-map -> stored-binary chain."""
+    source_path = audio_item.get("path")
+    require(sound_record.get("source_table") == "sound", "Unexpected SCINDEX sound table")
+    require(sound_record.get("source_path") == source_path, "SCINDEX source_path does not exactly match audio path")
+    link = sound_record.get("link", {})
+    require(link.get("mapping_status") == "matched_exact", "SCINDEX sound path is not exact-mapped")
+    asset_map = link.get("asset_map", {})
+    require(asset_map.get("asset_key") == f"apk-path:{source_path}", "SCINDEX sound asset key is not exact path key")
+    require(asset_map.get("asset_path") == source_path, "SCINDEX sound asset-map path mismatch")
+    require(asset_map.get("storage_path") == audio_item.get("storagePath"), "SCINDEX sound storage path mismatch")
+    require(asset_map.get("sha256") == audio_item.get("sha256"), "SCINDEX sound SHA-256 differs from audio manifest")
+    evidence = audio_item.get("assetdataSoundReference", {})
+    require(evidence.get("sourceRowIndex") == sound_record.get("source_row_index"),
+            "Saved SCINDEX sound row index differs from source")
+    require(evidence.get("sourceKeyIndex") == sound_record.get("source_key_index"),
+            "Saved SCINDEX sound key index differs from source")
+    require(evidence.get("sourceKeyHex") == sound_record.get("source_key_hex"),
+            "Saved SCINDEX sound key differs from source")
+    payload = sound_record.get("payload_reference", {})
+    saved_payload = evidence.get("payloadReference", {})
+    for source_key, saved_key in (("binary_source", "binarySource"), ("payload_offset", "payloadOffset"),
+                                  ("payload_size", "payloadSize"), ("payload_sha256", "payloadSha256")):
+        require(payload.get(source_key) == saved_payload.get(saved_key),
+                f"Saved SCINDEX sound payload evidence differs: {source_key}")
+
+
 def records_by_row(report: dict[str, Any], row_index: int) -> dict[str, Any]:
     rows = report.get("rows", [])
     for row in rows:
@@ -215,7 +253,7 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
                 f"LOD metadata/integrity is not verified: {name}")
         verify_binary(catalog_root, "3d-assets/" + model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak LOD candidate")
 
-    # Audio exists and hashes correctly, but this validator does not promote filename-only relations.
+    # Exact SCINDEX sound rows now join by full source path to the audio manifest and stored binaries.
     audio_manifest = load_json(catalog_root / "media-assets/attachments-manifest.json")
     yak_audio = [item for item in audio_manifest.get("assets", [])
                  if item["asset_path"] in {
@@ -224,8 +262,20 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
                      "sfx/clash_pet_yak_die_01.ogg",
                  }]
     require(len(yak_audio) == 3, "Expected exactly three stored Yak-named audio binaries")
+    sound_links = load_json(catalog_root / "assetdata-links/tables/sound/part-0001.json")
+    sound_rows = [row for row in sound_links.get("records", [])
+                  if row.get("source_path") in {item["asset_path"] for item in yak_audio}]
+    require(len(sound_rows) == 3, "Expected exactly three matching SCINDEX sound rows")
     for item in yak_audio:
-        verify_binary(catalog_root, item["stored_path"], item["size_bytes"], item["sha256"], "Yak audio candidate")
+        verify_binary(catalog_root, item["stored_path"], item["size_bytes"], item["sha256"], "Yak audio binary")
+        row = next((x for x in sound_rows if x.get("source_path") == item["asset_path"]), None)
+        require(row is not None, f"Missing exact SCINDEX sound row for {item['asset_path']}")
+        candidate = next((x for x in audit["audioCandidates"]["assets"] if x.get("path") == item["asset_path"]), None)
+        require(candidate is not None, f"Audit JSON missing sound evidence for {item['asset_path']}")
+        validate_sound_assetdata_join(row, candidate)
+        payload = row["payload_reference"]
+        verify_binary_slice(catalog_root, payload["binary_source"], payload["payload_offset"],
+                            payload["payload_size"], payload["payload_sha256"], "Yak SCINDEX sound payload")
 
     # The canonical crosswalk deliberately keeps the five direct skin links unapproved.
     crosswalk = load_json(crosswalk_path)
@@ -259,7 +309,7 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
             "All tested stored binaries match their catalog size/SHA-256.",
             "Pet and Skin GlobalID namespaces remain separate.",
             "Animation/LOD family members remain candidate links, not direct source-field mappings.",
-            "Audio remains filename-based candidate evidence, not a direct Pet effect mapping.",
+            "Audio paths now have exact SCINDEX-to-asset-map-to-binary joins; association to effect-name fields remains unresolved.",
             "2D exports remain UNMAPPED_NEEDS_REVIEW; no artwork/runtime approval was created."
         ]
     }
