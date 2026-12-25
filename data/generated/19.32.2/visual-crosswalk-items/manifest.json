@@ -44,13 +44,13 @@
     "environmentTextureReferences": 96,
     "environmentUniqueTextureAssets": 71,
     "exactPathAndStoredBinaryLinks": 155,
-    "effectDependencyExactGlobalIdLinks": 1051,
-    "effectDependencySourceGlobalIds": 315,
-    "effectDependencyTargetGlobalIds": 808,
-    "effectDependencyUnresolved": 300,
+    "effectDependencyExactGlobalIdLinks": 2374,
+    "effectDependencySourceGlobalIds": 641,
+    "effectDependencyTargetGlobalIds": 1477,
+    "effectDependencyUnresolved": 0,
     "effectDependencyAmbiguous": 0,
     "effectDependencyParticle3dLinks": 18,
-    "effectDependencyLogicEffectsLinks": 1033,
+    "effectDependencyLogicEffectsLinks": 2356,
     "projectileVisualSourceReferences": 300,
     "projectileVisualSourceGlobalIds": 134,
     "projectileVisualUniqueNames": 225,
@@ -61,7 +61,12 @@
     "projectileVisualReferencesWithStoredSwfBinary": 9,
     "projectileVisualReferencesWithMissingSwfBinary": 291,
     "projectileVisualUniqueStoredSwfBinaries": 2,
-    "projectileVisualUniqueMissingSwfBinaries": 130
+    "projectileVisualUniqueMissingSwfBinaries": 130,
+    "effectDependencyExcludedNonReferenceFields": 1124,
+    "effectDependencyCharacterSourceLinks": 829,
+    "effectDependencySpellSourceLinks": 251,
+    "effectDependencySkinSourceLinks": 1290,
+    "effectDependencyCsv3dSourceLinks": 4
   },
   "idUniverse": {
     "count": 14014,
@@ -144,6 +149,7 @@
     "All 48 csv/3d_environment GlobalIDs have two exact diffuse/specular texture references. All 96 source references resolve to 71 unique stored PNG binaries with SHA-256 verified by the existing PNG preview workflow.",
     "Asset containers are classified separately from renderable 2D artwork. Exact path/UUID/hash metadata does not approve semantic artwork mapping or runtime rendering.",
     "An exact GlobalID-to-GlobalID effect dependency report is stored separately. It contains 1,051 unique case-sensitive Name matches from skin/3D source fields to effects/particle effect identities, 300 unresolved projectile visual references and zero ambiguous exact matches. This is not a binary asset mapping or render approval.",
-    "All 300 ProjectileVis/RageProjectileVis/AbilityProjectileVis references now resolve by exact name to csv/skin_projectile_vis and by exact (SWF path, ExportName) to a unique movie-clip record. However 291 references point to 130 SWF containers absent from the supplied APK; only 9 refs (2 stored containers) have source binaries available. The exact dependency links do not fabricate the absent containers or approve runtime rendering."
+    "All 300 ProjectileVis/RageProjectileVis/AbilityProjectileVis references now resolve by exact name to csv/skin_projectile_vis and by exact (SWF path, ExportName) to a unique movie-clip record. However 291 references point to 130 SWF containers absent from the supplied APK; only 9 refs (2 stored containers) have source binaries available. The exact dependency links do not fabricate the absent containers or approve runtime rendering.",
+    "Effect dependency coverage expanded to direct GlobalID rows in logic/characters, logic/spells, logic/skins and csv/3d: 2,374 exact unique GlobalID edges, zero unresolved named-effect links and zero ambiguous matches. 1,124 non-reference control/offset values (feature flags, scale/delay settings and numeric offsets) are excluded. The 300 projectile visual fields use the separate exact SWF-export dependency report."
   ]
 }
