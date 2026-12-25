@@ -33,6 +33,19 @@ Kho dữ liệu gốc là GitHub repository HUY-HOA/KHO-ID-COC, branch main. Web
 
 Client đọc data/latest.json để xác định fingerprint đang hoạt động, tra GlobalID/asset-map theo manifest, giữ unresolved riêng và kiểm tra SHA-256 trước khi đưa binary vào cache. Repository phải public để dùng raw anonymous URLs; không nhúng GitHub PAT/token vào frontend hoặc APK.
 
+## Bắt đầu sử dụng kho
+
+**Catalog đang hoạt động (GitHub Raw):**
+`https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/data/latest.json`
+
+Các điểm vào tích hợp:
+- **PWA source:** [docs/community/index.html](docs/community/index.html) — mã nguồn giao diện tĩnh; chưa xác nhận một URL GitHub Pages đang hoạt động.
+- **Website / Discord bot:** [JavaScript client](integrations/javascript/coc-id-archive.mjs).
+- **Android app:** [Kotlin client](integrations/android/GitHubStaticArchiveClient.kt) — thư viện tích hợp, không phải APK đã build.
+- **Hướng dẫn tiếng Việt:** [Hướng dẫn sử dụng kho](docs/HUONG-DAN-SU-DUNG-KHO-ID.md).
+
+Có thể đọc catalog và dùng JavaScript/Kotlin client ngay từ repository public qua GitHub Raw, không cần Cloudflare proxy. Website PWA cần bật hosting tĩnh trước khi có URL công khai; APK CoC ID LIO cần source project Android để tích hợp và build riêng. Coverage catalog vẫn `partial`; xem các trạng thái unresolved trước khi dùng binary/artwork.
+
 ## Tài liệu quan trọng
 
 - [Danh mục dữ liệu đã trích xuất từ APK — bản tiếng Việt dễ hiểu](docs/DANH-MUC-DU-LIEU-APK.md)
