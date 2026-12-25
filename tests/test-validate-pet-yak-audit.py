@@ -17,6 +17,7 @@ SPEC.loader.exec_module(VALIDATOR)
 AuditError = VALIDATOR.AuditError
 validate_pet_skin_identity = VALIDATOR.validate_pet_skin_identity
 validate_sound_assetdata_join = VALIDATOR.validate_sound_assetdata_join
+validate_animation_source_record = VALIDATOR.validate_animation_source_record
 
 
 class PetSkinIdentityTests(unittest.TestCase):
@@ -52,11 +53,42 @@ class PetSkinIdentityTests(unittest.TestCase):
 
 
 class PetYakAnimationSourceTests(unittest.TestCase):
-    def test_animation_source_path_reference_is_same_record(self) -> None:
-        raw = bytes.fromhex(
-            "736333642f79616b5f64656661756c745f61747461636b312e676c62"
-        ).decode("latin-1")
-        self.assertIn("sc3d/yak_default_attack1.glb", raw)
+    def setUp(self) -> None:
+        self.row = {
+            "Name": "PetYakDefault",
+            "GlobalID": 5000452,
+            "_x": {
+                "idx": 4508,
+                "fbraw": "736333642f79616b5f64656661756c745f61747461636b312e676c62",
+            },
+            "f0": [{"0": state} for state in
+                   ("walk", "idle", "attack", "celebrate", "die", "sleep", "menu", "upgrade", "wardrobe")],
+        }
+        self.saved = {
+            "globalId": "5000452",
+            "rowIndex": 452,
+            "sourceIndex": 4508,
+            "stateNames": ["walk", "idle", "attack", "celebrate", "die", "sleep", "menu", "upgrade", "wardrobe"],
+            "exactClipPathTokens": ["sc3d/yak_default_attack1.glb"],
+        }
+
+    def test_same_record_exact_path_token_is_accepted(self) -> None:
+        states = validate_animation_source_record(
+            self.row, {"sc3d/yak_default_attack1.glb"}, self.saved
+        )
+        self.assertIn("attack", states)
+
+    def test_missing_path_token_is_rejected(self) -> None:
+        with self.assertRaises(AuditError):
+            validate_animation_source_record(self.row, {"sc3d/yak_default_idle1.glb"}, self.saved)
+
+    def test_wrong_animation_global_id_is_rejected(self) -> None:
+        wrong = dict(self.row)
+        wrong["GlobalID"] = 52000082
+        with self.assertRaises(AuditError):
+            validate_animation_source_record(
+                wrong, {"sc3d/yak_default_attack1.glb"}, self.saved
+            )
 
 
 class PetYakSoundLinkTests(unittest.TestCase):
