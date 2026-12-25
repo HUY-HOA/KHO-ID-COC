@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Validate the source-grounded Mighty Yak entity/asset audit.
+
+This validator checks exact source-row joins, manifest hashes and stored binaries.
+It intentionally keeps the Pet record separate from its DefaultSkin GlobalID.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+
+class AuditError(ValueError):
+    pass
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AuditError(message)
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AuditError(f"Cannot read JSON {path}: {exc}") from exc
+    require(isinstance(value, dict), f"Expected JSON object: {path}")
+    return value
+
+
+def validate_pet_skin_identity(pet: dict[str, Any], skin: dict[str, Any]) -> None:
+    """Reject accidental inheritance of the skin GlobalID by the Pet entity."""
+    require(pet.get("globalId") is None, "Pet entity must not receive a direct GlobalID by inheritance")
+    require(bool(pet.get("tid")), "Pet TID is missing")
+    require(pet.get("defaultSkin") == skin.get("name"), "Pet DefaultSkin does not exactly match skin Name")
+    require(bool(skin.get("globalId")), "Skin direct GlobalID is missing")
+    require(pet.get("globalId") != skin.get("globalId"), "Pet and Skin GlobalIDs must remain separate")
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_binary(root: Path, relative_path: str, expected_size: int, expected_sha: str, label: str) -> None:
+    path = root / relative_path
+    require(path.is_file(), f"{label}: missing stored binary {relative_path}")
+    actual_size = path.stat().st_size
+    require(actual_size == int(expected_size), f"{label}: size mismatch for {relative_path}: {actual_size}")
+    actual_sha = sha256_file(path)
+    require(actual_sha == expected_sha, f"{label}: SHA-256 mismatch for {relative_path}")
+
+
+def records_by_row(report: dict[str, Any], row_index: int) -> dict[str, Any]:
+    rows = report.get("rows", [])
+    for row in rows:
+        if row.get("_row_index") == row_index:
+            return row
+    raise AuditError(f"Source row {row_index} not found in {report.get('source_file')}")
+
+
+def find_asset(assets: list[dict[str, Any]], field: str, value: str, path_key: str) -> dict[str, Any]:
+    for item in assets:
+        if item.get(field) == value and item.get(path_key):
+            return item
+    raise AuditError(f"Manifest entry not found for {value}")
+
+
+def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path) -> dict[str, Any]:
+    audit = load_json(audit_path)
+    require(audit.get("schemaVersion") == 1, "Unsupported audit schemaVersion")
+    require(audit.get("reportType") == "pet-entity-and-skin-asset-audit", "Unexpected audit reportType")
+    require(audit.get("catalog", {}).get("gameDataVersion") == "19.32.2", "Unexpected game-data fingerprint")
+
+    pets = load_json(catalog_root / "tables/logic/pets.json")
+    skins = load_json(catalog_root / "tables/logic/skins.json")
+    collections = load_json(catalog_root / "tables/logic/collection_items.json")
+    pet_row = records_by_row(pets, 18)
+    skin_row = records_by_row(skins, 93)
+    collection_row = records_by_row(collections, 107)
+
+    require(pet_row.get("Name") == "Mighty Yak", "logic/pets row 18 is not Mighty Yak")
+    require("GlobalID" not in pet_row and not pet_row.get("GlobalID"), "Pet source row unexpectedly contains a direct GlobalID")
+    require(skin_row.get("Name") == "PetYakDefault" and skin_row.get("GlobalID") == "52000082",
+            "logic/skins row 93 does not identify PetYakDefault / 52000082")
+    require(collection_row.get("Name") == "Mighty Yak", "logic/collection_items row 107 is not Mighty Yak")
+
+    pet_identity = audit["identity"]["pet"]
+    skin_identity = audit["identity"]["skin"]
+    validate_pet_skin_identity(pet_identity, skin_identity)
+    require(pet_identity.get("globalId") is None, "Audit assigns a GlobalID to the Pet")
+    require(skin_identity.get("globalId") == skin_row["GlobalID"], "Audit Skin GlobalID differs from source")
+    require(pet_identity.get("defaultSkin") == pet_row.get("DefaultSkin"), "Audit Pet DefaultSkin differs from source")
+    require(skin_identity.get("name") == skin_row.get("Name"), "Audit Skin name differs from source")
+
+    # Preserve every non-empty field from all 15 source level rows.
+    source_rows = pets.get("rows", [])
+    start = next((i for i, row in enumerate(source_rows)
+                  if row.get("_row_index") == 18 and row.get("Name") == "Mighty Yak"), None)
+    require(start is not None, "Mighty Yak level-one source row was not found")
+    expected_levels = []
+    for row in source_rows[start:]:
+        if expected_levels and row.get("Name"):
+            break
+        fields = {key: str(value) for key, value in row.items()
+                  if key != "_row_index" and value not in ("", None)}
+        expected_levels.append({"sourceRowIndex": row["_row_index"], "fields": fields})
+    saved_levels = audit.get("levelProgression", {}).get("rows", [])
+    require(len(expected_levels) == 15, f"Expected 15 source levels, found {len(expected_levels)}")
+    require(saved_levels == expected_levels, "Saved level progression does not exactly match source rows")
+
+    # Validate the five direct source links from logic/skins: icon, geometry and 3 maps.
+    direct_3d = load_json(catalog_root / "3d-assets/logic-3d-asset-links.json")
+    three_d_manifest = load_json(catalog_root / "3d-assets/manifest.json")
+    three_d_by_path = {item["asset_path"]: item for item in three_d_manifest.get("assets", [])}
+    expected_3d_fields = {"Geometry", "Texture", "NormalMap", "MaterialMap"}
+    linked_3d = [item for item in direct_3d.get("references", [])
+                 if item.get("globalId") == "52000082"]
+    require({item.get("sourceField") for item in linked_3d} == expected_3d_fields,
+            "Direct Skin 3D source fields do not match Geometry/Texture/NormalMap/MaterialMap")
+    for item in linked_3d:
+        manifest_item = three_d_by_path.get(item["sourceValue"])
+        require(manifest_item is not None, f"3D manifest missing {item['sourceValue']}")
+        require(manifest_item["size_bytes"] == item["manifestSizeBytes"], "3D source/manifest size mismatch")
+        require(manifest_item["sha256"] == item["manifestSha256"], "3D source/manifest SHA mismatch")
+        require(item["binaryStatus"] == "STORED_SIZE_SHA256_VERIFIED", "Direct 3D binary is not hash-verified")
+        verify_binary(catalog_root, item["storagePath"], item["manifestSizeBytes"], item["manifestSha256"], "3D direct link")
+
+    two_d_manifest = load_json(catalog_root / "2d-assets/manifest.json")
+    icon = find_asset(two_d_manifest.get("assets", []), "asset_path", "image/skin_icons/bk_original.sctx", "stored_path")
+    verify_binary(catalog_root, icon["stored_path"], icon["size_bytes"], icon["sha256"], "Skin 2D icon")
+
+    # Pet and collection art must remain separate from the Skin GlobalID.
+    pet_links = load_json(catalog_root / "logic-asset-links/tables/logic_pets/part-0001.json")
+    collection_links = load_json(catalog_root / "logic-asset-links/tables/logic_collection_items/part-0001.json")
+    pet_record = next(x for x in pet_links["records"] if x.get("source_row_index") == 18)
+    collection_record = next(x for x in collection_links["records"] if x.get("source_row_index") == 107)
+    require(pet_record["identity_context"]["status"] == "no_direct_global_id",
+            "Pet link report must preserve the no-direct-GlobalID state")
+    require(collection_record["identity_context"]["status"] == "no_direct_global_id",
+            "Collection item link report must preserve the no-direct-GlobalID state")
+    expected_exports = {
+        ("IconExportName", "icon_unit_pet_bulldozer", 23980),
+        ("BigPicture", "unit_pet_mightyyak_big", 19354),
+    }
+    actual_pet_exports = {
+        (ref["export_field"], ref["export_name"], ref["source_row_index"])
+        for asset in pet_record["asset_references"] for ref in asset.get("movie_clip_exports", [])
+    }
+    require(expected_exports.issubset(actual_pet_exports), "Pet icon/large-picture exact exports are incomplete")
+    expected_collection_exports = {
+        ("IconExportName", "icon_unit_pet_bulldozer", 23980),
+        ("LargeIconExportName", "card_pet_mightyyak_big", 19353),
+    }
+    actual_collection_exports = {
+        (ref["export_field"], ref["export_name"], ref["source_row_index"])
+        for asset in collection_record["asset_references"] for ref in asset.get("movie_clip_exports", [])
+    }
+    require(expected_collection_exports.issubset(actual_collection_exports),
+            "Collection icon/card exact exports are incomplete")
+    army_ref = next(x for x in pet_record["asset_references"] if x["source_field"] == "ArmyTrainingPictureSWF")
+    require(army_ref.get("movie_clip_exports") == [],
+            "ArmyTrainingPicture export unexpectedly has an exact movie-clip link; review the audit before updating")
+
+    attachment_manifest = load_json(catalog_root / "attachment-assets/manifest.json")
+    attachment_by_path = {item["asset_path"]: item for item in attachment_manifest.get("assets", [])}
+    for path in ("sc/ui.sc", "sc/info_pet_mightyyak.sc"):
+        item = attachment_by_path.get(path)
+        require(item is not None, f"Visual attachment manifest missing {path}")
+        verify_binary(catalog_root, item["stored_path"], item["size_bytes"], item["sha256"], "2D SWF bundle")
+
+    visual_review = load_json(catalog_root / "artwork-registry/reviews/sc6-18-logic-referenced-info-visual-review.json")
+    yak_container = next(x for x in visual_review.get("containers", [])
+                         if x.get("container") == "info_pet_mightyyak.sc")
+    require(yak_container.get("namedExports") == ["card_pet_mightyyak_big", "unit_pet_mightyyak_big"],
+            "Yak visual-review exports differ from the audited pair")
+    require(yak_container.get("mappingStatus") == "UNMAPPED_NEEDS_REVIEW",
+            "Yak visual mapping was unexpectedly approved")
+    require(visual_review["summary"].get("globalIdsAssigned") == 0 and
+            visual_review["summary"].get("artworkMappingsCreated") == 0,
+            "Visual review unexpectedly assigned IDs or artwork mappings")
+
+    # Seven Yak-named Odin clips and two LOD variants: hash-verified candidates, not direct skin fields.
+    odin = load_json(catalog_root / "3d-assets/odin-model-decode-report.json")
+    model_manifest = {item["asset_path"]: item for item in three_d_manifest.get("assets", [])}
+    yak_models = {item["storedPath"]: item for item in odin.get("models", []) if "yak_default_" in item.get("storedPath", "")}
+    clip_names = {
+        "sc3d/yak_default_attack1.glb", "sc3d/yak_default_cheer1.glb",
+        "sc3d/yak_default_idle1.glb", "sc3d/yak_default_menu1.glb",
+        "sc3d/yak_default_sleep1.glb", "sc3d/yak_default_stunned1.glb",
+        "sc3d/yak_default_walk1.glb",
+    }
+    lod_names = {"sc3d/yak_default_geo.loda1.glb", "sc3d/yak_default_geo.loda2.glb"}
+    require(clip_names.issubset(yak_models), "One or more Yak animation GLBs are missing from Odin metadata report")
+    require(lod_names.issubset(yak_models), "One or more Yak LOD GLBs are missing from Odin metadata report")
+    for name in clip_names:
+        model = yak_models[name]
+        manifest_item = model_manifest[name]
+        require(model["decodeStatus"] == "DECODED_METADATA" and model["integrityStatus"] == "VERIFIED",
+                f"Animation GLB metadata/integrity is not verified: {name}")
+        require(model["metadata"]["odin"]["status"] == "VALID" and model["metadata"]["odin"]["animationPresent"] is True,
+                f"Animation metadata is not valid/present: {name}")
+        require(manifest_item["sha256"] == model["actualSha256"] and manifest_item["size_bytes"] == model["actualSizeBytes"],
+                f"Animation manifest mismatch: {name}")
+        verify_binary(catalog_root, model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak animation candidate")
+    for name in lod_names:
+        model = yak_models[name]
+        require(model["decodeStatus"] == "DECODED_METADATA" and model["integrityStatus"] == "VERIFIED",
+                f"LOD metadata/integrity is not verified: {name}")
+        verify_binary(catalog_root, model["storedPath"], model["actualSizeBytes"], model["actualSha256"], "Yak LOD candidate")
+
+    # Audio exists and hashes correctly, but this validator does not promote filename-only relations.
+    audio_manifest = load_json(catalog_root / "media-assets/attachments-manifest.json")
+    yak_audio = [item for item in audio_manifest.get("assets", [])
+                 if item["asset_path"] in {
+                     "sfx/clash_pet_yak_atk_01.ogg",
+                     "sfx/clash_pet_yak_dep_01.ogg",
+                     "sfx/clash_pet_yak_die_01.ogg",
+                 }]
+    require(len(yak_audio) == 3, "Expected exactly three stored Yak-named audio binaries")
+    for item in yak_audio:
+        verify_binary(catalog_root, item["stored_path"], item["size_bytes"], item["sha256"], "Yak audio candidate")
+
+    # The canonical crosswalk deliberately keeps the five direct skin links unapproved.
+    crosswalk = load_json(crosswalk_path)
+    yak_skin = next(x for x in crosswalk.get("items", []) if x.get("globalId") == "52000082")
+    require(yak_skin.get("name") == "PetYakDefault", "Crosswalk skin identity mismatch")
+    require(len(yak_skin.get("candidateLinks", [])) == 5, "Expected five direct Skin visual candidates")
+    require(all(x.get("mappingStatus") == "NOT_VERIFIED" for x in yak_skin["candidateLinks"]),
+            "A Skin visual candidate was unexpectedly approved")
+
+    animation_index = load_json(catalog_root / "scindex-catalog/csv__animations_logic/global-id-index/part-0001.json")
+    animation_record = next(x for x in animation_index["entries"] if x.get("name") == "PetYakDefault")
+    require(animation_record.get("global_id") == "5000452", "Animation logic SCINDEX record changed unexpectedly")
+    require(animation_record.get("global_id") != skin_row.get("GlobalID"),
+            "Animation logic GlobalID must remain separate from the Skin GlobalID")
+
+    return {
+        "status": "PASS",
+        "petLevels": len(expected_levels),
+        "petDirectGlobalId": None,
+        "defaultSkinGlobalId": skin_row["GlobalID"],
+        "directSkin3DLinks": len(linked_3d),
+        "skinIconLinks": 1,
+        "petExactSwfExports": len(actual_pet_exports),
+        "collectionExactSwfExports": len(actual_collection_exports),
+        "odinAnimationClipCandidates": len(clip_names),
+        "lodCandidates": len(lod_names),
+        "audioCandidates": len(yak_audio),
+        "unapprovedSkinCandidates": len(yak_skin["candidateLinks"]),
+        "visualMappingsApproved": False,
+        "notes": [
+            "All tested stored binaries match their catalog size/SHA-256.",
+            "Pet and Skin GlobalID namespaces remain separate.",
+            "Animation/LOD family members remain candidate links, not direct source-field mappings.",
+            "Audio remains filename-based candidate evidence, not a direct Pet effect mapping.",
+            "2D exports remain UNMAPPED_NEEDS_REVIEW; no artwork/runtime approval was created."
+        ]
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog-root", type=Path, default=Path("data/generated/19.32.2"))
+    parser.add_argument("--audit-file", type=Path, default=Path("data/generated/19.32.2/entity-audits/pet-yak.json"))
+    parser.add_argument("--crosswalk-file", type=Path, default=Path("data/generated/19.32.2/visual-crosswalk-items/part-0005.json"))
+    args = parser.parse_args()
+    try:
+        result = validate_catalog(args.catalog_root.resolve(), args.audit_file.resolve(), args.crosswalk_file.resolve())
+    except (AuditError, KeyError, StopIteration, TypeError) as exc:
+        raise SystemExit(f"Pet Yak audit validation failed: {exc}") from exc
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
