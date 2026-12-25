@@ -232,7 +232,30 @@ def validate_catalog(catalog_root: Path, audit_path: Path, crosswalk_path: Path)
             "Collection icon/card exact exports are incomplete")
     army_ref = next(x for x in pet_record["asset_references"] if x["source_field"] == "ArmyTrainingPictureSWF")
     require(army_ref.get("movie_clip_exports") == [],
-            "ArmyTrainingPicture export unexpectedly has an exact movie-clip link; review the audit before updating")
+            "ArmyTrainingPicture now has an assetdata movie-clip row; review the audit before changing this expectation")
+    hero_art = audit["petArtwork"]["armyTrainingPicture"]
+    require(hero_art.get("exportName") == pet_row.get("ArmyTrainingPicture") == "hero_art_pet_yak",
+            "ArmyTrainingPicture export name differs from logic/pets source row")
+    require(hero_art.get("path") == pet_row.get("ArmyTrainingPictureSWF") == "sc/ui.sc",
+            "ArmyTrainingPicture SWF path differs from logic/pets source row")
+    require(hero_art.get("assetdataMovieClipIndexStatus") == "NO_EXACT_MOVIE_CLIP_ROW_IN_ASSETDATA_INDEX",
+            "Do not claim an assetdata movie-clip row for hero_art_pet_yak without source evidence")
+    sc_evidence = hero_art.get("scStudioEvidence", {})
+    require(sc_evidence.get("resourceId") == "22388" and sc_evidence.get("resourceKind") == "movieclips",
+            "SC-Studio did not identify the expected hero_art_pet_yak movieclip resource")
+    require(sc_evidence.get("frameCount") == 1 and sc_evidence.get("renderStatus") == "RENDERED",
+            "hero_art_pet_yak SC-Studio preview was not rendered")
+    require(sc_evidence.get("sourceContainerStoragePath") == "attachment-assets/files/sc/ui.sc"
+            and sc_evidence.get("sourceContainerSha256") == "173525eb0fa6110dfc4d8917ec533e21d2b5b3c276e20d07c108862799daefe4",
+            "hero_art_pet_yak SC-Studio evidence source container/hash mismatch")
+    require(sc_evidence.get("workflowRunId") == 51841890833
+            and sc_evidence.get("workflowConclusion") == "success"
+            and sc_evidence.get("artifactId") == 17870835562,
+            "hero_art_pet_yak SC-Studio workflow evidence is missing or not successful")
+    require(sc_evidence.get("globalIdAssigned") is False
+            and sc_evidence.get("canonicalArtworkMappingCreated") is False
+            and sc_evidence.get("runtimeApprovalChanged") is False,
+            "SC-Studio preview must not create IDs, mapping approval or runtime approval")
 
     attachment_manifest = load_json(catalog_root / "attachment-assets/manifest.json")
     attachment_by_path = {item["asset_path"]: item for item in attachment_manifest.get("assets", [])}
