@@ -177,6 +177,7 @@ class CrosswalkValidatorTests(unittest.TestCase):
     def test_rejects_duplicate_global_id(self):
         manifest, chunks, unbound = fixture()
         chunks[0]["items"][1]["globalId"] = "52000000"
+        manifest["chunks"][0]["lastGlobalId"] = "52000000"
         with self.assertRaisesRegex(CrosswalkError, "Duplicate GlobalID"):
             validate_payload(manifest, chunks, unbound)
 
