@@ -1564,7 +1564,7 @@ Pull request [#16](https://github.com/HUY-HOA/KHO-ID-COC/pull/16) was squash-mer
 - ID–2D–3D crosswalk validator: PASS [run 51847996271](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996271).
 - ID lookup and catalog smoke test: PASS [run 51847996308](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996308).
 - SC-Studio `hero_art_pet_yak` parse/render: PASS [run 51847996283](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996283).
-- Blender 5.2.5 / pinned Supercell Odin: 7/7 animation clips retargeted; all seven had F-curves, measurable bone/mesh motion, and rendered midpoint previews. Artifact [17872297709](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996247/artifacts/17872297709), workflow [51847996247](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847996247).
+- Blender 5.2.5 / pinned Supercell Odin: 7/7 animation clips retargeted; all seven had F-curves, measurable bone/mesh motion, and rendered midpoint previews. The latest main-branch run [51854516080](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51854516080) uploaded artifact [17874808026](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51854516080/artifacts/17874808026), 6,370,907 bytes.
 
 ### Post-merge verification — completed
 - Pet Yak validator: **PASS** [run 51854515976](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51854515976).
@@ -1606,4 +1606,4 @@ The technical review covered the canonical data snapshot, workflow history, web/
 - Active architecture is GitHub Raw direct read. Section 28 is historical Cloudflare documentation and has been marked superseded; it must not be treated as the active data path.
 
 ### Current status
-Pet Yak audit data is integrated into main. Source validation and all post-merge Pet Yak, ID lookup, crosswalk, SC-Studio and Blender checks passed. PWA hardening is validated on PR #15 but is not merged/deployed. Public community redistribution, full semantic asset coverage, canonical artwork approval, Android/Titan runtime rendering, a standalone Android product build and a Discord bot remain uncompleted for the documented reasons.
+Pet Yak audit data is integrated into main. Source validation and all post-merge Pet Yak, ID lookup, crosswalk, SC-Studio and Blender checks passed. Full review: [PROJECT-READINESS-AUDIT-2026-12-26.md](PROJECT-READINESS-AUDIT-2026-12-26.md). PWA hardening is validated on PR #15 but is not merged/deployed. Public community redistribution, full semantic asset coverage, canonical artwork approval, Android/Titan runtime rendering, a standalone Android product build and a Discord bot remain uncompleted for the documented reasons.
