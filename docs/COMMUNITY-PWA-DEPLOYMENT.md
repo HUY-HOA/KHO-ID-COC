@@ -22,6 +22,12 @@ Sau khi chọn và lưu, workflow `Deploy community PWA to GitHub Pages` sẽ t�
 
 Workflow chỉ đóng gói các tệp trên; không publish APK game, không thêm binary nằm ngoài danh mục hiện có và không đưa dữ liệu mới vào catalog.
 
-## Giới hạn
+## Giới hạn và cổng phát hành
 
-Catalog vẫn có trạng thái `partial`. Việc PWA chạy không đồng nghĩa APK extraction đã đủ 100%, không xác nhận quyền tái phân phối tài nguyên Supercell và không tạo ứng dụng Android hoặc Discord bot hoàn chỉnh.
+- Catalog vẫn có trạng thái `partial`; việc PWA chạy không đồng nghĩa APK extraction đã đủ 100%.
+- PWA có thông báo nội dung người hâm mộ và liên kết tới Fan Content Policy của Supercell.
+- Giao diện chỉ hiển thị ảnh raster đã lưu để nhận diện; các liên kết tải trực tiếp tới GLB, SC/SCTX, audio và binary game đã bị tắt mặc định.
+- Việc tắt nút tải không phải biện pháp kiểm soát truy cập: repository và GitHub Raw vẫn public. Người dùng có thể truy cập các tệp đã công khai qua repository.
+- Không merge/bật Pages cho website công khai cho tới khi chủ dự án hoàn thành rights review và xác nhận rõ phạm vi nội dung được phép hiển thị/phân phối. Fan Content Policy không tự động cấp quyền phân phối mọi binary APK đã trích xuất.
+- Không build APK Android hoặc phát hành Discord bot từ workflow này.
+- PR/workflow chỉ chuẩn bị hosting tĩnh; URL Pages chỉ được xác nhận sau khi chủ repository bật `Settings → Pages → Source = GitHub Actions` và workflow deploy thành công.
