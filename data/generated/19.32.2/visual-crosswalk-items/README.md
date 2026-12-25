@@ -60,3 +60,20 @@ The separate `effect-globalid-dependencies.json` indexes exact source-field-to-G
 - Every edge has source table/file/row/field/value, target table/source file/row/GlobalID, and `NOT_APPROVED` render status.
 
 The match policy is strict case-sensitive Name equality. No fuzzy matching, substring matching, name normalization or guessed IDs. This layer describes dependencies only and does not assert that a target has a stored/renderable binary.
+
+
+## Projectile visual export layer
+
+The previous 300 unresolved projectile visual names are now matched through two exact source joins:
+
+1. Exact case-sensitive `logic/skins` field value to `csv/skin_projectile_vis.Name`.
+2. Exact case-sensitive pair `(SWF path, ExportName)` to `assetdata.scindex/movie-clip`.
+
+Results:
+- 300/300 projectile source references have a unique movie-clip export record.
+- 134 source GlobalIDs, 225 unique projectile visual names, 217 unique movie-clip exports and 132 SC containers.
+- 9 references point to stored SWF binaries in two bundles.
+- 291 references point to missing binaries in 130 bundles; these are exact metadata links only, not downloadable/renderable art.
+- Zero ambiguous export matches.
+
+See `projectile-visual-export-dependencies/manifest.json` and `part-0001.json`. The absent SWF bundles are not reconstructed from export names or payload metadata.
