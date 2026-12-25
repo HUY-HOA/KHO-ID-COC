@@ -107,14 +107,21 @@ class CrosswalkValidatorTests(unittest.TestCase):
                 }]
             }]
         }
-        manifest = {"summary": {
+        manifest = {
+            "schemaVersion": 1,
+            "reportType": "exact-projectile-visual-export-dependencies",
+            "catalog": {"gameDataVersion": "19.32.2", "sourceApkBuildVersion": "19.32.4",
+                        "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"},
+            "matchPolicy": "Exact case-sensitive Name equality in csv/skin_projectile_vis followed by exact case-sensitive (SWF path, ExportName) pair in assetdata.scindex/movie-clip.",
+            "summary": {"sourceReferences": 1,
             "uniqueSourceGlobalIds": 1, "uniqueProjectileNames": 1,
             "uniqueMovieClipExportRows": 1, "uniqueMovieClipExports": 1,
             "uniqueSwfContainers": 1, "exactUniqueMovieClipMatches": 1,
             "noExactMovieClipMatches": 0, "ambiguousMovieClipMatches": 0,
             "referencesToStoredSwfBinaries": 1, "referencesToMissingSwfBinaries": 0,
             "uniqueStoredSwfBinaries": 1, "uniqueMissingSwfBinaries": 0
-        }}
+        }};
+
         result = validate_projectile_export_dependencies(manifest, payload)
         self.assertEqual(result["exactMovieClipExports"], 1)
         self.assertEqual(result["referencesToStoredSwfBinaries"], 1)
@@ -145,14 +152,21 @@ class CrosswalkValidatorTests(unittest.TestCase):
                 }]
             }]
         }
-        manifest = {"summary": {
+        manifest = {
+            "schemaVersion": 1,
+            "reportType": "exact-projectile-visual-export-dependencies",
+            "catalog": {"gameDataVersion": "19.32.2", "sourceApkBuildVersion": "19.32.4",
+                        "sourceApkSha256": "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"},
+            "matchPolicy": "Exact case-sensitive Name equality in csv/skin_projectile_vis followed by exact case-sensitive (SWF path, ExportName) pair in assetdata.scindex/movie-clip.",
+            "summary": {"sourceReferences": 1,
             "uniqueSourceGlobalIds": 1, "uniqueProjectileNames": 1,
             "uniqueMovieClipExportRows": 1, "uniqueMovieClipExports": 1,
             "uniqueSwfContainers": 1, "exactUniqueMovieClipMatches": 1,
             "noExactMovieClipMatches": 0, "ambiguousMovieClipMatches": 0,
             "referencesToStoredSwfBinaries": 1, "referencesToMissingSwfBinaries": 0,
             "uniqueStoredSwfBinaries": 1, "uniqueMissingSwfBinaries": 0
-        }}
+        }};
+
         with self.assertRaisesRegex(CrosswalkError, "exactly match SWF path and ExportName"):
             validate_projectile_export_dependencies(manifest, payload)
 
