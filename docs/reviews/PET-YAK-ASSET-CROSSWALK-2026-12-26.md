@@ -53,7 +53,7 @@ Hai SWF container có trong kho và có size/SHA-256:
 
 Visual review run **51162828376** đã render 39 exports, trong đó container Mighty Yak render được cả hai export `card_pet_mightyyak_big` và `unit_pet_mightyyak_big`. Tuy nhiên báo cáo vẫn đánh dấu `UNMAPPED_NEEDS_REVIEW`, không tạo GlobalID hoặc canonical artwork mapping. Đây là trạng thái đúng vì hai bảng logic nguồn không có GlobalID trực tiếp.
 
-Trường `ArmyTrainingPicture = hero_art_pet_yak` có trong Pet row và trỏ tới `sc/ui.sc`. Workflow [SC-Studio ui.sc symbol audit #51841890833](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51842222941) đã xác nhận đây là named resource `movieclips`, resource ID `22388`, một frame và render thành công; dependency của container đã sẵn sàng. Artifact [17869889309](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51842222941/artifacts/17869889309) chứa PNG preview cùng JSON evidence.
+Trường `ArmyTrainingPicture = hero_art_pet_yak` có trong Pet row và trỏ tới `sc/ui.sc`. Workflow [SC-Studio ui.sc symbol audit #51841890833](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847301910) đã xác nhận đây là named resource `movieclips`, resource ID `22388`, một frame và render thành công; dependency của container đã sẵn sàng. Artifact [17871483962](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51847301910/artifacts/17871483962) chứa PNG preview cùng JSON evidence.
 
 Bản ghi `assetdata.scindex/movie-clip` exact row/key cho tên này vẫn chưa có trong index hiện tại. Vì vậy lưu đây là **SC-Studio named-resource verification** dựa trên source field + container + parser resource, không bịa movie-clip row/key. Chưa gán GlobalID và chưa duyệt canonical artwork mapping; trạng thái review vẫn cần con người kiểm tra ý nghĩa artwork.
 
