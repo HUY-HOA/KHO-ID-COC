@@ -264,3 +264,106 @@ Kho GitHub là nguồn dữ liệu gốc. Không cần Cloudflare làm kho trung
 **Đường dẫn dữ liệu gốc:** `data/generated/19.32.2/`  
 **Manifest phiên bản:** `data/latest.json`  
 **Nguồn thống kê:** các manifest trong từng nhóm tài nguyên và `docs/CURRENT-STATUS.md`.
+
+## Cập nhật xem trước hình ảnh SCTX 2D — 23/12/2026
+
+Đã chạy workflow [51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51263516990) thành công:
+
+- 26 tệp SCTX thuộc nhóm 2D được kiểm tra lại kích thước và SHA-256.
+- 26/26 giải mã được ảnh xem trước từ mipmap đầu tiên; không có lỗi.
+- Tạo 2 bảng ảnh xem trước: 14 ảnh nền/cảnh quan, 11 biểu tượng nhân vật/anh hùng/hộ vệ và 1 texture nước.
+- 50 liên kết icon skin có GlobalID trực tiếp; 42 liên kết icon/thumbnail cảnh quan từ 23 dòng nguồn; 25 tệp có liên kết nguồn chính xác, 1 tệp `image/water.sctx` chưa tìm được trường nguồn khớp.
+
+Đây là bản xem trước để kiểm tra nội dung ảnh. Không đồng nghĩa đã duyệt ảnh cho từng GlobalID/cấp độ. Toàn bộ 26 tệp vẫn cần review; chưa có artwork mapping nào được nâng lên VERIFIED.
+## Lưu ý về ảnh biểu tượng skin dùng chung
+
+
+## Lưu ý về ảnh biểu tượng skin dùng chung
+
+Trong 50 dòng nguồn `logic/skins.Icon` có liên kết chính xác tới 11 tệp SCTX duy nhất. Một số tệp được nhiều GlobalID cùng tham chiếu:
+- `bk_original.sctx`: 35 dòng nguồn.
+- `guardian_longshot.sctx`: 4 dòng nguồn.
+- `bc_original.sctx` và `builder_original.sctx`: mỗi tệp 2 dòng nguồn.
+- Bảy biểu tượng khác: mỗi tệp 1 dòng nguồn.
+
+Vì vậy, 50 dòng liên kết không có nghĩa là có 50 ảnh khác nhau. Ví dụ `bk_original.sctx` nhìn thấy là chân dung Barbarian King nhưng được nhiều nhân vật/thú cưng khác nhau tham chiếu trong bảng gốc. Kho giữ nguyên quan hệ nguồn này, không tự gán ảnh đó thành artwork đã xác minh cho tất cả các GlobalID.
+
+
+## Cập nhật xem trước texture đi kèm mô hình 3D — 23/12/2026
+
+Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51264313549) đã xem trước riêng 138 tệp SCTX thuộc thư mục 3D:
+
+- 138/138 tệp được kiểm tra lại kích thước và SHA-256.
+- 138/138 giải mã thành công ảnh xem trước mipmap đầu tiên; không có lỗi.
+- Tạo 7 bảng ảnh xem trước.
+- 166 dòng logic tham chiếu tới texture SCTX đã lưu, gồm 125 đường dẫn khác nhau. Trong 166 dòng: MaterialMap 49, NormalMap 49, Texture 49 và EmissionMap 19.
+- 967 dòng texture SCTX khác chỉ có metadata, không có binary trong APK hiện tại.
+
+Các ảnh preview cho thấy atlas màu và các bản đồ dữ liệu bề mặt. Chúng chưa phải mô hình 3D hoàn chỉnh: muốn dựng đúng cần ghép đúng model, UV, vật liệu và shader. Không có artwork mapping nào được duyệt từ bước xem trước này; 138 file vẫn ở trạng thái cần review.
+## Các liên kết texture 3D từ bảng dữ liệu `csv/3d`
+
+
+## Các liên kết texture 3D từ bảng dữ liệu `csv/3d`
+
+Ngoài 1.472 tham chiếu 3D trong `logic/skins`, APK còn có bảng `csv/3d` với 24 liên kết nguồn chính xác tới tài nguyên của 6 GlobalID:
+- 69000000 — Mortar Rocket.
+- 69000001 — Mortar Rocket 2.
+- 69000002 — Mortar Rocket 5.
+- 69000003 — April25_RRAltProjectile.
+- 69000004 — April25_RRProjectile.
+- 69000005 — Firecracker Tower Projectile lvl1.
+
+Bảng này tham chiếu 19 đường dẫn tài nguyên duy nhất, gồm 6 GLB và 13 SCTX; tất cả 19 tệp đều đã có trong APK và được xác minh. Một số texture được dùng chung chính xác giữa hai đối tượng, ví dụ Mortar Rocket 2 dùng lại NormalMap và MaterialMap của Mortar Rocket 1.
+
+Trong 13 tệp SCTX nằm ngoài nhóm 125 đường dẫn của crosswalk `logic/skins`, 10 tệp đã được xác định qua bảng `csv/3d`. Còn 3 tệp Grand Warden (`grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`) hiện mới có đường dẫn/UUID trong asset map, chưa có trường nguồn trực tiếp được chứng minh trong hai crosswalk trên. Không tự gán chúng vào GlobalID Grand Warden.
+## Phân loại hình PNG sau khi xem trước
+
+
+## Phân loại hình PNG sau khi xem trước
+
+Đã mở và kiểm tra trực quan cả **12 bảng ảnh** của 340 tệp PNG. Workflow [51265385446](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51265385446) đã xác minh lại SHA-256/kích thước và giải mã 340/340 tệp, không có lỗi.
+
+### 269 tệp thuộc nhóm 2D/UI
+
+- **2 ảnh debug phông chữ**.
+- **10 ảnh hiệu ứng/đồ họa game**: atlas tài nguyên, mũi tên, vùng tầm ảnh hưởng, vệt/hiệu ứng và flare.
+- **257 ảnh giao diện ứng dụng Android**: nút chọn, nút radio, thanh trượt, tay nắm chọn chữ, nền menu, biểu tượng đăng nhập Google, biểu tượng hỗ trợ/chat, thông báo, trạng thái mất mạng/lỗi/tải lại và các kích thước launcher icon.
+
+Nhóm Android có nhiều bản cùng hình nhưng khác mật độ màn hình (`ldpi`, `mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`). Đây là các file riêng cần giữ đúng đường dẫn và không gộp chỉ vì hình trông giống nhau.
+
+### 71 tệp thuộc nhóm 3D
+
+Là các bản đồ môi trường và ánh sáng như `env_game`, `env_menu`, `env_wardrobe`, `irradiance_game`, `irradiance_menu` và các biến thể theo chủ đề/nhân vật. Chúng hỗ trợ ánh sáng/phản chiếu trong cảnh 3D; không phải hình chân dung công trình hoặc quân, cũng không thay thế mô hình GLB và texture SCTX theo model.
+
+**Trạng thái:** 340/340 file đạt kiểm tra kỹ thuật và xem trước; tất cả vẫn `NEEDS_REVIEW`. Chưa tạo mapping artwork hoặc cho phép runtime sử dụng tự động. Hình biểu tượng Barbarian trong launcher icon chỉ xác nhận đó là hình launcher của ứng dụng, không phải bằng chứng để gán ảnh cho mọi GlobalID Barbarian.
+## Kiểm tra định dạng các container SC
+
+
+## Kiểm tra định dạng các container SC
+
+Đã kiểm tra toàn bộ **342 tệp SC** có trong danh mục tài nguyên:
+
+- 341 tệp SC nằm trong nhóm hình ảnh đính kèm.
+- 1 tệp `supercell_id.sc` nằm trong nhóm 2D/UI trực tiếp.
+- 342/342 tệp đã xác minh kích thước và SHA-256.
+- 342/342 có chữ ký `SC`, phiên bản container **v6**, vùng descriptor hợp lệ.
+- Không có tệp SC v5 hoặc header lỗi/không xác định.
+
+Có 137 tệp `info_*.sc` đã được xem trước ở các đợt trước. Còn 205 tệp SC không thuộc nhóm info (gồm container nhân vật, công trình, nền cảnh, giao diện, hiệu ứng và sự kiện) cần được kiểm tra nội dung/export theo từng nhóm. Header v6 hợp lệ không có nghĩa là mọi ảnh/hoạt ảnh trong container đã được giải mã hoặc dựng thành công.
+
+Báo cáo: [SC header audit — workflow 51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51266755816). Toàn bộ file nguồn vẫn nguyên trạng; không tự tạo mapping artwork.
+
+
+## Xem trước container đồ họa `sc/buildings.sc`
+
+Đã đọc một container SC v6 có đường dẫn `attachment-assets/files/sc/buildings.sc`:
+
+- Dung lượng: **2.400.268 byte**; SHA-256 đã kiểm tra.
+- Có 20.885 tài nguyên được lập chỉ mục và 3.076 tên export được khai báo bên trong container.
+- Từ các bảng nguồn APK, tìm được **233 dòng tham chiếu chính xác**, thuộc **228 GlobalID riêng**, trỏ tới **180 tên hình riêng biệt**.
+- 84 tham chiếu từ bảng công trình tạo 70 tên hình; 111 tham chiếu từ bảng chướng ngại vật tạo 95 tên; bảng bẫy có 18 tham chiếu hình và 5 tham chiếu ảnh lớn; bảng trang phục có 15 tham chiếu hình bóng.
+- Đã tìm đủ và render 180/180 tên hình; lấy mẫu 333 khung hình; tạo 12 bảng ảnh. Không có lỗi đọc container, thiếu texture hoặc lỗi render. Các texture SCTX ngoài container được kiểm tra đúng đường dẫn, kích thước và SHA-256.
+
+Ảnh xem trước gồm công trình, phòng thủ, đồ vật Nhà thợ xây, bẫy, đá/cây/chướng ngại vật, đồ trang trí sự kiện và mùa lễ. Do nhiều bảng logic cùng sử dụng `sc/buildings.sc`, đây không chỉ là kho ảnh công trình. Những mục `ShadowSWF` là hình bóng, không phải ảnh chân dung đầy đủ của trang phục.
+
+Đây là bản xem trước gần đúng bằng bộ đọc/render offline, không phải hình render chính thức của game. Chưa gán mapping ảnh cho GlobalID, chưa xác nhận cấp độ/Base/role và chưa cho phép runtime tự sử dụng. Tất cả trạng thái duyệt artwork được giữ nguyên.

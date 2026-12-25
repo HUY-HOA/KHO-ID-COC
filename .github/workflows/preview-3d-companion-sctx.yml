@@ -1,0 +1,115 @@
+name: Preview APK-derived 3D companion SCTX textures
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/preview-3d-companion-sctx.yml"
+      - "scripts/audit-sctx-assets.py"
+      - "scripts/build-sctx-contact-sheets.py"
+      - "tests/test-build-sctx-contact-sheets.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  preview-3d-companion-sctx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned SCTX preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check \
+            Pillow \
+            zstandard==0.26.0 \
+            texture2ddecoder==1.0.6
+
+      - name: Compile parser and run focused regression tests
+        run: |
+          python3 -m py_compile scripts/audit-sctx-assets.py
+          python3 -m py_compile scripts/build-sctx-contact-sheets.py
+          python3 tests/test-build-sctx-contact-sheets.py -v
+
+      - name: Preview only the stored 3D companion texture namespace
+        run: |
+          python3 scripts/build-sctx-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/3d-companion-sctx \
+            --report artifacts/3d-companion-sctx-report.json \
+            --namespace 3d-assets \
+            --strict
+
+      - name: Cross-check 3D SCTX inventory and direct logic references
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("data/generated/19.32.2")
+          manifest = json.loads((root / "3d-assets/manifest.json").read_text())
+          links = json.loads((root / "3d-assets/logic-3d-asset-links.json").read_text())
+          report = json.loads(Path("artifacts/3d-companion-sctx-report.json").read_text())
+
+          assert manifest["extensions"][".sctx"] == 138, manifest["extensions"]
+          stored_sctx = [
+              row for row in links["references"]
+              if row["extension"] == ".sctx"
+              and row["binaryStatus"] == "STORED_SIZE_SHA256_VERIFIED"
+          ]
+          stored_unique_paths = {row["storagePath"] for row in stored_sctx}
+          assert len(stored_sctx) == 166, len(stored_sctx)
+          assert len(stored_unique_paths) == 125, len(stored_unique_paths)
+
+          counts = report["counts"]
+          assert counts["sctxCandidates"] == 138, counts
+          assert counts["integrityVerifiedBinaries"] == 138, counts
+          assert counts["decodedMip0Previews"] == 138, counts
+          assert counts["decodeFailures"] == 0, counts
+          assert report["artworkMappingsCreated"] == 0, report
+          required_sample_textures = {
+              "3d-assets/sc3d/barbking_default2_01_material.sctx",
+              "3d-assets/sc3d/barbking_default2_01_normal.sctx",
+              "3d-assets/sc3d/barbking_default2_01.sctx",
+          }
+          decoded_paths = {
+              item["storagePath"] for item in report["assets"]
+              if item.get("previewDecode") == "ASTC_MIP0_DECODED"
+          }
+          assert required_sample_textures <= decoded_paths, {
+              "missing_sample_texture_previews": sorted(required_sample_textures - decoded_paths)
+          }
+          assert report["runtimeApprovalChanged"] is False, report
+
+          print("3D companion SCTX preview cross-check passed.")
+          print(json.dumps({
+              "manifestSctxFiles": manifest["extensions"][".sctx"],
+              "storedSctxLogicReferences": len(stored_sctx),
+              "uniqueStoredSctxLogicPaths": len(stored_unique_paths),
+              "preview": counts
+          }, indent=2))
+          PY
+
+      - name: Upload 3D companion SCTX contact sheets and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3d-companion-sctx-review-${{ github.sha }}
+          path: |
+            artifacts/3d-companion-sctx/
+            artifacts/3d-companion-sctx-report.json
+          if-no-files-found: error
+          retention-days: 14

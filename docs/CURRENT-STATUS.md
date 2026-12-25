@@ -1,5 +1,45 @@
 # Trạng thái kỹ thuật — Clash-of-Clans-ID
 
+## Snapshot điều hành mới nhất — 25/12/2026
+
+> Phần này là trạng thái điều hành mới nhất và được ưu tiên hơn các snapshot lịch sử bên dưới. Các ghi chép Cloudflare ở phần lịch sử không mô tả kiến trúc lưu trữ/đọc dữ liệu đang được chọn.
+
+- **Repository chuẩn:** `HUY-HOA/KHO-ID-COC`.
+- **Nhánh công việc:** `audit/complete-apk-extraction-gaps-2026-12-23`.
+- **Head đã kiểm tra:** `94a2a0d953b9d3229399c783194cd394d5152a1c`.
+- **PR #14:** đang mở, chưa merge: https://github.com/HUY-HOA/KHO-ID-COC/pull/14.
+- **Nguồn phiên bản:** APK 19.32.4; embedded game-data fingerprint 19.32.2; SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
+- **Kiến trúc dữ liệu được chọn:** GitHub là kho gốc. Client tương lai đọc catalog versioned trực tiếp từ GitHub/raw GitHub. Cloudflare không phải lớp lưu trữ, proxy, cache hoặc đồng bộ của kho ID; tài liệu triển khai Cloudflare cũ chỉ là lịch sử, không phải kiến trúc mục tiêu.
+- **Coverage tổng thể:** `partial`; không được mô tả là kho dữ liệu game đầy đủ.
+
+### Các audit mới nhất đã xác minh
+
+| Hạng mục | Kết quả được xác minh |
+|---|---|
+| SC → SCTX dependency | Workflow 51676260351 PASS; 341/341 SC attachments integrity verified; 781/781 sidecar references exact path + size + SHA-256; 0 unresolved; 0 unreferenced sidecars. |
+| SCTX source references trong CSV/UI JSON | Workflow 51676664498 PASS; 309 tệp được quét; 161/945 exact text references (26/26 2D, 135/138 3D, 0/781 attachments qua hai namespace text này). |
+| Âm thanh | Workflow 51676661863 PASS; 3.420 rows; 1.681 exact stored matches; 1.739 không có exact file trong APK audio inventories. |
+| SWF-texture | Workflow 51676661765 PASS; 781 rows giữ `opaque_unmapped`; chưa có schema/source relation đủ bằng chứng. |
+| Grand Warden SCTX rời | Ba `grandwarden_default_01*.sctx` có binary/hash/UUID nhưng chưa có direct source field; không gán vào GlobalID 52000003 theo tên file. |
+
+### Những giới hạn còn mở
+
+- 462/803 SWF binaries không có trong APK snapshot.
+- 8.803 movie-clip rows phụ thuộc bundle chưa có binary.
+- 1.257/1.472 3D references metadata-only (binary không có trong APK snapshot).
+- 781 SWF-texture keys opaque/unmapped.
+- 3 Town Hall `OverrideExportNameBase` references vẫn ambiguous giữa hai container.
+- Canonical artwork registry: 1.826 item identities, 2.161 asset records, 0 `VERIFIED` mappings; 857 identities chưa có candidate links.
+- Chưa có bằng chứng renderer Android/Titan đã render đầy đủ mọi loại asset.
+
+### Điều kiện phát hành cộng đồng
+
+Kho hiện **chưa được xác nhận đủ điều kiện phát hành dữ liệu mở/tái phân phối**. Repository chưa có giấy phép cho mã nguồn/dữ liệu do dự án sở hữu; Supercell assets và APK-derived content không tự động trở thành tài sản có thể cấp phép lại. Trước khi gắn nhãn public/community data release, phải hoàn thành quyền sử dụng, phân loại dữ liệu, license riêng cho code và metadata, allowlist binary được phép phát hành, và rà soát lịch sử GitHub/releases/artifacts. Chi tiết: [COMMUNITY-RELEASE-STATUS.md](../COMMUNITY-RELEASE-STATUS.md).
+
+---
+
+# Trạng thái kỹ thuật — Clash-of-Clans-ID
+
 **Snapshot kiểm tra:** 17/12/2026  
 **Repository:** HUY-HOA/KHO-ID-COC  
 **Branch:** main  
@@ -826,3 +866,684 @@ The separate GLB structural audit still reports 422/422 container/integrity chec
 - Excluded metadata: 13 tệp SDK/authentication/telemetry/optimization được liệt kê trong `excluded-assets/manifest.json` cùng size/CRC32/SHA-256 và reason. Binary không được chép vào catalog public vì không phải nội dung game cần cho ID/artwork lookup.
 - Package-level metadata-only: 230 file entries gồm DEX/native libraries, signatures, package/library metadata. Bytes gốc vẫn nằm trong APK release nguồn; catalog không chép executable/platform payload vào thư mục game assets.
 - Catalog validator: 5.892/5.892 payload files được tính lại SHA-256, không lỗi. Artwork validator: `valid=true`, không errors. Overall coverage vẫn `partial` do binary không có trong APK, opaque references, 3 refs ambiguous và artwork mapping chưa được duyệt.
+
+## Bổ sung đánh giá phần còn thiếu — 23/12/2026
+
+Đợt rà soát tiếp theo được theo dõi tại [docs/REMAINING-APK-EXTRACTION.md](REMAINING-APK-EXTRACTION.md). Catalog nền vẫn là APK 19.32.4 / fingerprint 19.32.2; không thay đổi các binary nguồn hoặc trạng thái canonical chỉ để làm đẹp số liệu.
+
+- Âm thanh: 3.420 SCINDEX sound rows; 1.681 đã nối chính xác tới audio file lưu trong kho; 1.739 không tìm thấy exact path trong 1.681 audio attachments và 31 audio registry files hiện có. Công cụ audit mới kiểm tra cả exact path và size/SHA-256.
+- Texture SWF: phép nối exact 128-bit key hex với 6.515 UUID chuẩn hóa cho 0 match; 781 keys tiếp tục giữ opaque_unmapped để chờ schema/source relation.
+- Các gap đã xác nhận khác vẫn giữ nguyên: 462 SWF binary không có trong APK snapshot; 8.803 movie-clip rows phụ thuộc bundle chưa stored; 1.257 3D references metadata-only; 3 Town Hall base refs unresolved; artwork registry 0 VERIFIED mappings; 1 DAT payload preserved_unparsed.
+- Các con số “không có trong APK snapshot” chỉ áp dụng đúng APK/hash nêu trên. Không lấy dữ liệu cộng đồng hoặc server-side làm thay thế và không suy luận file bị thiếu từ tên.
+
+## Trạng thái hoàn tất truy xuất APK — kiểm chứng 23/12/2026
+
+Chi tiết theo từng nhóm được lưu tại [docs/REMAINING-APK-EXTRACTION.md](REMAINING-APK-EXTRACTION.md). Kết quả mới nhất dưới đây được ưu tiên hơn các ghi chú điều tra cũ trong tài liệu này.
+
+- **Âm thanh:** workflow audit [51261172709](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51261172709) PASS. 3.420 sound rows; 1.681 asset-map key/storage pointers khớp chính xác tới audio binary; 1.739 refs chưa có asset-map và không có file exact trong audio inventory; 1.712 tệp audio đã được kiểm tra kích thước/SHA-256, 0 lỗi; 0 storage mismatch.
+- **SWF-texture:** 781 key rows đã được thử nối exact với SCINDEX value path, 6.515 UUID, 781 attachment IDs và 772 giá trị FNV mipmap khác nhau; 0 exact match ở các phép thử đó. Giữ `opaque_unmapped`; không gán SCTX theo số lượng trùng.
+- **SWF/movie-clip:** 803 SWF rows exact-linked; 341 binary lưu trong APK, 462 metadata-only/not present in APK. Movie-clip 26.675 rows; 17.872 thuộc bundle đã lưu, 8.803 thuộc bundle chưa lưu.
+- **3D:** 1.472 direct references trên 339 GlobalID; 215 binary đã lưu/hash-verified (49 GLB + 166 SCTX); 1.257 exact metadata-only (290 GLB + 967 SCTX), có UUID/path nhưng không có binary trong APK.
+- **Artwork:** 1.826 identities, 2.161 asset records, 0 VERIFIED mappings; 857 identities không có candidate link. Có 50 skin-icon direct refs và 42 scenery icon/thumbnail refs trong SCTX source-link report; đây là bằng chứng để review, chưa phải mappings được duyệt.
+- **Town Hall base exports:** 3 rows 1964/1966/1968 thiếu `OverrideSWF`; hai container candidates cùng exact match. Giữ unresolved vì source row không chọn container.
+- **Opaque DAT:** `assets/khbieklakjmh.dat`, 529.137 bytes, entropy cao, không có magic signature/standard-deflate candidate được xác minh. Đã bảo toàn nguyên bytes, chưa giải mã.
+- **Renderer:** 945/945 SCTX structure/payload checked, 422/422 GLB metadata decoded, 137 SC v6 info containers previewed (115 + 22); không đồng nghĩa mọi asset đã render trong Android hoặc được map artwork.
+
+**Kết luận phạm vi:** phần ID/bảng nguồn và phần payload có thật trong APK đã được kiểm kê/giải mã theo baseline. Các nhóm binary vắng trong APK hiện tại (1.739 sound files, 462 SWF, 8.803 movie-clip rows phụ thuộc bundle, 1.257 3D binaries) không thể được tạo bằng cách chạy lại cùng APK. Chỉ tiếp tục tìm quan hệ schema/decoder có bằng chứng, review artwork, và kiểm thử renderer; không lấy binary từ nguồn ngoài hoặc suy đoán mapping.
+
+## 2D SCTX preview — source-linked candidates (23/12/2026)
+
+Workflow [51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51263516990) PASS sau khi sửa assertion theo đúng schema của report. Kết quả namespace 2D:
+- 26/26 SCTX binaries được kiểm tra lại size/SHA-256.
+- 26/26 giải mã được ASTC mipmap level 0; 0 lỗi; 2 contact sheets.
+- Nguồn logic ghi 50 skin icon references thuộc 50 direct GlobalIDs và 42 scenery icon/thumbnail references thuộc 23 source rows.
+- 25 asset paths có exact source link; 1 `image/water.sctx` không có source-field match.
+- Contact sheets được mở và kiểm tra: nhóm background/scenery, skin/character icons và water texture đều tạo preview ảnh. Không thấy lỗi decode ở 26 ảnh.
+- Không tạo mapping, không gán Base/role/level/form, không đổi trạng thái `NEEDS_REVIEW` hoặc runtime approval. Đây là preview mip0, không phải Android/Titan Engine renderer test.
+
+Artifact: `source-linked-2d-sctx-review-9981e0dc3b0fb713ce2dfba1a80c96583f09f3c4` (2 PNG contact sheets + JSON report, retention 14 ngày). Workflow chỉ đọc source APK assets; không sửa dữ liệu nhị phân hoặc canonical artwork registry.
+## Shared skin-icon source links — review finding (23/12/2026)
+
+
+## Shared skin-icon source links — review finding (23/12/2026)
+
+Rà 50 dòng direct `logic/skins.Icon` trong `2d-assets/sctx-source-links.json` đối chiếu với bảng `tables/logic/skins.json` cho thấy 11 SCTX path duy nhất được dùng chung:
+- `bk_original.sctx`: 35 source rows; ngoài Barbarian King còn có nhiều pet, apprentice và nhân vật khác.
+- `guardian_longshot.sctx`: 4 source rows (Longshot, Sniffer, Logger, Returner).
+- `bc_original.sctx`: 2; `builder_original.sctx`: 2.
+- `aq_original.sctx`, `bm_original.sctx`, `dd_original.sctx`, `guardian_smasher.sctx`, `gw_original.sctx`, `mp_original.sctx`, `rc_original.sctx`: mỗi file 1 source row.
+
+Đây là exact field/path reuse trong APK, không phải bằng chứng rằng mỗi đối tượng có artwork riêng hoặc mọi hình xem trước đều mang đúng ngữ nghĩa nhân vật. Đặc biệt `bk_original.sctx` hiển thị chân dung Barbarian King nhưng được tham chiếu từ 35 GlobalID; giữ toàn bộ source rows, không tự phân phối ảnh theo tên gần giống và không tạo mapping VERIFIED. Các candidate vẫn `NEEDS_REVIEW`.
+
+
+## 3D companion SCTX preview — 23/12/2026
+
+Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51264313549) PASS. Namespace `3d-assets`:
+- 138/138 SCTX binaries được xác minh lại size/SHA-256.
+- 138/138 giải mã được ASTC mipmap level 0; 0 lỗi; tạo 7 contact sheets.
+- Trong logic 3D crosswalk có 166 stored SCTX references trỏ đến 125 unique SCTX paths; field counts: MaterialMap 49, NormalMap 49, Texture 49, EmissionMap 19.
+- Còn 967 SCTX logic refs metadata-only, thuộc tập 1.257 3D refs metadata-only (290 GLB + 967 SCTX); không có binary trong APK snapshot.
+- 13 SCTX files của namespace 3D không nằm trong 125 unique paths của logic/skins crosswalk hiện tại; giữ là inventory file đã trích, không tự gán cho GlobalID.
+
+Đã mở 7 contact sheets. Các file giải mã thành texture atlases và các map dữ liệu; preview không phải material/UV/shader validation hay Android runtime render. Toàn bộ 138 candidate vẫn `NEEDS_REVIEW`; không có mapping hoặc runtime approval nào thay đổi.
+
+Artifact: `3d-companion-sctx-review-feabe9125fe2267bf2f052f124dd8dcb2971a886` (7 PNG contact sheets + JSON report; retention 14 ngày).
+## Cross-table 3D texture link reconciliation — 23/12/2026
+
+
+## Cross-table 3D texture link reconciliation — 23/12/2026
+
+Of 13 SCTX paths outside the 125 unique `logic/skins` stored paths, 10 are linked by the independent exact `csv/3d` crosswalk. That report has 24 exact refs, 6 direct GlobalIDs, 19 unique asset paths (6 GLB + 13 SCTX), and all 19 binaries stored/verified. Direct IDs: `69000000` Mortar Rocket, `69000001` Mortar Rocket 2, `69000002` Mortar Rocket 5, `69000003` April25_RRAltProjectile, `69000004` April25_RRProjectile, `69000005` Firecracker Tower Projectile lvl1.
+
+The ten non-overlapping SCTX paths are the Mortar Rocket 01/02/05 Texture/NormalMap/MaterialMap paths and Firecracker Tower Projectile lvl1 Texture/NormalMap/MaterialMap. Shared mortar 02 NormalMap/MaterialMap point exactly to mortar 01 textures. The April25 projectile SCTX paths are exact shared source links in `csv/3d` and already overlap the 3D inventory.
+
+Three SCTX files remain without exact source-field references in the current `logic/skins` and `csv/3d` crosswalks: `grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`. They have exact asset-map path/UUID metadata but no proven GlobalID/source field; do not map them to Grand Warden by filename alone.
+## APK PNG visual inventory — reviewed (23/12/2026)
+
+
+## APK PNG visual inventory — reviewed (23/12/2026)
+
+Workflow [51265385446](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51265385446) PASS: 340/340 canonical PNG candidates rechecked for size/SHA-256 and decoded by Pillow; 12 contact sheets; 0 decode errors. Namespace split: 269 under `2d-assets` (9 sheets) and 71 under `3d-assets` (3 sheets). All 340 remain `NEEDS_REVIEW`; 0 mappings created; no runtime approval changed.
+
+Visual review of all sheets classifies the direct 2D PNG inventory as 2 debug-font images + 10 game sprite/effect/atlas/range images + 257 Android/app resource images. The `res/drawable-*` assets include Android widget states, Google sign-in, Braze and Helpshift icons, error/connectivity/reload indicators, notifications and launcher-icon density variants; these are not generic game entity portraits. The 71 3D PNG files are environment/irradiance maps for game/menu/wardrobe/themed environment lighting. They are not model geometry or independent entity artwork.
+
+No visual corruption or decode failure observed. Small/density-specific files stay accounted for; do not promote an icon to an item artwork mapping from visual appearance or filename alone.
+
+Artifact `all-apk-png-review-f036605143aff16fdb8b1820ab1dd32248df2169` contains 12 sheets + report, retained 14 days.
+## SC container header audit — all candidates are v6 (23/12/2026)
+
+
+## SC container header audit — all candidates are v6 (23/12/2026)
+
+Workflow [51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51266755816) PASS with focused header-parser regression tests:
+- 342/342 canonical SC files size/SHA-256 verified.
+- 342/342 have `SC` magic, version=6 and structurally valid descriptor range.
+- 0 SC v5 candidates; 0 invalid/unknown headers.
+- Inventory split: 341 SC attachments + 1 direct 2D/UI SC file `2d-assets/files/sc/supercell_id.sc`.
+- 137 `info_*.sc` containers already have SC v6 visual-preview batches (115 + 22); 205 non-info SC containers remain for targeted content/export preview (204 attachment files + direct 2D `supercell_id.sc`).
+
+This is header/integrity evidence only, not a full Document parser/dependency/render audit for all 342 files. No SC bytes, registry mappings or runtime approval were changed. Artifact `apk-sc-container-header-audit-b1cdc3fb620d7ea2ab2527691f284188b09578ee`, 14-day retention.
+
+
+## `sc/buildings.sc` — exact direct GlobalID export preview (23/12/2026)
+
+The report artifact from workflow [51267967091](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51267967091) records successful SC v6 parsing, exact dependency verification and rendering:
+- One SC v6 container; size 2,400,268 bytes; SHA-256 `a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a`.
+- 20,885 indexed resources; 3,076 declared export names.
+- 180/180 direct unique ExportNames found/rendered; 333 frame samples; 12 contact sheets; 0 parse/dependency/render failures.
+- Exact evidence totals: 233 source-reference rows, 228 distinct GlobalIDs and 180 unique exports. Split: `logic/buildings.SWF` 84 rows/84 IDs/70 exports; `logic/obstacles.SWF` 111/111/95; `logic/traps.SWF` 18/18/13; `logic/traps.BigPictureSWF` 5 additional reference rows; `logic/skins.ShadowSWF` 15/15/2.
+- All external SCTX textures were present and size/SHA-256 verified.
+- All 12 contact sheets opened. They contain not only buildings but obstacles, traps, seasonal/event props and shadow exports. The `ShadowSWF` output is not the skin's full portrait/model.
+
+The initial run's strict validation expected only the 70 exports from `logic/buildings.SWF`, while the actual direct-GlobalID crosswalk across all tables correctly selected 180 exports. The rendering step succeeded; a corrected strict workflow run is required to mark the CI gate PASS. No artwork mapping or runtime approval changed; the source bytes remain unchanged.
+
+## Bổ sung preview SC v6 có GlobalID — 23/12/2026
+
+Các workflow preview bổ sung dùng đúng một container SC mỗi lượt, exact source path + GlobalID + ExportName; tất cả đều kiểm tra size/SHA-256, parse SC v6, dependency, render, và xác nhận không sửa source hoặc tạo artwork mapping.
+
+| Container | Source rows có GlobalID | Export duy nhất | Render thành công | Frame mẫu | Contact sheet | Workflow |
+|---|---:|---:|---:|---:|---:|---|
+| `sc/buildings.sc` | 233 evidence rows / 228 GlobalID | 180 | 180/180 | 333 | 12 | [51268801773](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51268801773) |
+| `sc/decos_cc.sc` | 82 | 82 | 82/82 | 86 | 3 | [51292425521](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51292425521) |
+| `sc/decos2.sc` | 28 | 28 | 28/28 | 68 | 3 | [51338118523](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51338118523) |
+| `sc/emotes.sc` | 40 | 35 | 35/35 | 95 | 4 | [51338714986](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51338714986) |
+| `sc/buildings2.sc` | 28 | 27 | 27/27 | 45 | 2 | [51339085241](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51339085241) |
+| `sc/ui_cc.sc` | 9 | 1 | 1/1 | 1 | 1 | [51339384394](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51339384394) |
+
+**Diễn giải số lượng:** source rows/GlobalID references không đồng nghĩa số ExportName duy nhất. Ví dụ emotes có 40 dòng nguồn cùng quy về 35 exports; ui_cc có 9 dòng nguồn dùng chung 1 export. Không tạo export hoặc artwork giả để làm số liệu bằng nhau.
+
+**Trạng thái kiểm tra:** sáu workflow trên hoàn tất PASS; không có export thiếu, dependency bị chặn hoặc lỗi parse/render. Preview dùng SC-Studio offline, không phải Titan Engine hoặc Android runtime renderer. Các contact sheets được xuất artifact trên Actions (hạn lưu 14 ngày); không tự động đồng nghĩa đã duyệt trực quan mapping. Artwork mapping vẫn 0 VERIFIED, candidate vẫn NEEDS_REVIEW, Base/role/level/form không được suy đoán.
+
+Tài liệu chi tiết từng container:
+- [Clan Capital obstacles](reviews/SC-DECO-CC-EXPORT-REVIEW.md)
+- [Village obstacles](reviews/SC-DECOS2-EXPORT-REVIEW.md)
+- [Emotes](reviews/SC-EMOTES-EXPORT-REVIEW.md)
+- [Second building bundle](reviews/SC-BUILDINGS2-EXPORT-REVIEW.md)
+- [Clan Capital UI](reviews/SC-UI-CC-EXPORT-REVIEW.md)
+
+**Còn lại trong nhóm SC:** 342 SC files có header hợp lệ. 137 `info_*.sc` đã preview theo các batch trước; 205 non-info SC cần được chia theo nhóm/container có nguồn tham chiếu. Trong đó các container nêu trên đã preview; `sc/ui.sc` là nhóm lớn riêng với 215 source references và cần được chia phạm vi hẹp. Các container không có direct GlobalID reference vẫn có thể chứa giao diện/nền/hiệu ứng nhưng không được tự gán thành item artwork.
+
+Không BUILD APK, không deploy website, không thay đổi kho Cloudflare, không merge PR trong đợt này.
+
+
+## Kiểm toán bổ sung trên nhánh PR #14 — 23/12/2026
+
+**Phạm vi:** audit bổ sung trên nhánh `audit/complete-apk-extraction-gaps-2026-12-23`; các kết quả này chưa được merge vào `main` và không thay đổi snapshot publish `data/latest.json` ngày 17/12/2026.
+
+### Âm thanh — audit toàn bộ inventory đã PASS
+
+- Workflow [51348047030](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51348047030) PASS; regression tests, so khớp source và kiểm tra integrity đều đạt.
+- 3.420 sound rows được đối chiếu; 1.681 audio files đã lưu khớp bằng asset-map key/path chính xác và size/SHA-256 hợp lệ.
+- 1.739 sound refs còn lại không có file exact trong APK/audio inventories được cung cấp. Giữ metadata/provenance; không tự phục hồi bằng tên gần giống.
+- Kiểm tra lookup ID trên catalog thật cũng PASS tại [workflow 51348047018](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51348047018).
+
+### SC v6 — nhóm đã có hồ sơ preview riêng
+
+| Container | Direct source rows | Unique exports | Render | Kết quả |
+|---|---:|---:|---:|---|
+| `buildings.sc` | 233 | 180 | 180/180 | 12 sheets; đã xem trực quan |
+| `buildings2.sc` | 28 | 27 | 27/27 | 2 sheets |
+| `decos_cc.sc` | 82 | 82 | 82/82 | 3 sheets |
+| `decos2.sc` | 28 | 28 | 28/28 | 3 sheets |
+| `emotes.sc` | 40 | 35 | 35/35 | 4 sheets |
+| `ui.sc` | 215 | 152 | 152/152 | 6 sheets; đã xem trực quan |
+| `ui_cc.sc` | 9 | 1 | 1/1 | 1 sheet; đã xem trực quan |
+
+Tất cả các lượt nêu trên dùng exact source GlobalID + ExportName evidence, kiểm tra container/dependency trong preview offline và không thay đổi canonical artwork mappings. Các container nhỏ có hồ sơ riêng tại `docs/reviews/SC-*-EXPORT-REVIEW.md`; `ui.sc` có hồ sơ tại `docs/reviews/SC-UI-EXPORT-REVIEW.md`.
+
+### Giới hạn vẫn còn
+
+- Artwork registry: 1.826 item identities, 1.904 binary candidates; chưa có mapping item-to-artwork nào được VERIFIED. Base chỉ xác định được 104 item (1 HOME, 103 BUILDER); 1.722 vẫn UNKNOWN.
+- 1.739 sound refs, 462 SWF bundles, 8.803 movie-clip rows và 1.257 3D refs metadata-only không thể được biến thành binary bằng cách giải nén lại cùng APK.
+- 781 SWF-texture keys vẫn opaque/unmapped; 3 Town Hall base export refs vẫn unresolved do hai container candidates exact mà source row không phân biệt.
+- Preview SC-Studio là kiểm tra ngoại tuyến, không phải Titan Engine hoặc renderer Android. Chưa có Android app source project đầy đủ trong repository.
+
+**Kết luận trạng thái:** core ID lookup dùng được; kiểm kê/preview đã tiến thêm cho các nhóm có binary; kho vẫn `partial`, chưa phải kho cộng đồng đầy đủ. Chỉ đóng gap khi có binary và source evidence hợp lệ; những phần thật sự không nằm trong APK được đánh dấu missing-from-this-APK và chờ nguồn phiên bản khác.
+
+
+## Visual attachment SCTX preview and contact-sheet review — 23/12/2026
+
+Workflow [51369806731](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51369806731) PASS; [artifact 17678341726](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51369806731/artifacts/17678341726), retention to 06/01/2027.
+
+- Namespace attachment-assets: 781/781 SCTX binaries have size/SHA-256, mipmap hash and mipmap size verified; all 781 mip-0 ASTC previews decoded; 0 decode failures; 40 contact sheets.
+- Payload total: 474,802,317 bytes (~452.8 MiB), 772 unique SHA-256 payloads; 8 duplicate groups / 9 repeated path references. All paths are retained.
+- Format: 768 ASTC_RGBA8_6x6, 12 ASTC_RGBA8_4x4, 1 ASTC_RGBA8_8x8. Path distribution: 562 under `attachment-assets/files/sc/`, 219 under `attachment-assets/files/ui/`.
+- All 40 contact sheets were opened and reviewed at overview level. They show decodable texture atlases, sprite fragments, effects, backgrounds and UI elements; no obvious batch-wide decode failure. This is not per-tile mapping verification, UV/material/shader validation or Android runtime rendering.
+- All 781 entries remain `NEEDS_REVIEW`; 0 artwork mappings created; runtime approval unchanged. Exact-byte duplicates do not establish semantic interchangeability.
+
+Detailed evidence and duplicate groups: [SCTX-ATTACHMENT-PREVIEW-REVIEW.md](reviews/SCTX-ATTACHMENT-PREVIEW-REVIEW.md).
+
+This closes only the binary integrity and mip-0 preview gate for the 781 SCTX files present in the current APK snapshot. It does not resolve opaque SWF-texture keys, missing external bundles, item-to-artwork mapping, or overall coverage; overall catalog status remains `partial`.
+
+
+## `building_bases.sc` — exact GlobalID export preview PASS — 23/12/2026
+
+Workflow [51377925959](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51377925959) PASS; [artifact 17680913104](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51377925959/artifacts/17680913104).
+
+- Exact source row: `logic/obstacles` row 121, GlobalID `8000118` (`DeployAreaMarker`) → `SWF=sc/building_bases.sc` → movie-clip ExportName `ground_endTop` (assetdata row 308; key `5f5a704f4f884f40a8d60b2ac3d7432a`).
+- One selected SC v6 container; 45,100 bytes; SHA-256 `6c80a63cec32993169e1f5c3d9380fe11e38e3d6f21b4b9c0253a65c69965c8c`; parse OK.
+- Exact requested export 1/1 found and rendered; 1 frame and 1 contact sheet; 0 missing export, dependency block, parse failure or render failure.
+- Both external SCTX dependencies passed exact path + size/SHA-256 checks: `building_bases_0.sctx` (641,627 bytes) and `building_bases_1.sctx` (26,827 bytes).
+- The contact sheet was opened. `ground_endTop` displays a small brown ground/terrain fragment; the preview is too small to validate final in-game semantics. SC-Studio is an approximate offline preview, not Titan Engine/Android runtime rendering.
+- Candidate remains `NEEDS_REVIEW`; source unchanged; 0 mappings created; runtime approval unchanged.
+
+Detailed review: [SC-BUILDING-BASES-EXPORT-REVIEW.md](reviews/SC-BUILDING-BASES-EXPORT-REVIEW.md). The next exact GlobalID-linked non-info SC bundle identified for a separate preview is `sc/april25.sc` (two exports).
+
+
+## `april25.sc` — exact GlobalID exports preview PASS — 23/12/2026
+
+Workflow [51378710645](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51378710645) PASS; [artifact 17683240529](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51378710645/artifacts/17683240529).
+
+- Exact source links: `logic/obstacles` row 132, GlobalID `8000129` (`obstacle_april25`) → ExportName `obstacle_april25`, movie-clip row 11; and row 133, GlobalID `8000130` (`April25TombStone`) → ExportName `tombstone_april25`, movie-clip row 13. Both resolve to exact bundle path `sc/april25.sc` and UUID `4b18244b-d09a-61d0-30ce-2e6cf4f180b2`.
+- One SC v6 container selected; 52,716 bytes; SHA-256 `4559a222f77b966bf9fb1b07e02934f9a8a0add0166a26851fe8a173af1f7c01`; parse OK.
+- Both exact exports found and rendered (2/2), with four frame samples and one contact sheet; no missing export, dependency block, parse or render failure.
+- External dependency `april25_0.sctx` (467,078 bytes) passed exact path, size and SHA-256 verification.
+- Contact sheet and all four preview samples opened; both assets showed visible image content. This does not approve semantic artwork mapping or Android/Titan runtime rendering.
+- Both candidates remain `NEEDS_REVIEW`; source unchanged; 0 mappings created; runtime approval unchanged.
+
+Detailed review: [SC-APRIL25-EXPORT-REVIEW.md](reviews/SC-APRIL25-EXPORT-REVIEW.md). Artifact expires 06/01/2027.
+
+
+## Direct GlobalID-linked SC container coverage reconciliation — 23/12/2026
+
+A full pass over all nine `logic-asset-links/inventory/part-*.json` chunks scanned 8,456 inventory rows and found 850 direct-GlobalID SC references across 127 unique SC paths: 115 `info_*.sc` paths and 12 other paths.
+
+- The 115 referenced info paths are covered by the previously previewed 137 info containers (two batches).
+- All nine non-info SC paths with binary present in the current APK catalog have targeted previews: `buildings.sc`, `ui.sc`, `decos_cc.sc`, `emotes.sc`, `buildings2.sc`, `decos2.sc`, `ui_cc.sc`, `building_bases.sc` and `april25.sc`.
+- Three other non-info paths have exact direct GlobalID + assetdata metadata but no binary in this APK snapshot: `hero_bk_lunar_dl_opt.sc` (4 GlobalIDs), `hero_aq_firetexture_dl_opt.sc` (1) and `hero_mp_soundofclash_dl_opt.sc` (1). Asset-map flags `present_in_apk=false` / `stored_in_repository=false`; no stored path or SHA-256 exists.
+- No placeholders or substitute assets were created. The exact ID/path/movie-clip references remain queryable as metadata, but cannot be rendered until a valid source APK/build supplies the exact binaries.
+
+Detailed source paths, GlobalIDs, UUIDs and preview run links: [SC-DIRECT-GLOBALID-COVERAGE-REVIEW.md](reviews/SC-DIRECT-GLOBALID-COVERAGE-REVIEW.md).
+
+This completes the targeted preview pass for stored SC containers reached by direct GlobalID references in the current APK inventory. It does not cover all non-info SC files without direct GlobalID evidence, all missing SWF/movie-clip binaries, or semantic artwork verification. Overall catalog coverage remains `partial`.
+
+
+## Clan Capital source-linked SC exports without direct GlobalID — 23/12/2026
+
+Workflow [51381165512](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51381165512) PASS; [artifact 17683545768](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51381165512/artifacts/17683545768), retained until 06/01/2027.
+
+- Added a controlled preview mode for exactly one SC container. It accepts only `identity_context.status=no_direct_global_id` and `reference_origin=direct_source_field`, retains Name/TID/InfoTID/source provenance, and leaves `globalId=null`. Continuation candidates are excluded.
+- `buildings_cc.sc`: 264 source references across five logic tables; 102 exact movie-clip evidence rows; 85 unique ExportNames; 85/85 found and rendered; 213 sampled frames; 8 contact sheets.
+- Container: 492,092 bytes; SHA-256 `38818e6ea411e286945235e94a4b622b6d32e616dd7c3da4fb7fc9a3cb6c35e8`; SC v6 parse passed.
+- 11/11 external SCTX dependencies passed exact path, size and SHA-256 checks (15,877,968 bytes total); no missing/unsupported textures or render failures.
+- All eight contact sheets opened and reviewed at overview level. The previews show Clan Capital buildings, barracks, spell factories, defenses, traps and projectiles. This is not semantic per-tile artwork approval or Android/Titan runtime validation.
+- Twelve source export references (eight distinct ExportNames) have no exact movie-clip export match and remain unresolved.
+- All 102 source evidence rows keep `globalId=null`; no GlobalID is inferred, no artwork mapping is created, source bytes remain unchanged and runtime approval remains unchanged. Canonical artwork candidates remain `NEEDS_REVIEW`.
+
+Detailed review: [SC-BUILDINGS-CC-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS-CC-SOURCE-LINKED-REVIEW.md).
+
+This extends the queryable Clan Capital source graph while preserving identity semantics. It does not mean all 264 source refs have a matched visual export or that the full community archive is complete.
+
+
+## Shop/resource/shield source-linked icons without direct GlobalID — 23/12/2026
+
+Workflow [51382464556](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51382464556) PASS; [artifact 17682453442](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51382464556/artifacts/17682453442), retained until 06/01/2027.
+
+- Added a one-container preview for exact source-field references without direct GlobalID, preserving the source row and TID/Name; `globalId` remains null.
+- `shop.sc`: 39 source rows from `logic/random_rewards` (24), `logic/resources` (6) and `logic/shields` (9); 24 unique exact ExportNames; 24/24 rendered; 24 frames; one contact sheet.
+- Container: 204,408 bytes; SHA-256 `e181fd9feaa9bb0b68531638b452d2315f5e989266437cbe12ec3cdad2a07852`; SC v6 parse passed.
+- 4/4 external SCTX dependencies verified by exact path/size/SHA-256 (5,666,480 bytes total); zero dependency or render failures.
+- Contact sheet opened; gold/elixir/dark-elixir/ore/resource and shield icons displayed. Preview is not a full in-game UI test.
+- All 39 evidence rows retain `globalId=null` and direct-source provenance; no mapping was set VERIFIED, source data unchanged and runtime approval unchanged.
+
+Detailed review: [SC-SHOP-SOURCE-LINKED-REVIEW.md](reviews/SC-SHOP-SOURCE-LINKED-REVIEW.md).
+
+
+## Projectile/character source-linked exports without direct GlobalID — 23/12/2026
+
+Workflow [51383334136](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51383334136) PASS; [artifact 17683487380](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51383334136/artifacts/17683487380), retained until 06/01/2027.
+
+- `characters.sc` has 50 direct source-field rows without direct GlobalID across `logic/capital_projectiles` (2), `logic/projectiles` (46) and `logic/village_objects` (2).
+- 48 rows have exact movie-clip export evidence; they map to 20 unique ExportNames, 20/20 rendered, 46 animation/frame samples and 2 contact sheets.
+- Two source names remain unresolved: `RollingLog` row 208 → `log_lvl1_run1`; `LoggerProjectile` row 486 → `logger_log_projectile_lvl1`. No substitute or fuzzy match was made.
+- Container: 59,056 bytes; SHA-256 `609d4b692b7d3c2023530b1fe7e498dce3990d020a2517e79ec105f80c4213ec`; SC v6 parse passed.
+- 12/12 external SCTX dependencies passed exact path, size and SHA-256 verification (823,708 bytes total); no dependency or render failures.
+- Both contact sheets opened. They show projectile sprite previews and Trader/Strongman idle animation frames. Offline preview is not Titan/Android runtime validation.
+- All 48 evidence rows keep `globalId=null`; no anchor GlobalID is borrowed; no artwork mapping is marked VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHARACTERS-SOURCE-LINKED-REVIEW.md](reviews/SC-CHARACTERS-SOURCE-LINKED-REVIEW.md).
+
+
+## Builder Base `buildings2.sc` — mixed GlobalID + source-only preview PASS — 24/12/2026
+
+Corrected workflow [51405068448](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51405068448) PASS; [artifact 17694145997](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51405068448/artifacts/17694145997), retained until 06/01/2027.
+
+- `buildings2.sc`: one SC v6 container, 256,960 bytes; SHA-256 `0420cc3fe04f99a0fcafcdf68b5fc730bfaf4b81344c0e5bcb5866bdf0d72ef6`; parser succeeded.
+- Direct GlobalID set: 27 exact exports, 27 evidence rows and 27 distinct IDs; all found.
+- No-GlobalID set: 160 direct-source-field evidence rows from logic tables; 57 unique exact ExportNames; all 160 preserve `globalId=null`; all 57 found.
+- The two sets overlap by one ExportName; 83 unique source-linked exports were rendered, producing 149 sampled frames and 5 contact sheets.
+- 4/4 external SCTX dependencies passed exact path/size/SHA-256 checks (10,003,296 bytes total); zero missing/unsupported dependencies and zero parse/render failures.
+- All five contact sheets opened and reviewed at overview level; Builder Base buildings/defenses/projectiles and hall/builders-hut art are visible. This is not Titan/Android runtime validation or semantic artwork approval.
+- No source bytes or canonical mappings changed; artwork verification remains `NEEDS_REVIEW`; runtime approval unchanged.
+
+The first run's validation was corrected because this bundle legitimately contains both 27 direct GlobalID exports and 57 no-GlobalID source exports. The successful rerun verifies the two evidence groups independently: [51405068448](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51405068448).
+
+Detailed review: [SC-BUILDINGS2-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS2-SOURCE-LINKED-REVIEW.md).
+
+
+## Village buildings `buildings.sc` — mixed GlobalID + source-only preview PASS — 24/12/2026
+
+Workflow [51406396282](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51406396282) PASS; [artifact 17694360733](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51406396282/artifacts/17694360733), retained until 06/01/2027.
+
+- One SC v6 container: 2,400,268 bytes; SHA-256 `a811e5c247bcbed4e48c56d9e2eb2fc9432be4a846e50192b071dff34172592a`; parse OK.
+- Direct GlobalID set: 233 source evidence rows; 228 distinct GlobalIDs; 180 unique exact export names; 180/180 found.
+- No-GlobalID set: 1,020 exact source-field evidence rows across 14 logic tables; 325 unique exact export names; all 1,020 preserve `globalId=null`; 325/325 found.
+- The sets share 18 export names; union = 487 unique exports, all 487 rendered; 731 sampled frames and 25 contact sheets.
+- 79/79 external SCTX textures passed exact path/size/SHA-256 verification (77,709,984 bytes, ~74.1 MiB); no missing/unsupported dependencies or render failures.
+- All 25 contact sheets opened in five overview montages. They include village buildings/defenses, barracks, spell factories, resource buildings, traps, projectiles and event/environment decorations. Preview is offline SC-Studio, not Android/Titan runtime approval.
+- Of the 1,106 no-GlobalID direct source references, 56 have no movie-clip evidence and 30 have movie-clip evidence without an exact ExportName match (18 distinct unresolved names). These 86 remain unresolved; no substitute/fuzzy match was created.
+- No source bytes changed; no artwork mappings created or promoted to VERIFIED; runtime approval unchanged.
+
+Detailed review: [SC-BUILDINGS-SOURCE-LINKED-REVIEW.md](reviews/SC-BUILDINGS-SOURCE-LINKED-REVIEW.md).
+
+
+## Village objects `content.sc` — source-linked preview PASS — 24/12/2026
+
+Corrected workflow [51408031478](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51408031478) PASS; [artifact 17692769281](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51408031478/artifacts/17692769281), retained until 06/01/2027.
+
+- One SC v6 container: 29,856 bytes; SHA-256 `5df0c0660357793e3cbf9556f3ffff8e33f85b5314c43e3c1287d6910de701d6`; parse OK.
+- 15 exact direct source-field rows across `logic/capital_village_objects` and `logic/village_objects`; all retain `globalId=null`.
+- 12 unique exact ExportNames; 12/12 found and rendered; 22 sampled frames; one contact sheet.
+- One external SCTX dependency verified by exact path/size/SHA-256 (228,528 bytes); no missing/unsupported texture or render failures.
+- Contact sheet opened; boat/shipyard objects, rowboats, stage gates, harbor and balloon bus previews are visible. Offline preview is not Titan/Android runtime validation or semantic artwork approval.
+- No source bytes changed; no artwork mapping created/promoted; runtime approval unchanged.
+
+The first run's validation referenced a character name not in this container. The check was corrected to the actual shipyard TID and the rerun passed. Detailed review: [SC-CONTENT-SOURCE-LINKED-REVIEW.md](reviews/SC-CONTENT-SOURCE-LINKED-REVIEW.md).
+
+
+## Character VFX `vfx_character.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51408943031](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51408943031) PASS; [artifact 17695580431](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51408943031/artifacts/17695580431), retained until 06/01/2027.
+
+- One SC v6 container: 165,604 bytes; SHA-256 `e06424bead2a45789e8de245f088f3a6d496d461fc7b979aff141eaf2c9f70f9`; parse OK.
+- 15 direct-source-field rows from `logic/projectiles`, all `no_direct_global_id`; 11 unique exact ExportNames; 11/11 found and rendered; all 15 preserve `globalId=null`.
+- 11 rendered resources, 33 sampled frames, 2 contact sheets.
+- 14/14 external SCTX dependencies verified by exact path/size/SHA-256 (5,620,643 bytes); zero missing/unsupported dependencies or render failures.
+- Both contact sheets opened. Visible content includes Guardian/Dragon Duke/Grand Warden/Minion Prince/Wizard projectile VFX and a subtle transparent Sneezy shockwave. The renderer completed all samples; the faint effect is not a render failure.
+- Canonical SC asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-VFX-CHARACTER-SOURCE-LINKED-REVIEW.md](reviews/SC-VFX-CHARACTER-SOURCE-LINKED-REVIEW.md).
+
+
+## Environmental VFX `vfx_env.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51410043771](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51410043771) PASS; [artifact 17696620010](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51410043771/artifacts/17696620010), retained until 06/01/2027.
+
+- One SC v6 container: 85,892 bytes; SHA-256 `ef98ba3854453aa4ae5e714acd3605e56e0c3c29ef2321775ec2d868844bcc90`; parse OK.
+- Five direct-source-field rows from `logic/projectiles`, all without direct GlobalID; 5/5 unique exact ExportNames found and rendered; 15 sampled frames; all 5 evidence rows retain `globalId=null`.
+- 9/9 external SCTX dependencies verified by exact path/size/SHA-256 (2,366,417 bytes); no missing/unsupported textures, parse errors or render failures.
+- Contact sheet opened; it shows hot-candle fire, three Revenge Tower projectile variants and Log Spinner projectile. Several sprites are very small/faint in the offline renderer, but output samples exist and renderer reported success.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-VFX-ENV-SOURCE-LINKED-REVIEW.md](reviews/SC-VFX-ENV-SOURCE-LINKED-REVIEW.md).
+
+
+## Lavaloon projectile `chr_lavaloon.sc` — source-linked preview PASS with one visual gap — 24/12/2026
+
+Workflow [51410874027](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51410874027) PASS; [artifact 17696130887](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51410874027/artifacts/17696130887), retained until 06/01/2027.
+
+- One SC v6 container: 16,704 bytes; SHA-256 `0494211ea468f98c7704806f1dbb571cddcd42888dd19b82e62e703b8a72b1c1`; parse OK.
+- 26 direct-source evidence rows from `logic/projectiles`, all keep `globalId=null`; 2 exact ExportNames found and rendered; 4 sampled frames; one contact sheet.
+- 1/1 external `chr_lavaloon_0.sctx` verified by exact path/size/SHA-256 (681,109 bytes); no dependency or renderer-reported failures.
+- `lavaloon_sour_ground_crack` shows three non-empty animation samples.
+- `lavaloon_pup_projectile` produced a 5×5 RGBA PNG with empty alpha bounding box: technically emitted but visually blank. Mark it `VISUAL_REVIEW_REQUIRED` and do not promote it to usable artwork or substitute a guessed asset.
+- Canonical asset remains `NEEDS_REVIEW`; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-LAVALOON-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-LAVALOON-SOURCE-LINKED-REVIEW.md).
+
+
+
+## Elephant Rider projectile `chr_elephant_rider.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51417034434](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51417034434) PASS; [artifact 17697763097](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51417034434/artifacts/17697763097), retained until 06/01/2027.
+
+- One SC v6 container: 33,820 bytes; SHA-256 `9e1fab2f2268bd65ee5f5476ab6c763262fdde559ca74f4f67343813f819515e`; parse OK.
+- 18 direct-source-field rows from `logic/projectiles` (ElephantJumpingRiderProjectile1–18), all preserve `globalId=null`; one exact ExportName `rider_dismount_projectile1` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 1/1 external SCTX dependency `chr_elephant_rider_0.sctx` verified by exact path/size/SHA-256 (6,633,408 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet opened; all three projectile frames are visible and non-empty.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-ELEPHANT-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-ELEPHANT-RIDER-SOURCE-LINKED-REVIEW.md).
+
+
+## Super Hog Rider projectile `chr_super_hog_rider.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51417649248](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51417649248) PASS; [artifact 17696764328](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51417649248/artifacts/17696764328), retained until 06/01/2027.
+
+- One SC v6 container: 21,056 bytes; SHA-256 `6973ad28bb54a56487d50fcba9c746cc2a198b88e7ab7128e974d2912d4bb191`; parse OK.
+- 13 direct-source-field rows from `logic/projectiles` (JumpingRiderProjectile1–13), all retain `globalId=null`; one exact ExportName `super_h_rider_fly_projectile1` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 1/1 external SCTX dependency `chr_super_hog_rider_0.sctx` verified by exact path/size/SHA-256 (1,358,242 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet and PNGs opened; sprite samples are small (22×19–21 px) but non-empty, with visible alpha.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-SUPER-HOG-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-HOG-RIDER-SOURCE-LINKED-REVIEW.md).
+
+
+## Firecracker projectile `chr_firecracker.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51418189463](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51418189463) PASS; [artifact 17698613594](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51418189463/artifacts/17698613594), retained until 06/01/2027.
+
+- One SC v6 container: 20,456 bytes; SHA-256 `7071b5598ecf9e671a85953802565406b5fc7068b6250dfe8323ef9658b88822`; parse OK.
+- 13 direct-source-field rows from `logic/projectiles` (Firecracker Projectile 1–13), all retain `globalId=null`; one exact ExportName `firecracker_projectile` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 1/1 external SCTX dependency `chr_firecracker_0.sctx` verified by exact path/size/SHA-256 (271,954 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet opened; all three PNG samples show a non-empty projectile sprite (10×16 px).
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-FIRECRACKER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-FIRECRACKER-SOURCE-LINKED-REVIEW.md).
+
+
+## Headhunter card `chr_headhunter.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51418806173](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51418806173) PASS; [artifact 17699910911](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51418806173/artifacts/17699910911), retained until 06/01/2027.
+
+- One SC v6 container: 23,760 bytes; SHA-256 `2c0834b7573e8c5fb2c622e0dbfb3fd0ca97d19461c5cd527f95caeff83df109`; parse OK.
+- Five direct-source-field rows from `logic/projectiles` (Headhunter_Card_lvl1–4 and tower backup), all preserve `globalId=null`; one exact ExportName `card_lvl1` found and rendered.
+- One rendered resource, three samples, one contact sheet.
+- 6/6 external SCTX dependencies verified by exact path/size/SHA-256 (370,285 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet opened; PNG samples are 14×14 px with non-empty alpha. The sprite is very small and still needs semantic review before approved card-image use.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-HEADHUNTER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-HEADHUNTER-SOURCE-LINKED-REVIEW.md).
+
+
+## Event card collection/chests `event_card_collection.sc` — source-linked preview PASS with 9 metadata-only fields — 24/12/2026
+
+Workflow [51419596085](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51419596085) PASS; [artifact 17700006553](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51419596085/artifacts/17700006553), retained until 06/01/2027.
+
+- One SC v6 container: 200,780 bytes; SHA-256 `7573abe2adeb2229f2fd22e4e4f779d570eb343eb390699bc47b714ec6d6604a`; parse OK.
+- 20 exact direct-source-field/no-GlobalID source references across `logic/collection_item_seasons` (2) and `logic/random_reward_boxes` (18).
+- 11 references have exact movie-clip evidence, mapping to 3 unique exports: `card_collection_event_popup_info_screen`, `card_collection_s2_event_popup_info_screen` and `card_chest_main`; 3/3 rendered, 9 sampled frames, one contact sheet.
+- 9 other chest `ChestSwf` fields have no movie-clip evidence and remain metadata-only; they were not substituted with the distinct `ChestSceneSWF` field.
+- 5/5 external SCTX dependencies verified by exact path/size/SHA-256 (8,974,656 bytes); no missing/unsupported dependencies or renderer failures.
+- Contact sheet opened; chest artwork is visible; the two popup exports show partial UI components in early/middle frames and transparent final samples. This is approximate offline preview, not a complete in-game UI composition.
+- All source IDs remain null; no GlobalID inferred, no mapping promoted to VERIFIED, source bytes and runtime approval unchanged.
+
+Detailed review: [SC-EVENT-CARD-COLLECTION-SOURCE-LINKED-REVIEW.md](reviews/SC-EVENT-CARD-COLLECTION-SOURCE-LINKED-REVIEW.md).
+
+
+## Random reward chests `random_reward.sc` — source-linked preview PASS with Ore Chest visual gap — 24/12/2026
+
+Workflow [51420453402](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51420453402) PASS; [artifact 17699877014](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51420453402/artifacts/17699877014), retained until 06/01/2027.
+
+- One SC v6 container: 1,288,736 bytes; SHA-256 `8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498`; parse OK.
+- Five direct-source-field rows from `logic/random_reward_boxes`, all preserve `globalId=null`; two exact ExportNames (`ore_chest_main`, `starbonus_reward_main`) found and rendered.
+- Two rendered resources, six sampled frames, one contact sheet.
+- 3/3 external SCTX dependencies verified by exact path/size/SHA-256 (15,608,656 bytes); no missing/unsupported dependencies or renderer-reported failures.
+- `starbonus_reward_main` is visible in all three samples. `ore_chest_main` shows a visible first sample, but middle/final frames are 1,202×626 transparent PNGs; mark `VISUAL_REVIEW_REQUIRED` until the empty samples are explained.
+- Canonical asset remains `NEEDS_REVIEW`; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-RANDOM-REWARD-SOURCE-LINKED-REVIEW.md](reviews/SC-RANDOM-REWARD-SOURCE-LINKED-REVIEW.md).
+
+
+## Random reward chests `random_reward.sc` — source-linked preview PASS with Ore Chest visual gap — 24/12/2026
+
+Workflow [51420453402](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51420453402) PASS; [artifact 17699877014](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51420453402/artifacts/17699877014), retained until 06/01/2027.
+
+- One SC v6 container: 1,288,736 bytes; SHA-256 `8ec1d41ef7a5c17d750c8a8af6bfdc274b258820c7b8884d4b8fea8fac2bd498`; parse OK.
+- Five direct-source-field rows from `logic/random_reward_boxes`, all preserve `globalId=null`; two exact ExportNames (`ore_chest_main`, `starbonus_reward_main`) found and rendered.
+- Two rendered resources, six sampled frames, one contact sheet.
+- 3/3 external SCTX dependencies verified by exact path/size/SHA-256 (15,608,656 bytes); no missing/unsupported dependencies or renderer-reported failures.
+- `starbonus_reward_main` is visible in all three samples. `ore_chest_main` shows a visible first sample, but middle/final frames are 1,202×626 transparent PNGs; mark `VISUAL_REVIEW_REQUIRED` until the empty samples are explained.
+- Canonical asset remains `NEEDS_REVIEW`; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-RANDOM-REWARD-SOURCE-LINKED-REVIEW.md](reviews/SC-RANDOM-REWARD-SOURCE-LINKED-REVIEW.md).
+
+
+## Scenery bundles referenced by logic but absent from APK — metadata-only gaps — 24/12/2026
+
+Three exact SC paths are linked by direct source-field rows but have no binary in APK 19.32.4 and no stored repository path/hash. Their assets.scdb records are indexed by exact UUID and report `present_in_apk=false`, `stored_in_repository=false`.
+
+- `sc/scenery_barbarian_odyssey_dl_opt.sc`: assets.scdb row 1156, UUID `4b18244b-f8dd-e6a2-f80e-7d5cf78f4262`; 7 clickable logic rows with exact export-name metadata (`bo_clickable_a`–`g`), plus one `logic/village_backgrounds` source row without movie-clip evidence.
+- `sc/scenery_clickable_lny2025_dl_opt.sc`: assets.scdb row 1222, UUID `4b18244b-2890-6a6c-88b4-d6d413e3b01a`; 5 logic rows and 5 exact clickable export-name references.
+- `sc/scenery_clickable_ttrpg_dl_opt.sc`: assets.scdb row 1223, UUID `4b18244b-2c2a-736e-cca4-1cf825f6cab8`; 4 logic rows and 4 exact clickable export-name references.
+
+All 17 logic rows retain `globalId=null` and direct-source provenance. The 16 clickables have exact assetdata movie-clip metadata, but their SC binary is missing; none can be parsed or previewed. No empty placeholders or substitute assets were created. Re-extracting the same APK will not recover absent files.
+
+Detailed evidence: [SC-SCENERY-MISSING-BUNDLES-REVIEW.md](reviews/SC-SCENERY-MISSING-BUNDLES-REVIEW.md). Overall coverage remains `partial`.
+
+
+## WWE event chest `event_wwe_chest.sc` — exact source link, render blocked — 24/12/2026
+
+Workflow [51425271646](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51425271646) PASS at the audit/validation level; [artifact 17701607289](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51425271646/artifacts/17701607289), retained until 06/01/2027.
+
+- One SC v6 container: 4,701,208 bytes; SHA-256 `0491eaeeca4573268d4b500e98ec1aa0ae909b2a8dd5df80e9f17a7ca6ed0504`; parse OK; 184 resources and 14 export names.
+- Three direct-source-field rows from `logic/random_reward_boxes` (EventChestRandom/Ticket/Consumable), all preserve `globalId=null`; exact movie-clip row 12016 resolves to `event_wwe_chest_main`.
+- Dependency status ready; no external SCTX textures are required for this container.
+- SC-Studio 0.6.2 cannot load movie-clip resource 219: `compressed_frame` needs 16 bytes but the compressed-frame buffer is 0 bytes. Parse and source matching pass, but 0 images/frames/contact sheets are produced.
+- Read-only compatibility shim skipped unknown vtable slots only for `DataStorage` and `CompressedMovieClip`; all other table checks remained strict. The shim ran in the ephemeral workflow environment only.
+- No placeholder frame or GlobalID was created; canonical asset stays `NEEDS_REVIEW`; source bytes/runtime approval unchanged.
+
+Detailed review: [SC-EVENT-WWE-CHEST-SOURCE-LINKED-REVIEW.md](reviews/SC-EVENT-WWE-CHEST-SOURCE-LINKED-REVIEW.md). Overall coverage remains `partial`.
+
+
+## Super Minion projectile and shadow `chr_super_minion.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51426195412](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51426195412) PASS; [artifact 17702696757](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51426195412/artifacts/17702696757), retained until 06/01/2027.
+
+- One SC v6 container: 5,600 bytes; SHA-256 `508247a91200fa581af5cf4acbb7ae9f73c5647e4aa8df8f3587d27682257132`; parse OK.
+- Two no-GlobalID source rows from `logic/projectiles`, four direct source-field evidence records; exact names `minion_rocket`, `minion_rocket_big`, `gargoyle_arrow_shadow`; all 3/3 rendered, all source rows retain `globalId=null`.
+- 3 rendered resources, 3 frames, one contact sheet.
+- 1/1 external SCTX `chr_super_minion_0.sctx` verified by exact path/size/SHA-256 (98,592 bytes); no missing/unsupported dependency or render failure.
+- All three PNGs opened: rocket 10×19 and big rocket 10×27 have visible non-empty alpha; shadow 17×16 has non-empty alpha but is faint (maximum alpha 91/255). Keep semantic shadow mapping under review.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-SUPER-MINION-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-MINION-SOURCE-LINKED-REVIEW.md).
+
+
+## Air Troop Launcher projectile `chr_air_troop_launcher.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51427105408](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51427105408) PASS; [artifact 17703326063](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51427105408/artifacts/17703326063), retained until 06/01/2027.
+
+- One SC v6 container: 47,160 bytes; SHA-256 `1d9b824c083616844a570fde55901e579e18e7fadaaded60d387dae231b54da9`; parse OK.
+- Four direct-source-field rows from `logic/projectiles` (Air Troop Launcher Barrel1–4), all preserve `globalId=null`; one exact ExportName `sm_air_troop_launcher_projectile_lvl1` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 4/4 external SCTX dependencies verified by exact path/size/SHA-256 (2,665,586 bytes total); no missing/unsupported dependency or render failure.
+- Contact sheet/PNGs opened; all three 40×79–80 frames visibly show the balloon-carried crate projectile and have non-empty alpha.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-AIR-TROOP-LAUNCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-AIR-TROOP-LAUNCHER-SOURCE-LINKED-REVIEW.md).
+
+
+## Beta Minion special projectile `chr_beta_minion.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51428125533](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51428125533) PASS; [artifact 17701613398](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51428125533/artifacts/17701613398), retained until 06/01/2027.
+
+- One SC v6 container: 18,124 bytes; SHA-256 `ab79debf35cae5f4508f7353cc10fcb656031e073f14a974a89f21f6f3e82a91`; parse OK.
+- Two direct-source-field rows from `logic/projectiles` (gargoyle2_special_projectile and gargoyleGiant_projectile), both retain `globalId=null`; exact ExportName `slimeball_special` found and rendered.
+- One rendered resource, three animation samples, one contact sheet.
+- 4/4 external SCTX dependencies verified by exact path/size/SHA-256 (100,808 bytes); no missing/unsupported dependency or render failure.
+- All three PNGs opened; projectile is a small dark spiky sphere (26–30 px) with non-empty alpha. It is technically visible but requires semantic review before approved image use.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-BETA-MINION-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-BETA-MINION-SOURCE-LINKED-REVIEW.md).
+
+
+## Apprentice Warden projectiles `chr_apprentice_warden.sc` — technical preview PASS; visual review required — 24/12/2026
+
+Workflow [51429000093](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51429000093) PASS; [artifact 17704070634](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51429000093/artifacts/17704070634), retained until 06/01/2027.
+
+- One SC v6 container: 19,264 bytes; SHA-256 `d97db50e5fae0a0d045f1ec8d6c48d4ad419d7d276cda2bc435016391a2121a7`; parse OK.
+- Two direct-source-field rows from `logic/projectiles` (ApprenticeWarden_small and ApprenticeWarden_small2), both preserve `globalId=null`; exact exports `apprentice_warden_projectile` and `apprentice_warden_projectile_lvl3` found and rendered.
+- Two resources, six sampled frames, one contact sheet.
+- 2/2 external SCTX dependencies verified by exact path/size/SHA-256 (165,128 bytes total); no missing/unsupported dependency or render failure.
+- All PNGs/contact sheet opened. Both sprites appear as tiny 6–9 pixel colored points. Technical render passed, but image semantics/usable scale are not established; mark both `VISUAL_REVIEW_REQUIRED`.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-APPRENTICE-WARDEN-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-APPRENTICE-WARDEN-SOURCE-LINKED-REVIEW.md).
+
+
+## Majo witch-spirit and courier projectiles `chr_majo.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51429855003](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51429855003) PASS; [artifact 17703816583](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51429855003/artifacts/17703816583), retained until 06/01/2027.
+
+- One SC v6 container: 18,580 bytes; SHA-256 `32ed977ccb85c356ba019d120ea9805692eda4c9284e7a7075e067d8a13f807f`; parse OK.
+- Two direct-source-field rows from `logic/projectiles`: `Witch_spirit_Jump1` and `Courier Projectile`; both preserve `globalId=null`; exact exports `witchsprite_idle1_1` and `courier_projectile` found and rendered.
+- Two resources, four sampled frames, one contact sheet.
+- 1/1 external SCTX dependency `chr_majo_0.sctx` verified by exact path/size/SHA-256 (418,677 bytes); no missing/unsupported dependency or render failure.
+- All PNGs/contact sheet opened: witch spirit is magenta/purple (44×45 px, 3 frames); courier projectile is blue/cyan (54×57 px, one frame); all samples have non-empty alpha.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-MAJO-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-MAJO-SOURCE-LINKED-REVIEW.md).
+
+
+## Super Archer projectile `chr_super_archer.sc` — technical preview PASS; visual review required — 24/12/2026
+
+Workflow [51430594096](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51430594096) PASS; [artifact 17704311477](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51430594096/artifacts/17704311477), retained until 06/01/2027.
+
+- One SC v6 container: 6,744 bytes; SHA-256 `fbeb4fab7cef231857250c6afb1418bf34baa10e6522b6fdda4b372a332f5ac9`; parse OK.
+- One direct-source-field row from `logic/projectiles` (`magic_archer_projectile`), preserving `globalId=null`; exact ExportName `superArcher_projectile` found and rendered.
+- One rendered resource, one frame, one contact sheet.
+- 1/1 external SCTX dependency `chr_super_archer_0.sctx` verified by exact path/size/SHA-256 (57,842 bytes); no missing/unsupported dependency or render failure.
+- PNG/contact sheet opened; output is non-empty but only a thin cyan streak (6×24 px). Mark `VISUAL_REVIEW_REQUIRED`; do not approve as Super Archer artwork from this preview alone.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-SUPER-ARCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-SUPER-ARCHER-SOURCE-LINKED-REVIEW.md).
+
+
+## Ram Rider projectile `chr_ram_rider.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51431418065](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51431418065) PASS; [artifact 17705170046](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51431418065/artifacts/17705170046), retained until 06/01/2027.
+
+- One SC v6 container: 9,772 bytes; SHA-256 `000cb826227146c7601ab49652083ac66a96ff5882bdf8cc5fac7200418aa09c`; parse OK.
+- One direct-source-field row from `logic/projectiles` (`RamRiderProjectile`), preserving `globalId=null`; exact ExportName `ram_rider_projectile` found and rendered.
+- One rendered resource, one frame, one contact sheet.
+- 1/1 external SCTX dependency `chr_ram_rider_0.sctx` verified by exact path/size/SHA-256 (192,128 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet/PNG opened; visible small circular/oval projectile (26×34 px), non-empty alpha.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-RAM-RIDER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-RAM-RIDER-SOURCE-LINKED-REVIEW.md).
+
+
+## Zappy Wagon electric projectile `chr_zappy_wagon.sc` — source-linked preview PASS — 24/12/2026
+
+Workflow [51432350781](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51432350781) PASS; [artifact 17702754674](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51432350781/artifacts/17702754674), retained until 06/01/2027.
+
+- One SC v6 container: 60,864 bytes; SHA-256 `0b383aff4abefe82d9ad6a306ed8b4d8ebfd53d4cd7dc4d7450ea987fed7e793`; parse OK.
+- One direct-source-field row from `logic/capital_projectiles` (`sparky_lightning_projectile`), preserving `globalId=null`; exact ExportName `sparky_attack_projectile` found and rendered.
+- One rendered resource, one frame, one contact sheet.
+- 1/1 external SCTX dependency `chr_zappy_wagon_0.sctx` verified by exact path/size/SHA-256 (3,004,476 bytes); no missing/unsupported dependency or render failure.
+- Contact sheet/PNG opened; output is a non-empty dark-blue electric streak (113×40 px), but low contrast; semantic artwork mapping remains under review.
+- Canonical asset remains `NEEDS_REVIEW`; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-ZAPPY-WAGON-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-ZAPPY-WAGON-SOURCE-LINKED-REVIEW.md).
+
+
+## Builder Archer projectile chr_barcher.sc — technical preview PASS; visual review required — 24/12/2026
+
+Workflow [51433497236](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51433497236) PASS; [artifact 17705331164](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51433497236/artifacts/17705331164), retained until 06/01/2027.
+
+- One SC v6 container: 6,320 bytes; SHA-256 1ef3afe359284562b9b3699a88c98fb45fb02eee5de6bccb57021597f46d5b57; parse OK.
+- One direct-source-field row from logic/projectiles (Arrow_small_Barcher), preserving globalId=null; exact ExportName barcher_arrow_small found and rendered.
+- One rendered resource, one frame, one contact sheet.
+- 1/1 external SCTX dependency chr_barcher_0.sctx verified by exact path/size/SHA-256 (91,571 bytes); no missing/unsupported dependency or render failure.
+- PNG/contact sheet opened; output is non-empty but only a tiny arrow-like mark (9×20 px). Mark VISUAL_REVIEW_REQUIRED; do not approve as canonical artwork from this preview alone.
+- Canonical asset remains NEEDS_REVIEW; Base/role UNKNOWN; no artwork mapping promoted to VERIFIED; source bytes and runtime approval unchanged.
+
+Detailed review: [SC-CHR-BARCHER-SOURCE-LINKED-REVIEW.md](reviews/SC-CHR-BARCHER-SOURCE-LINKED-REVIEW.md).
+
+
+## Ba texture SCTX có trong APK nhưng chưa có liên kết nguồn trực tiếp — 25/12/2026
+
+Đã kiểm tra ba đường dẫn `sc3d/grandwarden_default_01*.sctx` trong manifest 3D và asset-map. Cả ba có binary, kích thước, SHA-256 và UUID; tuy nhiên không xuất hiện trong direct-source crosswalk `logic/skins` (1.472 references) hoặc crosswalk `csv/3d` (24 references). Bảng `logic/skins.csv` row 7 / GlobalID `52000003` — `GrandWardenDefault` — khai báo bộ Geometry/Texture/NormalMap/MaterialMap/EmissionMap theo tên `rig_gw_default_26_ig` và `tex_gw_default_26_ig_*`, không phải ba file `grandwarden_default_01*.sctx`. Không gán nhầm ba file này vào GlobalID 52000003.
+
+Kết luận: **stored, UUID-indexed, but no direct source link in the current crosswalks**. Giữ binary trong kho; không tạo GlobalID/artwork/dependency mapping hoặc runtime approval. Chi tiết size/SHA-256/UUID và phạm vi đối chiếu: [GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md](reviews/GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md). Không thay đổi binary hay chỉ mục nguồn.
+
+
+## UI config exact reference cho `image/water.sctx` — 25/12/2026
+
+Đã tìm thấy exact path + UUID reference trong `data/generated/19.32.2/2d-assets/files/ui/character_renderer.json`: child `placeholder`, UI UUID `67c2f72d-e277-4ae6-6dc2-7b4bd5c7a346`, component `Image`, texture `image/water | 7e654e71-3ef5-79b4-3ec5-61ff4d2af77d`. Asset-map by-path xác nhận cùng UUID. Binary 10.952 bytes, SHA-256 `b611d7bc78ad660b74755b199f0b8d5a0972cabd76511c02cc8544d0e25a9296`, SCTX 256×256 ASTC RGBA 6×6, cấu trúc/payload/mipmap đều PASS.
+
+Điều này bổ sung exact UI-config-to-asset relation; không tạo GlobalID hoặc gán texture cho skin/hero. `sctx-source-links.json` vẫn giữ unresolved trong phạm vi narrow `logic/skins.Icon` + `logic/village_backgrounds.Icon/Thumbnail`, vì config UI là loại nguồn khác. Báo cáo: [WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md](reviews/WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md).
+
+
+## Grand Warden Default exact-source 3D static preview PASS — 25/12/2026
+
+Workflow [51661734933](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933) PASS toàn bộ 13 bước. GlobalID `52000003` (`GrandWardenDefault`) được nối exact từ `logic/skins.csv` row 7 tới một GLB Geometry và bốn SCTX source fields. Cả 5 binary size/SHA-256 đều khớp; bốn SCTX mip-0 đều decode PASS; Blender 5.2.5 + pinned Odin importer import được 18 mesh objects, 9.937 vertices, 15.216 polygons, 1 armature/157 bones và render 1 static frame. Strict validation 12/12 PASS; source binaries unchanged.
+
+Artifact: [17799186422](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933/artifacts/17799186422). Review: [GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md](reviews/GRAND-WARDEN-DEFAULT-3D-PREVIEW-REVIEW-2026-12-25.md).
+
+Giới hạn: đây là offline Principled PBR preview, không phải Titan/Android runtime; chưa có exact proof nối `character.specularTex2D` vào shader sampler; EmissionMap được decode nhưng để unconnected; không import animation vì source row chưa cung cấp exact GLB path relation. Không tạo artwork mapping VERIFIED hoặc runtime approval.
+
+
+## SC/SCTX dependency audit completed — 25/12/2026
+
+Workflow [51676260351](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351) completed successfully after regression tests and strict validation. The earlier run [51675757049](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51675757049) identified one SC v6 DataStorage-schema compatibility gap; the new read-only Textures-only fallback now handles that file without decoding or rewriting unknown fields.
+
+| Check | Result |
+|---|---:|
+| Canonical .sc attachments | 341/341 size + SHA-256 verified |
+| SC headers | 341/341 classified as SC v6 |
+| Full SC-Studio document loads | 340 |
+| Texture-table-only fallback | 1 (event_wwe_chest.sc) |
+| SC parse failures after fallback | 0 |
+| Texture records inspected | 949 |
+| Attachment .sctx sidecars | 781/781 prior integrity audit verified |
+| Exact external SCTX references | 781/781 path + size + SHA-256 verified |
+| Unresolved external SCTX references | 0 |
+| Unreferenced SCTX sidecars | 0 |
+| SC containers with external SCTX references | 176 |
+| SC containers with no external SCTX references | 165 |
+| Non-SCTX external reference rows | 0 |
+
+event_wwe_chest.sc has a valid SC v6 header and verified source bytes. Its pinned SC-Studio full-document parser refuses a newer unknown DataStorage field. The fallback skipped only the length-delimited DataStorage chunk, decoded the Textures chunk read-only, found one texture record and no external SCTX reference. All 341 containers are therefore accounted for as full parse or safe texture-only fallback; zero parse failures remain.
+
+Artifact [17803694062](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351/artifacts/17803694062), SHA-256 5b64948742abb785bdd12c6adfc2bd5da14361bfbf4a007620608fba3f449d09, retained until 07/01/2027. Detailed review: [SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md](reviews/SC-SCTX-CONTAINER-DEPENDENCY-AUDIT-2026-12-25.md).
+
+Scope boundary: these are verified container-to-texture dependencies, not verified item artwork mappings. The separate decoded CSV/UI JSON scan found 161 exact text references among 945 SCTX paths (26/26 2D, 135/138 3D, 0/781 attachments). Three 3D Grand Warden paths still have no exact CSV/UI source link and remain unassigned. Canonical artwork registry remains at 0 VERIFIED mappings; overall catalog coverage remains partial. No source binaries, asset mappings or runtime approvals were modified.
+
+
+## Final APK audit batch — 25/12/2026 (evidence commit e8710d6f4fbeb3f42bf330330c26badab55f391a)
+
+The focused workflow batch on evidence commit `e8710d6f4fbeb3f42bf330330c26badab55f391a` completed **12/12 PASS**. The detailed counts, artifacts and limits are recorded in [FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md](reviews/FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md).
+
+New evidence:
+- Global `ExportNameBase`: 619 source reference rows, 195 unique source-container/export pairs; 102 exact SCINDEX pairs and 93 missing exact pairs. All 93 have same-name candidates in `sc/building_bases.sc`, but the container relation is not exact, so they remain candidates only.
+- Builder Base secondary export crosswalk: 335 references, 202 exact, 133 without exact SCINDEX pair. Fifty-one name-only candidates were traced through two SC containers; all exist, all have shape commands, nine texture indices, zero traversal errors. No runtime mapping was created.
+- All-game candidate graph: 93 source pairs, 89 unique symbols, 89 found, 87 with shape commands, zero traversal errors; one candidate texture index. Candidate-only.
+- BaseGfx audit: 13 Builder Base buildings, 125 primary level rows; one non-empty BaseGfx is a sentinel (GlobalID `1000043`), the other 12 are blank.
+- Grand Warden Default exact-source preview: five source files size/SHA verified, four SCTX maps decoded, 18 meshes, 9,937 vertices, 15,216 polygons, one armature/157 bones and one offline static render. Not Titan/Android runtime and not artwork approval.
+
+No new canonical mapping can safely be promoted from this evidence. Three Town Hall refs remain ambiguous; three Grand Warden SCTX paths remain unlinked; 462 SWF, 8,803 movie-clip bundle, 1,739 sound and 1,257 3D binary gaps remain limited by the supplied APK snapshot. Overall coverage remains `partial`.

@@ -1,0 +1,90 @@
+name: Render one Supercell Odin 3D sample
+run-name: Blender 5.2.5 PBR sample - scaled lighting
+
+on:
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - .github/workflows/render-supercell-odin-sample.yml
+      - scripts/render-supercell-odin-sample.py
+      - scripts/decode-sctx-sample-textures.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  render-barbarian-king:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BLENDER_VERSION: "5.2.5"
+      ODIN_PLUGIN_COMMIT: "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4"
+      ODIN_ADDON_ROOT: /tmp/gltf-Supercell-IO
+      ODIN_DEPS_ROOT: /tmp/odin-addon-deps
+      OUTPUT_DIR: /tmp/coc-id-lio-3d-sample
+      TEXTURE_PREVIEW_DIR: /tmp/coc-id-lio-3d-sample/textures
+    steps:
+      - name: Checkout CoC ID LIO repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install headless Blender runtime libraries
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libx11-6 libxext6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libxkbcommon0 libxkbcommon-x11-0 libsm6 libice6 libxrandr2 libxinerama1 libxcursor1 libxss1 libxcomposite1 libxdamage1 libx11-xcb1 libxcb1 libgl1 libegl1 libglib2.0-0 libdbus-1-3
+      - name: Download and verify Blender LTS
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="blender-$BLENDER_VERSION-linux-x64.tar.xz"
+          BASE_URL="https://download.blender.org/release/Blender5.2"
+          curl --fail --location --retry 3 --retry-delay 2 "$BASE_URL/$ARCHIVE" -o "/tmp/$ARCHIVE"
+          curl --fail --location --retry 3 --retry-delay 2 "$BASE_URL/blender-$BLENDER_VERSION.sha256" -o "/tmp/blender-$BLENDER_VERSION.sha256"
+          grep -F "$ARCHIVE" "/tmp/blender-$BLENDER_VERSION.sha256" > "/tmp/$ARCHIVE.sha256"
+          test -s "/tmp/$ARCHIVE.sha256"
+          (cd /tmp && sha256sum -c "$ARCHIVE.sha256")
+          sudo tar -xf "/tmp/$ARCHIVE" -C /opt
+          BLENDER_BIN="/opt/blender-$BLENDER_VERSION-linux-x64/blender"
+          test -x "$BLENDER_BIN"
+          "$BLENDER_BIN" --background --factory-startup --python-expr "import bpy; print('BLENDER_VERSION=' + bpy.app.version_string)"
+      - name: Fetch pinned Supercell Odin importer
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout https://github.com/Daniil-SV/gltf-Supercell-IO.git "$ODIN_ADDON_ROOT"
+          git -C "$ODIN_ADDON_ROOT" fetch --depth 1 origin "$ODIN_PLUGIN_COMMIT"
+          git -C "$ODIN_ADDON_ROOT" checkout --detach "$ODIN_PLUGIN_COMMIT"
+          test "$(git -C "$ODIN_ADDON_ROOT" rev-parse HEAD)" = "$ODIN_PLUGIN_COMMIT"
+      - name: Install local importer runtime dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --target "$ODIN_DEPS_ROOT" "flatbuffers==25.9.23" "requests==2.34.2" "Pillow" "zstandard==0.26.0" "texture2ddecoder==1.0.6"
+          python -m py_compile scripts/render-supercell-odin-sample.py scripts/decode-sctx-sample-textures.py
+          PYTHONPATH="$ODIN_DEPS_ROOT" python scripts/decode-sctx-sample-textures.py
+      - name: Import rig and render repository model
+        shell: bash
+        run: |
+          set -euo pipefail
+          BLENDER_BIN="/opt/blender-$BLENDER_VERSION-linux-x64/blender"
+          mkdir -p "$OUTPUT_DIR"
+          if ! "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/render-supercell-odin-sample.py > "$OUTPUT_DIR/blender.log" 2>&1; then
+            cat "$OUTPUT_DIR/blender.log"
+            exit 1
+          fi
+          cat "$OUTPUT_DIR/blender.log"
+      - name: Upload 3D sample render and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coc-id-lio-barbarian-king-odin-render
+          path: /tmp/coc-id-lio-3d-sample/
+          if-no-files-found: warn
+          retention-days: 14

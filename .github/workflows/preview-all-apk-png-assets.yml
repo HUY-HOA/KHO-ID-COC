@@ -1,0 +1,91 @@
+name: Preview all stored APK PNG assets
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/preview-all-apk-png-assets.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  preview-all-apk-png-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned PNG preview dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow
+
+      - name: Compile preview tool and run regression tests
+        run: |
+          python3 -m py_compile scripts/build-artwork-contact-sheets.py
+          python3 tests/test-build-artwork-contact-sheets.py -v
+
+      - name: Verify all PNG candidates and build contact sheets
+        run: |
+          python3 scripts/build-artwork-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/all-apk-png-contact-sheets \
+            --report artifacts/all-apk-png-contact-sheets-report.json
+
+      - name: Cross-check PNG namespaces and no-approval policy
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("data/generated/19.32.2")
+          registry = json.loads((root / "artwork-registry/registry.json").read_text())
+          report = json.loads(Path("artifacts/all-apk-png-contact-sheets-report.json").read_text())
+          pngs = [
+              item for item in registry["assets"]
+              if str(item.get("storagePath", "")).lower().endswith(".png")
+          ]
+          counts_by_namespace = {}
+          for item in pngs:
+              namespace = item["storagePath"].split("/", 1)[0]
+              counts_by_namespace[namespace] = counts_by_namespace.get(namespace, 0) + 1
+
+          assert len(pngs) == 340, len(pngs)
+          assert counts_by_namespace == {"2d-assets": 269, "3d-assets": 71}, counts_by_namespace
+          counts = report["counts"]
+          assert counts["pngCandidates"] == 340, counts
+          assert counts["verifiedPngBinaries"] == 340, counts
+          assert report["artworkMappingsCreated"] == 0, report
+          assert report["runtimeApprovalChanged"] is False, report
+          assert set(report["sheets"][i]["namespace"] for i in range(len(report["sheets"]))) == {
+              "2d-assets", "3d-assets"
+          }
+          print("All APK PNG preview cross-checks passed.")
+          print(json.dumps({
+              "pngCandidates": len(pngs),
+              "byNamespace": counts_by_namespace,
+              "preview": counts,
+          }, indent=2))
+          PY
+
+      - name: Upload PNG contact sheets and integrity report
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-apk-png-review-${{ github.sha }}
+          path: |
+            artifacts/all-apk-png-contact-sheets/
+            artifacts/all-apk-png-contact-sheets-report.json
+          if-no-files-found: error
+          retention-days: 14

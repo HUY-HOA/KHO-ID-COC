@@ -1,0 +1,70 @@
+name: Audit all APK SC container headers
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/audit-all-apk-sc-headers.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  audit-sc-headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile header auditor and run focused tests
+        run: |
+          python3 -m py_compile scripts/audit-sc-container-versions.py
+          python3 tests/test-audit-sc-container-versions.py -v
+
+      - name: Audit every canonical SC container
+        run: |
+          python3 scripts/audit-sc-container-versions.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output artifacts/sc-container-header-audit.json
+
+      - name: Validate full SC inventory, version and read-only result
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/sc-container-header-audit.json").read_text())
+          summary = report["summary"]
+          checks = {
+              "all_342_canonical_sc_files_accounted": summary["scCandidates"] == 342,
+              "all_342_size_and_sha256_verified": summary["integrityVerifiedBinaries"] == 342,
+              "all_342_are_sc_v6_candidates": summary["scV6Candidates"] == 342,
+              "no_v5_or_invalid_headers": summary["scV5Candidates"] == 0 and summary["unknownOrInvalidHeaders"] == 0,
+              "all_candidates_have_a_header_classification": sum(summary["formatStatusCounts"].values()) == 342,
+              "source_not_modified": report["sourceModified"] is False,
+          }
+          print(json.dumps({"checks": checks, "summary": summary}, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("SC header inventory did not pass all required checks")
+          PY
+
+      - name: Upload SC header audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-sc-container-header-audit-${{ github.sha }}
+          path: artifacts/sc-container-header-audit.json
+          if-no-files-found: error
+          retention-days: 14

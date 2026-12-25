@@ -1,0 +1,72 @@
+name: Audit unlinked Grand Warden 3D textures
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/audit-grandwarden-unlinked-3d-textures.yml"
+      - "scripts/audit-grandwarden-unlinked-3d-textures.py"
+      - "tests/test-audit-grandwarden-unlinked-3d-textures.py"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+      - "data/generated/19.32.2/3d-assets/logic-3d-asset-links.json"
+      - "data/generated/19.32.2/3d-assets/3d-table-asset-links.json"
+      - "data/generated/19.32.2/asset-map/by-path/part-0011.json"
+      - "data/generated/19.32.2/sig-csv-decoded/logic/skins.csv"
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/audit-grandwarden-unlinked-3d-textures.yml"
+      - "scripts/audit-grandwarden-unlinked-3d-textures.py"
+      - "tests/test-audit-grandwarden-unlinked-3d-textures.py"
+      - "data/generated/19.32.2/3d-assets/manifest.json"
+      - "data/generated/19.32.2/3d-assets/logic-3d-asset-links.json"
+      - "data/generated/19.32.2/3d-assets/3d-table-asset-links.json"
+      - "data/generated/19.32.2/asset-map/by-path/part-0011.json"
+      - "data/generated/19.32.2/sig-csv-decoded/logic/skins.csv"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-grandwarden-texture-audit
+  cancel-in-progress: false
+
+jobs:
+  audit-grandwarden-unlinked-textures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile audit and run focused regression tests
+        run: |
+          python3 -m py_compile scripts/audit-grandwarden-unlinked-3d-textures.py
+          python3 tests/test-audit-grandwarden-unlinked-3d-textures.py -v
+
+      - name: Verify exact stored binaries, UUIDs and absence of direct source links
+        run: |
+          python3 scripts/audit-grandwarden-unlinked-3d-textures.py \
+            --catalog-root data/generated/19.32.2 \
+            --manifest data/generated/19.32.2/3d-assets/manifest.json \
+            --logic-crosswalk data/generated/19.32.2/3d-assets/logic-3d-asset-links.json \
+            --table-crosswalk data/generated/19.32.2/3d-assets/3d-table-asset-links.json \
+            --asset-map data/generated/19.32.2/asset-map/by-path/part-0011.json \
+            --skins-csv data/generated/19.32.2/sig-csv-decoded/logic/skins.csv \
+            --output artifacts/grandwarden-unlinked-3d-texture-audit.json
+
+      - name: Upload focused audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: grandwarden-unlinked-3d-texture-audit
+          path: artifacts/grandwarden-unlinked-3d-texture-audit.json
+          if-no-files-found: error
+          retention-days: 14

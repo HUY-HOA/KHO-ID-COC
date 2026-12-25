@@ -1,0 +1,105 @@
+name: Preview exact GlobalID building exports from SC v6
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/preview-sc-buildings-globalid-exports.yml"
+      - "docs/REMAINING-APK-EXTRACTION.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  preview-buildings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile and run focused SC v6 regression tests
+        run: |
+          python3 -m py_compile scripts/build-sc6-export-contact-sheets.py
+          python3 tests/test-build-sc6-export-contact-sheets.py
+
+      - name: Render exact direct GlobalID exports from buildings.sc only
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/build-sc6-export-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/sc-buildings-globalid-preview \
+            --report artifacts/sc-buildings-globalid-preview-report.json \
+            --scale 0.6 \
+            --max-animation-samples 3 \
+            --only-storage-path attachment-assets/files/sc/buildings.sc
+
+      - name: Validate exact source evidence and read-only preview
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/sc-buildings-globalid-preview-report.json").read_text())
+          summary = report["summary"]
+          container = report["containers"][0]
+          requested = int(container["requestedDirectGlobalIdExportCount"])
+          checks = {
+              "exactly_one_selected_buildings_container": summary["scCandidates"] == 1,
+              "binary_size_and_sha256_verified": summary["integrityVerifiedBinaries"] == 1,
+              "container_parsed_as_sc_v6": summary["parsedV6Containers"] == 1,
+              "one_container_has_direct_globalid_exports": summary["directItemExportCandidateContainers"] == 1,
+              "expected_180_unique_direct_export_names": requested == 180,
+              "all_requested_exports_found": summary["missingDirectItemExports"] == 0,
+              "all_180_exports_rendered": summary["matchedDirectItemExports"] == 180 and summary["renderedResources"] == 180,
+              "no_dependency_blocked_container": summary["dependencyBlockedContainers"] == 0,
+              "no_render_failures": summary["resourceRenderFailures"] == 0 and summary["partialRenderContainers"] == 0,
+              "source_not_modified": report["sourceModified"] is False,
+              "no_artwork_mappings_or_runtime_approval": report["artworkMappingsCreated"] == 0 and report["runtimeApprovalChanged"] is False,
+          }
+          print(json.dumps({"checks": checks, "summary": summary, "container": {
+              "path": container["storagePath"],
+              "sourceEvidenceRows": len(container.get("requestedExportEvidence", [])),
+              "uniqueRequestedExports": requested,
+              "renderedResources": container["renderedResourceCount"],
+              "dependencyStatus": container["dependencyStatus"],
+              "previewStatus": container["previewStatus"]
+          }}, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("SC buildings export preview did not pass all strict checks")
+          PY
+
+      - name: Upload building export previews and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sc-buildings-globalid-preview-${{ github.sha }}
+          path: |
+            artifacts/sc-buildings-globalid-preview/
+            artifacts/sc-buildings-globalid-preview-report.json
+          if-no-files-found: error
+          retention-days: 14

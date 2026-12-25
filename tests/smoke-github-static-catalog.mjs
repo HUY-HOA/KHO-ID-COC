@@ -1,12 +1,37 @@
 import assert from "node:assert/strict";
 import { GitHubStaticArchiveClient } from "../integrations/javascript/coc-id-archive.mjs";
 
-const origin = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/";
+const catalogRef = process.env.COC_CATALOG_REF || "main";
+assert.ok(
+  catalogRef === "main" || /^[a-f0-9]{40}$/i.test(catalogRef),
+  "COC_CATALOG_REF must be main or an immutable 40-character commit SHA"
+);
+const origin = `https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/${catalogRef}/`;
 const shaPattern = /^[a-f0-9]{64}$/i;
 
 async function fetchJson(path) {
   const url = origin + path.split("/").map(encodeURIComponent).join("/");
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  let response = null;
+  let lastError = null;
+
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      response = await fetch(url, { headers: { Accept: "application/json" } });
+      if (
+        response.ok ||
+        ![408, 425, 429, 500, 502, 503, 504].includes(response.status) ||
+        attempt === 3
+      ) {
+        break;
+      }
+    } catch (error) {
+      lastError = error;
+      if (attempt === 3) throw error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250 * (2 ** attempt)));
+  }
+
+  if (!response) throw lastError || new Error("GitHub Raw request failed for " + path);
   assert.equal(response.status, 200, "GitHub raw request failed for " + path);
   const allowOrigin = response.headers.get("access-control-allow-origin");
   assert.ok(
@@ -38,7 +63,7 @@ assert.equal(
   assetMap.game_asset_reference_count
 );
 
-const client = new GitHubStaticArchiveClient();
+const client = new GitHubStaticArchiveClient({ ref: catalogRef });
 const catalog = await client.getCatalogInfo();
 assert.equal(catalog.gameDataVersion, active.game_data_version);
 

@@ -441,3 +441,120 @@ Continue from main after commit `89d63d7db916d2957031179fe28f440a45110370` (Dart
 - The API endpoint source is in GitHub. Cloudflare production deployment has not been performed in this pass; inspect the deployed Worker version and smoke-test only in a separately authorized rollout. Do not claim the new route is live until verified.
 - No APK build was produced. Do not build an APK unless the user explicitly says `BUILD APK`.
 - Preserve the owner-supplied APK as the only canonical ID source. Keep community/third-party IDs out of the canonical catalog; official artwork is a separate rights/provenance review.
+
+## Công việc đang tiếp tục — hoàn tất truy xuất APK (23/12/2026)
+
+Người dùng yêu cầu ghi nhận và làm hoàn tất tối đa các hạng mục còn thiếu trong catalog APK 19.32.4 / fingerprint 19.32.2. Phạm vi và thứ tự theo dõi tại [docs/REMAINING-APK-EXTRACTION.md](REMAINING-APK-EXTRACTION.md).
+
+- Chỉ dùng APK do người dùng cung cấp và dữ liệu dẫn xuất có provenance của APK. Không đưa ID/tài nguyên từ Wiki, Fandom, repository cộng đồng, private server hoặc dump bên thứ ba vào catalog APK chuẩn.
+- Làm từng nhóm nhỏ, mỗi nhóm có audit/test riêng; không chạy build hàng loạt.
+- Trước mắt audit âm thanh: 3.420 sound references, 1.681 exact stored audio files, 1.739 paths chưa có file exact trong audio inventory của APK. Không xóa SCINDEX records hoặc đổi status nguồn chỉ dựa trên audit.
+- Tiếp tục điều tra 781 SWF-texture opaque keys; 462 SWF binaries không có trong APK; 8.803 movie-clip rows thuộc bundle binary chưa stored; 1.257 tham chiếu 3D metadata-only; artwork chưa có mapping VERIFIED; 3 Town Hall references ambiguous; và 1 DAT payload chưa giải mã.
+- Thử nối exact 781 texture keys với 6.515 UUID hiện có cho kết quả 0 matches; chưa được kết luận namespace khác nếu thiếu bằng chứng schema. Giữ opaque_unmapped.
+- Nếu binary không có trong APK snapshot, ghi rõ giới hạn và giữ metadata/provenance; không thay thế bằng nguồn ngoài hoặc tạo mapping phỏng đoán.
+- Không BUILD APK nếu chưa có đúng lệnh BUILD APK; không deploy production khi chưa được cho phép.
+
+## 2D SCTX source-linked preview — 23/12/2026
+
+- Added a narrow branch-only workflow `.github/workflows/preview-source-linked-2d-sctx.yml` to preview only the 26 direct 2D SCTX namespace assets.
+- The successful corrected workflow is [run 51263516990](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51263516990). It ran focused SCTX parser/contact-sheet tests, rechecked source size/SHA-256 and decoded 26/26 mipmap-0 ASTC previews with 0 decode failures; created 2 contact sheets and a JSON report.
+- Inspected both sheets. The 14 background/scenery textures, 11 skin/character/guardian portraits and one water texture render as preview images. The blue water texture `image/water.sctx` still has no exact source-field link.
+- Source-link baseline stays 50 skin icon references / 50 direct GlobalIDs; 42 scenery icon/thumbnail references / 23 source rows; 25 exact linked unique SCTX assets; one unresolved SCTX.
+- This is visual preview evidence only. All 26 canonical SCTX candidates remain `NEEDS_REVIEW`; no item-to-artwork mapping, Base/role/level/form or runtime approval was created. No APK payload or registry binary was modified.
+- Artifact `source-linked-2d-sctx-review-9981e0dc3b0fb713ce2dfba1a80c96583f09f3c4` contains two contact sheets and the preview JSON report (14-day retention).
+### Shared skin icon review — 23/12/2026
+
+
+### Shared skin icon review — 23/12/2026
+
+- The 50 direct `logic/skins.Icon` source references resolve to 11 unique SCTX paths, not 50 distinct icons.
+- `bk_original.sctx` is referenced by 35 exact source rows/GlobalIDs, including Barbarian King, multiple pets, apprentices and other characters; visually it is a Barbarian King portrait. Preserve this as an explicit shared-path/source-field fact, not proof that the portrait is the correct artwork for every referenced item.
+- `guardian_longshot.sctx` is referenced by four guardian rows (Longshot, Sniffer, Logger, Returner); Battle Copter and Builder icons are each shared by two rows; seven remaining icon paths have one row each.
+- No canonical artwork mapping or approval was created. This finding specifically reinforces the shared-asset review requirement; no filename-based remapping.
+
+
+### 3D companion SCTX preview — 23/12/2026
+
+- Added branch-only workflow `.github/workflows/preview-3d-companion-sctx.yml` to preview only the `3d-assets` SCTX namespace.
+- Workflow [51264313549](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51264313549) PASS: 138/138 stored SCTX files size/SHA-256 verified and ASTC mipmap-0 decoded, 0 decode failures, 7 contact sheets.
+- The logic/skins crosswalk has 166 stored SCTX reference rows over 125 unique paths: MaterialMap 49, NormalMap 49, Texture 49, EmissionMap 19. 967 additional SCTX refs are metadata-only with no binary in this APK.
+- 13 SCTX files in the 3D namespace are not included in the current 125 linked paths; do not infer a GlobalID link from filenames.
+- All 7 contact sheets were inspected. The mip-0 images are texture atlases/data maps, not assembled model materials. No UV/shader dependency is proven by the preview alone; no Android render test occurred.
+- All 138 binary candidates remain NEEDS_REVIEW. No artwork mapping, Base/role/level/form or runtime approval changed. Source binaries remain untouched.
+- Artifact `3d-companion-sctx-review-feabe9125fe2267bf2f052f124dd8dcb2971a886` contains 7 PNG contact sheets + JSON report; 14-day retention.
+### 3D SCTX cross-table link reconciliation — 23/12/2026
+
+
+### 3D SCTX cross-table link reconciliation — 23/12/2026
+
+- Refined the earlier “13 SCTX files outside logic/skins” finding by checking `3d-assets/3d-table-asset-links.json`.
+- Ten of the 13 paths have exact direct source-field links in `csv/3d`, covered by 24 refs, 6 GlobalIDs and 19 unique stored/verified assets (6 GLB +13 SCTX). IDs: 69000000 Mortar Rocket, 69000001 Mortar Rocket 2, 69000002 Mortar Rocket 5, 69000003 April25_RRAltProjectile, 69000004 April25_RRProjectile, 69000005 Firecracker Tower Projectile lvl1.
+- Three paths remain without exact source-field links across the two inspected tables: `grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx`. They have asset-map path/UUID metadata only. Do not infer GlobalID/role from filename.
+### PNG inventory visual review — 23/12/2026
+
+
+### PNG inventory visual review — 23/12/2026
+
+- Added branch-only workflow `.github/workflows/preview-all-apk-png-assets.yml`.
+- Workflow [51265385446](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51265385446) PASS: 340/340 PNGs size/SHA-256 verified and Pillow-decoded; 12 contact sheets; 0 errors.
+- 269 direct 2D/UI PNGs (9 sheets): 2 debug-font images, 10 game sprite/effect/range/atlas images, and 257 Android/app resource images (Android widget states, Google sign-in, Braze, Helpshift, notification/connectivity/error/reload and launcher density variants).
+- 71 direct 3D PNGs (3 sheets): environment and irradiance maps used for game/menu/wardrobe themed lighting/reflections. These are not per-item portraits or model geometry.
+- All 12 contact sheets visually inspected. No broken/blank decode was observed; small one-pixel and density variants remain valid inventory entries.
+- All 340 canonical records remain `NEEDS_REVIEW`; no item-to-artwork mapping or runtime approval was created. A launcher image depicting a Barbarian is only an app icon, not proof of a GlobalID-to-artwork relationship.
+- Artifact `all-apk-png-review-f036605143aff16fdb8b1820ab1dd32248df2169` contains 12 PNG contact sheets + integrity report (14-day retention).
+### SC v6 header audit — 23/12/2026
+
+
+### SC v6 header audit — 23/12/2026
+
+- Added focused workflow `.github/workflows/audit-all-apk-sc-headers.yml`.
+- Workflow [51266755816](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51266755816) PASS; regression tests PASS.
+- 342/342 canonical SC binaries passed size/SHA-256; all 342 have `SC` magic, version 6 and valid descriptor range; zero v5/invalid/unknown headers.
+- Split is 341 SC attachments + one direct 2D/UI `supercell_id.sc` (`2d-assets/files/sc/supercell_id.sc`).
+- 137 `info_*.sc` files already have prior preview batches (115 +22). 205 non-info SC files remain for selected export/dependency preview; this step only audited their headers.
+- Artifact `apk-sc-container-header-audit-b1cdc3fb620d7ea2ab2527691f284188b09578ee` (14-day retention). No source bytes or canonical mapping/approval changed.
+
+
+### `sc/buildings.sc` exact GlobalID export review — 23/12/2026
+
+- Artifact from workflow [51267967091](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51267967091) contains 12 contact sheets + report. The one-container SC v6 parse and render step succeeded, all dependencies were exact and verified; 180/180 export names rendered, 333 sampled frames, 0 parse/dependency/render failures.
+- Evidence: 233 source refs, 228 distinct GlobalIDs, 180 unique ExportNames. Breakdown: buildings SWF 84 refs/70 names; obstacles SWF 111/95; traps SWF 18/13 + 5 BigPictureSWF refs; skins ShadowSWF 15 refs/2 names.
+- All 12 sheets were opened. Contents include actual building/defense assets, Builder Base, traps, obstacles, seasonal/event decorations, and skin shadow exports. Bundle is shared; not all 180 exports are building art. ShadowSWF is not full skin artwork.
+- The previous strict check expected 70 but the correct all-table total is 180. Workflow assertion now corrected; await the corrected run PASS. No mappings or approvals were promoted.
+
+
+## Cập nhật tiếp tục công việc — 25/12/2026
+
+**PR:** [#14](https://github.com/HUY-HOA/KHO-ID-COC/pull/14), branch `audit/complete-apk-extraction-gaps-2026-12-23`, còn mở/chưa merge. Latest head tại thời điểm ghi chú: `113f28059d1c63c000752b9dcc6b6ca3236fe093`. Code commit cuối đã được CI xác minh: `f09f155d5ee9a81527f81442123a13daf985615d`; ba commit sau đó chỉ thêm/chỉnh tài liệu review/status.
+
+### Grand Warden three SCTX files without direct source links
+- Added `docs/reviews/GRAND-WARDEN-UNLINKED-3D-TEXTURE-AUDIT-2026-12-25.md`, script/test/workflow.
+- Workflow [51661735046](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661735046) PASS; artifact [17799007985](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661735046/artifacts/17799007985).
+- Three files `grandwarden_default_01.sctx`, `grandwarden_default_01_emission.sctx`, `grandwarden_default_01_material.sctx` exist with size/SHA-256/UUID but are not in direct source-field crosswalks `logic/skins` or `csv/3d`. Keep as stored/no-direct-source-link; do not map to GlobalID 52000003.
+
+### Grand Warden Default exact-source static 3D preview
+- GlobalID `52000003`, exact `logic/skins.csv` row 7: one geometry GLB plus Texture, NormalMap, MaterialMap and EmissionMap SCTX.
+- Workflow [51661734933](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933) PASS 13/13; validation 12/12; artifact [17799186422](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51661734933/artifacts/17799186422).
+- All five source files passed exact size/SHA-256; four SCTX files decoded; Blender/Odin imported 18 meshes, 9,937 vertices, 15,216 polygons, one armature/157 bones; one static PNG rendered.
+- Limits: offline Principled PBR approximation, not Android/Titan runtime. Character sampler binding is not explicit; EmissionMap remains decoded/unconnected; no animation GLB path is explicitly supplied by the source row. Do not approve artwork/runtime mapping from this preview.
+
+### Water texture UI config source link
+- `image/water.sctx` (10,952 bytes, exact SHA-256 and UUID) is referenced by `data/generated/19.32.2/2d-assets/files/ui/character_renderer.json` in the Image component under child `placeholder`.
+- This is a direct UI config path+UUID link, no GlobalID. Supplemental report: `docs/reviews/WATER-SCTX-UI-CONFIG-SOURCE-LINK-REVIEW-2026-12-25.md`. Keep the existing logic-only `sctx-source-links.json` unresolved count unchanged; do not turn this UI config ref into a skin/item mapping.
+
+### CI and remaining limits
+- The latest code commit `f09f155d...` had 10/10 PR workflows SUCCESS: ID lookup, sound, SWF-texture payload, BaseGfx, all-game ExportNameBase SCINDEX, Builder Base secondary exports, Builder Base/global Shape+texture audits, Grand Warden unlinked-texture audit, and Grand Warden 3D render.
+- The PR is still unmerged; no application APK build, production deploy or runtime approval occurred.
+- The APK 19.32.4/fingerprint 19.32.2 snapshot still has genuine missing/opaque limits: 1,739 sound refs without exact audio binary; 462 SWF bundles absent and 8,803 movie-clip rows relying on unavailable bundles; 1,257 3D refs metadata-only; 781 opaque SWF-texture keys; three Town Hall base exports ambiguous between two exact container candidates; 1 DAT payload preserved_unparsed; artwork mappings not runtime VERIFIED and Android/Titan renderer not tested.
+- Do not manufacture missing binary, infer GlobalID/Base/artwork roles from names, or treat an offline preview as runtime approval. Continue only when new exact APK/source/schema evidence is available.
+
+
+## Tiến độ mới nhất — 25/12/2026 (SC/SCTX texture dependency audit)
+
+- Branch: audit/complete-apk-extraction-gaps-2026-12-23; PR #14 open, chưa merge.
+- SC attachment audit workflow 51676260351 PASS. 341/341 .sc files size/SHA verified và headers SC v6; 340 full parse, 1 read-only Textures-table fallback cho event_wwe_chest.sc, 0 parse failures.
+- 949 SC texture rows checked; all 781/781 attachment SCTX paths are referenced by SC Texture tables and exact-match sidecar storage path + size + SHA-256. 0 unresolved, 0 unreferenced.
+- Workflow artifact 17803694062: https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51676260351/artifacts/17803694062
+- Exact CSV/UI text crosswalk: 945 SCTX paths; 161 exact text refs (26/26 2D, 135/138 3D, 0/781 attachment), leaving 3 Grand Warden SC3D SCTX with no direct CSV/UI reference. Keep those 3 unresolved.
+- This closes container-to-sidecar dependency accounting, not item artwork mapping. Artwork registry remains 0 VERIFIED, overall coverage remains partial.
+- Read-only; no source SC/SCTX bytes changed; no artwork mapping/runtime approval changed.

@@ -7,6 +7,7 @@ The original SC/SCTX files and canonical registry are never modified.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import importlib.util
 import json
@@ -393,8 +394,16 @@ def sample_frame_indices(frame_count: int, max_samples: int) -> list[int]:
 def load_direct_global_id_export_candidates(
     catalog_root: Path,
     sc_candidates: list[dict[str, Any]],
+    *,
+    include_no_global_id_source_rows: bool = False,
 ) -> dict[str, dict[str, list[dict[str, Any]]]]:
-    """Load only exact SC exports directly referenced by a canonical item source row."""
+    """Load exact SC export links without inventing a GlobalID.
+
+    Optional no-GlobalID rows are accepted only when identity_context is
+    no_direct_global_id and the asset reference is a direct source field.
+    Continuation candidates remain excluded; TID/Name/source-row provenance
+    is retained and globalId remains null.
+    """
     links_root = catalog_root / "logic-asset-links"
     manifest_path = links_root / "manifest.json"
     require(manifest_path.is_file(), "logic-asset-links/manifest.json is missing")
@@ -421,17 +430,22 @@ def load_direct_global_id_export_candidates(
                 if not isinstance(record, dict):
                     continue
                 identity = record.get("identity_context") or {}
-                if identity.get("status") != "direct_global_id":
-                    # Continuation-row resources remain context-only and never
-                    # become direct GlobalID export-preview targets.
-                    continue
+                identity_status = str(identity.get("status") or "")
+                fields = record.get("raw_entity_fields") or {}
                 anchor = identity.get("anchor") or {}
-                global_id = str(anchor.get("global_id") or
-                                (record.get("raw_entity_fields") or {}).get("GlobalID") or "").strip()
-                if not global_id:
+                if identity_status == "direct_global_id":
+                    global_id = str(anchor.get("global_id") or fields.get("GlobalID") or "").strip()
+                    if not global_id:
+                        continue
+                elif include_no_global_id_source_rows and identity_status == "no_direct_global_id":
+                    global_id = ""
+                else:
+                    # Continuation rows never become identities.
                     continue
                 for reference in record.get("asset_references", []):
                     if not isinstance(reference, dict):
+                        continue
+                    if not global_id and reference.get("reference_origin") != "direct_source_field":
                         continue
                     for export in reference.get("movie_clip_exports", []):
                         if not isinstance(export, dict) or export.get("mapping_status") != "matched_exact":
@@ -445,12 +459,16 @@ def load_direct_global_id_export_candidates(
                         if not SAFE_NAME_RE.fullmatch(name) or name in {".", ".."}:
                             continue
                         by_storage.setdefault(storage, {}).setdefault(name, []).append({
-                            "globalId": global_id,
-                            "entityName": anchor.get("name"),
+                            "globalId": global_id or None,
+                            "identityContextStatus": identity_status,
+                            "entityName": anchor.get("name") or fields.get("Name"),
+                            "tid": fields.get("TID"),
+                            "infoTid": fields.get("InfoTID"),
                             "sourceTable": record.get("source_table"),
                             "sourceRowIndex": record.get("source_row_index"),
                             "sourceField": reference.get("source_field"),
                             "sourceValue": reference.get("source_value"),
+                            "referenceOrigin": reference.get("reference_origin"),
                             "exportField": export.get("export_field"),
                             "exportName": name,
                             "swfPath": swf_path,
@@ -461,6 +479,197 @@ def load_direct_global_id_export_candidates(
                             "storagePath": storage,
                         })
     return by_storage
+
+
+
+def load_builder_base_level_export_candidates(
+    crosswalk_path: Path,
+    sc_candidates: list[dict[str, Any]],
+    *,
+    expected_count: int = 125,
+    expected_entity_count: int = 13,
+    expected_container_count: int = 2,
+) -> dict[str, dict[str, list[dict[str, Any]]]]:
+    """Load audited Builder Base levels without borrowing GlobalIDs for continuation rows."""
+    require(crosswalk_path.is_file(), f"Builder Base level crosswalk is missing: {crosswalk_path}")
+    wanted_assets = {
+        str(asset.get("storagePath")): asset
+        for asset in sc_candidates
+        if isinstance(asset, dict) and asset.get("storagePath")
+    }
+    grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    entity_levels: dict[str, dict[str, Any]] = {}
+    seen_exports: set[tuple[str, str]] = set()
+    seen_levels: set[tuple[str, int]] = set()
+    seen_source_rows: set[tuple[str, int]] = set()
+    container_integrity: dict[str, tuple[int, str]] = {}
+    total_rows = 0
+    try:
+        with crosswalk_path.open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            required_columns = {
+                "global_id", "entity_name", "base", "category", "tid", "info_tid",
+                "village_type", "building_level", "level_count", "source_file",
+                "source_row_index", "source_row_kind",
+                "global_id_field_present_on_level_row", "identity_basis",
+                "source_export_field", "export_name", "source_container_path",
+                "source_reference_index_status", "source_reference_match_method",
+                "scindex_table", "scindex_row_index", "scindex_key_hex",
+                "scindex_payload_size_bytes", "scindex_payload_sha256",
+                "assetdata_source_row_index", "assetdata_source_key_hex",
+                "stored_container_path", "stored_container_size_bytes",
+                "stored_container_sha256", "scindex_asset_mapping_status",
+            }
+            require(reader.fieldnames is not None and required_columns.issubset(set(reader.fieldnames)),
+                    "Builder Base crosswalk is missing required columns")
+            for row_number, row in enumerate(reader, start=2):
+                total_rows += 1
+                global_id = str(row.get("global_id") or "").strip()
+                entity_name = str(row.get("entity_name") or "").strip()
+                export_name = str(row.get("export_name") or "").strip()
+                source_path = safe_relative(row.get("source_container_path"), "Builder Base source container").as_posix()
+                storage = safe_relative(row.get("stored_container_path"), "Builder Base stored container").as_posix()
+                try:
+                    level = int(row.get("building_level") or "")
+                    level_count = int(row.get("level_count") or "")
+                    source_row_index = int(row.get("source_row_index") or "")
+                    scindex_row_index = int(row.get("scindex_row_index") or "")
+                    payload_size = int(row.get("scindex_payload_size_bytes") or "")
+                    stored_size = int(row.get("stored_container_size_bytes") or "")
+                    village_type = int(row.get("village_type") or "")
+                except (TypeError, ValueError) as exc:
+                    raise Sc6PreviewError(f"Builder Base crosswalk row {row_number} has an invalid numeric field") from exc
+
+                require(bool(global_id) and bool(entity_name), f"Builder Base row {row_number}: GlobalID/entity name is blank")
+                require(row.get("base") == "BUILDER" and row.get("category") == "buildings" and village_type == 1,
+                        f"Builder Base row {row_number}: record is not a Builder Base building")
+                require(row.get("source_file") == "logic/buildings.csv" and row.get("source_row_kind") == "level",
+                        f"Builder Base row {row_number}: unexpected logic source provenance")
+                require(row.get("source_export_field") == "ExportName" and row.get("source_reference_index_status") == "matched",
+                        f"Builder Base row {row_number}: primary ExportName source reference is not matched")
+                require(row.get("source_reference_match_method") == "paired_container_path",
+                        f"Builder Base row {row_number}: source reference pairing method changed")
+                require(row.get("scindex_table") == "movie-clip" and row.get("scindex_asset_mapping_status") == "matched_exact",
+                        f"Builder Base row {row_number}: exact movie-clip SCINDEX mapping is not confirmed")
+                require(source_path in {"sc/buildings.sc", "sc/buildings2.sc"},
+                        f"Builder Base row {row_number}: unexpected SC source container {source_path}")
+                require(storage == "attachment-assets/files/" + source_path,
+                        f"Builder Base row {row_number}: stored path does not correspond to source container")
+                require(storage in wanted_assets,
+                        f"Builder Base row {row_number}: canonical registry has no stored SC asset {storage}")
+                require(1 <= level <= level_count and level_count > 0,
+                        f"Builder Base row {row_number}: level is outside the declared level count")
+                require(SAFE_NAME_RE.fullmatch(export_name) is not None and export_name not in {".", ".."},
+                        f"Builder Base row {row_number}: unsafe/blank ExportName")
+                require(scindex_row_index >= 0 and source_row_index > 0 and payload_size > 0,
+                        f"Builder Base row {row_number}: invalid source/SCINDEX row or payload size")
+
+                direct_flag = str(row.get("global_id_field_present_on_level_row") or "").strip().lower()
+                require(direct_flag in {"true", "false"},
+                        f"Builder Base row {row_number}: GlobalID field-presence flag is not boolean")
+                has_direct_global_id = direct_flag == "true"
+                require(has_direct_global_id == (level == 1),
+                        f"Builder Base row {row_number}: direct GlobalID must appear only on the anchor level row")
+                identity_basis = str(row.get("identity_basis") or "").strip()
+                require(bool(identity_basis), f"Builder Base row {row_number}: identity basis is missing")
+                source_key_hex = str(row.get("scindex_key_hex") or "").lower()
+                assetdata_key_hex = str(row.get("assetdata_source_key_hex") or "").lower()
+                require(bool(source_key_hex) and source_key_hex == assetdata_key_hex,
+                        f"Builder Base row {row_number}: SCINDEX/assetdata key mismatch")
+                require(str(row.get("assetdata_source_row_index") or "") == str(scindex_row_index),
+                        f"Builder Base row {row_number}: SCINDEX/assetdata row index mismatch")
+                payload_sha = str(row.get("scindex_payload_sha256") or "").lower()
+                require(re.fullmatch(r"[0-9a-f]{64}", payload_sha) is not None,
+                        f"Builder Base row {row_number}: invalid SCINDEX payload SHA-256")
+                stored_sha = str(row.get("stored_container_sha256") or "").lower()
+                require(re.fullmatch(r"[0-9a-f]{64}", stored_sha) is not None,
+                        f"Builder Base row {row_number}: invalid stored container SHA-256")
+
+                asset = wanted_assets[storage]
+                require(int(asset.get("sizeBytes") or -1) == stored_size,
+                        f"Builder Base row {row_number}: crosswalk container size differs from canonical registry")
+                require(str(asset.get("sha256") or "").lower() == stored_sha,
+                        f"Builder Base row {row_number}: crosswalk container SHA-256 differs from canonical registry")
+                prior_integrity = container_integrity.setdefault(storage, (stored_size, stored_sha))
+                require(prior_integrity == (stored_size, stored_sha),
+                        f"Builder Base row {row_number}: inconsistent container integrity across crosswalk rows")
+
+                export_key = (storage, export_name)
+                require(export_key not in seen_exports,
+                        f"Builder Base row {row_number}: duplicate container+ExportName pair {export_key}")
+                seen_exports.add(export_key)
+                level_key = (global_id, level)
+                require(level_key not in seen_levels,
+                        f"Builder Base row {row_number}: duplicate GlobalID+level pair {level_key}")
+                seen_levels.add(level_key)
+                source_key = (str(row.get("source_file")), source_row_index)
+                require(source_key not in seen_source_rows,
+                        f"Builder Base row {row_number}: duplicate source row {source_key}")
+                seen_source_rows.add(source_key)
+
+                entity = entity_levels.setdefault(global_id, {
+                    "name": entity_name, "levelCount": level_count, "sourceContainer": source_path,
+                    "directAnchorRows": 0, "levels": [],
+                })
+                require(entity["name"] == entity_name and entity["levelCount"] == level_count
+                        and entity["sourceContainer"] == source_path,
+                        f"Builder Base row {row_number}: entity identity/level/container context changed")
+                entity["levels"].append(level)
+                if has_direct_global_id:
+                    entity["directAnchorRows"] += 1
+
+                evidence = {
+                    "globalId": global_id if has_direct_global_id else None,
+                    "identityContextStatus": "direct_global_id" if has_direct_global_id else "continuation_row",
+                    "anchorGlobalIdContextOnly": global_id,
+                    "builderBaseLevel": True,
+                    "entityName": entity_name,
+                    "tid": row.get("tid") or None,
+                    "infoTid": row.get("info_tid") or None,
+                    "villageType": village_type,
+                    "buildingLevel": level,
+                    "buildingLevelCount": level_count,
+                    "sourceTable": "logic/buildings",
+                    "sourceFile": row.get("source_file"),
+                    "sourceRowIndex": source_row_index,
+                    "sourceRowKind": row.get("source_row_kind"),
+                    "sourceField": "ExportName",
+                    "sourceValue": export_name,
+                    "referenceOrigin": "builder_base_level_crosswalk",
+                    "exportField": "ExportName",
+                    "exportName": export_name,
+                    "swfPath": source_path,
+                    "sourceContainerPath": source_path,
+                    "assetdataTable": "assetdata.scindex/movie-clip",
+                    "assetdataRowIndex": scindex_row_index,
+                    "assetdataKeyHex": source_key_hex,
+                    "scindexRowIndex": scindex_row_index,
+                    "scindexKeyHex": source_key_hex,
+                    "scindexPayloadSizeBytes": payload_size,
+                    "scindexPayloadSha256": payload_sha,
+                    "storagePath": storage,
+                    "storedContainerSizeBytes": stored_size,
+                    "storedContainerSha256": stored_sha,
+                    "identityBasis": identity_basis,
+                }
+                grouped.setdefault(storage, {}).setdefault(export_name, []).append(evidence)
+    except OSError as exc:
+        raise Sc6PreviewError(f"Cannot read Builder Base crosswalk {crosswalk_path}: {exc}") from exc
+
+    require(total_rows == expected_count,
+            f"Expected exactly {expected_count} Builder Base primary level rows, found {total_rows}")
+    require(len(entity_levels) == expected_entity_count,
+            f"Expected exactly {expected_entity_count} Builder Base entities, found {len(entity_levels)}")
+    require(len(grouped) == expected_container_count,
+            f"Expected exactly {expected_container_count} Builder Base SC containers, found {len(grouped)}")
+    for global_id, entity in entity_levels.items():
+        levels = sorted(entity["levels"])
+        expected_levels = list(range(1, int(entity["levelCount"]) + 1))
+        require(levels == expected_levels,
+                f"Builder Base {entity['name']} ({global_id}): level coverage is {levels}, expected {expected_levels}")
+        require(entity["directAnchorRows"] == 1,
+                f"Builder Base {entity['name']} ({global_id}): expected one direct GlobalID anchor row")
+    return grouped
 
 
 def qimage_diagnostics(image: Any | None) -> dict[str, Any]:
@@ -485,6 +694,165 @@ def qimage_diagnostics(image: Any | None) -> dict[str, Any]:
     return details
 
 
+
+def load_builder_base_path_candidate_export_candidates(
+    crosswalk_path: Path,
+    sc_candidates: list[dict[str, Any]],
+    *,
+    expected_count: int = 51,
+    expected_source_pair_count: int = 45,
+    expected_container_count: int = 2,
+) -> dict[str, dict[str, list[dict[str, Any]]]]:
+    """Load alternate-path name candidates without assigning IDs or approving mappings."""
+    require(crosswalk_path.is_file(), f"Builder Base path-candidate crosswalk is missing: {crosswalk_path}")
+    wanted_assets = {
+        str(asset.get("storagePath")): asset
+        for asset in sc_candidates
+        if isinstance(asset, dict) and asset.get("storagePath")
+    }
+    grouped: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    seen_candidate_pairs: set[tuple[str, str]] = set()
+    source_pairs: set[tuple[str, str]] = set()
+    row_count = 0
+
+    required_columns = {
+        "source_container_path", "export_name", "source_reference_row_count",
+        "source_export_fields", "source_row_indices", "global_ids", "entity_names",
+        "building_levels", "candidate_swf_path", "candidate_scindex_source_row_index",
+        "candidate_scindex_source_key_hex", "candidate_swf_asset_mapping_status",
+        "candidate_stored_container_path", "candidate_container_sha256",
+        "candidate_path_evidence_matches", "exact_pair_status", "candidate_status",
+        "decision_status", "runtime_mapping_status", "asset_role_status",
+    }
+    try:
+        with crosswalk_path.open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            require(reader.fieldnames is not None and required_columns.issubset(set(reader.fieldnames)),
+                    "Builder Base path-candidate crosswalk is missing required columns")
+            for row_number, row in enumerate(reader, start=2):
+                row_count += 1
+                source_container = safe_relative(
+                    row.get("source_container_path"), "candidate source container"
+                ).as_posix()
+                candidate_path = safe_relative(
+                    row.get("candidate_swf_path"), "candidate SWF path"
+                ).as_posix()
+                storage = safe_relative(
+                    row.get("candidate_stored_container_path"), "candidate stored container"
+                ).as_posix()
+                export_name = str(row.get("export_name") or "").strip()
+
+                require(source_container == "sc/buildings2.sc",
+                        f"Candidate row {row_number}: unexpected source container {source_container}")
+                require(candidate_path in {"sc/buildings.sc", "sc/building_bases.sc"},
+                        f"Candidate row {row_number}: unsupported alternate SWF path {candidate_path}")
+                require(storage == "attachment-assets/files/" + candidate_path,
+                        f"Candidate row {row_number}: stored path differs from candidate SWF path")
+                require(storage in wanted_assets,
+                        f"Candidate row {row_number}: candidate container is absent from artwork registry")
+                require(bool(export_name) and SAFE_NAME_RE.fullmatch(export_name) is not None
+                        and export_name not in {".", ".."},
+                        f"Candidate row {row_number}: blank or unsafe export name")
+                require(row.get("candidate_swf_asset_mapping_status") == "matched_exact",
+                        f"Candidate row {row_number}: candidate SCINDEX-to-asset mapping is not exact")
+                require(str(row.get("candidate_path_evidence_matches") or "").strip().lower() == "true",
+                        f"Candidate row {row_number}: candidate SCINDEX path evidence is not exact")
+                require(row.get("exact_pair_status") == "NO_EXACT_PAIR",
+                        f"Candidate row {row_number}: alternate-path candidate must remain a non-exact source pair")
+                require(row.get("candidate_status") == "FOUND_OTHER_PATH",
+                        f"Candidate row {row_number}: unexpected candidate status")
+                require(row.get("decision_status") == "UNREVIEWED_DO_NOT_MAP",
+                        f"Candidate row {row_number}: candidate has been promoted or review status changed")
+                require(row.get("runtime_mapping_status") == "NOT_CREATED"
+                        and row.get("asset_role_status") == "UNKNOWN",
+                        f"Candidate row {row_number}: runtime or asset-role approval state changed")
+
+                source_row_indices = [
+                    item for item in str(row.get("source_row_indices") or "").split(";") if item
+                ]
+                global_ids = [
+                    item for item in str(row.get("global_ids") or "").split(";") if item
+                ]
+                entity_names = [
+                    item for item in str(row.get("entity_names") or "").split(";") if item
+                ]
+                source_fields = [
+                    item for item in str(row.get("source_export_fields") or "").split(";") if item
+                ]
+                building_levels = [
+                    item for item in str(row.get("building_levels") or "").split(";") if item
+                ]
+                require(source_row_indices and global_ids and entity_names and source_fields,
+                        f"Candidate row {row_number}: source provenance is incomplete")
+                try:
+                    source_ref_count = int(row.get("source_reference_row_count") or "")
+                    for value in source_row_indices:
+                        int(value)
+                    for value in building_levels:
+                        int(value)
+                    scindex_row_index = int(row.get("candidate_scindex_source_row_index") or "")
+                except ValueError as exc:
+                    raise Sc6PreviewError(
+                        f"Candidate row {row_number}: source context contains an invalid numeric value"
+                    ) from exc
+                require(source_ref_count > 0 and scindex_row_index >= 0,
+                        f"Candidate row {row_number}: source or SCINDEX row count/index is invalid")
+
+                candidate_key = str(row.get("candidate_scindex_source_key_hex") or "").lower()
+                require(re.fullmatch(r"[0-9a-f]{32}", candidate_key) is not None,
+                        f"Candidate row {row_number}: invalid 128-bit candidate SCINDEX key")
+                candidate_sha = str(row.get("candidate_container_sha256") or "").lower()
+                require(re.fullmatch(r"[0-9a-f]{64}", candidate_sha) is not None,
+                        f"Candidate row {row_number}: invalid candidate container SHA-256")
+                asset = wanted_assets[storage]
+                require(str(asset.get("sha256") or "").lower() == candidate_sha,
+                        f"Candidate row {row_number}: candidate container SHA-256 differs from registry")
+
+                candidate_pair = (storage, export_name)
+                require(candidate_pair not in seen_candidate_pairs,
+                        f"Candidate row {row_number}: duplicate candidate path/export pair {candidate_pair}")
+                seen_candidate_pairs.add(candidate_pair)
+                source_pairs.add((source_container, export_name))
+
+                evidence = {
+                    "globalId": None,
+                    "identityContextStatus": "name_only_alternate_path_candidate",
+                    "nameOnlyPathCandidate": True,
+                    "candidateSourceGlobalIdsContextOnly": global_ids,
+                    "candidateSourceEntityNames": entity_names,
+                    "candidateSourceBuildingLevels": building_levels,
+                    "candidateSourceRowIndices": source_row_indices,
+                    "candidateSourceExportFields": source_fields,
+                    "candidateSourceReferenceRowCount": source_ref_count,
+                    "sourceContainerPath": source_container,
+                    "candidateSwfPath": candidate_path,
+                    "candidateScindexSourceRowIndex": scindex_row_index,
+                    "candidateScindexSourceKeyHex": candidate_key,
+                    "candidatePathEvidenceMatches": True,
+                    "candidateSwfAssetMappingStatus": "matched_exact",
+                    "exactPairStatus": "NO_EXACT_PAIR",
+                    "candidateStatus": "FOUND_OTHER_PATH",
+                    "decisionStatus": "UNREVIEWED_DO_NOT_MAP",
+                    "runtimeMappingStatus": "NOT_CREATED",
+                    "assetRoleStatus": "UNKNOWN",
+                    "referenceOrigin": "name_only_alternate_path_candidate",
+                    "exportName": export_name,
+                    "storagePath": storage,
+                    "storedContainerSha256": candidate_sha,
+                }
+                grouped.setdefault(storage, {}).setdefault(export_name, []).append(evidence)
+    except OSError as exc:
+        raise Sc6PreviewError(f"Cannot read Builder Base path-candidate crosswalk {crosswalk_path}: {exc}") from exc
+
+    require(row_count == expected_count,
+            f"Expected exactly {expected_count} alternate-path candidate records, found {row_count}")
+    require(len(source_pairs) == expected_source_pair_count,
+            f"Expected exactly {expected_source_pair_count} distinct missing source pairs, found {len(source_pairs)}")
+    require(len(grouped) == expected_container_count,
+            f"Expected exactly {expected_container_count} candidate SC containers, found {len(grouped)}")
+    return grouped
+
+
 def build_sc6_previews(
     catalog_root: Path,
     registry_path: Path,
@@ -500,9 +868,28 @@ def build_sc6_previews(
     rows: int = 6,
     only_storage_path: str | None = None,
     all_info_containers: bool = False,
+    no_global_id_source_links: bool = False,
+    builder_base_level_crosswalk: Path | None = None,
+    builder_base_expected_level_count: int = 125,
+    builder_base_expected_entity_count: int = 13,
+    builder_base_expected_container_count: int = 2,
+    builder_base_path_candidate_crosswalk: Path | None = None,
+    builder_base_path_candidate_expected_count: int = 51,
+    builder_base_path_candidate_expected_source_pair_count: int = 45,
+    builder_base_path_candidate_expected_container_count: int = 2,
 ) -> dict[str, Any]:
     require(not (only_storage_path is not None and all_info_containers),
             "single-container and all-info-container filters cannot be combined")
+    require(not (all_info_containers and no_global_id_source_links),
+            "info-container and no-GlobalID source-link modes cannot be combined")
+    require(not (builder_base_level_crosswalk is not None and (all_info_containers or no_global_id_source_links or only_storage_path is not None)),
+            "Builder Base crosswalk mode cannot be combined with other container filters")
+    require(not (builder_base_path_candidate_crosswalk is not None and (
+        all_info_containers or no_global_id_source_links or only_storage_path is not None
+        or builder_base_level_crosswalk is not None
+    )), "Builder Base path-candidate mode cannot be combined with other container filters")
+    require(not no_global_id_source_links or only_storage_path is not None,
+            "no-GlobalID source-link preview must target exactly one SC container")
     require(0 < scale <= 2, "scale must be in (0, 2]")
     require(max_animation_samples >= 1, "max_animation_samples must be positive")
     require(columns >= 1 and rows >= 1, "contact sheet columns/rows must be positive")
@@ -524,7 +911,37 @@ def build_sc6_previews(
     ]
 
     header_auditor = load_header_auditor()
-    if all_info_containers:
+    if builder_base_path_candidate_crosswalk is not None:
+        exports_by_storage = load_builder_base_path_candidate_export_candidates(
+            builder_base_path_candidate_crosswalk,
+            sc_candidates,
+            expected_count=builder_base_path_candidate_expected_count,
+            expected_source_pair_count=builder_base_path_candidate_expected_source_pair_count,
+            expected_container_count=builder_base_path_candidate_expected_container_count,
+        )
+        selected_paths = set(exports_by_storage)
+        sc_candidates = [
+            asset for asset in sc_candidates
+            if str(asset.get("storagePath") or "") in selected_paths
+        ]
+        require(len(sc_candidates) == builder_base_path_candidate_expected_container_count,
+                "Builder Base path-candidate containers do not match canonical SC registry assets")
+    elif builder_base_level_crosswalk is not None:
+        exports_by_storage = load_builder_base_level_export_candidates(
+            builder_base_level_crosswalk,
+            sc_candidates,
+            expected_count=builder_base_expected_level_count,
+            expected_entity_count=builder_base_expected_entity_count,
+            expected_container_count=builder_base_expected_container_count,
+        )
+        selected_paths = set(exports_by_storage)
+        sc_candidates = [
+            asset for asset in sc_candidates
+            if str(asset.get("storagePath") or "") in selected_paths
+        ]
+        require(len(sc_candidates) == builder_base_expected_container_count,
+                "Builder Base crosswalk-selected containers do not match canonical SC registry assets")
+    elif all_info_containers:
         all_direct_exports = load_direct_global_id_export_candidates(root, sc_candidates)
         eligible_storage_paths = set(all_direct_exports)
         sc_candidates = select_info_sc_candidates(
@@ -549,7 +966,11 @@ def build_sc6_previews(
                 f"Single-container filter must match exactly one canonical SC asset: {selected_storage}",
             )
             sc_candidates = selected_candidates
-        exports_by_storage = load_direct_global_id_export_candidates(root, sc_candidates)
+        exports_by_storage = load_direct_global_id_export_candidates(
+            root,
+            sc_candidates,
+            include_no_global_id_source_rows=no_global_id_source_links,
+        )
     if document_loader is None or renderer_factory is None or image_converter is None:
         Document, Renderer, pil_image, _app = load_sc_studio_runtime()
         document_loader = document_loader or Document.load
@@ -574,6 +995,29 @@ def build_sc6_previews(
         require(str(asset.get("sha256") or "").lower() == digest,
                 f"{storage}: registry SHA-256 mismatch")
         counts["integrityVerifiedBinaries"] += 1
+        requested_exports = exports_by_storage.get(storage, {})
+        direct_export_names = {
+            name for name, rows_for_name in requested_exports.items()
+            if any(item.get("globalId") for item in rows_for_name)
+        }
+        no_global_id_export_names = {
+            name for name, rows_for_name in requested_exports.items()
+            if any(item.get("identityContextStatus") == "no_direct_global_id"
+                   for item in rows_for_name)
+        }
+        builder_base_export_names = {
+            name for name, rows_for_name in requested_exports.items()
+            if any(item.get("builderBaseLevel") is True for item in rows_for_name)
+        }
+        builder_base_continuation_export_names = {
+            name for name, rows_for_name in requested_exports.items()
+            if any(item.get("builderBaseLevel") is True and item.get("identityContextStatus") == "continuation_row"
+                   for item in rows_for_name)
+        }
+        builder_base_path_candidate_export_names = {
+            name for name, rows_for_name in requested_exports.items()
+            if any(item.get("nameOnlyPathCandidate") is True for item in rows_for_name)
+        }
         header = header_auditor.parse_sc_header(binary)
         row: dict[str, Any] = {
             "assetId": asset.get("assetId"),
@@ -587,7 +1031,12 @@ def build_sc6_previews(
             "dependencyStatus": "NOT_CHECKED",
             "resourceCount": 0,
             "exportNameCount": 0,
-            "requestedDirectGlobalIdExportCount": len(exports_by_storage.get(storage, {})),
+            "requestedDirectGlobalIdExportCount": len(direct_export_names),
+            "requestedNoGlobalIdSourceExportCount": len(no_global_id_export_names),
+            "requestedBuilderBaseLevelExportCount": len(builder_base_export_names),
+            "requestedBuilderBaseContinuationExportCount": len(builder_base_continuation_export_names),
+            "requestedBuilderBasePathCandidateExportCount": len(builder_base_path_candidate_export_names),
+            "requestedSourceLinkedExportCount": 0 if builder_base_path_candidate_crosswalk is not None else len(requested_exports),
             "matchedRequestedExportCount": 0,
             "missingRequestedExportNames": [],
             "renderedResourceCount": 0,
@@ -601,10 +1050,17 @@ def build_sc6_previews(
             result_rows.append(row)
             continue
         counts["scV6Candidates"] += 1
-        requested_exports = exports_by_storage.get(storage, {})
         if not requested_exports:
-            row["parseStatus"] = "SKIPPED_NO_DIRECT_GLOBAL_ID_EXPORT_CANDIDATES"
-            row["previewStatus"] = "NO_DIRECT_ITEM_EXPORTS"
+            row["parseStatus"] = (
+                "SKIPPED_NO_SOURCE_LINKED_EXPORT_CANDIDATES"
+                if no_global_id_source_links else
+                "SKIPPED_NO_DIRECT_GLOBAL_ID_EXPORT_CANDIDATES"
+            )
+            row["previewStatus"] = (
+                "NO_NO_GLOBAL_ID_SOURCE_EXPORTS"
+                if no_global_id_source_links else
+                "NO_DIRECT_ITEM_EXPORTS"
+            )
             counts["noDirectItemExportCandidates"] += 1
             result_rows.append(row)
             continue
@@ -660,8 +1116,26 @@ def build_sc6_previews(
             matched_requested_names = set(resource_ids_by_export)
             row["matchedRequestedExportCount"] = len(matched_requested_names)
             row["missingRequestedExportNames"] = sorted(set(requested_exports) - matched_requested_names)
-            counts["matchedDirectItemExports"] += len(matched_requested_names)
-            counts["missingDirectItemExports"] += len(row["missingRequestedExportNames"])
+            matched_direct_names = matched_requested_names & direct_export_names
+            missing_direct_names = direct_export_names - matched_requested_names
+            matched_no_global_id_names = matched_requested_names & no_global_id_export_names
+            missing_no_global_id_names = no_global_id_export_names - matched_requested_names
+            matched_builder_base_names = matched_requested_names & builder_base_export_names
+            missing_builder_base_names = builder_base_export_names - matched_requested_names
+            matched_builder_base_path_candidate_names = matched_requested_names & builder_base_path_candidate_export_names
+            missing_builder_base_path_candidate_names = builder_base_path_candidate_export_names - matched_requested_names
+            row["missingDirectGlobalIdExportNames"] = sorted(missing_direct_names)
+            row["missingNoGlobalIdSourceExportNames"] = sorted(missing_no_global_id_names)
+            row["missingBuilderBaseLevelExportNames"] = sorted(missing_builder_base_names)
+            row["missingBuilderBasePathCandidateExportNames"] = sorted(missing_builder_base_path_candidate_names)
+            counts["matchedDirectItemExports"] += len(matched_direct_names)
+            counts["missingDirectItemExports"] += len(missing_direct_names)
+            counts["matchedNoGlobalIdSourceExports"] += len(matched_no_global_id_names)
+            counts["missingNoGlobalIdSourceExports"] += len(missing_no_global_id_names)
+            counts["matchedBuilderBaseLevelExports"] += len(matched_builder_base_names)
+            counts["missingBuilderBaseLevelExports"] += len(missing_builder_base_names)
+            counts["matchedBuilderBasePathCandidateExports"] += len(matched_builder_base_path_candidate_names)
+            counts["missingBuilderBasePathCandidateExports"] += len(missing_builder_base_path_candidate_names)
             for resource_id in sorted(doc.index):
                 kind, _raw = doc.index[resource_id]
                 if kind not in {"movieclips", "shapes", "textfields"}:
@@ -748,15 +1222,23 @@ def build_sc6_previews(
         "sourceModified": False,
         "selection": {
             "scope": (
-                "info-containers-batch" if all_info_containers
+                "builder-base-path-candidate-crosswalk" if builder_base_path_candidate_crosswalk is not None
+                else "builder-base-level-crosswalk" if builder_base_level_crosswalk is not None
+                else "info-containers-batch" if all_info_containers
+                else "single-container-no-global-id-source-links" if no_global_id_source_links
                 else "single-container" if only_storage_path is not None
                 else "all-eligible-containers"
             ),
             "storagePath": only_storage_path,
+            "builderBaseLevelCrosswalk": str(builder_base_level_crosswalk) if builder_base_level_crosswalk is not None else None,
+            "builderBasePathCandidateCrosswalk": str(builder_base_path_candidate_crosswalk) if builder_base_path_candidate_crosswalk is not None else None,
             "storagePathPattern": (
                 "attachment-assets/files/sc/info_*.sc" if all_info_containers else None
             ),
             "selectionRequiresDirectGlobalIdExportEvidence": all_info_containers,
+            "selectionRequiresExactDirectSourceFieldEvidence": no_global_id_source_links,
+            "selectionRequiresExactBuilderBaseLevelCrosswalkEvidence": builder_base_level_crosswalk is not None,
+            "selectionRequiresNameOnlyAlternatePathCandidateEvidence": builder_base_path_candidate_crosswalk is not None,
         },
         "runtimeApprovalChanged": False,
         "artworkMappingsCreated": 0,
@@ -772,12 +1254,47 @@ def build_sc6_previews(
             "integrityVerifiedBinaries": counts["integrityVerifiedBinaries"],
             "scV6Candidates": counts["scV6Candidates"],
             "directItemExportCandidateContainers": sum(
-                bool(exports_by_storage.get(str(asset.get("storagePath") or "")))
+                any(item.get("globalId") for rows_for_name in
+                    exports_by_storage.get(str(asset.get("storagePath") or ""), {}).values()
+                    for item in rows_for_name)
                 for asset in sc_candidates
             ),
+            "noGlobalIdSourceExportCandidateContainers": sum(
+                any(item.get("identityContextStatus") == "no_direct_global_id"
+                    for rows_for_name in
+                    exports_by_storage.get(str(asset.get("storagePath") or ""), {}).values()
+                    for item in rows_for_name)
+                for asset in sc_candidates
+            ),
+            "builderBaseLevelExportCandidateContainers": sum(
+                bool(exports_by_storage.get(str(asset.get("storagePath") or "")))
+                for asset in sc_candidates
+            ) if builder_base_level_crosswalk is not None else 0,
+            "requestedBuilderBaseLevelExports": sum(
+                len({name for name, rows_for_name in
+                     exports_by_storage.get(str(asset.get("storagePath") or ""), {}).items()
+                     if any(item.get("builderBaseLevel") is True for item in rows_for_name)})
+                for asset in sc_candidates
+            ),
+            "builderBasePathCandidateExportCandidateContainers": sum(
+                bool(exports_by_storage.get(str(asset.get("storagePath") or "")))
+                for asset in sc_candidates
+            ) if builder_base_path_candidate_crosswalk is not None else 0,
+            "requestedBuilderBasePathCandidateExports": sum(
+                len({name for name, rows_for_name in
+                     exports_by_storage.get(str(asset.get("storagePath") or ""), {}).items()
+                     if any(item.get("nameOnlyPathCandidate") is True for item in rows_for_name)})
+                for asset in sc_candidates
+            ),
+            "matchedBuilderBasePathCandidateExports": counts["matchedBuilderBasePathCandidateExports"],
+            "missingBuilderBasePathCandidateExports": counts["missingBuilderBasePathCandidateExports"],
+            "matchedBuilderBaseLevelExports": counts["matchedBuilderBaseLevelExports"],
+            "missingBuilderBaseLevelExports": counts["missingBuilderBaseLevelExports"],
             "noDirectItemExportCandidates": counts["noDirectItemExportCandidates"],
             "matchedDirectItemExports": counts["matchedDirectItemExports"],
             "missingDirectItemExports": counts["missingDirectItemExports"],
+            "matchedNoGlobalIdSourceExports": counts["matchedNoGlobalIdSourceExports"],
+            "missingNoGlobalIdSourceExports": counts["missingNoGlobalIdSourceExports"],
             "parsedV6Containers": counts["parsedV6Containers"],
             "v6ParseFailures": counts["v6ParseFailures"],
             "dependencyBlockedContainers": counts["dependencyBlockedContainers"],
@@ -799,7 +1316,16 @@ def build_sc6_previews(
         ],
         "containers": result_rows,
         "notes": [
-            "Only exact SC v6 header candidates with direct GlobalID-to-SWF ExportName references are opened for visual preview.",
+            (
+                "Builder Base candidate preview mode uses name-only alternate-path candidates solely for visual inspection; globalId remains null, exactPairStatus stays NO_EXACT_PAIR, and no mapping or approval is created."
+                if builder_base_path_candidate_crosswalk is not None else
+                "Builder Base mode reads only the audited primary-level crosswalk; direct GlobalID is retained only on the source anchor row and continuation rows keep globalId null with anchorGlobalIdContextOnly as context."
+                if builder_base_level_crosswalk is not None else
+                "No-GlobalID mode includes only identity_context.status=no_direct_global_id and "
+                "reference_origin=direct_source_field; globalId remains null and no anchor ID is borrowed."
+                if no_global_id_source_links else
+                "Only exact SC v6 header candidates with direct GlobalID-to-SWF ExportName references are opened for visual preview."
+            ),
             "The preview set is restricted to exact movie-clip tuples already recorded in logic-asset-links; unreferenced bundle exports are not exhaustively rendered.",
             "External textures must have exact catalog paths and matching size/SHA-256; external SCTX is decoded only after SCTX container/mipmap checks.",
             "The offline renderer samples frame 0, middle and last for animated exports by default; it does not render every animation frame.",
@@ -827,7 +1353,24 @@ def main() -> int:
     parser.add_argument(
         "--all-info-containers",
         action="store_true",
-        help="Process exactly the 115 canonical attachment-assets/files/sc/info_*.sc containers.",
+        help="Process canonical attachment-assets/files/sc/info_*.sc containers.",
+    )
+    parser.add_argument(
+        "--no-global-id-source-links",
+        action="store_true",
+        help="Preview exact direct-source-field exports from rows without direct GlobalID, preserving TID/Name without inferring an ID; requires one --only-storage-path.",
+    )
+    parser.add_argument(
+        "--builder-base-level-crosswalk",
+        type=Path,
+        default=None,
+        help="Render all primary Builder Base level exports from an exact audited CSV crosswalk.",
+    )
+    parser.add_argument(
+        "--builder-base-path-candidate-crosswalk",
+        type=Path,
+        default=None,
+        help="Preview unapproved name-only alternate-path candidates without creating exact mappings.",
     )
     args = parser.parse_args()
     try:
@@ -839,6 +1382,9 @@ def main() -> int:
             rows=args.rows,
             only_storage_path=args.only_storage_path,
             all_info_containers=args.all_info_containers,
+            no_global_id_source_links=args.no_global_id_source_links,
+            builder_base_level_crosswalk=args.builder_base_level_crosswalk,
+            builder_base_path_candidate_crosswalk=args.builder_base_path_candidate_crosswalk,
         )
     except Sc6PreviewError as exc:
         print(f"SC6 PREVIEW AUDIT FAILED: {exc}", file=sys.stderr)

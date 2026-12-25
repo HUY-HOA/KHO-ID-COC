@@ -3,6 +3,7 @@ const DEFAULT_REPOSITORY = "KHO-ID-COC";
 const DEFAULT_REF = "main";
 const VERSION_PATTERN = /^[0-9]+\.[0-9]+\.[0-9]+$/;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/i;
+const RETRYABLE_HTTP_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
 
 function safeRelativePath(value) {
   if (typeof value !== "string" || value.length === 0) {
@@ -52,6 +53,8 @@ export class GitHubStaticArchiveClient {
     ref = DEFAULT_REF,
     version = null,
     fetchImpl = globalThis.fetch,
+    maxRetries = 2,
+    retryBaseDelayMs = 250,
   } = {}) {
     if (typeof fetchImpl !== "function") {
       throw new TypeError("A Fetch-compatible fetch implementation is required.");
@@ -62,6 +65,12 @@ export class GitHubStaticArchiveClient {
     if (!/^[A-Za-z0-9._/-]+$/.test(ref) || ref.includes("..")) {
       throw new TypeError("Invalid Git reference.");
     }
+    if (!Number.isInteger(maxRetries) || maxRetries < 0 || maxRetries > 5) {
+      throw new RangeError("maxRetries must be an integer from 0 to 5.");
+    }
+    if (!Number.isFinite(retryBaseDelayMs) || retryBaseDelayMs < 0 || retryBaseDelayMs > 5000) {
+      throw new RangeError("retryBaseDelayMs must be between 0 and 5000 milliseconds.");
+    }
     if (version !== null && !VERSION_PATTERN.test(String(version))) {
       throw new TypeError("Catalog version must use X.Y.Z format.");
     }
@@ -71,6 +80,8 @@ export class GitHubStaticArchiveClient {
     this.ref = ref;
     this.version = version === null ? null : String(version);
     this.fetchImpl = fetchImpl;
+    this.maxRetries = maxRetries;
+    this.retryBaseDelayMs = retryBaseDelayMs;
     this.jsonCache = new Map();
     this.catalogPromise = null;
     this.globalIndexPromises = new Map();
@@ -82,12 +93,36 @@ export class GitHubStaticArchiveClient {
     return `https://raw.githubusercontent.com/${this.owner}/${this.repository}/${this.ref}/${encoded}`;
   }
 
+  async _fetchWithRetry(url, options = {}) {
+    for (let attempt = 0; attempt <= this.maxRetries; attempt += 1) {
+      let response;
+      try {
+        response = await this.fetchImpl(url, options);
+      } catch (error) {
+        if (attempt >= this.maxRetries) throw error;
+        await new Promise((resolve) =>
+          setTimeout(resolve, Math.min(this.retryBaseDelayMs * (2 ** attempt), 5000))
+        );
+        continue;
+      }
+
+      if (response?.ok) return response;
+      if (!RETRYABLE_HTTP_STATUSES.has(response?.status) || attempt >= this.maxRetries) {
+        return response;
+      }
+      await new Promise((resolve) =>
+        setTimeout(resolve, Math.min(this.retryBaseDelayMs * (2 ** attempt), 5000))
+      );
+    }
+    return null;
+  }
+
   async _json(path) {
     const safePath = safeRelativePath(path);
     if (this.jsonCache.has(safePath)) return this.jsonCache.get(safePath);
 
     const request = (async () => {
-      const response = await this.fetchImpl(this._rawUrl(safePath), {
+      const response = await this._fetchWithRetry(this._rawUrl(safePath), {
         method: "GET",
         headers: { Accept: "application/json" },
       });
@@ -526,7 +561,7 @@ export class GitHubStaticArchiveClient {
     if (!SHA256_PATTERN.test(sha256)) throw new Error("Asset has no valid SHA-256.");
     const catalog = await this._catalog(version ?? this.version);
     const storagePath = safeRelativePath(asset.storage_path);
-    const response = await this.fetchImpl(
+    const response = await this._fetchWithRetry(
       this._rawUrl(catalog.versionRoot + storagePath),
       { method: "GET" }
     );

@@ -1,0 +1,119 @@
+name: Preview all 125 primary Builder Base level exports
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  preview-builder-base-levels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile and run focused SC v6 regression tests
+        run: |
+          python3 -m py_compile scripts/build-sc6-export-contact-sheets.py
+          python3 tests/test-build-sc6-export-contact-sheets.py -v
+
+      - name: Render exact Builder Base primary level exports from the audited crosswalk
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/build-sc6-export-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/builder-base-all-level-preview \
+            --report artifacts/builder-base-all-level-preview-report.json \
+            --scale 0.6 \
+            --max-animation-samples 2 \
+            --builder-base-level-crosswalk data/exports/19.32.2/builder-base-level-export-crosswalk.csv
+
+      - name: Validate all 125 primary level references and visual preview output
+        run: |
+          python3 - <<'PY'
+          import json
+          from collections import defaultdict
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/builder-base-all-level-preview-report.json").read_text(encoding="utf-8"))
+          summary = report["summary"]
+          containers = report["containers"]
+          evidence = [item for container in containers for item in container.get("requestedExportEvidence", [])]
+          direct = [item for item in evidence if item.get("identityContextStatus") == "direct_global_id"]
+          continuation = [item for item in evidence if item.get("identityContextStatus") == "continuation_row"]
+          by_id = defaultdict(list)
+          for item in evidence:
+              by_id[item.get("anchorGlobalIdContextOnly")].append(item)
+          checks = {
+              "crosswalk_selects_exactly_two_containers": summary["scCandidates"] == 2 and len(containers) == 2,
+              "both_container_binaries_have_registry_size_and_sha256_verified": summary["integrityVerifiedBinaries"] == 2,
+              "both_containers_parse_as_sc_v6": summary["parsedV6Containers"] == 2 and summary["v6ParseFailures"] == 0,
+              "exactly_125_unique_level_exports_requested": summary["requestedBuilderBaseLevelExports"] == 125,
+              "all_125_exact_exports_exist_in_scindex_and_render_catalog": summary["matchedBuilderBaseLevelExports"] == 125 and summary["missingBuilderBaseLevelExports"] == 0,
+              "all_125_source_evidence_rows_retained": len(evidence) == 125,
+              "13_direct_globalid_anchor_rows": len(direct) == 13 and all(item.get("globalId") for item in direct),
+              "112_continuation_rows_keep_globalid_null": len(continuation) == 112 and all(item.get("globalId") is None for item in continuation),
+              "continuation_rows_keep_anchor_id_as_context_only": all(item.get("anchorGlobalIdContextOnly") for item in continuation),
+              "13_entities_have_complete_declared_level_coverage": len(by_id) == 13 and all(sorted(item.get("buildingLevel") for item in levels) == list(range(1, levels[0].get("buildingLevelCount", 0) + 1)) for levels in by_id.values()),
+              "all_source_rows_and_level_pairs_are_unique": len({(item.get("sourceFile"), item.get("sourceRowIndex")) for item in evidence}) == 125 and len({(item.get("anchorGlobalIdContextOnly"), item.get("buildingLevel")) for item in evidence}) == 125,
+              "both_containers_have_successful_visual_previews": summary["previewBuiltContainers"] == 2 and all(container.get("previewImageCount", 0) > 0 for container in containers),
+              "no_external_texture_dependency_blocks": summary["dependencyBlockedContainers"] == 0,
+              "no_parse_or_render_failures": summary["v6ParseFailures"] == 0 and summary["resourceRenderFailures"] == 0 and summary["partialRenderContainers"] == 0,
+              "preview_does_not_create_mapping_or_runtime_approval": report["sourceModified"] is False and report["artworkMappingsCreated"] == 0 and report["runtimeApprovalChanged"] is False,
+          }
+          print(json.dumps({
+              "checks": checks,
+              "summary": summary,
+              "containers": [{
+                  "storagePath": item["storagePath"],
+                  "sizeBytes": item["sizeBytes"],
+                  "sha256": item["sha256"],
+                  "requestedBuilderBaseLevelExportCount": item["requestedBuilderBaseLevelExportCount"],
+                  "requestedBuilderBaseContinuationExportCount": item["requestedBuilderBaseContinuationExportCount"],
+                  "matchedRequestedExportCount": item["matchedRequestedExportCount"],
+                  "renderedResourceCount": item["renderedResourceCount"],
+                  "previewImageCount": item.get("previewImageCount", 0),
+                  "previewStatus": item.get("previewStatus"),
+                  "dependencyStatus": item.get("dependencyStatus")
+              } for item in containers],
+              "directAnchorRows": len(direct),
+              "continuationRows": len(continuation)
+          }, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Builder Base 125-level preview failed one or more strict checks")
+          PY
+
+      - name: Upload Builder Base level previews and full evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: builder-base-all-level-preview-${{ github.sha }}
+          path: |
+            artifacts/builder-base-all-level-preview/
+            artifacts/builder-base-all-level-preview-report.json
+          if-no-files-found: error
+          retention-days: 14

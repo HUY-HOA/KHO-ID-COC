@@ -9,6 +9,10 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 **Phân biệt nguồn:** ID/game data lấy từ APK; binary artwork bổ sung dùng file APK hoặc nguồn Supercell chính thức có thể truy xuất. Repository bên thứ ba/Wiki không được dùng làm bằng chứng để gắn mapping VERIFIED.
 
 > Đây là kho độc lập, không phải sản phẩm hoặc kho lưu trữ được Supercell chứng thực. Quyền phân phối/tái sử dụng ảnh, mô hình, texture, audio và dữ liệu game phải được kiểm tra riêng. Không công khai tài nguyên khi quyền chia sẻ chưa rõ.
+>
+> **Trạng thái phát hành cộng đồng (25/12/2026): CHƯA ĐƯỢC XÁC NHẬN QUYỀN TÁI PHÂN PHỐI.** Repository đang public không đồng nghĩa mọi dữ liệu, mã nguồn hoặc binary trong đó được cấp giấy phép mở. Xem [COMMUNITY-RELEASE-STATUS.md](COMMUNITY-RELEASE-STATUS.md), [COMMUNITY-DATA-POLICY.md](COMMUNITY-DATA-POLICY.md) và [LICENSE-STATUS.md](LICENSE-STATUS.md) trước khi sao chép hoặc đóng gói dữ liệu.
+>
+> This material is unofficial and is not endorsed by Supercell. For more information see [Supercell's Fan Content Policy](https://supercell.com/en/fan-content-policy/).
 
 ## Phạm vi
 
@@ -29,9 +33,24 @@ Kho dữ liệu gốc là GitHub repository HUY-HOA/KHO-ID-COC, branch main. Web
 
 Client đọc data/latest.json để xác định fingerprint đang hoạt động, tra GlobalID/asset-map theo manifest, giữ unresolved riêng và kiểm tra SHA-256 trước khi đưa binary vào cache. Repository phải public để dùng raw anonymous URLs; không nhúng GitHub PAT/token vào frontend hoặc APK.
 
+## Bắt đầu sử dụng kho
+
+**Catalog đang hoạt động (GitHub Raw):**
+`https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/data/latest.json`
+
+Các điểm vào tích hợp:
+- **PWA source:** [docs/community/index.html](docs/community/index.html) — mã nguồn giao diện tĩnh; chưa xác nhận một URL GitHub Pages đang hoạt động.
+- **Website / Discord bot:** [JavaScript client](integrations/javascript/coc-id-archive.mjs).
+- **Android app:** [Kotlin client](integrations/android/GitHubStaticArchiveClient.kt) — thư viện tích hợp, không phải APK đã build.
+- **Hướng dẫn tiếng Việt:** [Hướng dẫn sử dụng kho](docs/HUONG-DAN-SU-DUNG-KHO-ID.md).
+
+Có thể đọc catalog và dùng JavaScript/Kotlin client ngay từ repository public qua GitHub Raw, không cần Cloudflare proxy. Website PWA cần bật hosting tĩnh trước khi có URL công khai; APK CoC ID LIO cần source project Android để tích hợp và build riêng. Coverage catalog vẫn `partial`; xem các trạng thái unresolved trước khi dùng binary/artwork.
+
 ## Tài liệu quan trọng
 
 - [Danh mục dữ liệu đã trích xuất từ APK — bản tiếng Việt dễ hiểu](docs/DANH-MUC-DU-LIEU-APK.md)
+- [Hướng dẫn sử dụng kho ID cho website, Android và Discord](docs/HUONG-DAN-SU-DUNG-KHO-ID.md)
+- [Kế hoạch hoàn tất truy xuất APK và các phần còn thiếu](docs/REMAINING-APK-EXTRACTION.md)
 1. [Yêu cầu gốc và quy tắc tiếp tục](PROJECT-REQUIREMENTS.md)
 2. [Sổ nối tiếp hội thoại](docs/CHAT-CONTINUITY.md)
 3. [Trạng thái kỹ thuật hiện tại](docs/CURRENT-STATUS.md)
@@ -45,6 +64,7 @@ Client đọc data/latest.json để xác định fingerprint đang hoạt độ
 11. [Audit phạm vi và provenance của toàn bộ GlobalID](docs/GLOBAL-ID-REFERENCE-AUDIT.md)
 12. [Thông báo giấy phép và dependency bên thứ ba](THIRD-PARTY-NOTICES.md)
 13. [Audit coverage và các mục APK còn thiếu](docs/APK-COVERAGE-AUDIT.md)
+14. [Kiểm toán khoảng trống APK — batch 25/12/2026](docs/reviews/FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
@@ -156,7 +176,7 @@ Lệnh tự đọc data/latest.json; có thể chỉ định `--version-root dat
 
 ## Chạy quy trình và kiểm tra
 
-Workflow xử lý catalog có thể chạy thủ công từ nhánh `main`; ngoài ra có trigger push chỉ theo dõi `docs/APK-EXTRACTION-REQUEST.json` để thực hiện một lượt rebuild có chủ đích. Commit tài liệu/code thông thường không tự chạy trích xuất APK. Website CoC ID LIO không nhận APK game tải lên và không phân phối APK gốc; GitHub Actions lấy APK nguồn từ GitHub Release, xử lý và công bố catalog đã kiểm tra vào `data/generated/` cùng `data/latest.json`. Website đọc dữ liệu đã công bố qua Cloudflare Worker. Quy trình gồm:
+Workflow xử lý catalog có thể chạy thủ công từ nhánh `main`; ngoài ra có trigger push chỉ theo dõi `docs/APK-EXTRACTION-REQUEST.json` để thực hiện một lượt rebuild có chủ đích. Commit tài liệu/code thông thường không tự chạy trích xuất APK. Website CoC ID LIO không nhận APK game tải lên và không phân phối APK gốc; GitHub Actions lấy APK nguồn từ GitHub Release, xử lý và công bố catalog đã kiểm tra vào `data/generated/` cùng `data/latest.json`. Website/PWA, Android và Discord bot đọc dữ liệu đã công bố trực tiếp từ GitHub Raw qua SDK tương ứng; không cần lớp API proxy trung gian. Quy trình gồm:
 1. Tải đúng APK theo release và xác minh SHA.
 2. Lập inventory toàn bộ APK.
 3. Giải nén bảng CSV, SCINDEX và assets.scdb.
@@ -180,7 +200,7 @@ Không coi quy trình là thành công chỉ vì có commit script. Chỉ xác n
 
 ## Chế độ Public/Private
 
-Repo có thể để public để làm thư viện cộng đồng, hoặc đổi sang private trong GitHub Settings khi bạn chỉ muốn dùng cá nhân. Không cần thiết kế lại catalog khi đổi visibility. Khi repo private, không nhúng GitHub token vào APK; dùng backend có xác thực hoặc Cloudflare R2/Worker với quyền truy cập được kiểm soát.
+Repo có thể để public để làm thư viện cộng đồng, hoặc đổi sang private trong GitHub Settings khi bạn chỉ muốn dùng cá nhân. Không cần thiết kế lại catalog khi đổi visibility. Khi repo private, raw URLs ẩn danh không còn đọc được. Không nhúng GitHub PAT/token vào APK; giữ repository public cho kiến trúc direct-read hiện tại. Chuyển sang private cần một thiết kế quyền truy cập riêng và được cho phép trước.
 
 ## Cập nhật phiên bản mới
 
@@ -289,7 +309,7 @@ python3 scripts/query-3d-assets.py --search barbarian --limit 100
 
 Only the stored-only result set contains binaries that passed repository size/SHA-256 verification. Metadata-only references remain visible by default. The current source report covers 1,472 exact sc3d references for 339 direct GlobalIDs from logic/skins; it is not a complete 3D index for every game category.
 
-The API endpoint is GET /v1/lookup/3d-assets?global_id=52000000. Android/Kotlin and Dart clients expose lookup3dAssets() and guarded download3dAsset(); the community browser shows the same source references and only offers a binary link when the API marks it downloadable.
+With the current direct-GitHub architecture, there is no active `/v1/lookup/3d-assets` endpoint. Create one `GitHubStaticArchiveClient` instance in the Android or JavaScript app, then call `archive.lookup3dAssets("52000000")`; clients read the version-pinned 3D crosswalk from GitHub Raw and only allow downloads for binaries marked stored and SHA-256 verified. Metadata-only rows remain visible but are not downloadable. See [the integration guide](docs/INTEGRATION.md).
 
 ## Canonical artwork item registry — APK identity seed
 
@@ -372,24 +392,22 @@ The APK-backed numeric VillageType selector is now decoded from the same-build \
 - Integration overview: [docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md](docs/COMMUNITY-ARCHIVE-AND-ANDROID-INTEGRATION.md).
 - Current exact asset references on the working catalog branch: **14,167 matched / 3 unresolved** out of 14,170. The three Town Hall base exports remain unresolved until their exact container is proven.
 
-The community browser/PWA is already served by Cloudflare Workers. The read-only API Worker exposes centralized search and lookup; KV caches results and D1 stores catalog version history. R2 is not enabled and is not required for this public delivery path. Do not embed a personal token in an APK.
+## Tích hợp trực tiếp từ GitHub
 
+Repository `HUY-HOA/KHO-ID-COC`, nhánh `main`, là nguồn dữ liệu gốc. Catalog versioned được phục vụ trực tiếp qua GitHub Raw:
 
-## Live community browser and API
+```text
+https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/data/latest.json
+```
 
-- Community browser/PWA: https://coc-id-lio-community.coc-id-lio.workers.dev/community/
-- Read-only API health: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/health
-- Latest catalog: https://coc-id-lio-api.coc-id-lio.workers.dev/v1/catalog/latest
-- GlobalID search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/global-ids?q=Town%20Hall&limit=30`
-- One-call GlobalID detail: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/global-id?value=1000001`
-- ShortID/UUID/path lookup: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/asset-identifier?namespace=short_id&value=3788967`
-- TID localization: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/localization?tid=TID_BUILDING_CANNON&language=vi` (returns exact source text, e.g. Đại bác, with row provenance)
-- Game entity search: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/search/game-entities?q=Barbarian&category=troops`
-- Game entity profile: `GET https://coc-id-lio-api.coc-id-lio.workers.dev/v1/lookup/game-entity?value=4000000&category=troops` (all levels with source row provenance)
-- Game entity groups: 26 APK-backed category views are present in the GitHub-generated index and API source. The deployed Cloudflare Worker remains on the previous category set until the separate Cloudflare rollout is completed.
-- OpenAPI contract: [integrations/openapi.yaml](integrations/openapi.yaml)
-- Integration: [Android client](integrations/android/README.md) · [API details](docs/INTEGRATION.md)
+- JavaScript (website và bot Discord): [integrations/javascript/README.md](integrations/javascript/README.md) — dùng `GitHubStaticArchiveClient`.
+- Android: [integrations/android/README.md](integrations/android/README.md) — dùng `GitHubStaticArchiveClient.kt`.
+- Community PWA: [docs/community](docs/community/) — đọc catalog trực tiếp từ GitHub.
+- Kiến trúc và manifest: [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
+Ứng dụng đọc `data/latest.json` để xác định fingerprint đang hoạt động, sau đó tải đúng manifest/chunk cần thiết. Binary chỉ được đưa vào cache khi đúng đường dẫn, kích thước và SHA-256. Repository cần public để dùng raw URLs ẩn danh; không nhúng token vào APK.
+
+Cloudflare Worker/KV/D1/R2 không nằm trong luồng đọc catalog hiện hành. Mã community PWA và SDK đã được cập nhật theo direct-read; trạng thái xuất bản website công khai là một việc riêng, không được suy ra từ việc có mã trong repository.
 
 ## Bảo toàn nguồn cấu trúc raw
 

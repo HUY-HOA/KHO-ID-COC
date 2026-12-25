@@ -1,0 +1,96 @@
+name: Audit SC container external SCTX dependencies
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-sc-sctx-external-textures.py"
+      - "tests/test-audit-sc-sctx-external-textures.py"
+      - ".github/workflows/audit-sc-sctx-external-textures.yml"
+      - "scripts/audit-sc-container-versions.py"
+      - "data/generated/19.32.2/attachment-assets/manifest.json"
+      - "data/generated/19.32.2/attachment-assets/sctx-audit-report.json"
+      - "data/generated/19.32.2/attachment-assets/files/sc/**"
+      - "data/generated/19.32.2/attachment-assets/files/ui/sc/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  audit-sc-sctx-dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 parser dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile auditor and run regression tests
+        run: |
+          python3 -m py_compile scripts/audit-sc-sctx-external-textures.py
+          python3 tests/test-audit-sc-sctx-external-textures.py -v
+
+      - name: Parse every SC container and trace exact SCTX sidecar paths
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/audit-sc-sctx-external-textures.py \
+            --catalog-root data/generated/19.32.2 \
+            --output artifacts/sc-sctx-dependency-audit.json \
+            --strict
+
+      - name: Validate complete read-only container and sidecar accounting
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/sc-sctx-dependency-audit.json").read_text(encoding="utf-8"))
+          summary = report["summary"]
+          assert summary["scCandidates"] == 341, summary
+          assert summary["sctxCandidates"] == 781, summary
+          assert summary["scIntegrityVerifiedCount"] == 341, summary
+          assert summary["scIntegrityFailureCount"] == 0, summary
+          assert (
+              summary["scV6ParsedCount"]
+              + summary["scV6TexturesOnlyFallbackCount"]
+              + summary["scV6ParseFailureCount"]
+              == summary["scV6HeaderCount"]
+          ), summary
+          assert summary["scV6ParseFailureCount"] == 0, summary
+          assert summary["scHeaderClassifiedCount"] == 341, summary
+          assert summary["sctxIntegrityVerifiedByPriorAuditCount"] == 781, summary
+          assert summary["sctxIntegrityAuditMismatchCount"] == 0, summary
+          assert summary["exactVerifiedSctxReferenceRows"] + summary["unresolvedSctxReferenceRows"] == summary["externalSctxReferenceRows"], summary
+          assert report["summary"]["sourceBytesModified"] is False, summary
+          assert summary["artworkMappingsCreated"] == 0, summary
+          assert summary["runtimeApprovalsChanged"] == 0, summary
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload SC/SCTX dependency crosswalk
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-sc-sctx-dependency-audit
+          path: artifacts/sc-sctx-dependency-audit.json
+          if-no-files-found: error
+          retention-days: 14

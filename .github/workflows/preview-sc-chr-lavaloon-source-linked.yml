@@ -1,0 +1,117 @@
+name: Preview source-linked Lavaloon projectile assets without GlobalID
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/complete-apk-extraction-gaps-2026-12-23
+    paths:
+      - ".github/workflows/preview-sc-chr-lavaloon-source-linked.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-heavy-data-jobs
+  cancel-in-progress: false
+
+jobs:
+  preview-chr-lavaloon-source-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile and run focused SC v6 regression tests
+        run: |
+          python3 -m py_compile scripts/build-sc6-export-contact-sheets.py
+          python3 tests/test-build-sc6-export-contact-sheets.py
+
+      - name: Render exact Lavaloon projectile exports without adding GlobalIDs
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/build-sc6-export-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/sc-chr-lavaloon-source-linked-preview \
+            --report artifacts/sc-chr-lavaloon-source-linked-preview-report.json \
+            --scale 0.6 \
+            --max-animation-samples 3 \
+            --only-storage-path attachment-assets/files/sc/chr_lavaloon.sc \
+            --no-global-id-source-links
+
+      - name: Validate direct-source provenance and read-only preview
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/sc-chr-lavaloon-source-linked-preview-report.json").read_text())
+          summary = report["summary"]
+          container = report["containers"][0]
+          evidence = container.get("requestedExportEvidence", [])
+          expected = {
+              "lavaloon_sour_ground_crack",
+              "lavaloon_pup_projectile",
+          }
+          actual = {item.get("exportName") for item in evidence}
+          checks = {
+              "exactly_one_selected_container": summary["scCandidates"] == 1,
+              "binary_size_and_sha256_verified": summary["integrityVerifiedBinaries"] == 1,
+              "container_parsed_as_sc_v6": summary["parsedV6Containers"] == 1,
+              "no_direct_globalid_candidate_claimed": summary["directItemExportCandidateContainers"] == 0,
+              "one_no_globalid_source_link_candidate_container": summary["noGlobalIdSourceExportCandidateContainers"] == 1,
+              "exactly_two_unique_exports_requested": container["requestedNoGlobalIdSourceExportCount"] == 2,
+              "all_26_source_evidence_rows_retained": len(evidence) == 26,
+              "expected_export_names_match_exactly": actual == expected,
+              "no_globalids_in_evidence": all(item.get("globalId") is None and item.get("identityContextStatus") == "no_direct_global_id" for item in evidence),
+              "all_evidence_from_direct_source_fields": all(item.get("referenceOrigin") == "direct_source_field" for item in evidence),
+              "all_sources_are_projectile_logic_rows": all(item.get("sourceTable") == "logic/projectiles" for item in evidence),
+              "all_two_source_exports_found": summary["matchedNoGlobalIdSourceExports"] == 2 and summary["missingNoGlobalIdSourceExports"] == 0,
+              "no_dependency_blocked_container": summary["dependencyBlockedContainers"] == 0,
+              "no_render_failures": summary["resourceRenderFailures"] == 0 and summary["partialRenderContainers"] == 0,
+              "source_not_modified": report["sourceModified"] is False,
+              "no_artwork_mapping_or_runtime_approval": report["artworkMappingsCreated"] == 0 and report["runtimeApprovalChanged"] is False,
+          }
+          print(json.dumps({"checks": checks, "summary": summary, "container": {
+              "path": container["storagePath"],
+              "sizeBytes": container["sizeBytes"],
+              "sha256": container["sha256"],
+              "sourceEvidenceRows": len(evidence),
+              "requestedNoGlobalIdSourceExportCount": container["requestedNoGlobalIdSourceExportCount"],
+              "renderedResources": container["renderedResourceCount"],
+              "dependencyStatus": container["dependencyStatus"],
+              "previewStatus": container["previewStatus"]
+          }}, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("chr_lavaloon.sc source-linked preview did not pass all strict checks")
+          PY
+
+      - name: Upload source-linked Lavaloon projectile previews and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sc-chr-lavaloon-source-linked-preview-${{ github.sha }}
+          path: |
+            artifacts/sc-chr-lavaloon-source-linked-preview/
+            artifacts/sc-chr-lavaloon-source-linked-preview-report.json
+          if-no-files-found: error
+          retention-days: 14

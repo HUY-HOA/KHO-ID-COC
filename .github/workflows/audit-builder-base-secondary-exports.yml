@@ -1,0 +1,137 @@
+name: Audit Builder Base secondary export SCINDEX coverage
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-builder-base-secondary-exports.py"
+      - "tests/test-audit-builder-base-secondary-exports.py"
+      - ".github/workflows/audit-builder-base-secondary-exports.yml"
+      - "data/exports/19.32.2/asset-reference-index.csv"
+      - "data/exports/19.32.2/builder-base-level-export-crosswalk.csv"
+      - "data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv"
+      - "data/exports/19.32.2/builder-base-secondary-export-candidate-usage-evidence.csv"
+      - "data/generated/19.32.2/assetdata-links/manifest.json"
+      - "data/generated/19.32.2/assetdata-links/tables/movie-clip/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-secondary-export-audit
+  cancel-in-progress: false
+
+jobs:
+  audit-builder-base-secondary-exports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile audit and tests
+        run: |
+          python3 -m py_compile scripts/audit-builder-base-secondary-exports.py
+          python3 tests/test-audit-builder-base-secondary-exports.py -v
+
+      - name: Rebuild crosswalk from all 26,675 movie-clip SCINDEX rows
+        run: |
+          python3 scripts/audit-builder-base-secondary-exports.py \
+            --exports-root data/exports/19.32.2 \
+            --version-root data/generated/19.32.2 \
+            --output-csv /tmp/builder-base-secondary-export-crosswalk.csv \
+            --summary-json /tmp/builder-base-secondary-export-summary.json \
+            --output-name-candidates-csv /tmp/builder-base-secondary-export-path-candidates.csv \
+            --output-candidate-usage-evidence-csv /tmp/builder-base-secondary-export-candidate-usage-evidence.csv
+
+      - name: Verify deterministic match against committed crosswalk
+        run: |
+          cmp /tmp/builder-base-secondary-export-crosswalk.csv \
+            data/exports/19.32.2/builder-base-secondary-export-crosswalk.csv
+          cmp /tmp/builder-base-secondary-export-path-candidates.csv \
+            data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv
+          cmp /tmp/builder-base-secondary-export-candidate-usage-evidence.csv \
+            data/exports/19.32.2/builder-base-secondary-export-candidate-usage-evidence.csv
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("/tmp/builder-base-secondary-export-summary.json").read_text())
+          assert summary["source_reference_rows"] == 335, summary
+          assert summary["unique_container_export_pairs"] == 228, summary
+          assert summary["exact_scindex_pairs"] == 183, summary
+          assert summary["missing_exact_scindex_pairs"] == 45, summary
+          assert summary["ambiguous_scindex_pairs"] == 0, summary
+          assert summary["missing_pairs_with_same_export_name_in_other_path"] + summary["missing_pairs_with_no_movie_clip_name_match_anywhere"] == 45, summary
+          assert summary["movie_clip_scindex_rows_scanned"] == 26675, summary
+          candidates = json.loads(Path("/tmp/builder-base-secondary-export-summary.json").read_text())
+          candidate_rows = list(__import__("csv").DictReader(Path("/tmp/builder-base-secondary-export-path-candidates.csv").open(encoding="utf-8", newline="")))
+          assert len(candidate_rows) == 51, len(candidate_rows)
+          assert all(row["exact_pair_status"] == "NO_EXACT_PAIR" for row in candidate_rows)
+          assert all(row["decision_status"] == "UNREVIEWED_DO_NOT_MAP" for row in candidate_rows)
+          candidate_paths = {path: sum(1 for row in candidate_rows if row["candidate_swf_path"] == path)
+                             for path in {row["candidate_swf_path"] for row in candidate_rows}}
+          assert candidate_paths == {"sc/buildings.sc": 24, "sc/building_bases.sc": 27}, candidate_paths
+          assert summary.get("name_only_candidate_crosswalk_rows", 51) == 51, summary
+          usage = summary["candidate_usage_evidence"]
+          assert usage["candidate_rows"] == 51, usage
+          assert usage["candidate_rows_with_same_path_exact_source_use"] == 22, usage
+          assert usage["candidate_rows_without_same_path_exact_source_use"] == 29, usage
+          assert usage["candidate_rows_used_by_other_global_ids"] == 22, usage
+          assert usage["candidate_source_reference_rows_across_all_source_tables"] == 212, usage
+          assert usage["direct_swf_reference_counts_by_container"] == {
+              "sc/building_bases.sc": 1, "sc/buildings.sc": 559
+          }, usage
+          print(json.dumps({"summary": summary, "candidate_path_counts": candidate_paths}, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Diagnose candidate usage CSV difference # verify reproducible source labels and levels
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import csv
+          from pathlib import Path
+          generated = Path("/tmp/builder-base-secondary-export-candidate-usage-evidence.csv")
+          committed = Path("data/exports/19.32.2/builder-base-secondary-export-candidate-usage-evidence.csv")
+          if not generated.exists() or not committed.exists():
+              print("Candidate usage CSV unavailable for comparison")
+              raise SystemExit(0)
+          def load(path):
+              with path.open(encoding="utf-8", newline="") as stream:
+                  return list(csv.DictReader(stream))
+          left, right = load(generated), load(committed)
+          print(f"generated_rows={len(left)} committed_rows={len(right)}")
+          for index, (a, b) in enumerate(zip(left, right), 1):
+              for key in a:
+                  if a.get(key) != b.get(key):
+                      print({
+                          "row": index,
+                          "column": key,
+                          "generated": str(a.get(key))[:400],
+                          "committed": str(b.get(key))[:400],
+                          "generated_length": len(str(a.get(key))),
+                          "committed_length": len(str(b.get(key))),
+                      })
+                      raise SystemExit(0)
+          if len(left) != len(right):
+              print("row_count_diff")
+          else:
+              print("No row-value difference; byte-level serialization difference only")
+          PY
+
+      - name: Upload regenerated audit summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: builder-base-secondary-export-scindex-audit
+          path: |
+            /tmp/builder-base-secondary-export-summary.json
+            /tmp/builder-base-secondary-export-crosswalk.csv
+            /tmp/builder-base-secondary-export-path-candidates.csv
+            /tmp/builder-base-secondary-export-candidate-usage-evidence.csv
+          if-no-files-found: error
+          retention-days: 14

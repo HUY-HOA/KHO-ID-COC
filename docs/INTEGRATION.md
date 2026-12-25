@@ -25,6 +25,14 @@ HUY-HOA/KHO-ID-COC (main)
 
 Tài liệu Worker cũ được giữ trong lịch sử để truy vết, không phải hướng tích hợp đang dùng.
 
+
+### Trạng thái triển khai giao diện và Android host
+
+- PWA source nằm tại `docs/community/` (index, JavaScript, CSS, manifest và service worker). Đây là source giao diện tĩnh; chưa có bằng chứng GitHub Pages đã publish một URL công khai đang hoạt động. Không gọi source folder là website đã deploy.
+- `integrations/javascript/coc-id-archive.mjs` là client dùng được cho browser/Node/Discord; repository public cung cấp catalog qua GitHub Raw.
+- `integrations/android/GitHubStaticArchiveClient.kt` là SDK source để copy vào Android app hiện hữu. Repository này không chứa Gradle app project/AndroidManifest/source app của CoC ID LIO và chưa có APK sản phẩm build từ SDK.
+- Live smoke test chạy ở CI phải ghim vào SHA commit đang kiểm tra (không đọc nhầm `main` khi kiểm tra PR). Nó kiểm tra CORS, GlobalID, category, ShortID, UUID, path, localization, 3D lookup và stored asset metadata.
+
 ## 2. Xác định version đang hoạt động
 
 Đọc file:

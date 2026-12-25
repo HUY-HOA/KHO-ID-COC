@@ -32,5 +32,7 @@ jobs:
         run: node --check integrations/javascript/coc-id-archive.mjs
       - name: Run static catalog client tests
         run: node --test tests/test-github-static-client.mjs
-      - name: Smoke test live GitHub catalog and browser CORS
+      - name: Smoke test the exact workflow commit on GitHub Raw and browser CORS
+        env:
+          COC_CATALOG_REF: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node tests/smoke-github-static-catalog.mjs

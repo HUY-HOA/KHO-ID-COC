@@ -1,0 +1,130 @@
+name: Preview Builder Base alternate-path candidates (unapproved)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-builder-base-path-candidate-preview
+  cancel-in-progress: false
+
+jobs:
+  preview-builder-base-path-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt offscreen runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libgl1 libxkbcommon-x11-0
+
+      - name: Install pinned SC v6 preview dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow zstandard==0.26.0 texture2ddecoder==1.0.6 flatbuffers "PyQt6>=6.7,<7"
+          python3 -m pip install --disable-pip-version-check "git+https://github.com/obus-globus/sc5-parser.git@9108080256a0df6cd772d81afdbc26047d79d78d"
+          python3 -m pip install --disable-pip-version-check --no-deps "git+https://github.com/rawnullbyte/SC-Studio.git@be656dcd12ac88d1ca7986c8985dacb812bf9506"
+
+      - name: Compile and run focused preview regression tests
+        run: |
+          python3 -m py_compile scripts/build-sc6-export-contact-sheets.py
+          python3 tests/test-build-sc6-export-contact-sheets.py -v
+
+      - name: Regenerate source and candidate crosswalks and verify exact provenance
+        run: |
+          python3 -m py_compile scripts/audit-builder-base-secondary-exports.py
+          python3 tests/test-audit-builder-base-secondary-exports.py -v
+          python3 scripts/audit-builder-base-secondary-exports.py \
+            --exports-root data/exports/19.32.2 \
+            --version-root data/generated/19.32.2 \
+            --output-csv /tmp/builder-base-secondary-export-crosswalk.csv \
+            --summary-json /tmp/builder-base-secondary-export-summary.json \
+            --output-name-candidates-csv /tmp/builder-base-secondary-export-path-candidates.csv
+          cmp /tmp/builder-base-secondary-export-crosswalk.csv \
+            data/exports/19.32.2/builder-base-secondary-export-crosswalk.csv
+          cmp /tmp/builder-base-secondary-export-path-candidates.csv \
+            data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv
+
+      - name: Render candidate exports from alternate SC containers
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 scripts/build-sc6-export-contact-sheets.py \
+            --catalog-root data/generated/19.32.2 \
+            --registry data/generated/19.32.2/artwork-registry/registry.json \
+            --output-dir artifacts/builder-base-path-candidate-preview \
+            --report artifacts/builder-base-path-candidate-preview-report.json \
+            --scale 0.6 \
+            --max-animation-samples 2 \
+            --builder-base-path-candidate-crosswalk data/exports/19.32.2/builder-base-secondary-export-path-candidates.csv
+
+      - name: Validate candidate previews without promoting mappings
+        run: |
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+
+          report = json.loads(Path("artifacts/builder-base-path-candidate-preview-report.json").read_text(encoding="utf-8"))
+          summary = report["summary"]
+          containers = report["containers"]
+          evidence = [row for container in containers for row in container.get("requestedExportEvidence", [])]
+          path_counts = Counter(row["candidateSwfPath"] for row in evidence)
+          containers_by_path = {row["storagePath"]: row for row in containers}
+          checks = {
+              "two_candidate_sc_containers_selected": summary["scCandidates"] == 2 and len(containers) == 2,
+              "both_sc_binaries_hash_verified": summary["integrityVerifiedBinaries"] == 2,
+              "both_sc_v6_containers_parsed": summary["parsedV6Containers"] == 2 and summary["v6ParseFailures"] == 0,
+              "51_candidate_exports_requested": summary["requestedBuilderBasePathCandidateExports"] == 51,
+              "51_candidate_export_names_found": summary["matchedBuilderBasePathCandidateExports"] == 51 and summary["missingBuilderBasePathCandidateExports"] == 0,
+              "27_building_base_candidate_entries": path_counts["sc/building_bases.sc"] == 27,
+              "24_buildings_candidate_entries": path_counts["sc/buildings.sc"] == 24,
+              "all_51_candidate_evidence_rows_retained": len(evidence) == 51,
+              "all_candidate_rows_keep_globalid_null": all(row.get("globalId") is None for row in evidence),
+              "all_candidate_rows_remain_no_exact_pair": all(row.get("exactPairStatus") == "NO_EXACT_PAIR" for row in evidence),
+              "all_candidate_rows_remain_unreviewed": all(row.get("decisionStatus") == "UNREVIEWED_DO_NOT_MAP" and row.get("runtimeMappingStatus") == "NOT_CREATED" for row in evidence),
+              "both_containers_have_previews": summary["previewBuiltContainers"] == 2 and all(row.get("previewImageCount", 0) > 0 for row in containers),
+              "no_missing_dependencies": summary["dependencyBlockedContainers"] == 0,
+              "no_parser_or_renderer_failures": summary["v6ParseFailures"] == 0 and summary["resourceRenderFailures"] == 0 and summary["partialRenderContainers"] == 0,
+              "no_mapping_or_approval_changes": report["sourceModified"] is False and report["artworkMappingsCreated"] == 0 and report["runtimeApprovalChanged"] is False,
+          }
+          print(json.dumps({
+              "checks": checks,
+              "summary": summary,
+              "candidate_path_counts": dict(path_counts),
+              "containers": [{
+                  "storagePath": row["storagePath"],
+                  "sizeBytes": row["sizeBytes"],
+                  "sha256": row["sha256"],
+                  "requestedBuilderBasePathCandidateExportCount": row["requestedBuilderBasePathCandidateExportCount"],
+                  "matchedRequestedExportCount": row["matchedRequestedExportCount"],
+                  "renderedResourceCount": row["renderedResourceCount"],
+                  "previewImageCount": row.get("previewImageCount", 0),
+                  "dependencyStatus": row.get("dependencyStatus"),
+                  "previewStatus": row.get("previewStatus")
+              } for row in containers]
+          }, ensure_ascii=False, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Candidate path preview failed one or more strict checks")
+          PY
+
+      - name: Upload alternate-path candidate previews and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: builder-base-path-candidate-preview-${{ github.sha }}
+          path: |
+            artifacts/builder-base-path-candidate-preview/
+            artifacts/builder-base-path-candidate-preview-report.json
+            /tmp/builder-base-secondary-export-summary.json
+          if-no-files-found: error
+          retention-days: 14

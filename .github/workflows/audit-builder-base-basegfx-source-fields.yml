@@ -1,0 +1,78 @@
+name: Audit Builder Base BaseGfx source fields
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-builder-base-basegfx-source-fields.py"
+      - "tests/test-audit-builder-base-basegfx-source-fields.py"
+      - ".github/workflows/audit-builder-base-basegfx-source-fields.yml"
+      - "data/generated/19.32.2/tables/logic/buildings.json"
+      - "data/exports/19.32.2/builder-base-level-export-crosswalk.csv"
+      - "data/exports/19.32.2/asset-reference-index.csv"
+      - "data/exports/19.32.2/builder-base-basegfx-source-check.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coc-id-lio-builder-base-basegfx-audit
+  cancel-in-progress: false
+
+jobs:
+  audit-builder-base-basegfx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out APK catalog
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile and run focused regression tests
+        run: |
+          python3 -m py_compile scripts/audit-builder-base-basegfx-source-fields.py
+          python3 tests/test-audit-builder-base-basegfx-source-fields.py -v
+
+      - name: Rebuild 13-building BaseGfx evidence
+        run: |
+          python3 scripts/audit-builder-base-basegfx-source-fields.py \
+            --buildings-json data/generated/19.32.2/tables/logic/buildings.json \
+            --primary-crosswalk data/exports/19.32.2/builder-base-level-export-crosswalk.csv \
+            --asset-reference-index data/exports/19.32.2/asset-reference-index.csv \
+            --output-csv /tmp/builder-base-basegfx-source-check.csv \
+            --summary-json /tmp/builder-base-basegfx-summary.json
+
+      - name: Verify deterministic source-field crosswalk
+        run: |
+          cmp /tmp/builder-base-basegfx-source-check.csv \
+            data/exports/19.32.2/builder-base-basegfx-source-check.csv
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("/tmp/builder-base-basegfx-summary.json").read_text())
+          assert summary["builder_base_building_count"] == 13, summary
+          assert summary["primary_level_row_count"] == 125, summary
+          assert summary["nonempty_basegfx_row_count"] == 1, summary
+          assert summary["basegfx_sentinel_global_ids"] == ["1000043"], summary
+          assert len(summary["fully_blank_basegfx_global_ids"]) == 12, summary
+          assert summary["exportnamebase_source_rows"] == 93, summary
+          assert summary["exportnamebase_reference_rows"] == 93, summary
+          assert summary["runtime_mapping_created"] is False, summary
+          assert summary["asset_role_approval_created"] is False, summary
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload BaseGfx audit summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: builder-base-basegfx-source-audit
+          path: |
+            /tmp/builder-base-basegfx-summary.json
+            /tmp/builder-base-basegfx-source-check.csv
+          if-no-files-found: error
+          retention-days: 14
