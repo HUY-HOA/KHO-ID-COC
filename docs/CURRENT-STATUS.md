@@ -5,7 +5,7 @@
 > Đây là trạng thái vận hành mới nhất trên nhánh `main`; các phần sau là lịch sử và không được dùng thay cho snapshot này.
 
 - **Repository chuẩn:** `HUY-HOA/KHO-ID-COC`; nhánh dữ liệu chuẩn `main`.
-- **HEAD main đã xác minh:** `0193c6b21098052f174e385dba3e6d521854acb5`.
+- **HEAD main đã xác minh:** `1affd7aaae15681252f71780a5dc23bf477444a8`.
 - **Kiến trúc dữ liệu:** GitHub là kho gốc; website/Android/Discord đọc catalog versioned trực tiếp từ GitHub Raw. Cloudflare không nằm trong đường đọc/lưu trữ ID.
 - **Catalog active:** APK Android build 19.32.4, fingerprint 19.32.2, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
 - **Độ mới nguồn:** catalog hiện tại chưa được xác minh là bản Android mới nhất. Không đổi `data/latest.json` sang phiên bản mới chỉ dựa trên metadata của bên thứ ba; cần gói Android đúng nguồn và kiểm tra chữ ký/hash/fingerprint.
@@ -18,10 +18,13 @@
 | PR #14 — audit các khoảng trống APK | Đã merge vào `main` tại commit `c2d4bdbb692bb025253220be8f139e429ff2164c`. |
 | PR #16 — ID ↔ 2D ↔ 3D crosswalk và Pet Yak | Đã merge; dữ liệu Pet Yak, source provenance và audit crosswalk đã ở `main`. |
 | PR #17 — readiness audit và đồng bộ bằng chứng Pet Yak | Đã merge vào `main`; các kiểm thử hậu-merge Pet Yak và ID Lookup đã PASS. |
+| PR #18 — APK source intake hardening | Đã merge tại `1affd7aaae15681252f71780a5dc23bf477444a8`; actionlint, Python/Node syntax, inventory/3D contract và ID lookup CI đã PASS trên PR head. Không ingest APK mới và không đổi catalog pointer. |
 | PR #15 — GitHub Pages PWA | Vẫn mở, chưa merge và chưa deploy. Head hiện tại `4b48fb85d2a1192b2536d6aa0fc4d0a81491919f`; workflow validate [51915909346](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51915909346) PASS; deploy job SKIPPED đúng chủ ý. |
 | PR #10 / #11 | Vẫn mở và chưa được rebase/kiểm thử lại trên main hiện hành; không tự merge. |
 
 PR #15 đã bổ sung cổng default-deny: deploy chỉ được chạy khi chủ repository bật Pages, quyền phát hành đã được duyệt và đặt repository variable `COC_ID_LIO_PWA_RELEASE_APPROVED=true`. Cổng này hiện nằm trong nhánh PR, chưa nằm trên `main`.
+
+PR #18 đã đưa quy trình nạp APK có kiểm soát vào `main`: nhận nguồn Release tùy chọn (khuyến nghị private repo), kiểm tra SHA-256/ZIP/package/version/signature/fingerprint; publish mặc định tắt. Muốn cập nhật catalog phải đồng thời bật input `publish_to_main=true`, repository variable `COC_ID_LIO_CATALOG_PUBLISH_APPROVED=true` và cung cấp certificate SHA-256 đã xác minh độc lập. Cần xem `docs/APK-SOURCE-INTAKE.md`. Việc merge workflow không tự chạy extraction, không tự thêm APK và không thay `data/latest.json`.
 
 ### Coverage dữ liệu còn thiếu
 
