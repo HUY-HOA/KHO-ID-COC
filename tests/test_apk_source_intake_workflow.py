@@ -33,6 +33,11 @@ class APKSourceIntakeWorkflowTests(unittest.TestCase):
         self.assertIn('if [ "$actual_sha256" != "$normalized_expected_sha" ]; then', WORKFLOW)
         self.assertIn("unzip -tq .work/source.apk", WORKFLOW)
         self.assertIn("SOURCE_APK_SHA256=$actual_sha256", WORKFLOW)
+        self.assertIn('[[ "$APK_BUILD_VERSION" =~ ^[A-Za-z0-9._+-]+$ ]]', WORKFLOW)
+        self.assertIn('[[ "$EXPECTED_GAME_DATA_FINGERPRINT" =~ ^[A-Za-z0-9._-]+$ ]]', WORKFLOW)
+        self.assertIn('[[ -z "$EXPECTED_VERSION_CODE" || "$EXPECTED_VERSION_CODE" =~ ^[0-9]+$ ]]', WORKFLOW)
+        self.assertIn('echo "APK_BUILD_VERSION=$APK_BUILD_VERSION"', WORKFLOW)
+        self.assertNotIn('echo "APK_BUILD_VERSION=${{ inputs.apk_build_version }}"', WORKFLOW)
 
     def test_android_package_version_and_signer_are_checked(self):
         for token in (
