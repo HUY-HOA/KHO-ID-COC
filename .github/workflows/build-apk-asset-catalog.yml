@@ -4,6 +4,10 @@ name: Build APK-derived Clash of Clans ID catalog (2D + 3D)
 on:
   workflow_dispatch:
     inputs:
+      source_repository:
+        description: "Repository containing the source release (private repository recommended)"
+        required: true
+        type: string
       source_release_tag:
         description: "Tag of the authorized APK source release in this repository"
         required: true
@@ -74,19 +78,21 @@ jobs:
       - name: Download the explicitly selected APK asset from this repository release
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.SOURCE_APK_ACCESS_TOKEN || github.token }}
+          SOURCE_REPOSITORY: ${{ inputs.source_repository }}
           SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
           SOURCE_APK_ASSET_NAME: ${{ inputs.source_apk_asset_name }}
           EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
         run: |
           set -euo pipefail
+          [[ "$SOURCE_REPOSITORY" =~ ^HUY-HOA/[A-Za-z0-9_.-]+$ ]]
           [[ "$SOURCE_APK_ASSET_NAME" == "$(basename "$SOURCE_APK_ASSET_NAME")" ]]
           [[ "$SOURCE_APK_ASSET_NAME" == *.apk ]]
           [[ "$SOURCE_RELEASE_TAG" =~ ^[A-Za-z0-9._-]+$ ]]
           [[ "$EXPECTED_SHA256" =~ ^[A-Fa-f0-9]{64}$ ]]
           mkdir -p .work/source-release .work/apk-source .work/apk-inventory
           gh release download "$SOURCE_RELEASE_TAG" \
-            --repo "$GITHUB_REPOSITORY" \
+            --repo "$SOURCE_REPOSITORY" \
             --pattern "$SOURCE_APK_ASSET_NAME" \
             --dir .work/source-release \
             --clobber
@@ -100,7 +106,7 @@ jobs:
             exit 1
           fi
           unzip -tq .work/source.apk
-          source_repository_url="${{ github.server_url }}/${{ github.repository }}"
+          source_repository_url="https://github.com/$SOURCE_REPOSITORY"
           source_release_url="$source_repository_url/releases/tag/$SOURCE_RELEASE_TAG"
           {
             echo "SOURCE_REPOSITORY_URL=$source_repository_url"
@@ -167,10 +173,11 @@ jobs:
         env:
           GAME_VERSION: ${{ inputs.apk_build_version }}
           SOURCE_APK_NAME: ${{ inputs.source_apk_asset_name }}
-          SOURCE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          SOURCE_REPOSITORY_URL: https://github.com/${{ inputs.source_repository }}
           SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
-          SOURCE_RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.source_release_tag }}
+          SOURCE_RELEASE_URL: https://github.com/${{ inputs.source_repository }}/releases/tag/${{ inputs.source_release_tag }}
           SOURCE_APK_SHA256: ${{ env.SOURCE_APK_SHA256 }}
+          SOURCE_APK_VERSION_CODE: ${{ env.SOURCE_APK_VERSION_CODE }}
           APK_SIGNING_CERT_SHA256: ${{ env.APK_SIGNING_CERT_SHA256 }}
         run: |
           python3 scripts/index-apk-assets.py \
@@ -185,12 +192,13 @@ jobs:
           GAME_VERSION: ${{ inputs.apk_build_version }}
           SOURCE_TYPE: "apk"
           SOURCE_APK_NAME: ${{ inputs.source_apk_asset_name }}
-          SOURCE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          SOURCE_REPOSITORY_URL: https://github.com/${{ inputs.source_repository }}
           SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
           SOURCE_APK_SHA256: ${{ env.SOURCE_APK_SHA256 }}
           SOURCE_APK_BYTES: ${{ env.SOURCE_APK_BYTES }}
+          SOURCE_APK_VERSION_CODE: ${{ env.SOURCE_APK_VERSION_CODE }}
           APK_SIGNING_CERT_SHA256: ${{ env.APK_SIGNING_CERT_SHA256 }}
-          SOURCE_RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.source_release_tag }}
+          SOURCE_RELEASE_URL: https://github.com/${{ inputs.source_repository }}/releases/tag/${{ inputs.source_release_tag }}
         run: |
           set -euo pipefail
           mkdir -p .work/apk-generated
