@@ -1,40 +1,60 @@
 # Trạng thái kỹ thuật — Clash-of-Clans-ID
 
-## Snapshot điều hành mới nhất — 25/12/2026
+## Snapshot điều hành mới nhất — 26/12/2026
 
-> Phần này là trạng thái điều hành mới nhất và được ưu tiên hơn các snapshot lịch sử bên dưới. Các ghi chép Cloudflare ở phần lịch sử không mô tả kiến trúc lưu trữ/đọc dữ liệu đang được chọn.
+> Đây là trạng thái vận hành mới nhất trên nhánh `main`; các phần sau là lịch sử và không được dùng thay cho snapshot này.
 
-- **Repository chuẩn:** `HUY-HOA/KHO-ID-COC`.
-- **Nhánh công việc:** `audit/complete-apk-extraction-gaps-2026-12-23`.
-- **Head đã kiểm tra:** `94a2a0d953b9d3229399c783194cd394d5152a1c`.
-- **PR #14:** đang mở, chưa merge: https://github.com/HUY-HOA/KHO-ID-COC/pull/14.
-- **Nguồn phiên bản:** APK 19.32.4; embedded game-data fingerprint 19.32.2; SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
-- **Kiến trúc dữ liệu được chọn:** GitHub là kho gốc. Client tương lai đọc catalog versioned trực tiếp từ GitHub/raw GitHub. Cloudflare không phải lớp lưu trữ, proxy, cache hoặc đồng bộ của kho ID; tài liệu triển khai Cloudflare cũ chỉ là lịch sử, không phải kiến trúc mục tiêu.
-- **Coverage tổng thể:** `partial`; không được mô tả là kho dữ liệu game đầy đủ.
+- **Repository chuẩn:** `HUY-HOA/KHO-ID-COC`; nhánh dữ liệu chuẩn `main`.
+- **HEAD main đã xác minh:** `0193c6b21098052f174e385dba3e6d521854acb5`.
+- **Kiến trúc dữ liệu:** GitHub là kho gốc; website/Android/Discord đọc catalog versioned trực tiếp từ GitHub Raw. Cloudflare không nằm trong đường đọc/lưu trữ ID.
+- **Catalog active:** APK Android build 19.32.4, fingerprint 19.32.2, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
+- **Độ mới nguồn:** catalog hiện tại chưa được xác minh là bản Android mới nhất. Không đổi `data/latest.json` sang phiên bản mới chỉ dựa trên metadata của bên thứ ba; cần gói Android đúng nguồn và kiểm tra chữ ký/hash/fingerprint.
+- **Coverage tổng thể:** `partial`; không được mô tả là toàn bộ dữ liệu Clash of Clans đã giải mã hoặc đủ 100%.
 
-### Các audit mới nhất đã xác minh
+### PR và kiểm thử đã xác minh
 
-| Hạng mục | Kết quả được xác minh |
+| Hạng mục | Trạng thái |
 |---|---|
-| SC → SCTX dependency | Workflow 51676260351 PASS; 341/341 SC attachments integrity verified; 781/781 sidecar references exact path + size + SHA-256; 0 unresolved; 0 unreferenced sidecars. |
-| SCTX source references trong CSV/UI JSON | Workflow 51676664498 PASS; 309 tệp được quét; 161/945 exact text references (26/26 2D, 135/138 3D, 0/781 attachments qua hai namespace text này). |
-| Âm thanh | Workflow 51676661863 PASS; 3.420 rows; 1.681 exact stored matches; 1.739 không có exact file trong APK audio inventories. |
-| SWF-texture | Workflow 51676661765 PASS; 781 rows giữ `opaque_unmapped`; chưa có schema/source relation đủ bằng chứng. |
-| Grand Warden SCTX rời | Ba `grandwarden_default_01*.sctx` có binary/hash/UUID nhưng chưa có direct source field; không gán vào GlobalID 52000003 theo tên file. |
+| PR #14 — audit các khoảng trống APK | Đã merge vào `main` tại commit `c2d4bdbb692bb025253220be8f139e429ff2164c`. |
+| PR #16 — ID ↔ 2D ↔ 3D crosswalk và Pet Yak | Đã merge; dữ liệu Pet Yak, source provenance và audit crosswalk đã ở `main`. |
+| PR #17 — readiness audit và đồng bộ bằng chứng Pet Yak | Đã merge vào `main`; các kiểm thử hậu-merge Pet Yak và ID Lookup đã PASS. |
+| PR #15 — GitHub Pages PWA | Vẫn mở, chưa merge và chưa deploy. Head hiện tại `4b48fb85d2a1192b2536d6aa0fc4d0a81491919f`; workflow validate [51915909346](https://github.com/HUY-HOA/KHO-ID-COC/actions/runs/51915909346) PASS; deploy job SKIPPED đúng chủ ý. |
+| PR #10 / #11 | Vẫn mở và chưa được rebase/kiểm thử lại trên main hiện hành; không tự merge. |
 
-### Những giới hạn còn mở
+PR #15 đã bổ sung cổng default-deny: deploy chỉ được chạy khi chủ repository bật Pages, quyền phát hành đã được duyệt và đặt repository variable `COC_ID_LIO_PWA_RELEASE_APPROVED=true`. Cổng này hiện nằm trong nhánh PR, chưa nằm trên `main`.
 
-- 462/803 SWF binaries không có trong APK snapshot.
-- 8.803 movie-clip rows phụ thuộc bundle chưa có binary.
-- 1.257/1.472 3D references metadata-only (binary không có trong APK snapshot).
-- 781 SWF-texture keys opaque/unmapped.
-- 3 Town Hall `OverrideExportNameBase` references vẫn ambiguous giữa hai container.
-- Canonical artwork registry: 1.826 item identities, 2.161 asset records, 0 `VERIFIED` mappings; 857 identities chưa có candidate links.
-- Chưa có bằng chứng renderer Android/Titan đã render đầy đủ mọi loại asset.
+### Coverage dữ liệu còn thiếu
 
-### Điều kiện phát hành cộng đồng
+- APK ZIP accounting: 6.136/6.136 entries được hạch toán; 144/144 CSV và 21/21 SCINDEX đã decode.
+- ID index: 14.014 GlobalID duy nhất; asset map có 14.170 refs, 14.167 matched và 3 unresolved.
+- Binary archive: 11.187 asset records, 5.884 có binary lưu.
+- 3D manifest: 631 files; 1.257/1.472 refs metadata-only.
+- SWF: 462/803 bundle binaries không có trong APK snapshot; 8.803 movie-clip rows phụ thuộc các bundle thiếu.
+- Audio: 1.681 exact stored files đã kiểm tra; 1.739 refs không có binary exact trong APK/audio inventories.
+- SWF texture: 781 keys vẫn opaque/unmapped.
+- Artwork registry: 0 mapping ở trạng thái VERIFIED; candidate không tự động được nâng cấp thành mapping chính thức.
+- Ba Town Hall `OverrideExportNameBase` refs còn ambiguous; một payload DAT vẫn preserved/unparsed.
 
-Kho hiện **chưa được xác nhận đủ điều kiện phát hành dữ liệu mở/tái phân phối**. Repository chưa có giấy phép cho mã nguồn/dữ liệu do dự án sở hữu; Supercell assets và APK-derived content không tự động trở thành tài sản có thể cấp phép lại. Trước khi gắn nhãn public/community data release, phải hoàn thành quyền sử dụng, phân loại dữ liệu, license riêng cho code và metadata, allowlist binary được phép phát hành, và rà soát lịch sử GitHub/releases/artifacts. Chi tiết: [COMMUNITY-RELEASE-STATUS.md](../COMMUNITY-RELEASE-STATUS.md).
+Các số liệu này là khoảng trống đã xác nhận trong snapshot APK hiện tại, không phải lỗi có thể sửa bằng cách tự đặt tên hoặc ghép fuzzy. Nếu binary không có trong APK snapshot thì phải lấy một nguồn hợp lệ khác, ghi provenance và chạy lại validator.
+
+### Sẵn sàng sản phẩm và phát hành
+
+- **JavaScript client / catalog lookup:** có source và CI kiểm thử.
+- **PWA:** có source; PR #15 chưa merge/deploy và chưa có URL Pages được xác minh.
+- **Android:** có Kotlin static client; chưa có Android Studio product project hoàn chỉnh hoặc APK CoC ID LIO đã build.
+- **Discord:** có JavaScript SDK/integration guidance; chưa có bot application, slash commands và deployment runtime.
+- **Quyền phát hành cộng đồng:** BLOCKED cho tới khi hoàn thành rights review, phân loại data/binary, allowlist và rà soát lịch sử/release/artifact.
+- **Branch protection:** `main` hiện báo `protected=false`. GitHub connection không có quyền đọc/ghi endpoint quản trị branch protection; chủ repository cần thiết lập ruleset/branch protection trong Settings.
+
+### Việc cần đầu vào hoặc thao tác của chủ repository
+
+1. Cung cấp gói APK/XAPK Android mới lấy từ nguồn được phép (bản hiện tại cần đối chiếu là 19.32.21 theo thông tin version history); kiểm tra package, versionCode, signing certificate, SHA-256 và fingerprint trước khi tạo catalog mới.
+2. Xác nhận bằng văn bản phạm vi nội dung Supercell nào được phép hiển thị/phân phối; không suy ra quyền từ việc repository đang public hoặc từ disclaimer.
+3. Trong repository Settings, bật Pages Source = GitHub Actions; chỉ sau rights review mới đặt `COC_ID_LIO_PWA_RELEASE_APPROVED=true`.
+4. Bật branch protection/ruleset cho `main`.
+5. Muốn có APK Android và bot Discord thực tế thì cần project Android/bot source và cấu hình runtime tương ứng; các việc này không được xem là đã hoàn tất chỉ vì có SDK.
+
+**Kết luận vận hành:** kho ID có thể dùng làm snapshot tra cứu có provenance trên fingerprint 19.32.2; kho dữ liệu toàn diện, PWA public, Android app, Discord bot và community redistribution vẫn chưa hoàn tất.
 
 ---
 
