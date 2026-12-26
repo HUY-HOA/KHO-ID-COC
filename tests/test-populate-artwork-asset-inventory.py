@@ -26,7 +26,8 @@ def png_stub(width: int, height: int) -> bytes:
 class PopulateArtworkAssetInventoryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name) / GAME_VERSION
+        self.root.mkdir()
         self.apk_assets = self.root / "apk-assets"
         self.apk_assets.mkdir()
         (self.apk_assets / "manifest.json").write_text(json.dumps({
