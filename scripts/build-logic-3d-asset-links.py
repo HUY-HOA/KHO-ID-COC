@@ -11,9 +11,6 @@ from collections import Counter
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-GAME_DATA_VERSION = "19.32.2"
-SOURCE_APK_BUILD = "19.32.4"
-SOURCE_APK_SHA256 = "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"
 ASSET_EXTENSIONS = {".glb", ".sctx", ".png"}
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -168,13 +165,32 @@ def classify_reference(
 def build_report(catalog_root: Path, logic_links_root: Path) -> dict[str, Any]:
     root = catalog_root.resolve()
     links_root = logic_links_root.resolve()
+    apk_manifest = read_json(root / "apk-assets" / "manifest.json")
+    apk_source = apk_manifest.get("source") or {}
+    game_data_version = root.name
+    source_apk_build = str(
+        apk_manifest.get("apk_build_version") or apk_source.get("version_name") or ""
+    )
+    source_apk_sha256 = str(apk_source.get("apk_sha256") or "").lower()
+    if not source_apk_build:
+        raise SystemExit("APK source manifest is missing apk_build_version/version_name")
+    if not SHA256_RE.fullmatch(source_apk_sha256):
+        raise SystemExit("APK source manifest is missing a valid source APK SHA-256")
+
     manifest = read_json(links_root / "manifest.json")
-    if manifest.get("game_data_version") != GAME_DATA_VERSION:
+    if manifest.get("game_data_version") != game_data_version:
         raise SystemExit("Logic asset links manifest fingerprint mismatch")
-    if manifest.get("source", {}).get("source_apk_sha256") not in (None, SOURCE_APK_SHA256):
+    link_source_sha = str(manifest.get("source", {}).get("source_apk_sha256") or "").lower()
+    if link_source_sha and link_source_sha != source_apk_sha256:
         raise SystemExit("Logic asset links manifest source APK hash mismatch")
 
     three_d_manifest = load_3d_manifest(root)
+    if three_d_manifest.get("game_data_version") != game_data_version:
+        raise SystemExit("3D asset manifest fingerprint mismatch")
+    if three_d_manifest.get("source_apk_build_version") not in (None, source_apk_build):
+        raise SystemExit("3D asset manifest source APK build mismatch")
+    if three_d_manifest.get("source_apk_sha256") not in (None, source_apk_sha256):
+        raise SystemExit("3D asset manifest source APK hash mismatch")
     references: list[dict[str, Any]] = []
     table_counts: Counter[str] = Counter()
     field_counts: Counter[str] = Counter()
@@ -239,9 +255,9 @@ def build_report(catalog_root: Path, logic_links_root: Path) -> dict[str, Any]:
     return {
         "schemaVersion": 1,
         "catalog": {
-            "gameDataVersion": GAME_DATA_VERSION,
-            "sourceApkBuildVersion": SOURCE_APK_BUILD,
-            "sourceApkSha256": SOURCE_APK_SHA256,
+            "gameDataVersion": game_data_version,
+            "sourceApkBuildVersion": source_apk_build,
+            "sourceApkSha256": source_apk_sha256,
         },
         "source": {
             "logicAssetLinksManifest": "logic-asset-links/manifest.json",
