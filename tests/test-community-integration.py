@@ -14,6 +14,14 @@ COMMUNITY_WORKER = ROOT / "cloudflare" / "workers" / "coc-id-lio-community" / "s
 
 
 class CommunityIntegrationTests(unittest.TestCase):
+    def test_pages_deployment_requires_explicit_owner_approval(self):
+        workflow = (ROOT / ".github" / "workflows" / "deploy-community-pwa.yml").read_text(encoding="utf-8")
+        deployment_doc = (ROOT / "docs" / "COMMUNITY-PWA-DEPLOYMENT.md").read_text(encoding="utf-8")
+        self.assertIn("vars.COC_ID_LIO_PWA_RELEASE_APPROVED == 'true'", workflow)
+        self.assertIn("COC_ID_LIO_PWA_RELEASE_APPROVED=true", deployment_doc)
+        self.assertIn("không tự xuất bản", deployment_doc.lower())
+
+
     def test_community_page_loads_local_assets(self):
         html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="styles.css"', html)
