@@ -70,7 +70,9 @@ class APKSourceIntakeWorkflowTests(unittest.TestCase):
     def test_validation_report_is_saved_without_publishing_apk_binary(self):
         self.assertIn(".work/source-intake-validation.json", WORKFLOW)
         self.assertIn("retention-days: 14", WORKFLOW)
-        self.assertIn("No APK file is uploaded as a workflow artifact.", WORKFLOW)
+        artifact_block = WORKFLOW.split("Upload compact APK source validation report", 1)[-1]
+        self.assertIn(".work/source-intake-validation.json", artifact_block)
+        self.assertNotIn(".work/source.apk", artifact_block)
 
 
 if __name__ == "__main__":
