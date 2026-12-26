@@ -14,7 +14,9 @@ MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC and SPEC.loader
 SPEC.loader.exec_module(MODULE)
 
-APK_SHA = MODULE.SOURCE_APK_SHA256
+GAME_VERSION = "26.12.30"
+APK_BUILD = "26.12.29"
+APK_SHA = "b" * 64
 
 
 def png_stub(width: int, height: int) -> bytes:
@@ -25,6 +27,17 @@ class PopulateArtworkAssetInventoryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
+        self.apk_assets = self.root / "apk-assets"
+        self.apk_assets.mkdir()
+        (self.apk_assets / "manifest.json").write_text(json.dumps({
+            "game_version": GAME_VERSION,
+            "apk_build_version": APK_BUILD,
+            "source": {
+                "apk_name": "verified-source.apk",
+                "apk_sha256": APK_SHA,
+                "apk_size_bytes": 987654,
+            },
+        }), encoding="utf-8")
         self.registry_dir = self.root / "artwork-registry"
         self.registry_dir.mkdir()
         self.registry_path = self.registry_dir / "registry.json"
@@ -36,8 +49,8 @@ class PopulateArtworkAssetInventoryTests(unittest.TestCase):
         self.registry = {
             "schemaVersion": 1,
             "catalog": {
-                "gameDataVersion": MODULE.GAME_DATA_VERSION,
-                "sourceApkBuildVersion": MODULE.SOURCE_APK_BUILD,
+                "gameDataVersion": GAME_VERSION,
+                "sourceApkBuildVersion": APK_BUILD,
                 "sourceApkSha256": APK_SHA,
             },
             "sourceInventory": {
@@ -98,11 +111,20 @@ class PopulateArtworkAssetInventoryTests(unittest.TestCase):
             encoding="utf-8",
         )
 
+    def test_uses_source_identity_from_versioned_apk_manifest(self):
+        result, _ = MODULE.build_asset_inventory(self.root, self.registry_path)
+        self.assertEqual(result["catalog"]["gameDataVersion"], GAME_VERSION)
+        self.assertEqual(result["catalog"]["sourceApkBuildVersion"], APK_BUILD)
+        self.assertEqual(result["catalog"]["sourceApkSha256"], APK_SHA)
+        self.assertTrue(all(asset["assetId"].startswith(f"apk:{GAME_VERSION}:") for asset in result["assets"]))
+
     def test_indexes_three_namespaces_without_mapping_items(self):
         result, summary = MODULE.build_asset_inventory(self.root, self.registry_path)
         self.assertEqual(summary["addedAssets"], 3)
         self.assertEqual(summary["namespaceCounts"], {"2d": 1, "3d": 1, "attachment": 1})
         self.assertEqual(summary["mappingCount"], 0)
+        self.assertTrue(all(item["assetId"].startswith(f"apk:{GAME_VERSION}:") for item in result["assets"]))
+        self.assertTrue(all(item["sourceApkSha256"] == APK_SHA for item in result["assets"]))
         self.assertEqual(len(result["items"]), 0)
         self.assertEqual(len(result["mappings"]), 0)
 
