@@ -11,7 +11,7 @@ Chủ repository cần mở:
 1. `Settings` → `Pages`.
 2. Trong `Build and deployment`, chọn `Source = GitHub Actions`.
 
-Sau khi chọn và lưu, workflow `Deploy community PWA to GitHub Pages` sẽ tự xuất bản khi thay đổi PWA trên `main`. Có thể chạy lại thủ công ở tab `Actions` bằng `Run workflow`.
+Sau khi chọn và lưu, GitHub Pages mới có cấu hình hosting. Workflow vẫn **không tự xuất bản** cho tới khi chủ repository chủ động thêm repository variable `COC_ID_LIO_PWA_RELEASE_APPROVED=true` trong `Settings → Secrets and variables → Actions → Variables`, sau khi hoàn tất rights review và duyệt allowlist. Không lưu quyết định này bằng secret/token; đây là cờ phê duyệt công khai trong cấu hình repository. Khi cờ chưa được đặt đúng chuỗi `true`, job deploy sẽ bị bỏ qua kể cả khi workflow chạy trên `main` hoặc được chạy thủ công. Có thể chạy lại thủ công ở tab `Actions` bằng `Run workflow` sau khi đã qua các cổng phát hành.
 
 ## Nội dung được xuất bản
 
