@@ -52,6 +52,14 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Set up Go for actionlint
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Validate GitHub Actions workflow syntax and expressions
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/build-apk-asset-catalog.yml .github/workflows/test-apk-source-intake.yml
+
       - name: Compile Python intake scripts
         run: |
           python3 -m py_compile scripts/index-apk-assets.py scripts/build-artwork-item-inventory.py scripts/populate-artwork-asset-inventory.py scripts/build-logic-3d-asset-links.py
