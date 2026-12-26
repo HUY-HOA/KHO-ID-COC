@@ -184,13 +184,14 @@ def build_report(catalog_root: Path, logic_links_root: Path) -> dict[str, Any]:
     if link_source_sha and link_source_sha != source_apk_sha256:
         raise SystemExit("Logic asset links manifest source APK hash mismatch")
 
-    three_d_manifest = load_3d_manifest(root)
-    if three_d_manifest.get("game_data_version") != game_data_version:
+    three_d_source_manifest = read_json(root / "3d-assets" / "manifest.json")
+    if three_d_source_manifest.get("game_data_version") != game_data_version:
         raise SystemExit("3D asset manifest fingerprint mismatch")
-    if three_d_manifest.get("source_apk_build_version") not in (None, source_apk_build):
+    if three_d_source_manifest.get("source_apk_build_version") not in (None, source_apk_build):
         raise SystemExit("3D asset manifest source APK build mismatch")
-    if three_d_manifest.get("source_apk_sha256") not in (None, source_apk_sha256):
+    if three_d_source_manifest.get("source_apk_sha256") not in (None, source_apk_sha256):
         raise SystemExit("3D asset manifest source APK hash mismatch")
+    three_d_manifest = load_3d_manifest(root)
     references: list[dict[str, Any]] = []
     table_counts: Counter[str] = Counter()
     field_counts: Counter[str] = Counter()
