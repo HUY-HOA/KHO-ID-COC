@@ -1,0 +1,116 @@
+name: Deploy community PWA to GitHub Pages
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/deploy-community-pwa.yml"
+      - "docs/community/**"
+      - "docs/INTEGRATION.md"
+      - "docs/CURRENT-STATUS.md"
+      - "docs/COMMUNITY-PWA-DEPLOYMENT.md"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/deploy-community-pwa.yml"
+      - "docs/community/**"
+      - "docs/INTEGRATION.md"
+      - "docs/CURRENT-STATUS.md"
+      - "docs/COMMUNITY-PWA-DEPLOYMENT.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate PWA publish inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f docs/community/index.html
+          test -f docs/community/app.js
+          test -f docs/community/github-static-client.mjs
+          test -f docs/community/service-worker.js
+          test -f docs/community/manifest.webmanifest
+          test -f docs/INTEGRATION.md
+          test -f docs/CURRENT-STATUS.md
+          node --input-type=module --check < docs/community/app.js
+          node --check docs/community/github-static-client.mjs
+          node --check docs/community/service-worker.js
+          python3 tests/test-community-integration.py -v
+          grep -q 'href="../INTEGRATION.md"' docs/community/index.html
+          grep -q 'id="fan-content-notice"' docs/community/index.html
+          grep -q 'https://supercell.com/en/fan-content-policy/' docs/community/index.html
+          grep -q 'href="../CURRENT-STATUS.md"' docs/community/index.html
+
+  deploy:
+    # Default-deny: deployment requires an explicit repository-owner approval variable.
+    if: github.event_name != 'pull_request' && vars.COC_ID_LIO_PWA_RELEASE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate the same PWA contract before deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module --check < docs/community/app.js
+          node --check docs/community/github-static-client.mjs
+          node --check docs/community/service-worker.js
+          python3 tests/test-community-integration.py -v
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare minimal public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/community
+          cp -R docs/community/. _site/community/
+          cp docs/INTEGRATION.md _site/INTEGRATION.md
+          cp docs/CURRENT-STATUS.md _site/CURRENT-STATUS.md
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="vi">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta http-equiv="refresh" content="0; url=./community/">
+            <title>CoC ID LIO</title>
+          </head>
+          <body>
+            <p><a href="./community/">Mở CoC ID LIO — ID &amp; Asset Archive</a></p>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

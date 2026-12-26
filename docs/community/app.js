@@ -4,6 +4,7 @@ import { GitHubStaticArchiveClient } from "./github-static-client.mjs";
   "use strict";
 
   const archive = new GitHubStaticArchiveClient();
+  const BINARY_DOWNLOADS_ENABLED = false;
   const RAW_BASE = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/";
 
   const state = {
@@ -178,11 +179,11 @@ import { GitHubStaticArchiveClient } from "./github-static-client.mjs";
           image.src = rawUrl(path);
           card.appendChild(image);
         }
-        const link = makeElement("a", "Mở / tải file ↗", "asset-link");
-        link.href = rawUrl(path);
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        card.appendChild(link);
+        card.appendChild(makeElement("div",
+          BINARY_DOWNLOADS_ENABLED
+            ? "Chính sách tải binary đang được kiểm tra."
+            : "PWA chỉ hiển thị bản xem trước raster; tải binary trực tiếp đang tắt trong khi rà soát quyền phân phối.",
+          "reference-meta"));
       }
       if (asset.sha256) {
         card.appendChild(makeElement("div", "SHA-256: " + asset.sha256, "reference-meta"));
@@ -322,16 +323,12 @@ import { GitHubStaticArchiveClient } from "./github-static-client.mjs";
           statusText + " · " + String(reference.asset_type || "unknown type"),
           "reference-meta"));
 
-        if (reference.downloadable === true && typeof reference.download_url === "string") {
-          const downloadUrl = new URL(reference.download_url);
-          if (downloadUrl.origin === "https://raw.githubusercontent.com" &&
-              downloadUrl.pathname.startsWith("/HUY-HOA/KHO-ID-COC/main/data/generated/")) {
-            const link = makeElement("a", "Mở / tải binary đã xác minh ↗", "asset-link");
-            link.href = downloadUrl.toString();
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            card.appendChild(link);
-          }
+        if (reference.downloadable === true) {
+          card.appendChild(makeElement("div",
+            BINARY_DOWNLOADS_ENABLED
+              ? "Chính sách tải binary đang được kiểm tra."
+              : "Binary có trong kho và đã xác minh, nhưng PWA đang tắt liên kết tải trực tiếp trong khi rà soát quyền phân phối.",
+            "reference-meta"));
         }
 
         if (reference.sha256) {
