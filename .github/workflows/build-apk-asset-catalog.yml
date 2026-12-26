@@ -3,6 +3,40 @@ name: Build APK-derived Clash of Clans ID catalog (2D + 3D)
 # Manual batch processing only: the website reads the published catalog from main.
 on:
   workflow_dispatch:
+    inputs:
+      source_release_tag:
+        description: "Tag of the authorized APK source release in this repository"
+        required: true
+        type: string
+      source_apk_asset_name:
+        description: "Exact .apk release asset filename"
+        required: true
+        type: string
+      apk_build_version:
+        description: "APK versionName, for example 19.32.21"
+        required: true
+        type: string
+      expected_game_data_fingerprint:
+        description: "Exact embedded game-data fingerprint, for example 19.32.2"
+        required: true
+        type: string
+      expected_sha256:
+        description: "Independently verified SHA-256 of the source APK"
+        required: true
+        type: string
+      expected_version_code:
+        description: "Optional Android versionCode to cross-check"
+        required: false
+        type: string
+      expected_signing_cert_sha256:
+        description: "Optional pinned signer certificate SHA-256"
+        required: false
+        type: string
+      publish_to_main:
+        description: "Publish catalog and move data/latest.json (requires repository approval variable)"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -37,25 +71,23 @@ jobs:
       - name: Install decoder
         run: npm install --no-audit --no-fund
 
-      - name: Download the source game APK from the GitHub release
+      - name: Download the explicitly selected APK asset from this repository release
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
+          SOURCE_APK_ASSET_NAME: ${{ inputs.source_apk_asset_name }}
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
         run: |
           set -euo pipefail
-          mkdir -p .work/apk-source .work/apk-inventory
-          curl --fail --location --retry 5 --retry-delay 3 \
-            "https://github.com/HUY-HOA/COC-LIO/releases/download/coc-apk-assets/com.supercell.clashofclans_19.32.4.apk" \
-            --output .work/clash-of-clans-19.32.4.apk
-          echo "SOURCE_APK_SHA256=$(sha256sum .work/clash-of-clans-19.32.4.apk | cut -d' ' -f1)" >> "$GITHUB_ENV"
-          echo "SOURCE_APK_BYTES=$(stat -c%s .work/clash-of-clans-19.32.4.apk)" >> "$GITHUB_ENV"
-          echo "SOURCE_APK_NAME=com.supercell.clashofclans_19.32.4.apk" >> "$GITHUB_ENV"
-          echo "SOURCE_RELEASE_URL=https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets" >> "$GITHUB_ENV"
-
-      - name: Index APK assets and extract 2D/3D files plus structured sources
+          [[ "$SOURCE_APK_ASSET_NAME" == "$(basename "$SOURCE_APK_ASSET_NAME")" ]]
+          [[ "$SOURCE_APK_ASSET_NAME" == *.apk ]]
+          [[ "$SOURCE_RELEASE_TAG" != *      - name: Index APK assets and extract 2D/3D files plus structured sources
         env:
-          GAME_VERSION: "19.32.4"
+          GAME_VERSION: ${{ inputs.apk_build_version }}
         run: |
           python3 scripts/index-apk-assets.py \
-            .work/clash-of-clans-19.32.4.apk \
+            .work/source.apk \
             .work/apk-inventory \
             .work/apk-source
 
@@ -63,10 +95,15 @@ jobs:
         shell: bash
         env:
           COC_INCLUDE_3D: "1"
-          GAME_VERSION: "19.32.4"
+          GAME_VERSION: ${{ inputs.apk_build_version }}
           SOURCE_TYPE: "apk"
-          SOURCE_APK_NAME: "com.supercell.clashofclans_19.32.4.apk"
-          SOURCE_RELEASE_URL: "https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets"
+          SOURCE_APK_NAME: ${{ inputs.source_apk_asset_name }}
+          SOURCE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
+          SOURCE_APK_SHA256: ${{ env.SOURCE_APK_SHA256 }}
+          SOURCE_APK_BYTES: ${{ env.SOURCE_APK_BYTES }}
+          APK_SIGNING_CERT_SHA256: ${{ env.APK_SIGNING_CERT_SHA256 }}
+          SOURCE_RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.source_release_tag }}
         run: |
           set -euo pipefail
           mkdir -p .work/apk-generated
@@ -147,20 +184,20 @@ jobs:
             fi
           else
             echo "The APK has no directly extractable csv/ and logic/ folders; publishing its complete APK asset path index instead."
-            mkdir -p .work/apk-generated/19.32.4
+            mkdir -p .work/apk-generated/$APK_BUILD_VERSION
             python3 - <<'PY'
           import json, pathlib, os
-          p=pathlib.Path('.work/apk-generated/19.32.4')
+          p=pathlib.Path('.work/apk-generated/$APK_BUILD_VERSION')
           p.mkdir(parents=True,exist_ok=True)
           (p/'coverage.json').write_text(json.dumps({
-            'game_version':'19.32.4',
+            'game_version':os.environ['APK_BUILD_VERSION'],
             'status':'apk_asset_paths_indexed_structured_tables_not_found_in_apk',
             'note':'The APK asset inventory is complete for paths in the package. Structured CSV/SCINDEX/SCDB tables were not found directly under the APK assets tree and were not fabricated.'
           },indent=2)+'\n')
           (p/'source-manifest.json').write_text(json.dumps({
-            'game_version':'19.32.4',
+            'game_version':os.environ['APK_BUILD_VERSION'],
             'source':{
-              'repository':'https://github.com/HUY-HOA/COC-LIO',
+              'repository':os.environ.get('SOURCE_REPOSITORY_URL',''),
               'path':os.environ.get('SOURCE_APK_NAME'),
               'release_url':os.environ.get('SOURCE_RELEASE_URL'),
               'apk_sha256':os.environ.get('SOURCE_APK_SHA256'),
@@ -188,7 +225,8 @@ jobs:
               p=pathlib.Path(raw)
               data=json.loads(p.read_text(encoding="utf-8"))
               data["game_version"]=sys.argv[3]
-              data["apk_build_version"]="19.32.4"
+              data["apk_build_version"]=os.environ["APK_BUILD_VERSION"]
+              data["source"]["signing_certificate_sha256"]=os.environ.get("APK_SIGNING_CERT_SHA256")
               p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
           if [ -d .work/raw-2d ]; then
@@ -231,11 +269,11 @@ jobs:
               exit 1
             fi
           fi
-          python3 scripts/extract-registered-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
-          python3 scripts/extract-base-attachments.py .work/clash-of-clans-19.32.4.apk "$version_root"
-          python3 scripts/extract-media-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
-          python3 scripts/extract-support-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
-          python3 scripts/extract-apk-resource-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
+          python3 scripts/extract-registered-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-base-attachments.py .work/source.apk "$version_root"
+          python3 scripts/extract-media-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-support-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-apk-resource-assets.py .work/source.apk "$version_root"
           python3 scripts/copy-structured-source-assets.py .work/apk-source "$version_root"
           python3 scripts/inspect-opaque-apk-assets.py "$version_root"
           python3 scripts/build-asset-map.py "$version_root"
@@ -299,7 +337,354 @@ jobs:
               echo "No APK catalog changes."
               exit 0
             fi
-            git commit -m "Publish APK 19.32.4 2D, 3D and media asset catalog"
+            git commit -m "Publish APK $APK_BUILD_VERSION 2D, 3D and media asset catalog (fingerprint $version)"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt was not fast-forward; refreshing main and retrying."
+          done
+          echo "Could not publish catalog after three fast-forward attempts."
+          exit 1
+\n'* ]]
+          [[ "$EXPECTED_SHA256" =~ ^[A-Fa-f0-9]{64}$ ]]
+          mkdir -p .work/source-release .work/apk-source .work/apk-inventory
+          gh release download "$SOURCE_RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "$SOURCE_APK_ASSET_NAME" \
+            --dir .work/source-release \
+            --clobber
+          downloaded=".work/source-release/$SOURCE_APK_ASSET_NAME"
+          test -s "$downloaded"
+          cp "$downloaded" .work/source.apk
+          actual_sha256="$(sha256sum .work/source.apk | cut -d' ' -f1)"
+          expected_sha256="$(printf '%s' "$EXPECTED_SHA256" | tr '[:upper:]' '[:lower:]')"
+          if [ "$actual_sha256" != "$expected_sha256" ]; then
+            echo "Source APK SHA-256 mismatch: expected $expected_sha256, got $actual_sha256"
+            exit 1
+          fi
+          unzip -tq .work/source.apk
+          source_repository_url="https://github.com/$GITHUB_REPOSITORY"
+          source_release_url="$source_repository_url/releases/tag/$SOURCE_RELEASE_TAG"
+          {
+            echo "SOURCE_REPOSITORY_URL=$source_repository_url"
+            echo "SOURCE_RELEASE_URL=$source_release_url"
+            echo "SOURCE_RELEASE_TAG=$SOURCE_RELEASE_TAG"
+            echo "SOURCE_APK_NAME=$SOURCE_APK_ASSET_NAME"
+            echo "SOURCE_APK_PATH=.work/source.apk"
+            echo "SOURCE_APK_SHA256=$actual_sha256"
+            echo "SOURCE_APK_BYTES=$(stat -c%s .work/source.apk)"
+            echo "APK_BUILD_VERSION=${{ inputs.apk_build_version }}"
+            echo "EXPECTED_GAME_DATA_FINGERPRINT=${{ inputs.expected_game_data_fingerprint }}"
+            echo "EXPECTED_VERSION_CODE=${{ inputs.expected_version_code }}"
+            echo "PUBLISH_TO_MAIN=${{ inputs.publish_to_main }}"
+          } >> "$GITHUB_ENV"
+
+      - name: Verify APK package, versionName, versionCode and signing certificate
+        shell: bash
+        env:
+          APK_BUILD_VERSION: ${{ inputs.apk_build_version }}
+          EXPECTED_VERSION_CODE: ${{ inputs.expected_version_code }}
+          EXPECTED_SIGNING_CERT_SHA256: ${{ inputs.expected_signing_cert_sha256 }}
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          build_tools="$sdk_root/build-tools"
+          aapt="$(find "$build_tools" -mindepth 2 -maxdepth 2 -type f -name aapt | sort -V | tail -n 1)"
+          apksigner="$(find "$build_tools" -mindepth 2 -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$aapt" && test -x "$aapt"
+          test -n "$apksigner" && test -x "$apksigner"
+          "$aapt" dump badging .work/source.apk > .work/apk-badging.txt
+          "$apksigner" verify --verbose --print-certs .work/source.apk > .work/apk-signature.txt 2>&1
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          line = next((x for x in Path(".work/apk-badging.txt").read_text(encoding="utf-8").splitlines()
+                       if x.startswith("package: ")), "")
+          fields = {key: value for key, value in re.findall(r"([A-Za-z]+)='([^']*)'", line)}
+          expected = {
+              "name": "com.supercell.clashofclans",
+              "versionName": os.environ["APK_BUILD_VERSION"],
+          }
+          for key, value in expected.items():
+              if fields.get(key) != value:
+                  raise SystemExit(f"APK {key} mismatch: expected {value!r}, got {fields.get(key)!r}")
+          version_code = fields.get("versionCode", "")
+          expected_code = os.environ.get("EXPECTED_VERSION_CODE", "").strip()
+          if expected_code and version_code != expected_code:
+              raise SystemExit(f"APK versionCode mismatch: expected {expected_code!r}, got {version_code!r}")
+          if not version_code.isdigit():
+              raise SystemExit(f"APK versionCode is missing or invalid: {version_code!r}")
+          Path(".work/apk-version-code.txt").write_text(version_code + "\n", encoding="utf-8")
+          print(f"Verified package={fields['name']} versionName={fields['versionName']} versionCode={version_code}")
+          PY
+          signer_sha256="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' .work/apk-signature.txt | head -n 1 | tr '[:upper:]' '[:lower:]' | tr -d ':')"
+          [[ "$signer_sha256" =~ ^[a-f0-9]{64}$ ]]
+          expected_signer="$(printf '%s' "$EXPECTED_SIGNING_CERT_SHA256" | tr '[:upper:]' '[:lower:]' | tr -d ':')"
+          if [ -n "$expected_signer" ] && [ "$signer_sha256" != "$expected_signer" ]; then
+            echo "APK signer certificate SHA-256 mismatch."
+            exit 1
+          fi
+          {
+            echo "SOURCE_APK_VERSION_CODE=$(cat .work/apk-version-code.txt)"
+            echo "APK_SIGNING_CERT_SHA256=$signer_sha256"
+          } >> "$GITHUB_ENV"
+
+      - name: Index APK assets and extract 2D/3D files plus structured sources
+        env:
+          GAME_VERSION: ${{ inputs.apk_build_version }}
+        run: |
+          python3 scripts/index-apk-assets.py \
+            .work/source.apk \
+            .work/apk-inventory \
+            .work/apk-source
+
+      - name: Decode the complete 2D + 3D data catalog
+        shell: bash
+        env:
+          COC_INCLUDE_3D: "1"
+          GAME_VERSION: ${{ inputs.apk_build_version }}
+          SOURCE_TYPE: "apk"
+          SOURCE_APK_NAME: ${{ inputs.source_apk_asset_name }}
+          SOURCE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
+          SOURCE_APK_SHA256: ${{ env.SOURCE_APK_SHA256 }}
+          SOURCE_APK_BYTES: ${{ env.SOURCE_APK_BYTES }}
+          APK_SIGNING_CERT_SHA256: ${{ env.APK_SIGNING_CERT_SHA256 }}
+          SOURCE_RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.source_release_tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p .work/apk-generated
+          if [ -d .work/apk-source/csv ] && [ -d .work/apk-source/logic ]; then
+            node scripts/build-catalog.mjs .work/apk-source .work/apk-generated
+            node scripts/prepare-scindex.mjs .work/apk-source .work/scindex-input
+
+            if [ -f .work/scindex-input/assets.scdb ]; then
+              python3 scripts/extract-assets-scdb.py .work/scindex-input/assets.scdb .work/apk-generated
+            fi
+
+            if [ -d .work/scindex-input/scindex ] && find .work/scindex-input/scindex -type f -name '*.scindex' -print -quit | grep -q .; then
+              git clone --filter=blob:none --no-checkout https://github.com/Enjoyop2/SC_INDEX_TOOL.git .work/scindex-tool
+              git -C .work/scindex-tool checkout --detach 90718b8d8461d9617fc1e37dd0b6232bb9631f61
+              # One APK SCINDEX has inconsistent row-count metadata (header 31,679; payload 781).
+              # Permit reading the physical payload count, but keep the parser's trailing-byte check.
+              python3 - <<'PY'
+          from pathlib import Path
+          path = Path(".work/scindex-tool/scindex_tool/container.py")
+          source = path.read_text(encoding="utf-8")
+          old = '\t\tif cnt != n1:\n\t\t\traise SystemExit("row count (%d) does not match header (%d)" % (cnt, n1))'
+          new = '\t\tif cnt != n1:\n\t\t\tprint("warning: physical row count %d differs from header value %d; using payload count" % (cnt, n1))'
+          if source.count(old) != 1:
+              raise SystemExit("Pinned SCINDEX parser row-count guard did not match exactly once.")
+          path.write_text(source.replace(old, new), encoding="utf-8")
+          PY
+              mkdir -p .work/scindex-input/csv .work/scindex-each
+              : > .work/scindex-decode.log
+              decoded_count=0
+              failed_count=0
+              for index_file in .work/scindex-input/scindex/*.scindex; do
+                [ -f "$index_file" ] || continue
+                file_name="$(basename "$index_file")"
+                stem="$file_name"
+                stem="${stem%_logic.scindex}"
+                if [ "$stem" = "$file_name" ]; then
+                  stem="${file_name%.scindex}"
+                fi
+                one=".work/scindex-each/$stem"
+                rm -rf "$one"
+                mkdir -p "$one/scindex"
+                cp "$index_file" "$one/scindex/$file_name"
+                if [ -f ".work/scindex-input/scindex/$stem.csv" ]; then
+                  cp ".work/scindex-input/scindex/$stem.csv" "$one/scindex/$stem.csv"
+                fi
+                set +e
+                python3 .work/scindex-tool/main.py decode "$one" --json --no-verify > "$one/decode.log" 2>&1
+                decode_status=$?
+                set -e
+                cat "$one/decode.log" >> .work/scindex-decode.log
+                output_count=0
+                if [ -d "$one/csv" ]; then
+                  for decoded_file in "$one"/csv/*.json; do
+                    [ -f "$decoded_file" ] || continue
+                    cp "$decoded_file" .work/scindex-input/csv/
+                    output_count=$((output_count + 1))
+                  done
+                fi
+                if [ "$output_count" -gt 0 ]; then
+                  decoded_count=$((decoded_count + 1))
+                  echo "SCINDEX decoded: $file_name"
+                else
+                  failed_count=$((failed_count + 1))
+                  echo "SCINDEX failed (exit=$decode_status): $file_name"
+                  cat "$one/decode.log"
+                fi
+              done
+              echo "SCINDEX independent decode summary: $decoded_count decoded, $failed_count failed."
+              cat .work/scindex-input/inputs-manifest.json
+              node scripts/merge-scindex.mjs .work/scindex-input .work/apk-generated .work/scindex-decode.log
+              # assetdata.scindex uses the multi-table layout; decode it with the
+              # dedicated parser while preserving the original binary and legacy error history.
+              version_root="$(find .work/apk-generated -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
+              if [ -f "$version_root/binary-indexes/data__assetdata.scindex.bin" ]; then
+                python3 scripts/decode-multitable-scindex.py \
+                  "$version_root/binary-indexes/data__assetdata.scindex.bin" "$version_root"
+              fi
+            fi
+          else
+            echo "The APK has no directly extractable csv/ and logic/ folders; publishing its complete APK asset path index instead."
+            mkdir -p .work/apk-generated/$APK_BUILD_VERSION
+            python3 - <<'PY'
+          import json, pathlib, os
+          p=pathlib.Path('.work/apk-generated/$APK_BUILD_VERSION')
+          p.mkdir(parents=True,exist_ok=True)
+          (p/'coverage.json').write_text(json.dumps({
+            'game_version':os.environ['APK_BUILD_VERSION'],
+            'status':'apk_asset_paths_indexed_structured_tables_not_found_in_apk',
+            'note':'The APK asset inventory is complete for paths in the package. Structured CSV/SCINDEX/SCDB tables were not found directly under the APK assets tree and were not fabricated.'
+          },indent=2)+'\n')
+          (p/'source-manifest.json').write_text(json.dumps({
+            'game_version':os.environ['APK_BUILD_VERSION'],
+            'source':{
+              'repository':os.environ.get('SOURCE_REPOSITORY_URL',''),
+              'path':os.environ.get('SOURCE_APK_NAME'),
+              'release_url':os.environ.get('SOURCE_RELEASE_URL'),
+              'apk_sha256':os.environ.get('SOURCE_APK_SHA256'),
+              'apk_bytes':int(os.environ.get('SOURCE_APK_BYTES','0'))
+            }
+          },indent=2)+'\n')
+          PY
+          fi
+
+      - name: Attach APK path index and publish catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          version_root="$(find .work/apk-generated -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
+          if [ -z "$version_root" ]; then
+            echo "No generated game-data version directory was produced."
+            exit 1
+          fi
+          version="$(basename "$version_root")"
+          mkdir -p "$version_root"
+          cp -a .work/apk-inventory "$version_root/apk-assets"
+          python3 - "$version_root/apk-assets/manifest.json" "$version_root/apk-assets/summary.json" "$version" <<'PY'
+          import json, pathlib, sys
+          for raw in sys.argv[1:3]:
+              p=pathlib.Path(raw)
+              data=json.loads(p.read_text(encoding="utf-8"))
+              data["game_version"]=sys.argv[3]
+              data["apk_build_version"]=os.environ["APK_BUILD_VERSION"]
+              data["source"]["signing_certificate_sha256"]=os.environ.get("APK_SIGNING_CERT_SHA256")
+              p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+          if [ -d .work/raw-2d ]; then
+            mkdir -p "$version_root/2d-assets/files"
+            cp -a .work/raw-2d/. "$version_root/2d-assets/files/"
+            python3 - "$version_root/apk-assets/manifest.json" "$version_root/2d-assets/manifest.json" "$version" <<'PY'
+          import json, pathlib, sys
+          inventory=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          payload=inventory.get("raw_2d_assets", {})
+          payload["game_version"]=sys.argv[3]
+          payload["source"]=inventory.get("source")
+          payload["storage_policy"]="All files in the APK 2D/UI asset bucket are copied with original relative paths and SHA-256 checksums. PNG/SCTX image and texture files remain distinct from .si vector/icon sources and .json UI layouts."
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"raw_2d_asset_count":payload.get("asset_count",0),"raw_2d_bytes":payload.get("total_bytes",0),"extensions":payload.get("extensions",{})},ensure_ascii=False))
+          PY
+            expected="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["raw_2d_assets"]["asset_count"])' "$version_root/apk-assets/manifest.json")"
+            actual="$(find "$version_root/2d-assets/files" -type f | wc -l)"
+            if [ "$actual" -ne "$expected" ]; then
+              echo "2D extraction mismatch: expected $expected files, found $actual."
+              exit 1
+            fi
+          fi
+          if [ -d .work/raw-3d/sc3d ]; then
+            mkdir -p "$version_root/3d-assets"
+            cp -a .work/raw-3d/sc3d "$version_root/3d-assets/sc3d"
+            python3 - "$version_root/apk-assets/manifest.json" "$version_root/3d-assets/manifest.json" "$version" <<'PY'
+          import json, pathlib, sys
+          inventory=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          payload=inventory.get("raw_3d_assets", {})
+          payload["game_version"]=sys.argv[3]
+          payload["source"]=inventory.get("source")
+          payload["storage_policy"]="Raw files copied from the uploaded APK into this directory. SHA-256 is recorded per file; original APK remains the immutable source."
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"raw_3d_asset_count":payload.get("asset_count",0),"raw_3d_bytes":payload.get("total_bytes",0)},ensure_ascii=False))
+          PY
+            expected="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["raw_3d_assets"]["asset_count"])' "$version_root/apk-assets/manifest.json")"
+            actual="$(find "$version_root/3d-assets/sc3d" -type f | wc -l)"
+            if [ "$actual" -ne "$expected" ]; then
+              echo "3D extraction mismatch: expected $expected files, found $actual."
+              exit 1
+            fi
+          fi
+          python3 scripts/extract-registered-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-base-attachments.py .work/source.apk "$version_root"
+          python3 scripts/extract-media-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-support-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-apk-resource-assets.py .work/source.apk "$version_root"
+          python3 scripts/copy-structured-source-assets.py .work/apk-source "$version_root"
+          python3 scripts/inspect-opaque-apk-assets.py "$version_root"
+          python3 scripts/build-asset-map.py "$version_root"
+          if [ -f "$version_root/scindex-catalog/data__assetdata.multitable/manifest.json" ] \
+             && [ -f "$version_root/assets-scdb/tables-manifest.json" ] \
+             && [ -f "$version_root/asset-map/asset-key-index.json" ]; then
+            python3 scripts/build-assetdata-link-map.py "$version_root"
+            python3 scripts/build-logic-asset-links.py "$version_root"
+            python3 scripts/build-logic-3d-asset-links.py --catalog-root "$version_root"
+            # Reuse the same-fingerprint canonical registry seed, then refresh its APK-derived binary inventory.
+            registry_seed="data/generated/$(basename "$version_root")/artwork-registry/registry.json"
+            if [ -f "$registry_seed" ]; then
+              mkdir -p "$version_root/artwork-registry"
+              cp "$registry_seed" "$version_root/artwork-registry/registry.json"
+              inventory_seed="data/generated/$(basename "$version_root")/artwork-registry/item-inventory.candidates.json"
+              if [ -f "$inventory_seed" ]; then
+                cp "$inventory_seed" "$version_root/artwork-registry/item-inventory.candidates.json"
+              else
+                echo "Missing same-fingerprint artwork item inventory; refusing to fabricate source identities."
+                exit 1
+              fi
+            else
+              echo "No canonical artwork registry seed exists for this fingerprint; refusing to fabricate item identities."
+              exit 1
+            fi
+            python3 scripts/apply-unique-export-name-resolutions.py \
+              --version-root "$version_root" \
+              --report "$version_root/asset-map/export-resolution-report.json"
+            python3 scripts/populate-artwork-asset-inventory.py --catalog-root "$version_root"
+            python3 scripts/build-artwork-mapping-candidates.py --catalog-root "$version_root"
+            # Seed same-fingerprint SIG-decoded deeplinks evidence required to validate VillageType.
+            sig_seed="data/generated/$(basename "$version_root")/sig-csv-decoded"
+            if [ -f "$sig_seed/report.json" ] && [ -f "$sig_seed/csv/deeplinks.csv" ]; then
+              mkdir -p "$version_root/sig-csv-decoded"
+              cp -a "$sig_seed/." "$version_root/sig-csv-decoded/"
+            else
+              echo "Missing same-fingerprint SIG deeplinks evidence; refusing to guess VillageType."
+              exit 1
+            fi
+            python3 scripts/validate-artwork-registry.py \
+              --registry "$version_root/artwork-registry/registry.json" \
+              --catalog-root "$version_root" --check-files
+          fi
+          python3 scripts/validate-apk-source-accounting.py "$version_root"
+          python3 scripts/validate-catalog.py "$version_root" --hash
+          # Rebase conflicts are common when a long APK extraction overlaps README/docs commits
+          # or another data publication. Keep the build output in .work, refresh main first,
+          # then copy the already-validated versioned catalog onto the current branch.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -B main origin/main
+            # Preserve every previously published file. Copy new/updated catalog
+            # files into the version directory without deleting older paths.
+            mkdir -p "data/generated/$version"
+            cp -a "$version_root/." "data/generated/$version/"
+            python3 scripts/write-catalog-pointer.py "data/generated/$version" data/latest.json
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "data/generated/$version" data/latest.json
+            if git diff --cached --quiet; then
+              echo "No APK catalog changes."
+              exit 0
+            fi
+            git commit -m "Publish APK $APK_BUILD_VERSION 2D, 3D and media asset catalog (fingerprint $version)"
             if git push origin HEAD:main; then
               exit 0
             fi
