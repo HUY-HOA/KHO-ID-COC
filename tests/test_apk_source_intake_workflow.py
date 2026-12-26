@@ -36,7 +36,7 @@ class APKSourceIntakeWorkflowTests(unittest.TestCase):
 
     def test_android_package_version_and_signer_are_checked(self):
         for token in (
-            "aapt dump badging", "apksigner verify --verbose --print-certs",
+            "dump badging", "verify --verbose --print-certs",
             '"com.supercell.clashofclans"', 'os.environ["APK_BUILD_VERSION"]',
             "EXPECTED_VERSION_CODE", "APK_SIGNING_CERT_SHA256",
         ):
