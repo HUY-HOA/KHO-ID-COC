@@ -5,7 +5,7 @@
 > Đây là trạng thái vận hành mới nhất trên nhánh `main`; các phần sau là lịch sử và không được dùng thay cho snapshot này.
 
 - **Repository chuẩn:** `HUY-HOA/KHO-ID-COC`; nhánh dữ liệu chuẩn `main`.
-- **HEAD main đã xác minh:** `1affd7aaae15681252f71780a5dc23bf477444a8`.
+- **Commit triển khai code mới nhất:** `1affd7aaae15681252f71780a5dc23bf477444a8`; các commit sau đó chỉ cập nhật tài liệu trạng thái/README.
 - **Kiến trúc dữ liệu:** GitHub là kho gốc; website/Android/Discord đọc catalog versioned trực tiếp từ GitHub Raw. Cloudflare không nằm trong đường đọc/lưu trữ ID.
 - **Catalog active:** APK Android build 19.32.4, fingerprint 19.32.2, SHA-256 `99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0`.
 - **Độ mới nguồn:** catalog hiện tại chưa được xác minh là bản Android mới nhất. Không đổi `data/latest.json` sang phiên bản mới chỉ dựa trên metadata của bên thứ ba; cần gói Android đúng nguồn và kiểm tra chữ ký/hash/fingerprint.
