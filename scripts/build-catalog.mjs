@@ -266,19 +266,23 @@ await writeJson(join(versionRoot,'coverage.json'),{
 await writeJson(join(versionRoot,'source-manifest.json'),{
   game_version:gameVersion,fingerprint,fingerprint_parse_error:fingerprintError,
   source:process.env.SOURCE_TYPE==='apk'?{
-    repository:'https://github.com/HUY-HOA/COC-LIO',
-    path:process.env.SOURCE_APK_NAME||'com.supercell.clashofclans_19.32.4.apk',
-    release_url:process.env.SOURCE_RELEASE_URL||'https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets',
+    repository:process.env.SOURCE_REPOSITORY_URL||'',
+    release:process.env.SOURCE_RELEASE_TAG||'',
+    path:process.env.SOURCE_APK_NAME||basename(process.env.SOURCE_APK_PATH||'source.apk'),
+    release_url:process.env.SOURCE_RELEASE_URL||'',
     apk_sha256:process.env.SOURCE_APK_SHA256||null,
     apk_bytes:Number(process.env.SOURCE_APK_BYTES||0)||null,
+    signing_certificate_sha256:process.env.APK_SIGNING_CERT_SHA256||null,
     extracted_asset_file_count:files.length,
     catalog_policy:'2D and 3D rows, fields, paths and SCINDEX references retained; extracted 2D/3D binaries are stored in their versioned asset directories.'
   }:{
-    repository:'https://github.com/HUY-HOA/COC-LIO',path:'Dữ liệu game.zip',
-    git_blob_sha:'7f863377ff910f70fc3f6bd9b56ceca992700662',
+    repository:process.env.SOURCE_REPOSITORY_URL||'',
+    path:process.env.SOURCE_PACKAGE_NAME||'legacy-source-package.zip',
+    git_blob_sha:process.env.SOURCE_GIT_BLOB_SHA||null,
     zip_sha256:process.env.SOURCE_ZIP_SHA256||null,
     zip_bytes:Number(process.env.SOURCE_ZIP_BYTES||0)||null,
-    known_zip_entry_count:172,extracted_file_count:files.length
+    known_zip_entry_count:Number(process.env.SOURCE_PACKAGE_ENTRY_COUNT||0)||null,
+    extracted_file_count:files.length
   },
   generated_at_utc:new Date().toISOString(),decoder:{package:'sc-compression',version:'2.1.0'},
   filters:{excluded_3d_path_pattern:EX3D.source,stripped_3d_field_pattern:EX3D_FIELD.source,stripped_3d_asset_value_pattern:EX3D_VALUE.source,policy:INCLUDE_3D?'Full APK catalog: dedicated 3D tables, 3D-only fields, 3D paths and SCINDEX records are retained alongside 2D data. Extracted 2D/3D binaries are stored in their versioned asset directories; other APK entries remain available in the path inventory.':'Dedicated 3D files are excluded. Within mixed tables, only explicit 3D-only fields and 3D asset paths are blanked; the source row, IDs, TIDs and 2D icon references are retained. Opaque binary indexes are separate and unclassified.'}
