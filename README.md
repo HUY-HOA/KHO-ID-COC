@@ -414,3 +414,7 @@ Cloudflare Worker/KV/D1/R2 không nằm trong luồng đọc catalog hiện hàn
 ## Bảo toàn nguồn cấu trúc raw
 
 Workflow giữ nguyên byte của toàn bộ nguồn cấu trúc đã trích từ APK (CSV, SCINDEX, `assets.scdb`, `fingerprint.json`) trong `structured-source-assets/files/`, bên cạnh các bảng và index đã giải mã. Manifest ghi archive path, kích thước, CRC32 và SHA-256 cho từng file; validator kiểm tra hash trước khi publish.
+
+## Độ mới của dữ liệu nguồn
+
+Catalog hiện hành vẫn là APK 19.32.4 / fingerprint 19.32.2; chưa được xác minh là snapshot mới nhất. Xem [kiểm tra độ mới và điều kiện cập nhật APK](docs/SOURCE-SNAPSHOT-FRESHNESS-2026-12-26.md) trước khi dùng catalog như dữ liệu hiện hành.
