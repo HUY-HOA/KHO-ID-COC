@@ -25,7 +25,7 @@ Nhập đầy đủ:
 - `apk_build_version`: versionName, ví dụ `19.32.21`.
 - `expected_game_data_fingerprint`: fingerprint dữ liệu nhúng đã xác minh, không được tự suy diễn từ versionName.
 - `expected_sha256`: SHA-256 64 ký tự của APK.
-- `expected_version_code` và `expected_signing_cert_sha256`: nhập khi đã có giá trị đối chiếu đáng tin cậy.
+- `expected_version_code`: nên nhập khi có giá trị đối chiếu đáng tin cậy. Có thể bỏ trống khi chỉ chạy kiểm toán nguồn.
 - `publish_to_main`: để **false** cho lần kiểm toán đầu tiên.
 
 Workflow xác minh SHA-256, ZIP integrity, package name `com.supercell.clashofclans`, versionName, versionCode hợp lệ, chữ ký APK và fingerprint được giải mã. Workflow sau đó chạy các validator catalog, source accounting, asset map, SCDB, SCINDEX, 2D/3D, artwork registry và mapping candidates. Báo cáo nhỏ `.work/source-intake-validation.json` được tải lên như Actions artifact; file APK không được tải lên thành artifact.
@@ -42,7 +42,7 @@ Cả input và repository variable phải là `true`; thiếu một trong hai, w
 
 ## Giới hạn
 
-- Kiểm tra chữ ký chỉ chứng minh chữ ký của file có thể xác minh; nó không tự xác định signer nào là nguồn chính thức. Cần so sánh certificate hash với giá trị đã xác minh độc lập.
+- Kiểm tra chữ ký chỉ chứng minh chữ ký của file có thể xác minh; nó không tự xác định signer nào là nguồn chính thức. Khi phát hành, workflow yêu cầu certificate SHA-256 được đối chiếu với giá trị đã xác minh độc lập.
 - Nếu APK không chứa CSV/logic/fingerprint đủ để tạo catalog, workflow dừng ở kiểm tra fingerprint; không tạo catalog ID giả.
 - Asset không có trong APK vẫn unresolved/metadata-only. Pipeline không tải ngẫu nhiên asset, không fuzzy-match và không tự nâng candidate artwork thành VERIFIED.
 - Pass của CI không đồng nghĩa quyền phân phối tài sản game đã được cấp.
