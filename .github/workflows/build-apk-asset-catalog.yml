@@ -165,10 +165,16 @@ jobs:
 
       - name: Index APK assets and extract 2D/3D files plus structured sources
         env:
-          GAME_VERSION: "19.32.4"
+          GAME_VERSION: ${{ inputs.apk_build_version }}
+          SOURCE_APK_NAME: ${{ inputs.source_apk_asset_name }}
+          SOURCE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
+          SOURCE_RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.source_release_tag }}
+          SOURCE_APK_SHA256: ${{ env.SOURCE_APK_SHA256 }}
+          APK_SIGNING_CERT_SHA256: ${{ env.APK_SIGNING_CERT_SHA256 }}
         run: |
           python3 scripts/index-apk-assets.py \
-            .work/clash-of-clans-19.32.4.apk \
+            .work/source.apk \
             .work/apk-inventory \
             .work/apk-source
 
@@ -176,10 +182,15 @@ jobs:
         shell: bash
         env:
           COC_INCLUDE_3D: "1"
-          GAME_VERSION: "19.32.4"
+          GAME_VERSION: ${{ inputs.apk_build_version }}
           SOURCE_TYPE: "apk"
-          SOURCE_APK_NAME: "com.supercell.clashofclans_19.32.4.apk"
-          SOURCE_RELEASE_URL: "https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets"
+          SOURCE_APK_NAME: ${{ inputs.source_apk_asset_name }}
+          SOURCE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
+          SOURCE_APK_SHA256: ${{ env.SOURCE_APK_SHA256 }}
+          SOURCE_APK_BYTES: ${{ env.SOURCE_APK_BYTES }}
+          APK_SIGNING_CERT_SHA256: ${{ env.APK_SIGNING_CERT_SHA256 }}
+          SOURCE_RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.source_release_tag }}
         run: |
           set -euo pipefail
           mkdir -p .work/apk-generated
@@ -260,24 +271,28 @@ jobs:
             fi
           else
             echo "The APK has no directly extractable csv/ and logic/ folders; publishing its complete APK asset path index instead."
-            mkdir -p .work/apk-generated/19.32.4
+            mkdir -p ".work/apk-generated/$APK_BUILD_VERSION"
             python3 - <<'PY'
           import json, pathlib, os
-          p=pathlib.Path('.work/apk-generated/19.32.4')
+          p=pathlib.Path('.work/apk-generated') / os.environ['APK_BUILD_VERSION']
           p.mkdir(parents=True,exist_ok=True)
           (p/'coverage.json').write_text(json.dumps({
-            'game_version':'19.32.4',
+            'game_version':os.environ['APK_BUILD_VERSION'],
             'status':'apk_asset_paths_indexed_structured_tables_not_found_in_apk',
             'note':'The APK asset inventory is complete for paths in the package. Structured CSV/SCINDEX/SCDB tables were not found directly under the APK assets tree and were not fabricated.'
           },indent=2)+'\n')
           (p/'source-manifest.json').write_text(json.dumps({
-            'game_version':'19.32.4',
+            'game_version':os.environ['APK_BUILD_VERSION'],
             'source':{
-              'repository':'https://github.com/HUY-HOA/COC-LIO',
+              'repository':os.environ.get('SOURCE_REPOSITORY_URL',''),
               'path':os.environ.get('SOURCE_APK_NAME'),
+              'release':os.environ.get('SOURCE_RELEASE_TAG'),
               'release_url':os.environ.get('SOURCE_RELEASE_URL'),
               'apk_sha256':os.environ.get('SOURCE_APK_SHA256'),
-              'apk_bytes':int(os.environ.get('SOURCE_APK_BYTES','0'))
+              'apk_bytes':int(os.environ.get('SOURCE_APK_BYTES','0')),
+              'version_name':os.environ.get('APK_BUILD_VERSION'),
+              'version_code':os.environ.get('SOURCE_APK_VERSION_CODE'),
+              'signing_certificate_sha256':os.environ.get('APK_SIGNING_CERT_SHA256')
             }
           },indent=2)+'\n')
           PY
@@ -301,7 +316,10 @@ jobs:
               p=pathlib.Path(raw)
               data=json.loads(p.read_text(encoding="utf-8"))
               data["game_version"]=sys.argv[3]
-              data["apk_build_version"]="19.32.4"
+              data["apk_build_version"]=os.environ["APK_BUILD_VERSION"]
+              data["source"]["version_name"]=os.environ["APK_BUILD_VERSION"]
+              data["source"]["version_code"]=os.environ.get("SOURCE_APK_VERSION_CODE")
+              data["source"]["signing_certificate_sha256"]=os.environ.get("APK_SIGNING_CERT_SHA256")
               p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
           if [ -d .work/raw-2d ]; then
@@ -344,11 +362,11 @@ jobs:
               exit 1
             fi
           fi
-          python3 scripts/extract-registered-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
-          python3 scripts/extract-base-attachments.py .work/clash-of-clans-19.32.4.apk "$version_root"
-          python3 scripts/extract-media-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
-          python3 scripts/extract-support-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
-          python3 scripts/extract-apk-resource-assets.py .work/clash-of-clans-19.32.4.apk "$version_root"
+          python3 scripts/extract-registered-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-base-attachments.py .work/source.apk "$version_root"
+          python3 scripts/extract-media-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-support-assets.py .work/source.apk "$version_root"
+          python3 scripts/extract-apk-resource-assets.py .work/source.apk "$version_root"
           python3 scripts/copy-structured-source-assets.py .work/apk-source "$version_root"
           python3 scripts/inspect-opaque-apk-assets.py "$version_root"
           python3 scripts/build-asset-map.py "$version_root"
@@ -412,7 +430,7 @@ jobs:
               echo "No APK catalog changes."
               exit 0
             fi
-            git commit -m "Publish APK 19.32.4 2D, 3D and media asset catalog"
+            git commit -m "Publish APK $APK_BUILD_VERSION 2D, 3D and media asset catalog (fingerprint $version)"
             if git push origin HEAD:main; then
               exit 0
             fi
