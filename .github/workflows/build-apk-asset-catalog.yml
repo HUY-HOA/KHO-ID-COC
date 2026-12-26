@@ -397,35 +397,47 @@ jobs:
             python3 scripts/build-assetdata-link-map.py "$version_root"
             python3 scripts/build-logic-asset-links.py "$version_root"
             python3 scripts/build-logic-3d-asset-links.py --catalog-root "$version_root"
-            # Reuse the same-fingerprint canonical registry seed, then refresh its APK-derived binary inventory.
+            # Reuse existing reviewed mappings only when both fingerprint and APK source identity are identical.
             registry_seed="data/generated/$(basename "$version_root")/artwork-registry/registry.json"
+            mkdir -p "$version_root/artwork-registry"
             if [ -f "$registry_seed" ]; then
-              mkdir -p "$version_root/artwork-registry"
+              seed_identity="$(python3 - "$registry_seed" <<'PY'
+          import json, sys
+          data=json.load(open(sys.argv[1], encoding="utf-8"))
+          catalog=data.get("catalog", {})
+          print(str(catalog.get("sourceApkBuildVersion", "")) + " " + str(catalog.get("sourceApkSha256", "")))
+          PY
+              )"
+              expected_identity="$APK_BUILD_VERSION $SOURCE_APK_SHA256"
+              if [ "$seed_identity" != "$expected_identity" ]; then
+                echo "Fingerprint directory already has artwork review records for a different APK build/hash."
+                echo "Refusing to carry reviewed mappings across a changed source package; create/review a distinct fingerprint snapshot."
+                exit 1
+              fi
               cp "$registry_seed" "$version_root/artwork-registry/registry.json"
               inventory_seed="data/generated/$(basename "$version_root")/artwork-registry/item-inventory.candidates.json"
               if [ -f "$inventory_seed" ]; then
                 cp "$inventory_seed" "$version_root/artwork-registry/item-inventory.candidates.json"
               else
-                echo "Missing same-fingerprint artwork item inventory; refusing to fabricate source identities."
-                exit 1
+                python3 scripts/build-artwork-item-inventory.py --version-root "$version_root"
               fi
             else
-              echo "No canonical artwork registry seed exists for this fingerprint; refusing to fabricate item identities."
-              exit 1
+              # New fingerprint: build a fresh source-backed item registry; no previous mappings are inherited.
+              python3 scripts/build-artwork-item-inventory.py --version-root "$version_root"
+              python3 scripts/build-artwork-registry.py --catalog-root "$version_root"
             fi
             python3 scripts/apply-unique-export-name-resolutions.py \
               --version-root "$version_root" \
               --report "$version_root/asset-map/export-resolution-report.json"
             python3 scripts/populate-artwork-asset-inventory.py --catalog-root "$version_root"
             python3 scripts/build-artwork-mapping-candidates.py --catalog-root "$version_root"
-            # Seed same-fingerprint SIG-decoded deeplinks evidence required to validate VillageType.
+            # SIG deeplink enum evidence is optional. Without it, numeric Base values remain UNKNOWN.
             sig_seed="data/generated/$(basename "$version_root")/sig-csv-decoded"
             if [ -f "$sig_seed/report.json" ] && [ -f "$sig_seed/csv/deeplinks.csv" ]; then
               mkdir -p "$version_root/sig-csv-decoded"
               cp -a "$sig_seed/." "$version_root/sig-csv-decoded/"
             else
-              echo "Missing same-fingerprint SIG deeplinks evidence; refusing to guess VillageType."
-              exit 1
+              echo "No same-fingerprint SIG deeplink enum evidence; Base values without literal proof remain UNKNOWN."
             fi
             python3 scripts/validate-artwork-registry.py \
               --registry "$version_root/artwork-registry/registry.json" \
