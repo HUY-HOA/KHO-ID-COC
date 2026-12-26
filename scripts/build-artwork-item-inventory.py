@@ -333,19 +333,17 @@ def build_inventory(root: Path) -> dict[str, Any]:
             f"GlobalID index manifest mismatch: declared {unique_id_count}, read {index_id_count}"
         )
 
-    source_apk_build_version = None
-    source_apk_sha256 = None
-    source_apk_name = None
-    source_apk_bytes = None
-    latest_path = root.parent.parent / "latest.json"
-    if latest_path.is_file():
-        latest = read_json(latest_path)
-        active_catalog = latest.get("active_catalog") or {}
-        if active_catalog.get("game_data_version") == root.name:
-            source_apk_build_version = active_catalog.get("source_apk_build_version")
-            source_apk_sha256 = active_catalog.get("source_apk_sha256")
-            source_apk_name = active_catalog.get("source_apk_name")
-            source_apk_bytes = active_catalog.get("source_apk_bytes")
+    # Use the source manifest inside this versioned catalog, not data/latest.json.
+    # This allows a new fingerprint to be validated before it is ever activated.
+    apk_manifest = read_json(root / "apk-assets" / "manifest.json")
+    source_info = apk_manifest.get("source") or {}
+    source_apk_build_version = (
+        apk_manifest.get("apk_build_version")
+        or source_info.get("version_name")
+    )
+    source_apk_sha256 = source_info.get("apk_sha256")
+    source_apk_name = source_info.get("apk_name") or source_info.get("path")
+    source_apk_bytes = source_info.get("apk_size_bytes") or source_info.get("apk_bytes")
 
     return {
         "schemaVersion": 1,
