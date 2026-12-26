@@ -31,3 +31,7 @@ Workflow chỉ đóng gói các tệp trên; không publish APK game, không th�
 - Không merge/bật Pages cho website công khai cho tới khi chủ dự án hoàn thành rights review và xác nhận rõ phạm vi nội dung được phép hiển thị/phân phối. Fan Content Policy không tự động cấp quyền phân phối mọi binary APK đã trích xuất.
 - Không build APK Android hoặc phát hành Discord bot từ workflow này.
 - PR/workflow chỉ chuẩn bị hosting tĩnh; URL Pages chỉ được xác nhận sau khi chủ repository bật `Settings → Pages → Source = GitHub Actions` và workflow deploy thành công.
+
+## Đồng bộ nhánh — 26/12/2026
+
+Nhánh triển khai đã được đồng bộ với `main` hiện hành bằng merge commit hai parent; các thay đổi Pages vẫn chỉ nằm trong PR #15. Việc đồng bộ không bật Pages, không publish URL và không thay đổi trạng thái quyền phân phối. Chạy lại contract tests trên commit PR sau đồng bộ trước khi xem xét merge.
