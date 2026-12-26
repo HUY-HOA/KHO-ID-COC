@@ -181,7 +181,7 @@ class BuildArtworkItemInventoryTests(unittest.TestCase):
         inventory = json.loads((self.root / "candidates.json").read_text(encoding="utf-8"))
         self.assertEqual(inventory["catalog"]["sourceApkBuildVersion"], "26.12.29")
         self.assertEqual(inventory["catalog"]["sourceApkSha256"], "a" * 64)
-        self.assertEqual(inventory["catalog"]["sourceApkName"], "clash-of-clans-26.12.29.apk")
+        self.assertEqual(inventory["catalog"]["sourceApkName"], "verified-source.apk")
         self.assertEqual(inventory["catalog"]["sourceApkBytes"], 123456)
 
     def test_fails_if_index_source_row_global_id_does_not_match(self):
