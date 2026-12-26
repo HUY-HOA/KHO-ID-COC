@@ -273,6 +273,8 @@ await writeJson(join(versionRoot,'source-manifest.json'),{
     apk_sha256:process.env.SOURCE_APK_SHA256||null,
     apk_bytes:Number(process.env.SOURCE_APK_BYTES||0)||null,
     signing_certificate_sha256:process.env.APK_SIGNING_CERT_SHA256||null,
+    version_name:process.env.GAME_VERSION||null,
+    version_code:process.env.SOURCE_APK_VERSION_CODE||null,
     extracted_asset_file_count:files.length,
     catalog_policy:'2D and 3D rows, fields, paths and SCINDEX references retained; extracted 2D/3D binaries are stored in their versioned asset directories.'
   }:{
