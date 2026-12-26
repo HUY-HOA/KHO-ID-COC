@@ -18,6 +18,16 @@ class BuildLogic3DAssetLinksTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
+        self.game_version = self.root.name
+        self.apk_build = "26.12.29"
+        self.apk_sha = "b" * 64
+        apk_assets = self.root / "apk-assets"
+        apk_assets.mkdir()
+        (apk_assets / "manifest.json").write_text(json.dumps({
+            "game_version": self.game_version,
+            "apk_build_version": self.apk_build,
+            "source": {"apk_sha256": self.apk_sha, "version_name": self.apk_build},
+        }), encoding="utf-8")
         self.logic_root = self.root / "logic-asset-links"
         self.chunk_root = self.logic_root / "tables"
         self.chunk_root.mkdir(parents=True)
@@ -29,9 +39,9 @@ class BuildLogic3DAssetLinksTests(unittest.TestCase):
         self.model_sha = hashlib.sha256(self.model).hexdigest()
         (self.root / "3d-assets" / "manifest.json").write_text(
             json.dumps({
-                "game_data_version": MODULE.GAME_DATA_VERSION,
-                "source_apk_build_version": MODULE.SOURCE_APK_BUILD,
-                "source_apk_sha256": MODULE.SOURCE_APK_SHA256,
+                "game_data_version": self.game_version,
+                "source_apk_build_version": self.apk_build,
+                "source_apk_sha256": self.apk_sha,
                 "assets": [{
                     "stored_path": "sc3d/skin_geo.glb",
                     "asset_path": "sc3d/skin_geo.glb",
@@ -132,8 +142,8 @@ class BuildLogic3DAssetLinksTests(unittest.TestCase):
         )
         (self.logic_root / "manifest.json").write_text(
             json.dumps({
-                "game_data_version": MODULE.GAME_DATA_VERSION,
-                "source": {"source_apk_sha256": MODULE.SOURCE_APK_SHA256},
+                "game_data_version": self.game_version,
+                "source": {"source_apk_sha256": self.apk_sha},
                 "tables": [{
                     "table": "logic/skins",
                     "chunks": [{
@@ -147,6 +157,12 @@ class BuildLogic3DAssetLinksTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_uses_dynamic_fingerprint_and_source_provenance(self):
+        report = MODULE.build_report(self.root, self.logic_root)
+        self.assertEqual(report["catalog"]["gameDataVersion"], self.game_version)
+        self.assertEqual(report["catalog"]["sourceApkBuildVersion"], self.apk_build)
+        self.assertEqual(report["catalog"]["sourceApkSha256"], self.apk_sha)
 
     def test_links_exact_geometry_and_texture_references_to_binary_inventory(self):
         report = MODULE.build_report(self.root, self.logic_root)

@@ -16,9 +16,6 @@ import sys
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-SOURCE_APK_SHA256 = "99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0"
-SOURCE_APK_BUILD = "19.32.4"
-GAME_DATA_VERSION = "19.32.2"
 DEFAULT_REVIEWED_AT = "2026-12-10T10:26:27Z"
 VISUAL_EXTENSIONS = {".png", ".sctx", ".si", ".sc", ".glb"}
 MIME_TYPES = {
@@ -79,6 +76,8 @@ def record_from_entry(
     storage_prefix: str,
     root: Path,
     reviewed_at: str,
+    game_data_version: str,
+    source_apk_sha256: str,
 ) -> dict[str, Any] | None:
     extension = str(entry.get("extension") or Path(str(entry.get("asset_path") or "")).suffix).lower()
     if extension not in VISUAL_EXTENSIONS:
@@ -123,10 +122,10 @@ def record_from_entry(
     mime = MIME_TYPES[extension]
 
     record: dict[str, Any] = {
-        "assetId": f"apk:{GAME_DATA_VERSION}:{storage_path}",
+        "assetId": f"apk:{game_data_version}:{storage_path}",
         "sourceProvider": "APK supplied for the COC ID archive",
         "sourceApkPath": source_apk_path.as_posix(),
-        "sourceApkSha256": SOURCE_APK_SHA256,
+        "sourceApkSha256": source_apk_sha256,
         "assetTitle": asset_title,
         "declaredBase": "UNKNOWN",
         "verifiedBase": "UNKNOWN",
@@ -171,11 +170,20 @@ def build_asset_inventory(
     if registry.get("schemaVersion") != 1:
         raise SystemExit("Unsupported artwork registry schemaVersion")
     catalog = registry.get("catalog") or {}
-    if catalog.get("gameDataVersion") != GAME_DATA_VERSION:
+    apk_manifest = read_json(root / "apk-assets" / "manifest.json")
+    source = apk_manifest.get("source") or {}
+    game_data_version = str(root.name)
+    source_apk_build = str(apk_manifest.get("apk_build_version") or source.get("version_name") or "")
+    source_apk_sha256 = str(source.get("apk_sha256") or "").lower()
+    if not source_apk_build:
+        raise SystemExit("APK manifest has no source apk_build_version")
+    if not re.fullmatch(r"[0-9a-f]{64}", source_apk_sha256):
+        raise SystemExit("APK manifest has no valid source APK SHA-256")
+    if catalog.get("gameDataVersion") != game_data_version:
         raise SystemExit("Registry gameDataVersion differs from this APK asset inventory")
-    if catalog.get("sourceApkBuildVersion") != SOURCE_APK_BUILD:
+    if catalog.get("sourceApkBuildVersion") != source_apk_build:
         raise SystemExit("Registry APK build differs from this asset inventory")
-    if catalog.get("sourceApkSha256") != SOURCE_APK_SHA256:
+    if catalog.get("sourceApkSha256") != source_apk_sha256:
         raise SystemExit("Registry source APK SHA-256 differs from this asset inventory")
 
     namespaces = [
@@ -217,6 +225,8 @@ def build_asset_inventory(
                 storage_prefix=prefix,
                 root=root,
                 reviewed_at=reviewed_at,
+                game_data_version=game_data_version,
+                source_apk_sha256=source_apk_sha256,
             )
             if candidate is None:
                 skipped_non_visual += 1
@@ -255,7 +265,7 @@ def build_asset_inventory(
             and item.get("verifiedBase") == "UNKNOWN"
             and item.get("assetRole") == "UNKNOWN"
             for item in registry["assets"]
-            if str(item.get("assetId", "")).startswith(f"apk:{GAME_DATA_VERSION}:")
+            if str(item.get("assetId", "")).startswith(f"apk:{game_data_version}:")
         ),
         "reviewedAt": reviewed_at,
     }

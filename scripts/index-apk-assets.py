@@ -20,7 +20,7 @@ extract_root = Path(sys.argv[3])
 if not apk_path.is_file():
     raise SystemExit("APK not found: " + str(apk_path))
 
-VERSION = os.environ.get("GAME_VERSION", "19.32.4")
+VERSION = os.environ.get("GAME_VERSION", "unknown")
 CHUNK = 3000
 MODEL_EXT = {".sc3d", ".glb", ".gltf", ".fbx", ".obj", ".mesh", ".smesh"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".ktx", ".ktx2", ".pvr", ".dds", ".atlas", ".plist", ".svg"}
@@ -286,12 +286,15 @@ apk_bytes = apk_path.stat().st_size
 manifest = {
     "game_version": VERSION,
     "source": {
-        "repository": "https://github.com/HUY-HOA/COC-LIO",
-        "release": "coc-apk-assets",
-        "release_url": "https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets",
-        "apk_name": apk_path.name,
+        "repository": os.environ.get("SOURCE_REPOSITORY_URL", ""),
+        "release": os.environ.get("SOURCE_RELEASE_TAG", ""),
+        "release_url": os.environ.get("SOURCE_RELEASE_URL", ""),
+        "apk_name": os.environ.get("SOURCE_APK_NAME") or apk_path.name,
         "apk_sha256": sha256,
-        "apk_size_bytes": apk_bytes
+        "apk_size_bytes": apk_bytes,
+        "signing_certificate_sha256": os.environ.get("APK_SIGNING_CERT_SHA256") or None,
+        "version_name": os.environ.get("GAME_VERSION") or None,
+        "version_code": os.environ.get("SOURCE_APK_VERSION_CODE") or None
     },
     "status": "apk_scanned",
     "apk_file_entry_count": apk_entries,

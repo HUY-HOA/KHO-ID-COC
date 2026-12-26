@@ -12,7 +12,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build-artwork-item-i
 class BuildArtworkItemInventoryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name) / "data" / "generated" / "19.32.2"
+        self.root = Path(self.temp.name) / "data" / "generated" / "26.12.30"
         index_root = self.root / "global-id-index"
         index_root.mkdir(parents=True)
         table_root = self.root / "tables" / "logic"
@@ -84,18 +84,30 @@ class BuildArtworkItemInventoryTests(unittest.TestCase):
             "first_id_index": 0, "id_count": len(self.ids), "ids": self.ids,
         }), encoding="utf-8")
         manifest = {
-            "game_version": "19.32.2",
+            "game_version": "26.12.30",
             "unique_global_id_count": len(self.ids),
             "chunks": [{"path": "global-id-index/part-0001.json", "id_count": len(self.ids)}],
         }
         (index_root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        apk_assets = self.root / "apk-assets"
+        apk_assets.mkdir()
+        (apk_assets / "manifest.json").write_text(json.dumps({
+            "game_version": "26.12.30",
+            "apk_build_version": "26.12.29",
+            "source": {
+                "apk_name": "verified-source.apk",
+                "apk_sha256": "a" * 64,
+                "apk_size_bytes": 123456,
+                "version_name": "26.12.29",
+            },
+        }), encoding="utf-8")
         latest = {
             "active_catalog": {
-                "game_data_version": "19.32.2",
-                "source_apk_build_version": "19.32.4",
-                "source_apk_sha256": "a" * 64,
-                "source_apk_name": "clash-of-clans-19.32.4.apk",
-                "source_apk_bytes": 123456,
+                "game_data_version": "OLD",
+                "source_apk_build_version": "OLD",
+                "source_apk_sha256": "c" * 64,
+                "source_apk_name": "stale.apk",
+                "source_apk_bytes": 1,
             }
         }
         (self.root.parent.parent / "latest.json").write_text(
@@ -163,13 +175,13 @@ class BuildArtworkItemInventoryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("SHA-256 differs", result.stderr)
 
-    def test_catalog_apk_provenance_is_read_from_active_catalog_pointer(self):
+    def test_catalog_apk_provenance_is_read_from_staged_versioned_manifest_not_latest_pointer(self):
         result = self.run_cli("--output", str(self.root / "candidates.json"))
         self.assertEqual(result.returncode, 0, result.stderr)
         inventory = json.loads((self.root / "candidates.json").read_text(encoding="utf-8"))
-        self.assertEqual(inventory["catalog"]["sourceApkBuildVersion"], "19.32.4")
+        self.assertEqual(inventory["catalog"]["sourceApkBuildVersion"], "26.12.29")
         self.assertEqual(inventory["catalog"]["sourceApkSha256"], "a" * 64)
-        self.assertEqual(inventory["catalog"]["sourceApkName"], "clash-of-clans-19.32.4.apk")
+        self.assertEqual(inventory["catalog"]["sourceApkName"], "verified-source.apk")
         self.assertEqual(inventory["catalog"]["sourceApkBytes"], 123456)
 
     def test_fails_if_index_source_row_global_id_does_not_match(self):
