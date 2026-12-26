@@ -1,4 +1,4 @@
-const CACHE_NAME = "coc-id-community-shell-v9";
+const CACHE_NAME = "coc-id-community-shell-v10";
 const APP_BASE_URL = new URL(".", self.location.href);
 const APP_BASE_PATH = APP_BASE_URL.pathname;
 const APP_SHELL = [
