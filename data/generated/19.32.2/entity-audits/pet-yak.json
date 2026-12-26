@@ -457,13 +457,15 @@
         "renderStatus": "RENDERED",
         "renderedPreview": "hero-art-pet-yak-rid-22388-f0000.png",
         "dependenciesReady": true,
-        "workflowRunId": 51847301910,
+        "workflowRunId": 51854516146,
         "workflowConclusion": "success",
-        "artifactId": 17871483962,
-        "artifactName": "pet-yak-ui-sc-symbol-audit-4b80aa2abcb479586cb65466337796247ae7192a",
+        "artifactId": 17875765082,
+        "artifactName": "pet-yak-ui-sc-symbol-audit-f9e59bffb17277901c336eee68de2217f1e4dbd8",
         "globalIdAssigned": false,
         "canonicalArtworkMappingCreated": false,
-        "runtimeApprovalChanged": false
+        "runtimeApprovalChanged": false,
+        "artifactSizeBytes": 6657,
+        "artifactSha256": "6eec8fca5adf7e56d650057a03b9e4e02f1816bd56b713757412fcca328ba922"
       }
     },
     "visualReview": {
@@ -1020,9 +1022,9 @@
       "blenderVersion": "5.2.5",
       "importerRepository": "Daniil-SV/gltf-Supercell-IO",
       "importerCommit": "b72900106865d0dd3b9f55f1cdd3d7cd9e0106c4",
-      "workflowRunId": 51846759401,
-      "workflowJobId": 160289979563,
-      "workflowJobConclusion": "failure_after_all_technical_steps",
+      "workflowRunId": 51854516080,
+      "workflowJobId": 160314889275,
+      "workflowJobConclusion": "success",
       "importRetargetStep": "success",
       "validationStep": "success",
       "resultSummary": {
@@ -1043,28 +1045,20 @@
         "externalNetworkCallsAllowed": false
       },
       "artifactUpload": {
+        "status": "SUCCESS",
+        "workflowRunId": 51854516080,
+        "artifactId": 17874808026,
+        "artifactName": "pet-yak-odin-animation-retarget-f9e59bffb17277901c336eee68de2217f1e4dbd8",
+        "sizeBytes": 6370907,
+        "sha256": "c67f595140227837232ec99542507c7480e8f0c905ae9565d9f64e77deefc537",
         "firstAttemptRunId": 51846759401,
         "firstAttemptStatus": "FAILED_INVALID_ARTIFACT_NAME",
-        "correctedRetryRunId": 51847787633,
-        "correctedArtifactName": "pet-yak-odin-animation-retarget-${{ github.sha }}",
-        "retryStatus": "PENDING_OFFICIAL_BLENDER_MIRROR_RETRY",
-        "attempts": [
-          {
-            "runId": 51846759401,
-            "technicalSteps": "PASS",
-            "artifactUpload": "FAILED_INVALID_ARTIFACT_NAME"
-          },
-          {
-            "runId": 51847504238,
-            "technicalSteps": "NOT_RUN",
-            "artifactUpload": "NO_ARTIFACT_BLENDER_DOWNLOAD_HTTP_403"
-          },
-          {
-            "runId": 51847787633,
-            "technicalSteps": "PENDING",
-            "artifactUpload": "PENDING_OFFICIAL_BLENDER_MIRROR_SHA256_CHECKED_RETRY"
-          }
-        ]
+        "noArtifactRetryRunId": 51847504238,
+        "noArtifactRetryStatus": "FAILED_BLENDER_DOWNLOAD_HTTP_403",
+        "successfulPreMergeRunId": 51847996247,
+        "successfulPreMergeArtifactId": 17872297709,
+        "successfulMainRunId": 51854516080,
+        "successfulMainArtifactId": 17874808026
       },
       "runtimeScope": "BLENDER_OFFLINE_RETARGET_AND_RENDER_VERIFIED",
       "androidTitanRuntime": "NOT_TESTED"

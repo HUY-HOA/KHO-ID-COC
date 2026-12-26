@@ -10,7 +10,7 @@ Kho dữ liệu độc lập dành cho tra cứu ID và lưu trữ/tích hợp t
 
 > Đây là kho độc lập, không phải sản phẩm hoặc kho lưu trữ được Supercell chứng thực. Quyền phân phối/tái sử dụng ảnh, mô hình, texture, audio và dữ liệu game phải được kiểm tra riêng. Không công khai tài nguyên khi quyền chia sẻ chưa rõ.
 >
-> **Trạng thái phát hành cộng đồng (25/12/2026): CHƯA ĐƯỢC XÁC NHẬN QUYỀN TÁI PHÂN PHỐI.** Repository đang public không đồng nghĩa mọi dữ liệu, mã nguồn hoặc binary trong đó được cấp giấy phép mở. Xem [COMMUNITY-RELEASE-STATUS.md](COMMUNITY-RELEASE-STATUS.md), [COMMUNITY-DATA-POLICY.md](COMMUNITY-DATA-POLICY.md) và [LICENSE-STATUS.md](LICENSE-STATUS.md) trước khi sao chép hoặc đóng gói dữ liệu.
+> **Trạng thái phát hành cộng đồng (26/12/2026): CHƯA ĐƯỢC XÁC NHẬN QUYỀN TÁI PHÂN PHỐI.** Repository đang public không đồng nghĩa mọi dữ liệu, mã nguồn hoặc binary trong đó được cấp giấy phép mở. Xem [COMMUNITY-RELEASE-STATUS.md](COMMUNITY-RELEASE-STATUS.md), [COMMUNITY-DATA-POLICY.md](COMMUNITY-DATA-POLICY.md) và [LICENSE-STATUS.md](LICENSE-STATUS.md) trước khi sao chép hoặc đóng gói dữ liệu.
 >
 > This material is unofficial and is not endorsed by Supercell. For more information see [Supercell's Fan Content Policy](https://supercell.com/en/fan-content-policy/).
 
@@ -65,6 +65,8 @@ Có thể đọc catalog và dùng JavaScript/Kotlin client ngay từ repository
 12. [Thông báo giấy phép và dependency bên thứ ba](THIRD-PARTY-NOTICES.md)
 13. [Audit coverage và các mục APK còn thiếu](docs/APK-COVERAGE-AUDIT.md)
 14. [Kiểm toán khoảng trống APK — batch 25/12/2026](docs/reviews/FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md)
+15. [Rà soát readiness toàn kho — 26/12/2026](docs/PROJECT-READINESS-AUDIT-2026-12-26.md)
+16. [Kiểm toán tài nguyên Pet Yak / Mighty Yak](docs/reviews/PET-YAK-ASSET-CROSSWALK-2026-12-26.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
