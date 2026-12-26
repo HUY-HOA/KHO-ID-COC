@@ -300,6 +300,11 @@ jobs:
 
       - name: Attach APK path index and publish catalog
         shell: bash
+        env:
+          APK_BUILD_VERSION: ${{ inputs.apk_build_version }}
+          EXPECTED_GAME_DATA_FINGERPRINT: ${{ inputs.expected_game_data_fingerprint }}
+          PUBLISH_TO_MAIN: ${{ inputs.publish_to_main }}
+          CATALOG_PUBLISH_APPROVED: ${{ vars.COC_ID_LIO_CATALOG_PUBLISH_APPROVED }}
         run: |
           set -euo pipefail
           version_root="$(find .work/apk-generated -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
@@ -308,10 +313,18 @@ jobs:
             exit 1
           fi
           version="$(basename "$version_root")"
+          if [[ ! "$EXPECTED_GAME_DATA_FINGERPRINT" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "Invalid expected game-data fingerprint input."
+            exit 1
+          fi
+          if [ "$version" != "$EXPECTED_GAME_DATA_FINGERPRINT" ]; then
+            echo "Embedded fingerprint mismatch: expected $EXPECTED_GAME_DATA_FINGERPRINT, generated $version."
+            exit 1
+          fi
           mkdir -p "$version_root"
           cp -a .work/apk-inventory "$version_root/apk-assets"
           python3 - "$version_root/apk-assets/manifest.json" "$version_root/apk-assets/summary.json" "$version" <<'PY'
-          import json, pathlib, sys
+          import json, os, pathlib, sys
           for raw in sys.argv[1:3]:
               p=pathlib.Path(raw)
               data=json.loads(p.read_text(encoding="utf-8"))
@@ -412,6 +425,57 @@ jobs:
           fi
           python3 scripts/validate-apk-source-accounting.py "$version_root"
           python3 scripts/validate-catalog.py "$version_root" --hash
+          python3 - "$version_root" "$version" <<'PY'
+          import json, os, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          version = sys.argv[2]
+          source = json.loads((root / "source-manifest.json").read_text(encoding="utf-8"))
+          apk_manifest = json.loads((root / "apk-assets" / "manifest.json").read_text(encoding="utf-8"))
+          coverage = json.loads((root / "coverage.json").read_text(encoding="utf-8"))
+          apk_summary_path = root / "apk-assets" / "summary.json"
+          apk_summary = json.loads(apk_summary_path.read_text(encoding="utf-8")) if apk_summary_path.is_file() else {}
+          current_pointer_path = pathlib.Path("data/latest.json")
+          current_pointer = json.loads(current_pointer_path.read_text(encoding="utf-8")) if current_pointer_path.is_file() else {}
+          source_record = source.get("source", {})
+          report = {
+              "schema_version": 1,
+              "status": "source_and_catalog_validated",
+              "generated_game_data_fingerprint": version,
+              "expected_game_data_fingerprint": os.environ["EXPECTED_GAME_DATA_FINGERPRINT"],
+              "apk_build_version": os.environ["APK_BUILD_VERSION"],
+              "apk_version_code": source_record.get("version_code"),
+              "source_repository": source_record.get("repository"),
+              "source_release_tag": source_record.get("release"),
+              "source_release_url": source_record.get("release_url"),
+              "source_apk_name": source_record.get("path"),
+              "source_apk_sha256": source_record.get("apk_sha256"),
+              "source_apk_bytes": source_record.get("apk_bytes"),
+              "signing_certificate_sha256": source_record.get("signing_certificate_sha256"),
+              "coverage_status": coverage.get("status"),
+              "apk_file_entries": apk_manifest.get("apk_file_entry_count"),
+              "csv_decoded_files": coverage.get("decoded_csv_file_count"),
+              "global_id_values": coverage.get("distinct_global_id_values"),
+              "current_catalog_pointer_before_run": current_pointer.get("active_catalog", {}),
+              "publish_requested": os.environ.get("PUBLISH_TO_MAIN") == "true",
+              "repository_publish_approval_present": os.environ.get("CATALOG_PUBLISH_APPROVED") == "true",
+              "publication_decision": "publish_requested_and_owner_gate_open" if (
+                  os.environ.get("PUBLISH_TO_MAIN") == "true"
+                  and os.environ.get("CATALOG_PUBLISH_APPROVED") == "true"
+              ) else "validated_only_latest_pointer_unchanged"
+          }
+          output = pathlib.Path(".work/source-intake-validation.json")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          PY
+          if [ "$PUBLISH_TO_MAIN" != "true" ]; then
+            echo "Catalog validation completed. publish_to_main=false; data/latest.json remains unchanged."
+            exit 0
+          fi
+          if [ "$CATALOG_PUBLISH_APPROVED" != "true" ]; then
+            echo "Catalog validation completed. Owner gate COC_ID_LIO_CATALOG_PUBLISH_APPROVED is not true; data/latest.json remains unchanged."
+            exit 0
+          fi
           # Rebase conflicts are common when a long APK extraction overlaps README/docs commits
           # or another data publication. Keep the build output in .work, refresh main first,
           # then copy the already-validated versioned catalog onto the current branch.
@@ -438,3 +502,11 @@ jobs:
           done
           echo "Could not publish catalog after three fast-forward attempts."
           exit 1
+      - name: Upload compact APK source validation report
+        if: always() && hashFiles('.work/source-intake-validation.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-source-intake-validation-${{ github.run_id }}
+          path: .work/source-intake-validation.json
+          if-no-files-found: error
+          retention-days: 14
