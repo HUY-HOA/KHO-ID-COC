@@ -100,9 +100,9 @@ jobs:
           test -s "$downloaded"
           cp "$downloaded" .work/source.apk
           actual_sha256="$(sha256sum .work/source.apk | cut -d' ' -f1)"
-          expected_sha256="$(printf '%s' "$EXPECTED_SHA256" | tr '[:upper:]' '[:lower:]')"
-          if [ "$actual_sha256" != "$expected_sha256" ]; then
-            echo "Source APK SHA-256 mismatch: expected $expected_sha256, got $actual_sha256"
+          normalized_expected_sha="$(printf '%s' "$EXPECTED_SHA256" | tr '[:upper:]' '[:lower:]')"
+          if [ "$actual_sha256" != "$normalized_expected_sha" ]; then
+            echo "Source APK SHA-256 mismatch: expected $normalized_expected_sha, got $actual_sha256"
             exit 1
           fi
           unzip -tq .work/source.apk
