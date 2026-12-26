@@ -125,6 +125,8 @@ await writeFile(
     source_release_url: process.env.SOURCE_RELEASE_URL || '',
     source_apk_sha256: process.env.SOURCE_APK_SHA256 || null,
     source_signing_certificate_sha256: process.env.APK_SIGNING_CERT_SHA256 || null,
+    source_apk_version_name: process.env.GAME_VERSION || null,
+    source_apk_version_code: process.env.SOURCE_APK_VERSION_CODE || null,
     scindex_file_count: scindexFiles.length,
     prepared_count: items.filter(x => x.status === 'prepared').length,
     failed_count: items.filter(x => x.status === 'failed').length,
