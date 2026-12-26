@@ -286,12 +286,13 @@ apk_bytes = apk_path.stat().st_size
 manifest = {
     "game_version": VERSION,
     "source": {
-        "repository": "https://github.com/HUY-HOA/COC-LIO",
-        "release": "coc-apk-assets",
-        "release_url": "https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets",
-        "apk_name": apk_path.name,
+        "repository": os.environ.get("SOURCE_REPOSITORY_URL", ""),
+        "release": os.environ.get("SOURCE_RELEASE_TAG", ""),
+        "release_url": os.environ.get("SOURCE_RELEASE_URL", ""),
+        "apk_name": os.environ.get("SOURCE_APK_NAME") or apk_path.name,
         "apk_sha256": sha256,
-        "apk_size_bytes": apk_bytes
+        "apk_size_bytes": apk_bytes,
+        "signing_certificate_sha256": os.environ.get("APK_SIGNING_CERT_SHA256") or None
     },
     "status": "apk_scanned",
     "apk_file_entry_count": apk_entries,
