@@ -30,7 +30,7 @@ class APKSourceIntakeWorkflowTests(unittest.TestCase):
         self.assertIn("SOURCE_REPOSITORY: ${{ inputs.source_repository }}", WORKFLOW)
         self.assertIn('[[ "$SOURCE_APK_ASSET_NAME" == "$(basename "$SOURCE_APK_ASSET_NAME")" ]]', WORKFLOW)
         self.assertIn('gh release download "$SOURCE_RELEASE_TAG"', WORKFLOW)
-        self.assertIn('if [ "$actual_sha256" != "$expected_sha256" ]; then', WORKFLOW)
+        self.assertIn('if [ "$actual_sha256" != "$normalized_expected_sha" ]; then', WORKFLOW)
         self.assertIn("unzip -tq .work/source.apk", WORKFLOW)
         self.assertIn("SOURCE_APK_SHA256=$actual_sha256", WORKFLOW)
 
