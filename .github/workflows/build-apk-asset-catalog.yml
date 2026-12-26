@@ -83,12 +83,19 @@ jobs:
           SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
           SOURCE_APK_ASSET_NAME: ${{ inputs.source_apk_asset_name }}
           EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+          APK_BUILD_VERSION: ${{ inputs.apk_build_version }}
+          EXPECTED_GAME_DATA_FINGERPRINT: ${{ inputs.expected_game_data_fingerprint }}
+          EXPECTED_VERSION_CODE: ${{ inputs.expected_version_code }}
+          PUBLISH_TO_MAIN: ${{ inputs.publish_to_main }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_REPOSITORY" =~ ^HUY-HOA/[A-Za-z0-9_.-]+$ ]]
+          [[ "$SOURCE_APK_ASSET_NAME" =~ ^[A-Za-z0-9._+-]+\.apk$ ]]
           [[ "$SOURCE_APK_ASSET_NAME" == "$(basename "$SOURCE_APK_ASSET_NAME")" ]]
-          [[ "$SOURCE_APK_ASSET_NAME" == *.apk ]]
           [[ "$SOURCE_RELEASE_TAG" =~ ^[A-Za-z0-9._-]+$ ]]
+          [[ "$APK_BUILD_VERSION" =~ ^[A-Za-z0-9._+-]+$ ]]
+          [[ "$EXPECTED_GAME_DATA_FINGERPRINT" =~ ^[A-Za-z0-9._-]+$ ]]
+          [[ -z "$EXPECTED_VERSION_CODE" || "$EXPECTED_VERSION_CODE" =~ ^[0-9]+$ ]]
           [[ "$EXPECTED_SHA256" =~ ^[A-Fa-f0-9]{64}$ ]]
           mkdir -p .work/source-release .work/apk-source .work/apk-inventory
           gh release download "$SOURCE_RELEASE_TAG" \
@@ -116,10 +123,10 @@ jobs:
             echo "SOURCE_APK_PATH=.work/source.apk"
             echo "SOURCE_APK_SHA256=$actual_sha256"
             echo "SOURCE_APK_BYTES=$(stat -c%s .work/source.apk)"
-            echo "APK_BUILD_VERSION=${{ inputs.apk_build_version }}"
-            echo "EXPECTED_GAME_DATA_FINGERPRINT=${{ inputs.expected_game_data_fingerprint }}"
-            echo "EXPECTED_VERSION_CODE=${{ inputs.expected_version_code }}"
-            echo "PUBLISH_TO_MAIN=${{ inputs.publish_to_main }}"
+            echo "APK_BUILD_VERSION=$APK_BUILD_VERSION"
+            echo "EXPECTED_GAME_DATA_FINGERPRINT=$EXPECTED_GAME_DATA_FINGERPRINT"
+            echo "EXPECTED_VERSION_CODE=$EXPECTED_VERSION_CODE"
+            echo "PUBLISH_TO_MAIN=$PUBLISH_TO_MAIN"
           } >> "$GITHUB_ENV"
 
       - name: Verify APK package, versionName, versionCode and signing certificate
@@ -128,6 +135,7 @@ jobs:
           APK_BUILD_VERSION: ${{ inputs.apk_build_version }}
           EXPECTED_VERSION_CODE: ${{ inputs.expected_version_code }}
           EXPECTED_SIGNING_CERT_SHA256: ${{ inputs.expected_signing_cert_sha256 }}
+          PUBLISH_TO_MAIN: ${{ inputs.publish_to_main }}
         run: |
           set -euo pipefail
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
@@ -160,6 +168,14 @@ jobs:
           signer_sha256="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' .work/apk-signature.txt | head -n 1 | tr '[:upper:]' '[:lower:]' | tr -d ':')"
           [[ "$signer_sha256" =~ ^[a-f0-9]{64}$ ]]
           expected_signer="$(printf '%s' "$EXPECTED_SIGNING_CERT_SHA256" | tr '[:upper:]' '[:lower:]' | tr -d ':')"
+          if [ -n "$expected_signer" ] && [[ ! "$expected_signer" =~ ^[a-f0-9]{64}$ ]]; then
+            echo "Expected signer certificate SHA-256 must contain exactly 64 hex characters."
+            exit 1
+          fi
+          if [ "$PUBLISH_TO_MAIN" = "true" ] && [ -z "$expected_signer" ]; then
+            echo "Publishing requires an independently verified expected signer certificate SHA-256."
+            exit 1
+          fi
           if [ -n "$expected_signer" ] && [ "$signer_sha256" != "$expected_signer" ]; then
             echo "APK signer certificate SHA-256 mismatch."
             exit 1
@@ -313,6 +329,7 @@ jobs:
           EXPECTED_GAME_DATA_FINGERPRINT: ${{ inputs.expected_game_data_fingerprint }}
           PUBLISH_TO_MAIN: ${{ inputs.publish_to_main }}
           CATALOG_PUBLISH_APPROVED: ${{ vars.COC_ID_LIO_CATALOG_PUBLISH_APPROVED }}
+          EXPECTED_SIGNING_CERT_SHA256: ${{ inputs.expected_signing_cert_sha256 }}
         run: |
           set -euo pipefail
           version_root="$(find .work/apk-generated -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
