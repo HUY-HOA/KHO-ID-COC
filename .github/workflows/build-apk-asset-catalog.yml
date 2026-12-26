@@ -71,18 +71,97 @@ jobs:
       - name: Install decoder
         run: npm install --no-audit --no-fund
 
-      - name: Download the source game APK from the GitHub release
+      - name: Download the explicitly selected APK asset from this repository release
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RELEASE_TAG: ${{ inputs.source_release_tag }}
+          SOURCE_APK_ASSET_NAME: ${{ inputs.source_apk_asset_name }}
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
         run: |
           set -euo pipefail
-          mkdir -p .work/apk-source .work/apk-inventory
-          curl --fail --location --retry 5 --retry-delay 3 \
-            "https://github.com/HUY-HOA/COC-LIO/releases/download/coc-apk-assets/com.supercell.clashofclans_19.32.4.apk" \
-            --output .work/clash-of-clans-19.32.4.apk
-          echo "SOURCE_APK_SHA256=$(sha256sum .work/clash-of-clans-19.32.4.apk | cut -d' ' -f1)" >> "$GITHUB_ENV"
-          echo "SOURCE_APK_BYTES=$(stat -c%s .work/clash-of-clans-19.32.4.apk)" >> "$GITHUB_ENV"
-          echo "SOURCE_APK_NAME=com.supercell.clashofclans_19.32.4.apk" >> "$GITHUB_ENV"
-          echo "SOURCE_RELEASE_URL=https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets" >> "$GITHUB_ENV"
+          [[ "$SOURCE_APK_ASSET_NAME" == "$(basename "$SOURCE_APK_ASSET_NAME")" ]]
+          [[ "$SOURCE_APK_ASSET_NAME" == *.apk ]]
+          [[ "$SOURCE_RELEASE_TAG" =~ ^[A-Za-z0-9._-]+$ ]]
+          [[ "$EXPECTED_SHA256" =~ ^[A-Fa-f0-9]{64}$ ]]
+          mkdir -p .work/source-release .work/apk-source .work/apk-inventory
+          gh release download "$SOURCE_RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "$SOURCE_APK_ASSET_NAME" \
+            --dir .work/source-release \
+            --clobber
+          downloaded=".work/source-release/$SOURCE_APK_ASSET_NAME"
+          test -s "$downloaded"
+          cp "$downloaded" .work/source.apk
+          actual_sha256="$(sha256sum .work/source.apk | cut -d' ' -f1)"
+          expected_sha256="$(printf '%s' "$EXPECTED_SHA256" | tr '[:upper:]' '[:lower:]')"
+          if [ "$actual_sha256" != "$expected_sha256" ]; then
+            echo "Source APK SHA-256 mismatch: expected $expected_sha256, got $actual_sha256"
+            exit 1
+          fi
+          unzip -tq .work/source.apk
+          source_repository_url="${{ github.server_url }}/${{ github.repository }}"
+          source_release_url="$source_repository_url/releases/tag/$SOURCE_RELEASE_TAG"
+          {
+            echo "SOURCE_REPOSITORY_URL=$source_repository_url"
+            echo "SOURCE_RELEASE_URL=$source_release_url"
+            echo "SOURCE_RELEASE_TAG=$SOURCE_RELEASE_TAG"
+            echo "SOURCE_APK_NAME=$SOURCE_APK_ASSET_NAME"
+            echo "SOURCE_APK_PATH=.work/source.apk"
+            echo "SOURCE_APK_SHA256=$actual_sha256"
+            echo "SOURCE_APK_BYTES=$(stat -c%s .work/source.apk)"
+            echo "APK_BUILD_VERSION=${{ inputs.apk_build_version }}"
+            echo "EXPECTED_GAME_DATA_FINGERPRINT=${{ inputs.expected_game_data_fingerprint }}"
+            echo "EXPECTED_VERSION_CODE=${{ inputs.expected_version_code }}"
+            echo "PUBLISH_TO_MAIN=${{ inputs.publish_to_main }}"
+          } >> "$GITHUB_ENV"
+
+      - name: Verify APK package, versionName, versionCode and signing certificate
+        shell: bash
+        env:
+          APK_BUILD_VERSION: ${{ inputs.apk_build_version }}
+          EXPECTED_VERSION_CODE: ${{ inputs.expected_version_code }}
+          EXPECTED_SIGNING_CERT_SHA256: ${{ inputs.expected_signing_cert_sha256 }}
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          build_tools="$sdk_root/build-tools"
+          aapt="$(find "$build_tools" -mindepth 2 -maxdepth 2 -type f -name aapt | sort -V | tail -n 1)"
+          apksigner="$(find "$build_tools" -mindepth 2 -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$aapt" && test -x "$aapt"
+          test -n "$apksigner" && test -x "$apksigner"
+          "$aapt" dump badging .work/source.apk > .work/apk-badging.txt
+          "$apksigner" verify --verbose --print-certs .work/source.apk > .work/apk-signature.txt 2>&1
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          line = next((x for x in Path(".work/apk-badging.txt").read_text(encoding="utf-8").splitlines()
+                       if x.startswith("package: ")), "")
+          fields = {key: value for key, value in re.findall(r"([A-Za-z]+)='([^']*)'", line)}
+          expected = {"name": "com.supercell.clashofclans", "versionName": os.environ["APK_BUILD_VERSION"]}
+          for key, value in expected.items():
+              if fields.get(key) != value:
+                  raise SystemExit(f"APK {key} mismatch: expected {value!r}, got {fields.get(key)!r}")
+          version_code = fields.get("versionCode", "")
+          expected_code = os.environ.get("EXPECTED_VERSION_CODE", "").strip()
+          if expected_code and version_code != expected_code:
+              raise SystemExit(f"APK versionCode mismatch: expected {expected_code!r}, got {version_code!r}")
+          if not version_code.isdigit():
+              raise SystemExit(f"APK versionCode is missing or invalid: {version_code!r}")
+          Path(".work/apk-version-code.txt").write_text(version_code + "\n", encoding="utf-8")
+          print(f"Verified package={fields['name']} versionName={fields['versionName']} versionCode={version_code}")
+          PY
+          signer_sha256="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' .work/apk-signature.txt | head -n 1 | tr '[:upper:]' '[:lower:]' | tr -d ':')"
+          [[ "$signer_sha256" =~ ^[a-f0-9]{64}$ ]]
+          expected_signer="$(printf '%s' "$EXPECTED_SIGNING_CERT_SHA256" | tr '[:upper:]' '[:lower:]' | tr -d ':')"
+          if [ -n "$expected_signer" ] && [ "$signer_sha256" != "$expected_signer" ]; then
+            echo "APK signer certificate SHA-256 mismatch."
+            exit 1
+          fi
+          {
+            echo "SOURCE_APK_VERSION_CODE=$(cat .work/apk-version-code.txt)"
+            echo "APK_SIGNING_CERT_SHA256=$signer_sha256"
+          } >> "$GITHUB_ENV"
 
       - name: Index APK assets and extract 2D/3D files plus structured sources
         env:
