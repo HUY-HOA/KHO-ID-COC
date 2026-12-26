@@ -142,8 +142,8 @@ class BuildLogic3DAssetLinksTests(unittest.TestCase):
         )
         (self.logic_root / "manifest.json").write_text(
             json.dumps({
-                "game_data_version": MODULE.GAME_DATA_VERSION,
-                "source": {"source_apk_sha256": MODULE.SOURCE_APK_SHA256},
+                "game_data_version": self.game_version,
+                "source": {"source_apk_sha256": self.apk_sha},
                 "tables": [{
                     "table": "logic/skins",
                     "chunks": [{
