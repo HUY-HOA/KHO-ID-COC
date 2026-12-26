@@ -67,6 +67,7 @@ Có thể đọc catalog và dùng JavaScript/Kotlin client ngay từ repository
 14. [Kiểm toán khoảng trống APK — batch 25/12/2026](docs/reviews/FINAL-APK-EXTRACTION-GAP-AUDIT-2026-12-25.md)
 15. [Rà soát readiness toàn kho — 26/12/2026](docs/PROJECT-READINESS-AUDIT-2026-12-26.md)
 16. [Kiểm toán tài nguyên Pet Yak / Mighty Yak](docs/reviews/PET-YAK-ASSET-CROSSWALK-2026-12-26.md)
+17. [Quy trình nạp APK nguồn có kiểm soát](docs/APK-SOURCE-INTAKE.md)
 
 ## Nguồn và phiên bản đang xử lý
 | Thuộc tính | Giá trị |
@@ -75,7 +76,7 @@ Có thể đọc catalog và dùng JavaScript/Kotlin client ngay từ repository
 | APK build | 19.32.4 |
 | Game-data fingerprint | 19.32.2 |
 | APK SHA-256 | 99b5441d2a85602801d3eedb14f37240641716f6e295c1c8a8dac5809d210bb0 |
-| Nguồn APK | [COC-LIO release — coc-apk-assets](https://github.com/HUY-HOA/COC-LIO/releases/tag/coc-apk-assets) |
+| Nguồn APK | Snapshot 19.32.4 là dữ liệu lịch sử; nguồn mới phải qua [quy trình nạp APK có kiểm soát](docs/APK-SOURCE-INTAKE.md), không dùng release cũ làm mặc định. |
 
 Hai số phiên bản trên không đồng nghĩa: 19.32.4 là build APK, còn 19.32.2 là fingerprint dữ liệu game nằm trong APK. Catalog được lưu theo fingerprint để có thể giữ nhiều phiên bản song song.
 
