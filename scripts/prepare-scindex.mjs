@@ -119,8 +119,12 @@ if (dbFile) {
 await writeFile(
   join(outputRoot, 'inputs-manifest.json'),
   JSON.stringify({
-    source_repository: 'https://github.com/HUY-HOA/COC-LIO',
-    source_package: 'Dữ liệu game.zip',
+    source_repository: process.env.SOURCE_REPOSITORY_URL || '',
+    source_package: process.env.SOURCE_APK_NAME || process.env.SOURCE_PACKAGE_NAME || 'unknown-source-package',
+    source_release_tag: process.env.SOURCE_RELEASE_TAG || '',
+    source_release_url: process.env.SOURCE_RELEASE_URL || '',
+    source_apk_sha256: process.env.SOURCE_APK_SHA256 || null,
+    source_signing_certificate_sha256: process.env.APK_SIGNING_CERT_SHA256 || null,
     scindex_file_count: scindexFiles.length,
     prepared_count: items.filter(x => x.status === 'prepared').length,
     failed_count: items.filter(x => x.status === 'failed').length,
