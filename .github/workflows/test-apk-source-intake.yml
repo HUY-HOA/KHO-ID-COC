@@ -1,0 +1,69 @@
+name: Test parameterized APK source intake
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/build-apk-asset-catalog.yml'
+      - '.github/workflows/test-apk-source-intake.yml'
+      - 'scripts/index-apk-assets.py'
+      - 'scripts/build-catalog.mjs'
+      - 'scripts/prepare-scindex.mjs'
+      - 'scripts/build-artwork-item-inventory.py'
+      - 'scripts/populate-artwork-asset-inventory.py'
+      - 'scripts/build-logic-3d-asset-links.py'
+      - 'tests/test_apk_source_intake_workflow.py'
+      - 'tests/test-build-artwork-item-inventory.py'
+      - 'tests/test-populate-artwork-asset-inventory.py'
+      - 'tests/test-build-logic-3d-asset-links.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-apk-asset-catalog.yml'
+      - '.github/workflows/test-apk-source-intake.yml'
+      - 'scripts/index-apk-assets.py'
+      - 'scripts/build-catalog.mjs'
+      - 'scripts/prepare-scindex.mjs'
+      - 'scripts/build-artwork-item-inventory.py'
+      - 'scripts/populate-artwork-asset-inventory.py'
+      - 'scripts/build-logic-3d-asset-links.py'
+      - 'tests/test_apk_source_intake_workflow.py'
+      - 'tests/test-build-artwork-item-inventory.py'
+      - 'tests/test-populate-artwork-asset-inventory.py'
+      - 'tests/test-build-logic-3d-asset-links.py'
+
+permissions:
+  contents: read
+
+jobs:
+  source-intake-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Compile Python intake scripts
+        run: |
+          python3 -m py_compile scripts/index-apk-assets.py scripts/build-artwork-item-inventory.py scripts/populate-artwork-asset-inventory.py scripts/build-logic-3d-asset-links.py
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check scripts/build-catalog.mjs
+          node --check scripts/prepare-scindex.mjs
+
+      - name: Test dynamic source provenance and asset inventory
+        run: |
+          python3 tests/test-build-artwork-item-inventory.py -v
+          python3 tests/test-populate-artwork-asset-inventory.py -v
+          python3 tests/test-build-logic-3d-asset-links.py -v
+          python3 tests/test_apk_source_intake_workflow.py -v
