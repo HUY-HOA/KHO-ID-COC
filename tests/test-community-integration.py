@@ -14,6 +14,14 @@ COMMUNITY_WORKER = ROOT / "cloudflare" / "workers" / "coc-id-lio-community" / "s
 
 
 class CommunityIntegrationTests(unittest.TestCase):
+    def test_pages_deployment_requires_explicit_owner_approval(self):
+        workflow = (ROOT / ".github" / "workflows" / "deploy-community-pwa.yml").read_text(encoding="utf-8")
+        deployment_doc = (ROOT / "docs" / "COMMUNITY-PWA-DEPLOYMENT.md").read_text(encoding="utf-8")
+        self.assertIn("vars.COC_ID_LIO_PWA_RELEASE_APPROVED == 'true'", workflow)
+        self.assertIn("COC_ID_LIO_PWA_RELEASE_APPROVED=true", deployment_doc)
+        self.assertIn("không tự xuất bản", deployment_doc.lower())
+
+
     def test_community_page_loads_local_assets(self):
         html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="styles.css"', html)
@@ -23,6 +31,25 @@ class CommunityIntegrationTests(unittest.TestCase):
             "detail-panel", "source-references", "asset-results",
         ):
             self.assertIn('id="' + element_id + '"', html)
+
+    def test_fan_content_notice_and_pwa_binary_download_policy(self):
+        html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
+        app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        worker = (COMMUNITY / "service-worker.js").read_text(encoding="utf-8")
+
+        self.assertIn('id="fan-content-notice"', html)
+        self.assertIn("Đây là tư liệu không chính thức và không được Supercell chứng thực.", html)
+        self.assertIn('href="https://supercell.com/en/fan-content-policy/"', html)
+        self.assertIn("GITHUB-BASED · VERSIONED · TRACEABLE", html)
+        self.assertNotIn("GITHUB-PUBLISHED", html)
+
+        self.assertIn("BINARY_DOWNLOADS_ENABLED = false", app_source)
+        self.assertIn("tải binary trực tiếp đang tắt", app_source.lower())
+        self.assertNotIn("Mở / tải file", app_source)
+        self.assertNotIn("Mở / tải binary đã xác minh", app_source)
+        self.assertNotIn("downloadUrl.toString()", app_source)
+
+        self.assertIn("coc-id-community-shell-v10", worker)
 
     def test_pwa_app_shell_files_exist(self):
         manifest = (COMMUNITY / "manifest.webmanifest").read_text(encoding="utf-8")
