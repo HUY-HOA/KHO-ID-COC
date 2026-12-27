@@ -326,8 +326,6 @@ class CommunityIntegrationTests(unittest.TestCase):
         self.assertNotIn("github_pat_", readme.lower())
 
 
-if __name__ == "__main__":
-    unittest.main()
 
     def test_pwa_obeys_single_source_kho_id_coc_policy(self):
         html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
@@ -376,3 +374,5 @@ if __name__ == "__main__":
         self.assertNotIn("onerror =", app_source.lower())
         self.assertNotIn("images.weserv.nl", app_source.lower())
         self.assertNotIn("images.unsplash.com", app_source.lower())
+if __name__ == "__main__":
+    unittest.main()
