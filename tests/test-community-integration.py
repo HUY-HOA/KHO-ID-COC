@@ -5,6 +5,7 @@ import json
 import re
 import struct
 import unittest
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMUNITY = ROOT / "docs" / "community"
@@ -361,7 +362,7 @@ class CommunityIntegrationTests(unittest.TestCase):
         }
         allowed_hosts = {"github.com", "raw.githubusercontent.com"}
         for filename, source in source_files.items():
-            hosts = re.findall(r"https?://([^/\\s\"'\x60<>)}]+)", source)
+            hosts = [urlsplit(match).hostname or "" for match in re.findall(r"https?://[^\s\"']+", source)]
             for host in hosts:
                 self.assertIn(host.lower(), allowed_hosts, f"{filename} contains external host {host}")
             self.assertNotIn("workers.dev", source.lower(), filename)
