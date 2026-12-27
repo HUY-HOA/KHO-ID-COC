@@ -1,0 +1,89 @@
+name: Build CoC ID LIO Android APK
+
+on:
+  push:
+    branches:
+      - build/android-apk-2026-12-28
+    paths:
+      - "android/**"
+      - "docs/community/**"
+      - "docs/APP-SPEC-COC-ID-LIO.md"
+      - "docs/INTEGRATION.md"
+      - "docs/CURRENT-STATUS.md"
+      - "tests/test-android-apk-contract.py"
+      - ".github/workflows/build-android-apk.yml"
+  pull_request:
+    paths:
+      - "android/**"
+      - "docs/community/**"
+      - "docs/APP-SPEC-COC-ID-LIO.md"
+      - "docs/INTEGRATION.md"
+      - "docs/CURRENT-STATUS.md"
+      - "tests/test-android-apk-contract.py"
+      - ".github/workflows/build-android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform and build tools
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Check Android single-source contract
+        run: python3 tests/test-android-apk-contract.py
+
+      - name: Check existing community integration contract
+        run: python3 tests/test-community-integration.py -v
+
+      - name: Package the current PWA shell as Android assets
+        run: |
+          mkdir -p android/app/src/main/assets/community
+          cp -a docs/community/. android/app/src/main/assets/community/
+          cp docs/APP-SPEC-COC-ID-LIO.md android/app/src/main/assets/APP-SPEC-COC-ID-LIO.md
+          cp docs/INTEGRATION.md android/app/src/main/assets/INTEGRATION.md
+          cp docs/CURRENT-STATUS.md android/app/src/main/assets/CURRENT-STATUS.md
+          test -s android/app/src/main/assets/community/index.html
+          test -s android/app/src/main/assets/community/github-static-client.mjs
+
+      - name: Download Gradle 8.9
+        run: |
+          curl --fail --location --retry 3 \
+            https://services.gradle.org/distributions/gradle-8.9-bin.zip \
+            --output /tmp/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle-8.9-bin.zip -d /tmp
+
+      - name: Assemble Android debug APK
+        run: /tmp/gradle-8.9/bin/gradle -p android --no-daemon --stacktrace assembleDebug
+
+      - name: Create APK checksum
+        run: |
+          cd android/app/build/outputs/apk/debug
+          sha256sum app-debug.apk > app-debug.apk.sha256
+
+      - name: Upload installable APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoC-ID-LIO-debug-APK
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/debug/app-debug.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
