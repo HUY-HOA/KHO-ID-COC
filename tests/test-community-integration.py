@@ -2,6 +2,7 @@
 """Static contract checks for the community browser, API Worker and Android client."""
 from pathlib import Path
 import json
+import re
 import struct
 import unittest
 
@@ -327,3 +328,51 @@ class CommunityIntegrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_pwa_obeys_single_source_kho_id_coc_policy(self):
+        html = (COMMUNITY / "index.html").read_text(encoding="utf-8")
+        app_source = (COMMUNITY / "app.js").read_text(encoding="utf-8")
+        client_source = (COMMUNITY / "github-static-client.mjs").read_text(encoding="utf-8")
+        service_worker = (COMMUNITY / "service-worker.js").read_text(encoding="utf-8")
+        styles = (COMMUNITY / "styles.css").read_text(encoding="utf-8")
+
+        self.assertIn("GITHUB-BASED · SINGLE SOURCE · TRACEABLE", html)
+        self.assertIn("HUY-HOA/KHO-ID-COC", html)
+        self.assertIn("new GitHubStaticArchiveClient()", app_source)
+        self.assertIn('RAW_BASE = "https://raw.githubusercontent.com/HUY-HOA/KHO-ID-COC/main/"', app_source)
+        self.assertIn('const DEFAULT_OWNER = "HUY-HOA"', client_source)
+        self.assertIn('const DEFAULT_REPOSITORY = "KHO-ID-COC"', client_source)
+        self.assertIn('this._json("data/latest.json")', client_source)
+        self.assertIn("archive.getCatalogInfo()", app_source)
+        self.assertIn("archive.lookupGlobalId", app_source)
+        self.assertIn("archive.lookup3dAssets", app_source)
+        self.assertIn("archive.lookupLocalization", app_source)
+        self.assertIn("archive.searchCategory", app_source)
+        self.assertIn("raw.githubusercontent.com", client_source)
+        self.assertIn("serviceWorker", app_source)
+        self.assertIn("CACHE_NAME", service_worker)
+
+        # Scripts may only fetch game/catalog content from the canonical
+        # GitHub Raw host. GitHub's repository page is allowed as navigation.
+        source_files = {
+            "index.html": html,
+            "app.js": app_source,
+            "github-static-client.mjs": client_source,
+            "service-worker.js": service_worker,
+            "styles.css": styles,
+        }
+        allowed_hosts = {"github.com", "raw.githubusercontent.com"}
+        for filename, source in source_files.items():
+            hosts = re.findall(r"https?://([^/\\s\"'\x60<>)}]+)", source)
+            for host in hosts:
+                self.assertIn(host.lower(), allowed_hosts, f"{filename} contains external host {host}")
+            self.assertNotIn("workers.dev", source.lower(), filename)
+            self.assertNotIn("api.github.com", source.lower(), filename)
+            self.assertNotIn("fandom.com", source.lower(), filename)
+            self.assertNotIn("clash.ninja", source.lower(), filename)
+
+        # The app must not silently present third-party data/imagery as a
+        # fallback when the canonical catalog has no record.
+        self.assertNotIn("onerror =", app_source.lower())
+        self.assertNotIn("images.weserv.nl", app_source.lower())
+        self.assertNotIn("images.unsplash.com", app_source.lower())
