@@ -26,10 +26,10 @@
 
   <main>
     <section class="intro">
-      <p class="eyebrow">GITHUB-PUBLISHED · VERSIONED · TRACEABLE</p>
+      <p class="eyebrow">GITHUB-BASED · SINGLE SOURCE · TRACEABLE</p>
       <h2>Tra cứu ID và tài nguyên từ một nơi</h2>
       <p class="intro-copy">Tìm GlobalID, tên nội bộ, TID, bảng nguồn và những file asset có liên kết được ghi nhận trong catalog APK hiện hành.</p>
-      <p class="intro-copy">Website đọc trực tiếp catalog và tài nguyên đã công bố từ GitHub. Website không gọi API Worker làm trung gian và không nhận tải lên hoặc phân phối APK game gốc.</p>
+      <p class="intro-copy">Ứng dụng chỉ đọc catalog và tài nguyên từ repository HUY-HOA/KHO-ID-COC qua GitHub Raw. Không lấy ID, ảnh hoặc dữ liệu game từ kho/API/CDN bên ngoài; khi kho thiếu dữ liệu, ứng dụng thông báo thiếu thay vì tự tìm nguồn khác. Website không nhận tải lên hoặc phân phối APK game gốc.</p>
       <button id="install-app" class="install-button" type="button" hidden>Cài kho cộng đồng</button>
       <form id="search-form" class="search-form">
         <label class="sr-only" for="search-namespace">Loại định danh cần tra cứu</label>
@@ -121,8 +121,8 @@
   </main>
 
   <footer>
-    <p>Kho dữ liệu độc lập, không được Supercell chứng thực. Catalog được xử lý và lưu trên GitHub; website chỉ hiển thị dữ liệu và asset đã công bố, không nhận tải lên hoặc phân phối APK game gốc.</p>
-    <p><a href="../INTEGRATION.md">Tài liệu tích hợp</a> · <a href="../CURRENT-STATUS.md">Trạng thái kỹ thuật</a></p>
+    <p>Kho dữ liệu độc lập, không được Supercell chứng thực. Nguồn dữ liệu game duy nhất của ứng dụng là repository HUY-HOA/KHO-ID-COC. Dữ liệu chưa có hoặc chưa xác minh sẽ được ghi rõ, không thay thế bằng nguồn bên ngoài. Website không nhận tải lên hoặc phân phối APK game gốc.</p>
+    <p><a href="../APP-SPEC-COC-ID-LIO.md">Đặc tả ứng dụng</a> · <a href="../INTEGRATION.md">Tài liệu tích hợp</a> · <a href="../CURRENT-STATUS.md">Trạng thái kỹ thuật</a></p>
   </footer>
 </body>
 </html>
